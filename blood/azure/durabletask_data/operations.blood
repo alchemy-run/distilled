@@ -33,6 +33,7 @@ pub fn add_history_events(req: AddHistoryEventsRequest) -> Option<Vec<str>>
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DurabletaskData.AddHistoryEvents", method: "DurabletaskData/AddHistoryEvents", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations/addhistoryevents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_history_events_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_orchestration(req: CreateOrchestrationRequest) -> CreateOrchestrat
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DurabletaskData.CreateOrchestration", method: "DurabletaskData/CreateOrchestration", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub))], [], [], [("location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_orchestration_match(f) }, { res, mode => create_orchestration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn get_orchestration(req: GetOrchestrationRequest) -> GetOrchestrationRespon
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DurabletaskData.GetOrchestration", method: "DurabletaskData/GetOrchestration", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations/{instanceId}")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_orchestration_match(f) }, { res, mode => distilled.json_body<GetOrchestrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +148,7 @@ pub fn get_orchestration_history(req: GetOrchestrationHistoryRequest) -> GetOrch
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DurabletaskData.GetOrchestrationHistory", method: "DurabletaskData/GetOrchestrationHistory", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations/{instanceId}/executions/{executionId}/history")), ("azure.instance_id", .Str(req.instance_id.clone())), ("azure.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub)), ("instanceId", distilled.to_value(req.instance_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_orchestration_history_match(f) }, { res, mode => distilled.json_body<GetOrchestrationHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn get_orchestration_payloads(req: GetOrchestrationPayloadsRequest) -> GetOr
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DurabletaskData.GetOrchestrationPayloads", method: "DurabletaskData/GetOrchestrationPayloads", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations/{instanceId}/payloads")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_orchestration_payloads_match(f) }, { res, mode => distilled.json_body<GetOrchestrationPayloadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn purge_orchestration(req: PurgeOrchestrationRequest) -> ()
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DurabletaskData.PurgeOrchestration", method: "DurabletaskData/PurgeOrchestration", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations/{instanceId}")), ("azure.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_orchestration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +249,7 @@ pub fn query_orchestrations(req: QueryOrchestrationsRequest) -> QueryOrchestrati
     headers.push(("x-taskhub", req.task_hub.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DurabletaskData.QueryOrchestrations", method: "DurabletaskData/QueryOrchestrations", system: "azure-api", attributes: [("url.template", .Str("/v1/taskhubs/orchestrations/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-taskhub", distilled.to_value(req.task_hub))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_orchestrations_match(f) }, { res, mode => distilled.json_body<QueryOrchestrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

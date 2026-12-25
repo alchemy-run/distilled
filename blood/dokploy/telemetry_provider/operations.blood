@@ -33,6 +33,7 @@ pub fn create_telemetry_provider(req: CreateTelemetryProviderRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateTelemetryProvider", method: "TelemetryProvider/CreateTelemetryProvider", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey", "apiSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_telemetry_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_telemetry_provider(req: DeleteTelemetryProviderRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteTelemetryProvider", method: "TelemetryProvider/DeleteTelemetryProvider", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_telemetry_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn deploy_telemetry_provider_on_server(req: DeployTelemetryProviderOnServerR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployTelemetryProviderOnServer", method: "TelemetryProvider/DeployTelemetryProviderOnServer", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.deployOnServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_telemetry_provider_on_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn get_telemetry_provider(req: GetTelemetryProviderRequest) -> std.json.Valu
     distilled.push_query(mut target, "telemetryProviderId", req.telemetry_provider_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetTelemetryProvider", method: "TelemetryProvider/GetTelemetryProvider", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("telemetryProviderId", distilled.to_value(req.telemetry_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn get_telemetry_provider_available_types(req: GetTelemetryProviderAvailable
     let target: str = "/telemetryProvider.availableTypes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetTelemetryProviderAvailableTypes", method: "TelemetryProvider/GetTelemetryProviderAvailableTypes", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.availableTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_provider_available_types_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +172,7 @@ pub fn get_telemetry_provider_server_status(req: GetTelemetryProviderServerStatu
     let target: str = "/telemetryProvider.serverStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetTelemetryProviderServerStatus", method: "TelemetryProvider/GetTelemetryProviderServerStatus", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.serverStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_provider_server_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +198,7 @@ pub fn list_telemetry_providers(req: ListTelemetryProvidersRequest) -> std.json.
     let target: str = "/telemetryProvider.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListTelemetryProviders", method: "TelemetryProvider/ListTelemetryProviders", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +229,7 @@ pub fn remove_telemetry_provider_on_server(req: RemoveTelemetryProviderOnServerR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveTelemetryProviderOnServer", method: "TelemetryProvider/RemoveTelemetryProviderOnServer", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.removeOnServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_telemetry_provider_on_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn test_telemetry_provider_connection(req: TestTelemetryProviderConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestTelemetryProviderConnection", method: "TelemetryProvider/TestTelemetryProviderConnection", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey", "apiSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => test_telemetry_provider_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +297,7 @@ pub fn test_telemetry_provider_connection_by_id(req: TestTelemetryProviderConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestTelemetryProviderConnectionById", method: "TelemetryProvider/TestTelemetryProviderConnectionById", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.testConnectionById"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_telemetry_provider_connection_by_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +335,7 @@ pub fn update_telemetry_provider(req: UpdateTelemetryProviderRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateTelemetryProvider", method: "TelemetryProvider/UpdateTelemetryProvider", system: "dokploy-api", attributes: [("url.template", .Str("/telemetryProvider.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey", "apiSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_telemetry_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

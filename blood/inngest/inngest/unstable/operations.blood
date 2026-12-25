@@ -33,6 +33,7 @@ pub fn archive_v2_function(req: ArchiveV2FunctionRequest) -> V2ArchiveFunctionRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Inngest.ArchiveV2Function", method: "Inngest/ArchiveV2Function", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/archive")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_v2_function_match(f) }, { res, mode => distilled.json_body<V2ArchiveFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn cancel_v2_build(req: CancelV2BuildRequest) -> V2BuildResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.CancelV2Build", method: "Inngest/CancelV2Build", system: "inngest-api", attributes: [("url.template", .Str("/builds/{buildId}/cancel")), ("inngest.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("buildId", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2BuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn cancel_v2_run(req: CancelV2RunRequest) -> V2CancelRunResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.CancelV2Run", method: "Inngest/CancelV2Run", system: "inngest-api", attributes: [("url.template", .Str("/runs/{runId}/cancel")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2CancelRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn commit_v2_build(req: CommitV2BuildRequest) -> V2BuildResponse
     target.push("/commit")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.CommitV2Build", method: "Inngest/CommitV2Build", system: "inngest-api", attributes: [("url.template", .Str("/builds/{name}/{buildId}/commit")), ("inngest.name", .Str(req.name.clone())), ("inngest.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("buildId", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2BuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn create_v2_build(req: CreateV2BuildRequest) -> V2CreateBuildResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateV2Build", method: "Inngest/CreateV2Build", system: "inngest-api", attributes: [("url.template", .Str("/builds/{name}")), ("inngest.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2CreateBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn create_v2_cancellation(req: CreateV2CancellationRequest) -> V2CreateCance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateV2Cancellation", method: "Inngest/CreateV2Cancellation", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/cancellations")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_v2_cancellation_match(f) }, { res, mode => distilled.json_body<V2CreateCancellationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +208,7 @@ pub fn create_v2_replay(req: CreateV2ReplayRequest) -> V2CreateReplayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateV2Replay", method: "Inngest/CreateV2Replay", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/replays")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_v2_replay_match(f) }, { res, mode => distilled.json_body<V2CreateReplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +238,7 @@ pub fn create_v2_sandbox(req: CreateV2SandboxRequest) -> V2CreateSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateV2Sandbox", method: "Inngest/CreateV2Sandbox", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2CreateSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -253,6 +261,7 @@ pub fn create_v2_sandbox_snapshot(req: CreateV2SandboxSnapshotRequest) -> V2Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateV2SandboxSnapshot", method: "Inngest/CreateV2SandboxSnapshot", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/snapshots")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2CreateSandboxSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -273,6 +282,7 @@ pub fn create_v2_score(req: CreateV2ScoreRequest) -> V2CreateScoreResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateV2Score", method: "Inngest/CreateV2Score", system: "inngest-api", attributes: [("url.template", .Str("/runs/{runId}/scores")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2CreateScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -294,6 +304,7 @@ pub fn delete_v2_app(req: DeleteV2AppRequest) -> V2DeleteAppResponse
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Inngest.DeleteV2App", method: "Inngest/DeleteV2App", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -309,6 +320,7 @@ pub fn delete_v2_sandbox_snapshot(req: DeleteV2SandboxSnapshotRequest) -> std.js
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Inngest.DeleteV2SandboxSnapshot", method: "Inngest/DeleteV2SandboxSnapshot", system: "inngest-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}")), ("inngest.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -334,6 +346,7 @@ pub fn exec_v2_sandbox(req: ExecV2SandboxRequest) -> V2ExecSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.ExecV2Sandbox", method: "Inngest/ExecV2Sandbox", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/exec")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ExecSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -358,6 +371,7 @@ pub fn get_v2_app(req: GetV2AppRequest) -> V2GetAppResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Inngest.GetV2App", method: "Inngest/GetV2App", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_v2_app_match(f) }, { res, mode => distilled.json_body<V2GetAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +403,7 @@ pub fn get_v2_apps(req: GetV2AppsRequest) -> V2GetAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Inngest.GetV2Apps", method: "Inngest/GetV2Apps", system: "inngest-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("archived", distilled.told(req.archived)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -408,6 +423,7 @@ pub fn get_v2_app_sync(req: GetV2AppSyncRequest) -> V2GetAppSyncResponse
     distilled.push_label(mut target, "syncId", req.sync_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2AppSync", method: "Inngest/GetV2AppSync", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/syncs/{syncId}")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.sync_id", .Str(req.sync_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("syncId", distilled.to_value(req.sync_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetAppSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -423,6 +439,7 @@ pub fn get_v2_build(req: GetV2BuildRequest) -> V2BuildResponse
     distilled.push_label(mut target, "buildId", req.build_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2Build", method: "Inngest/GetV2Build", system: "inngest-api", attributes: [("url.template", .Str("/builds/{buildId}")), ("inngest.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("buildId", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2BuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -444,6 +461,7 @@ pub fn get_v2_event(req: GetV2EventRequest) -> V2GetEventResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2Event", method: "Inngest/GetV2Event", system: "inngest-api", attributes: [("url.template", .Str("/events/{eventId}")), ("inngest.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventId", distilled.to_value(req.event_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -469,6 +487,7 @@ pub fn get_v2_event_runs(req: GetV2EventRunsRequest) -> V2GetEventRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2EventRuns", method: "Inngest/GetV2EventRuns", system: "inngest-api", attributes: [("url.template", .Str("/events/{eventId}/runs")), ("inngest.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventId", distilled.to_value(req.event_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetEventRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -498,6 +517,7 @@ pub fn get_v2_experiment(req: GetV2ExperimentRequest) -> V2GetExperimentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2Experiment", method: "Inngest/GetV2Experiment", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/experiments/{experimentId}")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone())), ("inngest.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("experimentId", distilled.to_value(req.experiment_id)), ("variant", distilled.told(req.variant)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -524,6 +544,7 @@ pub fn get_v2_function(req: GetV2FunctionRequest) -> V2GetFunctionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Inngest.GetV2Function", method: "Inngest/GetV2Function", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_v2_function_match(f) }, { res, mode => distilled.json_body<V2GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +566,7 @@ pub fn get_v2_function_run(req: GetV2FunctionRunRequest) -> V2GetFunctionRunResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2FunctionRun", method: "Inngest/GetV2FunctionRun", system: "inngest-api", attributes: [("url.template", .Str("/runs/{runId}")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetFunctionRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -571,6 +593,7 @@ pub fn get_v2_functions(req: GetV2FunctionsRequest) -> V2GetFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Inngest.GetV2Functions", method: "Inngest/GetV2Functions", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -590,6 +613,7 @@ pub fn get_v2_function_trace(req: GetV2FunctionTraceRequest) -> V2GetFunctionTra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2FunctionTrace", method: "Inngest/GetV2FunctionTrace", system: "inngest-api", attributes: [("url.template", .Str("/runs/{runId}/trace")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetFunctionTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -611,6 +635,7 @@ pub fn get_v2_object_inbox(req: GetV2ObjectInboxRequest) -> V2GetObjectInboxResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2ObjectInbox", method: "Inngest/GetV2ObjectInbox", system: "inngest-api", attributes: [("url.template", .Str("/execution/runs/{runId}/object/inboxes/{inbox}")), ("inngest.run_id", .Str(req.run_id.clone())), ("inngest.inbox", .Str(req.inbox.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id)), ("inbox", distilled.to_value(req.inbox)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetObjectInboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -640,6 +665,7 @@ pub fn get_v2_object_state(req: GetV2ObjectStateRequest) -> V2GetObjectStateResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2ObjectState", method: "Inngest/GetV2ObjectState", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/object")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("key", distilled.to_value(req.key)), ("version", distilled.told(req.version)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetObjectStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -655,6 +681,7 @@ pub fn get_v2_sandbox(req: GetV2SandboxRequest) -> V2GetSandboxResponse
     distilled.push_label(mut target, "sandboxId", req.sandbox_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2Sandbox", method: "Inngest/GetV2Sandbox", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -672,6 +699,7 @@ pub fn get_v2_sandbox_process(req: GetV2SandboxProcessRequest) -> V2GetSandboxPr
     distilled.push_label(mut target, "processId", req.process_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2SandboxProcess", method: "Inngest/GetV2SandboxProcess", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes/{processId}")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone())), ("inngest.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetSandboxProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -693,6 +721,7 @@ pub fn get_v2_sandbox_process_output(req: GetV2SandboxProcessOutputRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2SandboxProcessOutput", method: "Inngest/GetV2SandboxProcessOutput", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes/{processId}/output")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone())), ("inngest.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id)), ("tailBytes", distilled.told(req.tail_bytes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetSandboxProcessOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -708,6 +737,7 @@ pub fn get_v2_sandbox_snapshot(req: GetV2SandboxSnapshotRequest) -> V2GetSandbox
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetV2SandboxSnapshot", method: "Inngest/GetV2SandboxSnapshot", system: "inngest-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}")), ("inngest.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2GetSandboxSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -732,6 +762,7 @@ pub fn list_v2_app_syncs(req: ListV2AppSyncsRequest) -> V2ListAppSyncsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2AppSyncs", method: "Inngest/ListV2AppSyncs", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/syncs")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListAppSyncsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -746,6 +777,7 @@ pub fn list_v2_builds(req: ListV2BuildsRequest) -> V2ListBuildsResponse
     let target: str = "/builds"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Builds", method: "Inngest/ListV2Builds", system: "inngest-api", attributes: [("url.template", .Str("/builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListBuildsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -760,6 +792,7 @@ pub fn list_v2_deploys(req: ListV2DeploysRequest) -> V2ListDeploysResponse
     let target: str = "/deploys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Deploys", method: "Inngest/ListV2Deploys", system: "inngest-api", attributes: [("url.template", .Str("/deploys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListDeploysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -796,6 +829,7 @@ pub fn list_v2_events(req: ListV2EventsRequest) -> V2ListEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Events", method: "Inngest/ListV2Events", system: "inngest-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until)), ("name", distilled.told(req.name)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -829,6 +863,7 @@ pub fn list_v2_experiments(req: ListV2ExperimentsRequest) -> V2ListExperimentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Experiments", method: "Inngest/ListV2Experiments", system: "inngest-api", attributes: [("url.template", .Str("/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("appId", distilled.told(req.app_id)), ("functionId", distilled.told(req.function_id)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListExperimentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -860,6 +895,7 @@ pub fn list_v2_experiments2(req: ListV2Experiments2Request) -> V2ListExperiments
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Experiments2", method: "Inngest/ListV2Experiments2", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/experiments")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListExperimentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -908,6 +944,7 @@ pub fn list_v2_function_runs(req: ListV2FunctionRunsRequest) -> V2ListFunctionRu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2FunctionRuns", method: "Inngest/ListV2FunctionRuns", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/runs")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until)), ("timeField", distilled.told(req.time_field)), ("status", distilled.told(req.status)), ("isDeferred", distilled.told(req.is_deferred)), ("order", distilled.told(req.order)), ("query", distilled.told(req.query)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListFunctionRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -935,6 +972,7 @@ pub fn list_v2_insights_event_schemas(req: ListV2InsightsEventSchemasRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2InsightsEventSchemas", method: "Inngest/ListV2InsightsEventSchemas", system: "inngest-api", attributes: [("url.template", .Str("/insights/events/schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_v2_insights_event_schemas_match(f) }, { res, mode => distilled.json_body<V2ListInsightsEventSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +997,7 @@ pub fn list_v2_insights_tables(req: ListV2InsightsTablesRequest) -> V2ListInsigh
     let target: str = "/insights/tables"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2InsightsTables", method: "Inngest/ListV2InsightsTables", system: "inngest-api", attributes: [("url.template", .Str("/insights/tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_v2_insights_tables_match(f) }, { res, mode => distilled.json_body<V2ListInsightsTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1052,7 @@ pub fn list_v2_runs(req: ListV2RunsRequest) -> V2ListRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Runs", method: "Inngest/ListV2Runs", system: "inngest-api", attributes: [("url.template", .Str("/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until)), ("timeField", distilled.told(req.time_field)), ("status", distilled.told(req.status)), ("appId", distilled.told(req.app_id)), ("functionId", distilled.told(req.function_id)), ("isDeferred", distilled.told(req.is_deferred)), ("order", distilled.told(req.order)), ("query", distilled.told(req.query)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1033,6 +1073,7 @@ pub fn list_v2_sandboxes(req: ListV2SandboxesRequest) -> V2ListSandboxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Sandboxes", method: "Inngest/ListV2Sandboxes", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListSandboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1055,6 +1096,7 @@ pub fn list_v2_sandbox_processes(req: ListV2SandboxProcessesRequest) -> V2ListSa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2SandboxProcesses", method: "Inngest/ListV2SandboxProcesses", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListSandboxProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1078,6 +1120,7 @@ pub fn list_v2_sandbox_snapshots(req: ListV2SandboxSnapshotsRequest) -> V2ListSa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2SandboxSnapshots", method: "Inngest/ListV2SandboxSnapshots", system: "inngest-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListSandboxSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1101,6 +1144,7 @@ pub fn list_v2_session_keys(req: ListV2SessionKeysRequest) -> V2ListSessionKeysR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2SessionKeys", method: "Inngest/ListV2SessionKeys", system: "inngest-api", attributes: [("url.template", .Str("/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListSessionKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1131,6 +1175,7 @@ pub fn list_v2_session_runs(req: ListV2SessionRunsRequest) -> V2ListSessionRunsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2SessionRuns", method: "Inngest/ListV2SessionRuns", system: "inngest-api", attributes: [("url.template", .Str("/sessions/{sessionKey}/{sessionId}/runs")), ("inngest.session_key", .Str(req.session_key.clone())), ("inngest.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionKey", distilled.to_value(req.session_key)), ("sessionId", distilled.to_value(req.session_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListSessionRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1161,6 +1206,7 @@ pub fn list_v2_sessions(req: ListV2SessionsRequest) -> V2ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListV2Sessions", method: "Inngest/ListV2Sessions", system: "inngest-api", attributes: [("url.template", .Str("/sessions/{sessionKey}")), ("inngest.session_key", .Str(req.session_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionKey", distilled.to_value(req.session_key)), ("search", distilled.told(req.search)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1186,6 +1232,7 @@ pub fn pause_v2_function(req: PauseV2FunctionRequest) -> V2PauseFunctionResponse
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.PauseV2Function", method: "Inngest/PauseV2Function", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/pause")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2PauseFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1217,6 +1264,7 @@ pub fn pause_v2_functions(req: PauseV2FunctionsRequest) -> V2PauseFunctionsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.PauseV2Functions", method: "Inngest/PauseV2Functions", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/pause")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2PauseFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1233,6 +1281,7 @@ pub fn pause_v2_sandbox(req: PauseV2SandboxRequest) -> V2PauseSandboxResponse
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.PauseV2Sandbox", method: "Inngest/PauseV2Sandbox", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/pause")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2PauseSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1252,6 +1301,7 @@ pub fn read_v2_sandbox_file(req: ReadV2SandboxFileRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Inngest.ReadV2SandboxFile", method: "Inngest/ReadV2SandboxFile", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1278,6 +1328,7 @@ pub fn resume_v2_function(req: ResumeV2FunctionRequest) -> V2ResumeFunctionRespo
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.ResumeV2Function", method: "Inngest/ResumeV2Function", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/resume")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ResumeFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1310,6 +1361,7 @@ pub fn resume_v2_functions(req: ResumeV2FunctionsRequest) -> V2ResumeFunctionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.ResumeV2Functions", method: "Inngest/ResumeV2Functions", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/resume")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ResumeFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1326,6 +1378,7 @@ pub fn resume_v2_sandbox(req: ResumeV2SandboxRequest) -> V2ResumeSandboxResponse
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.ResumeV2Sandbox", method: "Inngest/ResumeV2Sandbox", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/resume")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2ResumeSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1351,6 +1404,7 @@ pub fn signal_v2_sandbox_process(req: SignalV2SandboxProcessRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.SignalV2SandboxProcess", method: "Inngest/SignalV2SandboxProcess", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes/{processId}/signals")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone())), ("inngest.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1375,6 +1429,7 @@ pub fn start_v2_sandbox_process(req: StartV2SandboxProcessRequest) -> V2StartSan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.StartV2SandboxProcess", method: "Inngest/StartV2SandboxProcess", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2StartSandboxProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1413,6 +1468,7 @@ pub fn sync_v2_app(req: SyncV2AppRequest) -> V2SyncAppResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Inngest.SyncV2App", method: "Inngest/SyncV2App", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/syncs")), ("inngest.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_v2_app_match(f) }, { res, mode => distilled.json_body<V2SyncAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1508,7 @@ pub fn unarchive_v2_function(req: UnarchiveV2FunctionRequest) -> V2UnarchiveFunc
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Inngest.UnarchiveV2Function", method: "Inngest/UnarchiveV2Function", system: "inngest-api", attributes: [("url.template", .Str("/apps/{appId}/functions/{functionId}/unarchive")), ("inngest.app_id", .Str(req.app_id.clone())), ("inngest.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("functionId", distilled.to_value(req.function_id)), ("X-Inngest-Env", distilled.told(req.x_inngest_env))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_v2_function_match(f) }, { res, mode => distilled.json_body<V2UnarchiveFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1530,7 @@ pub fn v2_cancel_deploy(req: V2CancelDeployRequest) -> V2DeployResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.V2CancelDeploy", method: "Inngest/V2CancelDeploy", system: "inngest-api", attributes: [("url.template", .Str("/deploys/{deployId}/cancel")), ("inngest.deploy_id", .Str(req.deploy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployId", distilled.to_value(req.deploy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2DeployResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1491,6 +1549,7 @@ pub fn v2_commit_deploy(req: V2CommitDeployRequest) -> V2DeployResponse
     target.push("/commit")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.V2CommitDeploy", method: "Inngest/V2CommitDeploy", system: "inngest-api", attributes: [("url.template", .Str("/deploys/{name}/{deployId}/commit")), ("inngest.name", .Str(req.name.clone())), ("inngest.deploy_id", .Str(req.deploy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("deployId", distilled.to_value(req.deploy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2DeployResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1530,6 +1589,7 @@ pub fn v2_create_deploy(req: V2CreateDeployRequest) -> V2CreateDeployResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.V2CreateDeploy", method: "Inngest/V2CreateDeploy", system: "inngest-api", attributes: [("url.template", .Str("/deploys/{name}")), ("inngest.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2CreateDeployResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1545,6 +1605,7 @@ pub fn v2_destroy_sandbox(req: V2DestroySandboxRequest) -> V2DestroySandboxRespo
     distilled.push_label(mut target, "sandboxId", req.sandbox_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Inngest.V2DestroySandbox", method: "Inngest/V2DestroySandbox", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2DestroySandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1560,6 +1621,7 @@ pub fn v2_get_deploy(req: V2GetDeployRequest) -> V2DeployResponse
     distilled.push_label(mut target, "deployId", req.deploy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.V2GetDeploy", method: "Inngest/V2GetDeploy", system: "inngest-api", attributes: [("url.template", .Str("/deploys/{deployId}")), ("inngest.deploy_id", .Str(req.deploy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployId", distilled.to_value(req.deploy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2DeployResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1588,6 +1650,7 @@ pub fn v2_query_insights(req: V2QueryInsightsRequest) -> V2QueryInsightsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.V2QueryInsights", method: "Inngest/V2QueryInsights", system: "inngest-api", attributes: [("url.template", .Str("/insights/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => v2_query_insights_match(f) }, { res, mode => distilled.json_body<V2QueryInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1679,7 @@ pub fn v2_rerun(req: V2RerunRequest) -> V2RerunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.V2Rerun", method: "Inngest/V2Rerun", system: "inngest-api", attributes: [("url.template", .Str("/runs/{runId}/rerun")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2RerunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1635,6 +1699,7 @@ pub fn v2_stream_sandbox_logs(req: V2StreamSandboxLogsRequest) -> V2StreamSandbo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.V2StreamSandboxLogs", method: "Inngest/V2StreamSandboxLogs", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/logs")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("follow", distilled.told(req.follow))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2StreamSandboxLogsResponse2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1656,6 +1721,7 @@ pub fn v2_stream_sandbox_process_output(req: V2StreamSandboxProcessOutputRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.V2StreamSandboxProcessOutput", method: "Inngest/V2StreamSandboxProcessOutput", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes/{processId}/output/stream")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone())), ("inngest.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id)), ("tailBytes", distilled.told(req.tail_bytes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2StreamSandboxProcessOutputResponse2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1686,6 +1752,7 @@ pub fn v2_write_sandbox_file(req: V2WriteSandboxFileRequest) -> V2WriteSandboxFi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.V2WriteSandboxFile", method: "Inngest/V2WriteSandboxFile", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.told(req.path)), ("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2WriteSandboxFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -1707,6 +1774,7 @@ pub fn wait_v2_sandbox_process(req: WaitV2SandboxProcessRequest) -> V2WaitSandbo
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Inngest.WaitV2SandboxProcess", method: "Inngest/WaitV2SandboxProcess", system: "inngest-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes/{processId}/wait")), ("inngest.sandbox_id", .Str(req.sandbox_id.clone())), ("inngest.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<V2WaitSandboxProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)

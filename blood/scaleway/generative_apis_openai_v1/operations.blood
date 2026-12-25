@@ -20,6 +20,7 @@ pub fn cancel_batch(req: CancelBatchRequest) -> Batch
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.CancelBatch", method: "GenerativeApisOpenaiV1/CancelBatch", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/batches/{batch_id}/cancel")), ("scaleway.project_id", .Str(req.project_id.clone())), ("scaleway.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_id", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn create_audio_transcription(req: CreateAudioTranscriptionRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateAudioTranscription", method: "GenerativeApisOpenaiV1/CreateAudioTranscription", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/audio/transcriptions")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateAudioTranscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_batch(req: CreateBatchRequest) -> Batch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateBatch", method: "GenerativeApisOpenaiV1/CreateBatch", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/batches")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn create_chat_completion(req: CreateChatCompletionRequest) -> CreateChatCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateChatCompletion", method: "GenerativeApisOpenaiV1/CreateChatCompletion", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/chat/completions")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateChatCompletionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn create_embedding(req: CreateEmbeddingRequest) -> CreateEmbeddingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateEmbedding", method: "GenerativeApisOpenaiV1/CreateEmbedding", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/embeddings")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateEmbeddingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn create_rerank(req: CreateRerankRequest) -> CreateRerankResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateRerank", method: "GenerativeApisOpenaiV1/CreateRerank", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/rerank")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateRerankResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -206,6 +212,7 @@ pub fn create_response(req: CreateResponseRequest) -> CreateResponseResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateResponse", method: "GenerativeApisOpenaiV1/CreateResponse", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/responses")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateResponseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -226,6 +233,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> Batch
     distilled.push_label(mut target, "batch_id", req.batch_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteBatch", method: "GenerativeApisOpenaiV1/DeleteBatch", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/batches/{batch_id}")), ("scaleway.project_id", .Str(req.project_id.clone())), ("scaleway.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_id", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn get_batch(req: GetBatchRequest) -> Batch
     distilled.push_label(mut target, "batch_id", req.batch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetBatch", method: "GenerativeApisOpenaiV1/GetBatch", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/batches/{batch_id}")), ("scaleway.project_id", .Str(req.project_id.clone())), ("scaleway.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("batch_id", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn list_batch(req: ListBatchRequest) -> ListBatchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListBatch", method: "GenerativeApisOpenaiV1/ListBatch", system: "scaleway-api", attributes: [("url.template", .Str("/{project_id}/v1/batches")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -281,6 +291,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     let target: str = "/v1/models"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListModels", method: "GenerativeApisOpenaiV1/ListModels", system: "scaleway-api", attributes: [("url.template", .Str("/v1/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

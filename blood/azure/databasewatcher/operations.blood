@@ -29,6 +29,7 @@ pub fn alert_rule_resources_create_or_update(req: AlertRuleResourcesCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databasewatcher.AlertRuleResourcesCreateOrUpdate", method: "Databasewatcher/AlertRuleResourcesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/alertRuleResources/{alertRuleResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.alert_rule_resource_name", .Str(req.alert_rule_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("alertRuleResourceName", distilled.to_value(req.alert_rule_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRuleResourcesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn create_shared_private_link_resource(req: CreateSharedPrivateLinkResourceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databasewatcher.CreateSharedPrivateLinkResource", method: "Databasewatcher/CreateSharedPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_shared_private_link_resource_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_alert_rule_resource(req: DeleteAlertRuleResourceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databasewatcher.DeleteAlertRuleResource", method: "Databasewatcher/DeleteAlertRuleResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/alertRuleResources/{alertRuleResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.alert_rule_resource_name", .Str(req.alert_rule_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("alertRuleResourceName", distilled.to_value(req.alert_rule_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn delete_shared_private_link_resource(req: DeleteSharedPrivateLinkResourceR
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databasewatcher.DeleteSharedPrivateLinkResource", method: "Databasewatcher/DeleteSharedPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_shared_private_link_resource_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn delete_target(req: DeleteTargetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databasewatcher.DeleteTarget", method: "Databasewatcher/DeleteTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/targets/{targetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("targetName", distilled.to_value(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn delete_watcher(req: DeleteWatcherRequest) -> DeleteWatcherResponse
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databasewatcher.DeleteWatcher", method: "Databasewatcher/DeleteWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_watcher_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn get_alert_rule_resource(req: GetAlertRuleResourceRequest) -> GetAlertRule
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasewatcher.GetAlertRuleResource", method: "Databasewatcher/GetAlertRuleResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/alertRuleResources/{alertRuleResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.alert_rule_resource_name", .Str(req.alert_rule_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("alertRuleResourceName", distilled.to_value(req.alert_rule_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertRuleResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn get_health_validation(req: GetHealthValidationRequest) -> GetHealthValida
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasewatcher.GetHealthValidation", method: "Databasewatcher/GetHealthValidation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/healthValidations/{healthValidationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.health_validation_name", .Str(req.health_validation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("healthValidationName", distilled.to_value(req.health_validation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHealthValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -230,6 +238,7 @@ pub fn get_shared_private_link_resource(req: GetSharedPrivateLinkResourceRequest
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasewatcher.GetSharedPrivateLinkResource", method: "Databasewatcher/GetSharedPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSharedPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -252,6 +261,7 @@ pub fn get_target(req: GetTargetRequest) -> GetTargetResponse
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasewatcher.GetTarget", method: "Databasewatcher/GetTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/targets/{targetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("targetName", distilled.to_value(req.target_name))], [], ["akvTargetPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +282,7 @@ pub fn get_watcher(req: GetWatcherRequest) -> GetWatcherResponse
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasewatcher.GetWatcher", method: "Databasewatcher/GetWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWatcherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -294,6 +305,7 @@ pub fn list_alert_rule_resource_by_parent(req: ListAlertRuleResourceByParentRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01-preview")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListAlertRuleResourceByParent", method: "Databasewatcher/ListAlertRuleResourceByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/alertRuleResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRuleResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -350,6 +362,7 @@ pub fn list_health_validation_by_parent(req: ListHealthValidationByParentRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01-preview")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListHealthValidationByParent", method: "Databasewatcher/ListHealthValidationByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/healthValidations")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HealthValidationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -400,6 +413,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-01-02")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListOperations", method: "Databasewatcher/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DatabaseWatcher/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -456,6 +470,7 @@ pub fn list_shared_private_link_resource_by_watcher(req: ListSharedPrivateLinkRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01-preview")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListSharedPrivateLinkResourceByWatcher", method: "Databasewatcher/ListSharedPrivateLinkResourceByWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/sharedPrivateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SharedPrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +527,7 @@ pub fn list_target_by_watcher(req: ListTargetByWatcherRequest) -> TargetListResu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01-preview")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListTargetByWatcher", method: "Databasewatcher/ListTargetByWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/targets")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("nextLink", distilled.told(req.next_link))], [], ["akvTargetPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TargetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -566,6 +582,7 @@ pub fn list_watcher_by_resource_group(req: ListWatcherByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01-preview")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListWatcherByResourceGroup", method: "Databasewatcher/ListWatcherByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WatcherListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -618,6 +635,7 @@ pub fn list_watcher_by_subscription(req: ListWatcherBySubscriptionRequest) -> Wa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01-preview")? }
     let op = described(distilled.Operation { name: "Databasewatcher.ListWatcherBySubscription", method: "Databasewatcher/ListWatcherBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DatabaseWatcher/watchers")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WatcherListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -683,6 +701,7 @@ pub fn start_health_validation_validation(req: StartHealthValidationValidationRe
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databasewatcher.StartHealthValidationValidation", method: "Databasewatcher/StartHealthValidationValidation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/healthValidations/{healthValidationName}/startValidation")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.health_validation_name", .Str(req.health_validation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("healthValidationName", distilled.to_value(req.health_validation_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_health_validation_validation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -713,6 +732,7 @@ pub fn start_watcher(req: StartWatcherRequest) -> StartWatcherResponse
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databasewatcher.StartWatcher", method: "Databasewatcher/StartWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_watcher_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -743,6 +763,7 @@ pub fn stop_watcher(req: StopWatcherRequest) -> StopWatcherResponse
     distilled.push_query(mut target, "api-version", "2024-10-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databasewatcher.StopWatcher", method: "Databasewatcher/StopWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_watcher_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -771,6 +792,7 @@ pub fn targets_create_or_update(req: TargetsCreateOrUpdateRequest) -> TargetsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databasewatcher.TargetsCreateOrUpdate", method: "Databasewatcher/TargetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}/targets/{targetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name)), ("targetName", distilled.to_value(req.target_name))], ["akvTargetPassword"], ["akvTargetPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TargetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -807,6 +829,7 @@ pub fn update_watcher(req: UpdateWatcherRequest) -> UpdateWatcherResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Databasewatcher.UpdateWatcher", method: "Databasewatcher/UpdateWatcher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_watcher_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -843,6 +866,7 @@ pub fn watchers_create_or_update(req: WatchersCreateOrUpdateRequest) -> Watchers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databasewatcher.WatchersCreateOrUpdate", method: "Databasewatcher/WatchersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DatabaseWatcher/watchers/{watcherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DatabaseWatcher")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.watcher_name", .Str(req.watcher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("watcherName", distilled.to_value(req.watcher_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => watchers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

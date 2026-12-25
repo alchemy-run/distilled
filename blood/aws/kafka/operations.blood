@@ -43,6 +43,7 @@ pub fn batch_associate_scram_secret(req: BatchAssociateScramSecretRequest) -> Ba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.BatchAssociateScramSecret", method: "Kafka/BatchAssociateScramSecret", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/scram-secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_scram_secret_match(f) }, { res, mode => distilled.json_body<BatchAssociateScramSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn batch_disassociate_scram_secret(req: BatchDisassociateScramSecretRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.BatchDisassociateScramSecret", method: "Kafka/BatchDisassociateScramSecret", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/scram-secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_scram_secret_match(f) }, { res, mode => distilled.json_body<BatchDisassociateScramSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_assessment(req: CreateAssessmentRequest) -> CreateAssessmentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateAssessment", method: "Kafka/CreateAssessment", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/assessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_assessment_match(f) }, { res, mode => distilled.json_body<CreateAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateChannel", method: "Kafka/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +272,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateCluster", method: "Kafka/CreateCluster", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +324,7 @@ pub fn create_cluster_v2(req: CreateClusterV2Request) -> CreateClusterV2Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateClusterV2", method: "Kafka/CreateClusterV2", system: "aws-api", attributes: [("url.template", .Str("/api/v2/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_v2_match(f) }, { res, mode => distilled.json_body<CreateClusterV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +376,7 @@ pub fn create_configuration(req: CreateConfigurationRequest) -> CreateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateConfiguration", method: "Kafka/CreateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_match(f) }, { res, mode => distilled.json_body<CreateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +433,7 @@ pub fn create_replicator(req: CreateReplicatorRequest) -> CreateReplicatorRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateReplicator", method: "Kafka/CreateReplicator", system: "aws-api", attributes: [("url.template", .Str("/replication/v1/replicators"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_replicator_match(f) }, { res, mode => distilled.json_body<CreateReplicatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +497,7 @@ pub fn create_topic(req: CreateTopicRequest) -> CreateTopicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateTopic", method: "Kafka/CreateTopic", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_topic_match(f) }, { res, mode => distilled.json_body<CreateTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +559,7 @@ pub fn create_vpc_connection(req: CreateVpcConnectionRequest) -> CreateVpcConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.CreateVpcConnection", method: "Kafka/CreateVpcConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/vpc-connection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_connection_match(f) }, { res, mode => distilled.json_body<CreateVpcConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +607,7 @@ pub fn delete_assessment(req: DeleteAssessmentRequest) -> DeleteAssessmentRespon
     distilled.push_label(mut target, "AssessmentArn", req.assessment_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteAssessment", method: "Kafka/DeleteAssessment", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssessmentArn", distilled.to_value(req.assessment_arn)), ("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assessment_match(f) }, { res, mode => distilled.json_body<DeleteAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +655,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> DeleteChannelResponse
     distilled.push_label(mut target, "ChannelArn", req.channel_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteChannel", method: "Kafka/DeleteChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { res, mode => distilled.json_body<DeleteChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +696,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteCluster", method: "Kafka/DeleteCluster", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("currentVersion", distilled.told(req.current_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +733,7 @@ pub fn delete_cluster_policy(req: DeleteClusterPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteClusterPolicy", method: "Kafka/DeleteClusterPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +768,7 @@ pub fn delete_configuration(req: DeleteConfigurationRequest) -> DeleteConfigurat
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteConfiguration", method: "Kafka/DeleteConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +812,7 @@ pub fn delete_replicator(req: DeleteReplicatorRequest) -> DeleteReplicatorRespon
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteReplicator", method: "Kafka/DeleteReplicator", system: "aws-api", attributes: [("url.template", .Str("/replication/v1/replicators/{ReplicatorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("currentVersion", distilled.told(req.current_version)), ("ReplicatorArn", distilled.to_value(req.replicator_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replicator_match(f) }, { res, mode => distilled.json_body<DeleteReplicatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +859,7 @@ pub fn delete_topic(req: DeleteTopicRequest) -> DeleteTopicResponse
     distilled.push_label(mut target, "TopicName", req.topic_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteTopic", method: "Kafka/DeleteTopic", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topics/{TopicName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("TopicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_topic_match(f) }, { res, mode => distilled.json_body<DeleteTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +903,7 @@ pub fn delete_vpc_connection(req: DeleteVpcConnectionRequest) -> DeleteVpcConnec
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DeleteVpcConnection", method: "Kafka/DeleteVpcConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/vpc-connection/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_connection_match(f) }, { res, mode => distilled.json_body<DeleteVpcConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +946,7 @@ pub fn describe_assessment(req: DescribeAssessmentRequest) -> DescribeAssessment
     distilled.push_label(mut target, "AssessmentArn", req.assessment_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeAssessment", method: "Kafka/DescribeAssessment", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssessmentArn", distilled.to_value(req.assessment_arn)), ("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_assessment_match(f) }, { res, mode => distilled.json_body<DescribeAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +992,7 @@ pub fn describe_channel(req: DescribeChannelRequest) -> DescribeChannelResponse
     distilled.push_label(mut target, "ChannelArn", req.channel_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeChannel", method: "Kafka/DescribeChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_match(f) }, { res, mode => distilled.json_body<DescribeChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1033,7 @@ pub fn describe_cluster(req: DescribeClusterRequest) -> DescribeClusterResponse
     distilled.push_label(mut target, "ClusterArn", req.cluster_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeCluster", method: "Kafka/DescribeCluster", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_match(f) }, { res, mode => distilled.json_body<DescribeClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1071,7 @@ pub fn describe_cluster_operation(req: DescribeClusterOperationRequest) -> Descr
     distilled.push_label(mut target, "ClusterOperationArn", req.cluster_operation_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeClusterOperation", method: "Kafka/DescribeClusterOperation", system: "aws-api", attributes: [("url.template", .Str("/v1/operations/{ClusterOperationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterOperationArn", distilled.to_value(req.cluster_operation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_operation_match(f) }, { res, mode => distilled.json_body<DescribeClusterOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1113,7 @@ pub fn describe_cluster_operation_v2(req: DescribeClusterOperationV2Request) -> 
     distilled.push_label(mut target, "ClusterOperationArn", req.cluster_operation_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeClusterOperationV2", method: "Kafka/DescribeClusterOperationV2", system: "aws-api", attributes: [("url.template", .Str("/api/v2/operations/{ClusterOperationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterOperationArn", distilled.to_value(req.cluster_operation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_operation_v2_match(f) }, { res, mode => distilled.json_body<DescribeClusterOperationV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1154,7 @@ pub fn describe_cluster_v2(req: DescribeClusterV2Request) -> DescribeClusterV2Re
     distilled.push_label(mut target, "ClusterArn", req.cluster_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeClusterV2", method: "Kafka/DescribeClusterV2", system: "aws-api", attributes: [("url.template", .Str("/api/v2/clusters/{ClusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_v2_match(f) }, { res, mode => distilled.json_body<DescribeClusterV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1194,7 @@ pub fn describe_configuration(req: DescribeConfigurationRequest) -> DescribeConf
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeConfiguration", method: "Kafka/DescribeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1237,7 @@ pub fn describe_configuration_revision(req: DescribeConfigurationRevisionRequest
     distilled.push_label(mut target, "Revision", "${req.revision}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeConfigurationRevision", method: "Kafka/DescribeConfigurationRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{Arn}/revisions/{Revision}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn)), ("Revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_revision_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1254,6 +1280,7 @@ pub fn describe_replicator(req: DescribeReplicatorRequest) -> DescribeReplicator
     distilled.push_label(mut target, "ReplicatorArn", req.replicator_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeReplicator", method: "Kafka/DescribeReplicator", system: "aws-api", attributes: [("url.template", .Str("/replication/v1/replicators/{ReplicatorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReplicatorArn", distilled.to_value(req.replicator_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replicator_match(f) }, { res, mode => distilled.json_body<DescribeReplicatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1323,7 @@ pub fn describe_topic(req: DescribeTopicRequest) -> DescribeTopicResponse
     distilled.push_label(mut target, "TopicName", req.topic_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeTopic", method: "Kafka/DescribeTopic", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topics/{TopicName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("TopicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_topic_match(f) }, { res, mode => distilled.json_body<DescribeTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1371,7 @@ pub fn describe_topic_partitions(req: DescribeTopicPartitionsRequest) -> Describ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeTopicPartitions", method: "Kafka/DescribeTopicPartitions", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topics/{TopicName}/partitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("TopicName", distilled.to_value(req.topic_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_topic_partitions_match(f) }, { res, mode => distilled.json_body<DescribeTopicPartitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1449,7 @@ pub fn describe_topic_reassignment(req: DescribeTopicReassignmentRequest) -> Des
     distilled.push_label(mut target, "TopicReassignmentOperationArn", req.topic_reassignment_operation_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeTopicReassignment", method: "Kafka/DescribeTopicReassignment", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topic-reassignments/{TopicReassignmentOperationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("TopicReassignmentOperationArn", distilled.to_value(req.topic_reassignment_operation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_topic_reassignment_match(f) }, { res, mode => distilled.json_body<DescribeTopicReassignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1491,7 @@ pub fn describe_vpc_connection(req: DescribeVpcConnectionRequest) -> DescribeVpc
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.DescribeVpcConnection", method: "Kafka/DescribeVpcConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/vpc-connection/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_connection_match(f) }, { res, mode => distilled.json_body<DescribeVpcConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1537,7 @@ pub fn get_bootstrap_brokers(req: GetBootstrapBrokersRequest) -> GetBootstrapBro
     target.push("/bootstrap-brokers")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.GetBootstrapBrokers", method: "Kafka/GetBootstrapBrokers", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/bootstrap-brokers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bootstrap_brokers_match(f) }, { res, mode => distilled.json_body<GetBootstrapBrokersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1543,6 +1575,7 @@ pub fn get_cluster_policy(req: GetClusterPolicyRequest) -> GetClusterPolicyRespo
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.GetClusterPolicy", method: "Kafka/GetClusterPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_policy_match(f) }, { res, mode => distilled.json_body<GetClusterPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1618,7 @@ pub fn get_compatible_kafka_versions(req: GetCompatibleKafkaVersionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.GetCompatibleKafkaVersions", method: "Kafka/GetCompatibleKafkaVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/compatible-kafka-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.told(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compatible_kafka_versions_match(f) }, { res, mode => distilled.json_body<GetCompatibleKafkaVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1645,6 +1679,7 @@ pub fn list_assessment_findings(req: ListAssessmentFindingsRequest) -> ListAsses
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListAssessmentFindings", method: "Kafka/ListAssessmentFindings", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}/findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssessmentArn", distilled.to_value(req.assessment_arn)), ("category", distilled.told(req.category)), ("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("severity", distilled.told(req.severity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assessment_findings_match(f) }, { res, mode => distilled.json_body<ListAssessmentFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1769,7 @@ pub fn list_assessments(req: ListAssessmentsRequest) -> ListAssessmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListAssessments", method: "Kafka/ListAssessments", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/assessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentType", distilled.told(req.assessment_type)), ("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assessments_match(f) }, { res, mode => distilled.json_body<ListAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1857,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListChannels", method: "Kafka/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("topicNameFilter", distilled.told(req.topic_name_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1867,6 +1904,7 @@ pub fn list_client_vpc_connections(req: ListClientVpcConnectionsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListClientVpcConnections", method: "Kafka/ListClientVpcConnections", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/client-vpc-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_client_vpc_connections_match(f) }, { res, mode => distilled.json_body<ListClientVpcConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1982,7 @@ pub fn list_cluster_operations(req: ListClusterOperationsRequest) -> ListCluster
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListClusterOperations", method: "Kafka/ListClusterOperations", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cluster_operations_match(f) }, { res, mode => distilled.json_body<ListClusterOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2065,7 @@ pub fn list_cluster_operations_v2(req: ListClusterOperationsV2Request) -> ListCl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListClusterOperationsV2", method: "Kafka/ListClusterOperationsV2", system: "aws-api", attributes: [("url.template", .Str("/api/v2/clusters/{ClusterArn}/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cluster_operations_v2_match(f) }, { res, mode => distilled.json_body<ListClusterOperationsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2105,6 +2145,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListClusters", method: "Kafka/ListClusters", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterNameFilter", distilled.told(req.cluster_name_filter)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2184,6 +2225,7 @@ pub fn list_clusters_v2(req: ListClustersV2Request) -> ListClustersV2Response
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListClustersV2", method: "Kafka/ListClustersV2", system: "aws-api", attributes: [("url.template", .Str("/api/v2/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterNameFilter", distilled.told(req.cluster_name_filter)), ("clusterTypeFilter", distilled.told(req.cluster_type_filter)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_v2_match(f) }, { res, mode => distilled.json_body<ListClustersV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2263,6 +2305,7 @@ pub fn list_configuration_revisions(req: ListConfigurationRevisionsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListConfigurationRevisions", method: "Kafka/ListConfigurationRevisions", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{Arn}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_revisions_match(f) }, { res, mode => distilled.json_body<ListConfigurationRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2383,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> ListConfigurations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListConfigurations", method: "Kafka/ListConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configurations_match(f) }, { res, mode => distilled.json_body<ListConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2414,6 +2458,7 @@ pub fn list_kafka_versions(req: ListKafkaVersionsRequest) -> ListKafkaVersionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListKafkaVersions", method: "Kafka/ListKafkaVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/kafka-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kafka_versions_match(f) }, { res, mode => distilled.json_body<ListKafkaVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2489,6 +2534,7 @@ pub fn list_nodes(req: ListNodesRequest) -> ListNodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListNodes", method: "Kafka/ListNodes", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2571,6 +2617,7 @@ pub fn list_replicators(req: ListReplicatorsRequest) -> ListReplicatorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListReplicators", method: "Kafka/ListReplicators", system: "aws-api", attributes: [("url.template", .Str("/replication/v1/replicators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("replicatorNameFilter", distilled.told(req.replicator_name_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_replicators_match(f) }, { res, mode => distilled.json_body<ListReplicatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2702,7 @@ pub fn list_scram_secrets(req: ListScramSecretsRequest) -> ListScramSecretsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListScramSecrets", method: "Kafka/ListScramSecrets", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/scram-secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scram_secrets_match(f) }, { res, mode => distilled.json_body<ListScramSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2724,6 +2772,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListTagsForResource", method: "Kafka/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2773,6 +2822,7 @@ pub fn list_topic_reassignments(req: ListTopicReassignmentsRequest) -> ListTopic
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListTopicReassignments", method: "Kafka/ListTopicReassignments", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topic-reassignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("statusFilter", distilled.told(req.status_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topic_reassignments_match(f) }, { res, mode => distilled.json_body<ListTopicReassignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2859,6 +2909,7 @@ pub fn list_topics(req: ListTopicsRequest) -> ListTopicsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListTopics", method: "Kafka/ListTopics", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("topicNameFilter", distilled.told(req.topic_name_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topics_match(f) }, { res, mode => distilled.json_body<ListTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2937,6 +2988,7 @@ pub fn list_vpc_connections(req: ListVpcConnectionsRequest) -> ListVpcConnection
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.ListVpcConnections", method: "Kafka/ListVpcConnections", system: "aws-api", attributes: [("url.template", .Str("/v1/vpc-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_connections_match(f) }, { res, mode => distilled.json_body<ListVpcConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3013,6 +3065,7 @@ pub fn put_cluster_policy(req: PutClusterPolicyRequest) -> PutClusterPolicyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.PutClusterPolicy", method: "Kafka/PutClusterPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_cluster_policy_match(f) }, { res, mode => distilled.json_body<PutClusterPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3059,6 +3112,7 @@ pub fn reboot_broker(req: RebootBrokerRequest) -> RebootBrokerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.RebootBroker", method: "Kafka/RebootBroker", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/reboot-broker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_broker_match(f) }, { res, mode => distilled.json_body<RebootBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3105,6 +3159,7 @@ pub fn reject_client_vpc_connection(req: RejectClientVpcConnectionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.RejectClientVpcConnection", method: "Kafka/RejectClientVpcConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/client-vpc-connection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_client_vpc_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3158,6 +3213,7 @@ pub fn start_topic_reassignment(req: StartTopicReassignmentRequest) -> StartTopi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.StartTopicReassignment", method: "Kafka/StartTopicReassignment", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topic-reassignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_topic_reassignment_match(f) }, { res, mode => distilled.json_body<StartTopicReassignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3205,6 +3261,7 @@ pub fn stop_topic_reassignment(req: StopTopicReassignmentRequest) -> StopTopicRe
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.StopTopicReassignment", method: "Kafka/StopTopicReassignment", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topic-reassignments/{TopicReassignmentOperationArn}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("TopicReassignmentOperationArn", distilled.to_value(req.topic_reassignment_operation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_topic_reassignment_match(f) }, { res, mode => distilled.json_body<StopTopicReassignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3246,6 +3303,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.TagResource", method: "Kafka/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3278,6 +3336,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UntagResource", method: "Kafka/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3321,6 +3380,7 @@ pub fn update_broker_count(req: UpdateBrokerCountRequest) -> UpdateBrokerCountRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateBrokerCount", method: "Kafka/UpdateBrokerCount", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/nodes/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_broker_count_match(f) }, { res, mode => distilled.json_body<UpdateBrokerCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3366,6 +3426,7 @@ pub fn update_broker_storage(req: UpdateBrokerStorageRequest) -> UpdateBrokerSto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateBrokerStorage", method: "Kafka/UpdateBrokerStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/nodes/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_broker_storage_match(f) }, { res, mode => distilled.json_body<UpdateBrokerStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3416,6 +3477,7 @@ pub fn update_broker_type(req: UpdateBrokerTypeRequest) -> UpdateBrokerTypeRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateBrokerType", method: "Kafka/UpdateBrokerType", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/nodes/type"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_broker_type_match(f) }, { res, mode => distilled.json_body<UpdateBrokerTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3469,6 +3531,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateChannel", method: "Kafka/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3518,6 +3581,7 @@ pub fn update_cluster_configuration(req: UpdateClusterConfigurationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateClusterConfiguration", method: "Kafka/UpdateClusterConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_configuration_match(f) }, { res, mode => distilled.json_body<UpdateClusterConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3569,6 +3633,7 @@ pub fn update_cluster_kafka_version(req: UpdateClusterKafkaVersionRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateClusterKafkaVersion", method: "Kafka/UpdateClusterKafkaVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_kafka_version_match(f) }, { res, mode => distilled.json_body<UpdateClusterKafkaVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3682,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> UpdateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateConfiguration", method: "Kafka/UpdateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3666,6 +3732,7 @@ pub fn update_connectivity(req: UpdateConnectivityRequest) -> UpdateConnectivity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateConnectivity", method: "Kafka/UpdateConnectivity", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/connectivity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connectivity_match(f) }, { res, mode => distilled.json_body<UpdateConnectivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3716,6 +3783,7 @@ pub fn update_monitoring(req: UpdateMonitoringRequest) -> UpdateMonitoringRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateMonitoring", method: "Kafka/UpdateMonitoring", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/monitoring"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitoring_match(f) }, { res, mode => distilled.json_body<UpdateMonitoringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3766,6 +3834,7 @@ pub fn update_rebalancing(req: UpdateRebalancingRequest) -> UpdateRebalancingRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateRebalancing", method: "Kafka/UpdateRebalancing", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/rebalancing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rebalancing_match(f) }, { res, mode => distilled.json_body<UpdateRebalancingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3823,6 +3892,7 @@ pub fn update_replication_info(req: UpdateReplicationInfoRequest) -> UpdateRepli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateReplicationInfo", method: "Kafka/UpdateReplicationInfo", system: "aws-api", attributes: [("url.template", .Str("/replication/v1/replicators/{ReplicatorArn}/replication-info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReplicatorArn", distilled.to_value(req.replicator_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_replication_info_match(f) }, { res, mode => distilled.json_body<UpdateReplicationInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3876,6 +3946,7 @@ pub fn update_security(req: UpdateSecurityRequest) -> UpdateSecurityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateSecurity", method: "Kafka/UpdateSecurity", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/security"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_match(f) }, { res, mode => distilled.json_body<UpdateSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3929,6 +4000,7 @@ pub fn update_storage(req: UpdateStorageRequest) -> UpdateStorageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateStorage", method: "Kafka/UpdateStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_storage_match(f) }, { res, mode => distilled.json_body<UpdateStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3986,6 +4058,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> UpdateTopicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kafka.UpdateTopic", method: "Kafka/UpdateTopic", system: "aws-api", attributes: [("url.template", .Str("/v1/clusters/{ClusterArn}/topics/{TopicName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ClusterArn", distilled.to_value(req.cluster_arn)), ("TopicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_topic_match(f) }, { res, mode => distilled.json_body<UpdateTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

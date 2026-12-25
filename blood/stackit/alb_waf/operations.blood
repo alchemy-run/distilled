@@ -33,6 +33,7 @@ pub fn create_custom_rule_group(req: CreateCustomRuleGroupRequest) -> GetCustomR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateCustomRuleGroup", method: "AlbWaf/CreateCustomRuleGroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/custom-rule-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_rule_group_match(f) }, { res, mode => distilled.json_body<GetCustomRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_managed_rule_set(req: CreateManagedRuleSetRequest) -> GetManagedRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateManagedRuleSet", method: "AlbWaf/CreateManagedRuleSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/managed-rule-sets")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_rule_set_match(f) }, { res, mode => distilled.json_body<GetManagedRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn create_waf(req: CreateWAFRequest) -> GetWAFResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateWAF", method: "AlbWaf/CreateWAF", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/wafs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_waf_match(f) }, { res, mode => distilled.json_body<GetWAFResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn delete_custom_rule_group(req: DeleteCustomRuleGroupRequest) -> std.json.V
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCustomRuleGroup", method: "AlbWaf/DeleteCustomRuleGroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/custom-rule-groups/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_rule_group_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn delete_managed_rule_set(req: DeleteManagedRuleSetRequest) -> std.json.Val
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteManagedRuleSet", method: "AlbWaf/DeleteManagedRuleSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/managed-rule-sets/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_rule_set_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +209,7 @@ pub fn delete_waf(req: DeleteWAFRequest) -> std.json.Value
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteWAF", method: "AlbWaf/DeleteWAF", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/wafs/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_waf_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +241,7 @@ pub fn get_custom_rule_group(req: GetCustomRuleGroupRequest) -> GetCustomRuleGro
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCustomRuleGroup", method: "AlbWaf/GetCustomRuleGroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/custom-rule-groups/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_rule_group_match(f) }, { res, mode => distilled.json_body<GetCustomRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +274,7 @@ pub fn get_managed_rule_set(req: GetManagedRuleSetRequest) -> GetManagedRuleSetR
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetManagedRuleSet", method: "AlbWaf/GetManagedRuleSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/managed-rule-sets/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_rule_set_match(f) }, { res, mode => distilled.json_body<GetManagedRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +305,7 @@ pub fn get_quota(req: GetQuotaRequest) -> GetQuotaResponse
     target.push("/quotas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetQuota", method: "AlbWaf/GetQuota", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/quotas")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quota_match(f) }, { res, mode => distilled.json_body<GetQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +336,7 @@ pub fn get_waf(req: GetWAFRequest) -> GetWAFResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetWAF", method: "AlbWaf/GetWAF", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/wafs/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_waf_match(f) }, { res, mode => distilled.json_body<GetWAFResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +372,7 @@ pub fn list_custom_rule_group(req: ListCustomRuleGroupRequest) -> ListCustomRule
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCustomRuleGroup", method: "AlbWaf/ListCustomRuleGroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/custom-rule-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("pageSize", distilled.told(req.page_size)), ("pageId", distilled.told(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_rule_group_match(f) }, { res, mode => distilled.json_body<ListCustomRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +408,7 @@ pub fn list_managed_rule_sets(req: ListManagedRuleSetsRequest) -> ListManagedRul
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListManagedRuleSets", method: "AlbWaf/ListManagedRuleSets", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/managed-rule-sets")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("pageSize", distilled.told(req.page_size)), ("pageId", distilled.told(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_rule_sets_match(f) }, { res, mode => distilled.json_body<ListManagedRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +444,7 @@ pub fn list_waf(req: ListWAFRequest) -> ListWAFResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListWAF", method: "AlbWaf/ListWAF", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/wafs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("pageSize", distilled.told(req.page_size)), ("pageId", distilled.told(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waf_match(f) }, { res, mode => distilled.json_body<ListWAFResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +482,7 @@ pub fn patch_managed_rule_set(req: PatchManagedRuleSetRequest) -> GetManagedRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchManagedRuleSet", method: "AlbWaf/PatchManagedRuleSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/managed-rule-sets/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_managed_rule_set_match(f) }, { res, mode => distilled.json_body<GetManagedRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +521,7 @@ pub fn update_custom_rule_group(req: UpdateCustomRuleGroupRequest) -> GetCustomR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateCustomRuleGroup", method: "AlbWaf/UpdateCustomRuleGroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/custom-rule-groups/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_rule_group_match(f) }, { res, mode => distilled.json_body<GetCustomRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +561,7 @@ pub fn update_waf(req: UpdateWAFRequest) -> GetWAFResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateWAF", method: "AlbWaf/UpdateWAF", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/wafs/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_waf_match(f) }, { res, mode => distilled.json_body<GetWAFResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

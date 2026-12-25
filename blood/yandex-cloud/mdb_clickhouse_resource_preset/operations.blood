@@ -17,6 +17,7 @@ pub fn get_resource_preset(req: GetResourcePresetRequest) -> GetResourcePresetRe
     distilled.push_label(mut target, "resourcePresetId", req.resource_preset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetResourcePreset", method: "ResourcePresetService/GetResourcePreset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/resourcePresets/{resourcePresetId}")), ("yandex_cloud.resource_preset_id", .Str(req.resource_preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourcePresetId", distilled.to_value(req.resource_preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetResourcePresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn list_resource_presets(req: ListResourcePresetsRequest) -> ListResourcePre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListResourcePresets", method: "ResourcePresetService/ListResourcePresets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/resourcePresets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListResourcePresetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

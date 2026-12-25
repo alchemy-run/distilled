@@ -32,6 +32,7 @@ pub fn create_group_approval_rule(req: CreateGroupApprovalRuleRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupApprovalRule", method: "GitLabApprovalRules/CreateGroupApprovalRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/approval_rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn create_project_approval_rule(req: CreateProjectApprovalRuleRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectApprovalRule", method: "GitLabApprovalRules/CreateProjectApprovalRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/approval_rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +113,7 @@ pub fn create_project_approval_settings_rule(req: CreateProjectApprovalSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectApprovalSettingsRule", method: "GitLabApprovalRules/CreateProjectApprovalSettingsRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/approval_settings/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectApprovalSettingRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -130,6 +133,7 @@ pub fn delete_project_approval_rule(req: DeleteProjectApprovalRuleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/approval_rules/{approval_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectApprovalRule", method: "GitLabApprovalRules/DeleteProjectApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn delete_project_approval_settings_rule(req: DeleteProjectApprovalSettingsR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/approval_settings/rules/{approval_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectApprovalSettingsRule", method: "GitLabApprovalRules/DeleteProjectApprovalSettingsRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -175,6 +180,7 @@ priv fn get_group_approval_rules_linked(req: GetGroupApprovalRulesRequest) -> (V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupApprovalRules", method: "GitLabApprovalRules/GetGroupApprovalRules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/approval_rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_approval_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -238,6 +244,7 @@ pub fn get_project_approval_rule(req: GetProjectApprovalRuleRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/approval_rules/{approval_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectApprovalRule", method: "GitLabApprovalRules/GetProjectApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -264,6 +271,7 @@ priv fn get_project_approval_rules_linked(req: GetProjectApprovalRulesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectApprovalRules", method: "GitLabApprovalRules/GetProjectApprovalRules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/approval_rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_approval_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -328,6 +336,7 @@ pub fn get_project_approval_settings(req: GetProjectApprovalSettingsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectApprovalSettings", method: "GitLabApprovalRules/GetProjectApprovalSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/approval_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("target_branch", distilled.told(req.target_branch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectApprovalSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -362,6 +371,7 @@ pub fn put_group_approval_rule(req: PutGroupApprovalRuleRequest) -> APIEntitiesG
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/approval_rules/{approval_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupApprovalRule", method: "GitLabApprovalRules/PutGroupApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -406,6 +416,7 @@ pub fn put_project_approval_rule(req: PutProjectApprovalRuleRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/approval_rules/{approval_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectApprovalRule", method: "GitLabApprovalRules/PutProjectApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -445,6 +456,7 @@ pub fn put_project_approval_settings_rule(req: PutProjectApprovalSettingsRuleReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/approval_settings/rules/{approval_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectApprovalSettingsRule", method: "GitLabApprovalRules/PutProjectApprovalSettingsRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectApprovalSettingRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn create_group_service_account(req: CreateGroupServiceAccountRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupServiceAccount", method: "GitLabServiceAccounts/CreateGroupServiceAccount", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/service_accounts")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_project_service_account(req: CreateProjectServiceAccountRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectServiceAccount", method: "GitLabServiceAccounts/CreateProjectServiceAccount", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/service_accounts")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> APIEntitiesSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateServiceAccount", method: "GitLabServiceAccounts/CreateServiceAccount", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/service_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn delete_group_service_account(req: DeleteGroupServiceAccountRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/service_accounts/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupServiceAccount", method: "GitLabServiceAccounts/DeleteGroupServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("hard_delete", distilled.told(req.hard_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn delete_project_service_account(req: DeleteProjectServiceAccountRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/service_accounts/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectServiceAccount", method: "GitLabServiceAccounts/DeleteProjectServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("hard_delete", distilled.told(req.hard_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn get_group_service_account(req: GetGroupServiceAccountRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/service_accounts/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupServiceAccount", method: "GitLabServiceAccounts/GetGroupServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -172,6 +178,7 @@ priv fn get_group_service_accounts_linked(req: GetGroupServiceAccountsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupServiceAccounts", method: "GitLabServiceAccounts/GetGroupServiceAccounts", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/service_accounts")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_service_accounts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -234,6 +241,7 @@ pub fn get_project_service_account(req: GetProjectServiceAccountRequest) -> APIE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/service_accounts/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectServiceAccount", method: "GitLabServiceAccounts/GetProjectServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -266,6 +274,7 @@ priv fn get_project_service_accounts_linked(req: GetProjectServiceAccountsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectServiceAccounts", method: "GitLabServiceAccounts/GetProjectServiceAccounts", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/service_accounts")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_service_accounts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -338,6 +347,7 @@ priv fn get_service_accounts_linked(req: GetServiceAccountsRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetServiceAccounts", method: "GitLabServiceAccounts/GetServiceAccounts", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/service_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_service_accounts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -410,6 +420,7 @@ pub fn update_group_service_account(req: UpdateGroupServiceAccountRequest) -> AP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/service_accounts/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupServiceAccount", method: "GitLabServiceAccounts/UpdateGroupServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -437,6 +448,7 @@ pub fn update_project_service_account(req: UpdateProjectServiceAccountRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/service_accounts/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectServiceAccount", method: "GitLabServiceAccounts/UpdateProjectServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -464,6 +476,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> APIEntitiesSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/service_accounts/{user_id}"))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateServiceAccount", method: "GitLabServiceAccounts/UpdateServiceAccount", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

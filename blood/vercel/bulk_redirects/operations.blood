@@ -38,6 +38,7 @@ pub fn delete_redirects(req: DeleteRedirectsRequest) -> DeleteRedirectsResponseB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DeleteRedirects", method: "BulkRedirects/DeleteRedirects", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redirects_match(f) }, { res, mode => distilled.json_body<DeleteRedirectsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn edit_redirect(req: EditRedirectRequest) -> EditRedirectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.EditRedirect", method: "BulkRedirects/EditRedirect", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_redirect_match(f) }, { res, mode => distilled.json_body<EditRedirectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn get_redirects(req: GetRedirectsRequest) -> GetRedirectsResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRedirects", method: "BulkRedirects/GetRedirects", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("versionId", distilled.told(req.version_id)), ("q", distilled.told(req.q)), ("diff", distilled.told(req.diff)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_redirects_match(f) }, { res, mode => distilled.json_body<GetRedirectsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn get_versions(req: GetVersionsRequest) -> GetVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetVersions", method: "BulkRedirects/GetVersions", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_versions_match(f) }, { res, mode => distilled.json_body<GetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn restore_redirects(req: RestoreRedirectsRequest) -> RestoreRedirectsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RestoreRedirects", method: "BulkRedirects/RestoreRedirects", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_redirects_match(f) }, { res, mode => distilled.json_body<RestoreRedirectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +257,7 @@ pub fn stage_redirects(req: StageRedirectsRequest) -> StageRedirectsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.StageRedirects", method: "BulkRedirects/StageRedirects", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stage_redirects_match(f) }, { res, mode => distilled.json_body<StageRedirectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +300,7 @@ pub fn update_version(req: UpdateVersionRequest) -> UpdateVersionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateVersion", method: "BulkRedirects/UpdateVersion", system: "vercel-api", attributes: [("url.template", .Str("/v1/bulk-redirects/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_version_match(f) }, { res, mode => distilled.json_body<UpdateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

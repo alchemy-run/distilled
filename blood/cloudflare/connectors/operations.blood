@@ -30,6 +30,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConnector", method: "Connectors/CreateConnector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["license_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> DeleteConnectorResponse
     distilled.push_label(mut target, "connector_id", req.connector_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteConnector", method: "Connectors/DeleteConnector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors/{connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connector_id", distilled.to_value(req.connector_id))], [], ["license_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn edit_connector(req: EditConnectorRequest) -> EditConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditConnector", method: "Connectors/EditConnector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors/{connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connector_id", distilled.to_value(req.connector_id))], [], ["license_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     distilled.push_label(mut target, "connector_id", req.connector_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConnector", method: "Connectors/GetConnector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors/{connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connector_id", distilled.to_value(req.connector_id))], [], ["license_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> Option<Vec<CustomerConnect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListConnectors", method: "Connectors/ListConnectors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("device_type", distilled.told(req.device_type))], [], ["license_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomerConnector>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateConnector", method: "Connectors/UpdateConnector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/connectors/{connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connector_id", distilled.to_value(req.connector_id))], [], ["license_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

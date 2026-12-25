@@ -41,6 +41,7 @@ pub fn create_organizations_locations_customers(req: CreateOrganizationsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.CreateOrganizationsLocationsCustomers", method: "cloudcontrolspartner/CreateOrganizationsLocationsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+parent}/customers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("customerId", distilled.told(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn delete_organizations_locations_customers(req: DeleteOrganizationsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.DeleteOrganizationsLocationsCustomers", method: "cloudcontrolspartner/DeleteOrganizationsLocationsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_customers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn get_ekm_connections_organizations_locations_customers_workloads(req: GetE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.GetEkmConnectionsOrganizationsLocationsCustomersWorkloads", method: "cloudcontrolspartner/GetEkmConnectionsOrganizationsLocationsCustomersWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ekm_connections_organizations_locations_customers_workloads_match(f) }, { res, mode => distilled.json_body<EkmConnections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn get_organizations_locations_customers(req: GetOrganizationsLocationsCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.GetOrganizationsLocationsCustomers", method: "cloudcontrolspartner/GetOrganizationsLocationsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +163,7 @@ pub fn get_organizations_locations_customers_workloads(req: GetOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.GetOrganizationsLocationsCustomersWorkloads", method: "cloudcontrolspartner/GetOrganizationsLocationsCustomersWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_customers_workloads_match(f) }, { res, mode => distilled.json_body<Workload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +192,7 @@ pub fn get_organizations_locations_customers_workloads_violations(req: GetOrgani
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.GetOrganizationsLocationsCustomersWorkloadsViolations", method: "cloudcontrolspartner/GetOrganizationsLocationsCustomersWorkloadsViolations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_customers_workloads_violations_match(f) }, { res, mode => distilled.json_body<Violation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +221,7 @@ pub fn get_partner_organizations_locations(req: GetPartnerOrganizationsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.GetPartnerOrganizationsLocations", method: "cloudcontrolspartner/GetPartnerOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_organizations_locations_match(f) }, { res, mode => distilled.json_body<Partner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +250,7 @@ pub fn get_partner_permissions_organizations_locations_customers_workloads(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.GetPartnerPermissionsOrganizationsLocationsCustomersWorkloads", method: "cloudcontrolspartner/GetPartnerPermissionsOrganizationsLocationsCustomersWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_permissions_organizations_locations_customers_workloads_match(f) }, { res, mode => distilled.json_body<PartnerPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +292,7 @@ pub fn list_organizations_locations_customers(req: ListOrganizationsLocationsCus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.ListOrganizationsLocationsCustomers", method: "cloudcontrolspartner/ListOrganizationsLocationsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+parent}/customers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_customers_match(f) }, { res, mode => distilled.json_body<ListCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +350,7 @@ pub fn list_organizations_locations_customers_workloads(req: ListOrganizationsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.ListOrganizationsLocationsCustomersWorkloads", method: "cloudcontrolspartner/ListOrganizationsLocationsCustomersWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+parent}/workloads")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_customers_workloads_match(f) }, { res, mode => distilled.json_body<ListWorkloadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +409,7 @@ pub fn list_organizations_locations_customers_workloads_access_approval_requests
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.ListOrganizationsLocationsCustomersWorkloadsAccessApprovalRequests", method: "cloudcontrolspartner/ListOrganizationsLocationsCustomersWorkloadsAccessApprovalRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+parent}/accessApprovalRequests")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_customers_workloads_access_approval_requests_match(f) }, { res, mode => distilled.json_body<ListAccessApprovalRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +476,7 @@ pub fn list_organizations_locations_customers_workloads_violations(req: ListOrga
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.ListOrganizationsLocationsCustomersWorkloadsViolations", method: "cloudcontrolspartner/ListOrganizationsLocationsCustomersWorkloadsViolations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+parent}/violations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("interval.endTime", distilled.told(req.interval_end_time)), ("filter", distilled.told(req.filter)), ("interval.startTime", distilled.told(req.interval_start_time)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_customers_workloads_violations_match(f) }, { res, mode => distilled.json_body<ListViolationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +535,7 @@ pub fn patch_organizations_locations_customers(req: PatchOrganizationsLocationsC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudcontrolspartner.PatchOrganizationsLocationsCustomers", method: "cloudcontrolspartner/PatchOrganizationsLocationsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudcontrolspartner")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

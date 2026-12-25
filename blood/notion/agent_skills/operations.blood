@@ -16,6 +16,7 @@ pub fn get_plugin_directory(req: GetPluginDirectoryRequest) -> GetPluginDirector
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetPluginDirectory", method: "AgentSkills/GetPluginDirectory", system: "notion-api", attributes: [("url.template", .Str("/v1/ai/plugins/{id}")), ("notion.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetPluginDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_skill_directory(req: GetSkillDirectoryRequest) -> GetSkillDirectoryRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetSkillDirectory", method: "AgentSkills/GetSkillDirectory", system: "notion-api", attributes: [("url.template", .Str("/v1/ai/skills/{id}")), ("notion.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetSkillDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -51,6 +53,7 @@ pub fn list_plugins(req: ListPluginsRequest) -> ListPluginsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListPlugins", method: "AgentSkills/ListPlugins", system: "notion-api", attributes: [("url.template", .Str("/v1/ai/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("start_cursor", distilled.told(req.start_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn upload_skill(req: UploadSkillRequest) -> UploadSkillResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Notion.UploadSkill", method: "AgentSkills/UploadSkill", system: "notion-api", attributes: [("url.template", .Str("/v1/ai/skills/{id}/upload")), ("notion.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UploadSkillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

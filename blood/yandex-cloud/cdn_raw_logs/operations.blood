@@ -22,6 +22,7 @@ pub fn activate_raw_logs(req: ActivateRawLogsRequest) -> ActivateRawLogsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateRawLogs", method: "RawLogsService/ActivateRawLogs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/rawLogs:activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateRawLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn deactivate_raw_logs(req: DeactivateRawLogsRequest) -> DeactivateRawLogsRe
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeactivateRawLogs", method: "RawLogsService/DeactivateRawLogs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/rawLogs/{resourceId}")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeactivateRawLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_raw_logs(req: GetRawLogsRequest) -> GetRawLogsResponse
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRawLogs", method: "RawLogsService/GetRawLogs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/rawLogs/{resourceId}")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRawLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -73,6 +76,7 @@ pub fn update_raw_logs(req: UpdateRawLogsRequest) -> UpdateRawLogsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRawLogs", method: "RawLogsService/UpdateRawLogs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/rawLogs/{resourceId}")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRawLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

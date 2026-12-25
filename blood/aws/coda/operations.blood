@@ -55,6 +55,7 @@ pub fn accept_delegation(req: AcceptDelegationInput) -> AcceptDelegationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.AcceptDelegation", method: "CODA/AcceptDelegation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Value"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_delegation_match(f) }, { res, mode => distilled.json_body<AcceptDelegationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn accept_delegation_renewal(req: AcceptDelegationRenewalInput) -> AcceptDel
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.AcceptDelegationRenewal", method: "CODA/AcceptDelegationRenewal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_delegation_renewal_match(f) }, { res, mode => distilled.json_body<AcceptDelegationRenewalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn associate_capability_grant(req: AssociateCapabilityGrantInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.AssociateCapabilityGrant", method: "CODA/AssociateCapabilityGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_capability_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn cancel_delegation(req: CancelDelegationInput) -> CancelDelegationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.CancelDelegation", method: "CODA/CancelDelegation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["TargetName"], []) }
     match move distilled.execute(op, to, call, { f => cancel_delegation_match(f) }, { res, mode => distilled.json_body<CancelDelegationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +244,7 @@ pub fn create_access_group(req: CreateAccessGroupInput) -> CreateAccessGroupOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.CreateAccessGroup", method: "CODA/CreateAccessGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_group_match(f) }, { res, mode => distilled.json_body<CreateAccessGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +297,7 @@ pub fn create_capability(req: CreateCapabilityInput) -> CreateCapabilityOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.CreateCapability", method: "CODA/CreateCapability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capability_match(f) }, { res, mode => distilled.json_body<CreateCapabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +356,7 @@ pub fn create_delegation(req: CreateDelegationInput) -> CreateDelegationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.CreateDelegation", method: "CODA/CreateDelegation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TargetName", "Value"], ["TargetName"], []) }
     match move distilled.execute(op, to, call, { f => create_delegation_match(f) }, { res, mode => distilled.json_body<CreateDelegationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +410,7 @@ pub fn create_delegation_renewal(req: CreateDelegationRenewalInput) -> CreateDel
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.CreateDelegationRenewal", method: "CODA/CreateDelegationRenewal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["TargetName"], []) }
     match move distilled.execute(op, to, call, { f => create_delegation_renewal_match(f) }, { res, mode => distilled.json_body<CreateDelegationRenewalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +458,7 @@ pub fn create_package(req: CreatePackageInput) -> CreatePackageOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.CreatePackage", method: "CODA/CreatePackage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_package_match(f) }, { res, mode => distilled.json_body<CreatePackageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +506,7 @@ pub fn delete_access_group(req: DeleteAccessGroupInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.DeleteAccessGroup", method: "CODA/DeleteAccessGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +553,7 @@ pub fn delete_capability(req: DeleteCapabilityInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.DeleteCapability", method: "CODA/DeleteCapability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_capability_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +599,7 @@ pub fn delete_package(req: DeletePackageInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.DeletePackage", method: "CODA/DeletePackage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +646,7 @@ pub fn disassociate_capability_grant(req: DisassociateCapabilityGrantInput) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.DisassociateCapabilityGrant", method: "CODA/DisassociateCapabilityGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_capability_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +687,7 @@ pub fn get_access_group(req: GetAccessGroupInput) -> GetAccessGroupOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetAccessGroup", method: "CODA/GetAccessGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_group_match(f) }, { res, mode => distilled.json_body<GetAccessGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn get_access_group_policy(req: GetAccessGroupPolicyInput) -> GetAccessGroup
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetAccessGroupPolicy", method: "CODA/GetAccessGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_group_policy_match(f) }, { res, mode => distilled.json_body<GetAccessGroupPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +767,7 @@ pub fn get_capability(req: GetCapabilityInput) -> GetCapabilityOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetCapability", method: "CODA/GetCapability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capability_match(f) }, { res, mode => distilled.json_body<GetCapabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +807,7 @@ pub fn get_capability_grant(req: GetCapabilityGrantInput) -> GetCapabilityGrantO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetCapabilityGrant", method: "CODA/GetCapabilityGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_capability_grant_match(f) }, { res, mode => distilled.json_body<GetCapabilityGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +848,7 @@ pub fn get_delegation(req: GetDelegationInput) -> GetDelegationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetDelegation", method: "CODA/GetDelegation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["TargetName", "Value"], []) }
     match move distilled.execute(op, to, call, { f => get_delegation_match(f) }, { res, mode => distilled.json_body<GetDelegationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +888,7 @@ pub fn get_linked_account(req: GetLinkedAccountInput) -> GetLinkedAccountOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetLinkedAccount", method: "CODA/GetLinkedAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_linked_account_match(f) }, { res, mode => distilled.json_body<GetLinkedAccountOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +928,7 @@ pub fn get_package(req: GetPackageInput) -> GetPackageOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetPackage", method: "CODA/GetPackage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_match(f) }, { res, mode => distilled.json_body<GetPackageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +963,7 @@ pub fn get_settings(req: GetSettingsInput) -> GetSettingsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.GetSettings", method: "CODA/GetSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1005,7 @@ pub fn list_access_groups(req: ListAccessGroupsInput) -> ListAccessGroupsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListAccessGroups", method: "CODA/ListAccessGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_groups_match(f) }, { res, mode => distilled.json_body<ListAccessGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1081,7 @@ pub fn list_capabilities(req: ListCapabilitiesInput) -> ListCapabilitiesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListCapabilities", method: "CODA/ListCapabilities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capabilities_match(f) }, { res, mode => distilled.json_body<ListCapabilitiesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1161,7 @@ pub fn list_capability_grants(req: ListCapabilityGrantsInput) -> ListCapabilityG
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListCapabilityGrants", method: "CODA/ListCapabilityGrants", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capability_grants_match(f) }, { res, mode => distilled.json_body<ListCapabilityGrantsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1239,7 @@ pub fn list_delegations(req: ListDelegationsInput) -> ListDelegationsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListDelegations", method: "CODA/ListDelegations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["TargetName"], []) }
     match move distilled.execute(op, to, call, { f => list_delegations_match(f) }, { res, mode => distilled.json_body<ListDelegationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1313,7 @@ pub fn list_linked_accounts(req: ListLinkedAccountsInput) -> ListLinkedAccountsO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListLinkedAccounts", method: "CODA/ListLinkedAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_linked_accounts_match(f) }, { res, mode => distilled.json_body<ListLinkedAccountsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1387,7 @@ pub fn list_packages(req: ListPackagesInput) -> ListPackagesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListPackages", method: "CODA/ListPackages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packages_match(f) }, { res, mode => distilled.json_body<ListPackagesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1460,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.ListTagsForResource", method: "CODA/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1507,7 @@ pub fn put_access_group_policy(req: PutAccessGroupPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.PutAccessGroupPolicy", method: "CODA/PutAccessGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_access_group_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1526,6 +1555,7 @@ pub fn reject_delegation(req: RejectDelegationInput) -> RejectDelegationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.RejectDelegation", method: "CODA/RejectDelegation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_delegation_match(f) }, { res, mode => distilled.json_body<RejectDelegationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1572,6 +1602,7 @@ pub fn reject_delegation_renewal(req: RejectDelegationRenewalInput) -> RejectDel
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.RejectDelegationRenewal", method: "CODA/RejectDelegationRenewal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_delegation_renewal_match(f) }, { res, mode => distilled.json_body<RejectDelegationRenewalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1649,7 @@ pub fn revoke_delegation(req: RevokeDelegationInput) -> RevokeDelegationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.RevokeDelegation", method: "CODA/RevokeDelegation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_delegation_match(f) }, { res, mode => distilled.json_body<RevokeDelegationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1694,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.TagResource", method: "CODA/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1739,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.UntagResource", method: "CODA/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1785,7 @@ pub fn update_access_group(req: UpdateAccessGroupInput) -> UpdateAccessGroupOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.UpdateAccessGroup", method: "CODA/UpdateAccessGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_group_match(f) }, { res, mode => distilled.json_body<UpdateAccessGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1795,6 +1830,7 @@ pub fn update_linked_account(req: UpdateLinkedAccountInput) -> UpdateLinkedAccou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.UpdateLinkedAccount", method: "CODA/UpdateLinkedAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_linked_account_match(f) }, { res, mode => distilled.json_body<UpdateLinkedAccountOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1838,6 +1874,7 @@ pub fn update_settings(req: UpdateSettingsInput) -> UpdateSettingsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CODA.UpdateSettings", method: "CODA/UpdateSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_match(f) }, { res, mode => distilled.json_body<UpdateSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

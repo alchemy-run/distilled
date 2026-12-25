@@ -33,6 +33,7 @@ pub fn activate_subscription(req: ActivateSubscriptionInput) -> ActivateSubscrip
     target.push("/activate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.ActivateSubscription", method: "ConnectHealth/ActivateSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/subscriptions/{subscriptionId}/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_subscription_match(f) }, { res, mode => distilled.json_body<ActivateSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_dataset(req: CreateDatasetInput) -> CreateDatasetOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.CreateDataset", method: "ConnectHealth/CreateDataset", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn create_domain(req: CreateDomainInput) -> CreateDomainOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.CreateDomain", method: "ConnectHealth/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn create_subscription(req: CreateSubscriptionInput) -> CreateSubscriptionOu
     target.push("/subscriptions")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.CreateSubscription", method: "ConnectHealth/CreateSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn deactivate_subscription(req: DeactivateSubscriptionInput) -> DeactivateSu
     target.push("/deactivate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.DeactivateSubscription", method: "ConnectHealth/DeactivateSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/subscriptions/{subscriptionId}/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_subscription_match(f) }, { res, mode => distilled.json_body<DeactivateSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn delete_dataset(req: DeleteDatasetInput) -> DeleteDatasetOutput
     distilled.push_label(mut target, "datasetId", req.dataset_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.DeleteDataset", method: "ConnectHealth/DeleteDataset", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/datasets/{datasetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { res, mode => distilled.json_body<DeleteDatasetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +285,7 @@ pub fn delete_domain(req: DeleteDomainInput) -> DeleteDomainOutput
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.DeleteDomain", method: "ConnectHealth/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +323,7 @@ pub fn get_dataset(req: GetDatasetInput) -> GetDatasetOutput
     distilled.push_label(mut target, "datasetId", req.dataset_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.GetDataset", method: "ConnectHealth/GetDataset", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/datasets/{datasetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_match(f) }, { res, mode => distilled.json_body<GetDatasetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +353,7 @@ pub fn get_domain(req: GetDomainInput) -> GetDomainOutput
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.GetDomain", method: "ConnectHealth/GetDomain", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +393,7 @@ pub fn get_medical_coding_job(req: GetMedicalCodingJobRequest) -> GetMedicalCodi
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.GetMedicalCodingJob", method: "ConnectHealth/GetMedicalCodingJob", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}/medical-coding-job/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("jobId", distilled.to_value(req.job_id))], [], ["dateOfBirth", "encounterDate", "encounterDurationMinutes", "encounterReason", "insurance", "sex", "status", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_medical_coding_job_match(f) }, { res, mode => distilled.json_body<GetMedicalCodingJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +437,7 @@ pub fn get_medical_scribe_listening_session(req: GetMedicalScribeListeningSessio
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.GetMedicalScribeListeningSession", method: "ConnectHealth/GetMedicalScribeListeningSession", system: "aws-api", attributes: [("url.template", .Str("/medical-scribe-stream/domain/{domainId}/subscription/{subscriptionId}/session/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("domainId", distilled.to_value(req.domain_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_medical_scribe_listening_session_match(f) }, { res, mode => distilled.json_body<GetMedicalScribeListeningSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +479,7 @@ pub fn get_patient_insights_job(req: GetPatientInsightsJobRequest) -> GetPatient
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.GetPatientInsightsJob", method: "ConnectHealth/GetPatientInsightsJob", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}/patient-insights-job/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("jobId", distilled.to_value(req.job_id))], [], ["dateOfBirth", "encounterReason", "oauthToken", "patientId", "pronouns", "userId"], []) }
     match move distilled.execute(op, to, call, { f => get_patient_insights_job_match(f) }, { res, mode => distilled.json_body<GetPatientInsightsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +517,7 @@ pub fn get_subscription(req: GetSubscriptionInput) -> GetSubscriptionOutput
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.GetSubscription", method: "ConnectHealth/GetSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/subscriptions/{subscriptionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +567,7 @@ pub fn list_datasets(req: ListDatasetsInput) -> ListDatasetsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.ListDatasets", method: "ConnectHealth/ListDatasets", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("type", distilled.told(req.r#type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +632,7 @@ pub fn list_domains(req: ListDomainsInput) -> ListDomainsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.ListDomains", method: "ConnectHealth/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListDomainsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -687,6 +702,7 @@ pub fn list_subscriptions(req: ListSubscriptionsInput) -> ListSubscriptionsOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.ListSubscriptions", method: "ConnectHealth/ListSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +758,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.ListTagsForResource", method: "ConnectHealth/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -794,6 +811,7 @@ pub fn start_medical_coding_job(req: StartMedicalCodingJobRequest) -> StartMedic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.StartMedicalCodingJob", method: "ConnectHealth/StartMedicalCodingJob", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}/medical-coding-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], ["dateOfBirth", "encounterDate", "encounterDurationMinutes", "encounterReason", "insurance", "sex", "status", "text"], [], []) }
     match move distilled.execute(op, to, call, { f => start_medical_coding_job_match(f) }, { res, mode => distilled.json_body<StartMedicalCodingJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -851,6 +869,7 @@ pub fn start_medical_scribe_listening_session(req: StartMedicalScribeListeningSe
     headers.push(("Content-Type", "application/vnd.amazon.eventstream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.StartMedicalScribeListeningSession", method: "ConnectHealth/StartMedicalScribeListeningSession", system: "aws-api", attributes: [("url.template", .Str("/medical-scribe-stream/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amzn-medscribe-session-id", distilled.to_value(req.session_id)), ("x-amzn-medscribe-domain-id", distilled.to_value(req.domain_id)), ("x-amzn-medscribe-subscription-id", distilled.to_value(req.subscription_id)), ("x-amzn-medscribe-language-code", distilled.to_value(req.language_code)), ("x-amzn-medscribe-sample-rate", distilled.to_value(req.media_sample_rate_hertz)), ("x-amzn-medscribe-media-encoding", distilled.to_value(req.media_encoding))], ["dateOfBirth", "encounterDate", "encounterReason", "sectionHeader", "sectionInstruction", "sex", "status", "unstructuredContext"], ["itemKey", "reviewItems", "teeth"], [("x-amzn-medscribe-session-id", "x-amzn-medscribe-session-id"), ("x-amzn-medscribe-domain-id", "x-amzn-medscribe-domain-id"), ("x-amzn-medscribe-subscription-id", "x-amzn-medscribe-subscription-id"), ("x-amzn-request-id", "x-amzn-request-id"), ("x-amzn-medscribe-language-code", "x-amzn-medscribe-language-code"), ("x-amzn-medscribe-sample-rate", "x-amzn-medscribe-sample-rate"), ("x-amzn-medscribe-media-encoding", "x-amzn-medscribe-media-encoding")]) }
     match move distilled.stream<MedicalScribeOutputStream>(op, to, call, { f => start_medical_scribe_listening_session_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -907,6 +926,7 @@ pub fn start_patient_insights_job(req: StartPatientInsightsJobRequest) -> StartP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.StartPatientInsightsJob", method: "ConnectHealth/StartPatientInsightsJob", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}/patient-insights-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], ["dateOfBirth", "encounterReason", "oauthToken", "patientId", "pronouns", "userId"], [], []) }
     match move distilled.execute(op, to, call, { f => start_patient_insights_job_match(f) }, { res, mode => distilled.json_body<StartPatientInsightsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +982,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.SubmitFeedback", method: "ConnectHealth/SubmitFeedback", system: "aws-api", attributes: [("url.template", .Str("/domain/{domainId}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], ["comments"], [], []) }
     match move distilled.execute(op, to, call, { f => submit_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1011,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.TagResource", method: "ConnectHealth/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1006,6 +1028,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectHealth.UntagResource", method: "ConnectHealth/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)

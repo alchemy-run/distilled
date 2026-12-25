@@ -30,6 +30,7 @@ pub fn search_web_search_async(req: SearchWebSearchAsyncRequest) -> SearchWebSea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SearchWebSearchAsync", method: "WebSearchAsyncService/SearchWebSearchAsync", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/web/searchAsync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SearchWebSearchAsyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -49,6 +49,7 @@ pub fn create_projects_locations_jobs(req: CreateProjectsLocationsJobsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Transcoder.CreateProjectsLocationsJobs", method: "transcoder/CreateProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_projects_locations_job_templates(req: CreateProjectsLocationsJobTe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Transcoder.CreateProjectsLocationsJobTemplates", method: "transcoder/CreateProjectsLocationsJobTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+parent}/jobTemplates")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("jobTemplateId", distilled.told(req.job_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_job_templates_match(f) }, { res, mode => distilled.json_body<JobTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn delete_projects_locations_jobs(req: DeleteProjectsLocationsJobsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Transcoder.DeleteProjectsLocationsJobs", method: "transcoder/DeleteProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn delete_projects_locations_job_templates(req: DeleteProjectsLocationsJobTe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Transcoder.DeleteProjectsLocationsJobTemplates", method: "transcoder/DeleteProjectsLocationsJobTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_job_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn get_projects_locations_jobs(req: GetProjectsLocationsJobsRequest) -> Job
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Transcoder.GetProjectsLocationsJobs", method: "transcoder/GetProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn get_projects_locations_job_templates(req: GetProjectsLocationsJobTemplate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Transcoder.GetProjectsLocationsJobTemplates", method: "transcoder/GetProjectsLocationsJobTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_job_templates_match(f) }, { res, mode => distilled.json_body<JobTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +268,7 @@ pub fn list_projects_locations_jobs(req: ListProjectsLocationsJobsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Transcoder.ListProjectsLocationsJobs", method: "transcoder/ListProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn list_projects_locations_job_templates(req: ListProjectsLocationsJobTempla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Transcoder.ListProjectsLocationsJobTemplates", method: "transcoder/ListProjectsLocationsJobTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("transcoder")), ("url.template", .Str("v1/{+parent}/jobTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_job_templates_match(f) }, { res, mode => distilled.json_body<ListJobTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

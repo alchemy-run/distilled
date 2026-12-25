@@ -31,6 +31,7 @@ pub fn get_schema_by_id(req: GetSchemaByIdRequest, f: ([u8]) -> () fails E) -> h
     headers.push(("Accept", "application/json; serialization=Avro, application/json; serialization=Json, text/plain; charset=utf-8, text/vnd.ms.protobuf, application/json"))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SchemaregistryData.GetSchemaById", method: "SchemaregistryData/GetSchemaById", system: "azure-api", attributes: [("url.template", .Str("/$$schemaGroups/$$schemas/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fullyQualifiedNamespace", distilled.to_value(req.fully_qualified_namespace)), ("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type"), ("Location", "location"), ("Schema-Id", "schema-id"), ("Schema-Id-Location", "schema-id-location"), ("Schema-Group-Name", "schema-group-name"), ("Schema-Name", "schema-name"), ("Schema-Version", "schema-version")]) }
     match move distilled.download(op, to, call, { f => get_schema_by_id_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn get_schema_by_version(req: GetSchemaByVersionRequest, f: ([u8]) -> () fai
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/$$schemaGroups/{groupName}/schemas/{schemaName}/versions/{schemaVersion}")), ("azure.group_name", .Str(req.group_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))]
     distilled.set_fact(mut facts, "azure.schema_version", .Int(req.schema_version))
     let op = described(distilled.Operation { name: "SchemaregistryData.GetSchemaByVersion", method: "SchemaregistryData/GetSchemaByVersion", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fullyQualifiedNamespace", distilled.to_value(req.fully_qualified_namespace)), ("groupName", distilled.to_value(req.group_name)), ("schemaName", distilled.to_value(req.schema_name)), ("schemaVersion", distilled.to_value(req.schema_version))], [], [], [("Content-Type", "content-type"), ("Location", "location"), ("Schema-Id", "schema-id"), ("Schema-Id-Location", "schema-id-location"), ("Schema-Group-Name", "schema-group-name"), ("Schema-Name", "schema-name"), ("Schema-Version", "schema-version")]) }
     match move distilled.download(op, to, call, { f => get_schema_by_version_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn get_schema_properties_by_content(req: GetSchemaPropertiesByContentRequest
     headers.push(("Content-Type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SchemaregistryData.GetSchemaPropertiesByContent", method: "SchemaregistryData/GetSchemaPropertiesByContent", system: "azure-api", attributes: [("url.template", .Str("/$$schemaGroups/{groupName}/schemas/{schemaName}:get-id")), ("azure.group_name", .Str(req.group_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fullyQualifiedNamespace", distilled.to_value(req.fully_qualified_namespace)), ("groupName", distilled.to_value(req.group_name)), ("schemaName", distilled.to_value(req.schema_name)), ("Content-Type", distilled.to_value(req.content_type))], [], [], [("Location", "location"), ("Schema-Id", "schema-id"), ("Schema-Id-Location", "schema-id-location"), ("Schema-Group-Name", "schema-group-name"), ("Schema-Name", "schema-name"), ("Schema-Version", "schema-version")]) }
     match move distilled.execute(op, to, call, { f => get_schema_properties_by_content_match(f) }, { res, mode => get_schema_properties_by_content_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn list_schema_groups(req: ListSchemaGroupsRequest) -> SchemaGroups
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-07-01")? }
     let op = described(distilled.Operation { name: "SchemaregistryData.ListSchemaGroups", method: "SchemaregistryData/ListSchemaGroups", system: "azure-api", attributes: [("url.template", .Str("/$$schemaGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fullyQualifiedNamespace", distilled.to_value(req.fully_qualified_namespace)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_groups_match(f) }, { res, mode => distilled.json_body<SchemaGroups>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn list_schema_versions(req: ListSchemaVersionsRequest) -> SchemaVersions
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-07-01")? }
     let op = described(distilled.Operation { name: "SchemaregistryData.ListSchemaVersions", method: "SchemaregistryData/ListSchemaVersions", system: "azure-api", attributes: [("url.template", .Str("/$$schemaGroups/{groupName}/schemas/{schemaName}/versions")), ("azure.group_name", .Str(req.group_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fullyQualifiedNamespace", distilled.to_value(req.fully_qualified_namespace)), ("groupName", distilled.to_value(req.group_name)), ("schemaName", distilled.to_value(req.schema_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_versions_match(f) }, { res, mode => distilled.json_body<SchemaVersions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +300,7 @@ pub fn register_schema(req: RegisterSchemaRequest) -> RegisterSchemaResponse
     headers.push(("Content-Type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SchemaregistryData.RegisterSchema", method: "SchemaregistryData/RegisterSchema", system: "azure-api", attributes: [("url.template", .Str("/$$schemaGroups/{groupName}/schemas/{schemaName}")), ("azure.group_name", .Str(req.group_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fullyQualifiedNamespace", distilled.to_value(req.fully_qualified_namespace)), ("groupName", distilled.to_value(req.group_name)), ("schemaName", distilled.to_value(req.schema_name)), ("Content-Type", distilled.to_value(req.content_type))], [], [], [("Location", "location"), ("Schema-Id", "schema-id"), ("Schema-Id-Location", "schema-id-location"), ("Schema-Group-Name", "schema-group-name"), ("Schema-Name", "schema-name"), ("Schema-Version", "schema-version")]) }
     match move distilled.execute(op, to, call, { f => register_schema_match(f) }, { res, mode => register_schema_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

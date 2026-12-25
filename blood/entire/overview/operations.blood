@@ -26,6 +26,7 @@ pub fn get_overview_agent_activity(req: GetOverviewAgentActivityRequest) -> Repo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewAgentActivity", method: "Overview/GetOverviewAgentActivity", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/agent-activity")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("timeZone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoAgentActivityOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn get_overview_branch_commit_dates(req: GetOverviewBranchCommitDatesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewBranchCommitDates", method: "Overview/GetOverviewBranchCommitDates", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/branch-commit-dates")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("branch", distilled.told(req.branch)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoBranchCommitDatesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn get_overview_checkpoint_metrics(req: GetOverviewCheckpointMetricsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewCheckpointMetrics", method: "Overview/GetOverviewCheckpointMetrics", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/checkpoint-metrics")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCheckpointMetricsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_overview_commit_stats(req: GetOverviewCommitStatsRequest) -> RepoComm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewCommitStats", method: "Overview/GetOverviewCommitStats", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/commit-stats")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("timeZone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCommitStatsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_overview_contributor_agents(req: GetOverviewContributorAgentsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewContributorAgents", method: "Overview/GetOverviewContributorAgents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/contributor-agents")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoContributorAgentsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -142,6 +147,7 @@ pub fn get_overview_contributors(req: GetOverviewContributorsRequest) -> RepoCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewContributors", method: "Overview/GetOverviewContributors", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/contributors")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoContributorsOverviewOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn get_overview_contributor_tokens(req: GetOverviewContributorTokensRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewContributorTokens", method: "Overview/GetOverviewContributorTokens", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/contributor-tokens")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoContributorTokensOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn get_overview_pr_stats(req: GetOverviewPRStatsRequest) -> RepoPRStatsOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewPRStats", method: "Overview/GetOverviewPRStats", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/pr-stats")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoPRStatsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn get_overview_session_patterns(req: GetOverviewSessionPatternsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewSessionPatterns", method: "Overview/GetOverviewSessionPatterns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/session-patterns")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("timeZone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoSessionPatternsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -232,6 +241,7 @@ pub fn get_overview_tldr(req: GetOverviewTLDRRequest) -> RepoTLDROutputBody
     target.push("/overview/tldr")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOverviewTLDR", method: "Overview/GetOverviewTLDR", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/overview/tldr")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoTLDROutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

@@ -43,6 +43,7 @@ pub fn create_log_drain(req: CreateLogDrainRequest) -> CreateLogDrainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateLogDrain", method: "LogDrains/CreateLogDrain", system: "vercel-api", attributes: [("url.template", .Str("/v2/integrations/log-drains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_log_drain_match(f) }, { res, mode => distilled.json_body<CreateLogDrainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn delete_configurable_log_drain(req: DeleteConfigurableLogDrainRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteConfigurableLogDrain", method: "LogDrains/DeleteConfigurableLogDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/log-drains/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configurable_log_drain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn delete_integration_log_drain(req: DeleteIntegrationLogDrainRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteIntegrationLogDrain", method: "LogDrains/DeleteIntegrationLogDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/integrations/log-drains/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_log_drain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn get_all_log_drains(req: GetAllLogDrainsRequest) -> Vec<GetAllLogDrainsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAllLogDrains", method: "LogDrains/GetAllLogDrains", system: "vercel-api", attributes: [("url.template", .Str("/v1/log-drains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("projectIdOrName", distilled.told(req.project_id_or_name)), ("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_log_drains_match(f) }, { res, mode => distilled.json_body<Vec<GetAllLogDrainsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn get_configurable_log_drain(req: GetConfigurableLogDrainRequest) -> GetCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetConfigurableLogDrain", method: "LogDrains/GetConfigurableLogDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/log-drains/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configurable_log_drain_match(f) }, { res, mode => distilled.json_body<GetConfigurableLogDrainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn get_integration_log_drains(req: GetIntegrationLogDrainsRequest) -> Vec<Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetIntegrationLogDrains", method: "LogDrains/GetIntegrationLogDrains", system: "vercel-api", attributes: [("url.template", .Str("/v2/integrations/log-drains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_log_drains_match(f) }, { res, mode => distilled.json_body<Vec<GetIntegrationLogDrainsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

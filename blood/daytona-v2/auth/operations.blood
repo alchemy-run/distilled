@@ -43,6 +43,7 @@ pub fn exchange_token(req: ExchangeTokenRequest) -> TokenExchange
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.ExchangeToken", method: "Auth/ExchangeToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/auth/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["subject_token"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_token_match(f) }, { res, mode => distilled.json_body<TokenExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn create_data_quality_check(req: CreateDataQualityCheckRequest) -> DataQual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataQualityCheck", method: "DataQualityChecks/CreateDataQualityCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityCheckCreate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_data_quality_checks_run(req: CreateDataQualityChecksRunRequest) ->
     target.push("/run/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateDataQualityChecksRun", method: "DataQualityChecks/CreateDataQualityChecksRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/run/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualitySuiteRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn data_quality_checks_destroy(req: DataQualityChecksDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DataQualityChecksDestroy", method: "DataQualityChecks/DataQualityChecksDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn get_data_quality_check(req: GetDataQualityCheckRequest) -> DataQualityChe
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataQualityCheck", method: "DataQualityChecks/GetDataQualityCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn get_data_quality_checks_failing_count(req: GetDataQualityChecksFailingCou
     target.push("/data_quality_checks/failing_count/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataQualityChecksFailingCount", method: "DataQualityChecks/GetDataQualityChecksFailingCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/failing_count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityFailingCheckCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn get_data_quality_checks_output_schema(req: GetDataQualityChecksOutputSche
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataQualityChecksOutputSchema", method: "DataQualityChecks/GetDataQualityChecksOutputSchema", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/output_schema/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subject_type", distilled.told(req.subject_type)), ("subject_uuid", distilled.told(req.subject_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityOutputSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn get_data_quality_checks_schedule(req: GetDataQualityChecksScheduleRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataQualityChecksSchedule", method: "DataQualityChecks/GetDataQualityChecksSchedule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/schedule/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subject_type", distilled.told(req.subject_type)), ("subject_uuid", distilled.told(req.subject_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityCheckSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn list_data_quality_checks(req: ListDataQualityChecksRequest) -> PaginatedD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecks", method: "DataQualityChecks/ListDataQualityChecks", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("check_type", distilled.told(req.check_type)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("subject_type", distilled.told(req.subject_type)), ("subject_uuid", distilled.told(req.subject_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataQualityOverviewCheckList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -207,6 +215,7 @@ pub fn list_data_quality_checks_check_types(req: ListDataQualityChecksCheckTypes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksCheckTypes", method: "DataQualityChecks/ListDataQualityChecksCheckTypes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/check_types/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subject_type", distilled.told(req.subject_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualityCheckType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -226,6 +235,7 @@ pub fn list_data_quality_checks_failure_alerts(req: ListDataQualityChecksFailure
     target.push("/failure_alerts/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksFailureAlerts", method: "DataQualityChecks/ListDataQualityChecksFailureAlerts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/failure_alerts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualityFailureAlert>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -249,6 +259,7 @@ pub fn list_data_quality_checks_health(req: ListDataQualityChecksHealthRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksHealth", method: "DataQualityChecks/ListDataQualityChecksHealth", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/health/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subject_type", distilled.told(req.subject_type)), ("subject_uuid", distilled.told(req.subject_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualitySubjectHealth>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -265,6 +276,7 @@ pub fn list_data_quality_checks_metric_subjects(req: ListDataQualityChecksMetric
     target.push("/data_quality_checks/metric_subjects/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksMetricSubjects", method: "DataQualityChecks/ListDataQualityChecksMetricSubjects", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/metric_subjects/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualityMetricSubject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -283,6 +295,7 @@ pub fn list_data_quality_checks_runs(req: ListDataQualityChecksRunsRequest) -> V
     target.push("/runs/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksRuns", method: "DataQualityChecks/ListDataQualityChecksRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualityCheckRun>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -300,6 +313,7 @@ pub fn list_data_quality_checks_schedules(req: ListDataQualityChecksSchedulesReq
     target.push("/data_quality_checks/schedules/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksSchedules", method: "DataQualityChecks/ListDataQualityChecksSchedules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/schedules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualitySubjectSchedule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -332,6 +346,7 @@ pub fn list_data_quality_checks_subjects(req: ListDataQualityChecksSubjectsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityChecksSubjects", method: "DataQualityChecks/ListDataQualityChecksSubjects", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/subjects/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("include_columns", distilled.told(req.include_columns)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("subject_type", distilled.told(req.subject_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualitySubject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -370,6 +385,7 @@ pub fn update_data_quality_check(req: UpdateDataQualityCheckRequest) -> DataQual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDataQualityCheck", method: "DataQualityChecks/UpdateDataQualityCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -408,6 +424,7 @@ pub fn update_data_quality_checks_partial(req: UpdateDataQualityChecksPartialReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDataQualityChecksPartial", method: "DataQualityChecks/UpdateDataQualityChecksPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -434,6 +451,7 @@ pub fn update_data_quality_checks_schedule_partial(req: UpdateDataQualityChecksS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDataQualityChecksSchedulePartial", method: "DataQualityChecks/UpdateDataQualityChecksSchedulePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_checks/schedule/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityCheckSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

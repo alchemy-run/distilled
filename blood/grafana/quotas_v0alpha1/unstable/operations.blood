@@ -22,6 +22,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetUsage", method: "GrafanaQuotasV0alpha1/GetUsage", system: "grafana-api", attributes: [("url.template", .Str("/apis/quotas.grafana.app/v0alpha1/namespaces/{namespace}/usage")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("group", distilled.told(req.group)), ("resource", distilled.told(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<GetUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

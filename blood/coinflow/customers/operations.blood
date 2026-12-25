@@ -41,6 +41,7 @@ pub fn add_bank_account(req: AddBankAccountRequest) -> ()
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.AddBankAccount", method: "Customers/AddBankAccount", system: "coinflow-api", attributes: [("url.template", .Str("/customer/v2/bankAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], ["plaidAccessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn add_iban(req: AddIbanRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.AddIban", method: "Customers/AddIban", system: "coinflow-api", attributes: [("url.template", .Str("/customer/iban"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn check_plaid(req: CheckPlaidRequest) -> Vec<MultiPlaidAccountStatusRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CheckPlaid", method: "Customers/CheckPlaid", system: "coinflow-api", attributes: [("url.template", .Str("/customer/plaid-check"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["bankAccountToken"], ["bankAccountToken"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<MultiPlaidAccountStatusResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn create_card_for_customer(req: CreateCardForCustomerRequest) -> GetCustome
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateCardForCustomer", method: "Customers/CreateCardForCustomer", system: "coinflow-api", attributes: [("url.template", .Str("/customer/card"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], ["cardToken"], ["apiKey", "nmiApiKey", "password", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> GetCustomerResponse
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateCustomer", method: "Customers/CreateCustomer", system: "coinflow-api", attributes: [("url.template", .Str("/customer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], [], ["apiKey", "nmiApiKey", "password", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn delete_bank_account(req: DeleteBankAccountRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.DeleteBankAccount", method: "Customers/DeleteBankAccount", system: "coinflow-api", attributes: [("url.template", .Str("/customer/bankAccount/{token}")), ("coinflow.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn delete_card(req: DeleteCardRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.DeleteCard", method: "Customers/DeleteCard", system: "coinflow-api", attributes: [("url.template", .Str("/customer/card/{cardToken}")), ("coinflow.card_token", .Str(req.card_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardToken", distilled.to_value(req.card_token)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -184,6 +191,7 @@ pub fn delete_iban(req: DeleteIbanRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.DeleteIban", method: "Customers/DeleteIban", system: "coinflow-api", attributes: [("url.template", .Str("/customer/iban/{token}")), ("coinflow.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -201,6 +209,7 @@ pub fn delete_interac(req: DeleteInteracRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.DeleteInterac", method: "Customers/DeleteInterac", system: "coinflow-api", attributes: [("url.template", .Str("/customer/interac/{token}")), ("coinflow.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -218,6 +227,7 @@ pub fn delete_paypal(req: DeletePaypalRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.DeletePaypal", method: "Customers/DeletePaypal", system: "coinflow-api", attributes: [("url.template", .Str("/customer/paypal/{token}")), ("coinflow.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -235,6 +245,7 @@ pub fn delete_venmo(req: DeleteVenmoRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.DeleteVenmo", method: "Customers/DeleteVenmo", system: "coinflow-api", attributes: [("url.template", .Str("/customer/venmo/{token}")), ("coinflow.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -252,6 +263,7 @@ pub fn get_checkout_balances(req: GetCheckoutBalancesRequest) -> CustomerBalance
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetCheckoutBalances", method: "Customers/GetCheckoutBalances", system: "coinflow-api", attributes: [("url.template", .Str("/customer/balances/{merchantIdOrCreditSeed}")), ("coinflow.merchant_id_or_credit_seed", .Str(req.merchant_id_or_credit_seed.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantIdOrCreditSeed", distilled.to_value(req.merchant_id_or_credit_seed)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<CustomerBalances>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -274,6 +286,7 @@ pub fn get_customer(req: GetCustomerRequest) -> GetCustomerResponse
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetCustomer", method: "Customers/GetCustomer", system: "coinflow-api", attributes: [("url.template", .Str("/customer/v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], ["apiKey", "nmiApiKey", "password", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_customer_match(f) }, { res, mode => distilled.json_body<GetCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +308,7 @@ pub fn get_customer_payment_by_id(req: GetCustomerPaymentByIdRequest) -> Custome
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetCustomerPaymentById", method: "Customers/GetCustomerPaymentById", system: "coinflow-api", attributes: [("url.template", .Str("/customer/history/{paymentId}")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<CustomersGetCustomerPaymentByIdResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -314,6 +328,7 @@ pub fn get_history(req: GetHistoryRequest) -> CustomersGetHistoryResponse200
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetHistory", method: "Customers/GetHistory", system: "coinflow-api", attributes: [("url.template", .Str("/customer/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.told(req.payment_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<CustomersGetHistoryResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

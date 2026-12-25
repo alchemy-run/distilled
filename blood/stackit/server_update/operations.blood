@@ -35,6 +35,7 @@ pub fn create_update(req: CreateUpdateRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateUpdate", method: "ServerUpdate/CreateUpdate", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/updates")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_update_match(f) }, { res, mode => distilled.json_body<Update>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_update_schedule(req: CreateUpdateScheduleRequest) -> CreateUpdateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateUpdateSchedule", method: "ServerUpdate/CreateUpdateSchedule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/update-schedules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_update_schedule_match(f) }, { res, mode => distilled.json_body<CreateUpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn delete_update_schedule(req: DeleteUpdateScheduleRequest) -> ()
     distilled.push_label(mut target, "scheduleId", req.schedule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteUpdateSchedule", method: "ServerUpdate/DeleteUpdateSchedule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/update-schedules/{scheduleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_update_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn disable_service_resource(req: DisableServiceResourceRequest) -> ()
     target.push("/service")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DisableServiceResource", method: "ServerUpdate/DisableServiceResource", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/service")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_service_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn enable_service_resource(req: EnableServiceResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.EnableServiceResource", method: "ServerUpdate/EnableServiceResource", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/service")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_service_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +207,7 @@ pub fn get_service_resource(req: GetServiceResourceRequest) -> GetUpdateServiceR
     target.push("/service")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServiceResource", method: "ServerUpdate/GetServiceResource", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/service")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_resource_match(f) }, { res, mode => distilled.json_body<GetUpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +239,7 @@ pub fn get_update(req: GetUpdateRequest) -> Update
     distilled.push_label(mut target, "updateId", req.update_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetUpdate", method: "ServerUpdate/GetUpdate", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/updates/{updateId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.update_id", .Str(req.update_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("updateId", distilled.to_value(req.update_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_update_match(f) }, { res, mode => distilled.json_body<Update>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +271,7 @@ pub fn get_update_schedule(req: GetUpdateScheduleRequest) -> GetUpdateScheduleRe
     distilled.push_label(mut target, "scheduleId", req.schedule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetUpdateSchedule", method: "ServerUpdate/GetUpdateSchedule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/update-schedules/{scheduleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_update_schedule_match(f) }, { res, mode => distilled.json_body<GetUpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +298,7 @@ pub fn list_update_policies(req: ListUpdatePoliciesRequest) -> GetUpdatePolicies
     target.push("/update-policies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListUpdatePolicies", method: "ServerUpdate/ListUpdatePolicies", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/update-policies")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_update_policies_match(f) }, { res, mode => distilled.json_body<GetUpdatePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +329,7 @@ pub fn list_updates(req: ListUpdatesRequest) -> GetUpdatesListResponse
     target.push("/updates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListUpdates", method: "ServerUpdate/ListUpdates", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/updates")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_updates_match(f) }, { res, mode => distilled.json_body<GetUpdatesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +360,7 @@ pub fn list_update_schedules(req: ListUpdateSchedulesRequest) -> GetUpdateSchedu
     target.push("/update-schedules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListUpdateSchedules", method: "ServerUpdate/ListUpdateSchedules", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/update-schedules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_update_schedules_match(f) }, { res, mode => distilled.json_body<GetUpdateSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +401,7 @@ pub fn update_update_schedule(req: UpdateUpdateScheduleRequest) -> UpdateUpdateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateUpdateSchedule", method: "ServerUpdate/UpdateUpdateSchedule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/update-schedules/{scheduleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_update_schedule_match(f) }, { res, mode => distilled.json_body<UpdateUpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

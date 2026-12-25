@@ -19,6 +19,7 @@ pub fn get_unstable_sandbox_record(req: GetUnstableSandboxRecordRequest) -> Sand
     target.push("/record")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetUnstableSandboxRecord", method: "Sandboxes/GetUnstableSandboxRecord", system: "e2b-api", attributes: [("url.template", .Str("/unstable/sandboxes/{sandboxID}/record")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<SandboxRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

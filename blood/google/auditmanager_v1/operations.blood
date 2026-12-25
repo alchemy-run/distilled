@@ -39,6 +39,7 @@ pub fn cancel_organizations_locations_operations(req: CancelOrganizationsLocatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.CancelOrganizationsLocationsOperations", method: "auditmanager/CancelOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_organizations_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.CancelProjectsLocationsOperations", method: "auditmanager/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_folders_locations_audit_schedules(req: CreateFoldersLocationsAudit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.CreateFoldersLocationsAuditSchedules", method: "auditmanager/CreateFoldersLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditSchedules")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("auditScheduleId", distilled.told(req.audit_schedule_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folders_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn create_organizations_locations_audit_schedules(req: CreateOrganizationsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.CreateOrganizationsLocationsAuditSchedules", method: "auditmanager/CreateOrganizationsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditSchedules")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("auditScheduleId", distilled.told(req.audit_schedule_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +261,7 @@ pub fn create_projects_locations_audit_schedules(req: CreateProjectsLocationsAud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.CreateProjectsLocationsAuditSchedules", method: "auditmanager/CreateProjectsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditSchedules")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("auditScheduleId", distilled.told(req.audit_schedule_id)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn delete_organizations_locations_operations(req: DeleteOrganizationsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auditmanager.DeleteOrganizationsLocationsOperations", method: "auditmanager/DeleteOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +331,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auditmanager.DeleteProjectsLocationsOperations", method: "auditmanager/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +371,7 @@ pub fn download_certifications_folders_locations(req: DownloadCertificationsFold
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.DownloadCertificationsFoldersLocations", method: "auditmanager/DownloadCertificationsFoldersLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}:downloadCertifications")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_certifications_folders_locations_match(f) }, { res, mode => distilled.json_body<DownloadCertificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +411,7 @@ pub fn download_certifications_organizations_locations(req: DownloadCertificatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.DownloadCertificationsOrganizationsLocations", method: "auditmanager/DownloadCertificationsOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}:downloadCertifications")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_certifications_organizations_locations_match(f) }, { res, mode => distilled.json_body<DownloadCertificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +451,7 @@ pub fn download_certifications_projects_locations(req: DownloadCertificationsPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.DownloadCertificationsProjectsLocations", method: "auditmanager/DownloadCertificationsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}:downloadCertifications")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_certifications_projects_locations_match(f) }, { res, mode => distilled.json_body<DownloadCertificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +495,7 @@ pub fn enroll_resource_folders_locations(req: EnrollResourceFoldersLocationsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.EnrollResourceFoldersLocations", method: "auditmanager/EnrollResourceFoldersLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}:enrollResource")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_resource_folders_locations_match(f) }, { res, mode => distilled.json_body<Enrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +539,7 @@ pub fn enroll_resource_organizations_locations(req: EnrollResourceOrganizationsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.EnrollResourceOrganizationsLocations", method: "auditmanager/EnrollResourceOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}:enrollResource")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_resource_organizations_locations_match(f) }, { res, mode => distilled.json_body<Enrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +583,7 @@ pub fn enroll_resource_projects_locations(req: EnrollResourceProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.EnrollResourceProjectsLocations", method: "auditmanager/EnrollResourceProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}:enrollResource")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_resource_projects_locations_match(f) }, { res, mode => distilled.json_body<Enrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -617,6 +630,7 @@ pub fn generate_folders_locations_audit_reports(req: GenerateFoldersLocationsAud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.GenerateFoldersLocationsAuditReports", method: "auditmanager/GenerateFoldersLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}/auditReports:generate")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_folders_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +677,7 @@ pub fn generate_folders_locations_audit_scope_reports(req: GenerateFoldersLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.GenerateFoldersLocationsAuditScopeReports", method: "auditmanager/GenerateFoldersLocationsAuditScopeReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}/auditScopeReports:generate")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_folders_locations_audit_scope_reports_match(f) }, { res, mode => distilled.json_body<AuditScopeReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +724,7 @@ pub fn generate_organizations_locations_audit_reports(req: GenerateOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.GenerateOrganizationsLocationsAuditReports", method: "auditmanager/GenerateOrganizationsLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}/auditReports:generate")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_organizations_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +771,7 @@ pub fn generate_organizations_locations_audit_scope_reports(req: GenerateOrganiz
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.GenerateOrganizationsLocationsAuditScopeReports", method: "auditmanager/GenerateOrganizationsLocationsAuditScopeReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}/auditScopeReports:generate")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_organizations_locations_audit_scope_reports_match(f) }, { res, mode => distilled.json_body<AuditScopeReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +818,7 @@ pub fn generate_projects_locations_audit_reports(req: GenerateProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.GenerateProjectsLocationsAuditReports", method: "auditmanager/GenerateProjectsLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}/auditReports:generate")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_projects_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +865,7 @@ pub fn generate_projects_locations_audit_scope_reports(req: GenerateProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.GenerateProjectsLocationsAuditScopeReports", method: "auditmanager/GenerateProjectsLocationsAuditScopeReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+scope}/auditScopeReports:generate")), ("gcp.scope", .Str(req.r#scope.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_projects_locations_audit_scope_reports_match(f) }, { res, mode => distilled.json_body<AuditScopeReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -877,6 +896,7 @@ pub fn get_folders_locations_audit_reports(req: GetFoldersLocationsAuditReportsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetFoldersLocationsAuditReports", method: "auditmanager/GetFoldersLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<AuditReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -905,6 +925,7 @@ pub fn get_folders_locations_audit_schedules(req: GetFoldersLocationsAuditSchedu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetFoldersLocationsAuditSchedules", method: "auditmanager/GetFoldersLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -933,6 +954,7 @@ pub fn get_folders_locations_operation_details(req: GetFoldersLocationsOperation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetFoldersLocationsOperationDetails", method: "auditmanager/GetFoldersLocationsOperationDetails", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_operation_details_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +983,7 @@ pub fn get_folders_locations_operation_ids(req: GetFoldersLocationsOperationIdsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetFoldersLocationsOperationIds", method: "auditmanager/GetFoldersLocationsOperationIds", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_operation_ids_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1012,7 @@ pub fn get_folders_locations_resource_enrollment_statuses(req: GetFoldersLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetFoldersLocationsResourceEnrollmentStatuses", method: "auditmanager/GetFoldersLocationsResourceEnrollmentStatuses", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_resource_enrollment_statuses_match(f) }, { res, mode => distilled.json_body<ResourceEnrollmentStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1041,7 @@ pub fn get_organizations_locations_audit_reports(req: GetOrganizationsLocationsA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetOrganizationsLocationsAuditReports", method: "auditmanager/GetOrganizationsLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<AuditReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1045,6 +1070,7 @@ pub fn get_organizations_locations_audit_schedules(req: GetOrganizationsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetOrganizationsLocationsAuditSchedules", method: "auditmanager/GetOrganizationsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1099,7 @@ pub fn get_organizations_locations_operation_details(req: GetOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetOrganizationsLocationsOperationDetails", method: "auditmanager/GetOrganizationsLocationsOperationDetails", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_operation_details_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1128,7 @@ pub fn get_organizations_locations_operation_ids(req: GetOrganizationsLocationsO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetOrganizationsLocationsOperationIds", method: "auditmanager/GetOrganizationsLocationsOperationIds", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_operation_ids_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1158,7 @@ pub fn get_organizations_locations_operations(req: GetOrganizationsLocationsOper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetOrganizationsLocationsOperations", method: "auditmanager/GetOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1187,7 @@ pub fn get_organizations_locations_resource_enrollment_statuses(req: GetOrganiza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetOrganizationsLocationsResourceEnrollmentStatuses", method: "auditmanager/GetOrganizationsLocationsResourceEnrollmentStatuses", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_resource_enrollment_statuses_match(f) }, { res, mode => distilled.json_body<ResourceEnrollmentStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1216,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocations", method: "auditmanager/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1214,6 +1245,7 @@ pub fn get_projects_locations_audit_reports(req: GetProjectsLocationsAuditReport
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocationsAuditReports", method: "auditmanager/GetProjectsLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<AuditReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1242,6 +1274,7 @@ pub fn get_projects_locations_audit_schedules(req: GetProjectsLocationsAuditSche
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocationsAuditSchedules", method: "auditmanager/GetProjectsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1270,6 +1303,7 @@ pub fn get_projects_locations_operation_details(req: GetProjectsLocationsOperati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocationsOperationDetails", method: "auditmanager/GetProjectsLocationsOperationDetails", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operation_details_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1332,7 @@ pub fn get_projects_locations_operation_ids(req: GetProjectsLocationsOperationId
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocationsOperationIds", method: "auditmanager/GetProjectsLocationsOperationIds", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operation_ids_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1362,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocationsOperations", method: "auditmanager/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1391,7 @@ pub fn get_projects_locations_resource_enrollment_statuses(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.GetProjectsLocationsResourceEnrollmentStatuses", method: "auditmanager/GetProjectsLocationsResourceEnrollmentStatuses", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_resource_enrollment_statuses_match(f) }, { res, mode => distilled.json_body<ResourceEnrollmentStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1428,7 @@ pub fn list_folders_locations_audit_reports(req: ListFoldersLocationsAuditReport
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListFoldersLocationsAuditReports", method: "auditmanager/ListFoldersLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditReports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<ListAuditReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1442,6 +1480,7 @@ pub fn list_folders_locations_audit_schedules(req: ListFoldersLocationsAuditSche
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListFoldersLocationsAuditSchedules", method: "auditmanager/ListFoldersLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditSchedules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<ListAuditSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1532,7 @@ pub fn list_folders_locations_resource_enrollment_statuses(req: ListFoldersLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListFoldersLocationsResourceEnrollmentStatuses", method: "auditmanager/ListFoldersLocationsResourceEnrollmentStatuses", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/resourceEnrollmentStatuses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_resource_enrollment_statuses_match(f) }, { res, mode => distilled.json_body<ListResourceEnrollmentStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1584,7 @@ pub fn list_folders_locations_standards_controls(req: ListFoldersLocationsStanda
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListFoldersLocationsStandardsControls", method: "auditmanager/ListFoldersLocationsStandardsControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/controls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_standards_controls_match(f) }, { res, mode => distilled.json_body<ListControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1637,7 @@ pub fn list_organizations_locations_audit_reports(req: ListOrganizationsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListOrganizationsLocationsAuditReports", method: "auditmanager/ListOrganizationsLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditReports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<ListAuditReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1647,6 +1689,7 @@ pub fn list_organizations_locations_audit_schedules(req: ListOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListOrganizationsLocationsAuditSchedules", method: "auditmanager/ListOrganizationsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditSchedules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<ListAuditSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1748,7 @@ pub fn list_organizations_locations_operations(req: ListOrganizationsLocationsOp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListOrganizationsLocationsOperations", method: "auditmanager/ListOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1756,6 +1800,7 @@ pub fn list_organizations_locations_resource_enrollment_statuses(req: ListOrgani
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListOrganizationsLocationsResourceEnrollmentStatuses", method: "auditmanager/ListOrganizationsLocationsResourceEnrollmentStatuses", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/resourceEnrollmentStatuses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_resource_enrollment_statuses_match(f) }, { res, mode => distilled.json_body<ListResourceEnrollmentStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1852,7 @@ pub fn list_organizations_locations_standards_controls(req: ListOrganizationsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListOrganizationsLocationsStandardsControls", method: "auditmanager/ListOrganizationsLocationsStandardsControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/controls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_standards_controls_match(f) }, { res, mode => distilled.json_body<ListControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1872,6 +1918,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListProjectsLocations", method: "auditmanager/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1924,6 +1971,7 @@ pub fn list_projects_locations_audit_reports(req: ListProjectsLocationsAuditRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListProjectsLocationsAuditReports", method: "auditmanager/ListProjectsLocationsAuditReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditReports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_audit_reports_match(f) }, { res, mode => distilled.json_body<ListAuditReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2023,7 @@ pub fn list_projects_locations_audit_schedules(req: ListProjectsLocationsAuditSc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListProjectsLocationsAuditSchedules", method: "auditmanager/ListProjectsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/auditSchedules")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<ListAuditSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2082,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListProjectsLocationsOperations", method: "auditmanager/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2134,7 @@ pub fn list_projects_locations_standards_controls(req: ListProjectsLocationsStan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auditmanager.ListProjectsLocationsStandardsControls", method: "auditmanager/ListProjectsLocationsStandardsControls", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+parent}/controls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_standards_controls_match(f) }, { res, mode => distilled.json_body<ListControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2205,7 @@ pub fn patch_folders_locations_audit_schedules(req: PatchFoldersLocationsAuditSc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.PatchFoldersLocationsAuditSchedules", method: "auditmanager/PatchFoldersLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_folders_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2210,6 +2262,7 @@ pub fn patch_organizations_locations_audit_schedules(req: PatchOrganizationsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.PatchOrganizationsLocationsAuditSchedules", method: "auditmanager/PatchOrganizationsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2266,6 +2319,7 @@ pub fn patch_projects_locations_audit_schedules(req: PatchProjectsLocationsAudit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auditmanager.PatchProjectsLocationsAuditSchedules", method: "auditmanager/PatchProjectsLocationsAuditSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("auditmanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_audit_schedules_match(f) }, { res, mode => distilled.json_body<AuditSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

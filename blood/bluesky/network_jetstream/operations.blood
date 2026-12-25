@@ -29,6 +29,7 @@ pub fn get_block(req: GetBlockRequest, f: ([u8]) -> () fails E) -> http.ClientHe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Bluesky.GetBlock", method: "NetworkJetstream/GetBlock", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.getBlock"))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment", distilled.to_value(req.segment)), ("blockIndex", distilled.to_value(req.block_index)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_block_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn get_import_status(req: GetImportStatusRequest) -> GetImportStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetImportStatus", method: "NetworkJetstream/GetImportStatus", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.getImportStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("job", distilled.told(req.job)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_status_match(f) }, { res, mode => distilled.json_body<GetImportStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_segment(req: GetSegmentRequest, f: ([u8]) -> () fails E) -> http.Clie
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Bluesky.GetSegment", method: "NetworkJetstream/GetSegment", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.getSegment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_segment_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn get_zstd_dictionary(req: GetZstdDictionaryRequest, f: ([u8]) -> () fails 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Bluesky.GetZstdDictionary", method: "NetworkJetstream/GetZstdDictionary", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.getZstdDictionary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_zstd_dictionary_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn import_timestamps(req: ImportTimestampsRequest) -> ImportTimestampsRespon
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ImportTimestamps", method: "NetworkJetstream/ImportTimestamps", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.importTimestamps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_timestamps_match(f) }, { res, mode => distilled.json_body<ImportTimestampsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +197,7 @@ pub fn list_segments(req: ListSegmentsRequest) -> ListSegmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListSegments", method: "NetworkJetstream/ListSegments", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.listSegments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -255,6 +261,7 @@ pub fn plan_snapshot(req: PlanSnapshotRequest) -> PlanSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.PlanSnapshot", method: "NetworkJetstream/PlanSnapshot", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/network.bsky.jetstream.planSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<PlanSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

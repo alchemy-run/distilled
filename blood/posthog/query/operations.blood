@@ -36,6 +36,7 @@ pub fn create_query(req: CreateQueryRequest) -> QueryResponseAlternative
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateQuery", method: "Query/CreateQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_query_match(f) }, { res, mode => distilled.json_body<QueryResponseAlternative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn create_query_check_auth_for_async(req: CreateQueryCheckAuthForAsyncReques
     target.push("/query/check_auth_for_async/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateQueryCheckAuthForAsync", method: "Query/CreateQueryCheckAuthForAsync", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/check_auth_for_async/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_query_check_auth_for_async_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn create_query_upgrade(req: CreateQueryUpgradeRequest) -> QueryUpgradeRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateQueryUpgrade", method: "Query/CreateQueryUpgrade", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/upgrade/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_query_upgrade_match(f) }, { res, mode => distilled.json_body<QueryUpgradeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn create_query_with_kind(req: CreateQueryWithKindRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateQueryWithKind", method: "Query/CreateQueryWithKind", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/{query_kind}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.query_kind", .Str(req.query_kind.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("query_kind", distilled.to_value(req.query_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_query_with_kind_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn get_query(req: GetQueryRequest) -> QueryStatusResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetQuery", method: "Query/GetQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_match(f) }, { res, mode => distilled.json_body<QueryStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +182,7 @@ pub fn get_query_draft_sql(req: GetQueryDraftSqlRequest) -> Map<str, std.json.Va
     target.push("/query/draft_sql/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetQueryDraftSql", method: "Query/GetQueryDraftSql", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/draft_sql/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_draft_sql_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +212,7 @@ pub fn get_query_log(req: GetQueryLogRequest) -> Map<str, std.json.Value>
     target.push("/log/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetQueryLog", method: "Query/GetQueryLog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/{id}/log/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_log_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +241,7 @@ pub fn get_query_scan(req: GetQueryScanRequest) -> QueryScanResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetQueryScan", method: "Query/GetQueryScan", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/scan/{cache_key}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.cache_key", .Str(req.cache_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cache_key", distilled.to_value(req.cache_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_scan_match(f) }, { res, mode => distilled.json_body<QueryScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +269,7 @@ pub fn query_destroy(req: QueryDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.QueryDestroy", method: "Query/QueryDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/query/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

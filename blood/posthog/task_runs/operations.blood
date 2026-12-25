@@ -54,6 +54,7 @@ pub fn create_tasks_run(req: CreateTasksRunRequest) -> TaskRunDetailDTO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRun", method: "TaskRuns/CreateTasksRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id))], ["github_user_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_run_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn create_tasks_runs_analysis_activity(req: CreateTasksRunsAnalysisActivityR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsAnalysisActivity", method: "TaskRuns/CreateTasksRunsAnalysisActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/analysis-activity/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_analysis_activity_match(f) }, { res, mode => distilled.json_body<TaskRunAnalysisActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn create_tasks_runs_analyze(req: CreateTasksRunsAnalyzeRequest) -> TaskRunA
     target.push("/analyze/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsAnalyze", method: "TaskRuns/CreateTasksRunsAnalyze", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/analyze/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_analyze_match(f) }, { res, mode => distilled.json_body<TaskRunAnalyzeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn create_tasks_runs_append_log(req: CreateTasksRunsAppendLogRequest) -> Tas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsAppendLog", method: "TaskRuns/CreateTasksRunsAppendLog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/append_log/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_append_log_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn create_tasks_runs_artifact(req: CreateTasksRunsArtifactRequest) -> TaskRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsArtifact", method: "TaskRuns/CreateTasksRunsArtifact", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_artifact_match(f) }, { res, mode => distilled.json_body<TaskRunArtifactsUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn create_tasks_runs_artifacts_dismiss(req: CreateTasksRunsArtifactsDismissR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsArtifactsDismiss", method: "TaskRuns/CreateTasksRunsArtifactsDismiss", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/dismiss/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_artifacts_dismiss_match(f) }, { res, mode => distilled.json_body<TaskRunArtifactsDismissResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +304,7 @@ pub fn create_tasks_runs_artifacts_presign(req: CreateTasksRunsArtifactsPresignR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsArtifactsPresign", method: "TaskRuns/CreateTasksRunsArtifactsPresign", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/presign/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_artifacts_presign_match(f) }, { res, mode => distilled.json_body<TaskRunArtifactPresignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +342,7 @@ pub fn create_tasks_runs_artifacts_reference(req: CreateTasksRunsArtifactsRefere
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsArtifactsReference", method: "TaskRuns/CreateTasksRunsArtifactsReference", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/references/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_artifacts_reference_match(f) }, { res, mode => distilled.json_body<TaskRunPostHogReferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +375,7 @@ pub fn create_tasks_runs_clear_conversation(req: CreateTasksRunsClearConversatio
     target.push("/clear_conversation/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsClearConversation", method: "TaskRuns/CreateTasksRunsClearConversation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/clear_conversation/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_clear_conversation_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +425,7 @@ pub fn create_tasks_runs_command(req: CreateTasksRunsCommandRequest) -> TaskRunC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsCommand", method: "TaskRuns/CreateTasksRunsCommand", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/command/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_command_match(f) }, { res, mode => distilled.json_body<TaskRunCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +461,7 @@ pub fn create_tasks_runs_heartbeat(req: CreateTasksRunsHeartbeatRequest) -> ()
     target.push("/heartbeat/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsHeartbeat", method: "TaskRuns/CreateTasksRunsHeartbeat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/heartbeat/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_heartbeat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +503,7 @@ pub fn create_tasks_runs_relay_message(req: CreateTasksRunsRelayMessageRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsRelayMessage", method: "TaskRuns/CreateTasksRunsRelayMessage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/relay_message/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_relay_message_match(f) }, { res, mode => distilled.json_body<TaskRunRelayMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +546,7 @@ pub fn create_tasks_runs_subscription_token(req: CreateTasksRunsSubscriptionToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsSubscriptionToken", method: "TaskRuns/CreateTasksRunsSubscriptionToken", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/subscription_token/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_subscription_token_match(f) }, { res, mode => distilled.json_body<TaskRunSubscriptionTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +582,7 @@ pub fn create_tasks_runs_task_session_sync(req: CreateTasksRunsTaskSessionSyncRe
     target.push("/task_session_sync/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTasksRunsTaskSessionSync", method: "TaskRuns/CreateTasksRunsTaskSessionSync", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/task_session_sync/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tasks_runs_task_session_sync_match(f) }, { res, mode => distilled.json_body<TaskSessionSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +615,7 @@ pub fn get_tasks_run(req: GetTasksRunRequest) -> TaskRunDetailDTO
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRun", method: "TaskRuns/GetTasksRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_run_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +656,7 @@ pub fn get_tasks_runs_artifacts_preview(req: GetTasksRunsArtifactsPreviewRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsArtifactsPreview", method: "TaskRuns/GetTasksRunsArtifactsPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/{artifact_id}/preview/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.artifact_id", .Str(req.artifact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id)), ("artifact_id", distilled.to_value(req.artifact_id)), ("scripts", distilled.told(req.scripts)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_artifacts_preview_match(f) }, { res, mode => distilled.json_body<TaskRunArtifactPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +688,7 @@ pub fn get_tasks_runs_compute_usage(req: GetTasksRunsComputeUsageRequest) -> Tas
     target.push("/compute_usage/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsComputeUsage", method: "TaskRuns/GetTasksRunsComputeUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/compute_usage/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_compute_usage_match(f) }, { res, mode => distilled.json_body<TaskRunComputeUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +719,7 @@ pub fn get_tasks_runs_connection_token(req: GetTasksRunsConnectionTokenRequest) 
     target.push("/connection_token/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsConnectionToken", method: "TaskRuns/GetTasksRunsConnectionToken", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/connection_token/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_connection_token_match(f) }, { res, mode => distilled.json_body<ConnectionTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +794,7 @@ pub fn get_tasks_runs_log_entry(req: GetTasksRunsLogEntryRequest) -> TaskRunLogP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsLogEntry", method: "TaskRuns/GetTasksRunsLogEntry", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/log_entries/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("event_types", distilled.told(req.event_types)), ("exclude_types", distilled.told(req.exclude_types)), ("limit", distilled.told(req.limit)), ("output", distilled.told(req.output)), ("scope", distilled.told(req.r#scope)), ("start", distilled.told(req.start)), ("tail_bytes", distilled.told(req.tail_bytes)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_log_entry_match(f) }, { res, mode => distilled.json_body<TaskRunLogPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +827,7 @@ pub fn get_tasks_runs_preview(req: GetTasksRunsPreviewRequest) -> ()
     target.push("/preview/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsPreview", method: "TaskRuns/GetTasksRunsPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/preview/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_preview_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +883,7 @@ pub fn get_tasks_runs_stream(req: GetTasksRunsStreamRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsStream", method: "TaskRuns/GetTasksRunsStream", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/stream/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +919,7 @@ pub fn get_tasks_runs_stream_token(req: GetTasksRunsStreamTokenRequest) -> Strea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsStreamToken", method: "TaskRuns/GetTasksRunsStreamToken", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/stream_token/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id)), ("resync", distilled.told(req.resync))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_stream_token_match(f) }, { res, mode => distilled.json_body<StreamReadTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +949,7 @@ pub fn get_tasks_runs_task_session(req: GetTasksRunsTaskSessionRequest) -> TaskS
     target.push("/task_session/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTasksRunsTaskSession", method: "TaskRuns/GetTasksRunsTaskSession", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/task_session/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_runs_task_session_match(f) }, { res, mode => distilled.json_body<TaskSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +984,7 @@ pub fn list_tasks_runs(req: ListTasksRunsRequest) -> PaginatedTaskRunDetailDTOLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTasksRuns", method: "TaskRuns/ListTasksRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_runs_match(f) }, { res, mode => distilled.json_body<PaginatedTaskRunDetailDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1024,7 @@ pub fn tasks_runs_artifacts_download_create(req: TasksRunsArtifactsDownloadCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsArtifactsDownloadCreate", method: "TaskRuns/TasksRunsArtifactsDownloadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/download/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_artifacts_download_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1059,7 @@ pub fn tasks_runs_artifacts_download_retrieve(req: TasksRunsArtifactsDownloadRet
     target.push("/download/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsArtifactsDownloadRetrieve", method: "TaskRuns/TasksRunsArtifactsDownloadRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/{artifact_id}/download/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.artifact_id", .Str(req.artifact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id)), ("artifact_id", distilled.to_value(req.artifact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_artifacts_download_retrieve_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1072,6 +1098,7 @@ pub fn tasks_runs_artifacts_finalize_upload_create(req: TasksRunsArtifactsFinali
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsArtifactsFinalizeUploadCreate", method: "TaskRuns/TasksRunsArtifactsFinalizeUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/finalize_upload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_artifacts_finalize_upload_create_match(f) }, { res, mode => distilled.json_body<TaskRunArtifactsFinalizeUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1138,7 @@ pub fn tasks_runs_artifacts_prepare_upload_create(req: TasksRunsArtifactsPrepare
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsArtifactsPrepareUploadCreate", method: "TaskRuns/TasksRunsArtifactsPrepareUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/artifacts/prepare_upload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_artifacts_prepare_upload_create_match(f) }, { res, mode => distilled.json_body<TaskRunArtifactsPrepareUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1151,6 +1179,7 @@ pub fn tasks_runs_cancel_create(req: TasksRunsCancelCreateRequest) -> TaskRunDet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsCancelCreate", method: "TaskRuns/TasksRunsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_cancel_create_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1213,7 @@ pub fn tasks_runs_resume_in_cloud_create(req: TasksRunsResumeInCloudCreateReques
     target.push("/resume_in_cloud/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsResumeInCloudCreate", method: "TaskRuns/TasksRunsResumeInCloudCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/resume_in_cloud/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_resume_in_cloud_create_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1256,7 @@ pub fn tasks_runs_start_create(req: TasksRunsStartCreateRequest) -> TaskDetailDT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TasksRunsStartCreate", method: "TaskRuns/TasksRunsStartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/start/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tasks_runs_start_create_match(f) }, { res, mode => distilled.json_body<TaskDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1273,6 +1304,7 @@ pub fn update_tasks_runs_partial(req: UpdateTasksRunsPartialRequest) -> TaskRunD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTasksRunsPartial", method: "TaskRuns/UpdateTasksRunsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tasks_runs_partial_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1311,6 +1343,7 @@ pub fn update_tasks_runs_set_output_partial(req: UpdateTasksRunsSetOutputPartial
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTasksRunsSetOutputPartial", method: "TaskRuns/UpdateTasksRunsSetOutputPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/set_output/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tasks_runs_set_output_partial_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1381,7 @@ pub fn update_tasks_runs_set_summary_partial(req: UpdateTasksRunsSetSummaryParti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTasksRunsSetSummaryPartial", method: "TaskRuns/UpdateTasksRunsSetSummaryPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tasks/{task_id}/runs/{id}/set_summary/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.task_id", .Str(req.task_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tasks_runs_set_summary_partial_match(f) }, { res, mode => distilled.json_body<TaskRunDetailDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -25,6 +25,7 @@ pub fn events_retention_deletion_count(req: EventsRetentionDeletionCountRequest)
     distilled.push_query(mut target, "retention_months", "${req.retention_months}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EventsRetentionDeletionCount", method: "EventsRetention/EventsRetentionDeletionCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/events_retention/deletion_count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("retention_months", distilled.to_value(req.retention_months))], [], [], []) }
     match move distilled.execute(op, to, call, { f => events_retention_deletion_count_match(f) }, { res, mode => distilled.json_body<EventsDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -47,6 +48,7 @@ pub fn get_events_retention(req: GetEventsRetentionRequest) -> EventsRetention2
     target.push("/events_retention/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventsRetention", method: "EventsRetention/GetEventsRetention", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/events_retention/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventsRetention2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_organization_events_retention(req: GetOrganizationEventsRetentionRequ
     target.push("/events_retention_setting/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetOrganizationEventsRetention", method: "EventsRetention/GetOrganizationEventsRetention", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/events_retention_setting/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<OrganizationEventsRetention>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn organization_events_retention_deletion_count(req: OrganizationEventsReten
     distilled.push_query(mut target, "retention_months", "${req.retention_months}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.OrganizationEventsRetentionDeletionCount", method: "EventsRetention/OrganizationEventsRetentionDeletionCount", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/events_retention_setting/deletion_count/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("retention_months", distilled.to_value(req.retention_months))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organization_events_retention_deletion_count_match(f) }, { res, mode => distilled.json_body<EventsDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +121,7 @@ pub fn organization_events_retention_downgrade_deletion_count(req: OrganizationE
     distilled.push_query(mut target, "retention_months", "${req.retention_months}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.OrganizationEventsRetentionDowngradeDeletionCount", method: "EventsRetention/OrganizationEventsRetentionDowngradeDeletionCount", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/events_retention_setting/downgrade_deletion_count/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("retention_months", distilled.to_value(req.retention_months))], [], [], []) }
     match move distilled.execute(op, to, call, { f => organization_events_retention_downgrade_deletion_count_match(f) }, { res, mode => distilled.json_body<EventsDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +156,7 @@ pub fn update_events_retention(req: UpdateEventsRetentionRequest) -> EventsReten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEventsRetention", method: "EventsRetention/UpdateEventsRetention", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/events_retention/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_events_retention_match(f) }, { res, mode => distilled.json_body<EventsRetention2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +191,7 @@ pub fn update_organization_events_retention(req: UpdateOrganizationEventsRetenti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateOrganizationEventsRetention", method: "EventsRetention/UpdateOrganizationEventsRetention", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/events_retention_setting/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_events_retention_match(f) }, { res, mode => distilled.json_body<OrganizationEventsRetention>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

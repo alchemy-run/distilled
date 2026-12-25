@@ -32,6 +32,7 @@ pub fn add_project_to_promotion_environment(req: AddProjectToPromotionEnvironmen
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "N8n.AddProjectToPromotionEnvironment", method: "N8n/AddProjectToPromotionEnvironment", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/projects/{projectId}")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone())), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("projectId", distilled.to_value(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_to_promotion_environment_match(f) }, { res, mode => distilled.json_body<AddProjectToPromotionEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn add_users_to_project(req: AddUsersToProjectRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.AddUsersToProject", method: "N8n/AddUsersToProject", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/users")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_users_to_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn apply_package(req: ApplyPackageRequest) -> ApplyPackageResultDtoGenerated
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.ApplyPackage", method: "N8n/ApplyPackage", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/apply")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_package_match(f) }, { res, mode => distilled.json_body<ApplyPackageResultDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn apply_project_selection(req: ApplyProjectSelectionRequest) -> ApplyPackag
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.ApplyProjectSelection", method: "N8n/ApplyProjectSelection", system: "n8n-api", attributes: [("url.template", .Str("/promotions/projects/{projectId}/apply")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_project_selection_match(f) }, { res, mode => distilled.json_body<ApplyPackageResultDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +226,7 @@ pub fn archive_agent(req: ArchiveAgentRequest) -> AgentPublicDtoGenerated
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.ArchiveAgent", method: "N8n/ArchiveAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}/archive")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_agent_match(f) }, { res, mode => distilled.json_body<AgentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +255,7 @@ pub fn archive_workflow(req: ArchiveWorkflowRequest) -> WorkflowPublicDtoGenerat
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.ArchiveWorkflow", method: "N8n/ArchiveWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/archive")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_workflow_match(f) }, { res, mode => distilled.json_body<WorkflowPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +290,7 @@ pub fn cancel_test_run(req: CancelTestRunRequest) -> CancelTestRunResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "N8n.CancelTestRun", method: "N8n/CancelTestRun", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/test-runs/{runId}/cancel")), ("n8n.workflow_id", .Str(req.workflow_id.clone())), ("n8n.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("runId", distilled.to_value(req.run_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_test_run_match(f) }, { res, mode => distilled.json_body<CancelTestRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn change_role(req: ChangeRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.ChangeRole", method: "N8n/ChangeRole", system: "n8n-api", attributes: [("url.template", .Str("/users/{userId}/role")), ("n8n.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +365,7 @@ pub fn change_user_role_in_project(req: ChangeUserRoleInProjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.ChangeUserRoleInProject", method: "N8n/ChangeUserRoleInProject", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/users/{userId}")), ("n8n.project_id", .Str(req.project_id.clone())), ("n8n.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_user_role_in_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +395,7 @@ pub fn clear_data_table_rows(req: ClearDataTableRowsRequest) -> ClearDataTableRo
     target.push("/rows/clear")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.ClearDataTableRows", method: "N8n/ClearDataTableRows", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/rows/clear")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_data_table_rows_match(f) }, { res, mode => distilled.json_body<ClearDataTableRowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +431,7 @@ pub fn connect_promotion_checkout(req: ConnectPromotionCheckoutRequest) -> Promo
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "N8n.ConnectPromotionCheckout", method: "N8n/ConnectPromotionCheckout", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/connect")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_promotion_checkout_match(f) }, { res, mode => distilled.json_body<PromotionCheckoutPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn continue_apply_package(req: ContinueApplyPackageRequest) -> ApplyPackageR
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.ContinueApplyPackage", method: "N8n/ContinueApplyPackage", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/apply/continue")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => continue_apply_package_match(f) }, { res, mode => distilled.json_body<ApplyPackageResultDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +541,7 @@ pub fn continue_apply_project_selection(req: ContinueApplyProjectSelectionReques
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.ContinueApplyProjectSelection", method: "N8n/ContinueApplyProjectSelection", system: "n8n-api", attributes: [("url.template", .Str("/promotions/projects/{projectId}/apply/continue")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => continue_apply_project_selection_match(f) }, { res, mode => distilled.json_body<ApplyPackageResultDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +585,7 @@ pub fn create_agent(req: CreateAgentRequest) -> CreateAgentResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateAgent", method: "N8n/CreateAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_match(f) }, { res, mode => distilled.json_body<CreateAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +632,7 @@ pub fn create_ai_preference(req: CreateAiPreferenceRequest) -> AiPreferencePubli
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateAiPreference", method: "N8n/CreateAiPreference", system: "n8n-api", attributes: [("url.template", .Str("/ai-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_preference_match(f) }, { res, mode => distilled.json_body<AiPreferencePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +678,7 @@ pub fn create_credential(req: CreateCredentialRequest) -> CredentialPublicDtoGen
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateCredential", method: "N8n/CreateCredential", system: "n8n-api", attributes: [("url.template", .Str("/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => create_credential_match(f) }, { res, mode => distilled.json_body<CredentialPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +719,7 @@ pub fn create_credential_type_policy_document(req: CreateCredentialTypePolicyDoc
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateCredentialTypePolicyDocument", method: "N8n/CreateCredentialTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_credential_type_policy_document_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyDocumentWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +761,7 @@ pub fn create_data_table(req: CreateDataTableRequest) -> DataTablePublicDtoGener
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateDataTable", method: "N8n/CreateDataTable", system: "n8n-api", attributes: [("url.template", .Str("/data-tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_table_match(f) }, { res, mode => distilled.json_body<DataTablePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +804,7 @@ pub fn create_data_table_column(req: CreateDataTableColumnRequest) -> DataTableC
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateDataTableColumn", method: "N8n/CreateDataTableColumn", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/columns")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_table_column_match(f) }, { res, mode => distilled.json_body<DataTableColumnPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +847,7 @@ pub fn create_data_table_rows(req: CreateDataTableRowsRequest) -> CreateDataTabl
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateDataTableRows", method: "N8n/CreateDataTableRows", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/rows")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_table_rows_match(f) }, { res, mode => distilled.json_body<CreateDataTableRowsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +889,7 @@ pub fn create_folder(req: CreateFolderRequest) -> CreateFolderResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateFolder", method: "N8n/CreateFolder", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/folders")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folder_match(f) }, { res, mode => distilled.json_body<CreateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +928,7 @@ pub fn create_log_streaming_destination(req: CreateLogStreamingDestinationReques
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateLogStreamingDestination", method: "N8n/CreateLogStreamingDestination", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_log_streaming_destination_match(f) }, { res, mode => distilled.json_body<LogStreamingDestinationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +968,7 @@ pub fn create_node_type_policy_document(req: CreateNodeTypePolicyDocumentRequest
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateNodeTypePolicyDocument", method: "N8n/CreateNodeTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_node_type_policy_document_match(f) }, { res, mode => distilled.json_body<PolicyDocumentWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1010,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateProject", method: "N8n/CreateProject", system: "n8n-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1050,7 @@ pub fn create_promotion_environment(req: CreatePromotionEnvironmentRequest) -> P
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreatePromotionEnvironment", method: "N8n/CreatePromotionEnvironment", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_promotion_environment_match(f) }, { res, mode => distilled.json_body<PromotionEnvironmentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1096,7 @@ pub fn create_promotion_provider(req: CreatePromotionProviderRequest) -> CreateP
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreatePromotionProvider", method: "N8n/CreatePromotionProvider", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_promotion_provider_match(f) }, { res, mode => distilled.json_body<CreatePromotionProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1138,7 @@ pub fn create_role(req: CreateRoleRequest) -> RolePublicDtoGenerated
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateRole", method: "N8n/CreateRole", system: "n8n-api", attributes: [("url.template", .Str("/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_match(f) }, { res, mode => distilled.json_body<RolePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1184,7 @@ pub fn create_role_mapping_rule(req: CreateRoleMappingRuleRequest) -> RoleMappin
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateRoleMappingRule", method: "N8n/CreateRoleMappingRule", system: "n8n-api", attributes: [("url.template", .Str("/role-mapping-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_mapping_rule_match(f) }, { res, mode => distilled.json_body<RoleMappingRulePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1222,7 @@ pub fn create_tag(req: CreateTagRequest) -> TagPublicDtoGenerated
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateTag", method: "N8n/CreateTag", system: "n8n-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<TagPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1229,6 +1258,7 @@ pub fn create_test_run(req: CreateTestRunRequest) -> CreateTestRunResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "N8n.CreateTestRun", method: "N8n/CreateTestRun", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/test-runs")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_test_run_match(f) }, { res, mode => distilled.json_body<CreateTestRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1293,7 @@ pub fn create_user(req: CreateUserRequest) -> Vec<CreateUserResponseBodyItem>
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateUser", method: "N8n/CreateUser", system: "n8n-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<Vec<CreateUserResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1302,6 +1333,7 @@ pub fn create_variable(req: CreateVariableRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateVariable", method: "N8n/CreateVariable", system: "n8n-api", attributes: [("url.template", .Str("/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1382,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.CreateWorkflow", method: "N8n/CreateWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_match(f) }, { res, mode => distilled.json_body<CreateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1413,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> DeleteAgentResponse
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteAgent", method: "N8n/DeleteAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_match(f) }, { res, mode => distilled.json_body<DeleteAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1440,7 @@ pub fn delete_ai_preference(req: DeleteAiPreferenceRequest) -> ()
     distilled.push_label(mut target, "aiPreferenceId", req.ai_preference_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteAiPreference", method: "N8n/DeleteAiPreference", system: "n8n-api", attributes: [("url.template", .Str("/ai-preferences/{aiPreferenceId}")), ("n8n.ai_preference_id", .Str(req.ai_preference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiPreferenceId", distilled.to_value(req.ai_preference_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_preference_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1467,7 @@ pub fn delete_credential(req: DeleteCredentialRequest) -> DeleteCredentialRespon
     distilled.push_label(mut target, "credentialId", req.credential_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteCredential", method: "N8n/DeleteCredential", system: "n8n-api", attributes: [("url.template", .Str("/credentials/{credentialId}")), ("n8n.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_match(f) }, { res, mode => distilled.json_body<DeleteCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1497,7 @@ pub fn delete_credential_type_policy_document(req: DeleteCredentialTypePolicyDoc
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteCredentialTypePolicyDocument", method: "N8n/DeleteCredentialTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/policies/{policyId}")), ("n8n.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_type_policy_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1488,6 +1525,7 @@ pub fn delete_data_table(req: DeleteDataTableRequest) -> ()
     distilled.push_label(mut target, "dataTableId", req.data_table_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteDataTable", method: "N8n/DeleteDataTable", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1554,7 @@ pub fn delete_data_table_column(req: DeleteDataTableColumnRequest) -> ()
     distilled.push_label(mut target, "columnId", req.column_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteDataTableColumn", method: "N8n/DeleteDataTableColumn", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/columns/{columnId}")), ("n8n.data_table_id", .Str(req.data_table_id.clone())), ("n8n.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_table_column_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1591,7 @@ pub fn delete_data_table_rows(req: DeleteDataTableRowsRequest) -> DeleteDataTabl
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteDataTableRows", method: "N8n/DeleteDataTableRows", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/rows/delete")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("filter", distilled.to_value(req.filter)), ("returnData", distilled.told(req.return_data)), ("dryRun", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_table_rows_match(f) }, { res, mode => distilled.json_body<DeleteDataTableRowsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1582,6 +1622,7 @@ pub fn delete_execution(req: DeleteExecutionRequest) -> DeleteExecutionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/executions/{executionId}"))]
     distilled.set_fact(mut facts, "n8n.execution_id", .Int(req.execution_id))
     let op = described(distilled.Operation { name: "N8n.DeleteExecution", method: "N8n/DeleteExecution", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_execution_match(f) }, { res, mode => distilled.json_body<DeleteExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1617,6 +1658,7 @@ pub fn delete_folder(req: DeleteFolderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteFolder", method: "N8n/DeleteFolder", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/folders/{folderId}")), ("n8n.project_id", .Str(req.project_id.clone())), ("n8n.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("folderId", distilled.to_value(req.folder_id)), ("transferToFolderId", distilled.told(req.transfer_to_folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1647,6 +1689,7 @@ pub fn delete_log_streaming_destination(req: DeleteLogStreamingDestinationReques
     distilled.push_label(mut target, "destinationId", req.destination_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteLogStreamingDestination", method: "N8n/DeleteLogStreamingDestination", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/destinations/{destinationId}")), ("n8n.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_streaming_destination_match(f) }, { res, mode => distilled.json_body<LogStreamingDestinationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1676,6 +1719,7 @@ pub fn delete_node_type_policy_document(req: DeleteNodeTypePolicyDocumentRequest
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteNodeTypePolicyDocument", method: "N8n/DeleteNodeTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/policies/{policyId}")), ("n8n.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_type_policy_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1748,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteProject", method: "N8n/DeleteProject", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1779,7 @@ pub fn delete_promotion_environment(req: DeletePromotionEnvironmentRequest) -> (
     distilled.push_label(mut target, "promotionEnvironmentId", req.promotion_environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeletePromotionEnvironment", method: "N8n/DeletePromotionEnvironment", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_promotion_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1808,7 @@ pub fn delete_promotion_provider(req: DeletePromotionProviderRequest) -> ()
     distilled.push_label(mut target, "promotionProviderId", req.promotion_provider_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeletePromotionProvider", method: "N8n/DeletePromotionProvider", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers/{promotionProviderId}")), ("n8n.promotion_provider_id", .Str(req.promotion_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionProviderId", distilled.to_value(req.promotion_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_promotion_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1841,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> RolePublicDtoGenerated
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteRole", method: "N8n/DeleteRole", system: "n8n-api", attributes: [("url.template", .Str("/roles/{roleSlug}")), ("n8n.role_slug", .Str(req.role_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleSlug", distilled.to_value(req.role_slug)), ("reassignRoleSlug", distilled.told(req.reassign_role_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_match(f) }, { res, mode => distilled.json_body<RolePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1870,7 @@ pub fn delete_role_mapping_rule(req: DeleteRoleMappingRuleRequest) -> RoleMappin
     distilled.push_label(mut target, "roleMappingRuleId", req.role_mapping_rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteRoleMappingRule", method: "N8n/DeleteRoleMappingRule", system: "n8n-api", attributes: [("url.template", .Str("/role-mapping-rules/{roleMappingRuleId}")), ("n8n.role_mapping_rule_id", .Str(req.role_mapping_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleMappingRuleId", distilled.to_value(req.role_mapping_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_mapping_rule_match(f) }, { res, mode => distilled.json_body<RoleMappingRulePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1896,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> TagPublicDtoGenerated
     distilled.push_label(mut target, "tagId", req.tag_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteTag", method: "N8n/DeleteTag", system: "n8n-api", attributes: [("url.template", .Str("/tags/{tagId}")), ("n8n.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { res, mode => distilled.json_body<TagPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1876,6 +1926,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteUser", method: "N8n/DeleteUser", system: "n8n-api", attributes: [("url.template", .Str("/users/{userId}")), ("n8n.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("transferId", distilled.told(req.transfer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1905,6 +1956,7 @@ pub fn delete_user_from_project(req: DeleteUserFromProjectRequest) -> ()
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteUserFromProject", method: "N8n/DeleteUserFromProject", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/users/{userId}")), ("n8n.project_id", .Str(req.project_id.clone())), ("n8n.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_from_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1983,7 @@ pub fn delete_variable(req: DeleteVariableRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteVariable", method: "N8n/DeleteVariable", system: "n8n-api", attributes: [("url.template", .Str("/variables/{id}")), ("n8n.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +2010,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     distilled.push_label(mut target, "workflowId", req.workflow_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.DeleteWorkflow", method: "N8n/DeleteWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2042,7 @@ pub fn disconnect_promotion_checkout(req: DisconnectPromotionCheckoutRequest) ->
     target.push("/disconnect")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.DisconnectPromotionCheckout", method: "N8n/DisconnectPromotionCheckout", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/disconnect")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_promotion_checkout_match(f) }, { res, mode => distilled.json_body<PromotionCheckoutPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2051,6 +2106,7 @@ pub fn export_package(req: ExportPackageRequest, f: ([u8]) -> () fails E) -> htt
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "N8n.ExportPackage", method: "N8n/ExportPackage", system: "n8n-api", attributes: [("url.template", .Str("/n8n-packages/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => export_package_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2089,6 +2145,7 @@ pub fn generate_audit(req: GenerateAuditRequest) -> GenerateAuditResponseBody
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.GenerateAudit", method: "N8n/GenerateAudit", system: "n8n-api", attributes: [("url.template", .Str("/audit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_audit_match(f) }, { res, mode => distilled.json_body<GenerateAuditResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2117,6 +2174,7 @@ pub fn get_agent(req: GetAgentRequest) -> AgentPublicDtoGenerated
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetAgent", method: "N8n/GetAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_match(f) }, { res, mode => distilled.json_body<AgentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2144,6 +2202,7 @@ pub fn get_ai_preference(req: GetAiPreferenceRequest) -> AiPreferencePublicDtoGe
     distilled.push_label(mut target, "aiPreferenceId", req.ai_preference_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetAiPreference", method: "N8n/GetAiPreference", system: "n8n-api", attributes: [("url.template", .Str("/ai-preferences/{aiPreferenceId}")), ("n8n.ai_preference_id", .Str(req.ai_preference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiPreferenceId", distilled.to_value(req.ai_preference_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_preference_match(f) }, { res, mode => distilled.json_body<AiPreferencePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2231,7 @@ pub fn get_all_roles(req: GetAllRolesRequest) -> GetAllRolesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetAllRoles", method: "N8n/GetAllRoles", system: "n8n-api", attributes: [("url.template", .Str("/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("withUsageCount", distilled.told(req.with_usage_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_roles_match(f) }, { res, mode => distilled.json_body<GetAllRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2198,6 +2258,7 @@ pub fn get_credential(req: GetCredentialRequest) -> CredentialPublicDtoGenerated
     distilled.push_label(mut target, "credentialId", req.credential_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredential", method: "N8n/GetCredential", system: "n8n-api", attributes: [("url.template", .Str("/credentials/{credentialId}")), ("n8n.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_match(f) }, { res, mode => distilled.json_body<CredentialPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2232,6 +2293,7 @@ pub fn get_credential_dependencies(req: GetCredentialDependenciesRequest) -> Dep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentialDependencies", method: "N8n/GetCredentialDependencies", system: "n8n-api", attributes: [("url.template", .Str("/credentials/{credentialId}/dependencies")), ("n8n.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_dependencies_match(f) }, { res, mode => distilled.json_body<DependencyListPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2299,6 +2361,7 @@ pub fn get_credentials(req: GetCredentialsRequest) -> GetCredentialsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentials", method: "N8n/GetCredentials", system: "n8n-api", attributes: [("url.template", .Str("/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credentials_match(f) }, { res, mode => distilled.json_body<GetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2357,6 +2420,7 @@ pub fn get_credential_type(req: GetCredentialTypeRequest) -> GetCredentialTypeRe
     distilled.push_label(mut target, "credentialTypeName", req.credential_type_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentialType", method: "N8n/GetCredentialType", system: "n8n-api", attributes: [("url.template", .Str("/credentials/schema/{credentialTypeName}")), ("n8n.credential_type_name", .Str(req.credential_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialTypeName", distilled.to_value(req.credential_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_type_match(f) }, { res, mode => distilled.json_body<GetCredentialTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2383,6 +2447,7 @@ pub fn get_credential_type_instance_policy(req: GetCredentialTypeInstancePolicyR
     let target: str = "/credential-type-policies/instance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentialTypeInstancePolicy", method: "N8n/GetCredentialTypeInstancePolicy", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_type_instance_policy_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyEffectivePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2414,6 +2479,7 @@ pub fn get_credential_type_policy_attachments(req: GetCredentialTypePolicyAttach
     target.push("/attachments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentialTypePolicyAttachments", method: "N8n/GetCredentialTypePolicyAttachments", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/scopes/{scopeId}/attachments")), ("n8n.scope_id", .Str(req.scope_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_type_policy_attachments_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyAttachmentsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2440,6 +2506,7 @@ pub fn get_credential_type_policy_document(req: GetCredentialTypePolicyDocumentR
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentialTypePolicyDocument", method: "N8n/GetCredentialTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/policies/{policyId}")), ("n8n.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_type_policy_document_match(f) }, { res, mode => distilled.json_body<GetCredentialTypePolicyDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2468,6 +2535,7 @@ pub fn get_credential_type_project_policy(req: GetCredentialTypeProjectPolicyReq
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetCredentialTypeProjectPolicy", method: "N8n/GetCredentialTypeProjectPolicy", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/projects/{projectId}")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credential_type_project_policy_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyEffectivePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2493,6 +2561,7 @@ pub fn get_data_table(req: GetDataTableRequest) -> DataTablePublicDtoGenerated
     distilled.push_label(mut target, "dataTableId", req.data_table_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetDataTable", method: "N8n/GetDataTable", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_table_match(f) }, { res, mode => distilled.json_body<DataTablePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2527,6 +2596,7 @@ pub fn get_data_table_dependencies(req: GetDataTableDependenciesRequest) -> Depe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetDataTableDependencies", method: "N8n/GetDataTableDependencies", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/dependencies")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_table_dependencies_match(f) }, { res, mode => distilled.json_body<DependencyListPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2666,7 @@ pub fn get_discover(req: GetDiscoverRequest) -> GetDiscoverResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetDiscover", method: "N8n/GetDiscover", system: "n8n-api", attributes: [("url.template", .Str("/discover"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include", distilled.told(req.include)), ("resource", distilled.told(req.resource)), ("operation", distilled.told(req.operation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discover_match(f) }, { res, mode => distilled.json_body<GetDiscoverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2633,6 +2704,7 @@ pub fn get_execution(req: GetExecutionRequest) -> GetExecutionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/executions/{executionId}"))]
     distilled.set_fact(mut facts, "n8n.execution_id", .Int(req.execution_id))
     let op = described(distilled.Operation { name: "N8n.GetExecution", method: "N8n/GetExecution", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id)), ("includeData", distilled.told(req.include_data)), ("ignoreDataSizeLimit", distilled.told(req.ignore_data_size_limit)), ("redactExecutionData", distilled.told(req.redact_execution_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_execution_match(f) }, { res, mode => distilled.json_body<GetExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2690,6 +2762,7 @@ pub fn get_executions(req: GetExecutionsRequest) -> GetExecutionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetExecutions", method: "N8n/GetExecutions", system: "n8n-api", attributes: [("url.template", .Str("/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("includeData", distilled.told(req.include_data)), ("ignoreDataSizeLimit", distilled.told(req.ignore_data_size_limit)), ("redactExecutionData", distilled.told(req.redact_execution_data)), ("status", distilled.told(req.status)), ("workflowId", distilled.told(req.workflow_id)), ("projectId", distilled.told(req.project_id)), ("startedAfter", distilled.told(req.started_after)), ("startedBefore", distilled.told(req.started_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_executions_match(f) }, { res, mode => distilled.json_body<GetExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2755,6 +2828,7 @@ pub fn get_execution_tags(req: GetExecutionTagsRequest) -> Vec<ExecutionTagsPubl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/executions/{executionId}/tags"))]
     distilled.set_fact(mut facts, "n8n.execution_id", .Int(req.execution_id))
     let op = described(distilled.Operation { name: "N8n.GetExecutionTags", method: "N8n/GetExecutionTags", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_execution_tags_match(f) }, { res, mode => distilled.json_body<Vec<ExecutionTagsPublicDtoGeneratedItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2784,6 +2858,7 @@ pub fn get_folder(req: GetFolderRequest) -> GetFolderResponse
     distilled.push_label(mut target, "folderId", req.folder_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetFolder", method: "N8n/GetFolder", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/folders/{folderId}")), ("n8n.project_id", .Str(req.project_id.clone())), ("n8n.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folder_match(f) }, { res, mode => distilled.json_body<GetFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2818,6 +2893,7 @@ pub fn get_insights_summary(req: GetInsightsSummaryRequest) -> GetInsightsSummar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetInsightsSummary", method: "N8n/GetInsightsSummary", system: "n8n-api", attributes: [("url.template", .Str("/insights/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_summary_match(f) }, { res, mode => distilled.json_body<GetInsightsSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2843,6 +2919,7 @@ pub fn get_installed_packages(req: GetInstalledPackagesRequest) -> Vec<GetInstal
     let target: str = "/community-packages"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetInstalledPackages", method: "N8n/GetInstalledPackages", system: "n8n-api", attributes: [("url.template", .Str("/community-packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_installed_packages_match(f) }, { res, mode => distilled.json_body<Vec<GetInstalledPackagesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2890,6 +2967,7 @@ pub fn get_instance_apply_change_details(req: GetInstanceApplyChangeDetailsReque
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.GetInstanceApplyChangeDetails", method: "N8n/GetInstanceApplyChangeDetails", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/changes/details")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_apply_change_details_match(f) }, { res, mode => distilled.json_body<PromotionResourceDetailsDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2930,6 +3008,7 @@ pub fn get_instance_apply_changes(req: GetInstanceApplyChangesRequest) -> GetIns
     target.push("/changes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetInstanceApplyChanges", method: "N8n/GetInstanceApplyChanges", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/changes")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_apply_changes_match(f) }, { res, mode => distilled.json_body<GetInstanceApplyChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2956,6 +3035,7 @@ pub fn get_ldap_configuration(req: GetLdapConfigurationRequest) -> LdapConfigura
     let target: str = "/settings/ldap"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetLdapConfiguration", method: "N8n/GetLdapConfiguration", system: "n8n-api", attributes: [("url.template", .Str("/settings/ldap"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["bindingAdminPassword", "connectionUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_ldap_configuration_match(f) }, { res, mode => distilled.json_body<LdapConfigurationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2986,6 +3066,7 @@ pub fn get_ldap_sync(req: GetLdapSyncRequest) -> GetLdapSyncResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetLdapSync", method: "N8n/GetLdapSync", system: "n8n-api", attributes: [("url.template", .Str("/settings/ldap/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ldap_sync_match(f) }, { res, mode => distilled.json_body<GetLdapSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3046,6 +3127,7 @@ pub fn get_log_streaming_destination(req: GetLogStreamingDestinationRequest) -> 
     distilled.push_label(mut target, "destinationId", req.destination_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetLogStreamingDestination", method: "N8n/GetLogStreamingDestination", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/destinations/{destinationId}")), ("n8n.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_log_streaming_destination_match(f) }, { res, mode => distilled.json_body<LogStreamingDestinationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3070,6 +3152,7 @@ pub fn get_log_streaming_destinations(req: GetLogStreamingDestinationsRequest) -
     let target: str = "/settings/log-streaming/destinations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetLogStreamingDestinations", method: "N8n/GetLogStreamingDestinations", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_log_streaming_destinations_match(f) }, { res, mode => distilled.json_body<GetLogStreamingDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3094,6 +3177,7 @@ pub fn get_log_streaming_event_types(req: GetLogStreamingEventTypesRequest) -> G
     let target: str = "/settings/log-streaming/event-types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetLogStreamingEventTypes", method: "N8n/GetLogStreamingEventTypes", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/event-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_log_streaming_event_types_match(f) }, { res, mode => distilled.json_body<GetLogStreamingEventTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3120,6 +3204,7 @@ pub fn get_node_type_instance_policy(req: GetNodeTypeInstancePolicyRequest) -> P
     let target: str = "/node-type-policies/instance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetNodeTypeInstancePolicy", method: "N8n/GetNodeTypeInstancePolicy", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_type_instance_policy_match(f) }, { res, mode => distilled.json_body<PolicyEffectivePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3151,6 +3236,7 @@ pub fn get_node_type_policy_attachments(req: GetNodeTypePolicyAttachmentsRequest
     target.push("/attachments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetNodeTypePolicyAttachments", method: "N8n/GetNodeTypePolicyAttachments", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/scopes/{scopeId}/attachments")), ("n8n.scope_id", .Str(req.scope_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_type_policy_attachments_match(f) }, { res, mode => distilled.json_body<PolicyAttachmentsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3177,6 +3263,7 @@ pub fn get_node_type_policy_document(req: GetNodeTypePolicyDocumentRequest) -> G
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetNodeTypePolicyDocument", method: "N8n/GetNodeTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/policies/{policyId}")), ("n8n.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_type_policy_document_match(f) }, { res, mode => distilled.json_body<GetNodeTypePolicyDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3205,6 +3292,7 @@ pub fn get_node_type_project_policy(req: GetNodeTypeProjectPolicyRequest) -> Pol
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetNodeTypeProjectPolicy", method: "N8n/GetNodeTypeProjectPolicy", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/projects/{projectId}")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_type_project_policy_match(f) }, { res, mode => distilled.json_body<PolicyEffectivePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3229,6 +3317,7 @@ pub fn get_oidc_configuration(req: GetOidcConfigurationRequest) -> OidcConfigura
     let target: str = "/settings/sso/oidc"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetOidcConfiguration", method: "N8n/GetOidcConfiguration", system: "n8n-api", attributes: [("url.template", .Str("/settings/sso/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_oidc_configuration_match(f) }, { res, mode => distilled.json_body<OidcConfigurationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3253,6 +3342,7 @@ pub fn get_otel_settings(req: GetOtelSettingsRequest) -> OtelSettingsPublicDtoGe
     let target: str = "/settings/otel"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetOtelSettings", method: "N8n/GetOtelSettings", system: "n8n-api", attributes: [("url.template", .Str("/settings/otel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_otel_settings_match(f) }, { res, mode => distilled.json_body<OtelSettingsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3374,7 @@ pub fn get_projects(req: GetProjectsRequest) -> GetProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetProjects", method: "N8n/GetProjects", system: "n8n-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_match(f) }, { res, mode => distilled.json_body<GetProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3352,6 +3443,7 @@ pub fn get_project_users(req: GetProjectUsersRequest) -> GetProjectUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetProjectUsers", method: "N8n/GetProjectUsers", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/users")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_users_match(f) }, { res, mode => distilled.json_body<GetProjectUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3437,6 +3529,7 @@ pub fn get_promotion_change_details(req: GetPromotionChangeDetailsRequest) -> Pr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/promotions/projects/{projectId}/changes/{direction}/details")), ("n8n.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "n8n.direction", .Str(req.direction.to_str()))
     let op = described(distilled.Operation { name: "N8n.GetPromotionChangeDetails", method: "N8n/GetPromotionChangeDetails", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("direction", distilled.to_value(req.direction)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_change_details_match(f) }, { res, mode => distilled.json_body<PromotionResourceDetailsDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3487,6 +3580,7 @@ pub fn get_promotion_changes(req: GetPromotionChangesRequest) -> GetPromotionCha
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/promotions/projects/{projectId}/changes/{direction}")), ("n8n.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "n8n.direction", .Str(req.direction.to_str()))
     let op = described(distilled.Operation { name: "N8n.GetPromotionChanges", method: "N8n/GetPromotionChanges", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("direction", distilled.to_value(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_changes_match(f) }, { res, mode => distilled.json_body<GetPromotionChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3516,6 +3610,7 @@ pub fn get_promotion_environment(req: GetPromotionEnvironmentRequest) -> Promoti
     distilled.push_label(mut target, "promotionEnvironmentId", req.promotion_environment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionEnvironment", method: "N8n/GetPromotionEnvironment", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_environment_match(f) }, { res, mode => distilled.json_body<PromotionEnvironmentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3646,7 @@ pub fn get_promotion_environment_missing_projects(req: GetPromotionEnvironmentMi
     target.push("/missing-projects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionEnvironmentMissingProjects", method: "N8n/GetPromotionEnvironmentMissingProjects", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/missing-projects")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_environment_missing_projects_match(f) }, { res, mode => distilled.json_body<GetPromotionEnvironmentMissingProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3579,6 +3675,7 @@ pub fn get_promotion_environment_projects(req: GetPromotionEnvironmentProjectsRe
     target.push("/projects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionEnvironmentProjects", method: "N8n/GetPromotionEnvironmentProjects", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/projects")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_environment_projects_match(f) }, { res, mode => distilled.json_body<GetPromotionEnvironmentProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3718,7 @@ pub fn get_promotion_environments(req: GetPromotionEnvironmentsRequest) -> GetPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionEnvironments", method: "N8n/GetPromotionEnvironments", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("scope", distilled.told(req.r#scope)), ("direction", distilled.told(req.direction)), ("providerId", distilled.told(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_environments_match(f) }, { res, mode => distilled.json_body<GetPromotionEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3682,6 +3780,7 @@ pub fn get_promotion_provider(req: GetPromotionProviderRequest) -> PromotionProv
     distilled.push_label(mut target, "promotionProviderId", req.promotion_provider_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionProvider", method: "N8n/GetPromotionProvider", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers/{promotionProviderId}")), ("n8n.promotion_provider_id", .Str(req.promotion_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionProviderId", distilled.to_value(req.promotion_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_provider_match(f) }, { res, mode => distilled.json_body<PromotionProviderPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3726,6 +3825,7 @@ pub fn get_promotion_provider_repositories(req: GetPromotionProviderRepositories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionProviderRepositories", method: "N8n/GetPromotionProviderRepositories", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers/{promotionProviderId}/repositories")), ("n8n.promotion_provider_id", .Str(req.promotion_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionProviderId", distilled.to_value(req.promotion_provider_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_provider_repositories_match(f) }, { res, mode => distilled.json_body<GetPromotionProviderRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3808,6 +3908,7 @@ pub fn get_promotion_provider_repository_branches(req: GetPromotionProviderRepos
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionProviderRepositoryBranches", method: "N8n/GetPromotionProviderRepositoryBranches", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers/{promotionProviderId}/repositories/{repositoryId}/branches")), ("n8n.promotion_provider_id", .Str(req.promotion_provider_id.clone())), ("n8n.repository_id", .Str(req.repository_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionProviderId", distilled.to_value(req.promotion_provider_id)), ("repositoryId", distilled.to_value(req.repository_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_provider_repository_branches_match(f) }, { res, mode => distilled.json_body<GetPromotionProviderRepositoryBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3875,6 +3976,7 @@ pub fn get_promotion_providers(req: GetPromotionProvidersRequest) -> GetPromotio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionProviders", method: "N8n/GetPromotionProviders", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_providers_match(f) }, { res, mode => distilled.json_body<GetPromotionProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3934,6 +4036,7 @@ pub fn get_promotion_settings(req: GetPromotionSettingsRequest) -> PromotionSett
     let target: str = "/promotions/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetPromotionSettings", method: "N8n/GetPromotionSettings", system: "n8n-api", attributes: [("url.template", .Str("/promotions/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promotion_settings_match(f) }, { res, mode => distilled.json_body<PromotionSettingsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3960,6 +4063,7 @@ pub fn get_rate_limit_settings(req: GetRateLimitSettingsRequest) -> RateLimitSet
     let target: str = "/settings/rate-limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetRateLimitSettings", method: "N8n/GetRateLimitSettings", system: "n8n-api", attributes: [("url.template", .Str("/settings/rate-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rate_limit_settings_match(f) }, { res, mode => distilled.json_body<RateLimitSettingsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3990,6 +4094,7 @@ pub fn get_role(req: GetRoleRequest) -> GetRoleResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetRole", method: "N8n/GetRole", system: "n8n-api", attributes: [("url.template", .Str("/roles/{roleSlug}")), ("n8n.role_slug", .Str(req.role_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleSlug", distilled.to_value(req.role_slug)), ("withUsageCount", distilled.told(req.with_usage_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_match(f) }, { res, mode => distilled.json_body<GetRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4027,6 +4132,7 @@ pub fn get_role_mapping_rules(req: GetRoleMappingRulesRequest) -> GetRoleMapping
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetRoleMappingRules", method: "N8n/GetRoleMappingRules", system: "n8n-api", attributes: [("url.template", .Str("/role-mapping-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_mapping_rules_match(f) }, { res, mode => distilled.json_body<GetRoleMappingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4087,6 +4193,7 @@ pub fn get_saml_configuration(req: GetSamlConfigurationRequest) -> SamlConfigura
     let target: str = "/settings/sso/saml"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetSamlConfiguration", method: "N8n/GetSamlConfiguration", system: "n8n-api", attributes: [("url.template", .Str("/settings/sso/saml"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["signingPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_saml_configuration_match(f) }, { res, mode => distilled.json_body<SamlConfigurationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4112,6 +4219,7 @@ pub fn get_security_policy(req: GetSecurityPolicyRequest) -> SecurityPolicyPubli
     let target: str = "/settings/security-policy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetSecurityPolicy", method: "N8n/GetSecurityPolicy", system: "n8n-api", attributes: [("url.template", .Str("/settings/security-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_policy_match(f) }, { res, mode => distilled.json_body<SecurityPolicyPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4138,6 +4246,7 @@ pub fn get_source_control_status(req: GetSourceControlStatusRequest) -> GetSourc
     distilled.push_query(mut target, "direction", req.direction.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetSourceControlStatus", method: "N8n/GetSourceControlStatus", system: "n8n-api", attributes: [("url.template", .Str("/source-control/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("direction", distilled.to_value(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_source_control_status_match(f) }, { res, mode => distilled.json_body<GetSourceControlStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4163,6 +4272,7 @@ pub fn get_tag(req: GetTagRequest) -> TagPublicDtoGenerated
     distilled.push_label(mut target, "tagId", req.tag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetTag", method: "N8n/GetTag", system: "n8n-api", attributes: [("url.template", .Str("/tags/{tagId}")), ("n8n.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_match(f) }, { res, mode => distilled.json_body<TagPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4193,6 +4303,7 @@ pub fn get_tags(req: GetTagsRequest) -> GetTagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetTags", method: "N8n/GetTags", system: "n8n-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_match(f) }, { res, mode => distilled.json_body<GetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4263,6 +4374,7 @@ pub fn get_test_cases(req: GetTestCasesRequest) -> GetTestCasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetTestCases", method: "N8n/GetTestCases", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/test-runs/{runId}/test-cases")), ("n8n.workflow_id", .Str(req.workflow_id.clone())), ("n8n.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("runId", distilled.to_value(req.run_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_cases_match(f) }, { res, mode => distilled.json_body<GetTestCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4326,6 +4438,7 @@ pub fn get_test_run(req: GetTestRunRequest) -> GetTestRunResponse
     distilled.push_label(mut target, "runId", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetTestRun", method: "N8n/GetTestRun", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/test-runs/{runId}")), ("n8n.workflow_id", .Str(req.workflow_id.clone())), ("n8n.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_run_match(f) }, { res, mode => distilled.json_body<GetTestRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4363,6 +4476,7 @@ pub fn get_test_runs(req: GetTestRunsRequest) -> GetTestRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetTestRuns", method: "N8n/GetTestRuns", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/test-runs")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_runs_match(f) }, { res, mode => distilled.json_body<GetTestRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4428,6 +4542,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetUser", method: "N8n/GetUser", system: "n8n-api", attributes: [("url.template", .Str("/users/{userId}")), ("n8n.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("includeRole", distilled.told(req.include_role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4467,6 +4582,7 @@ pub fn get_users(req: GetUsersRequest) -> GetUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetUsers", method: "N8n/GetUsers", system: "n8n-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("includeRole", distilled.told(req.include_role)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<GetUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4539,6 +4655,7 @@ pub fn get_variables(req: GetVariablesRequest) -> GetVariablesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetVariables", method: "N8n/GetVariables", system: "n8n-api", attributes: [("url.template", .Str("/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("projectId", distilled.told(req.project_id)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variables_match(f) }, { res, mode => distilled.json_body<GetVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4602,6 +4719,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetWorkflow", method: "N8n/GetWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("excludePinnedData", distilled.told(req.exclude_pinned_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4638,6 +4756,7 @@ pub fn get_workflow_dependencies(req: GetWorkflowDependenciesRequest) -> Depende
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetWorkflowDependencies", method: "N8n/GetWorkflowDependencies", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/dependencies")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_dependencies_match(f) }, { res, mode => distilled.json_body<DependencyListPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4707,6 +4826,7 @@ pub fn get_workflow_history(req: GetWorkflowHistoryRequest) -> GetWorkflowHistor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetWorkflowHistory", method: "N8n/GetWorkflowHistory", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/history")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_history_match(f) }, { res, mode => distilled.json_body<GetWorkflowHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4794,6 +4914,7 @@ pub fn get_workflows(req: GetWorkflowsRequest) -> GetWorkflowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetWorkflows", method: "N8n/GetWorkflows", system: "n8n-api", attributes: [("url.template", .Str("/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("active", distilled.told(req.active)), ("tags", distilled.told(req.tags)), ("name", distilled.told(req.name)), ("projectId", distilled.told(req.project_id)), ("excludePinnedData", distilled.told(req.exclude_pinned_data)), ("includeParentFolder", distilled.told(req.include_parent_folder))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflows_match(f) }, { res, mode => distilled.json_body<GetWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4855,6 +4976,7 @@ pub fn get_workflow_tags(req: GetWorkflowTagsRequest) -> Vec<WorkflowTagsPublicD
     target.push("/tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetWorkflowTags", method: "N8n/GetWorkflowTags", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/tags")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_tags_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowTagsPublicDtoGeneratedItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4884,6 +5006,7 @@ pub fn get_workflow_version(req: GetWorkflowVersionRequest) -> GetWorkflowVersio
     distilled.push_label(mut target, "workflowVersionId", req.workflow_version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.GetWorkflowVersion", method: "N8n/GetWorkflowVersion", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/versions/{workflowVersionId}")), ("n8n.workflow_id", .Str(req.workflow_id.clone())), ("n8n.workflow_version_id", .Str(req.workflow_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("workflowVersionId", distilled.to_value(req.workflow_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_version_match(f) }, { res, mode => distilled.json_body<GetWorkflowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5018,6 +5141,7 @@ pub fn import_package(req: ImportPackageRequest) -> ImportResultDtoGenerated
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.ImportPackage", method: "N8n/ImportPackage", system: "n8n-api", attributes: [("url.template", .Str("/n8n-packages/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_package_match(f) }, { res, mode => distilled.json_body<ImportResultDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5096,6 +5220,7 @@ pub fn import_package_selection(req: ImportPackageSelectionRequest) -> ImportRes
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.ImportPackageSelection", method: "N8n/ImportPackageSelection", system: "n8n-api", attributes: [("url.template", .Str("/n8n-packages/import-selection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_package_selection_match(f) }, { res, mode => distilled.json_body<ImportResultDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5135,6 +5260,7 @@ pub fn install_package(req: InstallPackageRequest) -> InstallPackageResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.InstallPackage", method: "N8n/InstallPackage", system: "n8n-api", attributes: [("url.template", .Str("/community-packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => install_package_match(f) }, { res, mode => distilled.json_body<InstallPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5172,6 +5298,7 @@ pub fn list_agents(req: ListAgentsRequest) -> ListAgentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListAgents", method: "N8n/ListAgents", system: "n8n-api", attributes: [("url.template", .Str("/agents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agents_match(f) }, { res, mode => distilled.json_body<ListAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5247,6 +5374,7 @@ pub fn list_ai_preferences(req: ListAiPreferencesRequest) -> ListAiPreferencesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListAiPreferences", method: "N8n/ListAiPreferences", system: "n8n-api", attributes: [("url.template", .Str("/ai-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("scope", distilled.told(req.r#scope)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_preferences_match(f) }, { res, mode => distilled.json_body<ListAiPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5314,6 +5442,7 @@ pub fn list_credential_type_policy_documents(req: ListCredentialTypePolicyDocume
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListCredentialTypePolicyDocuments", method: "N8n/ListCredentialTypePolicyDocuments", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_credential_type_policy_documents_match(f) }, { res, mode => distilled.json_body<ListCredentialTypePolicyDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5375,6 +5504,7 @@ pub fn list_data_table_columns(req: ListDataTableColumnsRequest) -> Vec<ListData
     target.push("/columns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListDataTableColumns", method: "N8n/ListDataTableColumns", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/columns")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_table_columns_match(f) }, { res, mode => distilled.json_body<Vec<ListDataTableColumnsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5418,6 +5548,7 @@ pub fn list_data_table_rows(req: ListDataTableRowsRequest) -> ListDataTableRowsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListDataTableRows", method: "N8n/ListDataTableRows", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/rows")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("filter", distilled.told(req.filter)), ("sortBy", distilled.told(req.sort_by)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_table_rows_match(f) }, { res, mode => distilled.json_body<ListDataTableRowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5491,6 +5622,7 @@ pub fn list_data_tables(req: ListDataTablesRequest) -> ListDataTablesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListDataTables", method: "N8n/ListDataTables", system: "n8n-api", attributes: [("url.template", .Str("/data-tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("filter", distilled.told(req.filter)), ("sortBy", distilled.told(req.sort_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_tables_match(f) }, { res, mode => distilled.json_body<ListDataTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5568,6 +5700,7 @@ pub fn list_folders(req: ListFoldersRequest) -> ListFoldersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListFolders", method: "N8n/ListFolders", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/folders")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("filter", distilled.told(req.filter)), ("select", distilled.told(req.select)), ("sortBy", distilled.told(req.sort_by)), ("skip", distilled.told(req.skip)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_match(f) }, { res, mode => distilled.json_body<ListFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5601,6 +5734,7 @@ pub fn list_node_type_policy_documents(req: ListNodeTypePolicyDocumentsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "N8n.ListNodeTypePolicyDocuments", method: "N8n/ListNodeTypePolicyDocuments", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_node_type_policy_documents_match(f) }, { res, mode => distilled.json_body<ListNodeTypePolicyDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5675,6 +5809,7 @@ pub fn move_role_mapping_rule(req: MoveRoleMappingRuleRequest) -> RoleMappingRul
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.MoveRoleMappingRule", method: "N8n/MoveRoleMappingRule", system: "n8n-api", attributes: [("url.template", .Str("/role-mapping-rules/{roleMappingRuleId}/move")), ("n8n.role_mapping_rule_id", .Str(req.role_mapping_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleMappingRuleId", distilled.to_value(req.role_mapping_rule_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_role_mapping_rule_match(f) }, { res, mode => distilled.json_body<RoleMappingRulePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5724,6 +5859,7 @@ pub fn promote_package(req: PromotePackageRequest) -> PromotePackageResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.PromotePackage", method: "N8n/PromotePackage", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/promote")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_package_match(f) }, { res, mode => distilled.json_body<PromotePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5786,6 +5922,7 @@ pub fn promote_project_selection(req: PromoteProjectSelectionRequest) -> Promote
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.PromoteProjectSelection", method: "N8n/PromoteProjectSelection", system: "n8n-api", attributes: [("url.template", .Str("/promotions/projects/{projectId}/promote")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_project_selection_match(f) }, { res, mode => distilled.json_body<PromoteProjectSelectionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5825,6 +5962,7 @@ pub fn publish_agent(req: PublishAgentRequest) -> AgentPublicDtoGenerated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "N8n.PublishAgent", method: "N8n/PublishAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}/publish")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_agent_match(f) }, { res, mode => distilled.json_body<AgentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5865,6 +6003,7 @@ pub fn publish_workflow(req: PublishWorkflowRequest) -> WorkflowPublishPublicDto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "N8n.PublishWorkflow", method: "N8n/PublishWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/publish")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_workflow_match(f) }, { res, mode => distilled.json_body<WorkflowPublishPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5903,6 +6042,7 @@ pub fn pull_source_control(req: PullSourceControlRequest) -> Vec<PullSourceContr
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.PullSourceControl", method: "N8n/PullSourceControl", system: "n8n-api", attributes: [("url.template", .Str("/source-control/pull"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pull_source_control_match(f) }, { res, mode => distilled.json_body<Vec<PullSourceControlResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5943,6 +6083,7 @@ pub fn push_source_control(req: PushSourceControlRequest) -> PushSourceControlRe
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.PushSourceControl", method: "N8n/PushSourceControl", system: "n8n-api", attributes: [("url.template", .Str("/source-control/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => push_source_control_match(f) }, { res, mode => distilled.json_body<PushSourceControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5982,6 +6123,7 @@ pub fn put_credential_type_instance_policy(req: PutCredentialTypeInstancePolicyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.PutCredentialTypeInstancePolicy", method: "N8n/PutCredentialTypeInstancePolicy", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_credential_type_instance_policy_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6022,6 +6164,7 @@ pub fn put_credential_type_project_policy(req: PutCredentialTypeProjectPolicyReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.PutCredentialTypeProjectPolicy", method: "N8n/PutCredentialTypeProjectPolicy", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/projects/{projectId}")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_credential_type_project_policy_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyEffectiveWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6060,6 +6203,7 @@ pub fn put_node_type_instance_policy(req: PutNodeTypeInstancePolicyRequest) -> P
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.PutNodeTypeInstancePolicy", method: "N8n/PutNodeTypeInstancePolicy", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_node_type_instance_policy_match(f) }, { res, mode => distilled.json_body<PolicyEffectiveWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6100,6 +6244,7 @@ pub fn put_node_type_project_policy(req: PutNodeTypeProjectPolicyRequest) -> Pol
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.PutNodeTypeProjectPolicy", method: "N8n/PutNodeTypeProjectPolicy", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/projects/{projectId}")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_node_type_project_policy_match(f) }, { res, mode => distilled.json_body<PolicyEffectiveWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6130,6 +6275,7 @@ pub fn remove_project_from_promotion_environment(req: RemoveProjectFromPromotion
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.RemoveProjectFromPromotionEnvironment", method: "N8n/RemoveProjectFromPromotionEnvironment", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}/projects/{projectId}")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone())), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_project_from_promotion_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6171,6 +6317,7 @@ pub fn replace_credential_type_policy_attachments(req: ReplaceCredentialTypePoli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.ReplaceCredentialTypePolicyAttachments", method: "N8n/ReplaceCredentialTypePolicyAttachments", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/scopes/{scopeId}/attachments")), ("n8n.scope_id", .Str(req.scope_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_credential_type_policy_attachments_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyAttachmentsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6213,6 +6360,7 @@ pub fn replace_node_type_policy_attachments(req: ReplaceNodeTypePolicyAttachment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.ReplaceNodeTypePolicyAttachments", method: "N8n/ReplaceNodeTypePolicyAttachments", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/scopes/{scopeId}/attachments")), ("n8n.scope_id", .Str(req.scope_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_node_type_policy_attachments_match(f) }, { res, mode => distilled.json_body<PolicyAttachmentsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6255,6 +6403,7 @@ pub fn retry_execution(req: RetryExecutionRequest) -> RetryExecutionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/executions/{executionId}/retry"))]
     distilled.set_fact(mut facts, "n8n.execution_id", .Int(req.execution_id))
     let op = described(distilled.Operation { name: "N8n.RetryExecution", method: "N8n/RetryExecution", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_execution_match(f) }, { res, mode => distilled.json_body<RetryExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6294,6 +6443,7 @@ pub fn run_ldap_sync(req: RunLdapSyncRequest) -> RunLdapSyncResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.RunLdapSync", method: "N8n/RunLdapSync", system: "n8n-api", attributes: [("url.template", .Str("/settings/ldap/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_ldap_sync_match(f) }, { res, mode => distilled.json_body<RunLdapSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6338,6 +6488,7 @@ pub fn run_workflow(req: RunWorkflowRequest) -> RunWorkflowResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.RunWorkflow", method: "N8n/RunWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/run")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_workflow_match(f) }, { res, mode => distilled.json_body<RunWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6385,6 +6536,7 @@ pub fn set_oidc_configuration(req: SetOidcConfigurationRequest) -> OidcConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.SetOidcConfiguration", method: "N8n/SetOidcConfiguration", system: "n8n-api", attributes: [("url.template", .Str("/settings/sso/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret"], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => set_oidc_configuration_match(f) }, { res, mode => distilled.json_body<OidcConfigurationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6419,6 +6571,7 @@ pub fn stop_execution(req: StopExecutionRequest) -> StopExecutionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/executions/{executionId}/stop"))]
     distilled.set_fact(mut facts, "n8n.execution_id", .Int(req.execution_id))
     let op = described(distilled.Operation { name: "N8n.StopExecution", method: "N8n/StopExecution", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_execution_match(f) }, { res, mode => distilled.json_body<StopExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6461,6 +6614,7 @@ pub fn stop_many_executions(req: StopManyExecutionsRequest) -> StopManyExecution
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.StopManyExecutions", method: "N8n/StopManyExecutions", system: "n8n-api", attributes: [("url.template", .Str("/executions/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_many_executions_match(f) }, { res, mode => distilled.json_body<StopManyExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6491,6 +6645,7 @@ pub fn test_credential(req: TestCredentialRequest) -> TestCredentialResponse
     target.push("/test")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.TestCredential", method: "N8n/TestCredential", system: "n8n-api", attributes: [("url.template", .Str("/credentials/{credentialId}/test")), ("n8n.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_credential_match(f) }, { res, mode => distilled.json_body<TestCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6519,6 +6674,7 @@ pub fn test_log_streaming_destination(req: TestLogStreamingDestinationRequest) -
     target.push("/test")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.TestLogStreamingDestination", method: "N8n/TestLogStreamingDestination", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/destinations/{destinationId}/test")), ("n8n.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_log_streaming_destination_match(f) }, { res, mode => distilled.json_body<TestLogStreamingDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6557,6 +6713,7 @@ pub fn test_otel_trace(req: TestOtelTraceRequest) -> TestOtelTraceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "N8n.TestOtelTrace", method: "N8n/TestOtelTrace", system: "n8n-api", attributes: [("url.template", .Str("/settings/otel/test-trace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_otel_trace_match(f) }, { res, mode => distilled.json_body<TestOtelTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6591,6 +6748,7 @@ pub fn transfer_credential(req: TransferCredentialRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.TransferCredential", method: "N8n/TransferCredential", system: "n8n-api", attributes: [("url.template", .Str("/credentials/{credentialId}/transfer")), ("n8n.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_credential_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6626,6 +6784,7 @@ pub fn transfer_workflow(req: TransferWorkflowRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.TransferWorkflow", method: "N8n/TransferWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/transfer")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_workflow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6654,6 +6813,7 @@ pub fn unarchive_agent(req: UnarchiveAgentRequest) -> AgentPublicDtoGenerated
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.UnarchiveAgent", method: "N8n/UnarchiveAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}/unarchive")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_agent_match(f) }, { res, mode => distilled.json_body<AgentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6683,6 +6843,7 @@ pub fn unarchive_workflow(req: UnarchiveWorkflowRequest) -> WorkflowPublicDtoGen
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.UnarchiveWorkflow", method: "N8n/UnarchiveWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/unarchive")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_workflow_match(f) }, { res, mode => distilled.json_body<WorkflowPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6711,6 +6872,7 @@ pub fn uninstall_package(req: UninstallPackageRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "N8n.UninstallPackage", method: "N8n/UninstallPackage", system: "n8n-api", attributes: [("url.template", .Str("/community-packages/{name}")), ("n8n.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uninstall_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6740,6 +6902,7 @@ pub fn unpublish_agent(req: UnpublishAgentRequest) -> AgentPublicDtoGenerated
     target.push("/unpublish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.UnpublishAgent", method: "N8n/UnpublishAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}/unpublish")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpublish_agent_match(f) }, { res, mode => distilled.json_body<AgentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6768,6 +6931,7 @@ pub fn unpublish_workflow(req: UnpublishWorkflowRequest) -> WorkflowPublicDtoGen
     target.push("/unpublish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "N8n.UnpublishWorkflow", method: "N8n/UnpublishWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/unpublish")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpublish_workflow_match(f) }, { res, mode => distilled.json_body<WorkflowPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6829,6 +6993,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> AgentPublicDtoGenerated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateAgent", method: "N8n/UpdateAgent", system: "n8n-api", attributes: [("url.template", .Str("/agents/{agentId}")), ("n8n.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_match(f) }, { res, mode => distilled.json_body<AgentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6872,6 +7037,7 @@ pub fn update_ai_preference(req: UpdateAiPreferenceRequest) -> AiPreferencePubli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateAiPreference", method: "N8n/UpdateAiPreference", system: "n8n-api", attributes: [("url.template", .Str("/ai-preferences/{aiPreferenceId}")), ("n8n.ai_preference_id", .Str(req.ai_preference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiPreferenceId", distilled.to_value(req.ai_preference_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_preference_match(f) }, { res, mode => distilled.json_body<AiPreferencePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6913,6 +7079,7 @@ pub fn update_credential(req: UpdateCredentialRequest) -> CredentialPublicDtoGen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateCredential", method: "N8n/UpdateCredential", system: "n8n-api", attributes: [("url.template", .Str("/credentials/{credentialId}")), ("n8n.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => update_credential_match(f) }, { res, mode => distilled.json_body<CredentialPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6952,6 +7119,7 @@ pub fn update_credential_type_policy_document(req: UpdateCredentialTypePolicyDoc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateCredentialTypePolicyDocument", method: "N8n/UpdateCredentialTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/credential-type-policies/policies/{policyId}")), ("n8n.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_credential_type_policy_document_match(f) }, { res, mode => distilled.json_body<CredentialTypePolicyDocumentWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6987,6 +7155,7 @@ pub fn update_data_table(req: UpdateDataTableRequest) -> DataTablePublicDtoGener
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateDataTable", method: "N8n/UpdateDataTable", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_table_match(f) }, { res, mode => distilled.json_body<DataTablePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7026,6 +7195,7 @@ pub fn update_data_table_column(req: UpdateDataTableColumnRequest) -> DataTableC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateDataTableColumn", method: "N8n/UpdateDataTableColumn", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/columns/{columnId}")), ("n8n.data_table_id", .Str(req.data_table_id.clone())), ("n8n.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_table_column_match(f) }, { res, mode => distilled.json_body<DataTableColumnPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7065,6 +7235,7 @@ pub fn update_data_table_rows(req: UpdateDataTableRowsRequest) -> UpdateDataTabl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateDataTableRows", method: "N8n/UpdateDataTableRows", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/rows/update")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_table_rows_match(f) }, { res, mode => distilled.json_body<UpdateDataTableRowsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7099,6 +7270,7 @@ pub fn update_execution_tags(req: UpdateExecutionTagsRequest) -> Vec<ExecutionTa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/executions/{executionId}/tags"))]
     distilled.set_fact(mut facts, "n8n.execution_id", .Int(req.execution_id))
     let op = described(distilled.Operation { name: "N8n.UpdateExecutionTags", method: "N8n/UpdateExecutionTags", system: "n8n-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_execution_tags_match(f) }, { res, mode => distilled.json_body<Vec<ExecutionTagsPublicDtoGeneratedItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7135,6 +7307,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> UpdateFolderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateFolder", method: "N8n/UpdateFolder", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}/folders/{folderId}")), ("n8n.project_id", .Str(req.project_id.clone())), ("n8n.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_folder_match(f) }, { res, mode => distilled.json_body<UpdateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7190,6 +7363,7 @@ pub fn update_ldap_configuration(req: UpdateLdapConfigurationRequest) -> LdapCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateLdapConfiguration", method: "N8n/UpdateLdapConfiguration", system: "n8n-api", attributes: [("url.template", .Str("/settings/ldap"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["bindingAdminPassword", "connectionUrl"], ["bindingAdminPassword", "connectionUrl"], []) }
     match move distilled.execute(op, to, call, { f => update_ldap_configuration_match(f) }, { res, mode => distilled.json_body<LdapConfigurationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7224,6 +7398,7 @@ pub fn update_log_streaming_destination(req: UpdateLogStreamingDestinationReques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateLogStreamingDestination", method: "N8n/UpdateLogStreamingDestination", system: "n8n-api", attributes: [("url.template", .Str("/settings/log-streaming/destinations/{destinationId}")), ("n8n.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_log_streaming_destination_match(f) }, { res, mode => distilled.json_body<LogStreamingDestinationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7264,6 +7439,7 @@ pub fn update_node_type_policy_document(req: UpdateNodeTypePolicyDocumentRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateNodeTypePolicyDocument", method: "N8n/UpdateNodeTypePolicyDocument", system: "n8n-api", attributes: [("url.template", .Str("/node-type-policies/policies/{policyId}")), ("n8n.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_node_type_policy_document_match(f) }, { res, mode => distilled.json_body<PolicyDocumentWriteResultPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7316,6 +7492,7 @@ pub fn update_otel_settings(req: UpdateOtelSettingsRequest) -> OtelSettingsPubli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateOtelSettings", method: "N8n/UpdateOtelSettings", system: "n8n-api", attributes: [("url.template", .Str("/settings/otel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_otel_settings_match(f) }, { res, mode => distilled.json_body<OtelSettingsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7350,6 +7527,7 @@ pub fn update_package(req: UpdatePackageRequest) -> UpdatePackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdatePackage", method: "N8n/UpdatePackage", system: "n8n-api", attributes: [("url.template", .Str("/community-packages/{name}")), ("n8n.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_match(f) }, { res, mode => distilled.json_body<UpdatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7383,6 +7561,7 @@ pub fn update_project(req: UpdateProjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateProject", method: "N8n/UpdateProject", system: "n8n-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("n8n.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7430,6 +7609,7 @@ pub fn update_promotion_environment(req: UpdatePromotionEnvironmentRequest) -> P
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdatePromotionEnvironment", method: "N8n/UpdatePromotionEnvironment", system: "n8n-api", attributes: [("url.template", .Str("/promotions/environments/{promotionEnvironmentId}")), ("n8n.promotion_environment_id", .Str(req.promotion_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionEnvironmentId", distilled.to_value(req.promotion_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_promotion_environment_match(f) }, { res, mode => distilled.json_body<PromotionEnvironmentPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7477,6 +7657,7 @@ pub fn update_promotion_provider(req: UpdatePromotionProviderRequest) -> Promoti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdatePromotionProvider", method: "N8n/UpdatePromotionProvider", system: "n8n-api", attributes: [("url.template", .Str("/promotions/providers/{promotionProviderId}")), ("n8n.promotion_provider_id", .Str(req.promotion_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("promotionProviderId", distilled.to_value(req.promotion_provider_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_promotion_provider_match(f) }, { res, mode => distilled.json_body<PromotionProviderPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7515,6 +7696,7 @@ pub fn update_promotion_settings(req: UpdatePromotionSettingsRequest) -> Promoti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdatePromotionSettings", method: "N8n/UpdatePromotionSettings", system: "n8n-api", attributes: [("url.template", .Str("/promotions/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_promotion_settings_match(f) }, { res, mode => distilled.json_body<PromotionSettingsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7559,6 +7741,7 @@ pub fn update_rate_limit_settings(req: UpdateRateLimitSettingsRequest) -> RateLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateRateLimitSettings", method: "N8n/UpdateRateLimitSettings", system: "n8n-api", attributes: [("url.template", .Str("/settings/rate-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rate_limit_settings_match(f) }, { res, mode => distilled.json_body<RateLimitSettingsPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7596,6 +7779,7 @@ pub fn update_role(req: UpdateRoleRequest) -> RolePublicDtoGenerated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateRole", method: "N8n/UpdateRole", system: "n8n-api", attributes: [("url.template", .Str("/roles/{roleSlug}")), ("n8n.role_slug", .Str(req.role_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleSlug", distilled.to_value(req.role_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { res, mode => distilled.json_body<RolePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7633,6 +7817,7 @@ pub fn update_role_mapping_rule(req: UpdateRoleMappingRuleRequest) -> RoleMappin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateRoleMappingRule", method: "N8n/UpdateRoleMappingRule", system: "n8n-api", attributes: [("url.template", .Str("/role-mapping-rules/{roleMappingRuleId}")), ("n8n.role_mapping_rule_id", .Str(req.role_mapping_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleMappingRuleId", distilled.to_value(req.role_mapping_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_mapping_rule_match(f) }, { res, mode => distilled.json_body<RoleMappingRulePublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7688,6 +7873,7 @@ pub fn update_saml_configuration(req: UpdateSamlConfigurationRequest) -> SamlCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateSamlConfiguration", method: "N8n/UpdateSamlConfiguration", system: "n8n-api", attributes: [("url.template", .Str("/settings/sso/saml"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["signingPrivateKey"], ["signingPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => update_saml_configuration_match(f) }, { res, mode => distilled.json_body<SamlConfigurationPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7731,6 +7917,7 @@ pub fn update_security_policy(req: UpdateSecurityPolicyRequest) -> SecurityPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateSecurityPolicy", method: "N8n/UpdateSecurityPolicy", system: "n8n-api", attributes: [("url.template", .Str("/settings/security-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_policy_match(f) }, { res, mode => distilled.json_body<SecurityPolicyPublicDtoGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7765,6 +7952,7 @@ pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateTag", method: "N8n/UpdateTag", system: "n8n-api", attributes: [("url.template", .Str("/tags/{tagId}")), ("n8n.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_match(f) }, { res, mode => distilled.json_body<UpdateTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7802,6 +7990,7 @@ pub fn update_variable(req: UpdateVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateVariable", method: "N8n/UpdateVariable", system: "n8n-api", attributes: [("url.template", .Str("/variables/{id}")), ("n8n.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7856,6 +8045,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> UpdateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateWorkflow", method: "N8n/UpdateWorkflow", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("publishIfActive", distilled.told(req.publish_if_active))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7890,6 +8080,7 @@ pub fn update_workflow_tags(req: UpdateWorkflowTagsRequest) -> Vec<WorkflowTagsP
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "N8n.UpdateWorkflowTags", method: "N8n/UpdateWorkflowTags", system: "n8n-api", attributes: [("url.template", .Str("/workflows/{workflowId}/tags")), ("n8n.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_tags_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowTagsPublicDtoGeneratedItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7932,6 +8123,7 @@ pub fn upsert_data_table_row(req: UpsertDataTableRowRequest) -> UpsertDataTableR
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "N8n.UpsertDataTableRow", method: "N8n/UpsertDataTableRow", system: "n8n-api", attributes: [("url.template", .Str("/data-tables/{dataTableId}/rows/upsert")), ("n8n.data_table_id", .Str(req.data_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataTableId", distilled.to_value(req.data_table_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_data_table_row_match(f) }, { res, mode => distilled.json_body<UpsertDataTableRowResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

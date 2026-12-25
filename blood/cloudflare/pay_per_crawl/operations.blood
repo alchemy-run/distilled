@@ -24,6 +24,7 @@ pub fn bulk_edit_zone_eligibility(req: BulkEditZoneEligibilityRequest) -> Delete
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditZoneEligibility", method: "PayPerCrawl/BulkEditZoneEligibility", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCrawlerStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn bulk_get_zone_eligibility(req: BulkGetZoneEligibilityRequest) -> BulkGetZ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkGetZoneEligibility", method: "PayPerCrawl/BulkGetZoneEligibility", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/zones_can_be_enabled/query")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkGetZoneEligibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_config(req: CreateConfigRequest) -> CreateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConfig", method: "PayPerCrawl/CreateConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pay-per-crawl/configuration")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn create_crawler_stripe(req: CreateCrawlerStripeRequest) -> CreateCrawlerSt
     target.push("/pay-per-crawl/crawler/stripe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCrawlerStripe", method: "PayPerCrawl/CreateCrawlerStripe", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/crawler/stripe")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCrawlerStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn create_publisher_stripe(req: CreatePublisherStripeRequest) -> CreatePubli
     target.push("/pay-per-crawl/publisher/stripe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePublisherStripe", method: "PayPerCrawl/CreatePublisherStripe", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/publisher/stripe")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePublisherStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -119,6 +124,7 @@ pub fn delete_crawler_stripe(req: DeleteCrawlerStripeRequest) -> DeleteCrawlerSt
     target.push("/pay-per-crawl/crawler/stripe")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCrawlerStripe", method: "PayPerCrawl/DeleteCrawlerStripe", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/crawler/stripe")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCrawlerStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -135,6 +141,7 @@ pub fn delete_publisher_stripe(req: DeletePublisherStripeRequest) -> DeleteCrawl
     target.push("/pay-per-crawl/publisher/stripe")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePublisherStripe", method: "PayPerCrawl/DeletePublisherStripe", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/publisher/stripe")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCrawlerStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -159,6 +166,7 @@ pub fn edit_config(req: EditConfigRequest) -> EditConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditConfig", method: "PayPerCrawl/EditConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pay-per-crawl/configuration")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -176,6 +184,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     target.push("/pay-per-crawl/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConfig", method: "PayPerCrawl/GetConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pay-per-crawl/configuration")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -192,6 +201,7 @@ pub fn get_crawler_stripe(req: GetCrawlerStripeRequest) -> GetCrawlerStripeRespo
     target.push("/pay-per-crawl/crawler/stripe")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCrawlerStripe", method: "PayPerCrawl/GetCrawlerStripe", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/crawler/stripe")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCrawlerStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -208,6 +218,7 @@ pub fn get_publisher_stripe(req: GetPublisherStripeRequest) -> GetPublisherStrip
     target.push("/pay-per-crawl/publisher/stripe")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPublisherStripe", method: "PayPerCrawl/GetPublisherStripe", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/publisher/stripe")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPublisherStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -224,6 +235,7 @@ pub fn get_term(req: GetTermRequest) -> GetTermResponse
     target.push("/pay-per-crawl/terms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTerm", method: "PayPerCrawl/GetTerm", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/terms")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTermResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -244,6 +256,7 @@ pub fn get_term_signature(req: GetTermSignatureRequest) -> Option<str>
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetTermSignature", method: "PayPerCrawl/GetTermSignature", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/terms/signature")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("remote", distilled.told(req.remote))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -261,6 +274,7 @@ pub fn get_term_signature_link(req: GetTermSignatureLinkRequest) -> GetTermSigna
     target.push("/pay-per-crawl/signature_link")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTermSignatureLink", method: "PayPerCrawl/GetTermSignatureLink", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/signature_link")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTermSignatureLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -277,6 +291,7 @@ pub fn get_zone_eligibility(req: GetZoneEligibilityRequest) -> GetZoneEligibilit
     target.push("/pay-per-crawl/can_be_enabled")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneEligibility", method: "PayPerCrawl/GetZoneEligibility", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/pay-per-crawl/can_be_enabled")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetZoneEligibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -293,6 +308,7 @@ pub fn list_crawlers(req: ListCrawlersRequest) -> ListCrawlersResponse
     target.push("/pay-per-crawl/crawlers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCrawlers", method: "PayPerCrawl/ListCrawlers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/crawlers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListCrawlersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -312,6 +328,7 @@ pub fn send_term_signature_event(req: SendTermSignatureEventRequest) -> DeleteCr
     distilled.push_query(mut target, "vid", req.vid)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.SendTermSignatureEvent", method: "PayPerCrawl/SendTermSignatureEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-crawl/terms/signature")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("event_type", distilled.to_value(req.event_type)), ("vid", distilled.to_value(req.vid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCrawlerStripeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

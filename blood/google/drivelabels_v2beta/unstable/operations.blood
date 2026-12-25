@@ -36,6 +36,7 @@ pub fn batch_delete_labels_permissions(req: BatchDeleteLabelsPermissionsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.BatchDeleteLabelsPermissions", method: "drivelabels/BatchDeleteLabelsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_labels_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn batch_delete_labels_revisions_permissions(req: BatchDeleteLabelsRevisions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.BatchDeleteLabelsRevisionsPermissions", method: "drivelabels/BatchDeleteLabelsRevisionsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_labels_revisions_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn batch_update_labels_permissions(req: BatchUpdateLabelsPermissionsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.BatchUpdateLabelsPermissions", method: "drivelabels/BatchUpdateLabelsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_labels_permissions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaBatchUpdateLabelPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn batch_update_labels_revisions_permissions(req: BatchUpdateLabelsRevisions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.BatchUpdateLabelsRevisionsPermissions", method: "drivelabels/BatchUpdateLabelsRevisionsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_labels_revisions_permissions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaBatchUpdateLabelPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +228,7 @@ pub fn create_labels(req: CreateLabelsRequest) -> GoogleAppsDriveLabelsV2betaLab
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.CreateLabels", method: "drivelabels/CreateLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("useAdminAccess", distilled.told(req.use_admin_access)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +278,7 @@ pub fn create_labels_permissions(req: CreateLabelsPermissionsRequest) -> GoogleA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.CreateLabelsPermissions", method: "drivelabels/CreateLabelsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_labels_permissions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabelPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +328,7 @@ pub fn create_labels_revisions_permissions(req: CreateLabelsRevisionsPermissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.CreateLabelsRevisionsPermissions", method: "drivelabels/CreateLabelsRevisionsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_labels_revisions_permissions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabelPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +371,7 @@ pub fn delete_labels(req: DeleteLabelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drivelabels.DeleteLabels", method: "drivelabels/DeleteLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name)), ("writeControl.requiredRevisionId", distilled.told(req.write_control_required_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_labels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +408,7 @@ pub fn delete_labels_permissions(req: DeleteLabelsPermissionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drivelabels.DeleteLabelsPermissions", method: "drivelabels/DeleteLabelsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_labels_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +445,7 @@ pub fn delete_labels_revisions_permissions(req: DeleteLabelsRevisionsPermissions
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drivelabels.DeleteLabelsRevisionsPermissions", method: "drivelabels/DeleteLabelsRevisionsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("useAdminAccess", distilled.told(req.use_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_labels_revisions_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +493,7 @@ pub fn delta_labels(req: DeltaLabelsRequest) -> GoogleAppsDriveLabelsV2betaDelta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.DeltaLabels", method: "drivelabels/DeltaLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}:delta")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delta_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaDeltaUpdateLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +542,7 @@ pub fn disable_labels(req: DisableLabelsRequest) -> GoogleAppsDriveLabelsV2betaL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.DisableLabels", method: "drivelabels/DisableLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +589,7 @@ pub fn enable_labels(req: EnableLabelsRequest) -> GoogleAppsDriveLabelsV2betaLab
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.EnableLabels", method: "drivelabels/EnableLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}:enable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +623,7 @@ pub fn get_capabilities_users(req: GetCapabilitiesUsersRequest) -> GoogleAppsDri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.GetCapabilitiesUsers", method: "drivelabels/GetCapabilitiesUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.told(req.customer)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capabilities_users_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaUserCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +655,7 @@ pub fn get_label_limits(req: GetLabelLimitsRequest) -> GoogleAppsDriveLabelsV2be
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.GetLabelLimits", method: "drivelabels/GetLabelLimits", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/limits/label"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_label_limits_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabelLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +697,7 @@ pub fn get_labels(req: GetLabelsRequest) -> GoogleAppsDriveLabelsV2betaLabel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.GetLabels", method: "drivelabels/GetLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +750,7 @@ pub fn list_labels(req: ListLabelsRequest) -> GoogleAppsDriveLabelsV2betaListLab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.ListLabels", method: "drivelabels/ListLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("publishedOnly", distilled.told(req.published_only)), ("view", distilled.told(req.r#view)), ("customer", distilled.told(req.customer)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("minimumRole", distilled.told(req.minimum_role)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaListLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +802,7 @@ pub fn list_labels_locks(req: ListLabelsLocksRequest) -> GoogleAppsDriveLabelsV2
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.ListLabelsLocks", method: "drivelabels/ListLabelsLocks", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/locks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_locks_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaListLabelLocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +857,7 @@ pub fn list_labels_permissions(req: ListLabelsPermissionsRequest) -> GoogleAppsD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.ListLabelsPermissions", method: "drivelabels/ListLabelsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_permissions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaListLabelPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +909,7 @@ pub fn list_labels_revisions_locks(req: ListLabelsRevisionsLocksRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.ListLabelsRevisionsLocks", method: "drivelabels/ListLabelsRevisionsLocks", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/locks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_revisions_locks_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaListLabelLocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +964,7 @@ pub fn list_labels_revisions_permissions(req: ListLabelsRevisionsPermissionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drivelabels.ListLabelsRevisionsPermissions", method: "drivelabels/ListLabelsRevisionsPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_revisions_permissions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaListLabelPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1032,7 @@ pub fn publish_labels(req: PublishLabelsRequest) -> GoogleAppsDriveLabelsV2betaL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.PublishLabels", method: "drivelabels/PublishLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}:publish")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1076,7 @@ pub fn update_label_copy_mode_labels(req: UpdateLabelCopyModeLabelsRequest) -> G
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.UpdateLabelCopyModeLabels", method: "drivelabels/UpdateLabelCopyModeLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}:updateLabelCopyMode")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_label_copy_mode_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1121,7 @@ pub fn update_label_enabled_app_settings_labels(req: UpdateLabelEnabledAppSettin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.UpdateLabelEnabledAppSettingsLabels", method: "drivelabels/UpdateLabelEnabledAppSettingsLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+name}:updateLabelEnabledAppSettings")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_label_enabled_app_settings_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1171,7 @@ pub fn update_permissions_labels(req: UpdatePermissionsLabelsRequest) -> GoogleA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.UpdatePermissionsLabels", method: "drivelabels/UpdatePermissionsLabels", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("useAdminAccess", distilled.told(req.use_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_permissions_labels_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabelPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1221,7 @@ pub fn update_permissions_labels_revisions(req: UpdatePermissionsLabelsRevisions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drivelabels.UpdatePermissionsLabelsRevisions", method: "drivelabels/UpdatePermissionsLabelsRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("drivelabels")), ("url.template", .Str("v2beta/{+parent}/permissions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_permissions_labels_revisions_match(f) }, { res, mode => distilled.json_body<GoogleAppsDriveLabelsV2betaLabelPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

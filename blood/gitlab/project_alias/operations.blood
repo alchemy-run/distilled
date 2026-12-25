@@ -22,6 +22,7 @@ pub fn create_project_alias(req: CreateProjectAliasRequest) -> APIEntitiesProjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAlias", method: "GitLabProjectAlias/CreateProjectAlias", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/project_aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_project_alias(req: DeleteProjectAliasRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectAlias", method: "GitLabProjectAlias/DeleteProjectAlias", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/project_aliases/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_project_alias(req: GetProjectAliasRequest) -> APIEntitiesProjectAlias
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAlias", method: "GitLabProjectAlias/GetProjectAlias", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/project_aliases/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -76,6 +79,7 @@ priv fn get_project_aliases_linked(req: GetProjectAliasesRequest) -> (Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAliases", method: "GitLabProjectAlias/GetProjectAliases", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/project_aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_aliases_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

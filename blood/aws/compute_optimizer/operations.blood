@@ -42,6 +42,7 @@ pub fn delete_recommendation_preferences(req: DeleteRecommendationPreferencesReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.DeleteRecommendationPreferences", method: "ComputeOptimizer/DeleteRecommendationPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommendation_preferences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn describe_recommendation_export_jobs(req: DescribeRecommendationExportJobs
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.DescribeRecommendationExportJobs", method: "ComputeOptimizer/DescribeRecommendationExportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recommendation_export_jobs_match(f) }, { res, mode => distilled.json_body<DescribeRecommendationExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +186,7 @@ pub fn export_auto_scaling_group_recommendations(req: ExportAutoScalingGroupReco
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportAutoScalingGroupRecommendations", method: "ComputeOptimizer/ExportAutoScalingGroupRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_auto_scaling_group_recommendations_match(f) }, { res, mode => distilled.json_body<ExportAutoScalingGroupRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +243,7 @@ pub fn export_ebs_volume_recommendations(req: ExportEBSVolumeRecommendationsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportEBSVolumeRecommendations", method: "ComputeOptimizer/ExportEBSVolumeRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_ebs_volume_recommendations_match(f) }, { res, mode => distilled.json_body<ExportEBSVolumeRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +301,7 @@ pub fn export_ec2_instance_recommendations(req: ExportEC2InstanceRecommendations
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportEC2InstanceRecommendations", method: "ComputeOptimizer/ExportEC2InstanceRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_ec2_instance_recommendations_match(f) }, { res, mode => distilled.json_body<ExportEC2InstanceRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +357,7 @@ pub fn export_ecs_service_recommendations(req: ExportECSServiceRecommendationsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportECSServiceRecommendations", method: "ComputeOptimizer/ExportECSServiceRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_ecs_service_recommendations_match(f) }, { res, mode => distilled.json_body<ExportECSServiceRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +414,7 @@ pub fn export_idle_recommendations(req: ExportIdleRecommendationsRequest) -> Exp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportIdleRecommendations", method: "ComputeOptimizer/ExportIdleRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_idle_recommendations_match(f) }, { res, mode => distilled.json_body<ExportIdleRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +471,7 @@ pub fn export_lambda_function_recommendations(req: ExportLambdaFunctionRecommend
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportLambdaFunctionRecommendations", method: "ComputeOptimizer/ExportLambdaFunctionRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_lambda_function_recommendations_match(f) }, { res, mode => distilled.json_body<ExportLambdaFunctionRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +528,7 @@ pub fn export_license_recommendations(req: ExportLicenseRecommendationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportLicenseRecommendations", method: "ComputeOptimizer/ExportLicenseRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_license_recommendations_match(f) }, { res, mode => distilled.json_body<ExportLicenseRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +586,7 @@ pub fn export_rds_database_recommendations(req: ExportRDSDatabaseRecommendations
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.ExportRDSDatabaseRecommendations", method: "ComputeOptimizer/ExportRDSDatabaseRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_rds_database_recommendations_match(f) }, { res, mode => distilled.json_body<ExportRDSDatabaseRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +641,7 @@ pub fn get_auto_scaling_group_recommendations(req: GetAutoScalingGroupRecommenda
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetAutoScalingGroupRecommendations", method: "ComputeOptimizer/GetAutoScalingGroupRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auto_scaling_group_recommendations_match(f) }, { res, mode => distilled.json_body<GetAutoScalingGroupRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +695,7 @@ pub fn get_ebs_volume_recommendations(req: GetEBSVolumeRecommendationsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetEBSVolumeRecommendations", method: "ComputeOptimizer/GetEBSVolumeRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ebs_volume_recommendations_match(f) }, { res, mode => distilled.json_body<GetEBSVolumeRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +750,7 @@ pub fn get_ec2_instance_recommendations(req: GetEC2InstanceRecommendationsReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetEC2InstanceRecommendations", method: "ComputeOptimizer/GetEC2InstanceRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ec2_instance_recommendations_match(f) }, { res, mode => distilled.json_body<GetEC2InstanceRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -794,6 +807,7 @@ pub fn get_ec2_recommendation_projected_metrics(req: GetEC2RecommendationProject
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetEC2RecommendationProjectedMetrics", method: "ComputeOptimizer/GetEC2RecommendationProjectedMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ec2_recommendation_projected_metrics_match(f) }, { res, mode => distilled.json_body<GetEC2RecommendationProjectedMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +857,7 @@ pub fn get_ecs_service_recommendation_projected_metrics(req: GetECSServiceRecomm
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetECSServiceRecommendationProjectedMetrics", method: "ComputeOptimizer/GetECSServiceRecommendationProjectedMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ecs_service_recommendation_projected_metrics_match(f) }, { res, mode => distilled.json_body<GetECSServiceRecommendationProjectedMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +911,7 @@ pub fn get_ecs_service_recommendations(req: GetECSServiceRecommendationsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetECSServiceRecommendations", method: "ComputeOptimizer/GetECSServiceRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ecs_service_recommendations_match(f) }, { res, mode => distilled.json_body<GetECSServiceRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +961,7 @@ pub fn get_effective_recommendation_preferences(req: GetEffectiveRecommendationP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetEffectiveRecommendationPreferences", method: "ComputeOptimizer/GetEffectiveRecommendationPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_recommendation_preferences_match(f) }, { res, mode => distilled.json_body<GetEffectiveRecommendationPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1004,7 @@ pub fn get_enrollment_status(req: GetEnrollmentStatusRequest) -> GetEnrollmentSt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetEnrollmentStatus", method: "ComputeOptimizer/GetEnrollmentStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enrollment_status_match(f) }, { res, mode => distilled.json_body<GetEnrollmentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1050,7 @@ pub fn get_enrollment_statuses_for_organization(req: GetEnrollmentStatusesForOrg
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetEnrollmentStatusesForOrganization", method: "ComputeOptimizer/GetEnrollmentStatusesForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enrollment_statuses_for_organization_match(f) }, { res, mode => distilled.json_body<GetEnrollmentStatusesForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1136,7 @@ pub fn get_idle_recommendations(req: GetIdleRecommendationsRequest) -> GetIdleRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetIdleRecommendations", method: "ComputeOptimizer/GetIdleRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_idle_recommendations_match(f) }, { res, mode => distilled.json_body<GetIdleRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1189,7 @@ pub fn get_lambda_function_recommendations(req: GetLambdaFunctionRecommendations
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetLambdaFunctionRecommendations", method: "ComputeOptimizer/GetLambdaFunctionRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lambda_function_recommendations_match(f) }, { res, mode => distilled.json_body<GetLambdaFunctionRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1277,7 @@ pub fn get_license_recommendations(req: GetLicenseRecommendationsRequest) -> Get
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetLicenseRecommendations", method: "ComputeOptimizer/GetLicenseRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_recommendations_match(f) }, { res, mode => distilled.json_body<GetLicenseRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1328,7 @@ pub fn get_rds_database_recommendation_projected_metrics(req: GetRDSDatabaseReco
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetRDSDatabaseRecommendationProjectedMetrics", method: "ComputeOptimizer/GetRDSDatabaseRecommendationProjectedMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rds_database_recommendation_projected_metrics_match(f) }, { res, mode => distilled.json_body<GetRDSDatabaseRecommendationProjectedMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1360,6 +1383,7 @@ pub fn get_rds_database_recommendations(req: GetRDSDatabaseRecommendationsReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetRDSDatabaseRecommendations", method: "ComputeOptimizer/GetRDSDatabaseRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rds_database_recommendations_match(f) }, { res, mode => distilled.json_body<GetRDSDatabaseRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1413,6 +1437,7 @@ pub fn get_recommendation_preferences(req: GetRecommendationPreferencesRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetRecommendationPreferences", method: "ComputeOptimizer/GetRecommendationPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_preferences_match(f) }, { res, mode => distilled.json_body<GetRecommendationPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1505,6 +1530,7 @@ pub fn get_recommendation_summaries(req: GetRecommendationSummariesRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.GetRecommendationSummaries", method: "ComputeOptimizer/GetRecommendationSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_summaries_match(f) }, { res, mode => distilled.json_body<GetRecommendationSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1594,6 +1620,7 @@ pub fn put_recommendation_preferences(req: PutRecommendationPreferencesRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.PutRecommendationPreferences", method: "ComputeOptimizer/PutRecommendationPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_recommendation_preferences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1648,6 +1675,7 @@ pub fn update_enrollment_status(req: UpdateEnrollmentStatusRequest) -> UpdateEnr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizer.UpdateEnrollmentStatus", method: "ComputeOptimizer/UpdateEnrollmentStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_enrollment_status_match(f) }, { res, mode => distilled.json_body<UpdateEnrollmentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -25,6 +25,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateEndpoint", method: "EndpointService/CreateEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "raw"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> DeleteEndpointResponse
     distilled.push_label(mut target, "endpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteEndpoint", method: "EndpointService/DeleteEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/endpoint/{endpointId}")), ("yandex_cloud.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> GetEndpointResponse
     distilled.push_label(mut target, "endpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetEndpoint", method: "EndpointService/GetEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/endpoint/{endpointId}")), ("yandex_cloud.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], ["password", "raw"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn list_endpoints(req: ListEndpointsRequest) -> ListEndpointsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListEndpoints", method: "EndpointService/ListEndpoints", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/endpoints/list/{folderId}")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["password", "raw"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateEndpoint", method: "EndpointService/UpdateEndpoint", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/endpoint/{endpointId}")), ("yandex_cloud.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], ["password", "raw"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

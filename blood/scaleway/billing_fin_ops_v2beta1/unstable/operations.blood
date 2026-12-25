@@ -50,6 +50,7 @@ pub fn list_charges(req: ListChargesRequest) -> ListChargesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListCharges", method: "BillingFinOpsV2beta1/ListCharges", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2beta1/charges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page_token", distilled.told(req.page_token)), ("page_size", distilled.told(req.page_size)), ("start_date_after", distilled.told(req.start_date_after)), ("end_date_before", distilled.told(req.end_date_before)), ("invoice_ids", distilled.told(req.invoice_ids)), ("organization_id", distilled.to_value(req.organization_id)), ("project_ids", distilled.told(req.project_ids)), ("resource_ids", distilled.told(req.resource_ids)), ("resource_names", distilled.told(req.resource_names)), ("skus", distilled.told(req.skus)), ("clamp_to_time_range", distilled.told(req.clamp_to_time_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListChargesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

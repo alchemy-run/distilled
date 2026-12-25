@@ -54,6 +54,7 @@ pub fn create_experiment_template(req: CreateExperimentTemplateRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.CreateExperimentTemplate", method: "fis/CreateExperimentTemplate", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_template_match(f) }, { res, mode => distilled.json_body<CreateExperimentTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +104,7 @@ pub fn create_target_account_configuration(req: CreateTargetAccountConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.CreateTargetAccountConfiguration", method: "fis/CreateTargetAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentTemplateId", distilled.to_value(req.experiment_template_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_target_account_configuration_match(f) }, { res, mode => distilled.json_body<CreateTargetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn delete_experiment_template(req: DeleteExperimentTemplateRequest) -> Delet
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.DeleteExperimentTemplate", method: "fis/DeleteExperimentTemplate", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experiment_template_match(f) }, { res, mode => distilled.json_body<DeleteExperimentTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn delete_target_account_configuration(req: DeleteTargetAccountConfiguration
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.DeleteTargetAccountConfiguration", method: "fis/DeleteTargetAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentTemplateId", distilled.to_value(req.experiment_template_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_target_account_configuration_match(f) }, { res, mode => distilled.json_body<DeleteTargetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +195,7 @@ pub fn get_action(req: GetActionRequest) -> GetActionResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetAction", method: "fis/GetAction", system: "aws-api", attributes: [("url.template", .Str("/actions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_match(f) }, { res, mode => distilled.json_body<GetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn get_experiment(req: GetExperimentRequest) -> GetExperimentResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetExperiment", method: "fis/GetExperiment", system: "aws-api", attributes: [("url.template", .Str("/experiments/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_match(f) }, { res, mode => distilled.json_body<GetExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +255,7 @@ pub fn get_experiment_target_account_configuration(req: GetExperimentTargetAccou
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetExperimentTargetAccountConfiguration", method: "fis/GetExperimentTargetAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/experiments/{experimentId}/targetAccountConfigurations/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentId", distilled.to_value(req.experiment_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_target_account_configuration_match(f) }, { res, mode => distilled.json_body<GetExperimentTargetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn get_experiment_template(req: GetExperimentTemplateRequest) -> GetExperime
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetExperimentTemplate", method: "fis/GetExperimentTemplate", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_template_match(f) }, { res, mode => distilled.json_body<GetExperimentTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +311,7 @@ pub fn get_safety_lever(req: GetSafetyLeverRequest) -> GetSafetyLeverResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetSafetyLever", method: "fis/GetSafetyLever", system: "aws-api", attributes: [("url.template", .Str("/safetyLevers/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_safety_lever_match(f) }, { res, mode => distilled.json_body<GetSafetyLeverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +342,7 @@ pub fn get_target_account_configuration(req: GetTargetAccountConfigurationReques
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetTargetAccountConfiguration", method: "fis/GetTargetAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentTemplateId", distilled.to_value(req.experiment_template_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_target_account_configuration_match(f) }, { res, mode => distilled.json_body<GetTargetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +371,7 @@ pub fn get_target_resource_type(req: GetTargetResourceTypeRequest) -> GetTargetR
     distilled.push_label(mut target, "resourceType", req.resource_type)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.GetTargetResourceType", method: "fis/GetTargetResourceType", system: "aws-api", attributes: [("url.template", .Str("/targetResourceTypes/{resourceType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_target_resource_type_match(f) }, { res, mode => distilled.json_body<GetTargetResourceTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +403,7 @@ pub fn list_actions(req: ListActionsRequest) -> ListActionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListActions", method: "fis/ListActions", system: "aws-api", attributes: [("url.template", .Str("/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actions_match(f) }, { res, mode => distilled.json_body<ListActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +475,7 @@ pub fn list_experiment_resolved_targets(req: ListExperimentResolvedTargetsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListExperimentResolvedTargets", method: "fis/ListExperimentResolvedTargets", system: "aws-api", attributes: [("url.template", .Str("/experiments/{experimentId}/resolvedTargets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentId", distilled.to_value(req.experiment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("targetName", distilled.told(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiment_resolved_targets_match(f) }, { res, mode => distilled.json_body<ListExperimentResolvedTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +544,7 @@ pub fn list_experiments(req: ListExperimentsRequest) -> ListExperimentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListExperiments", method: "fis/ListExperiments", system: "aws-api", attributes: [("url.template", .Str("/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("experimentTemplateId", distilled.told(req.experiment_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiments_match(f) }, { res, mode => distilled.json_body<ListExperimentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +610,7 @@ pub fn list_experiment_target_account_configurations(req: ListExperimentTargetAc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListExperimentTargetAccountConfigurations", method: "fis/ListExperimentTargetAccountConfigurations", system: "aws-api", attributes: [("url.template", .Str("/experiments/{experimentId}/targetAccountConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentId", distilled.to_value(req.experiment_id)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiment_target_account_configurations_match(f) }, { res, mode => distilled.json_body<ListExperimentTargetAccountConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +642,7 @@ pub fn list_experiment_templates(req: ListExperimentTemplatesRequest) -> ListExp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListExperimentTemplates", method: "fis/ListExperimentTemplates", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiment_templates_match(f) }, { res, mode => distilled.json_body<ListExperimentTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +695,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListTagsForResource", method: "fis/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -710,6 +727,7 @@ pub fn list_target_account_configurations(req: ListTargetAccountConfigurationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListTargetAccountConfigurations", method: "fis/ListTargetAccountConfigurations", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentTemplateId", distilled.to_value(req.experiment_template_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_target_account_configurations_match(f) }, { res, mode => distilled.json_body<ListTargetAccountConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +793,7 @@ pub fn list_target_resource_types(req: ListTargetResourceTypesRequest) -> ListTa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.ListTargetResourceTypes", method: "fis/ListTargetResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/targetResourceTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_target_resource_types_match(f) }, { res, mode => distilled.json_body<ListTargetResourceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +867,7 @@ pub fn start_experiment(req: StartExperimentRequest) -> StartExperimentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.StartExperiment", method: "fis/StartExperiment", system: "aws-api", attributes: [("url.template", .Str("/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_experiment_match(f) }, { res, mode => distilled.json_body<StartExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +898,7 @@ pub fn stop_experiment(req: StopExperimentRequest) -> StopExperimentResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.StopExperiment", method: "fis/StopExperiment", system: "aws-api", attributes: [("url.template", .Str("/experiments/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_experiment_match(f) }, { res, mode => distilled.json_body<StopExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +924,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.TagResource", method: "fis/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -921,6 +943,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "fis.UntagResource", method: "fis/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -960,6 +983,7 @@ pub fn update_experiment_template(req: UpdateExperimentTemplateRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.UpdateExperimentTemplate", method: "fis/UpdateExperimentTemplate", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_template_match(f) }, { res, mode => distilled.json_body<UpdateExperimentTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1022,7 @@ pub fn update_safety_lever_state(req: UpdateSafetyLeverStateRequest) -> UpdateSa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.UpdateSafetyLeverState", method: "fis/UpdateSafetyLeverState", system: "aws-api", attributes: [("url.template", .Str("/safetyLevers/{id}/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_safety_lever_state_match(f) }, { res, mode => distilled.json_body<UpdateSafetyLeverStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1061,7 @@ pub fn update_target_account_configuration(req: UpdateTargetAccountConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "fis.UpdateTargetAccountConfiguration", method: "fis/UpdateTargetAccountConfiguration", system: "aws-api", attributes: [("url.template", .Str("/experimentTemplates/{experimentTemplateId}/targetAccountConfigurations/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experimentTemplateId", distilled.to_value(req.experiment_template_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_target_account_configuration_match(f) }, { res, mode => distilled.json_body<UpdateTargetAccountConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

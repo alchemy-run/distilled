@@ -34,6 +34,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListSnapshots", method: "Snapshots/ListSnapshots", system: "e2b-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.told(req.sandbox_id)), ("name", distilled.told(req.name)), ("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token))], [], [], [("X-Next-Token", "x-next-token")]) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => list_snapshots_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

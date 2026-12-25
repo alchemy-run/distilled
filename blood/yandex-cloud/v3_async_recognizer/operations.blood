@@ -18,6 +18,7 @@ pub fn delete_recognition(req: DeleteRecognitionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteRecognition", method: "AsyncRecognizerService/DeleteRecognition", system: "yandex-cloud-api", attributes: [("url.template", .Str("/stt/v3/deleteRecognition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.told(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn recognize_file(req: RecognizeFileRequest) -> RecognizeFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RecognizeFile", method: "AsyncRecognizerService/RecognizeFile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/stt/v3/recognizeFileAsync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RecognizeFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

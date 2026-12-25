@@ -57,6 +57,7 @@ pub fn create_lifecycle_policy(req: CreateLifecyclePolicyRequest) -> CreateLifec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DLM.CreateLifecyclePolicy", method: "DLM/CreateLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<CreateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn delete_lifecycle_policy(req: DeleteLifecyclePolicyRequest) -> ()
     distilled.push_label(mut target, "PolicyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DLM.DeleteLifecyclePolicy", method: "DLM/DeleteLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{PolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PolicyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lifecycle_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn get_lifecycle_policies(req: GetLifecyclePoliciesRequest) -> GetLifecycleP
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DLM.GetLifecyclePolicies", method: "DLM/GetLifecyclePolicies", system: "aws-api", attributes: [("url.template", .Str("/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyIds", distilled.told(req.policy_ids)), ("state", distilled.told(req.state)), ("resourceTypes", distilled.told(req.resource_types)), ("targetTags", distilled.told(req.target_tags)), ("tagsToAdd", distilled.told(req.tags_to_add)), ("defaultPolicyType", distilled.told(req.default_policy_type)), ("policyClass", distilled.told(req.policy_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lifecycle_policies_match(f) }, { res, mode => distilled.json_body<GetLifecyclePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn get_lifecycle_policy(req: GetLifecyclePolicyRequest) -> GetLifecyclePolic
     distilled.push_label(mut target, "PolicyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DLM.GetLifecyclePolicy", method: "DLM/GetLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{PolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PolicyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<GetLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DLM.ListTagsForResource", method: "DLM/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +256,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DLM.TagResource", method: "DLM/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DLM.UntagResource", method: "DLM/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +346,7 @@ pub fn update_lifecycle_policy(req: UpdateLifecyclePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DLM.UpdateLifecyclePolicy", method: "DLM/UpdateLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{PolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PolicyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lifecycle_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

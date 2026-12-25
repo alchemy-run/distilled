@@ -47,6 +47,7 @@ pub fn search_resources(req: SearchResourcesRequest) -> SearchResourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.SearchResources", method: "SearchV1alpha1/SearchResources", system: "scaleway-api", attributes: [("url.template", .Str("/search/v1alpha1/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("organization_id", distilled.to_value(req.organization_id)), ("project_ids", distilled.told(req.project_ids)), ("types", distilled.told(req.types)), ("localities", distilled.told(req.localities)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("modified_after", distilled.told(req.modified_after)), ("modified_before", distilled.told(req.modified_before)), ("page_token", distilled.told(req.page_token)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SearchResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

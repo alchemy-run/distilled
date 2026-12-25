@@ -50,6 +50,7 @@ pub fn add_file_member(req: AddFileMemberRequest) -> Vec<SharingApiv2FileMemberA
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.AddFileMember", method: "Sharing/AddFileMember", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/add_file_member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_file_member_match(f) }, { res, mode => distilled.json_body<Vec<SharingApiv2FileMemberActionResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn add_folder_member(req: AddFolderMemberRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.AddFolderMember", method: "Sharing/AddFolderMember", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/add_folder_member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_folder_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn check_job_status(req: CheckJobStatusRequest) -> SharingApiv2JobStatus
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CheckJobStatus", method: "Sharing/CheckJobStatus", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/check_job_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_job_status_match(f) }, { res, mode => distilled.json_body<SharingApiv2JobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn check_remove_member_job_status(req: CheckRemoveMemberJobStatusRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CheckRemoveMemberJobStatus", method: "Sharing/CheckRemoveMemberJobStatus", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/check_remove_member_job_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_remove_member_job_status_match(f) }, { res, mode => distilled.json_body<SharingApiv2RemoveMemberJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +255,7 @@ pub fn check_share_job_status(req: CheckShareJobStatusRequest) -> SharingApiv2Sh
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CheckShareJobStatus", method: "Sharing/CheckShareJobStatus", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/check_share_job_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_share_job_status_match(f) }, { res, mode => distilled.json_body<SharingApiv2ShareFolderJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +307,7 @@ pub fn create_shared_link_with_settings(req: CreateSharedLinkWithSettingsRequest
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CreateSharedLinkWithSettings", method: "Sharing/CreateSharedLinkWithSettings", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/create_shared_link_with_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["link_password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_shared_link_with_settings_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedLinkMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn get_file_metadata(req: GetFileMetadataRequest) -> SharingApiv2SharedFileM
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetFileMetadata", method: "Sharing/GetFileMetadata", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/get_file_metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_metadata_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedFileMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +409,7 @@ pub fn get_file_metadata_batch(req: GetFileMetadataBatchRequest) -> Vec<SharingA
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetFileMetadataBatch", method: "Sharing/GetFileMetadataBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/get_file_metadata/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_metadata_batch_match(f) }, { res, mode => distilled.json_body<Vec<SharingApiv2GetFileMetadataBatchResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +460,7 @@ pub fn get_folder_metadata(req: GetFolderMetadataRequest) -> GetFolderMetadataRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetFolderMetadata", method: "Sharing/GetFolderMetadata", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/get_folder_metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folder_metadata_match(f) }, { res, mode => distilled.json_body<GetFolderMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +502,7 @@ pub fn get_shared_link_file(req: GetSharedLinkFileRequest, f: ([u8]) -> () fails
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.GetSharedLinkFile", method: "Sharing/GetSharedLinkFile", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/get_shared_link_file"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], ["link_password"], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_shared_link_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -539,6 +549,7 @@ pub fn get_shared_link_metadata(req: GetSharedLinkMetadataRequest) -> SharingApi
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetSharedLinkMetadata", method: "Sharing/GetSharedLinkMetadata", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/get_shared_link_metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["link_password"], [], []) }
     match move distilled.execute(op, to, call, { f => get_shared_link_metadata_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedLinkMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +602,7 @@ pub fn list_file_members(req: ListFileMembersRequest) -> SharingApiv2SharedFileM
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFileMembers", method: "Sharing/ListFileMembers", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_file_members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_members_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedFileMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +656,7 @@ pub fn list_file_members_batch(req: ListFileMembersBatchRequest) -> Vec<SharingA
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFileMembersBatch", method: "Sharing/ListFileMembersBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_file_members/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_members_batch_match(f) }, { res, mode => distilled.json_body<Vec<SharingApiv2ListFileMembersBatchResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +709,7 @@ pub fn list_file_members_continue(req: ListFileMembersContinueRequest) -> Sharin
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFileMembersContinue", method: "Sharing/ListFileMembersContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_file_members/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_members_continue_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedFileMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +762,7 @@ pub fn list_folder_members(req: ListFolderMembersRequest) -> SharingApiv2SharedF
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolderMembers", method: "Sharing/ListFolderMembers", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_folder_members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_members_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedFolderMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +813,7 @@ pub fn list_folder_members_continue(req: ListFolderMembersContinueRequest) -> Sh
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolderMembersContinue", method: "Sharing/ListFolderMembersContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_folder_members/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_members_continue_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedFolderMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +857,7 @@ pub fn list_folders(req: ListFoldersRequest) -> SharingApiv2ListFoldersResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolders", method: "Sharing/ListFolders", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListFoldersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +906,7 @@ pub fn list_folders_continue(req: ListFoldersContinueRequest) -> SharingApiv2Lis
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFoldersContinue", method: "Sharing/ListFoldersContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_folders/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_continue_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListFoldersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +950,7 @@ pub fn list_mountable_folders(req: ListMountableFoldersRequest) -> SharingApiv2L
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListMountableFolders", method: "Sharing/ListMountableFolders", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_mountable_folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mountable_folders_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListFoldersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -980,6 +999,7 @@ pub fn list_mountable_folders_continue(req: ListMountableFoldersContinueRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListMountableFoldersContinue", method: "Sharing/ListMountableFoldersContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_mountable_folders/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mountable_folders_continue_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListFoldersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1048,7 @@ pub fn list_received_files(req: ListReceivedFilesRequest) -> SharingApiv2ListFil
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListReceivedFiles", method: "Sharing/ListReceivedFiles", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_received_files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_files_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListFilesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1094,7 @@ pub fn list_received_files_continue(req: ListReceivedFilesContinueRequest) -> Sh
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListReceivedFilesContinue", method: "Sharing/ListReceivedFilesContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_received_files/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_files_continue_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListFilesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1147,7 @@ pub fn list_shared_links(req: ListSharedLinksRequest) -> SharingApiv2ListSharedL
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListSharedLinks", method: "Sharing/ListSharedLinks", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/list_shared_links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shared_links_match(f) }, { res, mode => distilled.json_body<SharingApiv2ListSharedLinksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1197,7 @@ pub fn modify_shared_link_settings(req: ModifySharedLinkSettingsRequest) -> Shar
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ModifySharedLinkSettings", method: "Sharing/ModifySharedLinkSettings", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/modify_shared_link_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["link_password"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_shared_link_settings_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedLinkMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1243,7 @@ pub fn mount_folder(req: MountFolderRequest) -> MountFolderResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MountFolder", method: "Sharing/MountFolder", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/mount_folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mount_folder_match(f) }, { res, mode => distilled.json_body<MountFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1293,7 @@ pub fn relinquish_access(req: RelinquishAccessRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.RelinquishAccess", method: "Sharing/RelinquishAccess", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/relinquish_access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => relinquish_access_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1343,7 @@ pub fn relinquish_file_membership(req: RelinquishFileMembershipRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.RelinquishFileMembership", method: "Sharing/RelinquishFileMembership", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/relinquish_file_membership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => relinquish_file_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1364,6 +1391,7 @@ pub fn relinquish_folder_membership(req: RelinquishFolderMembershipRequest) -> A
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.RelinquishFolderMembership", method: "Sharing/RelinquishFolderMembership", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/relinquish_folder_membership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => relinquish_folder_membership_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1414,6 +1442,7 @@ pub fn remove_file_member2(req: RemoveFileMember2Request) -> SharingApiv2FileMem
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.RemoveFileMember2", method: "Sharing/RemoveFileMember2", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/remove_file_member_2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_file_member2_match(f) }, { res, mode => distilled.json_body<SharingApiv2FileMemberRemoveActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1494,7 @@ pub fn remove_folder_member(req: RemoveFolderMemberRequest) -> AsyncCommonLaunch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.RemoveFolderMember", method: "Sharing/RemoveFolderMember", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/remove_folder_member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_folder_member_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchResultBaseAsyncJobId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1546,7 @@ pub fn revoke_shared_link(req: RevokeSharedLinkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.RevokeSharedLink", method: "Sharing/RevokeSharedLink", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/revoke_shared_link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_shared_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1565,6 +1596,7 @@ pub fn set_access_inheritance(req: SetAccessInheritanceRequest) -> SharingApiv2S
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SetAccessInheritance", method: "Sharing/SetAccessInheritance", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/set_access_inheritance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_access_inheritance_match(f) }, { res, mode => distilled.json_body<SharingApiv2ShareFolderLaunch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1626,6 +1658,7 @@ pub fn share_folder(req: ShareFolderRequest) -> SharingApiv2ShareFolderLaunch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ShareFolder", method: "Sharing/ShareFolder", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/share_folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["set_password"], [], []) }
     match move distilled.execute(op, to, call, { f => share_folder_match(f) }, { res, mode => distilled.json_body<SharingApiv2ShareFolderLaunch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1710,7 @@ pub fn transfer_folder(req: TransferFolderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TransferFolder", method: "Sharing/TransferFolder", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/transfer_folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1727,6 +1761,7 @@ pub fn unmount_folder(req: UnmountFolderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UnmountFolder", method: "Sharing/UnmountFolder", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/unmount_folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unmount_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1811,7 @@ pub fn unshare_file(req: UnshareFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UnshareFile", method: "Sharing/UnshareFile", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/unshare_file"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1865,7 @@ pub fn unshare_folder(req: UnshareFolderRequest) -> AsyncCommonLaunchEmptyResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UnshareFolder", method: "Sharing/UnshareFolder", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/unshare_folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_folder_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1880,6 +1917,7 @@ pub fn update_file_member(req: UpdateFileMemberRequest) -> SharingApiv2MemberAcc
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UpdateFileMember", method: "Sharing/UpdateFileMember", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/update_file_member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_member_match(f) }, { res, mode => distilled.json_body<SharingApiv2MemberAccessLevelResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1965,7 @@ pub fn update_file_policy(req: UpdateFilePolicyRequest) -> SharingApiv2SharedFil
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UpdateFilePolicy", method: "Sharing/UpdateFilePolicy", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/update_file_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["set_password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_policy_match(f) }, { res, mode => distilled.json_body<SharingApiv2SharedFileMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2017,7 @@ pub fn update_folder_member(req: UpdateFolderMemberRequest) -> SharingApiv2Membe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UpdateFolderMember", method: "Sharing/UpdateFolderMember", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/update_folder_member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_folder_member_match(f) }, { res, mode => distilled.json_body<SharingApiv2MemberAccessLevelResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2034,6 +2074,7 @@ pub fn update_folder_policy(req: UpdateFolderPolicyRequest) -> UpdateFolderPolic
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UpdateFolderPolicy", method: "Sharing/UpdateFolderPolicy", system: "dropbox-api", attributes: [("url.template", .Str("/2/sharing/update_folder_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["set_password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_folder_policy_match(f) }, { res, mode => distilled.json_body<UpdateFolderPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

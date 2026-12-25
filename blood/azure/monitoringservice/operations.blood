@@ -34,6 +34,7 @@ pub fn add_issue_investigation_result(req: AddIssueInvestigationResultRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.AddIssueInvestigationResult", method: "Monitoringservice/AddIssueInvestigationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/addInvestigationResult")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InvestigationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn azure_monitor_workspaces_create_or_update(req: AzureMonitorWorkspacesCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.AzureMonitorWorkspacesCreateOrUpdate", method: "Monitoringservice/AzureMonitorWorkspacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureMonitorWorkspacesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn create_issue(req: CreateIssueRequest) -> CreateIssueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.CreateIssue", method: "Monitoringservice/CreateIssue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name)), ("related", distilled.told(req.related))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateIssueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn delete_azure_monitor_workspace(req: DeleteAzureMonitorWorkspaceRequest) -
     distilled.push_query(mut target, "api-version", "2025-10-03")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitoringservice.DeleteAzureMonitorWorkspace", method: "Monitoringservice/DeleteAzureMonitorWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_azure_monitor_workspace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn delete_issue(req: DeleteIssueRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-03")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitoringservice.DeleteIssue", method: "Monitoringservice/DeleteIssue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -170,6 +175,7 @@ pub fn delete_pipeline_group(req: DeletePipelineGroupRequest) -> DeletePipelineG
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitoringservice.DeletePipelineGroup", method: "Monitoringservice/DeletePipelineGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/pipelineGroups/{pipelineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_group_name", .Str(req.pipeline_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineGroupName", distilled.to_value(req.pipeline_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_pipeline_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn fetch_issue_background_visualization(req: FetchIssueBackgroundVisualizati
     distilled.push_query(mut target, "api-version", "2025-10-03")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Monitoringservice.FetchIssueBackgroundVisualization", method: "Monitoringservice/FetchIssueBackgroundVisualization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/fetchBackgroundVisualization")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BackgroundVisualization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -222,6 +229,7 @@ pub fn fetch_issue_investigation_result(req: FetchIssueInvestigationResultReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.FetchIssueInvestigationResult", method: "Monitoringservice/FetchIssueInvestigationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/fetchInvestigationResult")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InvestigationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +250,7 @@ pub fn get_azure_monitor_workspace(req: GetAzureMonitorWorkspaceRequest) -> GetA
     distilled.push_query(mut target, "api-version", "2025-10-03")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoringservice.GetAzureMonitorWorkspace", method: "Monitoringservice/GetAzureMonitorWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureMonitorWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -264,6 +273,7 @@ pub fn get_issue(req: GetIssueRequest) -> GetIssueResponse
     distilled.push_query(mut target, "api-version", "2025-10-03")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoringservice.GetIssue", method: "Monitoringservice/GetIssue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIssueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +296,7 @@ pub fn get_metrics_container(req: GetMetricsContainerRequest) -> GetMetricsConta
     distilled.push_query(mut target, "api-version", "2025-10-03")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoringservice.GetMetricsContainer", method: "Monitoringservice/GetMetricsContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/metricsContainers/{metricsContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.metrics_container_name", .Str(req.metrics_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("metricsContainerName", distilled.to_value(req.metrics_container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMetricsContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -306,6 +317,7 @@ pub fn get_pipeline_group(req: GetPipelineGroupRequest) -> GetPipelineGroupRespo
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoringservice.GetPipelineGroup", method: "Monitoringservice/GetPipelineGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/pipelineGroups/{pipelineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_group_name", .Str(req.pipeline_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineGroupName", distilled.to_value(req.pipeline_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPipelineGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -335,6 +347,7 @@ pub fn issue_add_or_update_alerts(req: IssueAddOrUpdateAlertsRequest) -> Related
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.IssueAddOrUpdateAlerts", method: "Monitoringservice/IssueAddOrUpdateAlerts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/addOrUpdateAlerts")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RelatedAlerts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -364,6 +377,7 @@ pub fn issue_add_or_update_resources(req: IssueAddOrUpdateResourcesRequest) -> R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.IssueAddOrUpdateResources", method: "Monitoringservice/IssueAddOrUpdateResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/addOrUpdateResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RelatedResources>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -384,6 +398,7 @@ pub fn list_azure_monitor_workspace_by_resource_group(req: ListAzureMonitorWorks
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-03")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListAzureMonitorWorkspaceByResourceGroup", method: "Monitoringservice/ListAzureMonitorWorkspaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureMonitorWorkspaceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -436,6 +451,7 @@ pub fn list_azure_monitor_workspace_by_subscription(req: ListAzureMonitorWorkspa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-03")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListAzureMonitorWorkspaceBySubscription", method: "Monitoringservice/ListAzureMonitorWorkspaceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Monitor/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureMonitorWorkspaceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +508,7 @@ pub fn list_issue(req: ListIssueRequest) -> IssueResourceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-03")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListIssue", method: "Monitoringservice/ListIssue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IssueResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -555,6 +572,7 @@ pub fn list_issue_alerts(req: ListIssueAlertsRequest) -> PagedRelatedAlert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.ListIssueAlerts", method: "Monitoringservice/ListIssueAlerts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/listAlerts")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedRelatedAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -584,6 +602,7 @@ pub fn list_issue_resources(req: ListIssueResourcesRequest) -> PagedRelatedResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.ListIssueResources", method: "Monitoringservice/ListIssueResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/listResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedRelatedResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -606,6 +625,7 @@ pub fn list_metrics_container_by_azure_monitor_workspace(req: ListMetricsContain
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-03")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListMetricsContainerByAzureMonitorWorkspace", method: "Monitoringservice/ListMetricsContainerByAzureMonitorWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/metricsContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricsContainerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -656,6 +676,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-03")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListOperations", method: "Monitoringservice/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Monitor/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -710,6 +731,7 @@ pub fn list_pipeline_group_by_resource_group(req: ListPipelineGroupByResourceGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListPipelineGroupByResourceGroup", method: "Monitoringservice/ListPipelineGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/pipelineGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -762,6 +784,7 @@ pub fn list_pipeline_group_by_subscription(req: ListPipelineGroupBySubscriptionR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Monitoringservice.ListPipelineGroupBySubscription", method: "Monitoringservice/ListPipelineGroupBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Monitor/pipelineGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -824,6 +847,7 @@ pub fn metrics_containers_create_or_update(req: MetricsContainersCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.MetricsContainersCreateOrUpdate", method: "Monitoringservice/MetricsContainersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/metricsContainers/{metricsContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.metrics_container_name", .Str(req.metrics_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("metricsContainerName", distilled.to_value(req.metrics_container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricsContainersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -861,6 +885,7 @@ pub fn pipeline_groups_create_or_update(req: PipelineGroupsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.PipelineGroupsCreateOrUpdate", method: "Monitoringservice/PipelineGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/pipelineGroups/{pipelineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_group_name", .Str(req.pipeline_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineGroupName", distilled.to_value(req.pipeline_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pipeline_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -890,6 +915,7 @@ pub fn set_issue_background_visualization(req: SetIssueBackgroundVisualizationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.SetIssueBackgroundVisualization", method: "Monitoringservice/SetIssueBackgroundVisualization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}/setBackgroundVisualization")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -918,6 +944,7 @@ pub fn update_azure_monitor_workspace(req: UpdateAzureMonitorWorkspaceRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.UpdateAzureMonitorWorkspace", method: "Monitoringservice/UpdateAzureMonitorWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAzureMonitorWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -946,6 +973,7 @@ pub fn update_issue(req: UpdateIssueRequest) -> UpdateIssueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.UpdateIssue", method: "Monitoringservice/UpdateIssue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/accounts/{azureMonitorWorkspaceName}/issues/{issueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_monitor_workspace_name", .Str(req.azure_monitor_workspace_name.clone())), ("azure.issue_name", .Str(req.issue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureMonitorWorkspaceName", distilled.to_value(req.azure_monitor_workspace_name)), ("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIssueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -981,6 +1009,7 @@ pub fn update_pipeline_group(req: UpdatePipelineGroupRequest) -> UpdatePipelineG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Monitoringservice.UpdatePipelineGroup", method: "Monitoringservice/UpdatePipelineGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Monitor/pipelineGroups/{pipelineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Monitor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_group_name", .Str(req.pipeline_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineGroupName", distilled.to_value(req.pipeline_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_pipeline_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

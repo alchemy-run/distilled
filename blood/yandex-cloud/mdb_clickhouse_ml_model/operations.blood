@@ -25,6 +25,7 @@ pub fn create_ml_model(req: CreateMlModelRequest) -> CreateMlModelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateMlModel", method: "MlModelService/CreateMlModel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/mlModels")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateMlModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_ml_model(req: DeleteMlModelRequest) -> DeleteMlModelResponse
     distilled.push_label(mut target, "mlModelName", req.ml_model_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteMlModel", method: "MlModelService/DeleteMlModel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/mlModels/{mlModelName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.ml_model_name", .Str(req.ml_model_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("mlModelName", distilled.to_value(req.ml_model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteMlModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_ml_model(req: GetMlModelRequest) -> GetMlModelResponse
     distilled.push_label(mut target, "mlModelName", req.ml_model_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetMlModel", method: "MlModelService/GetMlModel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/mlModels/{mlModelName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.ml_model_name", .Str(req.ml_model_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("mlModelName", distilled.to_value(req.ml_model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetMlModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn list_ml_models(req: ListMlModelsRequest) -> ListMlModelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListMlModels", method: "MlModelService/ListMlModels", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/mlModels")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListMlModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn update_ml_model(req: UpdateMlModelRequest) -> UpdateMlModelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateMlModel", method: "MlModelService/UpdateMlModel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/mlModels/{mlModelName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.ml_model_name", .Str(req.ml_model_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("mlModelName", distilled.to_value(req.ml_model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateMlModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

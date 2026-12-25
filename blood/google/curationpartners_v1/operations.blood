@@ -33,6 +33,7 @@ pub fn activate_curators_curated_packages(req: ActivateCuratorsCuratedPackagesRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.ActivateCuratorsCuratedPackages", method: "curationpartners/ActivateCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn activate_curators_data_segments(req: ActivateCuratorsDataSegmentsRequest)
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.ActivateCuratorsDataSegments", method: "curationpartners/ActivateCuratorsDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_curators_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn create_curators_curated_packages(req: CreateCuratorsCuratedPackagesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.CreateCuratorsCuratedPackages", method: "curationpartners/CreateCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+parent}/curatedPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn create_curators_data_segments(req: CreateCuratorsDataSegmentsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.CreateCuratorsDataSegments", method: "curationpartners/CreateCuratorsDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+parent}/dataSegments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_curators_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn create_curators_reports(req: CreateCuratorsReportsRequest) -> Report
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.CreateCuratorsReports", method: "curationpartners/CreateCuratorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_curators_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +256,7 @@ pub fn deactivate_curators_curated_packages(req: DeactivateCuratorsCuratedPackag
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.DeactivateCuratorsCuratedPackages", method: "curationpartners/DeactivateCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}:deactivate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn deactivate_curators_data_segments(req: DeactivateCuratorsDataSegmentsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.DeactivateCuratorsDataSegments", method: "curationpartners/DeactivateCuratorsDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}:deactivate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_curators_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn delete_curators_reports(req: DeleteCuratorsReportsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Curationpartners.DeleteCuratorsReports", method: "curationpartners/DeleteCuratorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_curators_reports_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +368,7 @@ pub fn fetch_rows_curators_reports_results(req: FetchRowsCuratorsReportsResultsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.FetchRowsCuratorsReportsResults", method: "curationpartners/FetchRowsCuratorsReportsResults", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}:fetchRows")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_rows_curators_reports_results_match(f) }, { res, mode => distilled.json_body<FetchReportResultRowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn get_curators_curated_packages(req: GetCuratorsCuratedPackagesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.GetCuratorsCuratedPackages", method: "curationpartners/GetCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +442,7 @@ pub fn get_curators_data_segments(req: GetCuratorsDataSegmentsRequest) -> DataSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.GetCuratorsDataSegments", method: "curationpartners/GetCuratorsDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curators_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +471,7 @@ pub fn get_curators_reports(req: GetCuratorsReportsRequest) -> Report
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.GetCuratorsReports", method: "curationpartners/GetCuratorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curators_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +501,7 @@ pub fn get_curators_reports_operations(req: GetCuratorsReportsOperationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.GetCuratorsReportsOperations", method: "curationpartners/GetCuratorsReportsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curators_reports_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +540,7 @@ pub fn list_curators_curated_packages(req: ListCuratorsCuratedPackagesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.ListCuratorsCuratedPackages", method: "curationpartners/ListCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+parent}/curatedPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<ListCuratedPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +592,7 @@ pub fn list_curators_data_segments(req: ListCuratorsDataSegmentsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.ListCuratorsDataSegments", method: "curationpartners/ListCuratorsDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+parent}/dataSegments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_curators_data_segments_match(f) }, { res, mode => distilled.json_body<ListDataSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +653,7 @@ pub fn list_curators_reports(req: ListCuratorsReportsRequest) -> ListReportsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.ListCuratorsReports", method: "curationpartners/ListCuratorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("skip", distilled.told(req.skip)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_curators_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +708,7 @@ pub fn list_media_planners(req: ListMediaPlannersRequest) -> ListMediaPlannersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.ListMediaPlanners", method: "curationpartners/ListMediaPlanners", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/mediaPlanners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_media_planners_match(f) }, { res, mode => distilled.json_body<ListMediaPlannersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +774,7 @@ pub fn patch_curators_curated_packages(req: PatchCuratorsCuratedPackagesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.PatchCuratorsCuratedPackages", method: "curationpartners/PatchCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +821,7 @@ pub fn patch_curators_data_segments(req: PatchCuratorsDataSegmentsRequest) -> Da
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.PatchCuratorsDataSegments", method: "curationpartners/PatchCuratorsDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_curators_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +868,7 @@ pub fn patch_curators_reports(req: PatchCuratorsReportsRequest) -> Report
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.PatchCuratorsReports", method: "curationpartners/PatchCuratorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_curators_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -891,6 +911,7 @@ pub fn run_curators_reports(req: RunCuratorsReportsRequest) -> Operation
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Curationpartners.RunCuratorsReports", method: "curationpartners/RunCuratorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/{+name}:run")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_curators_reports_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +950,7 @@ pub fn search_media_planners(req: SearchMediaPlannersRequest) -> SearchMediaPlan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Curationpartners.SearchMediaPlanners", method: "curationpartners/SearchMediaPlanners", system: "gcp-api", attributes: [("gcp.client.service", .Str("curationpartners")), ("url.template", .Str("v1/mediaPlanners:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dspSeatId", distilled.told(req.dsp_seat_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_media_planners_match(f) }, { res, mode => distilled.json_body<SearchMediaPlannersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

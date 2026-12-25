@@ -59,6 +59,7 @@ pub fn agentic_retrieve_stream(req: AgenticRetrieveStreamRequest, f: (move Agent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.AgenticRetrieveStream", method: "BedrockAgentRuntime/AgenticRetrieveStream", system: "aws-api", attributes: [("url.template", .Str("/agenticRetrieveStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["content", "filter", "userContext"], ["inputQuery"], []) }
     match move distilled.stream<AgenticRetrieveStreamResponseOutput>(op, to, call, { f => agentic_retrieve_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -113,6 +114,7 @@ pub fn check_ingested_document_acl(req: CheckIngestedDocumentAclRequest) -> Chec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.CheckIngestedDocumentAcl", method: "BedrockAgentRuntime/CheckIngestedDocumentAcl", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/check-ingested-document-acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], ["userContext"], [], []) }
     match move distilled.execute(op, to, call, { f => check_ingested_document_acl_match(f) }, { res, mode => distilled.json_body<CheckIngestedDocumentAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +172,7 @@ pub fn create_invocation(req: CreateInvocationRequest) -> CreateInvocationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.CreateInvocation", method: "BedrockAgentRuntime/CreateInvocation", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/invocations/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invocation_match(f) }, { res, mode => distilled.json_body<CreateInvocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +241,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.CreateSession", method: "BedrockAgentRuntime/CreateSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +295,7 @@ pub fn delete_agent_memory(req: DeleteAgentMemoryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.DeleteAgentMemory", method: "BedrockAgentRuntime/DeleteAgentMemory", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentAliases/{agentAliasId}/memories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentAliasId", distilled.to_value(req.agent_alias_id)), ("memoryId", distilled.told(req.memory_id)), ("sessionId", distilled.told(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_memory_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +345,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.DeleteSession", method: "BedrockAgentRuntime/DeleteSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +390,7 @@ pub fn end_session(req: EndSessionRequest) -> EndSessionResponse
     distilled.push_label(mut target, "sessionIdentifier", req.session_identifier)?
     let call = distilled.Call { method: http.Method.Patch, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.EndSession", method: "BedrockAgentRuntime/EndSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => end_session_match(f) }, { res, mode => distilled.json_body<EndSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +443,7 @@ pub fn generate_query(req: GenerateQueryRequest) -> GenerateQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GenerateQuery", method: "BedrockAgentRuntime/GenerateQuery", system: "aws-api", attributes: [("url.template", .Str("/generateQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["queryGenerationInput"], ["queries"], []) }
     match move distilled.execute(op, to, call, { f => generate_query_match(f) }, { res, mode => distilled.json_body<GenerateQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +502,7 @@ pub fn get_agent_memory(req: GetAgentMemoryRequest) -> GetAgentMemoryResponse
     distilled.push_query(mut target, "memoryId", req.memory_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetAgentMemory", method: "BedrockAgentRuntime/GetAgentMemory", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentAliases/{agentAliasId}/memories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxItems", distilled.told(req.max_items)), ("agentId", distilled.to_value(req.agent_id)), ("agentAliasId", distilled.to_value(req.agent_alias_id)), ("memoryType", distilled.to_value(req.memory_type)), ("memoryId", distilled.to_value(req.memory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_memory_match(f) }, { res, mode => distilled.json_body<GetAgentMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +593,7 @@ pub fn get_document_content(req: GetDocumentContentRequest) -> GetDocumentConten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetDocumentContent", method: "BedrockAgentRuntime/GetDocumentContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/{documentId}/content"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("documentId", distilled.to_value(req.document_id))], ["userContext"], ["presignedUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_document_content_match(f) }, { res, mode => distilled.json_body<GetDocumentContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +640,7 @@ pub fn get_execution_flow_snapshot(req: GetExecutionFlowSnapshotRequest) -> GetE
     target.push("/flowsnapshot")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetExecutionFlowSnapshot", method: "BedrockAgentRuntime/GetExecutionFlowSnapshot", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/flowsnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.to_value(req.flow_alias_identifier)), ("executionIdentifier", distilled.to_value(req.execution_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_execution_flow_snapshot_match(f) }, { res, mode => distilled.json_body<GetExecutionFlowSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +683,7 @@ pub fn get_flow_execution(req: GetFlowExecutionRequest) -> GetFlowExecutionRespo
     distilled.push_label(mut target, "executionIdentifier", req.execution_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetFlowExecution", method: "BedrockAgentRuntime/GetFlowExecution", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.to_value(req.flow_alias_identifier)), ("executionIdentifier", distilled.to_value(req.execution_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flow_execution_match(f) }, { res, mode => distilled.json_body<GetFlowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +733,7 @@ pub fn get_ingested_document_acl(req: GetIngestedDocumentAclRequest) -> GetInges
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetIngestedDocumentAcl", method: "BedrockAgentRuntime/GetIngestedDocumentAcl", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/get-ingested-document-acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], ["documentAcl"], []) }
     match move distilled.execute(op, to, call, { f => get_ingested_document_acl_match(f) }, { res, mode => distilled.json_body<GetIngestedDocumentAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +782,7 @@ pub fn get_invocation_step(req: GetInvocationStepRequest) -> GetInvocationStepRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetInvocationStep", method: "BedrockAgentRuntime/GetInvocationStep", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/invocationSteps/{invocationStepId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationStepId", distilled.to_value(req.invocation_step_id)), ("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invocation_step_match(f) }, { res, mode => distilled.json_body<GetInvocationStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +823,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.GetSession", method: "BedrockAgentRuntime/GetSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +915,7 @@ pub fn invoke_agent(req: InvokeAgentRequest, f: (move ResponseStream) -> () fail
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.InvokeAgent", method: "BedrockAgentRuntime/InvokeAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentAliases/{agentAliasId}/sessions/{sessionId}/text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentAliasId", distilled.to_value(req.agent_alias_id)), ("sessionId", distilled.to_value(req.session_id)), ("x-amz-source-arn", distilled.told(req.source_arn))], ["apiPath", "content", "data", "fieldsToExclude", "fieldsToInclude", "filter", "inputText", "metadataAttributes"], ["chunk", "files", "returnControl", "trace"], [("x-amzn-bedrock-agent-content-type", "x-amzn-bedrock-agent-content-type"), ("x-amz-bedrock-agent-session-id", "x-amz-bedrock-agent-session-id"), ("x-amz-bedrock-agent-memory-id", "x-amz-bedrock-agent-memory-id")]) }
     match move distilled.stream<ResponseStream>(op, to, call, { f => invoke_agent_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -967,6 +983,7 @@ pub fn invoke_flow(req: InvokeFlowRequest, f: (move FlowResponseStream) -> () fa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.InvokeFlow", method: "BedrockAgentRuntime/InvokeFlow", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.to_value(req.flow_alias_identifier))], ["content"], ["flowCompletionEvent", "flowMultiTurnInputRequestEvent", "flowOutputEvent", "trace"], [("x-amz-bedrock-flow-execution-id", "x-amz-bedrock-flow-execution-id")]) }
     match move distilled.stream<FlowResponseStream>(op, to, call, { f => invoke_flow_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1071,7 @@ pub fn invoke_inline_agent(req: InvokeInlineAgentRequest, f: (move InlineAgentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.InvokeInlineAgent", method: "BedrockAgentRuntime/InvokeInlineAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], ["actionGroupName", "agentName", "apiPath", "collaboratorInstruction", "collaboratorName", "content", "data", "description", "fieldsToExclude", "fieldsToInclude", "filter", "inputText", "instruction", "metadataAttributes", "name", "payload", "promptOverrideConfiguration"], ["chunk", "files", "returnControl", "trace"], [("x-amzn-bedrock-agent-content-type", "x-amzn-bedrock-agent-content-type"), ("x-amz-bedrock-agent-session-id", "x-amz-bedrock-agent-session-id")]) }
     match move distilled.stream<InlineAgentResponseStream>(op, to, call, { f => invoke_inline_agent_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1128,7 @@ pub fn list_flow_execution_events(req: ListFlowExecutionEventsRequest) -> ListFl
     distilled.push_query(mut target, "eventType", req.event_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.ListFlowExecutionEvents", method: "BedrockAgentRuntime/ListFlowExecutionEvents", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.to_value(req.flow_alias_identifier)), ("executionIdentifier", distilled.to_value(req.execution_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("eventType", distilled.to_value(req.event_type))], [], ["conditionResultEvent", "flowFailureEvent", "flowInputEvent", "flowOutputEvent", "nodeActionEvent", "nodeDependencyEvent", "nodeFailureEvent", "nodeInputEvent", "nodeOutputEvent"], []) }
     match move distilled.execute(op, to, call, { f => list_flow_execution_events_match(f) }, { res, mode => distilled.json_body<ListFlowExecutionEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1213,7 @@ pub fn list_flow_executions(req: ListFlowExecutionsRequest) -> ListFlowExecution
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.ListFlowExecutions", method: "BedrockAgentRuntime/ListFlowExecutions", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.told(req.flow_alias_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flow_executions_match(f) }, { res, mode => distilled.json_body<ListFlowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1294,7 @@ pub fn list_invocations(req: ListInvocationsRequest) -> ListInvocationsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.ListInvocations", method: "BedrockAgentRuntime/ListInvocations", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/invocations/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invocations_match(f) }, { res, mode => distilled.json_body<ListInvocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1382,7 @@ pub fn list_invocation_steps(req: ListInvocationStepsRequest) -> ListInvocationS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.ListInvocationSteps", method: "BedrockAgentRuntime/ListInvocationSteps", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/invocationSteps/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invocation_steps_match(f) }, { res, mode => distilled.json_body<ListInvocationStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1459,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.ListSessions", method: "BedrockAgentRuntime/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/sessions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1530,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.ListTagsForResource", method: "BedrockAgentRuntime/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1558,6 +1582,7 @@ pub fn optimize_prompt(req: OptimizePromptRequest, f: (move OptimizedPromptStrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.OptimizePrompt", method: "BedrockAgentRuntime/OptimizePrompt", system: "aws-api", attributes: [("url.template", .Str("/optimize-prompt"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["textPrompt"], ["analyzePromptEvent", "optimizedPromptEvent"], []) }
     match move distilled.stream<OptimizedPromptStream>(op, to, call, { f => optimize_prompt_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1645,7 @@ pub fn put_invocation_step(req: PutInvocationStepRequest) -> PutInvocationStepRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.PutInvocationStep", method: "BedrockAgentRuntime/PutInvocationStep", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/invocationSteps/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_invocation_step_match(f) }, { res, mode => distilled.json_body<PutInvocationStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1675,6 +1701,7 @@ pub fn rerank(req: RerankRequest) -> RerankResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.Rerank", method: "BedrockAgentRuntime/Rerank", system: "aws-api", attributes: [("url.template", .Str("/rerank"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["queries", "sources"], ["document"], []) }
     match move distilled.execute(op, to, call, { f => rerank_match(f) }, { res, mode => distilled.json_body<RerankResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1794,7 @@ pub fn retrieve(req: RetrieveRequest) -> RetrieveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.Retrieve", method: "BedrockAgentRuntime/Retrieve", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/retrieve"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], ["fieldsToExclude", "fieldsToInclude", "filter", "metadataAttributes", "retrievalQuery", "userContext"], ["retrievalResults"], []) }
     match move distilled.execute(op, to, call, { f => retrieve_match(f) }, { res, mode => distilled.json_body<RetrieveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1893,7 @@ pub fn retrieve_and_generate(req: RetrieveAndGenerateRequest) -> RetrieveAndGene
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.RetrieveAndGenerate", method: "BedrockAgentRuntime/RetrieveAndGenerate", system: "aws-api", attributes: [("url.template", .Str("/retrieveAndGenerate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["data", "fieldsToExclude", "fieldsToInclude", "filter", "identifier", "input", "metadataAttributes", "textPromptTemplate", "userContext"], ["content", "location", "metadata", "output", "textResponsePart"], []) }
     match move distilled.execute(op, to, call, { f => retrieve_and_generate_match(f) }, { res, mode => distilled.json_body<RetrieveAndGenerateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1930,6 +1959,7 @@ pub fn retrieve_and_generate_stream(req: RetrieveAndGenerateStreamRequest, f: (m
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.RetrieveAndGenerateStream", method: "BedrockAgentRuntime/RetrieveAndGenerateStream", system: "aws-api", attributes: [("url.template", .Str("/retrieveAndGenerateStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["data", "fieldsToExclude", "fieldsToInclude", "filter", "identifier", "input", "metadataAttributes", "textPromptTemplate", "userContext"], ["content", "location", "metadata", "output", "textResponsePart"], [("x-amzn-bedrock-knowledge-base-session-id", "x-amzn-bedrock-knowledge-base-session-id")]) }
     match move distilled.stream<RetrieveAndGenerateStreamResponseOutput>(op, to, call, { f => retrieve_and_generate_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1993,6 +2023,7 @@ pub fn start_flow_execution(req: StartFlowExecutionRequest) -> StartFlowExecutio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.StartFlowExecution", method: "BedrockAgentRuntime/StartFlowExecution", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.to_value(req.flow_alias_identifier))], ["content"], [], []) }
     match move distilled.execute(op, to, call, { f => start_flow_execution_match(f) }, { res, mode => distilled.json_body<StartFlowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2046,6 +2077,7 @@ pub fn stop_flow_execution(req: StopFlowExecutionRequest) -> StopFlowExecutionRe
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.StopFlowExecution", method: "BedrockAgentRuntime/StopFlowExecution", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{flowAliasIdentifier}/executions/{executionIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowAliasIdentifier", distilled.to_value(req.flow_alias_identifier)), ("executionIdentifier", distilled.to_value(req.execution_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_flow_execution_match(f) }, { res, mode => distilled.json_body<StopFlowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2094,6 +2126,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.TagResource", method: "BedrockAgentRuntime/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2133,6 +2166,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.UntagResource", method: "BedrockAgentRuntime/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2181,6 +2215,7 @@ pub fn update_session(req: UpdateSessionRequest) -> UpdateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgentRuntime.UpdateSession", method: "BedrockAgentRuntime/UpdateSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{sessionIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionIdentifier", distilled.to_value(req.session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_match(f) }, { res, mode => distilled.json_body<UpdateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

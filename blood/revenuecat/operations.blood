@@ -31,6 +31,7 @@ pub fn archive_entitlement(req: ArchiveEntitlementRequest) -> Entitlement
     target.push("/actions/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.ArchiveEntitlement", method: "RevenueCat/ArchiveEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}/actions/archive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => archive_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn archive_offering(req: ArchiveOfferingRequest) -> Offering
     target.push("/actions/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.ArchiveOffering", method: "RevenueCat/ArchiveOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}/actions/archive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => archive_offering_match(f) }, { res, mode => distilled.json_body<Offering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn archive_product(req: ArchiveProductRequest) -> Product
     target.push("/actions/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.ArchiveProduct", method: "RevenueCat/ArchiveProduct", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products/{product_id}/actions/archive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("product_id", distilled.to_value(req.product_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => archive_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn archive_virtual_currency(req: ArchiveVirtualCurrencyRequest) -> VirtualCu
     target.push("/actions/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.ArchiveVirtualCurrency", method: "RevenueCat/ArchiveVirtualCurrency", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies/{virtual_currency_code}/actions/archive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.virtual_currency_code", .Str(req.virtual_currency_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("virtual_currency_code", distilled.to_value(req.virtual_currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_virtual_currency_match(f) }, { res, mode => distilled.json_body<VirtualCurrency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn assign_customer_offering(req: AssignCustomerOfferingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.AssignCustomerOffering", method: "RevenueCat/AssignCustomerOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/actions/assign_offering")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_customer_offering_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn attach_offering_to_paywall(req: AttachOfferingToPaywallRequest) -> Paywal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.AttachOfferingToPaywall", method: "RevenueCat/AttachOfferingToPaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/actions/attach_offering")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => attach_offering_to_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +280,7 @@ pub fn attach_products_to_entitlement(req: AttachProductsToEntitlementRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.AttachProductsToEntitlement", method: "RevenueCat/AttachProductsToEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}/actions/attach_products")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => attach_products_to_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +324,7 @@ pub fn attach_products_to_package(req: AttachProductsToPackageRequest) -> Packag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.AttachProductsToPackage", method: "RevenueCat/AttachProductsToPackage", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/packages/{package_id}/actions/attach_products")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("package_id", distilled.to_value(req.package_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => attach_products_to_package_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +370,7 @@ pub fn authenticate_subscriber(req: AuthenticateSubscriberRequest) -> Authentica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.AuthenticateSubscriber", method: "RevenueCat/AuthenticateSubscriber", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}/authenticate")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => authenticate_subscriber_match(f) }, { res, mode => distilled.json_body<Authentication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +409,7 @@ pub fn block_customer(req: BlockCustomerRequest) -> ()
     distilled.push_label(mut target, "customer_id", req.customer_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.BlockCustomer", method: "RevenueCat/BlockCustomer", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/blocked_customers/{customer_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => block_customer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +451,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> Subscription
     target.push("/actions/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.CancelSubscription", method: "RevenueCat/CancelSubscription", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/actions/cancel")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +500,7 @@ pub fn configure_app_store_server_notifications(req: ConfigureAppStoreServerNoti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.ConfigureAppStoreServerNotifications", method: "RevenueCat/ConfigureAppStoreServerNotifications", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}/actions/configure_app_store_server_notifications")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_app_store_server_notifications_match(f) }, { res, mode => distilled.json_body<AppStoreServerNotificationsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +539,7 @@ pub fn create_app(req: CreateAppRequest) -> App
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateApp", method: "RevenueCat/CreateApp", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["app_store_connect_api_key", "paddle_api_key", "play_service_account_credentials_json", "roku_api_key", "shared_secret", "subscription_private_key"], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +582,7 @@ pub fn create_audience(req: CreateAudienceRequest) -> Audience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateAudience", method: "RevenueCat/CreateAudience", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audiences")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_audience_match(f) }, { res, mode => distilled.json_body<Audience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +626,7 @@ pub fn create_chart_annotation(req: CreateChartAnnotationRequest) -> ChartAnnota
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateChartAnnotation", method: "RevenueCat/CreateChartAnnotation", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/annotations")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_chart_annotation_match(f) }, { res, mode => distilled.json_body<ChartAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +691,7 @@ pub fn create_chart_subscriber_list_export(req: CreateChartSubscriberListExportR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/charts/{chart_name}/subscriber_list_exports")), ("revenuecat.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "revenuecat.chart_name", .Str(req.chart_name.to_str()))
     let op = described(distilled.Operation { name: "Revenuecat.CreateChartSubscriberListExport", method: "RevenueCat/CreateChartSubscriberListExport", system: "revenuecat-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("chart_name", distilled.to_value(req.chart_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_chart_subscriber_list_export_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +734,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> Customer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateCustomer", method: "RevenueCat/CreateCustomer", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customer_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +784,7 @@ pub fn create_discount(req: CreateDiscountRequest) -> Discount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateDiscount", method: "RevenueCat/CreateDiscount", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_discount_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +829,7 @@ pub fn create_discount_codes(req: CreateDiscountCodesRequest) -> Vec<DiscountCod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateDiscountCodes", method: "RevenueCat/CreateDiscountCodes", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}/discount_codes")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_discount_codes_match(f) }, { res, mode => distilled.json_body<Vec<DiscountCode>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +872,7 @@ pub fn create_entitlement(req: CreateEntitlementRequest) -> Entitlement
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateEntitlement", method: "RevenueCat/CreateEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +916,7 @@ pub fn create_font(req: CreateFontRequest) -> Font
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateFont", method: "RevenueCat/CreateFont", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/fonts")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_font_match(f) }, { res, mode => distilled.json_body<Font>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +955,7 @@ pub fn create_iam_authentication_method(req: CreateIamAuthenticationMethodReques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateIamAuthenticationMethod", method: "RevenueCat/CreateIamAuthenticationMethod", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/authentication_methods")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["api_key", "app_secret", "client_secret"], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_iam_authentication_method_match(f) }, { res, mode => distilled.json_body<IAMAuthenticationMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +994,7 @@ pub fn create_integration(req: CreateIntegrationRequest2) -> Integration
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateIntegration", method: "RevenueCat/CreateIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["amazon_api_key", "amazon_api_secret", "android_api_key", "android_api_secret", "android_app_key", "android_app_token", "android_developer_key", "android_oauth_token", "api_key", "app_key", "app_secret", "asapty_id", "authorization_header", "branch_key_live", "branch_key_test", "client_id", "client_token", "conversions_api_token", "developer_key", "ios_api_key", "ios_api_secret", "ios_app_key", "ios_app_token", "ios_developer_key", "ios_oauth_token", "mixpanel_sandbox_token", "mixpanel_token", "oauth_token", "passcode", "sandbox_android_developer_key", "sandbox_api_key", "sandbox_app_key", "sandbox_client_token", "sandbox_conversions_api_token", "sandbox_developer_key", "sandbox_ios_developer_key", "sandbox_passcode", "sandbox_token", "sandbox_web_developer_key", "sandbox_web_s2s_api_token", "server_secret", "token", "web_api_secret", "web_app_token", "web_developer_key", "web_oauth_token", "web_s2s_api_token", "webhook_url"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1038,7 @@ pub fn create_media_asset(req: CreateMediaAssetRequest) -> MediaAsset
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateMediaAsset", method: "RevenueCat/CreateMediaAsset", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/media_assets")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_media_asset_match(f) }, { res, mode => distilled.json_body<MediaAsset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1082,7 @@ pub fn create_offering(req: CreateOfferingRequest) -> Offering
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateOffering", method: "RevenueCat/CreateOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_offering_match(f) }, { res, mode => distilled.json_body<Offering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1128,7 @@ pub fn create_packages(req: CreatePackagesRequest) -> Package
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreatePackages", method: "RevenueCat/CreatePackages", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}/packages")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_packages_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1168,7 @@ pub fn create_paywall(req: CreatePaywallRequest2) -> Paywall
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreatePaywall", method: "RevenueCat/CreatePaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1212,7 @@ pub fn create_paywall_version(req: CreatePaywallVersionRequest) -> PaywallVersio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreatePaywallVersion", method: "RevenueCat/CreatePaywallVersion", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/versions")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_paywall_version_match(f) }, { res, mode => distilled.json_body<PaywallVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1262,7 @@ pub fn create_product(req: CreateProductRequest) -> Product
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateProduct", method: "RevenueCat/CreateProduct", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1309,7 @@ pub fn create_product_in_store(req: CreateProductInStoreRequest) -> StoreProduct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateProductInStore", method: "RevenueCat/CreateProductInStore", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products/{product_id}/create_in_store")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_in_store_match(f) }, { res, mode => distilled.json_body<StoreProductCreation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1350,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateProject", method: "RevenueCat/CreateProject", system: "revenuecat-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1398,7 @@ pub fn create_secret_api_key(req: CreateSecretApiKeyRequest) -> CreatedSecretApi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateSecretApiKey", method: "RevenueCat/CreateSecretApiKey", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/secret_api_keys")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_secret_api_key_match(f) }, { res, mode => distilled.json_body<CreatedSecretApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1414,6 +1446,7 @@ pub fn create_virtual_currencies_transaction(req: CreateVirtualCurrenciesTransac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateVirtualCurrenciesTransaction", method: "RevenueCat/CreateVirtualCurrenciesTransaction", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/virtual_currencies/transactions")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("include_empty_balances", distilled.told(req.include_empty_balances))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_currencies_transaction_match(f) }, { res, mode => distilled.json_body<VirtualCurrenciesBalancesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1492,7 @@ pub fn create_virtual_currency(req: CreateVirtualCurrencyRequest) -> VirtualCurr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateVirtualCurrency", method: "RevenueCat/CreateVirtualCurrency", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_currency_match(f) }, { res, mode => distilled.json_body<VirtualCurrency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1540,7 @@ pub fn create_webhook_integration(req: CreateWebhookIntegrationRequest) -> Webho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.CreateWebhookIntegration", method: "RevenueCat/CreateWebhookIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/webhooks")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["authorization_header"], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_integration_match(f) }, { res, mode => distilled.json_body<WebhookIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1577,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeletedObject
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteApp", method: "RevenueCat/DeleteApp", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1578,6 +1614,7 @@ pub fn delete_chart_annotation(req: DeleteChartAnnotationRequest) -> DeletedObje
     distilled.push_label(mut target, "annotation_id", req.annotation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteChartAnnotation", method: "RevenueCat/DeleteChartAnnotation", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/annotations/{annotation_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("annotation_id", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chart_annotation_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1653,7 @@ pub fn delete_customer(req: DeleteCustomerRequest) -> DeletedObject
     distilled.push_label(mut target, "customer_id", req.customer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteCustomer", method: "RevenueCat/DeleteCustomer", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customer_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1652,6 +1690,7 @@ pub fn delete_discount(req: DeleteDiscountRequest) -> DeletedObject
     distilled.push_label(mut target, "discount_id", req.discount_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteDiscount", method: "RevenueCat/DeleteDiscount", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_discount_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1691,6 +1730,7 @@ pub fn delete_discount_code(req: DeleteDiscountCodeRequest) -> DeletedObject
     distilled.push_label(mut target, "discount_code", req.discount_code)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteDiscountCode", method: "RevenueCat/DeleteDiscountCode", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}/discount_codes/{discount_code}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone())), ("revenuecat.discount_code", .Str(req.discount_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id)), ("discount_code", distilled.to_value(req.discount_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_discount_code_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1727,6 +1767,7 @@ pub fn delete_entitlement(req: DeleteEntitlementRequest) -> DeletedObject
     distilled.push_label(mut target, "entitlement_id", req.entitlement_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteEntitlement", method: "RevenueCat/DeleteEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entitlement_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1805,7 @@ pub fn delete_iam_authentication_method(req: DeleteIamAuthenticationMethodReques
     distilled.push_label(mut target, "authentication_method_id", req.authentication_method_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteIamAuthenticationMethod", method: "RevenueCat/DeleteIamAuthenticationMethod", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/authentication_methods/{authentication_method_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.authentication_method_id", .Str(req.authentication_method_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("authentication_method_id", distilled.to_value(req.authentication_method_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_iam_authentication_method_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1842,7 @@ pub fn delete_integration(req: DeleteIntegrationRequest) -> DeletedObject
     distilled.push_label(mut target, "integration_id", req.integration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteIntegration", method: "RevenueCat/DeleteIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/{integration_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1879,7 @@ pub fn delete_offering(req: DeleteOfferingRequest) -> DeletedObject
     distilled.push_label(mut target, "offering_id", req.offering_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteOffering", method: "RevenueCat/DeleteOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_offering_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1872,6 +1916,7 @@ pub fn delete_package_from_offering(req: DeletePackageFromOfferingRequest) -> De
     distilled.push_label(mut target, "package_id", req.package_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeletePackageFromOffering", method: "RevenueCat/DeletePackageFromOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/packages/{package_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("package_id", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_from_offering_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1908,6 +1953,7 @@ pub fn delete_paywall(req: DeletePaywallRequest) -> DeletedObject
     distilled.push_label(mut target, "paywall_id", req.paywall_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeletePaywall", method: "RevenueCat/DeletePaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_paywall_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1990,7 @@ pub fn delete_product(req: DeleteProductRequest) -> DeletedObject
     distilled.push_label(mut target, "product_id", req.product_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteProduct", method: "RevenueCat/DeleteProduct", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products/{product_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1980,6 +2027,7 @@ pub fn delete_virtual_currency(req: DeleteVirtualCurrencyRequest) -> DeletedObje
     distilled.push_label(mut target, "virtual_currency_code", req.virtual_currency_code)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteVirtualCurrency", method: "RevenueCat/DeleteVirtualCurrency", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies/{virtual_currency_code}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.virtual_currency_code", .Str(req.virtual_currency_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("virtual_currency_code", distilled.to_value(req.virtual_currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_currency_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2064,7 @@ pub fn delete_webhook_integration(req: DeleteWebhookIntegrationRequest) -> Delet
     distilled.push_label(mut target, "webhook_integration_id", req.webhook_integration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.DeleteWebhookIntegration", method: "RevenueCat/DeleteWebhookIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/webhooks/{webhook_integration_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.webhook_integration_id", .Str(req.webhook_integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("webhook_integration_id", distilled.to_value(req.webhook_integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_integration_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2054,6 +2103,7 @@ pub fn detach_offering_from_paywall(req: DetachOfferingFromPaywallRequest) -> Pa
     target.push("/actions/detach_offering")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.DetachOfferingFromPaywall", method: "RevenueCat/DetachOfferingFromPaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/actions/detach_offering")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => detach_offering_from_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2097,6 +2147,7 @@ pub fn detach_products_from_entitlement(req: DetachProductsFromEntitlementReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.DetachProductsFromEntitlement", method: "RevenueCat/DetachProductsFromEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}/actions/detach_products")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => detach_products_from_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2140,6 +2191,7 @@ pub fn detach_products_from_package(req: DetachProductsFromPackageRequest) -> Pa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.DetachProductsFromPackage", method: "RevenueCat/DetachProductsFromPackage", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/packages/{package_id}/actions/detach_products")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("package_id", distilled.to_value(req.package_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => detach_products_from_package_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2177,6 +2229,7 @@ pub fn disable_discount(req: DisableDiscountRequest) -> Discount
     target.push("/actions/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.DisableDiscount", method: "RevenueCat/DisableDiscount", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}/actions/disable")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_discount_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2227,6 +2280,7 @@ pub fn duplicate_paywall(req: DuplicatePaywallRequest) -> Paywall
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.DuplicatePaywall", method: "RevenueCat/DuplicatePaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/actions/duplicate")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => duplicate_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2318,7 @@ pub fn enable_discount(req: EnableDiscountRequest) -> Discount
     target.push("/actions/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.EnableDiscount", method: "RevenueCat/EnableDiscount", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}/actions/enable")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_discount_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2308,6 +2363,7 @@ pub fn extend_subscription(req: ExtendSubscriptionRequest2) -> Subscription
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.ExtendSubscription", method: "RevenueCat/ExtendSubscription", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/actions/extend")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => extend_subscription_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2341,6 +2397,7 @@ pub fn get_account_billing(req: GetAccountBillingRequest) -> AccountBilling
     let target: str = "/account/billing"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetAccountBilling", method: "RevenueCat/GetAccountBilling", system: "revenuecat-api", attributes: [("url.template", .Str("/account/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_billing_match(f) }, { res, mode => distilled.json_body<AccountBilling>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2430,7 @@ pub fn get_app(req: GetAppRequest) -> App
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetApp", method: "RevenueCat/GetApp", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2464,7 @@ pub fn get_app_storekit_config(req: GetAppStorekitConfigRequest) -> StoreKitConf
     target.push("/store_kit_config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetAppStorekitConfig", method: "RevenueCat/GetAppStorekitConfig", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}/store_kit_config")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_storekit_config_match(f) }, { res, mode => distilled.json_body<StoreKitConfigFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2440,6 +2499,7 @@ pub fn get_audience(req: GetAudienceRequest) -> Audience
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetAudience", method: "RevenueCat/GetAudience", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audiences/{audience_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.audience_id", .Str(req.audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("audience_id", distilled.to_value(req.audience_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_audience_match(f) }, { res, mode => distilled.json_body<Audience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2476,6 +2536,7 @@ pub fn get_audience_filter_options(req: GetAudienceFilterOptionsRequest) -> List
     for item in req.fields { distilled.push_query(mut target, "fields", item.to_str()) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetAudienceFilterOptions", method: "RevenueCat/GetAudienceFilterOptions", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audiences/filter_options")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("fields", distilled.to_value(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_audience_filter_options_match(f) }, { res, mode => distilled.json_body<ListAudienceFilterOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2514,6 +2575,7 @@ pub fn get_authorized_subscription_management_url(req: GetAuthorizedSubscription
     target.push("/authenticated_management_url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetAuthorizedSubscriptionManagementUrl", method: "RevenueCat/GetAuthorizedSubscriptionManagementUrl", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/authenticated_management_url")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authorized_subscription_management_url_match(f) }, { res, mode => distilled.json_body<AuthenticatedManagementUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2551,6 +2613,7 @@ pub fn get_benchmarks(req: GetBenchmarksRequest) -> Benchmarks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetBenchmarks", method: "RevenueCat/GetBenchmarks", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/benchmarks")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.told(req.app_id)), ("comparison_category", distilled.told(req.comparison_category))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_benchmarks_match(f) }, { res, mode => distilled.json_body<Benchmarks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2648,6 +2711,7 @@ pub fn get_chart_data(req: GetChartDataRequest) -> ChartData
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/charts/{chart_name}")), ("revenuecat.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "revenuecat.chart_name", .Str(req.chart_name.to_str()))
     let op = described(distilled.Operation { name: "Revenuecat.GetChartData", method: "RevenueCat/GetChartData", system: "revenuecat-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("chart_name", distilled.to_value(req.chart_name)), ("realtime", distilled.told(req.realtime)), ("filters", distilled.told(req.filters)), ("selectors", distilled.told(req.selectors)), ("aggregate", distilled.told(req.aggregate)), ("currency", distilled.told(req.currency)), ("resolution", distilled.told(req.resolution)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("expand_periods", distilled.told(req.expand_periods)), ("segment", distilled.told(req.segment)), ("limit_num_segments", distilled.told(req.limit_num_segments)), ("include_annotations", distilled.told(req.include_annotations))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chart_data_match(f) }, { res, mode => distilled.json_body<ChartData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2692,6 +2756,7 @@ pub fn get_chart_options(req: GetChartOptionsRequest) -> ChartOptions
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/charts/{chart_name}/options")), ("revenuecat.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "revenuecat.chart_name", .Str(req.chart_name.to_str()))
     let op = described(distilled.Operation { name: "Revenuecat.GetChartOptions", method: "RevenueCat/GetChartOptions", system: "revenuecat-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("chart_name", distilled.to_value(req.chart_name)), ("realtime", distilled.told(req.realtime))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chart_options_match(f) }, { res, mode => distilled.json_body<ChartOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2732,6 +2797,7 @@ pub fn get_chart_subscriber_list_export(req: GetChartSubscriberListExportRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/charts/{chart_name}/subscriber_list_exports/{export_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.export_id", .Str(req.export_id.clone()))]
     distilled.set_fact(mut facts, "revenuecat.chart_name", .Str(req.chart_name.to_str()))
     let op = described(distilled.Operation { name: "Revenuecat.GetChartSubscriberListExport", method: "RevenueCat/GetChartSubscriberListExport", system: "revenuecat-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("chart_name", distilled.to_value(req.chart_name)), ("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chart_subscriber_list_export_match(f) }, { res, mode => distilled.json_body<ChartSubscriberListExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2767,6 +2833,7 @@ pub fn get_customer(req: GetCustomerRequest) -> Customer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetCustomer", method: "RevenueCat/GetCustomer", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2806,6 +2873,7 @@ pub fn get_customer_center_config(req: GetCustomerCenterConfigRequest) -> Custom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetCustomerCenterConfig", method: "RevenueCat/GetCustomerCenterConfig", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/customer_center")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("platform", distilled.told(req.platform)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_center_config_match(f) }, { res, mode => distilled.json_body<CustomerCenterConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2838,6 +2906,7 @@ pub fn get_discount(req: GetDiscountRequest) -> Discount
     distilled.push_label(mut target, "discount_id", req.discount_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetDiscount", method: "RevenueCat/GetDiscount", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discount_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2873,6 +2942,7 @@ pub fn get_entitlement(req: GetEntitlementRequest) -> Entitlement
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetEntitlement", method: "RevenueCat/GetEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2973,7 @@ pub fn get_iam_attribute_permissions(req: GetIamAttributePermissionsRequest) -> 
     target.push("/iam/attribute_permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetIamAttributePermissions", method: "RevenueCat/GetIamAttributePermissions", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/attribute_permissions")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_attribute_permissions_match(f) }, { res, mode => distilled.json_body<IAMAttributePermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2934,6 +3005,7 @@ pub fn get_iam_authentication_method(req: GetIamAuthenticationMethodRequest) -> 
     distilled.push_label(mut target, "authentication_method_id", req.authentication_method_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetIamAuthenticationMethod", method: "RevenueCat/GetIamAuthenticationMethod", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/authentication_methods/{authentication_method_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.authentication_method_id", .Str(req.authentication_method_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("authentication_method_id", distilled.to_value(req.authentication_method_id))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_iam_authentication_method_match(f) }, { res, mode => distilled.json_body<IAMAuthenticationMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2964,6 +3036,7 @@ pub fn get_iam_settings(req: GetIamSettingsRequest) -> IAMSettings
     target.push("/iam/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetIamSettings", method: "RevenueCat/GetIamSettings", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/settings")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_settings_match(f) }, { res, mode => distilled.json_body<IAMSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2996,6 +3069,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> Integration
     distilled.push_label(mut target, "integration_id", req.integration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetIntegration", method: "RevenueCat/GetIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/{integration_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3031,6 +3105,7 @@ pub fn get_integration_event_deliveries(req: GetIntegrationEventDeliveriesReques
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetIntegrationEventDeliveries", method: "RevenueCat/GetIntegrationEventDeliveries", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/{integration_id}/event_deliveries/{event_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.integration_id", .Str(req.integration_id.clone())), ("revenuecat.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_event_deliveries_match(f) }, { res, mode => distilled.json_body<IntegrationEventDeliveryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3144,7 @@ pub fn get_integration_vendor(req: GetIntegrationVendorRequest) -> IntegrationVe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/projects/{project_id}/integrations/vendors/{integration_vendor}")), ("revenuecat.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "revenuecat.integration_vendor", .Str(req.integration_vendor.to_str()))
     let op = described(distilled.Operation { name: "Revenuecat.GetIntegrationVendor", method: "RevenueCat/GetIntegrationVendor", system: "revenuecat-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_vendor", distilled.to_value(req.integration_vendor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_vendor_match(f) }, { res, mode => distilled.json_body<IntegrationVendor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3104,6 +3180,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> ()
     target.push("/file")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetInvoice", method: "RevenueCat/GetInvoice", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/invoices/{invoice_id}/file")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone())), ("revenuecat.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3139,6 +3216,7 @@ pub fn get_offering(req: GetOfferingRequest) -> Offering
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetOffering", method: "RevenueCat/GetOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_offering_match(f) }, { res, mode => distilled.json_body<Offering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3173,6 +3251,7 @@ pub fn get_overview_metrics(req: GetOverviewMetricsRequest) -> OverviewMetrics
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetOverviewMetrics", method: "RevenueCat/GetOverviewMetrics", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/metrics/overview")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("currency", distilled.told(req.currency))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_overview_metrics_match(f) }, { res, mode => distilled.json_body<OverviewMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3208,6 +3287,7 @@ pub fn get_package(req: GetPackageRequest) -> Package
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetPackage", method: "RevenueCat/GetPackage", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/packages/{package_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("package_id", distilled.to_value(req.package_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_package_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3243,6 +3323,7 @@ pub fn get_paywall(req: GetPaywallRequest) -> Paywall
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetPaywall", method: "RevenueCat/GetPaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3277,6 +3358,7 @@ pub fn get_paywall_version(req: GetPaywallVersionRequest) -> PaywallVersion
     distilled.push_label(mut target, "version_id", req.version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetPaywallVersion", method: "RevenueCat/GetPaywallVersion", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/versions/{version_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone())), ("revenuecat.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_paywall_version_match(f) }, { res, mode => distilled.json_body<PaywallVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3322,6 +3404,7 @@ pub fn get_play_store_or_app_store_subscription_transactions(req: GetPlayStoreOr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetPlayStoreOrAppStoreSubscriptionTransactions", method: "RevenueCat/GetPlayStoreOrAppStoreSubscriptionTransactions", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/transactions")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_play_store_or_app_store_subscription_transactions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3391,6 +3474,7 @@ pub fn get_product(req: GetProductRequest) -> Product
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetProduct", method: "RevenueCat/GetProduct", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products/{product_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("product_id", distilled.to_value(req.product_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3430,6 +3514,7 @@ pub fn get_products_from_entitlement(req: GetProductsFromEntitlementRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetProductsFromEntitlement", method: "RevenueCat/GetProductsFromEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}/products")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_products_from_entitlement_match(f) }, { res, mode => distilled.json_body<ProductsFromEntitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3503,6 +3588,7 @@ pub fn get_products_from_package(req: GetProductsFromPackageRequest) -> Products
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetProductsFromPackage", method: "RevenueCat/GetProductsFromPackage", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/packages/{package_id}/products")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("package_id", distilled.to_value(req.package_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_products_from_package_match(f) }, { res, mode => distilled.json_body<ProductsFromPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3571,6 +3657,7 @@ pub fn get_project_customer_center(req: GetProjectCustomerCenterRequest) -> Cust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetProjectCustomerCenter", method: "RevenueCat/GetProjectCustomerCenter", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customer_center")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("locales", distilled.told(req.locales))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_customer_center_match(f) }, { res, mode => distilled.json_body<CustomerCenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3606,6 +3693,7 @@ pub fn get_purchase(req: GetPurchaseRequest) -> Purchase
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetPurchase", method: "RevenueCat/GetPurchase", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/purchases/{purchase_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("purchase_id", distilled.to_value(req.purchase_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_purchase_match(f) }, { res, mode => distilled.json_body<Purchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3653,6 +3741,7 @@ pub fn get_revenue_metric(req: GetRevenueMetricRequest) -> RevenueMetric
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetRevenueMetric", method: "RevenueCat/GetRevenueMetric", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/metrics/revenue")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("currency", distilled.told(req.currency)), ("revenue_type", distilled.told(req.revenue_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_revenue_metric_match(f) }, { res, mode => distilled.json_body<RevenueMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3687,6 +3776,7 @@ pub fn get_secret_api_key(req: GetSecretApiKeyRequest) -> SecretApiKey
     distilled.push_label(mut target, "secret_api_key_id", req.secret_api_key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetSecretApiKey", method: "RevenueCat/GetSecretApiKey", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/secret_api_keys/{secret_api_key_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.secret_api_key_id", .Str(req.secret_api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("secret_api_key_id", distilled.to_value(req.secret_api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_secret_api_key_match(f) }, { res, mode => distilled.json_body<SecretApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3722,6 +3812,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> Subscription
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetSubscription", method: "RevenueCat/GetSubscription", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3754,6 +3845,7 @@ pub fn get_virtual_currency(req: GetVirtualCurrencyRequest) -> VirtualCurrency
     distilled.push_label(mut target, "virtual_currency_code", req.virtual_currency_code)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetVirtualCurrency", method: "RevenueCat/GetVirtualCurrency", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies/{virtual_currency_code}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.virtual_currency_code", .Str(req.virtual_currency_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("virtual_currency_code", distilled.to_value(req.virtual_currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_currency_match(f) }, { res, mode => distilled.json_body<VirtualCurrency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3786,6 +3878,7 @@ pub fn get_webhook_integration(req: GetWebhookIntegrationRequest) -> WebhookInte
     distilled.push_label(mut target, "webhook_integration_id", req.webhook_integration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.GetWebhookIntegration", method: "RevenueCat/GetWebhookIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/webhooks/{webhook_integration_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.webhook_integration_id", .Str(req.webhook_integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("webhook_integration_id", distilled.to_value(req.webhook_integration_id))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_integration_match(f) }, { res, mode => distilled.json_body<WebhookIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3834,6 +3927,7 @@ pub fn grant_customer_entitlement(req: GrantCustomerEntitlementRequest) -> Custo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.GrantCustomerEntitlement", method: "RevenueCat/GrantCustomerEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/actions/grant_entitlement")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_customer_entitlement_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3873,6 +3967,7 @@ pub fn list_account_billing_invoices(req: ListAccountBillingInvoicesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListAccountBillingInvoices", method: "RevenueCat/ListAccountBillingInvoices", system: "revenuecat-api", attributes: [("url.template", .Str("/account/billing/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_billing_invoices_match(f) }, { res, mode => distilled.json_body<AccountBillingInvoicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3943,6 +4038,7 @@ pub fn list_app_public_api_keys(req: ListAppPublicApiKeysRequest) -> ListPublicA
     target.push("/public_api_keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListAppPublicApiKeys", method: "RevenueCat/ListAppPublicApiKeys", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}/public_api_keys")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_public_api_keys_match(f) }, { res, mode => distilled.json_body<ListPublicApiKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3980,6 +4076,7 @@ pub fn list_apps(req: ListAppsRequest) -> AppList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListApps", method: "RevenueCat/ListApps", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<AppList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4044,6 +4141,7 @@ pub fn list_audiences(req: ListAudiencesRequest) -> AudienceList
     target.push("/audiences")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListAudiences", method: "RevenueCat/ListAudiences", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audiences")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audiences_match(f) }, { res, mode => distilled.json_body<AudienceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4087,6 +4185,7 @@ pub fn list_audit_logs(req: ListAuditLogsRequest) -> AuditLogList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListAuditLogs", method: "RevenueCat/ListAuditLogs", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audit_logs")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audit_logs_match(f) }, { res, mode => distilled.json_body<AuditLogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4152,6 +4251,7 @@ pub fn list_blocked_customers(req: ListBlockedCustomersRequest) -> BlockedCustom
     target.push("/customers/blocked_customers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListBlockedCustomers", method: "RevenueCat/ListBlockedCustomers", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/blocked_customers")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_blocked_customers_match(f) }, { res, mode => distilled.json_body<BlockedCustomerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4198,6 +4298,7 @@ pub fn list_chart_annotations(req: ListChartAnnotationsRequest) -> ChartAnnotati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListChartAnnotations", method: "RevenueCat/ListChartAnnotations", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/annotations")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chart_annotations_match(f) }, { res, mode => distilled.json_body<ChartAnnotationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4269,6 +4370,7 @@ pub fn list_collaborators(req: ListCollaboratorsRequest) -> CollaboratorList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCollaborators", method: "RevenueCat/ListCollaborators", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/collaborators")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaborators_match(f) }, { res, mode => distilled.json_body<CollaboratorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4342,6 +4444,7 @@ pub fn list_customer_active_entitlements(req: ListCustomerActiveEntitlementsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCustomerActiveEntitlements", method: "RevenueCat/ListCustomerActiveEntitlements", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/active_entitlements")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_active_entitlements_match(f) }, { res, mode => distilled.json_body<CustomerActiveEntitlementList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4415,6 +4518,7 @@ pub fn list_customer_aliases(req: ListCustomerAliasesRequest) -> CustomerAliasLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCustomerAliases", method: "RevenueCat/ListCustomerAliases", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/aliases")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_aliases_match(f) }, { res, mode => distilled.json_body<CustomerAliasList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4488,6 +4592,7 @@ pub fn list_customer_attributes(req: ListCustomerAttributesRequest) -> CustomerA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCustomerAttributes", method: "RevenueCat/ListCustomerAttributes", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/attributes")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_attributes_match(f) }, { res, mode => distilled.json_body<CustomerAttributeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4566,6 +4671,7 @@ pub fn list_customer_events(req: ListCustomerEventsRequest) -> CustomerEventsLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCustomerEvents", method: "RevenueCat/ListCustomerEvents", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/events")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("environment", distilled.told(req.environment)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_events_match(f) }, { res, mode => distilled.json_body<CustomerEventsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4639,6 +4745,7 @@ pub fn list_customer_invoices(req: ListCustomerInvoicesRequest) -> CustomerInvoi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCustomerInvoices", method: "RevenueCat/ListCustomerInvoices", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/invoices")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_invoices_match(f) }, { res, mode => distilled.json_body<CustomerInvoicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4713,6 +4820,7 @@ pub fn list_customers(req: ListCustomersRequest) -> CustomerList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListCustomers", method: "RevenueCat/ListCustomers", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_match(f) }, { res, mode => distilled.json_body<CustomerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4787,6 +4895,7 @@ pub fn list_discount_codes(req: ListDiscountCodesRequest) -> DiscountCodeList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListDiscountCodes", method: "RevenueCat/ListDiscountCodes", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}/discount_codes")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discount_codes_match(f) }, { res, mode => distilled.json_body<DiscountCodeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4858,6 +4967,7 @@ pub fn list_discounts(req: ListDiscountsRequest) -> DiscountList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListDiscounts", method: "RevenueCat/ListDiscounts", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discounts_match(f) }, { res, mode => distilled.json_body<DiscountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4932,6 +5042,7 @@ pub fn list_entitlements(req: ListEntitlementsRequest) -> EntitlementList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListEntitlements", method: "RevenueCat/ListEntitlements", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_entitlements_match(f) }, { res, mode => distilled.json_body<EntitlementList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5003,6 +5114,7 @@ pub fn list_fonts(req: ListFontsRequest) -> FontList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListFonts", method: "RevenueCat/ListFonts", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/fonts")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fonts_match(f) }, { res, mode => distilled.json_body<FontList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5073,6 +5185,7 @@ pub fn list_iam_authentication_methods(req: ListIamAuthenticationMethodsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListIamAuthenticationMethods", method: "RevenueCat/ListIamAuthenticationMethods", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/authentication_methods")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_iam_authentication_methods_match(f) }, { res, mode => distilled.json_body<ListIAMAuthenticationMethods>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5165,6 +5278,7 @@ pub fn list_integration_event_deliveries(req: ListIntegrationEventDeliveriesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListIntegrationEventDeliveries", method: "RevenueCat/ListIntegrationEventDeliveries", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/{integration_id}/event_deliveries")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id)), ("event_id", distilled.told(req.event_id)), ("status", distilled.told(req.status)), ("template", distilled.told(req.template)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_event_deliveries_match(f) }, { res, mode => distilled.json_body<IntegrationEventDeliveryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5239,6 +5353,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> IntegrationList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListIntegrations", method: "RevenueCat/ListIntegrations", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("vendor", distilled.told(req.vendor)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<IntegrationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5310,6 +5425,7 @@ pub fn list_integration_vendors(req: ListIntegrationVendorsRequest) -> Integrati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListIntegrationVendors", method: "RevenueCat/ListIntegrationVendors", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/vendors")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_vendors_match(f) }, { res, mode => distilled.json_body<IntegrationVendorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5381,6 +5497,7 @@ pub fn list_media_assets(req: ListMediaAssetsRequest) -> MediaAssetList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListMediaAssets", method: "RevenueCat/ListMediaAssets", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/media_assets")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_media_assets_match(f) }, { res, mode => distilled.json_body<MediaAssetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5455,6 +5572,7 @@ pub fn list_offerings(req: ListOfferingsRequest) -> OfferingList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListOfferings", method: "RevenueCat/ListOfferings", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_offerings_match(f) }, { res, mode => distilled.json_body<OfferingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5531,6 +5649,7 @@ pub fn list_packages(req: ListPackagesRequest) -> PackageList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListPackages", method: "RevenueCat/ListPackages", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}/packages")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_packages_match(f) }, { res, mode => distilled.json_body<PackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5605,6 +5724,7 @@ pub fn list_paywalls(req: ListPaywallsRequest) -> PaywallList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListPaywalls", method: "RevenueCat/ListPaywalls", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_paywalls_match(f) }, { res, mode => distilled.json_body<PaywallList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5682,6 +5802,7 @@ pub fn list_products(req: ListProductsRequest) -> ProductList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListProducts", method: "RevenueCat/ListProducts", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.told(req.app_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<ProductList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5751,6 +5872,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ProjectList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListProjects", method: "RevenueCat/ListProjects", system: "revenuecat-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ProjectList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5825,6 +5947,7 @@ pub fn list_purchase_entitlements(req: ListPurchaseEntitlementsRequest) -> Entit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListPurchaseEntitlements", method: "RevenueCat/ListPurchaseEntitlements", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/purchases/{purchase_id}/entitlements")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("purchase_id", distilled.to_value(req.purchase_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_purchase_entitlements_match(f) }, { res, mode => distilled.json_body<EntitlementList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5904,6 +6027,7 @@ pub fn list_purchases(req: ListPurchasesRequest) -> PurchaseList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListPurchases", method: "RevenueCat/ListPurchases", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/purchases")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("environment", distilled.told(req.environment)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_purchases_match(f) }, { res, mode => distilled.json_body<PurchaseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5977,6 +6101,7 @@ pub fn list_secret_api_keys(req: ListSecretApiKeysRequest) -> SecretApiKeyList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListSecretApiKeys", method: "RevenueCat/ListSecretApiKeys", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/secret_api_keys")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_secret_api_keys_match(f) }, { res, mode => distilled.json_body<SecretApiKeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6051,6 +6176,7 @@ pub fn list_subscription_entitlements(req: ListSubscriptionEntitlementsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListSubscriptionEntitlements", method: "RevenueCat/ListSubscriptionEntitlements", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/entitlements")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_entitlements_match(f) }, { res, mode => distilled.json_body<EntitlementList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6130,6 +6256,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> SubscriptionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListSubscriptions", method: "RevenueCat/ListSubscriptions", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/subscriptions")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("environment", distilled.told(req.environment)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<SubscriptionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6201,6 +6328,7 @@ pub fn list_virtual_currencies(req: ListVirtualCurrenciesRequest) -> VirtualCurr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListVirtualCurrencies", method: "RevenueCat/ListVirtualCurrencies", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_currencies_match(f) }, { res, mode => distilled.json_body<VirtualCurrencyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6277,6 +6405,7 @@ pub fn list_virtual_currencies_balances(req: ListVirtualCurrenciesBalancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListVirtualCurrenciesBalances", method: "RevenueCat/ListVirtualCurrenciesBalances", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/virtual_currencies")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("include_empty_balances", distilled.told(req.include_empty_balances)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_currencies_balances_match(f) }, { res, mode => distilled.json_body<VirtualCurrenciesBalancesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6348,6 +6477,7 @@ pub fn list_webhook_integrations(req: ListWebhookIntegrationsRequest) -> Webhook
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.ListWebhookIntegrations", method: "RevenueCat/ListWebhookIntegrations", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/webhooks")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("starting_after", distilled.told(req.starting_after)), ("limit", distilled.told(req.limit))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_integrations_match(f) }, { res, mode => distilled.json_body<WebhookIntegrationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6423,6 +6553,7 @@ pub fn preview_audience(req: PreviewAudienceRequest2) -> AudiencePreview
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.PreviewAudience", method: "RevenueCat/PreviewAudience", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audiences/actions/preview")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("sort_by", distilled.told(req.sort_by)), ("sort_direction", distilled.told(req.sort_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_audience_match(f) }, { res, mode => distilled.json_body<AudiencePreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6461,6 +6592,7 @@ pub fn publish_paywall(req: PublishPaywallRequest) -> Paywall
     target.push("/actions/publish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.PublishPaywall", method: "RevenueCat/PublishPaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/actions/publish")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => publish_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6509,6 +6641,7 @@ pub fn refund_play_store_or_galaxy_subscription_transaction(req: RefundPlayStore
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.RefundPlayStoreOrGalaxySubscriptionTransaction", method: "RevenueCat/RefundPlayStoreOrGalaxySubscriptionTransaction", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/transactions/{transaction_id}/actions/refund")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone())), ("revenuecat.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("transaction_id", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refund_play_store_or_galaxy_subscription_transaction_match(f) }, { res, mode => distilled.json_body<SubscriptionTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6547,6 +6680,7 @@ pub fn refund_purchase(req: RefundPurchaseRequest) -> Purchase
     target.push("/actions/refund")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.RefundPurchase", method: "RevenueCat/RefundPurchase", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/purchases/{purchase_id}/actions/refund")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("purchase_id", distilled.to_value(req.purchase_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => refund_purchase_match(f) }, { res, mode => distilled.json_body<Purchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6586,6 +6720,7 @@ pub fn refund_subscription(req: RefundSubscriptionRequest) -> Subscription
     target.push("/actions/refund")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.RefundSubscription", method: "RevenueCat/RefundSubscription", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/actions/refund")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => refund_subscription_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6652,6 +6787,7 @@ pub fn reissue_purchase_redemption_link(req: ReissuePurchaseRedemptionLinkReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.ReissuePurchaseRedemptionLink", method: "RevenueCat/ReissuePurchaseRedemptionLink", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/purchases/{purchase_id}/actions/reissue_redemption_link")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.purchase_id", .Str(req.purchase_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("purchase_id", distilled.to_value(req.purchase_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reissue_purchase_redemption_link_match(f) }, { res, mode => distilled.json_body<RedemptionLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6719,6 +6855,7 @@ pub fn reissue_subscription_redemption_link(req: ReissueSubscriptionRedemptionLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.ReissueSubscriptionRedemptionLink", method: "RevenueCat/ReissueSubscriptionRedemptionLink", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions/{subscription_id}/actions/reissue_redemption_link")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reissue_subscription_redemption_link_match(f) }, { res, mode => distilled.json_body<RedemptionLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6763,6 +6900,7 @@ pub fn restore_purchase_by_order_id(req: RestorePurchaseByOrderIdRequest) -> Cus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.RestorePurchaseByOrderId", method: "RevenueCat/RestorePurchaseByOrderId", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/actions/restore_purchase_by_order_id")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_purchase_by_order_id_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6808,6 +6946,7 @@ pub fn revoke_customer_granted_entitlement(req: RevokeCustomerGrantedEntitlement
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.RevokeCustomerGrantedEntitlement", method: "RevenueCat/RevokeCustomerGrantedEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/actions/revoke_granted_entitlement")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_customer_granted_entitlement_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6847,6 +6986,7 @@ pub fn revoke_secret_api_key(req: RevokeSecretApiKeyRequest) -> RevokedSecretApi
     distilled.push_label(mut target, "secret_api_key_id", req.secret_api_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.RevokeSecretApiKey", method: "RevenueCat/RevokeSecretApiKey", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/secret_api_keys/{secret_api_key_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.secret_api_key_id", .Str(req.secret_api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("secret_api_key_id", distilled.to_value(req.secret_api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_secret_api_key_match(f) }, { res, mode => distilled.json_body<RevokedSecretApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6887,6 +7027,7 @@ pub fn search_purchases(req: SearchPurchasesRequest) -> PurchaseList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.SearchPurchases", method: "RevenueCat/SearchPurchases", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/purchases")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("store_purchase_identifier", distilled.to_value(req.store_purchase_identifier)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => search_purchases_match(f) }, { res, mode => distilled.json_body<PurchaseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6928,6 +7069,7 @@ pub fn search_subscriptions(req: SearchSubscriptionsRequest) -> SubscriptionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Revenuecat.SearchSubscriptions", method: "RevenueCat/SearchSubscriptions", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/subscriptions")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("store_subscription_identifier", distilled.to_value(req.store_subscription_identifier)), ("include_scheduled", distilled.told(req.include_scheduled)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => search_subscriptions_match(f) }, { res, mode => distilled.json_body<SubscriptionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6969,6 +7111,7 @@ pub fn set_customer_attributes(req: SetCustomerAttributesRequest) -> CustomerAtt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.SetCustomerAttributes", method: "RevenueCat/SetCustomerAttributes", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/attributes")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_customer_attributes_match(f) }, { res, mode => distilled.json_body<CustomerAttributeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7015,6 +7158,7 @@ pub fn transfer_customer_data(req: TransferCustomerDataRequest) -> Transfer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.TransferCustomerData", method: "RevenueCat/TransferCustomerData", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/actions/transfer")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_customer_data_match(f) }, { res, mode => distilled.json_body<Transfer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7052,6 +7196,7 @@ pub fn unarchive_entitlement(req: UnarchiveEntitlementRequest) -> Entitlement
     target.push("/actions/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.UnarchiveEntitlement", method: "RevenueCat/UnarchiveEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}/actions/unarchive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => unarchive_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7095,6 +7240,7 @@ pub fn unarchive_offering(req: UnarchiveOfferingRequest) -> Offering
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UnarchiveOffering", method: "RevenueCat/UnarchiveOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}/actions/unarchive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => unarchive_offering_match(f) }, { res, mode => distilled.json_body<Offering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7132,6 +7278,7 @@ pub fn unarchive_product(req: UnarchiveProductRequest) -> Product
     target.push("/actions/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.UnarchiveProduct", method: "RevenueCat/UnarchiveProduct", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products/{product_id}/actions/unarchive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("product_id", distilled.to_value(req.product_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => unarchive_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7170,6 +7317,7 @@ pub fn unarchive_virtual_currency(req: UnarchiveVirtualCurrencyRequest) -> Virtu
     target.push("/actions/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.UnarchiveVirtualCurrency", method: "RevenueCat/UnarchiveVirtualCurrency", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies/{virtual_currency_code}/actions/unarchive")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.virtual_currency_code", .Str(req.virtual_currency_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("virtual_currency_code", distilled.to_value(req.virtual_currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_virtual_currency_match(f) }, { res, mode => distilled.json_body<VirtualCurrency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7207,6 +7355,7 @@ pub fn unblock_customer(req: UnblockCustomerRequest) -> ()
     distilled.push_label(mut target, "customer_id", req.customer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Revenuecat.UnblockCustomer", method: "RevenueCat/UnblockCustomer", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/blocked_customers/{customer_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unblock_customer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7245,6 +7394,7 @@ pub fn unpublish_paywall(req: UnpublishPaywallRequest) -> Paywall
     target.push("/actions/unpublish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Revenuecat.UnpublishPaywall", method: "RevenueCat/UnpublishPaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}/actions/unpublish")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => unpublish_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7295,6 +7445,7 @@ pub fn update_app(req: UpdateAppRequest) -> App
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateApp", method: "RevenueCat/UpdateApp", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/apps/{app_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("app_id", distilled.to_value(req.app_id))], ["app_store_connect_api_key", "paddle_api_key", "play_service_account_credentials_json", "roku_api_key", "shared_secret", "subscription_private_key"], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7338,6 +7489,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> Audience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateAudience", method: "RevenueCat/UpdateAudience", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/audiences/{audience_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.audience_id", .Str(req.audience_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("audience_id", distilled.to_value(req.audience_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_audience_match(f) }, { res, mode => distilled.json_body<Audience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7383,6 +7535,7 @@ pub fn update_chart_annotation(req: UpdateChartAnnotationRequest) -> ChartAnnota
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateChartAnnotation", method: "RevenueCat/UpdateChartAnnotation", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/annotations/{annotation_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("annotation_id", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chart_annotation_match(f) }, { res, mode => distilled.json_body<ChartAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7432,6 +7585,7 @@ pub fn update_discount_offer(req: UpdateDiscountOfferRequest) -> Discount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateDiscountOffer", method: "RevenueCat/UpdateDiscountOffer", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/discounts/{discount_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("discount_id", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_discount_offer_match(f) }, { res, mode => distilled.json_body<Discount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7474,6 +7628,7 @@ pub fn update_entitlement(req: UpdateEntitlementRequest) -> Entitlement
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateEntitlement", method: "RevenueCat/UpdateEntitlement", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/entitlements/{entitlement_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("entitlement_id", distilled.to_value(req.entitlement_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_entitlement_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7517,6 +7672,7 @@ pub fn update_iam_attribute_permissions(req: UpdateIamAttributePermissionsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateIamAttributePermissions", method: "RevenueCat/UpdateIamAttributePermissions", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/attribute_permissions")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_iam_attribute_permissions_match(f) }, { res, mode => distilled.json_body<IAMAttributePermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7580,6 +7736,7 @@ pub fn update_iam_authentication_method(req: UpdateIamAuthenticationMethodReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateIamAuthenticationMethod", method: "RevenueCat/UpdateIamAuthenticationMethod", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/authentication_methods/{authentication_method_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.authentication_method_id", .Str(req.authentication_method_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("authentication_method_id", distilled.to_value(req.authentication_method_id))], ["api_key", "app_secret", "client_secret"], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_iam_authentication_method_match(f) }, { res, mode => distilled.json_body<IAMAuthenticationMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7623,6 +7780,7 @@ pub fn update_iam_settings(req: UpdateIamSettingsRequest) -> IAMSettings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateIamSettings", method: "RevenueCat/UpdateIamSettings", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/iam/settings")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_iam_settings_match(f) }, { res, mode => distilled.json_body<IAMSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7662,6 +7820,7 @@ pub fn update_integration(req: UpdateIntegrationRequest2) -> Integration
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateIntegration", method: "RevenueCat/UpdateIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/{integration_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id))], ["amazon_api_key", "amazon_api_secret", "android_api_key", "android_api_secret", "android_app_key", "android_app_token", "android_developer_key", "android_oauth_token", "api_key", "app_key", "app_secret", "asapty_id", "authorization_header", "branch_key_live", "branch_key_test", "client_id", "client_token", "conversions_api_token", "developer_key", "ios_api_key", "ios_api_secret", "ios_app_key", "ios_app_token", "ios_developer_key", "ios_oauth_token", "mixpanel_sandbox_token", "mixpanel_token", "oauth_token", "passcode", "sandbox_android_developer_key", "sandbox_api_key", "sandbox_app_key", "sandbox_client_token", "sandbox_conversions_api_token", "sandbox_developer_key", "sandbox_ios_developer_key", "sandbox_passcode", "sandbox_token", "sandbox_web_developer_key", "sandbox_web_s2s_api_token", "server_secret", "token", "web_api_secret", "web_app_token", "web_developer_key", "web_oauth_token", "web_s2s_api_token", "webhook_url"], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7706,6 +7865,7 @@ pub fn update_offering(req: UpdateOfferingRequest) -> Offering
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateOffering", method: "RevenueCat/UpdateOffering", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/offerings/{offering_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.offering_id", .Str(req.offering_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("offering_id", distilled.to_value(req.offering_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_offering_match(f) }, { res, mode => distilled.json_body<Offering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7749,6 +7909,7 @@ pub fn update_package(req: UpdatePackageRequest) -> Package
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdatePackage", method: "RevenueCat/UpdatePackage", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/packages/{package_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("package_id", distilled.to_value(req.package_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_package_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7802,6 +7963,7 @@ pub fn update_paywall(req: UpdatePaywallRequest) -> Paywall
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdatePaywall", method: "RevenueCat/UpdatePaywall", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/paywalls/{paywall_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.paywall_id", .Str(req.paywall_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("paywall_id", distilled.to_value(req.paywall_id))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_paywall_match(f) }, { res, mode => distilled.json_body<Paywall>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7851,6 +8013,7 @@ pub fn update_product(req: UpdateProductRequest) -> Product
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateProduct", method: "RevenueCat/UpdateProduct", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/products/{product_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("product_id", distilled.to_value(req.product_id)), ("expand", distilled.told(req.expand))], [], ["paddle_api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_product_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7900,6 +8063,7 @@ pub fn update_project_customer_center(req: UpdateProjectCustomerCenterRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateProjectCustomerCenter", method: "RevenueCat/UpdateProjectCustomerCenter", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customer_center")), ("revenuecat.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("locales", distilled.told(req.locales))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_customer_center_match(f) }, { res, mode => distilled.json_body<CustomerCenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7948,6 +8112,7 @@ pub fn update_virtual_currencies_balance(req: UpdateVirtualCurrenciesBalanceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateVirtualCurrenciesBalance", method: "RevenueCat/UpdateVirtualCurrenciesBalance", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/customers/{customer_id}/virtual_currencies/update_balance")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("customer_id", distilled.to_value(req.customer_id)), ("include_empty_balances", distilled.told(req.include_empty_balances))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_currencies_balance_match(f) }, { res, mode => distilled.json_body<VirtualCurrenciesBalancesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7992,6 +8157,7 @@ pub fn update_virtual_currency(req: UpdateVirtualCurrencyRequest) -> VirtualCurr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateVirtualCurrency", method: "RevenueCat/UpdateVirtualCurrency", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/virtual_currencies/{virtual_currency_code}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.virtual_currency_code", .Str(req.virtual_currency_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("virtual_currency_code", distilled.to_value(req.virtual_currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_currency_match(f) }, { res, mode => distilled.json_body<VirtualCurrency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8040,6 +8206,7 @@ pub fn update_webhook_integration(req: UpdateWebhookIntegrationRequest) -> Webho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Revenuecat.UpdateWebhookIntegration", method: "RevenueCat/UpdateWebhookIntegration", system: "revenuecat-api", attributes: [("url.template", .Str("/projects/{project_id}/integrations/webhooks/{webhook_integration_id}")), ("revenuecat.project_id", .Str(req.project_id.clone())), ("revenuecat.webhook_integration_id", .Str(req.webhook_integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("webhook_integration_id", distilled.to_value(req.webhook_integration_id))], ["authorization_header"], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_integration_match(f) }, { res, mode => distilled.json_body<WebhookIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

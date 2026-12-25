@@ -33,6 +33,7 @@ pub fn attestations_create_or_update_at_resource(req: AttestationsCreateOrUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.AttestationsCreateOrUpdateAtResource", method: "Policyinsights/AttestationsCreateOrUpdateAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => attestations_create_or_update_at_resource_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn attestations_create_or_update_at_resource_group(req: AttestationsCreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.AttestationsCreateOrUpdateAtResourceGroup", method: "Policyinsights/AttestationsCreateOrUpdateAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => attestations_create_or_update_at_resource_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn attestations_create_or_update_at_subscription(req: AttestationsCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.AttestationsCreateOrUpdateAtSubscription", method: "Policyinsights/AttestationsCreateOrUpdateAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => attestations_create_or_update_at_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn cancel_remediation_at_management_group(req: CancelRemediationAtManagement
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.CancelRemediationAtManagementGroup", method: "Policyinsights/CancelRemediationAtManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelRemediationAtManagementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn cancel_remediation_at_resource(req: CancelRemediationAtResourceRequest) -
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Policyinsights.CancelRemediationAtResource", method: "Policyinsights/CancelRemediationAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelRemediationAtResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn cancel_remediation_at_resource_group(req: CancelRemediationAtResourceGrou
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Policyinsights.CancelRemediationAtResourceGroup", method: "Policyinsights/CancelRemediationAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelRemediationAtResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -181,6 +187,7 @@ pub fn cancel_remediation_at_subscription(req: CancelRemediationAtSubscriptionRe
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Policyinsights.CancelRemediationAtSubscription", method: "Policyinsights/CancelRemediationAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelRemediationAtSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -209,6 +216,7 @@ pub fn check_policy_restriction_at_management_group_scope(req: CheckPolicyRestri
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.CheckPolicyRestrictionAtManagementGroupScope", method: "Policyinsights/CheckPolicyRestrictionAtManagementGroupScope", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckRestrictionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn check_policy_restriction_at_resource_group_scope(req: CheckPolicyRestrict
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.CheckPolicyRestrictionAtResourceGroupScope", method: "Policyinsights/CheckPolicyRestrictionAtResourceGroupScope", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckRestrictionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +271,7 @@ pub fn check_policy_restriction_at_subscription_scope(req: CheckPolicyRestrictio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.CheckPolicyRestrictionAtSubscriptionScope", method: "Policyinsights/CheckPolicyRestrictionAtSubscriptionScope", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/checkPolicyRestrictions")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckRestrictionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -280,6 +290,7 @@ pub fn delete_attestation_at_resource(req: DeleteAttestationAtResourceRequest) -
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Policyinsights.DeleteAttestationAtResource", method: "Policyinsights/DeleteAttestationAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -300,6 +311,7 @@ pub fn delete_attestation_at_resource_group(req: DeleteAttestationAtResourceGrou
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Policyinsights.DeleteAttestationAtResourceGroup", method: "Policyinsights/DeleteAttestationAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -318,6 +330,7 @@ pub fn delete_attestation_at_subscription(req: DeleteAttestationAtSubscriptionRe
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Policyinsights.DeleteAttestationAtSubscription", method: "Policyinsights/DeleteAttestationAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -340,6 +353,7 @@ pub fn delete_remediation_at_management_group(req: DeleteRemediationAtManagement
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.DeleteRemediationAtManagementGroup", method: "Policyinsights/DeleteRemediationAtManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteRemediationAtManagementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -358,6 +372,7 @@ pub fn delete_remediation_at_resource(req: DeleteRemediationAtResourceRequest) -
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Policyinsights.DeleteRemediationAtResource", method: "Policyinsights/DeleteRemediationAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteRemediationAtResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -378,6 +393,7 @@ pub fn delete_remediation_at_resource_group(req: DeleteRemediationAtResourceGrou
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Policyinsights.DeleteRemediationAtResourceGroup", method: "Policyinsights/DeleteRemediationAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteRemediationAtResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -396,6 +412,7 @@ pub fn delete_remediation_at_subscription(req: DeleteRemediationAtSubscriptionRe
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Policyinsights.DeleteRemediationAtSubscription", method: "Policyinsights/DeleteRemediationAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteRemediationAtSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -414,6 +431,7 @@ pub fn get_attestation_at_resource(req: GetAttestationAtResourceRequest) -> GetA
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetAttestationAtResource", method: "Policyinsights/GetAttestationAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAttestationAtResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -434,6 +452,7 @@ pub fn get_attestation_at_resource_group(req: GetAttestationAtResourceGroupReque
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetAttestationAtResourceGroup", method: "Policyinsights/GetAttestationAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAttestationAtResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -452,6 +471,7 @@ pub fn get_attestation_at_subscription(req: GetAttestationAtSubscriptionRequest)
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetAttestationAtSubscription", method: "Policyinsights/GetAttestationAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations/{attestationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.attestation_name", .Str(req.attestation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("attestationName", distilled.to_value(req.attestation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAttestationAtSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -468,6 +488,7 @@ pub fn get_policy_metadata_resource(req: GetPolicyMetadataResourceRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetPolicyMetadataResource", method: "Policyinsights/GetPolicyMetadataResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PolicyInsights/policyMetadata/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPolicyMetadataResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -490,6 +511,7 @@ pub fn get_remediation_at_management_group(req: GetRemediationAtManagementGroupR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.GetRemediationAtManagementGroup", method: "Policyinsights/GetRemediationAtManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRemediationAtManagementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -508,6 +530,7 @@ pub fn get_remediation_at_resource(req: GetRemediationAtResourceRequest) -> GetR
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetRemediationAtResource", method: "Policyinsights/GetRemediationAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRemediationAtResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -528,6 +551,7 @@ pub fn get_remediation_at_resource_group(req: GetRemediationAtResourceGroupReque
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetRemediationAtResourceGroup", method: "Policyinsights/GetRemediationAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRemediationAtResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -546,6 +570,7 @@ pub fn get_remediation_at_subscription(req: GetRemediationAtSubscriptionRequest)
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.GetRemediationAtSubscription", method: "Policyinsights/GetRemediationAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRemediationAtSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -570,6 +595,7 @@ pub fn list_attestation_for_resource(req: ListAttestationForResourceRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListAttestationForResource", method: "Policyinsights/ListAttestationForResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/attestations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -630,6 +656,7 @@ pub fn list_attestation_for_resource_group(req: ListAttestationForResourceGroupR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListAttestationForResourceGroup", method: "Policyinsights/ListAttestationForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/attestations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -688,6 +715,7 @@ pub fn list_attestation_for_subscription(req: ListAttestationForSubscriptionRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListAttestationForSubscription", method: "Policyinsights/ListAttestationForSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/attestations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +797,7 @@ pub fn list_component_policy_state_query_results_for_policy_definition(req: List
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.component_policy_states_resource", .Str(req.component_policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListComponentPolicyStateQueryResultsForPolicyDefinition", method: "Policyinsights/ListComponentPolicyStateQueryResultsForPolicyDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyDefinitionName", distilled.to_value(req.policy_definition_name)), ("componentPolicyStatesResource", distilled.to_value(req.component_policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentPolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -814,6 +843,7 @@ pub fn list_component_policy_state_query_results_for_resource(req: ListComponent
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone()))]
     distilled.set_fact(mut facts, "azure.component_policy_states_resource", .Str(req.component_policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListComponentPolicyStateQueryResultsForResource", method: "Policyinsights/ListComponentPolicyStateQueryResultsForResource", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("componentPolicyStatesResource", distilled.to_value(req.component_policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentPolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -858,6 +888,7 @@ pub fn list_component_policy_state_query_results_for_resource_group(req: ListCom
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))]
     distilled.set_fact(mut facts, "azure.component_policy_states_resource", .Str(req.component_policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListComponentPolicyStateQueryResultsForResourceGroup", method: "Policyinsights/ListComponentPolicyStateQueryResultsForResourceGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("componentPolicyStatesResource", distilled.to_value(req.component_policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentPolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -907,6 +938,7 @@ pub fn list_component_policy_state_query_results_for_resource_group_level_policy
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.component_policy_states_resource", .Str(req.component_policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListComponentPolicyStateQueryResultsForResourceGroupLevelPolicyAssignment", method: "Policyinsights/ListComponentPolicyStateQueryResultsForResourceGroupLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("componentPolicyStatesResource", distilled.to_value(req.component_policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentPolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -949,6 +981,7 @@ pub fn list_component_policy_state_query_results_for_subscription(req: ListCompo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "azure.component_policy_states_resource", .Str(req.component_policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListComponentPolicyStateQueryResultsForSubscription", method: "Policyinsights/ListComponentPolicyStateQueryResultsForSubscription", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("componentPolicyStatesResource", distilled.to_value(req.component_policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentPolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -996,6 +1029,7 @@ pub fn list_component_policy_state_query_results_for_subscription_level_policy_a
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.component_policy_states_resource", .Str(req.component_policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListComponentPolicyStateQueryResultsForSubscriptionLevelPolicyAssignment", method: "Policyinsights/ListComponentPolicyStateQueryResultsForSubscriptionLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("componentPolicyStatesResource", distilled.to_value(req.component_policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentPolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1011,6 +1045,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsListResults
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Policyinsights.ListOperations", method: "Policyinsights/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PolicyInsights/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsListResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1060,6 +1095,7 @@ pub fn list_policy_event_query_results_for_management_group(req: ListPolicyEvent
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForManagementGroup", method: "Policyinsights/ListPolicyEventQueryResultsForManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupName", distilled.to_value(req.management_group_name)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1145,6 +1181,7 @@ pub fn list_policy_event_query_results_for_policy_definition(req: ListPolicyEven
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForPolicyDefinition", method: "Policyinsights/ListPolicyEventQueryResultsForPolicyDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyDefinitionName", distilled.to_value(req.policy_definition_name)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1230,6 +1267,7 @@ pub fn list_policy_event_query_results_for_policy_set_definition(req: ListPolicy
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForPolicySetDefinition", method: "Policyinsights/ListPolicyEventQueryResultsForPolicySetDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policySetDefinitionName", distilled.to_value(req.policy_set_definition_name)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1313,6 +1351,7 @@ pub fn list_policy_event_query_results_for_resource(req: ListPolicyEventQueryRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone()))]
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForResource", method: "Policyinsights/ListPolicyEventQueryResultsForResource", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$expand", distilled.told(req.expand)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1395,6 +1434,7 @@ pub fn list_policy_event_query_results_for_resource_group(req: ListPolicyEventQu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))]
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForResourceGroup", method: "Policyinsights/ListPolicyEventQueryResultsForResourceGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1482,6 +1522,7 @@ pub fn list_policy_event_query_results_for_resource_group_level_policy_assignmen
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForResourceGroupLevelPolicyAssignment", method: "Policyinsights/ListPolicyEventQueryResultsForResourceGroupLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1562,6 +1603,7 @@ pub fn list_policy_event_query_results_for_subscription(req: ListPolicyEventQuer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyEvents/{policyEventsResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForSubscription", method: "Policyinsights/ListPolicyEventQueryResultsForSubscription", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1647,6 +1689,7 @@ pub fn list_policy_event_query_results_for_subscription_level_policy_assignment(
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_events_resource", .Str(req.policy_events_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyEventQueryResultsForSubscriptionLevelPolicyAssignment", method: "Policyinsights/ListPolicyEventQueryResultsForSubscriptionLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("policyEventsResource", distilled.to_value(req.policy_events_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyEventsQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1700,6 +1743,7 @@ pub fn list_policy_metadata(req: ListPolicyMetadataRequest) -> PolicyMetadataCol
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyMetadata", method: "Policyinsights/ListPolicyMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PolicyInsights/policyMetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyMetadataCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1783,6 +1827,7 @@ pub fn list_policy_state_query_results_for_management_group(req: ListPolicyState
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForManagementGroup", method: "Policyinsights/ListPolicyStateQueryResultsForManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupName", distilled.to_value(req.management_group_name)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1868,6 +1913,7 @@ pub fn list_policy_state_query_results_for_policy_definition(req: ListPolicyStat
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForPolicyDefinition", method: "Policyinsights/ListPolicyStateQueryResultsForPolicyDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyDefinitionName", distilled.to_value(req.policy_definition_name)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1953,6 +1999,7 @@ pub fn list_policy_state_query_results_for_policy_set_definition(req: ListPolicy
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForPolicySetDefinition", method: "Policyinsights/ListPolicyStateQueryResultsForPolicySetDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policySetDefinitionName", distilled.to_value(req.policy_set_definition_name)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2036,6 +2083,7 @@ pub fn list_policy_state_query_results_for_resource(req: ListPolicyStateQueryRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone()))]
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForResource", method: "Policyinsights/ListPolicyStateQueryResultsForResource", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$expand", distilled.told(req.expand)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2118,6 +2166,7 @@ pub fn list_policy_state_query_results_for_resource_group(req: ListPolicyStateQu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))]
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForResourceGroup", method: "Policyinsights/ListPolicyStateQueryResultsForResourceGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2205,6 +2254,7 @@ pub fn list_policy_state_query_results_for_resource_group_level_policy_assignmen
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForResourceGroupLevelPolicyAssignment", method: "Policyinsights/ListPolicyStateQueryResultsForResourceGroupLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2285,6 +2335,7 @@ pub fn list_policy_state_query_results_for_subscription(req: ListPolicyStateQuer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesResource}/queryResults")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForSubscription", method: "Policyinsights/ListPolicyStateQueryResultsForSubscription", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2370,6 +2421,7 @@ pub fn list_policy_state_query_results_for_subscription_level_policy_assignment(
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_resource", .Str(req.policy_states_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListPolicyStateQueryResultsForSubscriptionLevelPolicyAssignment", method: "Policyinsights/ListPolicyStateQueryResultsForSubscriptionLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("policyStatesResource", distilled.to_value(req.policy_states_resource)), ("$$top", distilled.told(req.top)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter)), ("$$apply", distilled.told(req.apply)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyStatesQueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2431,6 +2483,7 @@ pub fn list_remediation_deployments_at_management_group(req: ListRemediationDepl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationDeploymentsAtManagementGroup", method: "Policyinsights/ListRemediationDeploymentsAtManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id)), ("remediationName", distilled.to_value(req.remediation_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationDeploymentsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2488,6 +2541,7 @@ pub fn list_remediation_deployments_at_resource(req: ListRemediationDeploymentsA
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationDeploymentsAtResource", method: "Policyinsights/ListRemediationDeploymentsAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("remediationName", distilled.to_value(req.remediation_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationDeploymentsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2547,6 +2601,7 @@ pub fn list_remediation_deployments_at_resource_group(req: ListRemediationDeploy
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationDeploymentsAtResourceGroup", method: "Policyinsights/ListRemediationDeploymentsAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("remediationName", distilled.to_value(req.remediation_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationDeploymentsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2604,6 +2659,7 @@ pub fn list_remediation_deployments_at_subscription(req: ListRemediationDeployme
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationDeploymentsAtSubscription", method: "Policyinsights/ListRemediationDeploymentsAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}/listDeployments")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("remediationName", distilled.to_value(req.remediation_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationDeploymentsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2666,6 +2722,7 @@ pub fn list_remediation_for_management_group(req: ListRemediationForManagementGr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationForManagementGroup", method: "Policyinsights/ListRemediationForManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2724,6 +2781,7 @@ pub fn list_remediation_for_resource(req: ListRemediationForResourceRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationForResource", method: "Policyinsights/ListRemediationForResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/remediations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2784,6 +2842,7 @@ pub fn list_remediation_for_resource_group(req: ListRemediationForResourceGroupR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationForResourceGroup", method: "Policyinsights/ListRemediationForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2842,6 +2901,7 @@ pub fn list_remediation_for_subscription(req: ListRemediationForSubscriptionRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Policyinsights.ListRemediationForSubscription", method: "Policyinsights/ListRemediationForSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2912,6 +2972,7 @@ pub fn policy_states_summarize_for_management_group(req: PolicyStatesSummarizeFo
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForManagementGroup", method: "Policyinsights/PolicyStatesSummarizeForManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupName", distilled.to_value(req.management_group_name)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2950,6 +3011,7 @@ pub fn policy_states_summarize_for_policy_definition(req: PolicyStatesSummarizeF
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForPolicyDefinition", method: "Policyinsights/PolicyStatesSummarizeForPolicyDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyDefinitionName", distilled.to_value(req.policy_definition_name)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2988,6 +3050,7 @@ pub fn policy_states_summarize_for_policy_set_definition(req: PolicyStatesSummar
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForPolicySetDefinition", method: "Policyinsights/PolicyStatesSummarizeForPolicySetDefinition", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policySetDefinitionName", distilled.to_value(req.policy_set_definition_name)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3021,6 +3084,7 @@ pub fn policy_states_summarize_for_resource(req: PolicyStatesSummarizeForResourc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone()))]
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForResource", method: "Policyinsights/PolicyStatesSummarizeForResource", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3056,6 +3120,7 @@ pub fn policy_states_summarize_for_resource_group(req: PolicyStatesSummarizeForR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))]
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForResourceGroup", method: "Policyinsights/PolicyStatesSummarizeForResourceGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3096,6 +3161,7 @@ pub fn policy_states_summarize_for_resource_group_level_policy_assignment(req: P
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForResourceGroupLevelPolicyAssignment", method: "Policyinsights/PolicyStatesSummarizeForResourceGroupLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3129,6 +3195,7 @@ pub fn policy_states_summarize_for_subscription(req: PolicyStatesSummarizeForSub
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForSubscription", method: "Policyinsights/PolicyStatesSummarizeForSubscription", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3167,6 +3234,7 @@ pub fn policy_states_summarize_for_subscription_level_policy_assignment(req: Pol
     distilled.set_fact(mut facts, "azure.authorization_namespace", .Str(req.authorization_namespace.to_str()))
     distilled.set_fact(mut facts, "azure.policy_states_summary_resource", .Str(req.policy_states_summary_resource.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.PolicyStatesSummarizeForSubscriptionLevelPolicyAssignment", method: "Policyinsights/PolicyStatesSummarizeForSubscriptionLevelPolicyAssignment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("authorizationNamespace", distilled.to_value(req.authorization_namespace)), ("policyAssignmentName", distilled.to_value(req.policy_assignment_name)), ("policyStatesSummaryResource", distilled.to_value(req.policy_states_summary_resource)), ("$$top", distilled.told(req.top)), ("$$from", distilled.told(req.r#from)), ("$$to", distilled.told(req.to)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SummarizeResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3195,6 +3263,7 @@ pub fn remediations_create_or_update_at_management_group(req: RemediationsCreate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/{managementGroupsNamespace}/managementGroups/{managementGroupId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.management_group_id", .Str(req.management_group_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))]
     distilled.set_fact(mut facts, "azure.management_groups_namespace", .Str(req.management_groups_namespace.to_str()))
     let op = described(distilled.Operation { name: "Policyinsights.RemediationsCreateOrUpdateAtManagementGroup", method: "Policyinsights/RemediationsCreateOrUpdateAtManagementGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("managementGroupsNamespace", distilled.to_value(req.management_groups_namespace)), ("managementGroupId", distilled.to_value(req.management_group_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationsCreateOrUpdateAtManagementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3219,6 +3288,7 @@ pub fn remediations_create_or_update_at_resource(req: RemediationsCreateOrUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.RemediationsCreateOrUpdateAtResource", method: "Policyinsights/RemediationsCreateOrUpdateAtResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationsCreateOrUpdateAtResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3245,6 +3315,7 @@ pub fn remediations_create_or_update_at_resource_group(req: RemediationsCreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.RemediationsCreateOrUpdateAtResourceGroup", method: "Policyinsights/RemediationsCreateOrUpdateAtResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationsCreateOrUpdateAtResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3269,6 +3340,7 @@ pub fn remediations_create_or_update_at_subscription(req: RemediationsCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Policyinsights.RemediationsCreateOrUpdateAtSubscription", method: "Policyinsights/RemediationsCreateOrUpdateAtSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/remediations/{remediationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.remediation_name", .Str(req.remediation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("remediationName", distilled.to_value(req.remediation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemediationsCreateOrUpdateAtSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3295,6 +3367,7 @@ pub fn trigger_policy_state_resource_group_evaluation(req: TriggerPolicyStateRes
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Policyinsights.TriggerPolicyStateResourceGroupEvaluation", method: "Policyinsights/TriggerPolicyStateResourceGroupEvaluation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PolicyInsights/policyStates/latest/triggerEvaluation")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_policy_state_resource_group_evaluation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3319,6 +3392,7 @@ pub fn trigger_policy_state_subscription_evaluation(req: TriggerPolicyStateSubsc
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Policyinsights.TriggerPolicyStateSubscriptionEvaluation", method: "Policyinsights/TriggerPolicyStateSubscriptionEvaluation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PolicyInsights/policyStates/latest/triggerEvaluation")), ("azure.resource_provider.namespace", .Str("Microsoft.PolicyInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_policy_state_subscription_evaluation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

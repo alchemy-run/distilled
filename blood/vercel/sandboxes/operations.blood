@@ -63,6 +63,7 @@ pub fn create_sandboxes_by_name_fork_v2(req: CreateSandboxesByNameForkV2Request)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesByNameForkV2", method: "Sandboxes/CreateSandboxesByNameForkV2", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/{name}/fork")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_by_name_fork_v2_match(f) }, { res, mode => distilled.json_body<CreateSandboxesByNameForkV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +136,7 @@ pub fn create_sandboxes_by_name_fork_v3(req: CreateSandboxesByNameForkV3Request)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesByNameForkV3", method: "Sandboxes/CreateSandboxesByNameForkV3", system: "vercel-api", attributes: [("url.template", .Str("/v3/sandboxes/{name}/fork")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_by_name_fork_v3_match(f) }, { res, mode => distilled.json_body<CreateSandboxesByNameForkV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +184,7 @@ pub fn create_sandboxes_sessions_by_session_id_snapshot_v2(req: CreateSandboxesS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesSessionsBySessionIdSnapshotV2", method: "Sandboxes/CreateSandboxesSessionsBySessionIdSnapshotV2", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/snapshot")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_sessions_by_session_id_snapshot_v2_match(f) }, { res, mode => distilled.json_body<CreateSandboxesSessionsBySessionIdSnapshotV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +234,7 @@ pub fn create_sandboxes_sessions_by_session_id_snapshot_v3(req: CreateSandboxesS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesSessionsBySessionIdSnapshotV3", method: "Sandboxes/CreateSandboxesSessionsBySessionIdSnapshotV3", system: "vercel-api", attributes: [("url.template", .Str("/v3/sandboxes/sessions/{sessionId}/snapshot")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_sessions_by_session_id_snapshot_v3_match(f) }, { res, mode => distilled.json_body<CreateSandboxesSessionsBySessionIdSnapshotV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +298,7 @@ pub fn create_sandboxes_v2(req: CreateSandboxesV2Request) -> CreateSandboxesV2Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesV2", method: "Sandboxes/CreateSandboxesV2", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_v2_match(f) }, { res, mode => distilled.json_body<CreateSandboxesV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +363,7 @@ pub fn create_sandboxes_v3(req: CreateSandboxesV3Request) -> CreateSandboxesV3Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesV3", method: "Sandboxes/CreateSandboxesV3", system: "vercel-api", attributes: [("url.template", .Str("/v3/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_v3_match(f) }, { res, mode => distilled.json_body<CreateSandboxesV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +430,7 @@ pub fn create_sandboxes_v4(req: CreateSandboxesV4Request) -> CreateSandboxesV4Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSandboxesV4", method: "Sandboxes/CreateSandboxesV4", system: "vercel-api", attributes: [("url.template", .Str("/v4/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandboxes_v4_match(f) }, { res, mode => distilled.json_body<CreateSandboxesV4Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +477,7 @@ pub fn create_session_directory(req: CreateSessionDirectoryRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSessionDirectory", method: "Sandboxes/CreateSessionDirectory", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/fs/mkdir")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_directory_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +522,7 @@ pub fn delete_sandbox(req: DeleteSandboxRequest) -> DeleteSandboxResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteSandbox", method: "Sandboxes/DeleteSandbox", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/{name}")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("deleteOrphanSnapshots", distilled.told(req.delete_orphan_snapshots)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_match(f) }, { res, mode => distilled.json_body<DeleteSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +559,7 @@ pub fn delete_session_snapshot(req: DeleteSessionSnapshotRequest) -> DeleteSessi
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteSessionSnapshot", method: "Sandboxes/DeleteSessionSnapshot", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/snapshots/{snapshotId}")), ("vercel.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteSessionSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +604,7 @@ pub fn extend_session_timeout(req: ExtendSessionTimeoutRequest) -> ExtendSession
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ExtendSessionTimeout", method: "Sandboxes/ExtendSessionTimeout", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/extend-timeout")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_session_timeout_match(f) }, { res, mode => distilled.json_body<ExtendSessionTimeoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +650,7 @@ pub fn get_named_sandbox(req: GetNamedSandboxRequest) -> GetNamedSandboxResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetNamedSandbox", method: "Sandboxes/GetNamedSandbox", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/{name}")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("resume", distilled.told(req.resume)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_named_sandbox_match(f) }, { res, mode => distilled.json_body<GetNamedSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +689,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSession", method: "Sandboxes/GetSession", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +733,7 @@ pub fn get_session_command(req: GetSessionCommandRequest) -> GetSessionCommandRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSessionCommand", method: "Sandboxes/GetSessionCommand", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}")), ("vercel.session_id", .Str(req.session_id.clone())), ("vercel.cmd_id", .Str(req.cmd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("cmdId", distilled.to_value(req.cmd_id)), ("wait", distilled.told(req.wait)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_command_match(f) }, { res, mode => distilled.json_body<GetSessionCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +778,7 @@ pub fn get_session_command_logs(req: GetSessionCommandLogsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSessionCommandLogs", method: "Sandboxes/GetSessionCommandLogs", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/logs")), ("vercel.session_id", .Str(req.session_id.clone())), ("vercel.cmd_id", .Str(req.cmd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("cmdId", distilled.to_value(req.cmd_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_command_logs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +815,7 @@ pub fn get_session_snapshot(req: GetSessionSnapshotRequest) -> GetSessionSnapsho
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSessionSnapshot", method: "Sandboxes/GetSessionSnapshot", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/snapshots/{snapshotId}")), ("vercel.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_snapshot_match(f) }, { res, mode => distilled.json_body<GetSessionSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +862,7 @@ pub fn kill_session_command(req: KillSessionCommandRequest) -> KillSessionComman
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.KillSessionCommand", method: "Sandboxes/KillSessionCommand", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/kill")), ("vercel.session_id", .Str(req.session_id.clone())), ("vercel.cmd_id", .Str(req.cmd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("cmdId", distilled.to_value(req.cmd_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kill_session_command_match(f) }, { res, mode => distilled.json_body<KillSessionCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +924,7 @@ pub fn list_named_sandboxes(req: ListNamedSandboxesRequest) -> ListNamedSandboxe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListNamedSandboxes", method: "Sandboxes/ListNamedSandboxes", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project)), ("limit", distilled.told(req.limit)), ("sortBy", distilled.told(req.sort_by)), ("namePrefix", distilled.told(req.name_prefix)), ("cursor", distilled.told(req.cursor)), ("sortOrder", distilled.told(req.sort_order)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_named_sandboxes_match(f) }, { res, mode => distilled.json_body<ListNamedSandboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +997,7 @@ pub fn list_session_commands(req: ListSessionCommandsRequest) -> ListSessionComm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListSessionCommands", method: "Sandboxes/ListSessionCommands", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/cmd")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_session_commands_match(f) }, { res, mode => distilled.json_body<ListSessionCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1048,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListSessions", method: "Sandboxes/ListSessions", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project)), ("name", distilled.told(req.name)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sortOrder", distilled.told(req.sort_order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1098,7 @@ pub fn list_session_snapshots(req: ListSessionSnapshotsRequest) -> ListSessionSn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListSessionSnapshots", method: "Sandboxes/ListSessionSnapshots", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project)), ("name", distilled.told(req.name)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sortOrder", distilled.told(req.sort_order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_session_snapshots_match(f) }, { res, mode => distilled.json_body<ListSessionSnapshotsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1143,7 @@ pub fn read_session_file(req: ReadSessionFileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ReadSessionFile", method: "Sandboxes/ReadSessionFile", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/fs/read")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_session_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1202,7 @@ pub fn run_session_command(req: RunSessionCommandRequest) -> RunSessionCommandRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RunSessionCommand", method: "Sandboxes/RunSessionCommand", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/cmd")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_session_command_match(f) }, { res, mode => distilled.json_body<RunSessionCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1241,7 @@ pub fn stop_session(req: StopSessionRequest) -> StopSessionResponseBody
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.StopSession", method: "Sandboxes/StopSession", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/stop")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_session_match(f) }, { res, mode => distilled.json_body<StopSessionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1306,7 @@ pub fn update_sandbox(req: UpdateSandboxRequest) -> UpdateSandboxResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateSandbox", method: "Sandboxes/UpdateSandbox", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/{name}")), ("vercel.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("projectId", distilled.told(req.project_id)), ("resume", distilled.told(req.resume)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sandbox_match(f) }, { res, mode => distilled.json_body<UpdateSandboxResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1351,7 @@ pub fn update_session_network_policy(req: UpdateSessionNetworkPolicyRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateSessionNetworkPolicy", method: "Sandboxes/UpdateSessionNetworkPolicy", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/network-policy")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_network_policy_match(f) }, { res, mode => distilled.json_body<UpdateSessionNetworkPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1382,6 +1408,7 @@ pub fn write_session_command_stdin(req: WriteSessionCommandStdinRequest) -> Writ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.WriteSessionCommandStdin", method: "Sandboxes/WriteSessionCommandStdin", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/cmd/{cmdId}/stdin")), ("vercel.session_id", .Str(req.session_id.clone())), ("vercel.cmd_id", .Str(req.cmd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("cmdId", distilled.to_value(req.cmd_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_session_command_stdin_match(f) }, { res, mode => distilled.json_body<WriteSessionCommandStdinResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1453,7 @@ pub fn write_session_files(req: WriteSessionFilesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Vercel.WriteSessionFiles", method: "Sandboxes/WriteSessionFiles", system: "vercel-api", attributes: [("url.template", .Str("/v2/sandboxes/sessions/{sessionId}/fs/write")), ("vercel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("x-cwd", distilled.told(req.x_cwd))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_session_files_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

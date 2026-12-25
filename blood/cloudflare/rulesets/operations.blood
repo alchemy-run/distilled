@@ -32,6 +32,7 @@ pub fn create_rule_for_account(req: CreateRuleForAccountRequest) -> Option<Creat
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRuleForAccount", method: "Rulesets/CreateRuleForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/rules")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => create_rule_for_account_match(f) }, { res, mode => distilled.json_body<Option<CreateRuleForAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn create_rule_for_zone(req: CreateRuleForZoneRequest) -> Option<CreateRuleF
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRuleForZone", method: "Rulesets/CreateRuleForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => create_rule_for_zone_match(f) }, { res, mode => distilled.json_body<Option<CreateRuleForZoneResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn create_ruleset_for_account(req: CreateRulesetForAccountRequest) -> Option
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRulesetForAccount", method: "Rulesets/CreateRulesetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => create_ruleset_for_account_match(f) }, { res, mode => distilled.json_body<Option<CreateRulesetForAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn create_ruleset_for_zone(req: CreateRulesetForZoneRequest) -> Option<Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRulesetForZone", method: "Rulesets/CreateRulesetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => create_ruleset_for_zone_match(f) }, { res, mode => distilled.json_body<Option<CreateRulesetForZoneResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn delete_rule_for_account(req: DeleteRuleForAccountRequest) -> Option<Delet
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRuleForAccount", method: "Rulesets/DeleteRuleForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("rule_id", distilled.to_value(req.rule_id)), ("dry_run", distilled.told(req.dry_run))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<DeleteRuleForAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn delete_rule_for_zone(req: DeleteRuleForZoneRequest) -> Option<DeleteRuleF
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRuleForZone", method: "Rulesets/DeleteRuleForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("rule_id", distilled.to_value(req.rule_id)), ("dry_run", distilled.told(req.dry_run))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_for_zone_match(f) }, { res, mode => distilled.json_body<Option<DeleteRuleForZoneResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +244,7 @@ pub fn delete_ruleset_for_account(req: DeleteRulesetForAccountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRulesetForAccount", method: "Rulesets/DeleteRulesetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ruleset_for_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +276,7 @@ pub fn delete_ruleset_for_zone(req: DeleteRulesetForZoneRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRulesetForZone", method: "Rulesets/DeleteRulesetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ruleset_for_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +303,7 @@ pub fn delete_version_for_account(req: DeleteVersionForAccountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVersionForAccount", method: "Rulesets/DeleteVersionForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/versions/{ruleset_version}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("ruleset_version", distilled.to_value(req.ruleset_version)), ("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -317,6 +326,7 @@ pub fn delete_version_for_zone(req: DeleteVersionForZoneRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVersionForZone", method: "Rulesets/DeleteVersionForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/versions/{ruleset_version}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("ruleset_version", distilled.to_value(req.ruleset_version)), ("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -348,6 +358,7 @@ pub fn edit_rule_for_account(req: EditRuleForAccountRequest) -> Option<EditRuleF
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRuleForAccount", method: "Rulesets/EditRuleForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("rule_id", distilled.to_value(req.rule_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => edit_rule_for_account_match(f) }, { res, mode => distilled.json_body<Option<EditRuleForAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +394,7 @@ pub fn edit_rule_for_zone(req: EditRuleForZoneRequest) -> Option<EditRuleForZone
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRuleForZone", method: "Rulesets/EditRuleForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("rule_id", distilled.to_value(req.rule_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => edit_rule_for_zone_match(f) }, { res, mode => distilled.json_body<Option<EditRuleForZoneResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +427,7 @@ pub fn get_entrypoint_for_account(req: GetEntrypointForAccountRequest) -> GetEnt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/rulesets/phases/{ruleset_phase}/entrypoint")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetEntrypointForAccount", method: "Rulesets/GetEntrypointForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => get_entrypoint_for_account_match(f) }, { res, mode => distilled.json_body<GetEntrypointForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +460,7 @@ pub fn get_entrypoint_for_zone(req: GetEntrypointForZoneRequest) -> GetEntrypoin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/rulesets/phases/{ruleset_phase}/entrypoint")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetEntrypointForZone", method: "Rulesets/GetEntrypointForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => get_entrypoint_for_zone_match(f) }, { res, mode => distilled.json_body<GetEntrypointForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +487,7 @@ pub fn get_entrypoint_version_for_account(req: GetEntrypointVersionForAccountReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/rulesets/phases/{ruleset_phase}/entrypoint/versions/{ruleset_version}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetEntrypointVersionForAccount", method: "Rulesets/GetEntrypointVersionForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase)), ("ruleset_version", distilled.to_value(req.ruleset_version))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetEntrypointVersionForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -494,6 +509,7 @@ pub fn get_entrypoint_version_for_zone(req: GetEntrypointVersionForZoneRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/rulesets/phases/{ruleset_phase}/entrypoint/versions/{ruleset_version}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetEntrypointVersionForZone", method: "Rulesets/GetEntrypointVersionForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase)), ("ruleset_version", distilled.to_value(req.ruleset_version))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetEntrypointVersionForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -518,6 +534,7 @@ pub fn get_ruleset_for_account(req: GetRulesetForAccountRequest) -> GetRulesetFo
     distilled.push_label(mut target, "ruleset_id", req.ruleset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRulesetForAccount", method: "Rulesets/GetRulesetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => get_ruleset_for_account_match(f) }, { res, mode => distilled.json_body<GetRulesetForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +563,7 @@ pub fn get_ruleset_for_zone(req: GetRulesetForZoneRequest) -> GetRulesetForZoneR
     distilled.push_label(mut target, "ruleset_id", req.ruleset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRulesetForZone", method: "Rulesets/GetRulesetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => get_ruleset_for_zone_match(f) }, { res, mode => distilled.json_body<GetRulesetForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +587,7 @@ pub fn get_version_for_account(req: GetVersionForAccountRequest) -> GetVersionFo
     distilled.push_label(mut target, "ruleset_version", req.ruleset_version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVersionForAccount", method: "Rulesets/GetVersionForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/versions/{ruleset_version}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("ruleset_version", distilled.to_value(req.ruleset_version))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVersionForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -588,6 +607,7 @@ pub fn get_version_for_zone(req: GetVersionForZoneRequest) -> GetVersionForZoneR
     distilled.push_label(mut target, "ruleset_version", req.ruleset_version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVersionForZone", method: "Rulesets/GetVersionForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/versions/{ruleset_version}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("ruleset_version", distilled.to_value(req.ruleset_version))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVersionForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -609,6 +629,7 @@ pub fn list_entrypoint_versions_for_account(req: ListEntrypointVersionsForAccoun
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/rulesets/phases/{ruleset_phase}/entrypoint/versions")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListEntrypointVersionsForAccount", method: "Rulesets/ListEntrypointVersionsForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RulesetSummary>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -629,6 +650,7 @@ pub fn list_entrypoint_versions_for_zone(req: ListEntrypointVersionsForZoneReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/rulesets/phases/{ruleset_phase}/entrypoint/versions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListEntrypointVersionsForZone", method: "Rulesets/ListEntrypointVersionsForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RulesetSummary>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -655,6 +677,7 @@ priv fn list_rulesets_for_account_linked(req: ListRulesetsForAccountRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRulesetsForAccount", method: "Rulesets/ListRulesetsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_rulesets_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -722,6 +745,7 @@ priv fn list_rulesets_for_zone_linked(req: ListRulesetsForZoneRequest) -> (Optio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRulesetsForZone", method: "Rulesets/ListRulesetsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_rulesets_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -785,6 +809,7 @@ pub fn list_version_rules_by_tag_for_account(req: ListVersionRulesByTagForAccoun
     distilled.push_label(mut target, "rule_tag", req.rule_tag)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVersionRulesByTagForAccount", method: "Rulesets/ListVersionRulesByTagForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/versions/{ruleset_version}/by_tag/{rule_tag}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone())), ("cloudflare.rule_tag", .Str(req.rule_tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("ruleset_version", distilled.to_value(req.ruleset_version)), ("rule_tag", distilled.to_value(req.rule_tag))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListVersionRulesByTagForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -807,6 +832,7 @@ pub fn list_version_rules_by_tag_for_zone(req: ListVersionRulesByTagForZoneReque
     distilled.push_label(mut target, "rule_tag", req.rule_tag)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVersionRulesByTagForZone", method: "Rulesets/ListVersionRulesByTagForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/versions/{ruleset_version}/by_tag/{rule_tag}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone())), ("cloudflare.ruleset_version", .Str(req.ruleset_version.clone())), ("cloudflare.rule_tag", .Str(req.rule_tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("ruleset_version", distilled.to_value(req.ruleset_version)), ("rule_tag", distilled.to_value(req.rule_tag))], [], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListVersionRulesByTagForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -825,6 +851,7 @@ pub fn list_versions_for_account(req: ListVersionsForAccountRequest) -> Option<V
     target.push("/versions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVersionsForAccount", method: "Rulesets/ListVersionsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}/versions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RulesetSummary>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -843,6 +870,7 @@ pub fn list_versions_for_zone(req: ListVersionsForZoneRequest) -> Option<Vec<Rul
     target.push("/versions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVersionsForZone", method: "Rulesets/ListVersionsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}/versions")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RulesetSummary>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -886,6 +914,7 @@ pub fn update_entrypoint_for_account(req: UpdateEntrypointForAccountRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/rulesets/phases/{ruleset_phase}/entrypoint")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateEntrypointForAccount", method: "Rulesets/UpdateEntrypointForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => update_entrypoint_for_account_match(f) }, { res, mode => distilled.json_body<Option<UpdateEntrypointForAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +964,7 @@ pub fn update_entrypoint_for_zone(req: UpdateEntrypointForZoneRequest) -> Option
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/rulesets/phases/{ruleset_phase}/entrypoint")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.ruleset_phase", .Str(req.ruleset_phase.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateEntrypointForZone", method: "Rulesets/UpdateEntrypointForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_phase", distilled.to_value(req.ruleset_phase)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => update_entrypoint_for_zone_match(f) }, { res, mode => distilled.json_body<Option<UpdateEntrypointForZoneResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1011,7 @@ pub fn update_ruleset_for_account(req: UpdateRulesetForAccountRequest) -> Option
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRulesetForAccount", method: "Rulesets/UpdateRulesetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/rulesets/{ruleset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => update_ruleset_for_account_match(f) }, { res, mode => distilled.json_body<Option<UpdateRulesetForAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1057,7 @@ pub fn update_ruleset_for_zone(req: UpdateRulesetForZoneRequest) -> Option<Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRulesetForZone", method: "Rulesets/UpdateRulesetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rulesets/{ruleset_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.ruleset_id", .Str(req.ruleset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("dry_run", distilled.told(req.dry_run))], ["password_expression"], ["password_expression"], []) }
     match move distilled.execute(op, to, call, { f => update_ruleset_for_zone_match(f) }, { res, mode => distilled.json_body<Option<UpdateRulesetForZoneResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

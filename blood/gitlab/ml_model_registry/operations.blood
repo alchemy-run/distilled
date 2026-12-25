@@ -23,6 +23,7 @@ pub fn get_project_packages_ml_model_file(req: GetProjectPackagesMlModelFileRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesMlModelFile", method: "GitLabMlModelRegistry/GetProjectPackagesMlModelFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/ml_models/{model_version_id}/files/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version_id", .Str(req.model_version_id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version_id", distilled.to_value(req.model_version_id)), ("file_name", distilled.to_value(req.file_name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn get_project_packages_ml_model_file_by_file_name(req: GetProjectPackagesMl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesMlModelFileByFileName", method: "GitLabMlModelRegistry/GetProjectPackagesMlModelFileByFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/ml_models/{model_version_id}/files/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version_id", .Str(req.model_version_id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version_id", distilled.to_value(req.model_version_id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn put_project_packages_ml_model_file(req: PutProjectPackagesMlModelFileRequ
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesMlModelFile", method: "GitLabMlModelRegistry/PutProjectPackagesMlModelFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/ml_models/{model_version_id}/files/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version_id", .Str(req.model_version_id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version_id", distilled.to_value(req.model_version_id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn put_project_packages_ml_model_file_authorize(req: PutProjectPackagesMlMod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesMlModelFileAuthorize", method: "GitLabMlModelRegistry/PutProjectPackagesMlModelFileAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/ml_models/{model_version_id}/files/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version_id", .Str(req.model_version_id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version_id", distilled.to_value(req.model_version_id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn put_project_packages_ml_model_file_authorize2(req: PutProjectPackagesMlMo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesMlModelFileAuthorize2", method: "GitLabMlModelRegistry/PutProjectPackagesMlModelFileAuthorize2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/ml_models/{model_version_id}/files/{path}/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version_id", .Str(req.model_version_id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version_id", distilled.to_value(req.model_version_id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn put_project_packages_ml_model_file_by_file_name(req: PutProjectPackagesMl
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesMlModelFileByFileName", method: "GitLabMlModelRegistry/PutProjectPackagesMlModelFileByFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/ml_models/{model_version_id}/files/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.model_version_id", .Str(req.model_version_id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("model_version_id", distilled.to_value(req.model_version_id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

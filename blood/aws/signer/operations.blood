@@ -47,6 +47,7 @@ pub fn add_profile_permission(req: AddProfilePermissionRequest) -> AddProfilePer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.AddProfilePermission", method: "signer/AddProfilePermission", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_profile_permission_match(f) }, { res, mode => distilled.json_body<AddProfilePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn cancel_signing_profile(req: CancelSigningProfileRequest) -> ()
     distilled.push_label(mut target, "profileName", req.profile_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.CancelSigningProfile", method: "signer/CancelSigningProfile", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_signing_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn describe_signing_job(req: DescribeSigningJobRequest) -> DescribeSigningJo
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.DescribeSigningJob", method: "signer/DescribeSigningJob", system: "aws-api", attributes: [("url.template", .Str("/signing-jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_signing_job_match(f) }, { res, mode => distilled.json_body<DescribeSigningJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +167,7 @@ pub fn get_revocation_status(req: GetRevocationStatusRequest) -> GetRevocationSt
     for item in req.certificate_hashes { distilled.push_query(mut target, "certificateHashes", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.GetRevocationStatus", method: "signer/GetRevocationStatus", system: "aws-api", attributes: [("url.template", .Str("/revocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("signatureTimestamp", distilled.to_value(req.signature_timestamp)), ("platformId", distilled.to_value(req.platform_id)), ("profileVersionArn", distilled.to_value(req.profile_version_arn)), ("jobArn", distilled.to_value(req.job_arn)), ("certificateHashes", distilled.to_value(req.certificate_hashes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_revocation_status_match(f) }, { res, mode => distilled.json_body<GetRevocationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn get_signing_platform(req: GetSigningPlatformRequest) -> GetSigningPlatfor
     distilled.push_label(mut target, "platformId", req.platform_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.GetSigningPlatform", method: "signer/GetSigningPlatform", system: "aws-api", attributes: [("url.template", .Str("/signing-platforms/{platformId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("platformId", distilled.to_value(req.platform_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signing_platform_match(f) }, { res, mode => distilled.json_body<GetSigningPlatformResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn get_signing_profile(req: GetSigningProfileRequest) -> GetSigningProfileRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.GetSigningProfile", method: "signer/GetSigningProfile", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name)), ("profileOwner", distilled.told(req.profile_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signing_profile_match(f) }, { res, mode => distilled.json_body<GetSigningProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +281,7 @@ pub fn list_profile_permissions(req: ListProfilePermissionsRequest) -> ListProfi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.ListProfilePermissions", method: "signer/ListProfilePermissions", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_permissions_match(f) }, { res, mode => distilled.json_body<ListProfilePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +349,7 @@ pub fn list_signing_jobs(req: ListSigningJobsRequest) -> ListSigningJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.ListSigningJobs", method: "signer/ListSigningJobs", system: "aws-api", attributes: [("url.template", .Str("/signing-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("platformId", distilled.told(req.platform_id)), ("requestedBy", distilled.told(req.requested_by)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("isRevoked", distilled.told(req.is_revoked)), ("signatureExpiresBefore", distilled.told(req.signature_expires_before)), ("signatureExpiresAfter", distilled.told(req.signature_expires_after)), ("jobInvoker", distilled.told(req.job_invoker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signing_jobs_match(f) }, { res, mode => distilled.json_body<ListSigningJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +419,7 @@ pub fn list_signing_platforms(req: ListSigningPlatformsRequest) -> ListSigningPl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.ListSigningPlatforms", method: "signer/ListSigningPlatforms", system: "aws-api", attributes: [("url.template", .Str("/signing-platforms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("category", distilled.told(req.category)), ("partner", distilled.told(req.partner)), ("target", distilled.told(req.target)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signing_platforms_match(f) }, { res, mode => distilled.json_body<ListSigningPlatformsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +488,7 @@ pub fn list_signing_profiles(req: ListSigningProfilesRequest) -> ListSigningProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.ListSigningProfiles", method: "signer/ListSigningProfiles", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeCanceled", distilled.told(req.include_canceled)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("platformId", distilled.told(req.platform_id)), ("statuses", distilled.told(req.statuses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signing_profiles_match(f) }, { res, mode => distilled.json_body<ListSigningProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +538,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.ListTagsForResource", method: "signer/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +588,7 @@ pub fn put_signing_profile(req: PutSigningProfileRequest) -> PutSigningProfileRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.PutSigningProfile", method: "signer/PutSigningProfile", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_signing_profile_match(f) }, { res, mode => distilled.json_body<PutSigningProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +632,7 @@ pub fn remove_profile_permission(req: RemoveProfilePermissionRequest) -> RemoveP
     distilled.push_query(mut target, "revisionId", req.revision_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.RemoveProfilePermission", method: "signer/RemoveProfilePermission", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}/permissions/{statementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name)), ("revisionId", distilled.to_value(req.revision_id)), ("statementId", distilled.to_value(req.statement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_profile_permission_match(f) }, { res, mode => distilled.json_body<RemoveProfilePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +680,7 @@ pub fn revoke_signature(req: RevokeSignatureRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.RevokeSignature", method: "signer/RevokeSignature", system: "aws-api", attributes: [("url.template", .Str("/signing-jobs/{jobId}/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_signature_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +732,7 @@ pub fn revoke_signing_profile(req: RevokeSigningProfileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.RevokeSigningProfile", method: "signer/RevokeSigningProfile", system: "aws-api", attributes: [("url.template", .Str("/signing-profiles/{profileName}/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_signing_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +778,7 @@ pub fn sign_payload(req: SignPayloadRequest) -> SignPayloadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.SignPayload", method: "signer/SignPayload", system: "aws-api", attributes: [("url.template", .Str("/signing-jobs/with-payload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_payload_match(f) }, { res, mode => distilled.json_body<SignPayloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +839,7 @@ pub fn start_signing_job(req: StartSigningJobRequest) -> StartSigningJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.StartSigningJob", method: "signer/StartSigningJob", system: "aws-api", attributes: [("url.template", .Str("/signing-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_signing_job_match(f) }, { res, mode => distilled.json_body<StartSigningJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +885,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "signer.TagResource", method: "signer/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +922,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "signer.UntagResource", method: "signer/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

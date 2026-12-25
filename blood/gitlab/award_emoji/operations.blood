@@ -27,6 +27,7 @@ pub fn create_group_epic_award_emoji(req: CreateGroupEpicAwardEmojiRequest) -> A
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupEpicAwardEmoji", method: "GitLabAwardEmoji/CreateGroupEpicAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_group_epic_note_award_emoji(req: CreateGroupEpicNoteAwardEmojiRequ
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupEpicNoteAwardEmoji", method: "GitLabAwardEmoji/CreateGroupEpicNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn create_project_issue_award_emoji(req: CreateProjectIssueAwardEmojiRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueAwardEmoji", method: "GitLabAwardEmoji/CreateProjectIssueAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn create_project_issue_note_award_emoji(req: CreateProjectIssueNoteAwardEmo
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueNoteAwardEmoji", method: "GitLabAwardEmoji/CreateProjectIssueNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn create_project_merge_request_award_emoji(req: CreateProjectMergeRequestAw
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestAwardEmoji", method: "GitLabAwardEmoji/CreateProjectMergeRequestAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn create_project_merge_request_note_award_emoji(req: CreateProjectMergeRequ
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestNoteAwardEmoji", method: "GitLabAwardEmoji/CreateProjectMergeRequestNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn create_project_snippet_award_emoji(req: CreateProjectSnippetAwardEmojiReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectSnippetAwardEmoji", method: "GitLabAwardEmoji/CreateProjectSnippetAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -222,6 +229,7 @@ pub fn create_project_snippet_note_award_emoji(req: CreateProjectSnippetNoteAwar
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectSnippetNoteAwardEmoji", method: "GitLabAwardEmoji/CreateProjectSnippetNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -245,6 +253,7 @@ pub fn delete_group_epic_award_emoji_award(req: DeleteGroupEpicAwardEmojiAwardRe
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupEpicAwardEmojiAward", method: "GitLabAwardEmoji/DeleteGroupEpicAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -271,6 +280,7 @@ pub fn delete_group_epic_note_award_emoji_award(req: DeleteGroupEpicNoteAwardEmo
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupEpicNoteAwardEmojiAward", method: "GitLabAwardEmoji/DeleteGroupEpicNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -294,6 +304,7 @@ pub fn delete_project_issue_award_emoji_award(req: DeleteProjectIssueAwardEmojiA
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIssueAwardEmojiAward", method: "GitLabAwardEmoji/DeleteProjectIssueAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -320,6 +331,7 @@ pub fn delete_project_issue_note_award_emoji_award(req: DeleteProjectIssueNoteAw
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIssueNoteAwardEmojiAward", method: "GitLabAwardEmoji/DeleteProjectIssueNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -343,6 +355,7 @@ pub fn delete_project_merge_request_award_emoji_award(req: DeleteProjectMergeReq
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectMergeRequestAwardEmojiAward", method: "GitLabAwardEmoji/DeleteProjectMergeRequestAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -370,6 +383,7 @@ pub fn delete_project_merge_request_note_award_emoji_award(req: DeleteProjectMer
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectMergeRequestNoteAwardEmojiAward", method: "GitLabAwardEmoji/DeleteProjectMergeRequestNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -393,6 +407,7 @@ pub fn delete_project_snippet_award_emoji_award(req: DeleteProjectSnippetAwardEm
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectSnippetAwardEmojiAward", method: "GitLabAwardEmoji/DeleteProjectSnippetAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -419,6 +434,7 @@ pub fn delete_project_snippet_note_award_emoji_award(req: DeleteProjectSnippetNo
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectSnippetNoteAwardEmojiAward", method: "GitLabAwardEmoji/DeleteProjectSnippetNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -449,6 +465,7 @@ priv fn get_group_epic_award_emoji_linked(req: GetGroupEpicAwardEmojiRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicAwardEmoji", method: "GitLabAwardEmoji/GetGroupEpicAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -514,6 +531,7 @@ pub fn get_group_epic_award_emoji_award(req: GetGroupEpicAwardEmojiAwardRequest)
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicAwardEmojiAward", method: "GitLabAwardEmoji/GetGroupEpicAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -547,6 +565,7 @@ priv fn get_group_epic_note_award_emoji_linked(req: GetGroupEpicNoteAwardEmojiRe
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicNoteAwardEmoji", method: "GitLabAwardEmoji/GetGroupEpicNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("note_id", distilled.to_value(req.note_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_note_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -617,6 +636,7 @@ pub fn get_group_epic_note_award_emoji_award(req: GetGroupEpicNoteAwardEmojiAwar
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicNoteAwardEmojiAward", method: "GitLabAwardEmoji/GetGroupEpicNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -647,6 +667,7 @@ priv fn get_project_issue_award_emoji_linked(req: GetProjectIssueAwardEmojiReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueAwardEmoji", method: "GitLabAwardEmoji/GetProjectIssueAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -712,6 +733,7 @@ pub fn get_project_issue_award_emoji_award(req: GetProjectIssueAwardEmojiAwardRe
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueAwardEmojiAward", method: "GitLabAwardEmoji/GetProjectIssueAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -745,6 +767,7 @@ priv fn get_project_issue_note_award_emoji_linked(req: GetProjectIssueNoteAwardE
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueNoteAwardEmoji", method: "GitLabAwardEmoji/GetProjectIssueNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("note_id", distilled.to_value(req.note_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_note_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -815,6 +838,7 @@ pub fn get_project_issue_note_award_emoji_award(req: GetProjectIssueNoteAwardEmo
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueNoteAwardEmojiAward", method: "GitLabAwardEmoji/GetProjectIssueNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -845,6 +869,7 @@ priv fn get_project_merge_request_award_emoji_linked(req: GetProjectMergeRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestAwardEmoji", method: "GitLabAwardEmoji/GetProjectMergeRequestAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -912,6 +937,7 @@ pub fn get_project_merge_request_award_emoji_award(req: GetProjectMergeRequestAw
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestAwardEmojiAward", method: "GitLabAwardEmoji/GetProjectMergeRequestAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -945,6 +971,7 @@ priv fn get_project_merge_request_note_award_emoji_linked(req: GetProjectMergeRe
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestNoteAwardEmoji", method: "GitLabAwardEmoji/GetProjectMergeRequestNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("note_id", distilled.to_value(req.note_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_note_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1015,6 +1042,7 @@ pub fn get_project_merge_request_note_award_emoji_award(req: GetProjectMergeRequ
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestNoteAwardEmojiAward", method: "GitLabAwardEmoji/GetProjectMergeRequestNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1045,6 +1073,7 @@ priv fn get_project_snippet_award_emoji_linked(req: GetProjectSnippetAwardEmojiR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetAwardEmoji", method: "GitLabAwardEmoji/GetProjectSnippetAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_snippet_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1110,6 +1139,7 @@ pub fn get_project_snippet_award_emoji_award(req: GetProjectSnippetAwardEmojiAwa
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetAwardEmojiAward", method: "GitLabAwardEmoji/GetProjectSnippetAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1143,6 +1173,7 @@ priv fn get_project_snippet_note_award_emoji_linked(req: GetProjectSnippetNoteAw
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetNoteAwardEmoji", method: "GitLabAwardEmoji/GetProjectSnippetNoteAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("note_id", distilled.to_value(req.note_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_snippet_note_award_emoji_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1213,6 +1244,7 @@ pub fn get_project_snippet_note_award_emoji_award(req: GetProjectSnippetNoteAwar
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     distilled.set_fact(mut facts, "gitlab.award_id", .Int(req.award_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetNoteAwardEmojiAward", method: "GitLabAwardEmoji/GetProjectSnippetNoteAwardEmojiAward", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("note_id", distilled.to_value(req.note_id)), ("award_id", distilled.to_value(req.award_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAwardEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

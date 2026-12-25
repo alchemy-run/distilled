@@ -30,6 +30,7 @@ pub fn create_api_token(req: CreateApiTokenRequest) -> CreateApiTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateApiToken", method: "IotcentralData/CreateApiToken", system: "azure-api", attributes: [("url.template", .Str("/apiTokens/{tokenId}")), ("azure.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("tokenId", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn create_device(req: CreateDeviceRequest) -> Device
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateDevice", method: "IotcentralData/CreateDevice", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn create_device_attestation(req: CreateDeviceAttestationRequest) -> Attesta
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateDeviceAttestation", method: "IotcentralData/CreateDeviceAttestation", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/attestation")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Attestation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn create_device_group(req: CreateDeviceGroupRequest) -> DeviceGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateDeviceGroup", method: "IotcentralData/CreateDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceGroups/{deviceGroupId}")), ("azure.device_group_id", .Str(req.device_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceGroupId", distilled.to_value(req.device_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +154,7 @@ pub fn create_device_relationship(req: CreateDeviceRelationshipRequest) -> Devic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateDeviceRelationship", method: "IotcentralData/CreateDeviceRelationship", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/relationships/{relationshipId}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("relationshipId", distilled.to_value(req.relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -182,6 +187,7 @@ pub fn create_device_template(req: CreateDeviceTemplateRequest) -> DeviceTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateDeviceTemplate", method: "IotcentralData/CreateDeviceTemplate", system: "azure-api", attributes: [("url.template", .Str("/deviceTemplates/{deviceTemplateId}")), ("azure.device_template_id", .Str(req.device_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceTemplateId", distilled.to_value(req.device_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn create_enrollment_group(req: CreateEnrollmentGroupRequest) -> EnrollmentG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateEnrollmentGroup", method: "IotcentralData/CreateEnrollmentGroup", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -247,6 +254,7 @@ pub fn create_enrollment_group_x509(req: CreateEnrollmentGroupX509Request) -> Si
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}/certificates/{entry}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.entry", .Str(req.entry.to_str()))
     let op = described(distilled.Operation { name: "IotcentralData.CreateEnrollmentGroupX509", method: "IotcentralData/CreateEnrollmentGroupX509", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id)), ("entry", distilled.to_value(req.entry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SigningX509Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -277,6 +285,7 @@ pub fn create_file_upload(req: CreateFileUploadRequest) -> FileUpload
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateFileUpload", method: "IotcentralData/CreateFileUpload", system: "azure-api", attributes: [("url.template", .Str("/fileUploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain))], ["connectionString"], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -311,6 +320,7 @@ pub fn create_job(req: CreateJobRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateJob", method: "IotcentralData/CreateJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +349,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateOrganization", method: "IotcentralData/CreateOrganization", system: "azure-api", attributes: [("url.template", .Str("/organizations/{organizationId}")), ("azure.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -375,6 +386,7 @@ pub fn create_scheduled_job(req: CreateScheduledJobRequest) -> ScheduledJob
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateScheduledJob", method: "IotcentralData/CreateScheduledJob", system: "azure-api", attributes: [("url.template", .Str("/scheduledJobs/{scheduledJobId}")), ("azure.scheduled_job_id", .Str(req.scheduled_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("scheduledJobId", distilled.to_value(req.scheduled_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -399,6 +411,7 @@ pub fn create_user(req: CreateUserRequest) -> User
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.CreateUser", method: "IotcentralData/CreateUser", system: "azure-api", attributes: [("url.template", .Str("/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -428,6 +441,7 @@ pub fn generate_enrollment_group_verification_code_x509(req: GenerateEnrollmentG
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}/certificates/{entry}/generateVerificationCode")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.entry", .Str(req.entry.to_str()))
     let op = described(distilled.Operation { name: "IotcentralData.GenerateEnrollmentGroupVerificationCodeX509", method: "IotcentralData/GenerateEnrollmentGroupVerificationCodeX509", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id)), ("entry", distilled.to_value(req.entry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<X509VerificationCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -449,6 +463,7 @@ pub fn get_api_token(req: GetApiTokenRequest) -> GetApiTokenResponse
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetApiToken", method: "IotcentralData/GetApiToken", system: "azure-api", attributes: [("url.template", .Str("/apiTokens/{tokenId}")), ("azure.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("tokenId", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -470,6 +485,7 @@ pub fn get_device(req: GetDeviceRequest) -> Device
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDevice", method: "IotcentralData/GetDevice", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +508,7 @@ pub fn get_device_attestation(req: GetDeviceAttestationRequest) -> Attestation
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceAttestation", method: "IotcentralData/GetDeviceAttestation", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/attestation")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Attestation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -516,6 +533,7 @@ pub fn get_device_command_history(req: GetDeviceCommandHistoryRequest) -> Device
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceCommandHistory", method: "IotcentralData/GetDeviceCommandHistory", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("commandName", distilled.to_value(req.command_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommandCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -576,6 +594,7 @@ pub fn get_device_component_command_history(req: GetDeviceComponentCommandHistor
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceComponentCommandHistory", method: "IotcentralData/GetDeviceComponentCommandHistory", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components/{componentName}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.component_name", .Str(req.component_name.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("componentName", distilled.to_value(req.component_name)), ("commandName", distilled.to_value(req.command_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommandCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -634,6 +653,7 @@ pub fn get_device_component_properties(req: GetDeviceComponentPropertiesRequest)
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceComponentProperties", method: "IotcentralData/GetDeviceComponentProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components/{componentName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -659,6 +679,7 @@ pub fn get_device_component_telemetry_value(req: GetDeviceComponentTelemetryValu
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceComponentTelemetryValue", method: "IotcentralData/GetDeviceComponentTelemetryValue", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components/{componentName}/telemetry/{telemetryName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.component_name", .Str(req.component_name.clone())), ("azure.telemetry_name", .Str(req.telemetry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("componentName", distilled.to_value(req.component_name)), ("telemetryName", distilled.to_value(req.telemetry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTelemetry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -681,6 +702,7 @@ pub fn get_device_credentials(req: GetDeviceCredentialsRequest) -> DeviceCredent
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceCredentials", method: "IotcentralData/GetDeviceCredentials", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/credentials")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +724,7 @@ pub fn get_device_group(req: GetDeviceGroupRequest) -> DeviceGroup
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceGroup", method: "IotcentralData/GetDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceGroups/{deviceGroupId}")), ("azure.device_group_id", .Str(req.device_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceGroupId", distilled.to_value(req.device_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -725,6 +748,7 @@ pub fn get_device_group_devices(req: GetDeviceGroupDevicesRequest) -> DeviceGrou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceGroupDevices", method: "IotcentralData/GetDeviceGroupDevices", system: "azure-api", attributes: [("url.template", .Str("/deviceGroups/{deviceGroupId}/devices")), ("azure.device_group_id", .Str(req.device_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceGroupId", distilled.to_value(req.device_group_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroupDeviceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -785,6 +809,7 @@ pub fn get_device_module_command_history(req: GetDeviceModuleCommandHistoryReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceModuleCommandHistory", method: "IotcentralData/GetDeviceModuleCommandHistory", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("commandName", distilled.to_value(req.command_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommandCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -847,6 +872,7 @@ pub fn get_device_module_component_command_history(req: GetDeviceModuleComponent
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceModuleComponentCommandHistory", method: "IotcentralData/GetDeviceModuleComponentCommandHistory", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components/{componentName}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.component_name", .Str(req.component_name.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("componentName", distilled.to_value(req.component_name)), ("commandName", distilled.to_value(req.command_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommandCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -907,6 +933,7 @@ pub fn get_device_module_component_properties(req: GetDeviceModuleComponentPrope
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceModuleComponentProperties", method: "IotcentralData/GetDeviceModuleComponentProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components/{componentName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -934,6 +961,7 @@ pub fn get_device_module_component_telemetry_value(req: GetDeviceModuleComponent
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceModuleComponentTelemetryValue", method: "IotcentralData/GetDeviceModuleComponentTelemetryValue", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components/{componentName}/telemetry/{telemetryName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.component_name", .Str(req.component_name.clone())), ("azure.telemetry_name", .Str(req.telemetry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("componentName", distilled.to_value(req.component_name)), ("telemetryName", distilled.to_value(req.telemetry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTelemetry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -958,6 +986,7 @@ pub fn get_device_module_properties(req: GetDeviceModulePropertiesRequest) -> Ma
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceModuleProperties", method: "IotcentralData/GetDeviceModuleProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -983,6 +1012,7 @@ pub fn get_device_module_telemetry_value(req: GetDeviceModuleTelemetryValueReque
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceModuleTelemetryValue", method: "IotcentralData/GetDeviceModuleTelemetryValue", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/telemetry/{telemetryName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.telemetry_name", .Str(req.telemetry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("telemetryName", distilled.to_value(req.telemetry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTelemetry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1005,6 +1035,7 @@ pub fn get_device_properties(req: GetDevicePropertiesRequest) -> Map<str, std.js
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceProperties", method: "IotcentralData/GetDeviceProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/properties")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1029,6 +1060,7 @@ pub fn get_device_relationship(req: GetDeviceRelationshipRequest) -> DeviceRelat
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceRelationship", method: "IotcentralData/GetDeviceRelationship", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/relationships/{relationshipId}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("relationshipId", distilled.to_value(req.relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1052,6 +1084,7 @@ pub fn get_device_telemetry_value(req: GetDeviceTelemetryValueRequest) -> Device
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceTelemetryValue", method: "IotcentralData/GetDeviceTelemetryValue", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/telemetry/{telemetryName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.telemetry_name", .Str(req.telemetry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("telemetryName", distilled.to_value(req.telemetry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTelemetry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1073,6 +1106,7 @@ pub fn get_device_template(req: GetDeviceTemplateRequest) -> DeviceTemplate
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetDeviceTemplate", method: "IotcentralData/GetDeviceTemplate", system: "azure-api", attributes: [("url.template", .Str("/deviceTemplates/{deviceTemplateId}")), ("azure.device_template_id", .Str(req.device_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceTemplateId", distilled.to_value(req.device_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1094,6 +1128,7 @@ pub fn get_enrollment_group(req: GetEnrollmentGroupRequest) -> EnrollmentGroup
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetEnrollmentGroup", method: "IotcentralData/GetEnrollmentGroup", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1120,6 +1155,7 @@ pub fn get_enrollment_group_x509(req: GetEnrollmentGroupX509Request) -> SigningX
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}/certificates/{entry}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.entry", .Str(req.entry.to_str()))
     let op = described(distilled.Operation { name: "IotcentralData.GetEnrollmentGroupX509", method: "IotcentralData/GetEnrollmentGroupX509", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id)), ("entry", distilled.to_value(req.entry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SigningX509Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1140,6 +1176,7 @@ pub fn get_file_upload(req: GetFileUploadRequest) -> FileUpload
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetFileUpload", method: "IotcentralData/GetFileUpload", system: "azure-api", attributes: [("url.template", .Str("/fileUploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1161,6 +1198,7 @@ pub fn get_job(req: GetJobRequest) -> Job
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetJob", method: "IotcentralData/GetJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1184,6 +1222,7 @@ pub fn get_job_devices(req: GetJobDevicesRequest) -> JobDeviceStatusCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.GetJobDevices", method: "IotcentralData/GetJobDevices", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/devices")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("jobId", distilled.to_value(req.job_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JobDeviceStatusCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1239,6 +1278,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetOrganization", method: "IotcentralData/GetOrganization", system: "azure-api", attributes: [("url.template", .Str("/organizations/{organizationId}")), ("azure.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1260,6 +1300,7 @@ pub fn get_role(req: GetRoleRequest) -> Role
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetRole", method: "IotcentralData/GetRole", system: "azure-api", attributes: [("url.template", .Str("/roles/{roleId}")), ("azure.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1281,6 +1322,7 @@ pub fn get_scheduled_job(req: GetScheduledJobRequest) -> ScheduledJob
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetScheduledJob", method: "IotcentralData/GetScheduledJob", system: "azure-api", attributes: [("url.template", .Str("/scheduledJobs/{scheduledJobId}")), ("azure.scheduled_job_id", .Str(req.scheduled_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("scheduledJobId", distilled.to_value(req.scheduled_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1302,6 +1344,7 @@ pub fn get_user(req: GetUserRequest) -> User
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.GetUser", method: "IotcentralData/GetUser", system: "azure-api", attributes: [("url.template", .Str("/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1326,6 +1369,7 @@ pub fn jobs_rerun(req: JobsRerunRequest) -> Job
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.JobsRerun", method: "IotcentralData/JobsRerun", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/rerun/{rerunId}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.rerun_id", .Str(req.rerun_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("jobId", distilled.to_value(req.job_id)), ("rerunId", distilled.to_value(req.rerun_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1348,6 +1392,7 @@ pub fn list_api_tokens(req: ListApiTokensRequest) -> ApiTokenCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListApiTokens", method: "IotcentralData/ListApiTokens", system: "azure-api", attributes: [("url.template", .Str("/apiTokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiTokenCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1404,6 +1449,7 @@ pub fn list_device_components(req: ListDeviceComponentsRequest) -> Collection
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.ListDeviceComponents", method: "IotcentralData/ListDeviceComponents", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Collection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1425,6 +1471,7 @@ pub fn list_device_groups(req: ListDeviceGroupsRequest) -> DeviceGroupCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListDeviceGroups", method: "IotcentralData/ListDeviceGroups", system: "azure-api", attributes: [("url.template", .Str("/deviceGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroupCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1483,6 +1530,7 @@ pub fn list_device_module_components(req: ListDeviceModuleComponentsRequest) -> 
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.ListDeviceModuleComponents", method: "IotcentralData/ListDeviceModuleComponents", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Collection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1505,6 +1553,7 @@ pub fn list_device_modules(req: ListDeviceModulesRequest) -> Collection
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "IotcentralData.ListDeviceModules", method: "IotcentralData/ListDeviceModules", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Collection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1530,6 +1579,7 @@ pub fn list_device_relationships(req: ListDeviceRelationshipsRequest) -> DeviceR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListDeviceRelationships", method: "IotcentralData/ListDeviceRelationships", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/relationships")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceRelationshipCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1585,6 +1635,7 @@ pub fn list_devices(req: ListDevicesRequest) -> DeviceCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListDevices", method: "IotcentralData/ListDevices", system: "azure-api", attributes: [("url.template", .Str("/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1640,6 +1691,7 @@ pub fn list_device_templates(req: ListDeviceTemplatesRequest) -> DeviceTemplateC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListDeviceTemplates", method: "IotcentralData/ListDeviceTemplates", system: "azure-api", attributes: [("url.template", .Str("/deviceTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTemplateCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1695,6 +1747,7 @@ pub fn list_enrollment_groups(req: ListEnrollmentGroupsRequest) -> EnrollmentGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListEnrollmentGroups", method: "IotcentralData/ListEnrollmentGroups", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentGroupCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1750,6 +1803,7 @@ pub fn list_jobs(req: ListJobsRequest) -> JobCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListJobs", method: "IotcentralData/ListJobs", system: "azure-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JobCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1805,6 +1859,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> OrganizationCollecti
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListOrganizations", method: "IotcentralData/ListOrganizations", system: "azure-api", attributes: [("url.template", .Str("/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OrganizationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1860,6 +1915,7 @@ pub fn list_roles(req: ListRolesRequest) -> RoleCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListRoles", method: "IotcentralData/ListRoles", system: "azure-api", attributes: [("url.template", .Str("/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1917,6 +1973,7 @@ pub fn list_scheduled_job_jobs(req: ListScheduledJobJobsRequest) -> JobCollectio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListScheduledJobJobs", method: "IotcentralData/ListScheduledJobJobs", system: "azure-api", attributes: [("url.template", .Str("/scheduledJobs/{scheduledJobId}/jobs")), ("azure.scheduled_job_id", .Str(req.scheduled_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("scheduledJobId", distilled.to_value(req.scheduled_job_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JobCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1972,6 +2029,7 @@ pub fn list_scheduled_jobs(req: ListScheduledJobsRequest) -> ScheduledJobCollect
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListScheduledJobs", method: "IotcentralData/ListScheduledJobs", system: "azure-api", attributes: [("url.template", .Str("/scheduledJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledJobCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2027,6 +2085,7 @@ pub fn list_users(req: ListUsersRequest) -> UserCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-07-31")? }
     let op = described(distilled.Operation { name: "IotcentralData.ListUsers", method: "IotcentralData/ListUsers", system: "azure-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2082,6 +2141,7 @@ pub fn remove_api_token(req: RemoveApiTokenRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveApiToken", method: "IotcentralData/RemoveApiToken", system: "azure-api", attributes: [("url.template", .Str("/apiTokens/{tokenId}")), ("azure.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2103,6 +2163,7 @@ pub fn remove_device(req: RemoveDeviceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveDevice", method: "IotcentralData/RemoveDevice", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2125,6 +2186,7 @@ pub fn remove_device_attestation(req: RemoveDeviceAttestationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveDeviceAttestation", method: "IotcentralData/RemoveDeviceAttestation", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/attestation")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2146,6 +2208,7 @@ pub fn remove_device_group(req: RemoveDeviceGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveDeviceGroup", method: "IotcentralData/RemoveDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceGroups/{deviceGroupId}")), ("azure.device_group_id", .Str(req.device_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceGroupId", distilled.to_value(req.device_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2170,6 +2233,7 @@ pub fn remove_device_relationship(req: RemoveDeviceRelationshipRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveDeviceRelationship", method: "IotcentralData/RemoveDeviceRelationship", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/relationships/{relationshipId}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("relationshipId", distilled.to_value(req.relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2191,6 +2255,7 @@ pub fn remove_device_template(req: RemoveDeviceTemplateRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveDeviceTemplate", method: "IotcentralData/RemoveDeviceTemplate", system: "azure-api", attributes: [("url.template", .Str("/deviceTemplates/{deviceTemplateId}")), ("azure.device_template_id", .Str(req.device_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceTemplateId", distilled.to_value(req.device_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2212,6 +2277,7 @@ pub fn remove_enrollment_group(req: RemoveEnrollmentGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveEnrollmentGroup", method: "IotcentralData/RemoveEnrollmentGroup", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2238,6 +2304,7 @@ pub fn remove_enrollment_group_x509(req: RemoveEnrollmentGroupX509Request) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}/certificates/{entry}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.entry", .Str(req.entry.to_str()))
     let op = described(distilled.Operation { name: "IotcentralData.RemoveEnrollmentGroupX509", method: "IotcentralData/RemoveEnrollmentGroupX509", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id)), ("entry", distilled.to_value(req.entry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2258,6 +2325,7 @@ pub fn remove_file_upload(req: RemoveFileUploadRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveFileUpload", method: "IotcentralData/RemoveFileUpload", system: "azure-api", attributes: [("url.template", .Str("/fileUploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2279,6 +2347,7 @@ pub fn remove_organization(req: RemoveOrganizationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveOrganization", method: "IotcentralData/RemoveOrganization", system: "azure-api", attributes: [("url.template", .Str("/organizations/{organizationId}")), ("azure.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2300,6 +2369,7 @@ pub fn remove_scheduled_job(req: RemoveScheduledJobRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveScheduledJob", method: "IotcentralData/RemoveScheduledJob", system: "azure-api", attributes: [("url.template", .Str("/scheduledJobs/{scheduledJobId}")), ("azure.scheduled_job_id", .Str(req.scheduled_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("scheduledJobId", distilled.to_value(req.scheduled_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2321,6 +2391,7 @@ pub fn remove_user(req: RemoveUserRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "IotcentralData.RemoveUser", method: "IotcentralData/RemoveUser", system: "azure-api", attributes: [("url.template", .Str("/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2348,6 +2419,7 @@ pub fn replace_device_component_properties(req: ReplaceDeviceComponentProperties
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.ReplaceDeviceComponentProperties", method: "IotcentralData/ReplaceDeviceComponentProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components/{componentName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2377,6 +2449,7 @@ pub fn replace_device_module_component_properties(req: ReplaceDeviceModuleCompon
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.ReplaceDeviceModuleComponentProperties", method: "IotcentralData/ReplaceDeviceModuleComponentProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components/{componentName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2404,6 +2477,7 @@ pub fn replace_device_module_properties(req: ReplaceDeviceModulePropertiesReques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.ReplaceDeviceModuleProperties", method: "IotcentralData/ReplaceDeviceModuleProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2429,6 +2503,7 @@ pub fn replace_device_properties(req: ReplaceDevicePropertiesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.ReplaceDeviceProperties", method: "IotcentralData/ReplaceDeviceProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/properties")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2452,6 +2527,7 @@ pub fn resume_job(req: ResumeJobRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.ResumeJob", method: "IotcentralData/ResumeJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/resume")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2483,6 +2559,7 @@ pub fn run_device_command(req: RunDeviceCommandRequest) -> DeviceCommand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.RunDeviceCommand", method: "IotcentralData/RunDeviceCommand", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("commandName", distilled.to_value(req.command_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2516,6 +2593,7 @@ pub fn run_device_component_command(req: RunDeviceComponentCommandRequest) -> De
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.RunDeviceComponentCommand", method: "IotcentralData/RunDeviceComponentCommand", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components/{componentName}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.component_name", .Str(req.component_name.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("componentName", distilled.to_value(req.component_name)), ("commandName", distilled.to_value(req.command_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2549,6 +2627,7 @@ pub fn run_device_module_command(req: RunDeviceModuleCommandRequest) -> DeviceCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.RunDeviceModuleCommand", method: "IotcentralData/RunDeviceModuleCommand", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("commandName", distilled.to_value(req.command_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2584,6 +2663,7 @@ pub fn run_device_module_component_command(req: RunDeviceModuleComponentCommandR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.RunDeviceModuleComponentCommand", method: "IotcentralData/RunDeviceModuleComponentCommand", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components/{componentName}/commands/{commandName}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.component_name", .Str(req.component_name.clone())), ("azure.command_name", .Str(req.command_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("componentName", distilled.to_value(req.component_name)), ("commandName", distilled.to_value(req.command_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2607,6 +2687,7 @@ pub fn stop_job(req: StopJobRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.StopJob", method: "IotcentralData/StopJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/stop")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2629,6 +2710,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> Device
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDevice", method: "IotcentralData/UpdateDevice", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2652,6 +2734,7 @@ pub fn update_device_attestation(req: UpdateDeviceAttestationRequest) -> Attesta
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceAttestation", method: "IotcentralData/UpdateDeviceAttestation", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/attestation")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Attestation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2677,6 +2760,7 @@ pub fn update_device_component_properties(req: UpdateDeviceComponentPropertiesRe
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceComponentProperties", method: "IotcentralData/UpdateDeviceComponentProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/components/{componentName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2699,6 +2783,7 @@ pub fn update_device_group(req: UpdateDeviceGroupRequest) -> DeviceGroup
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceGroup", method: "IotcentralData/UpdateDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/deviceGroups/{deviceGroupId}")), ("azure.device_group_id", .Str(req.device_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceGroupId", distilled.to_value(req.device_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2726,6 +2811,7 @@ pub fn update_device_module_component_properties(req: UpdateDeviceModuleComponen
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceModuleComponentProperties", method: "IotcentralData/UpdateDeviceModuleComponentProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/components/{componentName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2751,6 +2837,7 @@ pub fn update_device_module_properties(req: UpdateDeviceModulePropertiesRequest)
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceModuleProperties", method: "IotcentralData/UpdateDeviceModuleProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/modules/{moduleName}/properties")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.module_name", .Str(req.module_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("moduleName", distilled.to_value(req.module_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2774,6 +2861,7 @@ pub fn update_device_properties(req: UpdateDevicePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceProperties", method: "IotcentralData/UpdateDeviceProperties", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/properties")), ("azure.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2799,6 +2887,7 @@ pub fn update_device_relationship(req: UpdateDeviceRelationshipRequest) -> Devic
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceRelationship", method: "IotcentralData/UpdateDeviceRelationship", system: "azure-api", attributes: [("url.template", .Str("/devices/{deviceId}/relationships/{relationshipId}")), ("azure.device_id", .Str(req.device_id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceId", distilled.to_value(req.device_id)), ("relationshipId", distilled.to_value(req.relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2821,6 +2910,7 @@ pub fn update_device_template(req: UpdateDeviceTemplateRequest) -> DeviceTemplat
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateDeviceTemplate", method: "IotcentralData/UpdateDeviceTemplate", system: "azure-api", attributes: [("url.template", .Str("/deviceTemplates/{deviceTemplateId}")), ("azure.device_template_id", .Str(req.device_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("deviceTemplateId", distilled.to_value(req.device_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2843,6 +2933,7 @@ pub fn update_enrollment_group(req: UpdateEnrollmentGroupRequest) -> EnrollmentG
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateEnrollmentGroup", method: "IotcentralData/UpdateEnrollmentGroup", system: "azure-api", attributes: [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnrollmentGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2864,6 +2955,7 @@ pub fn update_file_upload(req: UpdateFileUploadRequest) -> FileUpload
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateFileUpload", method: "IotcentralData/UpdateFileUpload", system: "azure-api", attributes: [("url.template", .Str("/fileUploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2886,6 +2978,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateOrganization", method: "IotcentralData/UpdateOrganization", system: "azure-api", attributes: [("url.template", .Str("/organizations/{organizationId}")), ("azure.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2908,6 +3001,7 @@ pub fn update_scheduled_job(req: UpdateScheduledJobRequest) -> ScheduledJob
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateScheduledJob", method: "IotcentralData/UpdateScheduledJob", system: "azure-api", attributes: [("url.template", .Str("/scheduledJobs/{scheduledJobId}")), ("azure.scheduled_job_id", .Str(req.scheduled_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("scheduledJobId", distilled.to_value(req.scheduled_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2930,6 +3024,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "IotcentralData.UpdateUser", method: "IotcentralData/UpdateUser", system: "azure-api", attributes: [("url.template", .Str("/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2964,6 +3059,7 @@ pub fn verify_enrollment_group_x509(req: VerifyEnrollmentGroupX509Request) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/enrollmentGroups/{enrollmentGroupId}/certificates/{entry}/verify")), ("azure.enrollment_group_id", .Str(req.enrollment_group_id.clone()))]
     distilled.set_fact(mut facts, "azure.entry", .Str(req.entry.to_str()))
     let op = described(distilled.Operation { name: "IotcentralData.VerifyEnrollmentGroupX509", method: "IotcentralData/VerifyEnrollmentGroupX509", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("baseDomain", distilled.told(req.base_domain)), ("subdomain", distilled.to_value(req.subdomain)), ("enrollmentGroupId", distilled.to_value(req.enrollment_group_id)), ("entry", distilled.to_value(req.entry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

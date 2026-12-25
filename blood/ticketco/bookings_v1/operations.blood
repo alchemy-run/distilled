@@ -25,6 +25,7 @@ pub fn get_booking(req: GetBookingRequest) -> Booking
     distilled.push_label(mut target, "reservation_uuid", req.reservation_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetBooking", method: "BookingsV1/GetBooking", system: "ticketco-api", attributes: [("url.template", .Str("/bookings/v1/{account_id}/{reservation_uuid}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_uuid", .Str(req.reservation_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_uuid", distilled.to_value(req.reservation_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_booking_match(f) }, { res, mode => distilled.json_body<Booking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn refund_booking(req: RefundBookingRequest) -> Booking
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.RefundBooking", method: "BookingsV1/RefundBooking", system: "ticketco-api", attributes: [("url.template", .Str("/bookings/v1/{account_id}/{reservation_uuid}/refund")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.reservation_uuid", .Str(req.reservation_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("reservation_uuid", distilled.to_value(req.reservation_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refund_booking_match(f) }, { res, mode => distilled.json_body<Booking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

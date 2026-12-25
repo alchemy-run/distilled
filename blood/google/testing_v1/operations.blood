@@ -36,6 +36,7 @@ pub fn cancel_projects_device_sessions(req: CancelProjectsDeviceSessionsRequest)
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Testing.CancelProjectsDeviceSessions", method: "testing/CancelProjectsDeviceSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_device_sessions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn cancel_projects_test_matrices(req: CancelProjectsTestMatricesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Testing.CancelProjectsTestMatrices", method: "testing/CancelProjectsTestMatrices", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/projects/{projectId}/testMatrices/{testMatrixId}:cancel")), ("gcp.test_matrix_id", .Str(req.test_matrix_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("testMatrixId", distilled.to_value(req.test_matrix_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_test_matrices_match(f) }, { res, mode => distilled.json_body<CancelTestMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn create_projects_device_sessions(req: CreateProjectsDeviceSessionsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Testing.CreateProjectsDeviceSessions", method: "testing/CreateProjectsDeviceSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/{+parent}/deviceSessions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_device_sessions_match(f) }, { res, mode => distilled.json_body<DeviceSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn create_projects_test_matrices(req: CreateProjectsTestMatricesRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Testing.CreateProjectsTestMatrices", method: "testing/CreateProjectsTestMatrices", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/projects/{projectId}/testMatrices")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_test_matrices_match(f) }, { res, mode => distilled.json_body<TestMatrix>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn get_apk_details_application_detail_service(req: GetApkDetailsApplicationD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Testing.GetApkDetailsApplicationDetailService", method: "testing/GetApkDetailsApplicationDetailService", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/applicationDetailService/getApkDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bundleLocation.gcsPath", distilled.told(req.bundle_location_gcs_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apk_details_application_detail_service_match(f) }, { res, mode => distilled.json_body<GetApkDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn get_projects_device_sessions(req: GetProjectsDeviceSessionsRequest) -> De
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Testing.GetProjectsDeviceSessions", method: "testing/GetProjectsDeviceSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_device_sessions_match(f) }, { res, mode => distilled.json_body<DeviceSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +296,7 @@ pub fn get_projects_test_matrices(req: GetProjectsTestMatricesRequest) -> TestMa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Testing.GetProjectsTestMatrices", method: "testing/GetProjectsTestMatrices", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/projects/{projectId}/testMatrices/{testMatrixId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.test_matrix_id", .Str(req.test_matrix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("testMatrixId", distilled.to_value(req.test_matrix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_test_matrices_match(f) }, { res, mode => distilled.json_body<TestMatrix>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +335,7 @@ pub fn get_test_environment_catalog(req: GetTestEnvironmentCatalogRequest) -> Te
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/testEnvironmentCatalog/{environmentType}"))]
     distilled.set_fact(mut facts, "gcp.environment_type", .Str(req.environment_type.to_str()))
     let op = described(distilled.Operation { name: "Testing.GetTestEnvironmentCatalog", method: "testing/GetTestEnvironmentCatalog", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.told(req.project_id)), ("includeViewableModels", distilled.told(req.include_viewable_models)), ("environmentType", distilled.to_value(req.environment_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_environment_catalog_match(f) }, { res, mode => distilled.json_body<TestEnvironmentCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +374,7 @@ pub fn list_projects_device_sessions(req: ListProjectsDeviceSessionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Testing.ListProjectsDeviceSessions", method: "testing/ListProjectsDeviceSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/{+parent}/deviceSessions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_device_sessions_match(f) }, { res, mode => distilled.json_body<ListDeviceSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +439,7 @@ pub fn patch_projects_device_sessions(req: PatchProjectsDeviceSessionsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Testing.PatchProjectsDeviceSessions", method: "testing/PatchProjectsDeviceSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("testing")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_device_sessions_match(f) }, { res, mode => distilled.json_body<DeviceSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

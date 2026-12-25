@@ -23,6 +23,7 @@ pub fn delete_federated_identity_credentials(req: DeleteFederatedIdentityCredent
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Msi.DeleteFederatedIdentityCredentials", method: "Msi/DeleteFederatedIdentityCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}/federatedIdentityCredentials/{federatedIdentityCredentialResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.federated_identity_credential_resource_name", .Str(req.federated_identity_credential_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("federatedIdentityCredentialResourceName", distilled.to_value(req.federated_identity_credential_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_user_assigned_identity(req: DeleteUserAssignedIdentityRequest) -> 
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Msi.DeleteUserAssignedIdentity", method: "Msi/DeleteUserAssignedIdentity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn federated_identity_credentials_create_or_update(req: FederatedIdentityCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Msi.FederatedIdentityCredentialsCreateOrUpdate", method: "Msi/FederatedIdentityCredentialsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}/federatedIdentityCredentials/{federatedIdentityCredentialResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.federated_identity_credential_resource_name", .Str(req.federated_identity_credential_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("federatedIdentityCredentialResourceName", distilled.to_value(req.federated_identity_credential_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FederatedIdentityCredentialsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn get_federated_identity_credentials(req: GetFederatedIdentityCredentialsRe
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Msi.GetFederatedIdentityCredentials", method: "Msi/GetFederatedIdentityCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}/federatedIdentityCredentials/{federatedIdentityCredentialResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.federated_identity_credential_resource_name", .Str(req.federated_identity_credential_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("federatedIdentityCredentialResourceName", distilled.to_value(req.federated_identity_credential_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFederatedIdentityCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn get_system_assigned_identity_by_scope(req: GetSystemAssignedIdentityBySco
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Msi.GetSystemAssignedIdentityByScope", method: "Msi/GetSystemAssignedIdentityByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedIdentity/identities/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSystemAssignedIdentityByScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn get_user_assigned_identity(req: GetUserAssignedIdentityRequest) -> GetUse
     distilled.push_query(mut target, "api-version", "2024-11-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Msi.GetUserAssignedIdentity", method: "Msi/GetUserAssignedIdentity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUserAssignedIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn list_federated_identity_credentials(req: ListFederatedIdentityCredentials
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "Msi.ListFederatedIdentityCredentials", method: "Msi/ListFederatedIdentityCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}/federatedIdentityCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("$$top", distilled.told(req.top)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FederatedIdentityCredentialsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "Msi.ListOperations", method: "Msi/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ManagedIdentity/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +270,7 @@ pub fn list_user_assigned_identity_by_resource_group(req: ListUserAssignedIdenti
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "Msi.ListUserAssignedIdentityByResourceGroup", method: "Msi/ListUserAssignedIdentityByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserAssignedIdentitiesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -314,6 +323,7 @@ pub fn list_user_assigned_identity_by_subscription(req: ListUserAssignedIdentity
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-30")? }
     let op = described(distilled.Operation { name: "Msi.ListUserAssignedIdentityBySubscription", method: "Msi/ListUserAssignedIdentityBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ManagedIdentity/userAssignedIdentities")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserAssignedIdentitiesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -376,6 +386,7 @@ pub fn update_user_assigned_identity(req: UpdateUserAssignedIdentityRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Msi.UpdateUserAssignedIdentity", method: "Msi/UpdateUserAssignedIdentity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateUserAssignedIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -404,6 +415,7 @@ pub fn user_assigned_identities_create_or_update(req: UserAssignedIdentitiesCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Msi.UserAssignedIdentitiesCreateOrUpdate", method: "Msi/UserAssignedIdentitiesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedIdentity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserAssignedIdentitiesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -24,6 +24,7 @@ pub fn create_message(req: CreateMessageRequest) -> CreateMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateMessage", method: "MessageService/CreateMessage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn get_message(req: GetMessageRequest) -> GetMessageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetMessage", method: "MessageService/GetMessage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/messages/{messageId}")), ("yandex_cloud.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threadId", distilled.told(req.thread_id)), ("messageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

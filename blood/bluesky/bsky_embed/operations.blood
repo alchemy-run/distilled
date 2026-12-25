@@ -33,6 +33,7 @@ pub fn get_embed_external_view(req: GetEmbedExternalViewRequest) -> GetEmbedExte
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetEmbedExternalView", method: "BskyEmbed/GetEmbedExternalView", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.embed.getEmbedExternalView"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("canonicalUri", distilled.told(req.canonical_uri)), ("uris", distilled.told(req.uris)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetEmbedExternalViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

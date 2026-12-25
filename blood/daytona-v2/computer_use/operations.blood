@@ -33,6 +33,7 @@ pub fn a11y_find(req: A11yFindRequest) -> ComputerUseA11yFindResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.A11yFind", method: "ComputerUse/A11yFind", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/a11y/find"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => a11y_find_match(f) }, { res, mode => distilled.json_body<ComputerUseA11yFindResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn a11y_node_focus(req: A11yNodeFocusRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.A11yNodeFocus", method: "ComputerUse/A11yNodeFocus", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/a11y/node/focus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => a11y_node_focus_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn a11y_node_value(req: A11yNodeValueRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.A11yNodeValue", method: "ComputerUse/A11yNodeValue", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/a11y/node/value"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => a11y_node_value_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +133,7 @@ pub fn a11y_tree(req: A11yTreeRequest) -> ComputerUseA11yTreeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.A11yTree", method: "ComputerUse/A11yTree", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/a11y/tree"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.told(req.r#scope)), ("pid", distilled.told(req.pid)), ("maxDepth", distilled.told(req.max_depth))], [], [], []) }
     match move distilled.execute(op, to, call, { f => a11y_tree_match(f) }, { res, mode => distilled.json_body<ComputerUseA11yTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn delete_recording(req: DeleteRecordingRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteRecording", method: "ComputerUse/DeleteRecording", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/recordings/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recording_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +184,7 @@ pub fn desktop_process_errors(req: DesktopProcessErrorsRequest) -> ComputerUsePr
     target.push("/errors")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DesktopProcessErrors", method: "ComputerUse/DesktopProcessErrors", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/process/{name}/errors")), ("daytona_v2.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => desktop_process_errors_match(f) }, { res, mode => distilled.json_body<ComputerUseProcessErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn desktop_process_logs(req: DesktopProcessLogsRequest) -> ComputerUseProces
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DesktopProcessLogs", method: "ComputerUse/DesktopProcessLogs", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/process/{name}/logs")), ("daytona_v2.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => desktop_process_logs_match(f) }, { res, mode => distilled.json_body<ComputerUseProcessLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +232,7 @@ pub fn desktop_process_status(req: DesktopProcessStatusRequest) -> Map<str, Comp
     let target: str = "/computeruse/process-status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DesktopProcessStatus", method: "ComputerUse/DesktopProcessStatus", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/process-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => desktop_process_status_match(f) }, { res, mode => distilled.json_body<Map<str, ComputerUseProcessStatus>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +257,7 @@ pub fn desktop_process_status_by_name(req: DesktopProcessStatusByNameRequest) ->
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DesktopProcessStatusByName", method: "ComputerUse/DesktopProcessStatusByName", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/process/{name}/status")), ("daytona_v2.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => desktop_process_status_by_name_match(f) }, { res, mode => distilled.json_body<ComputerUseProcessRunningStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +281,7 @@ pub fn display_info(req: DisplayInfoRequest) -> ComputerUseDisplayInfoResponse
     let target: str = "/computeruse/display/info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DisplayInfo", method: "ComputerUse/DisplayInfo", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/display/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => display_info_match(f) }, { res, mode => distilled.json_body<ComputerUseDisplayInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +306,7 @@ pub fn display_windows(req: DisplayWindowsRequest) -> ComputerUseDisplayWindowsR
     let target: str = "/computeruse/display/windows"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DisplayWindows", method: "ComputerUse/DisplayWindows", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/display/windows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => display_windows_match(f) }, { res, mode => distilled.json_body<ComputerUseDisplayWindowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +333,7 @@ pub fn download_recording(req: DownloadRecordingRequest, f: ([u8]) -> () fails E
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "DaytonaV2.DownloadRecording", method: "ComputerUse/DownloadRecording", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/recordings/{id}/download")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_recording_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -346,6 +358,7 @@ pub fn get_computer_use_status(req: GetComputerUseStatusRequest) -> ComputerUseS
     let target: str = "/computeruse/status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetComputerUseStatus", method: "ComputerUse/GetComputerUseStatus", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_computer_use_status_match(f) }, { res, mode => distilled.json_body<ComputerUseStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +382,7 @@ pub fn get_recording(req: GetRecordingRequest) -> ComputerUseRecording
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetRecording", method: "ComputerUse/GetRecording", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/recordings/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recording_match(f) }, { res, mode => distilled.json_body<ComputerUseRecording>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +414,7 @@ pub fn invoke_a11y_node(req: InvokeA11yNodeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.InvokeA11yNode", method: "ComputerUse/InvokeA11yNode", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/a11y/node/invoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_a11y_node_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +449,7 @@ pub fn keyboard_down(req: KeyboardDownRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.KeyboardDown", method: "ComputerUse/KeyboardDown", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/keyboard/down"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyboard_down_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +481,7 @@ pub fn keyboard_hotkey(req: KeyboardHotkeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.KeyboardHotkey", method: "ComputerUse/KeyboardHotkey", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/keyboard/hotkey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyboard_hotkey_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +513,7 @@ pub fn keyboard_key(req: KeyboardKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.KeyboardKey", method: "ComputerUse/KeyboardKey", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/keyboard/key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyboard_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +545,7 @@ pub fn keyboard_type(req: KeyboardTypeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.KeyboardType", method: "ComputerUse/KeyboardType", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/keyboard/type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyboard_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +578,7 @@ pub fn keyboard_up(req: KeyboardUpRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.KeyboardUp", method: "ComputerUse/KeyboardUp", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/keyboard/up"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keyboard_up_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +603,7 @@ pub fn list_recordings(req: ListRecordingsRequest) -> ComputerUseRecordingsRespo
     let target: str = "/computeruse/recordings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRecordings", method: "ComputerUse/ListRecordings", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/recordings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recordings_match(f) }, { res, mode => distilled.json_body<ComputerUseRecordingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +640,7 @@ pub fn mouse_click(req: MouseClickRequest) -> ComputerUsePoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.MouseClick", method: "ComputerUse/MouseClick", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/click"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mouse_click_match(f) }, { res, mode => distilled.json_body<ComputerUsePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +675,7 @@ pub fn mouse_down(req: MouseDownRequest) -> ComputerUsePoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.MouseDown", method: "ComputerUse/MouseDown", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/down"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mouse_down_match(f) }, { res, mode => distilled.json_body<ComputerUsePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +713,7 @@ pub fn mouse_drag(req: MouseDragRequest) -> ComputerUsePoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.MouseDrag", method: "ComputerUse/MouseDrag", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/drag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mouse_drag_match(f) }, { res, mode => distilled.json_body<ComputerUsePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +738,7 @@ pub fn mouse_position(req: MousePositionRequest) -> ComputerUsePoint
     let target: str = "/computeruse/mouse/position"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.MousePosition", method: "ComputerUse/MousePosition", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/position"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mouse_position_match(f) }, { res, mode => distilled.json_body<ComputerUsePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +775,7 @@ pub fn mouse_scroll(req: MouseScrollRequest) -> ComputerUseScrollResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.MouseScroll", method: "ComputerUse/MouseScroll", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/scroll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mouse_scroll_match(f) }, { res, mode => distilled.json_body<ComputerUseScrollResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +809,7 @@ pub fn mouse_up(req: MouseUpRequest) -> ComputerUsePoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.MouseUp", method: "ComputerUse/MouseUp", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/up"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mouse_up_match(f) }, { res, mode => distilled.json_body<ComputerUsePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +841,7 @@ pub fn move_mouse(req: MoveMouseRequest) -> ComputerUsePoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.MoveMouse", method: "ComputerUse/MoveMouse", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/mouse/move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_mouse_match(f) }, { res, mode => distilled.json_body<ComputerUsePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +876,7 @@ pub fn restart_computer_use(req: RestartComputerUseRequest) -> ComputerUseRestar
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.RestartComputerUse", method: "ComputerUse/RestartComputerUse", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/restart"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_computer_use_match(f) }, { res, mode => distilled.json_body<ComputerUseRestartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +903,7 @@ pub fn restart_desktop_process(req: RestartDesktopProcessRequest) -> ComputerUse
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.RestartDesktopProcess", method: "ComputerUse/RestartDesktopProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/process/{name}/restart")), ("daytona_v2.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_desktop_process_match(f) }, { res, mode => distilled.json_body<ComputerUseProcessRestartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +955,7 @@ pub fn screenshot(req: ScreenshotRequest) -> ComputerUseScreenshotResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.Screenshot", method: "ComputerUse/Screenshot", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/screenshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("show_cursor", distilled.told(req.show_cursor)), ("showCursor", distilled.told(req.show_cursor2)), ("format", distilled.told(req.format)), ("quality", distilled.told(req.quality)), ("scale", distilled.told(req.scale)), ("x", distilled.told(req.x)), ("y", distilled.told(req.y)), ("width", distilled.told(req.width)), ("height", distilled.told(req.height))], [], [], []) }
     match move distilled.execute(op, to, call, { f => screenshot_match(f) }, { res, mode => distilled.json_body<ComputerUseScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +1008,7 @@ pub fn screenshot_compressed(req: ScreenshotCompressedRequest) -> ComputerUseScr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ScreenshotCompressed", method: "ComputerUse/ScreenshotCompressed", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/screenshot/compressed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("show_cursor", distilled.told(req.show_cursor)), ("showCursor", distilled.told(req.show_cursor2)), ("format", distilled.told(req.format)), ("quality", distilled.told(req.quality)), ("scale", distilled.told(req.scale)), ("x", distilled.told(req.x)), ("y", distilled.told(req.y)), ("width", distilled.told(req.width)), ("height", distilled.told(req.height))], [], [], []) }
     match move distilled.execute(op, to, call, { f => screenshot_compressed_match(f) }, { res, mode => distilled.json_body<ComputerUseScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1061,7 @@ pub fn screenshot_region(req: ScreenshotRegionRequest) -> ComputerUseScreenshotR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ScreenshotRegion", method: "ComputerUse/ScreenshotRegion", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/screenshot/region"))] })
+    if distilled.Telemetry.verbose() { op.tell([("show_cursor", distilled.told(req.show_cursor)), ("showCursor", distilled.told(req.show_cursor2)), ("format", distilled.told(req.format)), ("quality", distilled.told(req.quality)), ("scale", distilled.told(req.scale)), ("x", distilled.told(req.x)), ("y", distilled.told(req.y)), ("width", distilled.told(req.width)), ("height", distilled.told(req.height))], [], [], []) }
     match move distilled.execute(op, to, call, { f => screenshot_region_match(f) }, { res, mode => distilled.json_body<ComputerUseScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1081,6 +1114,7 @@ pub fn screenshot_region_compressed(req: ScreenshotRegionCompressedRequest) -> C
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ScreenshotRegionCompressed", method: "ComputerUse/ScreenshotRegionCompressed", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/screenshot/region/compressed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("show_cursor", distilled.told(req.show_cursor)), ("showCursor", distilled.told(req.show_cursor2)), ("format", distilled.told(req.format)), ("quality", distilled.told(req.quality)), ("scale", distilled.told(req.scale)), ("x", distilled.told(req.x)), ("y", distilled.told(req.y)), ("width", distilled.told(req.width)), ("height", distilled.told(req.height))], [], [], []) }
     match move distilled.execute(op, to, call, { f => screenshot_region_compressed_match(f) }, { res, mode => distilled.json_body<ComputerUseScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1150,7 @@ pub fn start_computer_use(req: StartComputerUseRequest) -> ComputerUseLifecycleR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.StartComputerUse", method: "ComputerUse/StartComputerUse", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_computer_use_match(f) }, { res, mode => distilled.json_body<ComputerUseLifecycleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1182,7 @@ pub fn start_recording(req: StartRecordingRequest) -> ComputerUseRecording
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.StartRecording", method: "ComputerUse/StartRecording", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/recordings/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_recording_match(f) }, { res, mode => distilled.json_body<ComputerUseRecording>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1206,7 @@ pub fn stop_computer_use(req: StopComputerUseRequest) -> ComputerUseLifecycleRes
     let target: str = "/computeruse/stop"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.StopComputerUse", method: "ComputerUse/StopComputerUse", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_computer_use_match(f) }, { res, mode => distilled.json_body<ComputerUseLifecycleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1198,6 +1235,7 @@ pub fn stop_recording(req: StopRecordingRequest) -> ComputerUseRecording
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.StopRecording", method: "ComputerUse/StopRecording", system: "daytona-v2-api", attributes: [("url.template", .Str("/computeruse/recordings/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_recording_match(f) }, { res, mode => distilled.json_body<ComputerUseRecording>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

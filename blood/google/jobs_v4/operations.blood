@@ -34,6 +34,7 @@ pub fn batch_create_projects_tenants_jobs(req: BatchCreateProjectsTenantsJobsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.BatchCreateProjectsTenantsJobs", method: "jobs/BatchCreateProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs:batchCreate")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn batch_delete_projects_tenants_jobs(req: BatchDeleteProjectsTenantsJobsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.BatchDeleteProjectsTenantsJobs", method: "jobs/BatchDeleteProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn batch_update_projects_tenants_jobs(req: BatchUpdateProjectsTenantsJobsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.BatchUpdateProjectsTenantsJobs", method: "jobs/BatchUpdateProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn complete_query_projects_tenants(req: CompleteQueryProjectsTenantsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.CompleteQueryProjectsTenants", method: "jobs/CompleteQueryProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+tenant}:completeQuery")), ("gcp.tenant", .Str(req.tenant.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query)), ("scope", distilled.told(req.r#scope)), ("company", distilled.told(req.company)), ("languageCodes", distilled.told(req.language_codes)), ("type", distilled.told(req.r#type)), ("tenant", distilled.to_value(req.tenant))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_query_projects_tenants_match(f) }, { res, mode => distilled.json_body<CompleteQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn create_projects_tenants(req: CreateProjectsTenantsRequest) -> Tenant
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.CreateProjectsTenants", method: "jobs/CreateProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/tenants")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_tenants_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn create_projects_tenants_client_events(req: CreateProjectsTenantsClientEve
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.CreateProjectsTenantsClientEvents", method: "jobs/CreateProjectsTenantsClientEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/clientEvents")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_tenants_client_events_match(f) }, { res, mode => distilled.json_body<ClientEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +307,7 @@ pub fn create_projects_tenants_companies(req: CreateProjectsTenantsCompaniesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.CreateProjectsTenantsCompanies", method: "jobs/CreateProjectsTenantsCompanies", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/companies")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_tenants_companies_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +379,7 @@ pub fn create_projects_tenants_jobs(req: CreateProjectsTenantsJobsRequest) -> Jo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.CreateProjectsTenantsJobs", method: "jobs/CreateProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +413,7 @@ pub fn delete_projects_tenants(req: DeleteProjectsTenantsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jobs.DeleteProjectsTenants", method: "jobs/DeleteProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_tenants_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +446,7 @@ pub fn delete_projects_tenants_companies(req: DeleteProjectsTenantsCompaniesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jobs.DeleteProjectsTenantsCompanies", method: "jobs/DeleteProjectsTenantsCompanies", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_tenants_companies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +480,7 @@ pub fn delete_projects_tenants_jobs(req: DeleteProjectsTenantsJobsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jobs.DeleteProjectsTenantsJobs", method: "jobs/DeleteProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_tenants_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +512,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.GetProjectsOperations", method: "jobs/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +542,7 @@ pub fn get_projects_tenants(req: GetProjectsTenantsRequest) -> Tenant
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.GetProjectsTenants", method: "jobs/GetProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_tenants_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +573,7 @@ pub fn get_projects_tenants_companies(req: GetProjectsTenantsCompaniesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.GetProjectsTenantsCompanies", method: "jobs/GetProjectsTenantsCompanies", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_tenants_companies_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +604,7 @@ pub fn get_projects_tenants_jobs(req: GetProjectsTenantsJobsRequest) -> Job
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.GetProjectsTenantsJobs", method: "jobs/GetProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +642,7 @@ pub fn list_projects_tenants(req: ListProjectsTenantsRequest) -> ListTenantsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.ListProjectsTenants", method: "jobs/ListProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/tenants")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_tenants_match(f) }, { res, mode => distilled.json_body<ListTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +699,7 @@ pub fn list_projects_tenants_companies(req: ListProjectsTenantsCompaniesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.ListProjectsTenantsCompanies", method: "jobs/ListProjectsTenantsCompanies", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/companies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("requireOpenJobs", distilled.told(req.require_open_jobs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_tenants_companies_match(f) }, { res, mode => distilled.json_body<ListCompaniesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +759,7 @@ pub fn list_projects_tenants_jobs(req: ListProjectsTenantsJobsRequest) -> ListJo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jobs.ListProjectsTenantsJobs", method: "jobs/ListProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("jobView", distilled.told(req.job_view)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +817,7 @@ pub fn patch_projects_tenants(req: PatchProjectsTenantsRequest) -> Tenant
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.PatchProjectsTenants", method: "jobs/PatchProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_tenants_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +872,7 @@ pub fn patch_projects_tenants_companies(req: PatchProjectsTenantsCompaniesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.PatchProjectsTenantsCompanies", method: "jobs/PatchProjectsTenantsCompanies", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_tenants_companies_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +945,7 @@ pub fn patch_projects_tenants_jobs(req: PatchProjectsTenantsJobsRequest) -> Job
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.PatchProjectsTenantsJobs", method: "jobs/PatchProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1004,7 @@ pub fn search_for_alert_projects_tenants_jobs(req: SearchForAlertProjectsTenants
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.SearchForAlertProjectsTenantsJobs", method: "jobs/SearchForAlertProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs:searchForAlert")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_alert_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<SearchJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1060,7 @@ pub fn search_projects_tenants_jobs(req: SearchProjectsTenantsJobsRequest) -> Se
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jobs.SearchProjectsTenantsJobs", method: "jobs/SearchProjectsTenantsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("jobs")), ("url.template", .Str("v4/{+parent}/jobs:search")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_tenants_jobs_match(f) }, { res, mode => distilled.json_body<SearchJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

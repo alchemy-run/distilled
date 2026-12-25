@@ -59,6 +59,7 @@ pub fn search_get_geocode_autocomplete(req: SearchGetGeocodeAutocompleteRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsSearch.SearchGetGeocodeAutocomplete", method: "MapsSearch/SearchGetGeocodeAutocomplete", system: "azure-api", attributes: [("url.template", .Str("/geocode:autocomplete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("query", distilled.to_value(req.query)), ("coordinates", distilled.told(req.coordinates)), ("bbox", distilled.told(req.bbox)), ("top", distilled.told(req.top)), ("resultTypeGroups", distilled.told(req.result_type_groups)), ("resultTypes", distilled.told(req.result_types)), ("view", distilled.told(req.r#view)), ("countryRegion", distilled.told(req.country_region)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutocompleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +134,7 @@ pub fn search_get_geocoding(req: SearchGetGeocodingRequest) -> GeocodingResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsSearch.SearchGetGeocoding", method: "MapsSearch/SearchGetGeocoding", system: "azure-api", attributes: [("url.template", .Str("/geocode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("top", distilled.told(req.top)), ("query", distilled.told(req.query)), ("addressLine", distilled.told(req.address_line)), ("countryRegion", distilled.told(req.country_region)), ("bbox", distilled.told(req.bbox)), ("view", distilled.told(req.r#view)), ("coordinates", distilled.told(req.coordinates)), ("adminDistrict", distilled.told(req.admin_district)), ("adminDistrict2", distilled.told(req.admin_district2)), ("adminDistrict3", distilled.told(req.admin_district3)), ("locality", distilled.told(req.locality)), ("postalCode", distilled.told(req.postal_code)), ("Accept-Language", distilled.told(req.accept_language)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GeocodingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -187,6 +189,7 @@ pub fn search_get_geocoding_batch(req: SearchGetGeocodingBatchRequest) -> Geocod
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsSearch.SearchGetGeocodingBatch", method: "MapsSearch/SearchGetGeocodingBatch", system: "azure-api", attributes: [("url.template", .Str("/geocode:batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GeocodingBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +228,7 @@ pub fn search_get_polygon(req: SearchGetPolygonRequest) -> Boundary
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsSearch.SearchGetPolygon", method: "MapsSearch/SearchGetPolygon", system: "azure-api", attributes: [("url.template", .Str("/search/polygon"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("coordinates", distilled.to_value(req.coordinates)), ("view", distilled.told(req.r#view)), ("resultType", distilled.told(req.result_type)), ("resolution", distilled.told(req.resolution)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Boundary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +269,7 @@ pub fn search_get_reverse_geocoding(req: SearchGetReverseGeocodingRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MapsSearch.SearchGetReverseGeocoding", method: "MapsSearch/SearchGetReverseGeocoding", system: "azure-api", attributes: [("url.template", .Str("/reverseGeocode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("coordinates", distilled.to_value(req.coordinates)), ("resultTypes", distilled.told(req.result_types)), ("view", distilled.told(req.r#view)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GeocodingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -320,6 +325,7 @@ pub fn search_get_reverse_geocoding_batch(req: SearchGetReverseGeocodingBatchReq
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MapsSearch.SearchGetReverseGeocodingBatch", method: "MapsSearch/SearchGetReverseGeocodingBatch", system: "azure-api", attributes: [("url.template", .Str("/reverseGeocode:batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GeocodingBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

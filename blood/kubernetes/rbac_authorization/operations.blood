@@ -43,6 +43,7 @@ pub fn create_rbac_authorization_v1_cluster_role(req: CreateRbacAuthorizationV1C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/CreateRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rbac_authorization_v1_cluster_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_rbac_authorization_v1_cluster_role_binding(req: CreateRbacAuthoriz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/CreateRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rbac_authorization_v1_cluster_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_rbac_authorization_v1_namespaced_role(req: CreateRbacAuthorization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/CreateRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rbac_authorization_v1_namespaced_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn create_rbac_authorization_v1_namespaced_role_binding(req: CreateRbacAutho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/CreateRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rbac_authorization_v1_namespaced_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +239,7 @@ pub fn delete_rbac_authorization_v1_cluster_role(req: DeleteRbacAuthorizationV1C
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/DeleteRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rbac_authorization_v1_cluster_role_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +291,7 @@ pub fn delete_rbac_authorization_v1_cluster_role_binding(req: DeleteRbacAuthoriz
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/DeleteRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rbac_authorization_v1_cluster_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +363,7 @@ pub fn delete_rbac_authorization_v1_collection_cluster_role(req: DeleteRbacAutho
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1CollectionClusterRole", method: "RbacAuthorization/DeleteRbacAuthorizationV1CollectionClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -424,6 +431,7 @@ pub fn delete_rbac_authorization_v1_collection_cluster_role_binding(req: DeleteR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1CollectionClusterRoleBinding", method: "RbacAuthorization/DeleteRbacAuthorizationV1CollectionClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -493,6 +501,7 @@ pub fn delete_rbac_authorization_v1_collection_namespaced_role(req: DeleteRbacAu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1CollectionNamespacedRole", method: "RbacAuthorization/DeleteRbacAuthorizationV1CollectionNamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -562,6 +571,7 @@ pub fn delete_rbac_authorization_v1_collection_namespaced_role_binding(req: Dele
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1CollectionNamespacedRoleBinding", method: "RbacAuthorization/DeleteRbacAuthorizationV1CollectionNamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -611,6 +621,7 @@ pub fn delete_rbac_authorization_v1_namespaced_role(req: DeleteRbacAuthorization
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/DeleteRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rbac_authorization_v1_namespaced_role_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +675,7 @@ pub fn delete_rbac_authorization_v1_namespaced_role_binding(req: DeleteRbacAutho
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/DeleteRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rbac_authorization_v1_namespaced_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +694,7 @@ pub fn get_rbac_authorization_api_group(req: GetRbacAuthorizationAPIGroupRequest
     let target: str = "/apis/rbac.authorization.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetRbacAuthorizationAPIGroup", method: "RbacAuthorization/GetRbacAuthorizationAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -696,6 +709,7 @@ pub fn get_rbac_authorization_v1_api_resources(req: GetRbacAuthorizationV1APIRes
     let target: str = "/apis/rbac.authorization.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetRbacAuthorizationV1APIResources", method: "RbacAuthorization/GetRbacAuthorizationV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -746,6 +760,7 @@ pub fn list_rbac_authorization_v1_cluster_role(req: ListRbacAuthorizationV1Clust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/ListRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -796,6 +811,7 @@ pub fn list_rbac_authorization_v1_cluster_role_binding(req: ListRbacAuthorizatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/ListRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRoleBindingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -848,6 +864,7 @@ pub fn list_rbac_authorization_v1_namespaced_role(req: ListRbacAuthorizationV1Na
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/ListRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -900,6 +917,7 @@ pub fn list_rbac_authorization_v1_namespaced_role_binding(req: ListRbacAuthoriza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/ListRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleBindingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -950,6 +968,7 @@ pub fn list_rbac_authorization_v1_role_binding_for_all_namespaces(req: ListRbacA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListRbacAuthorizationV1RoleBindingForAllNamespaces", method: "RbacAuthorization/ListRbacAuthorizationV1RoleBindingForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/rolebindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleBindingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1000,6 +1019,7 @@ pub fn list_rbac_authorization_v1_role_for_all_namespaces(req: ListRbacAuthoriza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListRbacAuthorizationV1RoleForAllNamespaces", method: "RbacAuthorization/ListRbacAuthorizationV1RoleForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1052,6 +1072,7 @@ pub fn patch_rbac_authorization_v1_cluster_role(req: PatchRbacAuthorizationV1Clu
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/PatchRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_rbac_authorization_v1_cluster_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1130,7 @@ pub fn patch_rbac_authorization_v1_cluster_role_binding(req: PatchRbacAuthorizat
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/PatchRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_rbac_authorization_v1_cluster_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1189,7 @@ pub fn patch_rbac_authorization_v1_namespaced_role(req: PatchRbacAuthorizationV1
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/PatchRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_rbac_authorization_v1_namespaced_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1249,7 @@ pub fn patch_rbac_authorization_v1_namespaced_role_binding(req: PatchRbacAuthori
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/PatchRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_rbac_authorization_v1_namespaced_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1254,6 +1278,7 @@ pub fn read_rbac_authorization_v1_cluster_role(req: ReadRbacAuthorizationV1Clust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/ReadRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_rbac_authorization_v1_cluster_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1305,7 @@ pub fn read_rbac_authorization_v1_cluster_role_binding(req: ReadRbacAuthorizatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/ReadRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_rbac_authorization_v1_cluster_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1334,7 @@ pub fn read_rbac_authorization_v1_namespaced_role(req: ReadRbacAuthorizationV1Na
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/ReadRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_rbac_authorization_v1_namespaced_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1363,7 @@ pub fn read_rbac_authorization_v1_namespaced_role_binding(req: ReadRbacAuthoriza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/ReadRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_rbac_authorization_v1_namespaced_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1411,7 @@ pub fn replace_rbac_authorization_v1_cluster_role(req: ReplaceRbacAuthorizationV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/ReplaceRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterroles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_rbac_authorization_v1_cluster_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1461,7 @@ pub fn replace_rbac_authorization_v1_cluster_role_binding(req: ReplaceRbacAuthor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/ReplaceRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/clusterrolebindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_rbac_authorization_v1_cluster_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1ClusterRoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1512,7 @@ pub fn replace_rbac_authorization_v1_namespaced_role(req: ReplaceRbacAuthorizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/ReplaceRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/roles/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_rbac_authorization_v1_namespaced_role_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1564,7 @@ pub fn replace_rbac_authorization_v1_namespaced_role_binding(req: ReplaceRbacAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/ReplaceRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/namespaces/{namespace}/rolebindings/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_rbac_authorization_v1_namespaced_role_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiRbacV1RoleBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1622,7 @@ pub fn watch_rbac_authorization_v1_cluster_role(req: WatchRbacAuthorizationV1Clu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1ClusterRole", method: "RbacAuthorization/WatchRbacAuthorizationV1ClusterRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/clusterroles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1642,6 +1675,7 @@ pub fn watch_rbac_authorization_v1_cluster_role_binding(req: WatchRbacAuthorizat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1ClusterRoleBinding", method: "RbacAuthorization/WatchRbacAuthorizationV1ClusterRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1693,6 +1727,7 @@ pub fn watch_rbac_authorization_v1_cluster_role_binding_list(req: WatchRbacAutho
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1ClusterRoleBindingList", method: "RbacAuthorization/WatchRbacAuthorizationV1ClusterRoleBindingList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/clusterrolebindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1744,6 +1779,7 @@ pub fn watch_rbac_authorization_v1_cluster_role_list(req: WatchRbacAuthorization
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1ClusterRoleList", method: "RbacAuthorization/WatchRbacAuthorizationV1ClusterRoleList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/clusterroles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1798,6 +1834,7 @@ pub fn watch_rbac_authorization_v1_namespaced_role(req: WatchRbacAuthorizationV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1NamespacedRole", method: "RbacAuthorization/WatchRbacAuthorizationV1NamespacedRole", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{namespace}/roles/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1852,6 +1889,7 @@ pub fn watch_rbac_authorization_v1_namespaced_role_binding(req: WatchRbacAuthori
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1NamespacedRoleBinding", method: "RbacAuthorization/WatchRbacAuthorizationV1NamespacedRoleBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{namespace}/rolebindings/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1905,6 +1943,7 @@ pub fn watch_rbac_authorization_v1_namespaced_role_binding_list(req: WatchRbacAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1NamespacedRoleBindingList", method: "RbacAuthorization/WatchRbacAuthorizationV1NamespacedRoleBindingList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{namespace}/rolebindings")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1958,6 +1997,7 @@ pub fn watch_rbac_authorization_v1_namespaced_role_list(req: WatchRbacAuthorizat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1NamespacedRoleList", method: "RbacAuthorization/WatchRbacAuthorizationV1NamespacedRoleList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/namespaces/{namespace}/roles")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2009,6 +2049,7 @@ pub fn watch_rbac_authorization_v1_role_binding_list_for_all_namespaces(req: Wat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1RoleBindingListForAllNamespaces", method: "RbacAuthorization/WatchRbacAuthorizationV1RoleBindingListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/rolebindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2060,6 +2101,7 @@ pub fn watch_rbac_authorization_v1_role_list_for_all_namespaces(req: WatchRbacAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchRbacAuthorizationV1RoleListForAllNamespaces", method: "RbacAuthorization/WatchRbacAuthorizationV1RoleListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/rbac.authorization.k8s.io/v1/watch/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

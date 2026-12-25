@@ -53,6 +53,7 @@ pub fn create_schedule(req: CreateScheduleInput) -> CreateScheduleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.CreateSchedule", method: "Scheduler/CreateSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_match(f) }, { res, mode => distilled.json_body<CreateScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn create_schedule_group(req: CreateScheduleGroupInput) -> CreateScheduleGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.CreateScheduleGroup", method: "Scheduler/CreateScheduleGroup", system: "aws-api", attributes: [("url.template", .Str("/schedule-groups/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_group_match(f) }, { res, mode => distilled.json_body<CreateScheduleGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn delete_schedule(req: DeleteScheduleInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.DeleteSchedule", method: "Scheduler/DeleteSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("groupName", distilled.told(req.group_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +194,7 @@ pub fn delete_schedule_group(req: DeleteScheduleGroupInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.DeleteScheduleGroup", method: "Scheduler/DeleteScheduleGroup", system: "aws-api", attributes: [("url.template", .Str("/schedule-groups/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn get_schedule(req: GetScheduleInput) -> GetScheduleOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.GetSchedule", method: "Scheduler/GetSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("groupName", distilled.told(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schedule_match(f) }, { res, mode => distilled.json_body<GetScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn get_schedule_group(req: GetScheduleGroupInput) -> GetScheduleGroupOutput
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.GetScheduleGroup", method: "Scheduler/GetScheduleGroup", system: "aws-api", attributes: [("url.template", .Str("/schedule-groups/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schedule_group_match(f) }, { res, mode => distilled.json_body<GetScheduleGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn list_schedule_groups(req: ListScheduleGroupsInput) -> ListScheduleGroupsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.ListScheduleGroups", method: "Scheduler/ListScheduleGroups", system: "aws-api", attributes: [("url.template", .Str("/schedule-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NamePrefix", distilled.told(req.name_prefix)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schedule_groups_match(f) }, { res, mode => distilled.json_body<ListScheduleGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +394,7 @@ pub fn list_schedules(req: ListSchedulesInput) -> ListSchedulesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.ListSchedules", method: "Scheduler/ListSchedules", system: "aws-api", attributes: [("url.template", .Str("/schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ScheduleGroup", distilled.told(req.group_name)), ("NamePrefix", distilled.told(req.name_prefix)), ("State", distilled.told(req.state)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schedules_match(f) }, { res, mode => distilled.json_body<ListSchedulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +463,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.ListTagsForResource", method: "Scheduler/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +507,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.TagResource", method: "Scheduler/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +546,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "TagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.UntagResource", method: "Scheduler/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("TagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +611,7 @@ pub fn update_schedule(req: UpdateScheduleInput) -> UpdateScheduleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Scheduler.UpdateSchedule", method: "Scheduler/UpdateSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schedule_match(f) }, { res, mode => distilled.json_body<UpdateScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

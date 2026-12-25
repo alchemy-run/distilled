@@ -29,6 +29,7 @@ pub fn create_settings_account_nameserver_set(req: CreateSettingsAccountNameserv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSettingsAccountNameserverSet", method: "Dns/CreateSettingsAccountNameserverSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/nameserver_sets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<NameserverSetResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_settings_account_nameserver_set(req: DeleteSettingsAccountNameserv
     distilled.push_label(mut target, "nameserver_set_id", req.nameserver_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSettingsAccountNameserverSet", method: "Dns/DeleteSettingsAccountNameserverSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.nameserver_set_id", .Str(req.nameserver_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("nameserver_set_id", distilled.to_value(req.nameserver_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSettingsAccountNameserverSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn edit_settings_account_nameserver_set(req: EditSettingsAccountNameserverSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsAccountNameserverSet", method: "Dns/EditSettingsAccountNameserverSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.nameserver_set_id", .Str(req.nameserver_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("nameserver_set_id", distilled.to_value(req.nameserver_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<NameserverSetResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn get_settings_account_nameserver_set(req: GetSettingsAccountNameserverSetR
     distilled.push_label(mut target, "nameserver_set_id", req.nameserver_set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsAccountNameserverSet", method: "Dns/GetSettingsAccountNameserverSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/nameserver_sets/{nameserver_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.nameserver_set_id", .Str(req.nameserver_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("nameserver_set_id", distilled.to_value(req.nameserver_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<NameserverSetResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -119,6 +123,7 @@ priv fn list_settings_account_nameserver_sets_linked(req: ListSettingsAccountNam
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSettingsAccountNameserverSets", method: "Dns/ListSettingsAccountNameserverSets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/nameserver_sets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_settings_account_nameserver_sets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

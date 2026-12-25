@@ -25,6 +25,7 @@ pub fn create_conduits(req: CreateConduitsRequest) -> CreateConduitsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.CreateConduits", method: "Conduits/CreateConduits", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/conduits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateConduitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_conduit(req: DeleteConduitRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteConduit", method: "Conduits/DeleteConduit", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/conduits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_conduits(req: GetConduitsRequest) -> GetConduitsResponse
     let target: str = "/eventsub/conduits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetConduits", method: "Conduits/GetConduits", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/conduits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetConduitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn get_conduit_shards(req: GetConduitShardsRequest) -> GetConduitShardsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetConduitShards", method: "Conduits/GetConduitShards", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/conduits/shards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("conduit_id", distilled.to_value(req.conduit_id)), ("status", distilled.told(req.status)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetConduitShardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -153,6 +157,7 @@ pub fn update_conduits(req: UpdateConduitsRequest) -> UpdateConduitsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateConduits", method: "Conduits/UpdateConduits", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/conduits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateConduitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -180,6 +185,7 @@ pub fn update_conduit_shards(req: UpdateConduitShardsRequest) -> UpdateConduitSh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateConduitShards", method: "Conduits/UpdateConduitShards", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/conduits/shards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateConduitShardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

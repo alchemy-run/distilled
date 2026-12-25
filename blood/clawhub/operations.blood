@@ -16,6 +16,7 @@ pub fn delete_skill(req: DeleteSkillRequest) -> DeleteResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clawhub.DeleteSkill", method: "Clawhub/DeleteSkill", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => distilled.json_body<DeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn download_package(req: DownloadPackageRequest, f: ([u8]) -> () fails E) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Clawhub.DownloadPackage", method: "Clawhub/DownloadPackage", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/download")), ("clawhub.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.told(req.version)), ("tag", distilled.told(req.tag))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_package_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -79,6 +81,7 @@ pub fn download_package_artifact(req: DownloadPackageArtifactRequest, f: ([u8]) 
     target.push("/artifact/download")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Clawhub.DownloadPackageArtifact", method: "Clawhub/DownloadPackageArtifact", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/versions/{version}/artifact/download")), ("clawhub.name", .Str(req.name.clone())), ("clawhub.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_package_artifact_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn download_skill(req: DownloadSkillRequest, f: ([u8]) -> () fails E) -> htt
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Clawhub.DownloadSkill", method: "Clawhub/DownloadSkill", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("version", distilled.told(req.version)), ("tag", distilled.told(req.tag)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_skill_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn get_package(req: GetPackageRequest) -> PackageResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetPackage", method: "Clawhub/GetPackage", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}")), ("clawhub.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_match(f) }, { res, mode => distilled.json_body<PackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn get_package_artifact(req: GetPackageArtifactRequest) -> PackageArtifactRe
     target.push("/artifact")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetPackageArtifact", method: "Clawhub/GetPackageArtifact", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/versions/{version}/artifact")), ("clawhub.name", .Str(req.name.clone())), ("clawhub.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_artifact_match(f) }, { res, mode => distilled.json_body<PackageArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +210,7 @@ pub fn get_package_file(req: GetPackageFileRequest, f: ([u8]) -> () fails E) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Clawhub.GetPackageFile", method: "Clawhub/GetPackageFile", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/file")), ("clawhub.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path)), ("version", distilled.told(req.version)), ("tag", distilled.told(req.tag))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_package_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -232,6 +239,7 @@ pub fn get_package_readiness(req: GetPackageReadinessRequest) -> PackageReadines
     target.push("/readiness")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetPackageReadiness", method: "Clawhub/GetPackageReadiness", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/readiness")), ("clawhub.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_readiness_match(f) }, { res, mode => distilled.json_body<PackageReadinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +268,7 @@ pub fn get_package_version(req: GetPackageVersionRequest) -> PackageVersionRespo
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetPackageVersion", method: "Clawhub/GetPackageVersion", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/versions/{version}")), ("clawhub.name", .Str(req.name.clone())), ("clawhub.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_version_match(f) }, { res, mode => distilled.json_body<PackageVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +297,7 @@ pub fn get_package_version_security(req: GetPackageVersionSecurityRequest) -> Pa
     target.push("/security")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetPackageVersionSecurity", method: "Clawhub/GetPackageVersionSecurity", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/versions/{version}/security")), ("clawhub.name", .Str(req.name.clone())), ("clawhub.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_version_security_match(f) }, { res, mode => distilled.json_body<PackageSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +331,7 @@ pub fn get_plugin_sdk_usage(req: GetPluginSdkUsageRequest) -> SdkUsagePluginPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetPluginSdkUsage", method: "Clawhub/GetPluginSdkUsage", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/sdk-usage/plugin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("package", distilled.to_value(req.package)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plugin_sdk_usage_match(f) }, { res, mode => distilled.json_body<SdkUsagePluginPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +394,7 @@ pub fn get_skill(req: GetSkillRequest) -> SkillResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetSkill", method: "Clawhub/GetSkill", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skill_match(f) }, { res, mode => distilled.json_body<SkillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +432,7 @@ pub fn get_skill_file(req: GetSkillFileRequest, f: ([u8]) -> () fails E) -> http
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Clawhub.GetSkillFile", method: "Clawhub/GetSkillFile", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}/file")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("path", distilled.to_value(req.path)), ("version", distilled.told(req.version)), ("tag", distilled.told(req.tag)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_skill_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -449,6 +462,7 @@ pub fn get_skill_moderation(req: GetSkillModerationRequest) -> GetSkillModeratio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetSkillModeration", method: "Clawhub/GetSkillModeration", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}/moderation")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skill_moderation_match(f) }, { res, mode => distilled.json_body<GetSkillModerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +498,7 @@ pub fn get_skill_scan(req: GetSkillScanRequest) -> SkillScanResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetSkillScan", method: "Clawhub/GetSkillScan", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}/scan")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("version", distilled.told(req.version)), ("tag", distilled.told(req.tag)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skill_scan_match(f) }, { res, mode => distilled.json_body<SkillScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +528,7 @@ pub fn get_skill_version(req: GetSkillVersionRequest) -> SkillVersionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.GetSkillVersion", method: "Clawhub/GetSkillVersion", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}/versions/{version}")), ("clawhub.slug", .Str(req.slug.clone())), ("clawhub.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("version", distilled.to_value(req.version)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skill_version_match(f) }, { res, mode => distilled.json_body<SkillVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +564,7 @@ pub fn get_templates_feed(req: GetTemplatesFeedRequest) -> ExperimentalTemplateF
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Clawhub.GetTemplatesFeed", method: "Clawhub/GetTemplatesFeed", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/feeds/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-None-Match", distilled.told(req.if_none_match)), ("If-Modified-Since", distilled.told(req.if_modified_since))], [], [], [("Cache-Control", "cache-control"), ("ETag", "etag"), ("Last-Modified", "last-modified")]) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => get_templates_feed_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)
@@ -580,6 +597,7 @@ pub fn get_templates_feed_v1(req: GetTemplatesFeedV1Request) -> ExperimentalTemp
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Clawhub.GetTemplatesFeedV1", method: "Clawhub/GetTemplatesFeedV1", system: "clawhub-api", attributes: [("url.template", .Str("/v1/feeds/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-None-Match", distilled.told(req.if_none_match)), ("If-Modified-Since", distilled.told(req.if_modified_since))], [], [], [("Cache-Control", "cache-control"), ("ETag", "etag"), ("Last-Modified", "last-modified")]) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => get_templates_feed_v1_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)
@@ -614,6 +632,7 @@ pub fn list_bundle_plugins(req: ListBundlePluginsRequest) -> PackageListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListBundlePlugins", method: "Clawhub/ListBundlePlugins", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/bundle-plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("channel", distilled.told(req.channel)), ("isOfficial", distilled.told(req.is_official))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bundle_plugins_match(f) }, { res, mode => distilled.json_body<PackageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +704,7 @@ pub fn list_code_plugins(req: ListCodePluginsRequest) -> PackageListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListCodePlugins", method: "Clawhub/ListCodePlugins", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/code-plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("channel", distilled.told(req.channel)), ("isOfficial", distilled.told(req.is_official))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_plugins_match(f) }, { res, mode => distilled.json_body<PackageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +784,7 @@ pub fn list_packages(req: ListPackagesRequest) -> PackageListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListPackages", method: "Clawhub/ListPackages", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("family", distilled.told(req.family)), ("channel", distilled.told(req.channel)), ("isOfficial", distilled.told(req.is_official)), ("category", distilled.told(req.category))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packages_match(f) }, { res, mode => distilled.json_body<PackageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +849,7 @@ pub fn list_package_versions(req: ListPackageVersionsRequest) -> PackageVersionL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListPackageVersions", method: "Clawhub/ListPackageVersions", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/{name}/versions")), ("clawhub.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_versions_match(f) }, { res, mode => distilled.json_body<PackageVersionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +921,7 @@ pub fn list_plugins(req: ListPluginsRequest) -> PackageListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListPlugins", method: "Clawhub/ListPlugins", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("channel", distilled.told(req.channel)), ("isOfficial", distilled.told(req.is_official))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugins_match(f) }, { res, mode => distilled.json_body<PackageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +988,7 @@ pub fn list_sdk_usage(req: ListSdkUsageRequest) -> SdkUsageLookupPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListSdkUsage", method: "Clawhub/ListSdkUsage", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/sdk-usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sdk_usage_match(f) }, { res, mode => distilled.json_body<SdkUsageLookupPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1054,7 @@ pub fn list_sdk_usage_coverage(req: ListSdkUsageCoverageRequest) -> SdkUsageCove
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListSdkUsageCoverage", method: "Clawhub/ListSdkUsageCoverage", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/sdk-usage/coverage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sdk_usage_coverage_match(f) }, { res, mode => distilled.json_body<SdkUsageCoveragePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1126,7 @@ pub fn list_skills(req: ListSkillsRequest) -> SkillListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListSkills", method: "Clawhub/ListSkills", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("nonSuspiciousOnly", distilled.told(req.non_suspicious_only)), ("nonSuspicious", distilled.told(req.non_suspicious))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_skills_match(f) }, { res, mode => distilled.json_body<SkillListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1194,7 @@ pub fn list_skill_versions(req: ListSkillVersionsRequest) -> SkillVersionListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ListSkillVersions", method: "Clawhub/ListSkillVersions", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}/versions")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_skill_versions_match(f) }, { res, mode => distilled.json_body<SkillVersionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1258,7 @@ pub fn publish_skill(req: PublishSkillRequest) -> PublishResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clawhub.PublishSkill", method: "Clawhub/PublishSkill", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => distilled.json_body<PublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)
@@ -1257,6 +1285,7 @@ pub fn resolve_skill_version(req: ResolveSkillVersionRequest) -> ResolveResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.ResolveSkillVersion", method: "Clawhub/ResolveSkillVersion", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/resolve"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("hash", distilled.to_value(req.hash)), ("ownerHandle", distilled.told(req.owner_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_skill_version_match(f) }, { res, mode => distilled.json_body<ResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1326,7 @@ pub fn search_packages(req: SearchPackagesRequest) -> PackageSearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.SearchPackages", method: "Clawhub/SearchPackages", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/packages/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("family", distilled.told(req.family)), ("channel", distilled.told(req.channel)), ("isOfficial", distilled.told(req.is_official)), ("category", distilled.told(req.category))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_packages_match(f) }, { res, mode => distilled.json_body<PackageSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1329,6 +1359,7 @@ pub fn search_plugins(req: SearchPluginsRequest) -> PackageSearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.SearchPlugins", method: "Clawhub/SearchPlugins", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/plugins/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("channel", distilled.told(req.channel)), ("isOfficial", distilled.told(req.is_official))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_plugins_match(f) }, { res, mode => distilled.json_body<PackageSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1359,6 +1390,7 @@ pub fn search_skills(req: SearchSkillsRequest) -> SearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.SearchSkills", method: "Clawhub/SearchSkills", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("highlightedOnly", distilled.told(req.highlighted_only)), ("nonSuspiciousOnly", distilled.told(req.non_suspicious_only)), ("nonSuspicious", distilled.told(req.non_suspicious))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)
@@ -1375,6 +1407,7 @@ pub fn undelete_skill(req: UndeleteSkillRequest) -> DeleteResponse
     target.push("/undelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Clawhub.UndeleteSkill", method: "Clawhub/UndeleteSkill", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/skills/{slug}/undelete")), ("clawhub.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => distilled.json_body<DeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)
@@ -1389,6 +1422,7 @@ pub fn whoami(req: WhoamiRequest) -> WhoamiResponse
     let target: str = "/api/v1/whoami"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clawhub.Whoami", method: "Clawhub/Whoami", system: "clawhub-api", attributes: [("url.template", .Str("/api/v1/whoami"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clawhub.api_match(f) }, { res, mode => distilled.json_body<WhoamiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clawhub.api_error(found.id, failure)

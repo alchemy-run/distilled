@@ -59,6 +59,7 @@ pub fn get_nodes_by_node_access_log(req: GetNodesByNodeAccessLogRequest) -> GetN
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAccessLog", method: "NodesAccessLog/GetNodesByNodeAccessLog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/access-log")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("auth-id", distilled.told(req.auth_id)), ("auth-id-exact", distilled.told(req.auth_id_exact)), ("client", distilled.told(req.client)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("max-status", distilled.told(req.max_status)), ("method", distilled.told(req.method)), ("min-status", distilled.told(req.min_status)), ("node", distilled.to_value(req.node)), ("path", distilled.told(req.path)), ("path-group", distilled.told(req.path_group)), ("search", distilled.told(req.search)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeAccessLogResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -114,6 +115,7 @@ pub fn get_nodes_by_node_access_log_stats(req: GetNodesByNodeAccessLogStatsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAccessLogStats", method: "NodesAccessLog/GetNodesByNodeAccessLogStats", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/access-log/stats")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auth-id", distilled.told(req.auth_id)), ("auth-id-exact", distilled.told(req.auth_id_exact)), ("bucket", distilled.told(req.bucket)), ("client", distilled.told(req.client)), ("max-status", distilled.told(req.max_status)), ("method", distilled.told(req.method)), ("min-status", distilled.told(req.min_status)), ("node", distilled.to_value(req.node)), ("path", distilled.told(req.path)), ("path-group", distilled.told(req.path_group)), ("search", distilled.told(req.search)), ("since", distilled.told(req.since)), ("top", distilled.told(req.top)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeAccessLogStatsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

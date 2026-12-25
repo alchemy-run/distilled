@@ -27,6 +27,7 @@ pub fn change_postgres_password(req: ChangePostgresPasswordRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangePostgresPassword", method: "Postgres/ChangePostgresPassword", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.changePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => change_postgres_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn change_postgres_status(req: ChangePostgresStatusRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangePostgresStatus", method: "Postgres/ChangePostgresStatus", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.changeStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_postgres_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn create_postgres(req: CreatePostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreatePostgres", method: "Postgres/CreatePostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn delete_postgres(req: DeletePostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeletePostgres", method: "Postgres/DeletePostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn deploy_postgres(req: DeployPostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployPostgres", method: "Postgres/DeployPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +182,7 @@ pub fn get_postgres(req: GetPostgresRequest) -> std.json.Value
     distilled.push_query(mut target, "postgresId", req.postgres_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetPostgres", method: "Postgres/GetPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +214,7 @@ pub fn move_postgres(req: MovePostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MovePostgres", method: "Postgres/MovePostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +249,7 @@ pub fn read_postgres_logs(req: ReadPostgresLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadPostgresLogs", method: "Postgres/ReadPostgresLogs", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("postgresId", distilled.to_value(req.postgres_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_postgres_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +280,7 @@ pub fn rebuild_postgres(req: RebuildPostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RebuildPostgres", method: "Postgres/RebuildPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.rebuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +311,7 @@ pub fn reload_postgres(req: ReloadPostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadPostgres", method: "Postgres/ReloadPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +342,7 @@ pub fn save_postgres_environment(req: SavePostgresEnvironmentRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SavePostgresEnvironment", method: "Postgres/SavePostgresEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_postgres_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +373,7 @@ pub fn save_postgres_external_port(req: SavePostgresExternalPortRequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SavePostgresExternalPort", method: "Postgres/SavePostgresExternalPort", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.saveExternalPort"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_postgres_external_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +422,7 @@ pub fn search_postgres(req: SearchPostgresRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchPostgres", method: "Postgres/SearchPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("appName", distilled.told(req.app_name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("environmentId", distilled.told(req.environment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +453,7 @@ pub fn start_postgres(req: StartPostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartPostgres", method: "Postgres/StartPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +483,7 @@ pub fn stop_postgres(req: StopPostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopPostgres", method: "Postgres/StopPostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +546,7 @@ pub fn update_postgres(req: UpdatePostgresRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdatePostgres", method: "Postgres/UpdatePostgres", system: "dokploy-api", attributes: [("url.template", .Str("/postgres.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_postgres_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

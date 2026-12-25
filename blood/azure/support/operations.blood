@@ -28,6 +28,7 @@ pub fn check_communication_name_availability(req: CheckCommunicationNameAvailabi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Support.CheckCommunicationNameAvailability", method: "Support/CheckCommunicationNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn check_communications_no_subscription_name_availability(req: CheckCommunic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Support.CheckCommunicationsNoSubscriptionNameAvailability", method: "Support/CheckCommunicationsNoSubscriptionNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn check_support_ticket_name_availability(req: CheckSupportTicketNameAvailab
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Support.CheckSupportTicketNameAvailability", method: "Support/CheckSupportTicketNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn check_support_tickets_no_subscription_name_availability(req: CheckSupport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Support.CheckSupportTicketsNoSubscriptionNameAvailability", method: "Support/CheckSupportTicketsNoSubscriptionNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Support"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn create_communication(req: CreateCommunicationRequest) -> CreateCommunicat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Support.CreateCommunication", method: "Support/CreateCommunication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone())), ("azure.communication_name", .Str(req.communication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name)), ("communicationName", distilled.to_value(req.communication_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_communication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn create_communications_no_subscription(req: CreateCommunicationsNoSubscrip
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Support.CreateCommunicationsNoSubscription", method: "Support/CreateCommunicationsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone())), ("azure.communication_name", .Str(req.communication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name)), ("communicationName", distilled.to_value(req.communication_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_communications_no_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn create_file(req: CreateFileRequest) -> CreateFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Support.CreateFile", method: "Support/CreateFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -217,6 +224,7 @@ pub fn create_files_no_subscription(req: CreateFilesNoSubscriptionRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Support.CreateFilesNoSubscription", method: "Support/CreateFilesNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateFilesNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -235,6 +243,7 @@ pub fn create_file_workspace(req: CreateFileWorkspaceRequest) -> CreateFileWorks
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Support.CreateFileWorkspace", method: "Support/CreateFileWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("fileWorkspaceName", distilled.to_value(req.file_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateFileWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +260,7 @@ pub fn create_file_workspaces_no_subscription(req: CreateFileWorkspacesNoSubscri
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Support.CreateFileWorkspacesNoSubscription", method: "Support/CreateFileWorkspacesNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileWorkspaceName", distilled.to_value(req.file_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateFileWorkspacesNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -300,6 +310,7 @@ pub fn create_support_ticket(req: CreateSupportTicketRequest) -> CreateSupportTi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Support.CreateSupportTicket", method: "Support/CreateSupportTicket", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_support_ticket_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -341,6 +352,7 @@ pub fn create_support_tickets_no_subscription(req: CreateSupportTicketsNoSubscri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Support.CreateSupportTicketsNoSubscription", method: "Support/CreateSupportTicketsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_support_tickets_no_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +373,7 @@ pub fn get_chat_transcript(req: GetChatTranscriptRequest) -> GetChatTranscriptRe
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetChatTranscript", method: "Support/GetChatTranscript", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone())), ("azure.chat_transcript_name", .Str(req.chat_transcript_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name)), ("chatTranscriptName", distilled.to_value(req.chat_transcript_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetChatTranscriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -379,6 +392,7 @@ pub fn get_chat_transcripts_no_subscription(req: GetChatTranscriptsNoSubscriptio
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetChatTranscriptsNoSubscription", method: "Support/GetChatTranscriptsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts/{chatTranscriptName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone())), ("azure.chat_transcript_name", .Str(req.chat_transcript_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name)), ("chatTranscriptName", distilled.to_value(req.chat_transcript_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetChatTranscriptsNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -399,6 +413,7 @@ pub fn get_communication(req: GetCommunicationRequest) -> GetCommunicationRespon
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetCommunication", method: "Support/GetCommunication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone())), ("azure.communication_name", .Str(req.communication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name)), ("communicationName", distilled.to_value(req.communication_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCommunicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -417,6 +432,7 @@ pub fn get_communications_no_subscription(req: GetCommunicationsNoSubscriptionRe
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetCommunicationsNoSubscription", method: "Support/GetCommunicationsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications/{communicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone())), ("azure.communication_name", .Str(req.communication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name)), ("communicationName", distilled.to_value(req.communication_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCommunicationsNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +453,7 @@ pub fn get_file(req: GetFileRequest) -> GetFileResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetFile", method: "Support/GetFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -455,6 +472,7 @@ pub fn get_files_no_subscription(req: GetFilesNoSubscriptionRequest) -> GetFiles
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetFilesNoSubscription", method: "Support/GetFilesNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFilesNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -473,6 +491,7 @@ pub fn get_file_workspace(req: GetFileWorkspaceRequest) -> GetFileWorkspaceRespo
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetFileWorkspace", method: "Support/GetFileWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("fileWorkspaceName", distilled.to_value(req.file_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFileWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +508,7 @@ pub fn get_file_workspaces_no_subscription(req: GetFileWorkspacesNoSubscriptionR
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetFileWorkspacesNoSubscription", method: "Support/GetFileWorkspacesNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileWorkspaceName", distilled.to_value(req.file_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFileWorkspacesNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -507,6 +527,7 @@ pub fn get_problem_classification(req: GetProblemClassificationRequest) -> GetPr
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetProblemClassification", method: "Support/GetProblemClassification", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/services/{serviceName}/problemClassifications/{problemClassificationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.problem_classification_name", .Str(req.problem_classification_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("problemClassificationName", distilled.to_value(req.problem_classification_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProblemClassificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -523,6 +544,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetService", method: "Support/GetService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -543,6 +565,7 @@ pub fn get_support_ticket(req: GetSupportTicketRequest) -> GetSupportTicketRespo
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetSupportTicket", method: "Support/GetSupportTicket", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSupportTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -561,6 +584,7 @@ pub fn get_support_tickets_no_subscription(req: GetSupportTicketsNoSubscriptionR
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Support.GetSupportTicketsNoSubscription", method: "Support/GetSupportTicketsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSupportTicketsNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -581,6 +605,7 @@ pub fn list_chat_transcripts(req: ListChatTranscriptsRequest) -> ChatTranscripts
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListChatTranscripts", method: "Support/ListChatTranscripts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChatTranscriptsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -633,6 +658,7 @@ pub fn list_chat_transcripts_no_subscription(req: ListChatTranscriptsNoSubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListChatTranscriptsNoSubscription", method: "Support/ListChatTranscriptsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}/chatTranscripts")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChatTranscriptsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -698,6 +724,7 @@ pub fn list_communications(req: ListCommunicationsRequest) -> CommunicationsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListCommunications", method: "Support/ListCommunications", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -761,6 +788,7 @@ pub fn list_communications_no_subscription(req: ListCommunicationsNoSubscription
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListCommunicationsNoSubscription", method: "Support/ListCommunicationsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}/communications")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -815,6 +843,7 @@ pub fn list_files(req: ListFilesRequest) -> FilesListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListFiles", method: "Support/ListFiles", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FilesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -867,6 +896,7 @@ pub fn list_files_no_subscription(req: ListFilesNoSubscriptionRequest) -> FilesL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListFilesNoSubscription", method: "Support/ListFilesNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FilesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -917,6 +947,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListOperations", method: "Support/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Support"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -971,6 +1002,7 @@ pub fn list_problem_classifications(req: ListProblemClassificationsRequest) -> P
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListProblemClassifications", method: "Support/ListProblemClassifications", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/services/{serviceName}/problemClassifications")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProblemClassificationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1027,6 +1059,7 @@ pub fn list_services(req: ListServicesRequest) -> ServicesListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListServices", method: "Support/ListServices", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/services")), ("azure.resource_provider.namespace", .Str("Microsoft.Support"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServicesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1090,6 +1123,7 @@ pub fn list_support_tickets(req: ListSupportTicketsRequest) -> SupportTicketsLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListSupportTickets", method: "Support/ListSupportTickets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SupportTicketsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1151,6 +1185,7 @@ pub fn list_support_tickets_no_subscription(req: ListSupportTicketsNoSubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Support.ListSupportTicketsNoSubscription", method: "Support/ListSupportTicketsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets")), ("azure.resource_provider.namespace", .Str("Microsoft.Support"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SupportTicketsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1217,6 +1252,7 @@ pub fn update_support_ticket(req: UpdateSupportTicketRequest) -> UpdateSupportTi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Support.UpdateSupportTicket", method: "Support/UpdateSupportTicket", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/supportTickets/{supportTicketName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSupportTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1246,6 +1282,7 @@ pub fn update_support_tickets_no_subscription(req: UpdateSupportTicketsNoSubscri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Support.UpdateSupportTicketsNoSubscription", method: "Support/UpdateSupportTicketsNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/supportTickets/{supportTicketName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.support_ticket_name", .Str(req.support_ticket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportTicketName", distilled.to_value(req.support_ticket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSupportTicketsNoSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1274,6 +1311,7 @@ pub fn upload_file(req: UploadFileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Support.UploadFile", method: "Support/UploadFile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}/upload")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1300,6 +1338,7 @@ pub fn upload_files_no_subscription(req: UploadFilesNoSubscriptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Support.UploadFilesNoSubscription", method: "Support/UploadFilesNoSubscription", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Support/fileWorkspaces/{fileWorkspaceName}/files/{fileName}/upload")), ("azure.resource_provider.namespace", .Str("Microsoft.Support")), ("azure.file_workspace_name", .Str(req.file_workspace_name.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileWorkspaceName", distilled.to_value(req.file_workspace_name)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

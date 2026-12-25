@@ -35,6 +35,7 @@ pub fn accept_partner_business_commission_advance(req: AcceptPartnerBusinessComm
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.AcceptPartnerBusinessCommissionAdvance", method: "Partners/AcceptPartnerBusinessCommissionAdvance", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses/{id}/accept_commission_advance")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], ["offer_token"], ["offer_token"], []) }
     match move distilled.execute(op, to, call, { f => accept_partner_business_commission_advance_match(f) }, { res, mode => distilled.json_body<AcceptPartnerBusinessCommissionAdvanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn create_referral_partner(req: CreateReferralPartnerRequest) -> CreateRefer
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.CreateReferralPartner", method: "Partners/CreateReferralPartner", system: "whop-api", attributes: [("url.template", .Str("/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_referral_partner_match(f) }, { res, mode => distilled.json_body<CreateReferralPartnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn delete_partner_business(req: DeletePartnerBusinessRequest) -> DeletePartn
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeletePartnerBusiness", method: "Partners/DeletePartnerBusiness", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_partner_business_match(f) }, { res, mode => distilled.json_body<DeletePartnerBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn get_partner(req: GetPartnerRequest) -> Partner
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPartner", method: "Partners/GetPartner", system: "whop-api", attributes: [("url.template", .Str("/partners/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_match(f) }, { res, mode => distilled.json_body<Partner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn get_partner_business(req: GetPartnerBusinessRequest) -> GetPartnerBusines
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPartnerBusiness", method: "Partners/GetPartnerBusiness", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["offer_token"], []) }
     match move distilled.execute(op, to, call, { f => get_partner_business_match(f) }, { res, mode => distilled.json_body<GetPartnerBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +184,7 @@ pub fn get_partner_fee_options(req: GetPartnerFeeOptionsRequest) -> GetPartnerFe
     let target: str = "/partners/fee_options"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPartnerFeeOptions", method: "Partners/GetPartnerFeeOptions", system: "whop-api", attributes: [("url.template", .Str("/partners/fee_options"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_fee_options_match(f) }, { res, mode => distilled.json_body<GetPartnerFeeOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +212,7 @@ pub fn get_partner_leaderboard(req: GetPartnerLeaderboardRequest) -> GetPartnerL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPartnerLeaderboard", method: "Partners/GetPartnerLeaderboard", system: "whop-api", attributes: [("url.template", .Str("/partners/leaderboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_leaderboard_match(f) }, { res, mode => distilled.json_body<GetPartnerLeaderboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +269,7 @@ pub fn list_partner_business_earnings(req: ListPartnerBusinessEarningsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPartnerBusinessEarnings", method: "Partners/ListPartnerBusinessEarnings", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses/{id}/earnings")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("status", distilled.told(req.status)), ("income_source", distilled.told(req.income_source)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partner_business_earnings_match(f) }, { res, mode => distilled.json_body<ListPartnerBusinessEarningsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn list_partner_businesses(req: ListPartnerBusinessesRequest) -> ListPartner
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPartnerBusinesses", method: "Partners/ListPartnerBusinesses", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("referring_account_id", distilled.told(req.referring_account_id)), ("advance_status", distilled.told(req.advance_status)), ("status", distilled.told(req.status)), ("has_earnings", distilled.told(req.has_earnings)), ("counted_in_network_volume", distilled.told(req.counted_in_network_volume)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("first_sale_before", distilled.told(req.first_sale_before)), ("first_sale_after", distilled.told(req.first_sale_after)), ("referred_user_id", distilled.told(req.referred_user_id)), ("referred_username", distilled.told(req.referred_username)), ("tier", distilled.told(req.tier)), ("business_prefix_query", distilled.told(req.business_prefix_query)), ("earning_partner_id", distilled.told(req.earning_partner_id)), ("earning_partner_ids", distilled.told(req.earning_partner_ids))], [], ["offer_token"], []) }
     match move distilled.execute(op, to, call, { f => list_partner_businesses_match(f) }, { res, mode => distilled.json_body<ListPartnerBusinessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +468,7 @@ pub fn resend_partner_business_invite(req: ResendPartnerBusinessInviteRequest) -
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ResendPartnerBusinessInvite", method: "Partners/ResendPartnerBusinessInvite", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses/{id}/resend_invite")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["offer_token"], []) }
     match move distilled.execute(op, to, call, { f => resend_partner_business_invite_match(f) }, { res, mode => distilled.json_body<ResendPartnerBusinessInviteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +504,7 @@ pub fn update_partner_business(req: UpdatePartnerBusinessRequest) -> UpdatePartn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdatePartnerBusiness", method: "Partners/UpdatePartnerBusiness", system: "whop-api", attributes: [("url.template", .Str("/partners/businesses/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["offer_token"], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<UpdatePartnerBusinessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)

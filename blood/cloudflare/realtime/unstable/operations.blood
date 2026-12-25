@@ -27,6 +27,7 @@ pub fn control_kit_recording(req: ControlKitRecordingRequest) -> ControlKitRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ControlKitRecording", method: "Realtime/ControlKitRecording", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("recording_id", distilled.to_value(req.recording_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ControlKitRecordingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_kit_app(req: CreateKitAppRequest) -> CreateKitAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitApp", method: "Realtime/CreateKitApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_kit_app_match(f) }, { res, mode => distilled.json_body<CreateKitAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn create_kit_meeting(req: CreateKitMeetingRequest) -> CreateKitMeetingRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitMeeting", method: "Realtime/CreateKitMeeting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], ["password", "private_key", "secret"], ["password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => create_kit_meeting_match(f) }, { res, mode => distilled.json_body<CreateKitMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn create_kit_meeting_active_poll(req: CreateKitMeetingActivePollRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitMeetingActivePoll", method: "Realtime/CreateKitMeetingActivePoll", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/poll")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateKitMeetingActivePollResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn create_kit_meeting_participant(req: CreateKitMeetingParticipantRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitMeetingParticipant", method: "Realtime/CreateKitMeetingParticipant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateKitMeetingParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn create_kit_preset(req: CreateKitPresetRequest) -> CreateKitPresetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitPreset", method: "Realtime/CreateKitPreset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/presets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_kit_preset_match(f) }, { res, mode => distilled.json_body<CreateKitPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +233,7 @@ pub fn create_kit_webhook(req: CreateKitWebhookRequest) -> CreateKitWebhookRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitWebhook", method: "Realtime/CreateKitWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_kit_webhook_match(f) }, { res, mode => distilled.json_body<CreateKitWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +264,7 @@ pub fn create_moq_relay(req: CreateMoqRelayRequest) -> CreateMoqRelayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMoqRelay", method: "Realtime/CreateMoqRelay", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateMoqRelayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -285,6 +293,7 @@ pub fn create_moq_relay_token(req: CreateMoqRelayTokenRequest) -> CreateMoqRelay
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMoqRelayToken", method: "Realtime/CreateMoqRelayToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}/tokens")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateMoqRelayTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -306,6 +315,7 @@ pub fn delete_kit_meeting_participant(req: DeleteKitMeetingParticipantRequest) -
     distilled.push_label(mut target, "participant_id", req.participant_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKitMeetingParticipant", method: "Realtime/DeleteKitMeetingParticipant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("participant_id", distilled.to_value(req.participant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteKitMeetingParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -331,6 +341,7 @@ pub fn delete_kit_preset(req: DeleteKitPresetRequest) -> DeleteKitPresetResponse
     distilled.push_label(mut target, "preset_id", req.preset_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKitPreset", method: "Realtime/DeleteKitPreset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("preset_id", distilled.to_value(req.preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_kit_preset_match(f) }, { res, mode => distilled.json_body<DeleteKitPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +371,7 @@ pub fn delete_kit_webhook(req: DeleteKitWebhookRequest) -> CreateKitWebhookRespo
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKitWebhook", method: "Realtime/DeleteKitWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_kit_webhook_match(f) }, { res, mode => distilled.json_body<CreateKitWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +395,7 @@ pub fn delete_moq_relay(req: DeleteMoqRelayRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "relay_id", req.relay_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteMoqRelay", method: "Realtime/DeleteMoqRelay", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -405,6 +418,7 @@ pub fn delete_moq_relay_token(req: DeleteMoqRelayTokenRequest) -> DeleteMoqRelay
     distilled.push_label(mut target, "jti", req.jti)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteMoqRelayToken", method: "Realtime/DeleteMoqRelayToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}/tokens/{jti}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone())), ("cloudflare.jti", .Str(req.jti.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id)), ("jti", distilled.to_value(req.jti))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteMoqRelayTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -428,6 +442,7 @@ pub fn edit_kit_app(req: EditKitAppRequest) -> EditKitAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditKitApp", method: "Realtime/EditKitApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditKitAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -469,6 +484,7 @@ pub fn edit_kit_meeting(req: EditKitMeetingRequest) -> EditKitMeetingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditKitMeeting", method: "Realtime/EditKitMeeting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], ["password", "private_key", "secret"], ["password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => edit_kit_meeting_match(f) }, { res, mode => distilled.json_body<EditKitMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +519,7 @@ pub fn edit_kit_meeting_participant(req: EditKitMeetingParticipantRequest) -> Ed
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditKitMeetingParticipant", method: "Realtime/EditKitMeetingParticipant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("participant_id", distilled.to_value(req.participant_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditKitMeetingParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -537,6 +554,7 @@ pub fn edit_kit_preset(req: EditKitPresetRequest) -> EditKitPresetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditKitPreset", method: "Realtime/EditKitPreset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("preset_id", distilled.to_value(req.preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_kit_preset_match(f) }, { res, mode => distilled.json_body<EditKitPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +587,7 @@ pub fn edit_kit_webhook(req: EditKitWebhookRequest) -> CreateKitWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditKitWebhook", method: "Realtime/EditKitWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateKitWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -590,6 +609,7 @@ pub fn export_kit_session_chat(req: ExportKitSessionChatRequest) -> ExportKitSes
     target.push("/chat")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ExportKitSessionChat", method: "Realtime/ExportKitSessionChat", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/chat")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ExportKitSessionChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -611,6 +631,7 @@ pub fn export_kit_session_summary(req: ExportKitSessionSummaryRequest) -> Export
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ExportKitSessionSummary", method: "Realtime/ExportKitSessionSummary", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/summary")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ExportKitSessionSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -635,6 +656,7 @@ pub fn export_kit_session_transcript(req: ExportKitSessionTranscriptRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ExportKitSessionTranscript", method: "Realtime/ExportKitSessionTranscript", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/transcript")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ExportKitSessionTranscriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -656,6 +678,7 @@ pub fn generate_kit_session_summary(req: GenerateKitSessionSummaryRequest) -> Ge
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.GenerateKitSessionSummary", method: "Realtime/GenerateKitSessionSummary", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/summary")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GenerateKitSessionSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -684,6 +707,7 @@ pub fn get_kit_analytics_livestream(req: GetKitAnalyticsLivestreamRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitAnalyticsLivestream", method: "Realtime/GetKitAnalyticsLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/analytics/livestreams/overall")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitAnalyticsLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -712,6 +736,7 @@ pub fn get_kit_analytics_livestream_daily(req: GetKitAnalyticsLivestreamDailyReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitAnalyticsLivestreamDaily", method: "Realtime/GetKitAnalyticsLivestreamDaily", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/analytics/livestreams/daywise")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitAnalyticsLivestreamDailyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -739,6 +764,7 @@ pub fn get_kit_analytics_usage(req: GetKitAnalyticsUsageRequest) -> GetKitAnalyt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitAnalyticsUsage", method: "Realtime/GetKitAnalyticsUsage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/analytics/daywise")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitAnalyticsUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -756,6 +782,7 @@ pub fn get_kit_app(req: GetKitAppRequest) -> GetKitAppResponse
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitApp", method: "Realtime/GetKitApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -783,6 +810,7 @@ pub fn get_kit_livestream(req: GetKitLivestreamRequest) -> GetKitLivestreamRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitLivestream", method: "Realtime/GetKitLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/livestreams/{livestream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.livestream_id", .Str(req.livestream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("livestream_id", distilled.to_value(req.livestream_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page))], [], ["stream_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -804,6 +832,7 @@ pub fn get_kit_livestream_session(req: GetKitLivestreamSessionRequest) -> GetKit
     distilled.push_label(mut target, "livestream_session_id", req.livestream_session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitLivestreamSession", method: "Realtime/GetKitLivestreamSession", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/livestreams/sessions/{livestream_session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.livestream_session_id", .Str(req.livestream_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("livestream_session_id", distilled.to_value(req.livestream_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitLivestreamSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -832,6 +861,7 @@ pub fn get_kit_meeting(req: GetKitMeetingRequest) -> GetKitMeetingResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitMeeting", method: "Realtime/GetKitMeeting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("name", distilled.told(req.name))], [], ["password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => get_kit_meeting_match(f) }, { res, mode => distilled.json_body<GetKitMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +887,7 @@ pub fn get_kit_meeting_active(req: GetKitMeetingActiveRequest) -> GetKitMeetingA
     target.push("/active-session")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitMeetingActive", method: "Realtime/GetKitMeetingActive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitMeetingActiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -884,6 +915,7 @@ pub fn get_kit_meeting_livestream(req: GetKitMeetingLivestreamRequest) -> GetKit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitMeetingLivestream", method: "Realtime/GetKitMeetingLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestream")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page))], [], ["stream_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitMeetingLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -906,6 +938,7 @@ pub fn get_kit_meeting_participant(req: GetKitMeetingParticipantRequest) -> GetK
     distilled.push_label(mut target, "participant_id", req.participant_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitMeetingParticipant", method: "Realtime/GetKitMeetingParticipant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("participant_id", distilled.to_value(req.participant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitMeetingParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -931,6 +964,7 @@ pub fn get_kit_preset(req: GetKitPresetRequest) -> GetKitPresetResponse
     distilled.push_label(mut target, "preset_id", req.preset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitPreset", method: "Realtime/GetKitPreset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("preset_id", distilled.to_value(req.preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kit_preset_match(f) }, { res, mode => distilled.json_body<GetKitPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +988,7 @@ pub fn get_kit_recording(req: GetKitRecordingRequest) -> GetKitRecordingResponse
     distilled.push_label(mut target, "recording_id", req.recording_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitRecording", method: "Realtime/GetKitRecording", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("recording_id", distilled.to_value(req.recording_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitRecordingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -973,6 +1008,7 @@ pub fn get_kit_recording_active(req: GetKitRecordingActiveRequest) -> GetKitReco
     distilled.push_label(mut target, "meeting_id", req.meeting_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitRecordingActive", method: "Realtime/GetKitRecordingActive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/recordings/active-recording/{meeting_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitRecordingActiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -995,6 +1031,7 @@ pub fn get_kit_session(req: GetKitSessionRequest) -> GetKitSessionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitSession", method: "Realtime/GetKitSession", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id)), ("include_breakout_rooms", distilled.told(req.include_breakout_rooms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1022,6 +1059,7 @@ pub fn get_kit_session_livestream(req: GetKitSessionLivestreamRequest) -> GetKit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitSessionLivestream", method: "Realtime/GetKitSessionLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/livestream-sessions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id)), ("per_page", distilled.told(req.per_page)), ("page_no", distilled.told(req.page_no))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitSessionLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1047,6 +1085,7 @@ pub fn get_kit_session_participant(req: GetKitSessionParticipantRequest) -> GetK
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitSessionParticipant", method: "Realtime/GetKitSessionParticipant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/participants/{participant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id)), ("participant_id", distilled.to_value(req.participant_id)), ("include_peer_events", distilled.told(req.include_peer_events))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitSessionParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1073,6 +1112,7 @@ pub fn get_kit_session_peer(req: GetKitSessionPeerRequest) -> GetKitSessionPeerR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitSessionPeer", method: "Realtime/GetKitSessionPeer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/peer-report/{peer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("peer_id", distilled.to_value(req.peer_id)), ("filters", distilled.told(req.filters)), ("include_peer_events", distilled.told(req.include_peer_events))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetKitSessionPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1098,6 +1138,7 @@ pub fn get_kit_webhook(req: GetKitWebhookRequest) -> CreateKitWebhookResponse
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKitWebhook", method: "Realtime/GetKitWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kit_webhook_match(f) }, { res, mode => distilled.json_body<CreateKitWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1119,6 +1160,7 @@ pub fn get_moq_relay(req: GetMoqRelayRequest) -> GetMoqRelayResponse
     distilled.push_label(mut target, "relay_id", req.relay_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMoqRelay", method: "Realtime/GetMoqRelay", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetMoqRelayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1146,6 +1188,7 @@ pub fn kick_kit_meeting_active(req: KickKitMeetingActiveRequest) -> KickKitMeeti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.KickKitMeetingActive", method: "Realtime/KickKitMeetingActive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<KickKitMeetingActiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1167,6 +1210,7 @@ pub fn kick_kit_meeting_active_all(req: KickKitMeetingActiveAllRequest) -> KickK
     target.push("/active-session/kick-all")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.KickKitMeetingActiveAll", method: "Realtime/KickKitMeetingActiveAll", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/kick-all")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<KickKitMeetingActiveAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1200,6 +1244,7 @@ pub fn list_kit_apps(req: ListKitAppsRequest) -> ListKitAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitApps", method: "Realtime/ListKitApps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("sort_order", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kit_apps_match(f) }, { res, mode => distilled.json_body<ListKitAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1290,7 @@ pub fn list_kit_livestreams(req: ListKitLivestreamsRequest) -> ListKitLivestream
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitLivestreams", method: "Realtime/ListKitLivestreams", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/livestreams")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("exclude_meetings", distilled.told(req.exclude_meetings)), ("per_page", distilled.told(req.per_page)), ("page_no", distilled.told(req.page_no)), ("status", distilled.told(req.status)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("sort_order", distilled.told(req.sort_order))], [], ["stream_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitLivestreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1266,6 +1312,7 @@ pub fn list_kit_livestream_sessions_active(req: ListKitLivestreamSessionsActiveR
     target.push("/active-livestream-session")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitLivestreamSessionsActive", method: "Realtime/ListKitLivestreamSessionsActive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/livestreams/{livestream_id}/active-livestream-session")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.livestream_id", .Str(req.livestream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("livestream_id", distilled.to_value(req.livestream_id))], [], ["stream_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitLivestreamSessionsActiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1287,6 +1334,7 @@ pub fn list_kit_meeting_livestream_active(req: ListKitMeetingLivestreamActiveReq
     target.push("/active-livestream")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitMeetingLivestreamActive", method: "Realtime/ListKitMeetingLivestreamActive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-livestream")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], ["stream_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitMeetingLivestreamActiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1313,6 +1361,7 @@ pub fn list_kit_meeting_participants(req: ListKitMeetingParticipantsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitMeetingParticipants", method: "Realtime/ListKitMeetingParticipants", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitMeetingParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1354,6 +1403,7 @@ pub fn list_kit_meetings(req: ListKitMeetingsRequest) -> ListKitMeetingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitMeetings", method: "Realtime/ListKitMeetings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status))], [], ["password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => list_kit_meetings_match(f) }, { res, mode => distilled.json_body<ListKitMeetingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1439,7 @@ pub fn list_kit_presets(req: ListKitPresetsRequest) -> ListKitPresetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitPresets", method: "Realtime/ListKitPresets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/presets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("per_page", distilled.told(req.per_page)), ("page_no", distilled.told(req.page_no)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kit_presets_match(f) }, { res, mode => distilled.json_body<ListKitPresetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1494,7 @@ pub fn list_kit_recordings(req: ListKitRecordingsRequest) -> ListKitRecordingsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitRecordings", method: "Realtime/ListKitRecordings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/recordings")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.told(req.meeting_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page)), ("expired", distilled.told(req.expired)), ("search", distilled.told(req.search)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("status", distilled.told(req.status))], [], ["password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitRecordingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1484,6 +1536,7 @@ pub fn list_kit_session_participants(req: ListKitSessionParticipantsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitSessionParticipants", method: "Realtime/ListKitSessionParticipants", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions/{session_id}/participants")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("session_id", distilled.to_value(req.session_id)), ("search", distilled.told(req.search)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page)), ("sort_order", distilled.told(req.sort_order)), ("sort_by", distilled.told(req.sort_by)), ("include_peer_events", distilled.told(req.include_peer_events)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitSessionParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1532,6 +1585,7 @@ pub fn list_kit_sessions(req: ListKitSessionsRequest) -> ListKitSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitSessions", method: "Realtime/ListKitSessions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/sessions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("page_no", distilled.told(req.page_no)), ("per_page", distilled.told(req.per_page)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("participants", distilled.told(req.participants)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("associated_id", distilled.told(req.associated_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1551,6 +1605,7 @@ pub fn list_kit_webhook_events(req: ListKitWebhookEventsRequest) -> ListKitWebho
     target.push("/webhooks/all")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitWebhookEvents", method: "Realtime/ListKitWebhookEvents", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks/all")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListKitWebhookEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1575,6 +1630,7 @@ pub fn list_kit_webhooks(req: ListKitWebhooksRequest) -> ListKitWebhooksResponse
     target.push("/webhooks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKitWebhooks", method: "Realtime/ListKitWebhooks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kit_webhooks_match(f) }, { res, mode => distilled.json_body<ListKitWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1611,6 +1667,7 @@ pub fn list_moq_relays(req: ListMoqRelaysRequest) -> Option<Vec<RelayListItem>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMoqRelays", method: "Realtime/ListMoqRelays", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("per_page", distilled.told(req.per_page)), ("asc", distilled.told(req.asc))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RelayListItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1631,6 +1688,7 @@ pub fn list_moq_relay_tokens(req: ListMoqRelayTokensRequest) -> ListMoqRelayToke
     target.push("/tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMoqRelayTokens", method: "Realtime/ListMoqRelayTokens", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}/tokens")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListMoqRelayTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1658,6 +1716,7 @@ pub fn mute_kit_meeting_active(req: MuteKitMeetingActiveRequest) -> MuteKitMeeti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.MuteKitMeetingActive", method: "Realtime/MuteKitMeetingActive", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<MuteKitMeetingActiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1685,6 +1744,7 @@ pub fn mute_kit_meeting_active_all(req: MuteKitMeetingActiveAllRequest) -> MuteK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.MuteKitMeetingActiveAll", method: "Realtime/MuteKitMeetingActiveAll", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-session/mute-all")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<MuteKitMeetingActiveAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1715,6 +1775,7 @@ pub fn refresh_kit_meeting_participant_token(req: RefreshKitMeetingParticipantTo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RefreshKitMeetingParticipantToken", method: "Realtime/RefreshKitMeetingParticipantToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("participant_id", distilled.to_value(req.participant_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RefreshKitMeetingParticipantTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1749,6 +1810,7 @@ pub fn replace_kit_meeting(req: ReplaceKitMeetingRequest) -> ReplaceKitMeetingRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceKitMeeting", method: "Realtime/ReplaceKitMeeting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], ["password", "private_key", "secret"], ["password", "secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceKitMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1780,6 +1842,7 @@ pub fn replace_kit_meeting_participant(req: ReplaceKitMeetingParticipantRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceKitMeetingParticipant", method: "Realtime/ReplaceKitMeetingParticipant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("participant_id", distilled.to_value(req.participant_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceKitMeetingParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1808,6 +1871,7 @@ pub fn replace_kit_preset(req: ReplaceKitPresetRequest) -> ReplaceKitPresetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceKitPreset", method: "Realtime/ReplaceKitPreset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/presets/{preset_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.preset_id", .Str(req.preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("preset_id", distilled.to_value(req.preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceKitPresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1842,6 +1906,7 @@ pub fn replace_kit_webhook(req: ReplaceKitWebhookRequest) -> CreateKitWebhookRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceKitWebhook", method: "Realtime/ReplaceKitWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_kit_webhook_match(f) }, { res, mode => distilled.json_body<CreateKitWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1940,7 @@ pub fn revoke_kit_meeting_participant_token(req: RevokeKitMeetingParticipantToke
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RevokeKitMeetingParticipantToken", method: "Realtime/RevokeKitMeetingParticipantToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/participants/{participant_id}/token")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone())), ("cloudflare.participant_id", .Str(req.participant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id)), ("participant_id", distilled.to_value(req.participant_id))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RevokeKitMeetingParticipantTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1903,6 +1969,7 @@ pub fn start_kit_livestream(req: StartKitLivestreamRequest) -> StartKitLivestrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.StartKitLivestream", method: "Realtime/StartKitLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/livestreams")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], ["stream_key"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StartKitLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1939,6 +2006,7 @@ pub fn start_kit_recording(req: StartKitRecordingRequest) -> StartKitRecordingRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.StartKitRecording", method: "Realtime/StartKitRecording", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/recordings")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], ["password", "private_key", "secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StartKitRecordingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1968,6 +2036,7 @@ pub fn start_kit_recording_track(req: StartKitRecordingTrackRequest) -> StartKit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.StartKitRecordingTrack", method: "Realtime/StartKitRecordingTrack", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/recordings/track")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StartKitRecordingTrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1989,6 +2058,7 @@ pub fn stop_kit_livestream(req: StopKitLivestreamRequest) -> StopKitLivestreamRe
     target.push("/active-livestream/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.StopKitLivestream", method: "Realtime/StopKitLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}/active-livestream/stop")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id)), ("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StopKitLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2017,6 +2087,7 @@ pub fn update_moq_relay(req: UpdateMoqRelayRequest) -> UpdateMoqRelayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateMoqRelay", method: "Realtime/UpdateMoqRelay", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateMoqRelayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

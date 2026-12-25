@@ -26,6 +26,7 @@ pub fn add_ip(req: AddIpRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpn-sans/{rpn_san_id}/ips"))]
     distilled.push_fact(mut facts, "scaleway.rpn_san_id", distilled.to_value(req.rpn_san_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.AddIp", method: "DediboxRpnSanV1/AddIp", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("rpn_san_id", distilled.to_value(req.rpn_san_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn create_rpn_san(req: CreateRpnSanRequest) -> Service
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateRpnSan", method: "DediboxRpnSanV1/CreateRpnSan", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpn-sans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn delete_rpn_san(req: DeleteRpnSanRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpn-sans/{rpn_san_id}"))]
     distilled.push_fact(mut facts, "scaleway.rpn_san_id", distilled.to_value(req.rpn_san_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DeleteRpnSan", method: "DediboxRpnSanV1/DeleteRpnSan", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("rpn_san_id", distilled.to_value(req.rpn_san_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_rpn_san(req: GetRpnSanRequest) -> RpnSan
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpn-sans/{rpn_san_id}"))]
     distilled.push_fact(mut facts, "scaleway.rpn_san_id", distilled.to_value(req.rpn_san_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.GetRpnSan", method: "DediboxRpnSanV1/GetRpnSan", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("rpn_san_id", distilled.to_value(req.rpn_san_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RpnSan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -106,6 +110,7 @@ pub fn list_available_ips(req: ListAvailableIpsRequest) -> ListIpsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpn-sans/{rpn_san_id}/available-ips"))]
     distilled.push_fact(mut facts, "scaleway.rpn_san_id", distilled.to_value(req.rpn_san_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.ListAvailableIps", method: "DediboxRpnSanV1/ListAvailableIps", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("rpn_san_id", distilled.to_value(req.rpn_san_id)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -128,6 +133,7 @@ pub fn list_ips(req: ListIpsRequest) -> ListIpsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpn-sans/{rpn_san_id}/ips"))]
     distilled.push_fact(mut facts, "scaleway.rpn_san_id", distilled.to_value(req.rpn_san_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.ListIps", method: "DediboxRpnSanV1/ListIps", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("rpn_san_id", distilled.to_value(req.rpn_san_id)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn list_rpn_sans(req: ListRpnSansRequest) -> ListRpnSansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRpnSans", method: "DediboxRpnSanV1/ListRpnSans", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpn-sans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRpnSansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -214,6 +221,7 @@ pub fn remove_ip(req: RemoveIpRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpn-sans/{rpn_san_id}/ips"))]
     distilled.push_fact(mut facts, "scaleway.rpn_san_id", distilled.to_value(req.rpn_san_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.RemoveIp", method: "DediboxRpnSanV1/RemoveIp", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("rpn_san_id", distilled.to_value(req.rpn_san_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

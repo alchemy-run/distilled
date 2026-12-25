@@ -47,6 +47,7 @@ pub fn list_activity_log(req: ListActivityLogRequest) -> PaginatedActivityLogLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListActivityLog", method: "ActivityLogs/ListActivityLog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/activity_log/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("item_id", distilled.told(req.item_id)), ("ordering", distilled.told(req.ordering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("scope", distilled.told(req.r#scope)), ("scopes", distilled.told(req.scopes)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activity_log_match(f) }, { res, mode => distilled.json_body<PaginatedActivityLogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -34,6 +34,7 @@ pub fn add_reminder(req: AddReminderRequest) -> AddReminderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddReminder", method: "Reminders/AddReminder", system: "slack-api", attributes: [("url.template", .Str("/reminders.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddReminderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn complete_reminder(req: CompleteReminderRequest) -> CompleteReminderRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CompleteReminder", method: "Reminders/CompleteReminder", system: "slack-api", attributes: [("url.template", .Str("/reminders.complete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CompleteReminderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn delete_reminder(req: DeleteReminderRequest) -> DeleteReminderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteReminder", method: "Reminders/DeleteReminder", system: "slack-api", attributes: [("url.template", .Str("/reminders.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteReminderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn list_reminders(req: ListRemindersRequest) -> ListRemindersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListReminders", method: "Reminders/ListReminders", system: "slack-api", attributes: [("url.template", .Str("/reminders.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListRemindersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn reminders_info(req: RemindersInfoRequest) -> RemindersInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.RemindersInfo", method: "Reminders/RemindersInfo", system: "slack-api", attributes: [("url.template", .Str("/reminders.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reminder", distilled.to_value(req.reminder)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemindersInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn create_group_epic_note(req: CreateGroupEpicNoteRequest) -> APIEntitiesNot
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupEpicNote", method: "GitLabNotes/CreateGroupEpicNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_group_wiki_page_note(req: CreateGroupWikiPageNoteRequest) -> APIEn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/wiki_pages/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupWikiPageNote", method: "GitLabNotes/CreateGroupWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -92,6 +94,7 @@ pub fn create_project_issue_note(req: CreateProjectIssueNoteRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueNote", method: "GitLabNotes/CreateProjectIssueNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueNoteWithCommandSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn create_project_merge_request_note(req: CreateProjectMergeRequestNoteReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestNote", method: "GitLabNotes/CreateProjectMergeRequestNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn create_project_snippet_note(req: CreateProjectSnippetNoteRequest) -> APIE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectSnippetNote", method: "GitLabNotes/CreateProjectSnippetNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -184,6 +189,7 @@ pub fn create_project_vulnerability_note(req: CreateProjectVulnerabilityNoteRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/vulnerabilities/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectVulnerabilityNote", method: "GitLabNotes/CreateProjectVulnerabilityNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -214,6 +220,7 @@ pub fn create_project_wiki_page_note(req: CreateProjectWikiPageNoteRequest) -> A
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/wiki_pages/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectWikiPageNote", method: "GitLabNotes/CreateProjectWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -236,6 +243,7 @@ pub fn delete_group_epic_note(req: DeleteGroupEpicNoteRequest) -> APIEntitiesNot
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupEpicNote", method: "GitLabNotes/DeleteGroupEpicNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -258,6 +266,7 @@ pub fn delete_group_wiki_page_note(req: DeleteGroupWikiPageNoteRequest) -> APIEn
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupWikiPageNote", method: "GitLabNotes/DeleteGroupWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -280,6 +289,7 @@ pub fn delete_project_issue_note(req: DeleteProjectIssueNoteRequest) -> APIEntit
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIssueNote", method: "GitLabNotes/DeleteProjectIssueNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -302,6 +312,7 @@ pub fn delete_project_merge_request_note(req: DeleteProjectMergeRequestNoteReque
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectMergeRequestNote", method: "GitLabNotes/DeleteProjectMergeRequestNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -324,6 +335,7 @@ pub fn delete_project_snippet_note(req: DeleteProjectSnippetNoteRequest) -> APIE
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectSnippetNote", method: "GitLabNotes/DeleteProjectSnippetNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -346,6 +358,7 @@ pub fn delete_project_vulnerability_note(req: DeleteProjectVulnerabilityNoteRequ
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectVulnerabilityNote", method: "GitLabNotes/DeleteProjectVulnerabilityNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -368,6 +381,7 @@ pub fn delete_project_wiki_page_note(req: DeleteProjectWikiPageNoteRequest) -> A
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectWikiPageNote", method: "GitLabNotes/DeleteProjectWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -390,6 +404,7 @@ pub fn get_group_epic_note(req: GetGroupEpicNoteRequest) -> APIEntitiesNote
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicNote", method: "GitLabNotes/GetGroupEpicNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -429,6 +444,7 @@ priv fn get_group_epic_notes_linked(req: GetGroupEpicNotesRequest) -> (Vec<APIEn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicNotes", method: "GitLabNotes/GetGroupEpicNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -492,6 +508,7 @@ pub fn get_group_wiki_page_note(req: GetGroupWikiPageNoteRequest) -> APIEntities
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupWikiPageNote", method: "GitLabNotes/GetGroupWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -531,6 +548,7 @@ priv fn get_group_wiki_page_notes_linked(req: GetGroupWikiPageNotesRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/wiki_pages/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupWikiPageNotes", method: "GitLabNotes/GetGroupWikiPageNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_wiki_page_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -594,6 +612,7 @@ pub fn get_project_issue_note(req: GetProjectIssueNoteRequest) -> APIEntitiesNot
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueNote", method: "GitLabNotes/GetProjectIssueNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -633,6 +652,7 @@ priv fn get_project_issue_notes_linked(req: GetProjectIssueNotesRequest) -> (Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueNotes", method: "GitLabNotes/GetProjectIssueNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -696,6 +716,7 @@ pub fn get_project_merge_request_note(req: GetProjectMergeRequestNoteRequest) ->
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestNote", method: "GitLabNotes/GetProjectMergeRequestNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -735,6 +756,7 @@ priv fn get_project_merge_request_notes_linked(req: GetProjectMergeRequestNotesR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestNotes", method: "GitLabNotes/GetProjectMergeRequestNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -798,6 +820,7 @@ pub fn get_project_snippet_note(req: GetProjectSnippetNoteRequest) -> APIEntitie
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetNote", method: "GitLabNotes/GetProjectSnippetNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -837,6 +860,7 @@ priv fn get_project_snippet_notes_linked(req: GetProjectSnippetNotesRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetNotes", method: "GitLabNotes/GetProjectSnippetNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_snippet_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -900,6 +924,7 @@ pub fn get_project_vulnerability_note(req: GetProjectVulnerabilityNoteRequest) -
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectVulnerabilityNote", method: "GitLabNotes/GetProjectVulnerabilityNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -939,6 +964,7 @@ priv fn get_project_vulnerability_notes_linked(req: GetProjectVulnerabilityNotes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/vulnerabilities/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectVulnerabilityNotes", method: "GitLabNotes/GetProjectVulnerabilityNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_vulnerability_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1002,6 +1028,7 @@ pub fn get_project_wiki_page_note(req: GetProjectWikiPageNoteRequest) -> APIEnti
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectWikiPageNote", method: "GitLabNotes/GetProjectWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1041,6 +1068,7 @@ priv fn get_project_wiki_page_notes_linked(req: GetProjectWikiPageNotesRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/wiki_pages/{noteable_id}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectWikiPageNotes", method: "GitLabNotes/GetProjectWikiPageNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_wiki_page_notes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1111,6 +1139,7 @@ pub fn put_group_epic_note(req: PutGroupEpicNoteRequest) -> APIEntitiesNote
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupEpicNote", method: "GitLabNotes/PutGroupEpicNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1140,6 +1169,7 @@ pub fn put_group_wiki_page_note(req: PutGroupWikiPageNoteRequest) -> APIEntities
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupWikiPageNote", method: "GitLabNotes/PutGroupWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1169,6 +1199,7 @@ pub fn put_project_issue_note(req: PutProjectIssueNoteRequest) -> APIEntitiesNot
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIssueNote", method: "GitLabNotes/PutProjectIssueNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1198,6 +1229,7 @@ pub fn put_project_merge_request_note(req: PutProjectMergeRequestNoteRequest) ->
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectMergeRequestNote", method: "GitLabNotes/PutProjectMergeRequestNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1227,6 +1259,7 @@ pub fn put_project_snippet_note(req: PutProjectSnippetNoteRequest) -> APIEntitie
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectSnippetNote", method: "GitLabNotes/PutProjectSnippetNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1256,6 +1289,7 @@ pub fn put_project_vulnerability_note(req: PutProjectVulnerabilityNoteRequest) -
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectVulnerabilityNote", method: "GitLabNotes/PutProjectVulnerabilityNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1285,6 +1319,7 @@ pub fn put_project_wiki_page_note(req: PutProjectWikiPageNoteRequest) -> APIEnti
     distilled.set_fact(mut facts, "gitlab.noteable_id", .Int(req.noteable_id))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectWikiPageNote", method: "GitLabNotes/PutProjectWikiPageNote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("noteable_id", distilled.to_value(req.noteable_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

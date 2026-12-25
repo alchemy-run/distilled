@@ -28,6 +28,7 @@ pub fn change_mariadb_password(req: ChangeMariadbPasswordRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeMariadbPassword", method: "Mariadb/ChangeMariadbPassword", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.changePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => change_mariadb_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn change_mariadb_status(req: ChangeMariadbStatusRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeMariadbStatus", method: "Mariadb/ChangeMariadbStatus", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.changeStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_mariadb_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn create_mariadb(req: CreateMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateMariadb", method: "Mariadb/CreateMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword", "databaseRootPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn delete_mariadb(req: DeleteMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteMariadb", method: "Mariadb/DeleteMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn deploy_mariadb(req: DeployMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployMariadb", method: "Mariadb/DeployMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +184,7 @@ pub fn get_mariadb(req: GetMariadbRequest) -> std.json.Value
     distilled.push_query(mut target, "mariadbId", req.mariadb_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetMariadb", method: "Mariadb/GetMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mariadbId", distilled.to_value(req.mariadb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +216,7 @@ pub fn move_mariadb(req: MoveMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MoveMariadb", method: "Mariadb/MoveMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +251,7 @@ pub fn read_mariadb_logs(req: ReadMariadbLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadMariadbLogs", method: "Mariadb/ReadMariadbLogs", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mariadbId", distilled.to_value(req.mariadb_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mariadb_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +282,7 @@ pub fn rebuild_mariadb(req: RebuildMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RebuildMariadb", method: "Mariadb/RebuildMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.rebuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +313,7 @@ pub fn reload_mariadb(req: ReloadMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadMariadb", method: "Mariadb/ReloadMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +344,7 @@ pub fn save_mariadb_environment(req: SaveMariadbEnvironmentRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveMariadbEnvironment", method: "Mariadb/SaveMariadbEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_mariadb_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +375,7 @@ pub fn save_mariadb_external_port(req: SaveMariadbExternalPortRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveMariadbExternalPort", method: "Mariadb/SaveMariadbExternalPort", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.saveExternalPort"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_mariadb_external_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +424,7 @@ pub fn search_mariadb(req: SearchMariadbRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchMariadb", method: "Mariadb/SearchMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("appName", distilled.told(req.app_name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("environmentId", distilled.told(req.environment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +455,7 @@ pub fn start_mariadb(req: StartMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartMariadb", method: "Mariadb/StartMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +485,7 @@ pub fn stop_mariadb(req: StopMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopMariadb", method: "Mariadb/StopMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +549,7 @@ pub fn update_mariadb(req: UpdateMariadbRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateMariadb", method: "Mariadb/UpdateMariadb", system: "dokploy-api", attributes: [("url.template", .Str("/mariadb.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword", "databaseRootPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_mariadb_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

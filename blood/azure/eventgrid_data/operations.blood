@@ -26,6 +26,7 @@ pub fn publish_cloud_event_events(req: PublishCloudEventEventsRequest) -> ()
     headers.push(("Content-Type", "application/cloudevents-batch+json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "EventgridData.PublishCloudEventEvents", method: "EventgridData/PublishCloudEventEvents", system: "azure-api", attributes: [("url.template", .Str("/api/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("topicHostname", distilled.to_value(req.topic_hostname)), ("aeg-channel-name", distilled.told(req.aeg_channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn publish_custom_event_events(req: PublishCustomEventEventsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridData.PublishCustomEventEvents", method: "EventgridData/PublishCustomEventEvents", system: "azure-api", attributes: [("url.template", .Str("/api/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("topicHostname", distilled.to_value(req.topic_hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn publish_event_grid_events(req: PublishEventGridEventsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "EventgridData.PublishEventGridEvents", method: "EventgridData/PublishEventGridEvents", system: "azure-api", attributes: [("url.template", .Str("/api/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("topicHostname", distilled.to_value(req.topic_hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

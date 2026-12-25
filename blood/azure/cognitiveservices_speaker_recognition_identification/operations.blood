@@ -33,6 +33,7 @@ pub fn create_text_independent_enrollment(req: CreateTextIndependentEnrollmentRe
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.CreateTextIndependentEnrollment", method: "CognitiveservicesSpeakerRecognitionIdentification/CreateTextIndependentEnrollment", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles/{profileId}/enrollments")), ("azure.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("profileId", distilled.to_value(req.profile_id)), ("ignoreMinLength", distilled.told(req.ignore_min_length))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TiEnrollmentInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn create_text_independent_profile(req: CreateTextIndependentProfileRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.CreateTextIndependentProfile", method: "CognitiveservicesSpeakerRecognitionIdentification/CreateTextIndependentProfile", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_text_independent_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn delete_text_independent_profile(req: DeleteTextIndependentProfileRequest)
     distilled.push_query(mut target, "api-version", "2021-09-05")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.DeleteTextIndependentProfile", method: "CognitiveservicesSpeakerRecognitionIdentification/DeleteTextIndependentProfile", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles/{profileId}")), ("azure.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn get_text_independent_profile(req: GetTextIndependentProfileRequest) -> Ti
     distilled.push_query(mut target, "api-version", "2021-09-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.GetTextIndependentProfile", method: "CognitiveservicesSpeakerRecognitionIdentification/GetTextIndependentProfile", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles/{profileId}")), ("azure.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TiProfileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn list_text_independent_activation_phrases(req: ListTextIndependentActivati
     distilled.push_query(mut target, "api-version", "2021-09-05")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.ListTextIndependentActivationPhrases", method: "CognitiveservicesSpeakerRecognitionIdentification/ListTextIndependentActivationPhrases", system: "azure-api", attributes: [("url.template", .Str("/text-independent/phrases/{locale}")), ("azure.locale", .Str(req.locale.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("locale", distilled.to_value(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActivationPhraseInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn list_text_independent_profiles(req: ListTextIndependentProfilesRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-09-05")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.ListTextIndependentProfiles", method: "CognitiveservicesSpeakerRecognitionIdentification/ListTextIndependentProfiles", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TiProfileInfoList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn reset_text_independent_profile(req: ResetTextIndependentProfileRequest) -
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.ResetTextIndependentProfile", method: "CognitiveservicesSpeakerRecognitionIdentification/ResetTextIndependentProfile", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles/{profileId}:reset")), ("azure.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("profileId", distilled.to_value(req.profile_id))], [], [], [("location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => reset_text_independent_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -238,6 +245,7 @@ pub fn text_independent_identify_single_speaker(req: TextIndependentIdentifySing
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeakerRecognitionIdentification.TextIndependentIdentifySingleSpeaker", method: "CognitiveservicesSpeakerRecognitionIdentification/TextIndependentIdentifySingleSpeaker", system: "azure-api", attributes: [("url.template", .Str("/text-independent/profiles:identifySingleSpeaker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("profileIds", distilled.to_value(req.profile_ids)), ("ignoreMinLength", distilled.told(req.ignore_min_length))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IdentifiedSingleSpeakerInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

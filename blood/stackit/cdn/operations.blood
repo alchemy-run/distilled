@@ -46,6 +46,7 @@ pub fn create_distribution(req: CreateDistributionRequest) -> CreateDistribution
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateDistribution", method: "Cdn/CreateDistribution", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], ["accessKeyId", "password", "secretAccessKey", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_distribution_match(f) }, { res, mode => distilled.json_body<CreateDistributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_waf_custom_rule(req: CreateWafCustomRuleRequest) -> CreateWafCusto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateWafCustomRule", method: "Cdn/CreateWafCustomRule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/waf/customRules")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_waf_custom_rule_match(f) }, { res, mode => distilled.json_body<CreateWafCustomRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn delete_custom_domain(req: DeleteCustomDomainRequest) -> DeleteCustomDomai
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCustomDomain", method: "Cdn/DeleteCustomDomain", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/customDomains/{domain}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone())), ("stackit.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("domain", distilled.to_value(req.domain)), ("intentId", distilled.told(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_domain_match(f) }, { res, mode => distilled.json_body<DeleteCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn delete_distribution(req: DeleteDistributionRequest) -> DeleteDistribution
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteDistribution", method: "Cdn/DeleteDistribution", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("intentId", distilled.told(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_distribution_match(f) }, { res, mode => distilled.json_body<DeleteDistributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +177,7 @@ pub fn delete_waf_custom_rule(req: DeleteWafCustomRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteWafCustomRule", method: "Cdn/DeleteWafCustomRule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/waf/customRules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_waf_custom_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +214,7 @@ pub fn find_cache_paths(req: FindCachePathsRequest) -> FindCachePathsResponse
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.FindCachePaths", method: "Cdn/FindCachePaths", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/cache/paths")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_cache_paths_match(f) }, { res, mode => distilled.json_body<FindCachePathsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +247,7 @@ pub fn get_cache_info(req: GetCacheInfoRequest) -> GetCacheInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCacheInfo", method: "Cdn/GetCacheInfo", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/cache")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("purgePath", distilled.told(req.purge_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cache_info_match(f) }, { res, mode => distilled.json_body<GetCacheInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +277,7 @@ pub fn get_custom_domain(req: GetCustomDomainRequest) -> GetCustomDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCustomDomain", method: "Cdn/GetCustomDomain", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/customDomains/{domain}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone())), ("stackit.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_domain_match(f) }, { res, mode => distilled.json_body<GetCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +310,7 @@ pub fn get_distribution(req: GetDistributionRequest) -> GetDistributionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetDistribution", method: "Cdn/GetDistribution", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("withWafStatus", distilled.told(req.with_waf_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_distribution_match(f) }, { res, mode => distilled.json_body<GetDistributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +371,7 @@ pub fn get_logs(req: GetLogsRequest) -> GetLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetLogs", method: "Cdn/GetLogs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/logs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("pageSize", distilled.told(req.page_size)), ("pageIdentifier", distilled.told(req.page_identifier)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("wafAction", distilled.told(req.waf_action)), ("dataCenterRegion", distilled.told(req.data_center_region)), ("requestCountryCode", distilled.told(req.request_country_code)), ("statusCode", distilled.told(req.status_code)), ("cacheHit", distilled.told(req.cache_hit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_match(f) }, { res, mode => distilled.json_body<GetLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +402,7 @@ pub fn get_logs_search_filters(req: GetLogsSearchFiltersRequest) -> GetLogsSearc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetLogsSearchFilters", method: "Cdn/GetLogsSearchFilters", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/logs/searchFilters")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_search_filters_match(f) }, { res, mode => distilled.json_body<GetLogsSearchFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +448,7 @@ pub fn get_statistics(req: GetStatisticsRequest) -> GetStatisticsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetStatistics", method: "Cdn/GetStatistics", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/statistics")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.told(req.to)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_statistics_match(f) }, { res, mode => distilled.json_body<GetStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +476,7 @@ pub fn get_waf_custom_rule(req: GetWafCustomRuleRequest) -> GetWafCustomRuleResp
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetWafCustomRule", method: "Cdn/GetWafCustomRule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/waf/customRules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_waf_custom_rule_match(f) }, { res, mode => distilled.json_body<GetWafCustomRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +519,7 @@ pub fn list_distributions(req: ListDistributionsRequest) -> ListDistributionsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListDistributions", method: "Cdn/ListDistributions", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("withWafStatus", distilled.told(req.with_waf_status)), ("pageIdentifier", distilled.told(req.page_identifier)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_match(f) }, { res, mode => distilled.json_body<ListDistributionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +545,7 @@ pub fn list_waf_collections(req: ListWafCollectionsRequest) -> ListWafCollection
     target.push("/waf/collections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListWafCollections", method: "Cdn/ListWafCollections", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/waf/collections")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waf_collections_match(f) }, { res, mode => distilled.json_body<ListWafCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +571,7 @@ pub fn list_waf_custom_rules(req: ListWafCustomRulesRequest) -> ListWafCustomRul
     target.push("/waf/customRules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListWafCustomRules", method: "Cdn/ListWafCustomRules", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/waf/customRules")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waf_custom_rules_match(f) }, { res, mode => distilled.json_body<ListWafCustomRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +605,7 @@ pub fn patch_distribution(req: PatchDistributionRequest) -> PatchDistributionRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchDistribution", method: "Cdn/PatchDistribution", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id))], ["accessKeyId", "password", "secretAccessKey", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_distribution_match(f) }, { res, mode => distilled.json_body<PatchDistributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +644,7 @@ pub fn patch_waf_custom_rule(req: PatchWafCustomRuleRequest) -> PatchWafCustomRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchWafCustomRule", method: "Cdn/PatchWafCustomRule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/waf/customRules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_waf_custom_rule_match(f) }, { res, mode => distilled.json_body<PatchWafCustomRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +680,7 @@ pub fn purge_cache(req: PurgeCacheRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PurgeCache", method: "Cdn/PurgeCache", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/cache/purge")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_cache_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +716,7 @@ pub fn put_custom_domain(req: PutCustomDomainRequest) -> PutCustomDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PutCustomDomain", method: "Cdn/PutCustomDomain", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/distributions/{distributionId}/customDomains/{domain}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.distribution_id", .Str(req.distribution_id.clone())), ("stackit.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("distributionId", distilled.to_value(req.distribution_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_custom_domain_match(f) }, { res, mode => distilled.json_body<PutCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

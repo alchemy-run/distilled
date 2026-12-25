@@ -25,6 +25,7 @@ pub fn get_logical_products(req: GetLogicalProductsRequest) -> LogicalProduct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.GetLogicalProducts", method: "cloudproductregistry/GetLogicalProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logical_products_match(f) }, { res, mode => distilled.json_body<LogicalProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_logical_products_variants(req: GetLogicalProductsVariantsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.GetLogicalProductsVariants", method: "cloudproductregistry/GetLogicalProductsVariants", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logical_products_variants_match(f) }, { res, mode => distilled.json_body<LogicalProductVariant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn get_product_suites(req: GetProductSuitesRequest) -> ProductSuite
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.GetProductSuites", method: "cloudproductregistry/GetProductSuites", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_suites_match(f) }, { res, mode => distilled.json_body<ProductSuite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn list_logical_products(req: ListLogicalProductsRequest) -> ListLogicalProd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.ListLogicalProducts", method: "cloudproductregistry/ListLogicalProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/logicalProducts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logical_products_match(f) }, { res, mode => distilled.json_body<ListLogicalProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +172,7 @@ pub fn list_logical_products_variants(req: ListLogicalProductsVariantsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.ListLogicalProductsVariants", method: "cloudproductregistry/ListLogicalProductsVariants", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+parent}/variants")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logical_products_variants_match(f) }, { res, mode => distilled.json_body<ListLogicalProductVariantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn list_product_suites(req: ListProductSuitesRequest) -> ListProductSuitesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.ListProductSuites", method: "cloudproductregistry/ListProductSuites", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/productSuites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_suites_match(f) }, { res, mode => distilled.json_body<ListProductSuitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +268,7 @@ pub fn lookup_entity_logical_products(req: LookupEntityLogicalProductsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.LookupEntityLogicalProducts", method: "cloudproductregistry/LookupEntityLogicalProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+lookupUri}:lookupEntity")), ("gcp.lookup_uri", .Str(req.lookup_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lookupUri", distilled.to_value(req.lookup_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_entity_logical_products_match(f) }, { res, mode => distilled.json_body<LookupEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +298,7 @@ pub fn lookup_entity_logical_products_variants(req: LookupEntityLogicalProductsV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.LookupEntityLogicalProductsVariants", method: "cloudproductregistry/LookupEntityLogicalProductsVariants", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+lookupUri}:lookupEntity")), ("gcp.lookup_uri", .Str(req.lookup_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lookupUri", distilled.to_value(req.lookup_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_entity_logical_products_variants_match(f) }, { res, mode => distilled.json_body<LookupEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +328,7 @@ pub fn lookup_entity_product_suites(req: LookupEntityProductSuitesRequest) -> Lo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudproductregistry.LookupEntityProductSuites", method: "cloudproductregistry/LookupEntityProductSuites", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudproductregistry")), ("url.template", .Str("v1/{+lookupUri}:lookupEntity")), ("gcp.lookup_uri", .Str(req.lookup_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("lookupUri", distilled.to_value(req.lookup_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_entity_product_suites_match(f) }, { res, mode => distilled.json_body<LookupEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -44,6 +44,7 @@ pub fn describe_services(req: DescribeServicesRequest) -> DescribeServicesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pricing.DescribeServices", method: "Pricing/DescribeServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_services_match(f) }, { res, mode => distilled.json_body<DescribeServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +130,7 @@ pub fn get_attribute_values(req: GetAttributeValuesRequest) -> GetAttributeValue
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pricing.GetAttributeValues", method: "Pricing/GetAttributeValues", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attribute_values_match(f) }, { res, mode => distilled.json_body<GetAttributeValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +215,7 @@ pub fn get_price_list_file_url(req: GetPriceListFileUrlRequest) -> GetPriceListF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pricing.GetPriceListFileUrl", method: "Pricing/GetPriceListFileUrl", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_price_list_file_url_match(f) }, { res, mode => distilled.json_body<GetPriceListFileUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +262,7 @@ pub fn get_products(req: GetProductsRequest) -> GetProductsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pricing.GetProducts", method: "Pricing/GetProducts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_products_match(f) }, { res, mode => distilled.json_body<GetProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +357,7 @@ pub fn list_price_lists(req: ListPriceListsRequest) -> ListPriceListsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pricing.ListPriceLists", method: "Pricing/ListPriceLists", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_price_lists_match(f) }, { res, mode => distilled.json_body<ListPriceListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

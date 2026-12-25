@@ -33,6 +33,7 @@ pub fn create_paths_v2_segment_to_funnel(req: CreatePathsV2SegmentToFunnelReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePathsV2SegmentToFunnel", method: "PathsV2/CreatePathsV2SegmentToFunnel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/paths_v2/segment_to_funnel/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_paths_v2_segment_to_funnel_match(f) }, { res, mode => distilled.json_body<PathsV2SegmentToFunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

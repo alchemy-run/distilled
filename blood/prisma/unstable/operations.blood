@@ -31,6 +31,7 @@ pub fn create_auth_github_actions_postgres(req: CreateAuthGithubActionsPostgresR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateAuthGithubActionsPostgres", method: "Prisma/CreateAuthGithubActionsPostgres", system: "prisma-api", attributes: [("url.template", .Str("/v1/auth/github-actions/postgres"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_auth_github_actions_postgres_match(f) }, { res, mode => distilled.json_body<CreateAuthGithubActionsPostgresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn create_auth_github_actions_token(req: CreateAuthGithubActionsTokenRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateAuthGithubActionsToken", method: "Prisma/CreateAuthGithubActionsToken", system: "prisma-api", attributes: [("url.template", .Str("/v1/auth/github-actions/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_auth_github_actions_token_match(f) }, { res, mode => distilled.json_body<CreateAuthGithubActionsTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn create_auth_sandbox_token(req: CreateAuthSandboxTokenRequest) -> CreateAu
     let target: str = "/v1/auth/sandbox/token"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Prisma.CreateAuthSandboxToken", method: "Prisma/CreateAuthSandboxToken", system: "prisma-api", attributes: [("url.template", .Str("/v1/auth/sandbox/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => prisma.api_match(f) }, { res, mode => distilled.json_body<CreateAuthSandboxTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail prisma.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn create_build(req: CreateBuildRequest) -> CreateBuildResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateBuild", method: "Prisma/CreateBuild", system: "prisma-api", attributes: [("url.template", .Str("/v1/builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_build_match(f) }, { res, mode => distilled.json_body<CreateBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +163,7 @@ pub fn create_deployment_start(req: CreateDeploymentStartRequest) -> CreateDeplo
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Prisma.CreateDeploymentStart", method: "Prisma/CreateDeploymentStart", system: "prisma-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}/start")), ("prisma.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_start_match(f) }, { res, mode => distilled.json_body<CreateDeploymentStartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +196,7 @@ pub fn create_deployment_stop(req: CreateDeploymentStopRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Prisma.CreateDeploymentStop", method: "Prisma/CreateDeploymentStop", system: "prisma-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}/stop")), ("prisma.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_stop_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +230,7 @@ pub fn create_domain_ownership_verify(req: CreateDomainOwnershipVerifyRequest) -
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Prisma.CreateDomainOwnershipVerify", method: "Prisma/CreateDomainOwnershipVerify", system: "prisma-api", attributes: [("url.template", .Str("/v1/domain-ownerships/{domainOwnershipId}/verify")), ("prisma.domain_ownership_id", .Str(req.domain_ownership_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainOwnershipId", distilled.to_value(req.domain_ownership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_ownership_verify_match(f) }, { res, mode => distilled.json_body<CreateDomainOwnershipVerifyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +262,7 @@ pub fn create_domain_retry(req: CreateDomainRetryRequest) -> CreateDomainRetryRe
     target.push("/retry")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Prisma.CreateDomainRetry", method: "Prisma/CreateDomainRetry", system: "prisma-api", attributes: [("url.template", .Str("/v1/domains/{domainId}/retry")), ("prisma.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_retry_match(f) }, { res, mode => distilled.json_body<CreateDomainRetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +305,7 @@ pub fn create_environment_variable(req: CreateEnvironmentVariableRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateEnvironmentVariable", method: "Prisma/CreateEnvironmentVariable", system: "prisma-api", attributes: [("url.template", .Str("/v1/environment-variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_variable_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +348,7 @@ pub fn create_project_branch(req: CreateProjectBranchRequest) -> CreateProjectBr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateProjectBranch", method: "Prisma/CreateProjectBranch", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches")), ("prisma.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_branch_match(f) }, { res, mode => distilled.json_body<CreateProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +392,7 @@ pub fn create_project_branch_alchemy_state_lease(req: CreateProjectBranchAlchemy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateProjectBranchAlchemyStateLease", method: "Prisma/CreateProjectBranchAlchemyStateLease", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/lease")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_branch_alchemy_state_lease_match(f) }, { res, mode => distilled.json_body<CreateProjectBranchAlchemyStateLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +434,7 @@ pub fn create_scm_installations_install_intent(req: CreateScmInstallationsInstal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateScmInstallationsInstallIntent", method: "Prisma/CreateScmInstallationsInstallIntent", system: "prisma-api", attributes: [("url.template", .Str("/v1/scm-installations/install-intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scm_installations_install_intent_match(f) }, { res, mode => distilled.json_body<CreateScmInstallationsInstallIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +482,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateService", method: "Prisma/CreateService", system: "prisma-api", attributes: [("url.template", .Str("/v1/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +527,7 @@ pub fn create_service_domain(req: CreateServiceDomainRequest) -> CreateServiceDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateServiceDomain", method: "Prisma/CreateServiceDomain", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/domains")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_domain_match(f) }, { res, mode => distilled.json_body<CreateServiceDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +571,7 @@ pub fn create_service_promote(req: CreateServicePromoteRequest) -> CreateService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateServicePromote", method: "Prisma/CreateServicePromote", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/promote")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_promote_match(f) }, { res, mode => distilled.json_body<CreateServicePromoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +615,7 @@ pub fn create_service_rollback(req: CreateServiceRollbackRequest) -> CreateServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateServiceRollback", method: "Prisma/CreateServiceRollback", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/rollback")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_rollback_match(f) }, { res, mode => distilled.json_body<CreateServiceRollbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +669,7 @@ pub fn create_service_url(req: CreateServiceUrlRequest) -> CreateServiceUrlRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateServiceUrl", method: "Prisma/CreateServiceUrl", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/urls")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_url_match(f) }, { res, mode => distilled.json_body<CreateServiceUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +715,7 @@ pub fn create_source_repository(req: CreateSourceRepositoryRequest) -> CreateSou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateSourceRepository", method: "Prisma/CreateSourceRepository", system: "prisma-api", attributes: [("url.template", .Str("/v1/source-repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_source_repository_match(f) }, { res, mode => distilled.json_body<CreateSourceRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +750,7 @@ pub fn create_url_check(req: CreateUrlCheckRequest) -> CreateUrlCheckResponse
     target.push("/check")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Prisma.CreateUrlCheck", method: "Prisma/CreateUrlCheck", system: "prisma-api", attributes: [("url.template", .Str("/v1/urls/{id}/check")), ("prisma.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_url_check_match(f) }, { res, mode => distilled.json_body<CreateUrlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +785,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateWorkspace", method: "Prisma/CreateWorkspace", system: "prisma-api", attributes: [("url.template", .Str("/v1/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +827,7 @@ pub fn create_workspace_domain_ownership(req: CreateWorkspaceDomainOwnershipRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.CreateWorkspaceDomainOwnership", method: "Prisma/CreateWorkspaceDomainOwnership", system: "prisma-api", attributes: [("url.template", .Str("/v1/workspaces/{workspaceId}/domain-ownerships")), ("prisma.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_domain_ownership_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceDomainOwnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +858,7 @@ pub fn delete_branch(req: DeleteBranchRequest) -> ()
     distilled.push_label(mut target, "branchId", req.branch_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteBranch", method: "Prisma/DeleteBranch", system: "prisma-api", attributes: [("url.template", .Str("/v1/branches/{branchId}")), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +890,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> ()
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteDeployment", method: "Prisma/DeleteDeployment", system: "prisma-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}")), ("prisma.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +921,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> ()
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteDomain", method: "Prisma/DeleteDomain", system: "prisma-api", attributes: [("url.template", .Str("/v1/domains/{domainId}")), ("prisma.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +950,7 @@ pub fn delete_domain_ownership(req: DeleteDomainOwnershipRequest) -> ()
     distilled.push_label(mut target, "domainOwnershipId", req.domain_ownership_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteDomainOwnership", method: "Prisma/DeleteDomainOwnership", system: "prisma-api", attributes: [("url.template", .Str("/v1/domain-ownerships/{domainOwnershipId}")), ("prisma.domain_ownership_id", .Str(req.domain_ownership_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainOwnershipId", distilled.to_value(req.domain_ownership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_ownership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +979,7 @@ pub fn delete_environment_variable(req: DeleteEnvironmentVariableRequest) -> ()
     distilled.push_label(mut target, "envVarId", req.env_var_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteEnvironmentVariable", method: "Prisma/DeleteEnvironmentVariable", system: "prisma-api", attributes: [("url.template", .Str("/v1/environment-variables/{envVarId}")), ("prisma.env_var_id", .Str(req.env_var_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("envVarId", distilled.to_value(req.env_var_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1012,7 @@ pub fn delete_project_branch_alchemy_state_lease(req: DeleteProjectBranchAlchemy
     target.push("/alchemy-state/lease")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteProjectBranchAlchemyStateLease", method: "Prisma/DeleteProjectBranchAlchemyStateLease", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/lease")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_branch_alchemy_state_lease_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1051,7 @@ pub fn delete_project_branch_alchemy_state_state_stack(req: DeleteProjectBranchA
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteProjectBranchAlchemyStateStateStack", method: "Prisma/DeleteProjectBranchAlchemyStateStateStack", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.told(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_branch_alchemy_state_state_stack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1089,7 @@ pub fn delete_project_branch_alchemy_state_state_stack_stage_resource(req: Delet
     distilled.push_label(mut target, "fqn", req.fqn)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteProjectBranchAlchemyStateStateStackStageResource", method: "Prisma/DeleteProjectBranchAlchemyStateStateStackStageResource", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/resources/{fqn}")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone())), ("prisma.fqn", .Str(req.fqn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage)), ("fqn", distilled.to_value(req.fqn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_branch_alchemy_state_state_stack_stage_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1120,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteService", method: "Prisma/DeleteService", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1150,7 @@ pub fn delete_source_repository(req: DeleteSourceRepositoryRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteSourceRepository", method: "Prisma/DeleteSourceRepository", system: "prisma-api", attributes: [("url.template", .Str("/v1/source-repositories/{id}")), ("prisma.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1178,7 @@ pub fn delete_url(req: DeleteUrlRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Prisma.DeleteUrl", method: "Prisma/DeleteUrl", system: "prisma-api", attributes: [("url.template", .Str("/v1/urls/{id}")), ("prisma.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_url_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1206,7 @@ pub fn get_branch(req: GetBranchRequest) -> GetBranchResponse
     distilled.push_label(mut target, "branchId", req.branch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetBranch", method: "Prisma/GetBranch", system: "prisma-api", attributes: [("url.template", .Str("/v1/branches/{branchId}")), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_branch_match(f) }, { res, mode => distilled.json_body<GetBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1200,6 +1233,7 @@ pub fn get_build(req: GetBuildRequest) -> GetBuildResponse
     distilled.push_label(mut target, "buildId", req.build_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetBuild", method: "Prisma/GetBuild", system: "prisma-api", attributes: [("url.template", .Str("/v1/builds/{buildId}")), ("prisma.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("buildId", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_build_match(f) }, { res, mode => distilled.json_body<GetBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1235,6 +1269,7 @@ pub fn get_build_logs(req: GetBuildLogsRequest) -> GetBuildLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetBuildLogs", method: "Prisma/GetBuildLogs", system: "prisma-api", attributes: [("url.template", .Str("/v1/builds/{buildId}/logs")), ("prisma.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("buildId", distilled.to_value(req.build_id)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_build_logs_match(f) }, { res, mode => distilled.json_body<GetBuildLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1314,7 @@ pub fn get_builds(req: GetBuildsRequest) -> GetBuildsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetBuilds", method: "Prisma/GetBuilds", system: "prisma-api", attributes: [("url.template", .Str("/v1/builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("projectId", distilled.told(req.project_id)), ("branchId", distilled.told(req.branch_id)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_builds_match(f) }, { res, mode => distilled.json_body<GetBuildsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1344,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetDeployment", method: "Prisma/GetDeployment", system: "prisma-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}")), ("prisma.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1389,7 @@ pub fn get_deployment_logs(req: GetDeploymentLogsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetDeploymentLogs", method: "Prisma/GetDeploymentLogs", system: "prisma-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}/logs")), ("prisma.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id)), ("tail", distilled.told(req.tail)), ("from_start", distilled.told(req.from_start)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_logs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1419,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetDomain", method: "Prisma/GetDomain", system: "prisma-api", attributes: [("url.template", .Str("/v1/domains/{domainId}")), ("prisma.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1408,6 +1447,7 @@ pub fn get_domain_ownership(req: GetDomainOwnershipRequest) -> GetDomainOwnershi
     distilled.push_label(mut target, "domainOwnershipId", req.domain_ownership_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetDomainOwnership", method: "Prisma/GetDomainOwnership", system: "prisma-api", attributes: [("url.template", .Str("/v1/domain-ownerships/{domainOwnershipId}")), ("prisma.domain_ownership_id", .Str(req.domain_ownership_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainOwnershipId", distilled.to_value(req.domain_ownership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_ownership_match(f) }, { res, mode => distilled.json_body<GetDomainOwnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1476,7 @@ pub fn get_environment_variable(req: GetEnvironmentVariableRequest) -> GetEnviro
     distilled.push_label(mut target, "envVarId", req.env_var_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetEnvironmentVariable", method: "Prisma/GetEnvironmentVariable", system: "prisma-api", attributes: [("url.template", .Str("/v1/environment-variables/{envVarId}")), ("prisma.env_var_id", .Str(req.env_var_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("envVarId", distilled.to_value(req.env_var_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_variable_match(f) }, { res, mode => distilled.json_body<GetEnvironmentVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1524,7 @@ pub fn get_environment_variables(req: GetEnvironmentVariablesRequest) -> GetEnvi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetEnvironmentVariables", method: "Prisma/GetEnvironmentVariables", system: "prisma-api", attributes: [("url.template", .Str("/v1/environment-variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("projectId", distilled.told(req.project_id)), ("class", distilled.told(req.class)), ("key", distilled.told(req.key)), ("branchId", distilled.told(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_variables_match(f) }, { res, mode => distilled.json_body<GetEnvironmentVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1558,7 @@ pub fn get_project_branch_alchemy_state_state_stacks(req: GetProjectBranchAlchem
     target.push("/alchemy-state/state/stacks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateStateStacks", method: "Prisma/GetProjectBranchAlchemyStateStateStacks", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_alchemy_state_state_stacks_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1595,7 @@ pub fn get_project_branch_alchemy_state_state_stack_stage_output(req: GetProject
     target.push("/output")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateStateStackStageOutput", method: "Prisma/GetProjectBranchAlchemyStateStateStackStageOutput", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/output")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_alchemy_state_state_stack_stage_output_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1632,7 @@ pub fn get_project_branch_alchemy_state_state_stack_stage_replaced_resources(req
     target.push("/replaced-resources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateStateStackStageReplacedResources", method: "Prisma/GetProjectBranchAlchemyStateStateStackStageReplacedResources", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/replaced-resources")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_alchemy_state_state_stack_stage_replaced_resources_match(f) }, { res, mode => distilled.json_body<Vec<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1670,7 @@ pub fn get_project_branch_alchemy_state_state_stack_stage_resource(req: GetProje
     distilled.push_label(mut target, "fqn", req.fqn)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateStateStackStageResource", method: "Prisma/GetProjectBranchAlchemyStateStateStackStageResource", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/resources/{fqn}")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone())), ("prisma.fqn", .Str(req.fqn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage)), ("fqn", distilled.to_value(req.fqn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_alchemy_state_state_stack_stage_resource_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1707,7 @@ pub fn get_project_branch_alchemy_state_state_stack_stage_resources(req: GetProj
     target.push("/resources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateStateStackStageResources", method: "Prisma/GetProjectBranchAlchemyStateStateStackStageResources", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/resources")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_alchemy_state_state_stack_stage_resources_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1695,6 +1742,7 @@ pub fn get_project_branch_alchemy_state_state_stack_stages(req: GetProjectBranch
     target.push("/stages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateStateStackStages", method: "Prisma/GetProjectBranchAlchemyStateStateStackStages", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_alchemy_state_state_stack_stages_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1769,7 @@ pub fn get_project_branch_alchemy_state_version(req: GetProjectBranchAlchemyStat
     target.push("/alchemy-state/version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchAlchemyStateVersion", method: "Prisma/GetProjectBranchAlchemyStateVersion", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/version")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prisma.api_match(f) }, { res, mode => distilled.json_body<GetProjectBranchAlchemyStateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail prisma.api_error(found.id, failure)
@@ -1747,6 +1796,7 @@ pub fn get_project_branch_application_topology(req: GetProjectBranchApplicationT
     target.push("/application-topology")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchApplicationTopology", method: "Prisma/GetProjectBranchApplicationTopology", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/application-topology")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_application_topology_match(f) }, { res, mode => distilled.json_body<GetProjectBranchApplicationTopologyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1831,7 @@ pub fn get_project_branch_urls(req: GetProjectBranchUrlsRequest) -> GetProjectBr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetProjectBranchUrls", method: "Prisma/GetProjectBranchUrls", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/urls")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("logicalId", distilled.told(req.logical_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_urls_match(f) }, { res, mode => distilled.json_body<GetProjectBranchUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1867,7 @@ pub fn get_scm_installation_repositories(req: GetScmInstallationRepositoriesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetScmInstallationRepositories", method: "Prisma/GetScmInstallationRepositories", system: "prisma-api", attributes: [("url.template", .Str("/v1/scm-installations/{installationId}/repositories")), ("prisma.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("installationId", distilled.to_value(req.installation_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scm_installation_repositories_match(f) }, { res, mode => distilled.json_body<GetScmInstallationRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1853,6 +1905,7 @@ pub fn get_scm_installations(req: GetScmInstallationsRequest) -> GetScmInstallat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetScmInstallations", method: "Prisma/GetScmInstallations", system: "prisma-api", attributes: [("url.template", .Str("/v1/scm-installations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("workspaceId", distilled.to_value(req.workspace_id)), ("repository", distilled.told(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scm_installations_match(f) }, { res, mode => distilled.json_body<GetScmInstallationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1934,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetService", method: "Prisma/GetService", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1918,6 +1972,7 @@ pub fn get_service_deployments(req: GetServiceDeploymentsRequest) -> GetServiceD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetServiceDeployments", method: "Prisma/GetServiceDeployments", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/deployments")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_deployments_match(f) }, { res, mode => distilled.json_body<GetServiceDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1950,6 +2005,7 @@ pub fn get_service_domains(req: GetServiceDomainsRequest) -> GetServiceDomainsRe
     target.push("/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetServiceDomains", method: "Prisma/GetServiceDomains", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/domains")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_domains_match(f) }, { res, mode => distilled.json_body<GetServiceDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2053,7 @@ pub fn get_services(req: GetServicesRequest) -> GetServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetServices", method: "Prisma/GetServices", system: "prisma-api", attributes: [("url.template", .Str("/v1/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("projectId", distilled.told(req.project_id)), ("logicalId", distilled.told(req.logical_id)), ("branchId", distilled.told(req.branch_id)), ("branchGitName", distilled.told(req.branch_git_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_match(f) }, { res, mode => distilled.json_body<GetServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2027,6 +2084,7 @@ pub fn get_service_urls(req: GetServiceUrlsRequest) -> GetServiceUrlsResponse
     target.push("/urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetServiceUrls", method: "Prisma/GetServiceUrls", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}/urls")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_urls_match(f) }, { res, mode => distilled.json_body<GetServiceUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2061,6 +2119,7 @@ pub fn get_source_repositories(req: GetSourceRepositoriesRequest) -> GetSourceRe
     distilled.push_query(mut target, "projectId", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetSourceRepositories", method: "Prisma/GetSourceRepositories", system: "prisma-api", attributes: [("url.template", .Str("/v1/source-repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_source_repositories_match(f) }, { res, mode => distilled.json_body<GetSourceRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2147,7 @@ pub fn get_source_repository(req: GetSourceRepositoryRequest) -> GetSourceReposi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetSourceRepository", method: "Prisma/GetSourceRepository", system: "prisma-api", attributes: [("url.template", .Str("/v1/source-repositories/{id}")), ("prisma.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_source_repository_match(f) }, { res, mode => distilled.json_body<GetSourceRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2175,7 @@ pub fn get_url(req: GetUrlRequest) -> GetUrlResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetUrl", method: "Prisma/GetUrl", system: "prisma-api", attributes: [("url.template", .Str("/v1/urls/{id}")), ("prisma.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_url_match(f) }, { res, mode => distilled.json_body<GetUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2153,6 +2214,7 @@ pub fn get_workspace_domain_ownerships(req: GetWorkspaceDomainOwnershipsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetWorkspaceDomainOwnerships", method: "Prisma/GetWorkspaceDomainOwnerships", system: "prisma-api", attributes: [("url.template", .Str("/v1/workspaces/{workspaceId}/domain-ownerships")), ("prisma.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workspace_domain_ownerships_match(f) }, { res, mode => distilled.json_body<GetWorkspaceDomainOwnershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2185,6 +2247,7 @@ pub fn get_workspace_domain_ownerships_verification(req: GetWorkspaceDomainOwner
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Prisma.GetWorkspaceDomainOwnershipsVerification", method: "Prisma/GetWorkspaceDomainOwnershipsVerification", system: "prisma-api", attributes: [("url.template", .Str("/v1/workspaces/{workspaceId}/domain-ownerships/verification")), ("prisma.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workspace_domain_ownerships_verification_match(f) }, { res, mode => distilled.json_body<GetWorkspaceDomainOwnershipsVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2232,6 +2295,7 @@ pub fn put_build_resource(req: PutBuildResourceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/builds/{buildId}/resources/{resourceType}/{resourceId}")), ("prisma.build_id", .Str(req.build_id.clone())), ("prisma.resource_id", .Str(req.resource_id.clone()))]
     distilled.set_fact(mut facts, "prisma.resource_type", .Str(req.resource_type.to_str()))
     let op = described(distilled.Operation { name: "Prisma.PutBuildResource", method: "Prisma/PutBuildResource", system: "prisma-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("buildId", distilled.to_value(req.build_id)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_build_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2267,6 +2331,7 @@ pub fn put_project_branch_alchemy_state_state_stack_stage_output(req: PutProject
     target.push("/output")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Prisma.PutProjectBranchAlchemyStateStateStackStageOutput", method: "Prisma/PutProjectBranchAlchemyStateStateStackStageOutput", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/output")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_branch_alchemy_state_state_stack_stage_output_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2304,6 +2369,7 @@ pub fn put_project_branch_alchemy_state_state_stack_stage_resource(req: PutProje
     distilled.push_label(mut target, "fqn", req.fqn)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Prisma.PutProjectBranchAlchemyStateStateStackStageResource", method: "Prisma/PutProjectBranchAlchemyStateStateStackStageResource", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/state/stacks/{stack}/stages/{stage}/resources/{fqn}")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone())), ("prisma.stack", .Str(req.stack.clone())), ("prisma.stage", .Str(req.stage.clone())), ("prisma.fqn", .Str(req.fqn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id)), ("stack", distilled.to_value(req.stack)), ("stage", distilled.to_value(req.stage)), ("fqn", distilled.to_value(req.fqn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_branch_alchemy_state_state_stack_stage_resource_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2346,6 +2412,7 @@ pub fn put_project_branch_application_topology(req: PutProjectBranchApplicationT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.PutProjectBranchApplicationTopology", method: "Prisma/PutProjectBranchApplicationTopology", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/application-topology")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_branch_application_topology_match(f) }, { res, mode => distilled.json_body<PutProjectBranchApplicationTopologyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2382,6 +2449,7 @@ pub fn update_branch(req: UpdateBranchRequest) -> UpdateBranchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.UpdateBranch", method: "Prisma/UpdateBranch", system: "prisma-api", attributes: [("url.template", .Str("/v1/branches/{branchId}")), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_branch_match(f) }, { res, mode => distilled.json_body<UpdateBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2503,7 @@ pub fn update_build(req: UpdateBuildRequest) -> UpdateBuildResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.UpdateBuild", method: "Prisma/UpdateBuild", system: "prisma-api", attributes: [("url.template", .Str("/v1/builds/{buildId}")), ("prisma.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("buildId", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_build_match(f) }, { res, mode => distilled.json_body<UpdateBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2471,6 +2540,7 @@ pub fn update_environment_variable(req: UpdateEnvironmentVariableRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.UpdateEnvironmentVariable", method: "Prisma/UpdateEnvironmentVariable", system: "prisma-api", attributes: [("url.template", .Str("/v1/environment-variables/{envVarId}")), ("prisma.env_var_id", .Str(req.env_var_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("envVarId", distilled.to_value(req.env_var_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_variable_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2509,6 +2579,7 @@ pub fn update_project_branch_alchemy_state_lease(req: UpdateProjectBranchAlchemy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.UpdateProjectBranchAlchemyStateLease", method: "Prisma/UpdateProjectBranchAlchemyStateLease", system: "prisma-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/branches/{branchId}/alchemy-state/lease")), ("prisma.project_id", .Str(req.project_id.clone())), ("prisma.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("branchId", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_branch_alchemy_state_lease_match(f) }, { res, mode => distilled.json_body<UpdateProjectBranchAlchemyStateLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2549,6 +2620,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.UpdateService", method: "Prisma/UpdateService", system: "prisma-api", attributes: [("url.template", .Str("/v1/services/{serviceId}")), ("prisma.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2600,6 +2672,7 @@ pub fn update_url(req: UpdateUrlRequest) -> UpdateUrlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Prisma.UpdateUrl", method: "Prisma/UpdateUrl", system: "prisma-api", attributes: [("url.template", .Str("/v1/urls/{id}")), ("prisma.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_url_match(f) }, { res, mode => distilled.json_body<UpdateUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

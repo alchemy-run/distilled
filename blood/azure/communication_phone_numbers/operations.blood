@@ -24,6 +24,7 @@ pub fn cancel_phone_number_operation(req: CancelPhoneNumberOperationRequest) -> 
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.CancelPhoneNumberOperation", method: "CommunicationPhoneNumbers/CancelPhoneNumberOperation", system: "azure-api", attributes: [("url.template", .Str("/phoneNumbers/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_phone_number_operation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn delete_phone_number_reservation(req: DeletePhoneNumberReservationRequest)
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.DeletePhoneNumberReservation", method: "CommunicationPhoneNumbers/DeletePhoneNumberReservation", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/reservations/{reservationId}")), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_phone_number_reservation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn get_phone_number_by_number(req: GetPhoneNumberByNumberRequest) -> Purchas
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.GetPhoneNumberByNumber", method: "CommunicationPhoneNumbers/GetPhoneNumberByNumber", system: "azure-api", attributes: [("url.template", .Str("/phoneNumbers/{phoneNumber}")), ("azure.phone_number", .Str(req.phone_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("phoneNumber", distilled.to_value(req.phone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_by_number_match(f) }, { res, mode => distilled.json_body<PurchasedPhoneNumber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn get_phone_number_operation(req: GetPhoneNumberOperationRequest) -> PhoneN
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.GetPhoneNumberOperation", method: "CommunicationPhoneNumbers/GetPhoneNumberOperation", system: "azure-api", attributes: [("url.template", .Str("/phoneNumbers/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => get_phone_number_operation_match(f) }, { res, mode => get_phone_number_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +144,7 @@ pub fn get_phone_number_reservation(req: GetPhoneNumberReservationRequest) -> Ph
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.GetPhoneNumberReservation", method: "CommunicationPhoneNumbers/GetPhoneNumberReservation", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/reservations/{reservationId}")), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_reservation_match(f) }, { res, mode => distilled.json_body<PhoneNumbersReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +188,7 @@ pub fn list_phone_number_area_codes(req: ListPhoneNumberAreaCodesRequest) -> Pho
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.ListPhoneNumberAreaCodes", method: "CommunicationPhoneNumbers/ListPhoneNumberAreaCodes", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/countries/{countryCode}/areaCodes")), ("azure.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("countryCode", distilled.to_value(req.country_code)), ("phoneNumberType", distilled.to_value(req.phone_number_type)), ("skip", distilled.told(req.skip)), ("maxPageSize", distilled.told(req.max_page_size)), ("assignmentType", distilled.told(req.assignment_type)), ("locality", distilled.told(req.locality)), ("administrativeDivision", distilled.told(req.administrative_division)), ("accept-language", distilled.told(req.accept_language)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PhoneNumberAreaCodes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +251,7 @@ pub fn list_phone_number_available_countries(req: ListPhoneNumberAvailableCountr
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.ListPhoneNumberAvailableCountries", method: "CommunicationPhoneNumbers/ListPhoneNumberAvailableCountries", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/countries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("maxPageSize", distilled.told(req.max_page_size)), ("accept-language", distilled.told(req.accept_language)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PhoneNumberCountries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +322,7 @@ pub fn list_phone_number_available_localities(req: ListPhoneNumberAvailableLocal
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.ListPhoneNumberAvailableLocalities", method: "CommunicationPhoneNumbers/ListPhoneNumberAvailableLocalities", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/countries/{countryCode}/localities")), ("azure.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("countryCode", distilled.to_value(req.country_code)), ("skip", distilled.told(req.skip)), ("maxPageSize", distilled.told(req.max_page_size)), ("administrativeDivision", distilled.told(req.administrative_division)), ("phoneNumberType", distilled.told(req.phone_number_type)), ("accept-language", distilled.told(req.accept_language)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PhoneNumberLocalities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -385,6 +393,7 @@ pub fn list_phone_number_offerings(req: ListPhoneNumberOfferingsRequest) -> Offe
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.ListPhoneNumberOfferings", method: "CommunicationPhoneNumbers/ListPhoneNumberOfferings", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/countries/{countryCode}/offerings")), ("azure.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("countryCode", distilled.to_value(req.country_code)), ("skip", distilled.told(req.skip)), ("maxPageSize", distilled.told(req.max_page_size)), ("phoneNumberType", distilled.told(req.phone_number_type)), ("assignmentType", distilled.told(req.assignment_type)), ("accept-language", distilled.told(req.accept_language)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -443,6 +452,7 @@ pub fn list_phone_number_phone_numbers(req: ListPhoneNumberPhoneNumbersRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.ListPhoneNumberPhoneNumbers", method: "CommunicationPhoneNumbers/ListPhoneNumberPhoneNumbers", system: "azure-api", attributes: [("url.template", .Str("/phoneNumbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PurchasedPhoneNumbers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -499,6 +509,7 @@ pub fn list_phone_number_reservations(req: ListPhoneNumberReservationsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.ListPhoneNumberReservations", method: "CommunicationPhoneNumbers/ListPhoneNumberReservations", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxPageSize", distilled.told(req.max_page_size)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PhoneNumbersReservations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -564,6 +575,7 @@ pub fn phone_numbers_browse_available_numbers(req: PhoneNumbersBrowseAvailableNu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.PhoneNumbersBrowseAvailableNumbers", method: "CommunicationPhoneNumbers/PhoneNumbersBrowseAvailableNumbers", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/countries/{countryCode}/:browse")), ("azure.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("countryCode", distilled.to_value(req.country_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PhoneNumbersBrowseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -603,6 +615,7 @@ pub fn phone_numbers_create_or_update_reservation(req: PhoneNumbersCreateOrUpdat
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.PhoneNumbersCreateOrUpdateReservation", method: "CommunicationPhoneNumbers/PhoneNumbersCreateOrUpdateReservation", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/reservations/{reservationId}")), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => phone_numbers_create_or_update_reservation_match(f) }, { res, mode => distilled.json_body<PhoneNumbersReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -629,6 +642,7 @@ pub fn phone_numbers_get_search_result(req: PhoneNumbersGetSearchResultRequest) 
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.PhoneNumbersGetSearchResult", method: "CommunicationPhoneNumbers/PhoneNumbersGetSearchResult", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/searchResults/{searchId}")), ("azure.search_id", .Str(req.search_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("searchId", distilled.to_value(req.search_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => phone_numbers_get_search_result_match(f) }, { res, mode => distilled.json_body<PhoneNumberSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +681,7 @@ pub fn phone_numbers_purchase_phone_numbers(req: PhoneNumbersPurchasePhoneNumber
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.PhoneNumbersPurchasePhoneNumbers", method: "CommunicationPhoneNumbers/PhoneNumbersPurchasePhoneNumbers", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/:purchase"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => phone_numbers_purchase_phone_numbers_match(f) }, { res, mode => phone_numbers_purchase_phone_numbers_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +727,7 @@ pub fn phone_numbers_purchase_reservation(req: PhoneNumbersPurchaseReservationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.PhoneNumbersPurchaseReservation", method: "CommunicationPhoneNumbers/PhoneNumbersPurchaseReservation", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/reservations/{reservationId}/:purchase")), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => phone_numbers_purchase_reservation_match(f) }, { res, mode => phone_numbers_purchase_reservation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +756,7 @@ pub fn phone_numbers_release_phone_number(req: PhoneNumbersReleasePhoneNumberReq
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.PhoneNumbersReleasePhoneNumber", method: "CommunicationPhoneNumbers/PhoneNumbersReleasePhoneNumber", system: "azure-api", attributes: [("url.template", .Str("/phoneNumbers/{phoneNumber}")), ("azure.phone_number", .Str(req.phone_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("phoneNumber", distilled.to_value(req.phone_number))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => phone_numbers_release_phone_number_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -776,6 +793,7 @@ pub fn search_phone_number_available_phone_numbers(req: SearchPhoneNumberAvailab
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.SearchPhoneNumberAvailablePhoneNumbers", method: "CommunicationPhoneNumbers/SearchPhoneNumberAvailablePhoneNumbers", system: "azure-api", attributes: [("url.template", .Str("/availablePhoneNumbers/countries/{countryCode}/:search")), ("azure.country_code", .Str(req.country_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("countryCode", distilled.to_value(req.country_code))], [], [], [("Location", "location"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => search_phone_number_available_phone_numbers_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -800,6 +818,7 @@ pub fn search_phone_numbers_operator_information(req: SearchPhoneNumbersOperator
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.SearchPhoneNumbersOperatorInformation", method: "CommunicationPhoneNumbers/SearchPhoneNumbersOperatorInformation", system: "azure-api", attributes: [("url.template", .Str("/operatorInformation/:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperatorInformationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -841,6 +860,7 @@ pub fn update_phone_number_capabilities(req: UpdatePhoneNumberCapabilitiesReques
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationPhoneNumbers.UpdatePhoneNumberCapabilities", method: "CommunicationPhoneNumbers/UpdatePhoneNumberCapabilities", system: "azure-api", attributes: [("url.template", .Str("/phoneNumbers/{phoneNumber}/capabilities")), ("azure.phone_number", .Str(req.phone_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("phoneNumber", distilled.to_value(req.phone_number))], [], [], [("Location", "location"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => update_phone_number_capabilities_match(f) }, { res, mode => update_phone_number_capabilities_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

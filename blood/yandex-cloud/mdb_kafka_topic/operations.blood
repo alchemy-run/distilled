@@ -23,6 +23,7 @@ pub fn create_topic(req: CreateTopicRequest) -> CreateTopicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateTopic", method: "TopicService/CreateTopic", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/topics")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_topic(req: DeleteTopicRequest) -> DeleteTopicResponse
     distilled.push_label(mut target, "topicName", req.topic_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteTopic", method: "TopicService/DeleteTopic", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/topics/{topicName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.topic_name", .Str(req.topic_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("topicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_topic(req: GetTopicRequest) -> GetTopicResponse
     distilled.push_label(mut target, "topicName", req.topic_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTopic", method: "TopicService/GetTopic", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/topics/{topicName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.topic_name", .Str(req.topic_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("topicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn list_topics(req: ListTopicsRequest) -> ListTopicsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTopics", method: "TopicService/ListTopics", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/topics")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn update_topic(req: UpdateTopicRequest) -> UpdateTopicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateTopic", method: "TopicService/UpdateTopic", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/topics/{topicName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.topic_name", .Str(req.topic_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("topicName", distilled.to_value(req.topic_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

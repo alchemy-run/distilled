@@ -33,6 +33,7 @@ pub fn approve_projects_locations_data_exchanges_query_templates(req: ApprovePro
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.ApproveProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/ApproveProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_projects_locations_data_exchanges_query_templates_match(f) }, { res, mode => distilled.json_body<QueryTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_projects_locations_data_exchanges(req: CreateProjectsLocationsData
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.CreateProjectsLocationsDataExchanges", method: "analyticshub/CreateProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/dataExchanges")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataExchangeId", distilled.told(req.data_exchange_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<DataExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn create_projects_locations_data_exchanges_listings(req: CreateProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.CreateProjectsLocationsDataExchangesListings", method: "analyticshub/CreateProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/listings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("listingId", distilled.told(req.listing_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<Listing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +200,7 @@ pub fn create_projects_locations_data_exchanges_query_templates(req: CreateProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.CreateProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/CreateProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/queryTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("queryTemplateId", distilled.told(req.query_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_data_exchanges_query_templates_match(f) }, { res, mode => distilled.json_body<QueryTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn delete_projects_locations_data_exchanges(req: DeleteProjectsLocationsData
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticshub.DeleteProjectsLocationsDataExchanges", method: "analyticshub/DeleteProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_data_exchanges_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +269,7 @@ pub fn delete_projects_locations_data_exchanges_listings(req: DeleteProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticshub.DeleteProjectsLocationsDataExchangesListings", method: "analyticshub/DeleteProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("deleteCommercial", distilled.told(req.delete_commercial))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_data_exchanges_listings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn delete_projects_locations_data_exchanges_query_templates(req: DeleteProje
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticshub.DeleteProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/DeleteProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_data_exchanges_query_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn delete_projects_locations_subscriptions(req: DeleteProjectsLocationsSubsc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Analyticshub.DeleteProjectsLocationsSubscriptions", method: "analyticshub/DeleteProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn get_iam_policy_projects_locations_data_exchanges(req: GetIamPolicyProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.GetIamPolicyProjectsLocationsDataExchanges", method: "analyticshub/GetIamPolicyProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn get_iam_policy_projects_locations_data_exchanges_listings(req: GetIamPoli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.GetIamPolicyProjectsLocationsDataExchangesListings", method: "analyticshub/GetIamPolicyProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +457,7 @@ pub fn get_iam_policy_projects_locations_subscriptions(req: GetIamPolicyProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.GetIamPolicyProjectsLocationsSubscriptions", method: "analyticshub/GetIamPolicyProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +488,7 @@ pub fn get_projects_locations_data_exchanges(req: GetProjectsLocationsDataExchan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.GetProjectsLocationsDataExchanges", method: "analyticshub/GetProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<DataExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +517,7 @@ pub fn get_projects_locations_data_exchanges_listings(req: GetProjectsLocationsD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.GetProjectsLocationsDataExchangesListings", method: "analyticshub/GetProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<Listing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +546,7 @@ pub fn get_projects_locations_data_exchanges_query_templates(req: GetProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.GetProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/GetProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_data_exchanges_query_templates_match(f) }, { res, mode => distilled.json_body<QueryTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +575,7 @@ pub fn get_projects_locations_subscriptions(req: GetProjectsLocationsSubscriptio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.GetProjectsLocationsSubscriptions", method: "analyticshub/GetProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +611,7 @@ pub fn list_organizations_locations_data_exchanges(req: ListOrganizationsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListOrganizationsLocationsDataExchanges", method: "analyticshub/ListOrganizationsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+organization}/dataExchanges")), ("gcp.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("organization", distilled.to_value(req.organization)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<ListOrgDataExchangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +663,7 @@ pub fn list_projects_locations_data_exchanges(req: ListProjectsLocationsDataExch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListProjectsLocationsDataExchanges", method: "analyticshub/ListProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/dataExchanges")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<ListDataExchangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +715,7 @@ pub fn list_projects_locations_data_exchanges_listings(req: ListProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListProjectsLocationsDataExchangesListings", method: "analyticshub/ListProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/listings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<ListListingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +767,7 @@ pub fn list_projects_locations_data_exchanges_query_templates(req: ListProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/ListProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/queryTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_data_exchanges_query_templates_match(f) }, { res, mode => distilled.json_body<ListQueryTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +822,7 @@ pub fn list_projects_locations_subscriptions(req: ListProjectsLocationsSubscript
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListProjectsLocationsSubscriptions", method: "analyticshub/ListProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+parent}/subscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +877,7 @@ pub fn list_subscriptions_projects_locations_data_exchanges(req: ListSubscriptio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListSubscriptionsProjectsLocationsDataExchanges", method: "analyticshub/ListSubscriptionsProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:listSubscriptions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("includeDeletedSubscriptions", distilled.told(req.include_deleted_subscriptions)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<ListSharedResourceSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +932,7 @@ pub fn list_subscriptions_projects_locations_data_exchanges_listings(req: ListSu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticshub.ListSubscriptionsProjectsLocationsDataExchangesListings", method: "analyticshub/ListSubscriptionsProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:listSubscriptions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeDeletedSubscriptions", distilled.told(req.include_deleted_subscriptions)), ("pageToken", distilled.told(req.page_token)), ("resource", distilled.to_value(req.resource)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<ListSharedResourceSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +996,7 @@ pub fn patch_projects_locations_data_exchanges(req: PatchProjectsLocationsDataEx
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.PatchProjectsLocationsDataExchanges", method: "analyticshub/PatchProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<DataExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1056,7 @@ pub fn patch_projects_locations_data_exchanges_listings(req: PatchProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.PatchProjectsLocationsDataExchangesListings", method: "analyticshub/PatchProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<Listing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1107,7 @@ pub fn patch_projects_locations_data_exchanges_query_templates(req: PatchProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.PatchProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/PatchProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_data_exchanges_query_templates_match(f) }, { res, mode => distilled.json_body<QueryTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1147,7 @@ pub fn refresh_projects_locations_subscriptions(req: RefreshProjectsLocationsSub
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.RefreshProjectsLocationsSubscriptions", method: "analyticshub/RefreshProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}:refresh")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1161,6 +1187,7 @@ pub fn revoke_projects_locations_subscriptions(req: RevokeProjectsLocationsSubsc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.RevokeProjectsLocationsSubscriptions", method: "analyticshub/RevokeProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}:revoke")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_projects_locations_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1201,6 +1228,7 @@ pub fn set_iam_policy_projects_locations_data_exchanges(req: SetIamPolicyProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.SetIamPolicyProjectsLocationsDataExchanges", method: "analyticshub/SetIamPolicyProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1269,7 @@ pub fn set_iam_policy_projects_locations_data_exchanges_listings(req: SetIamPoli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.SetIamPolicyProjectsLocationsDataExchangesListings", method: "analyticshub/SetIamPolicyProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1281,6 +1310,7 @@ pub fn set_iam_policy_projects_locations_subscriptions(req: SetIamPolicyProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.SetIamPolicyProjectsLocationsSubscriptions", method: "analyticshub/SetIamPolicyProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1349,7 @@ pub fn submit_projects_locations_data_exchanges_query_templates(req: SubmitProje
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.SubmitProjectsLocationsDataExchangesQueryTemplates", method: "analyticshub/SubmitProjectsLocationsDataExchangesQueryTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}:submit")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_projects_locations_data_exchanges_query_templates_match(f) }, { res, mode => distilled.json_body<QueryTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1363,6 +1394,7 @@ pub fn subscribe_projects_locations_data_exchanges(req: SubscribeProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.SubscribeProjectsLocationsDataExchanges", method: "analyticshub/SubscribeProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}:subscribe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1405,6 +1437,7 @@ pub fn subscribe_projects_locations_data_exchanges_listings(req: SubscribeProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.SubscribeProjectsLocationsDataExchangesListings", method: "analyticshub/SubscribeProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+name}:subscribe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<SubscribeListingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1477,7 @@ pub fn test_iam_permissions_projects_locations_data_exchanges(req: TestIamPermis
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.TestIamPermissionsProjectsLocationsDataExchanges", method: "analyticshub/TestIamPermissionsProjectsLocationsDataExchanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_data_exchanges_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1517,7 @@ pub fn test_iam_permissions_projects_locations_data_exchanges_listings(req: Test
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticshub.TestIamPermissionsProjectsLocationsDataExchangesListings", method: "analyticshub/TestIamPermissionsProjectsLocationsDataExchangesListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticshub")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_data_exchanges_listings_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -31,6 +31,7 @@ pub fn add_liff_app(req: AddLIFFAppRequest) -> AddLiffAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Line.AddLIFFApp", method: "LineLiff/AddLIFFApp", system: "line-api", attributes: [("url.template", .Str("/liff/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_liff_app_match(f) }, { res, mode => distilled.json_body<AddLiffAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn delete_liff_app(req: DeleteLIFFAppRequest) -> ()
     distilled.push_label(mut target, "liffId", req.liff_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Line.DeleteLIFFApp", method: "LineLiff/DeleteLIFFApp", system: "line-api", attributes: [("url.template", .Str("/liff/v1/apps/{liffId}")), ("line.liff_id", .Str(req.liff_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("liffId", distilled.to_value(req.liff_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_liff_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +78,7 @@ pub fn get_all_liff_apps(req: GetAllLIFFAppsRequest) -> GetAllLiffAppsResponse
     let target: str = "/liff/v1/apps"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetAllLIFFApps", method: "LineLiff/GetAllLIFFApps", system: "line-api", attributes: [("url.template", .Str("/liff/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_liff_apps_match(f) }, { res, mode => distilled.json_body<GetAllLiffAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn update_liff_app(req: UpdateLIFFAppRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Line.UpdateLIFFApp", method: "LineLiff/UpdateLIFFApp", system: "line-api", attributes: [("url.template", .Str("/liff/v1/apps/{liffId}")), ("line.liff_id", .Str(req.liff_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("liffId", distilled.to_value(req.liff_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_liff_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

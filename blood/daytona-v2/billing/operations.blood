@@ -32,6 +32,7 @@ pub fn create_invoice_payment_session(req: CreateInvoicePaymentSessionRequest) -
     target.push("/payment-sessions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateInvoicePaymentSession", method: "Billing/CreateInvoicePaymentSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/invoices/{invoice_id}/payment-sessions")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invoice_payment_session_match(f) }, { res, mode => distilled.json_body<BillingSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_payment_method_session(req: CreatePaymentMethodSessionRequest) -> 
     target.push("/billing/payment-method-sessions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.CreatePaymentMethodSession", method: "Billing/CreatePaymentMethodSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/payment-method-sessions")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_method_session_match(f) }, { res, mode => distilled.json_body<BillingSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn create_portal_session(req: CreatePortalSessionRequest) -> BillingSession
     target.push("/billing/portal-sessions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.CreatePortalSession", method: "Billing/CreatePortalSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/portal-sessions")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_session_match(f) }, { res, mode => distilled.json_body<BillingSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn create_top_up_session(req: CreateTopUpSessionRequest) -> BillingSession
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateTopUpSession", method: "Billing/CreateTopUpSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/top-up-sessions")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_top_up_session_match(f) }, { res, mode => distilled.json_body<BillingSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +195,7 @@ pub fn delete_automatic_top_up(req: DeleteAutomaticTopUpRequest) -> ()
     target.push("/billing/automatic-top-up")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteAutomaticTopUp", method: "Billing/DeleteAutomaticTopUp", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/automatic-top-up")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automatic_top_up_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +234,7 @@ pub fn delete_balance_notification(req: DeleteBalanceNotificationRequest) -> ()
     target.push("/billing/balance-notification")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteBalanceNotification", method: "Billing/DeleteBalanceNotification", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/balance-notification")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_balance_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +273,7 @@ pub fn get_automatic_top_up(req: GetAutomaticTopUpRequest) -> AutomaticTopUp
     target.push("/billing/automatic-top-up")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetAutomaticTopUp", method: "Billing/GetAutomaticTopUp", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/automatic-top-up")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automatic_top_up_match(f) }, { res, mode => distilled.json_body<AutomaticTopUp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +312,7 @@ pub fn get_balance_notification(req: GetBalanceNotificationRequest) -> BalanceNo
     target.push("/billing/balance-notification")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetBalanceNotification", method: "Billing/GetBalanceNotification", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/balance-notification")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_balance_notification_match(f) }, { res, mode => distilled.json_body<BalanceNotification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +351,7 @@ pub fn get_billing_contact(req: GetBillingContactRequest) -> BillingContact
     target.push("/billing/contact")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetBillingContact", method: "Billing/GetBillingContact", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/contact")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_contact_match(f) }, { res, mode => distilled.json_body<BillingContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +390,7 @@ pub fn get_billing_profile(req: GetBillingProfileRequest) -> BillingProfile
     target.push("/billing/profile")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetBillingProfile", method: "Billing/GetBillingProfile", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/profile")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_profile_match(f) }, { res, mode => distilled.json_body<BillingProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +433,7 @@ pub fn get_charge_pdf(req: GetChargePdfRequest, f: ([u8]) -> () fails E) -> http
     target.push("/pdf")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "DaytonaV2.GetChargePdf", method: "Billing/GetChargePdf", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/charges/{charge_id}/pdf")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.charge_id", .Str(req.charge_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("charge_id", distilled.to_value(req.charge_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_charge_pdf_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -466,6 +477,7 @@ pub fn get_invoice_pdf(req: GetInvoicePdfRequest, f: ([u8]) -> () fails E) -> ht
     target.push("/pdf")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "DaytonaV2.GetInvoicePdf", method: "Billing/GetInvoicePdf", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/invoices/{invoice_id}/pdf")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("invoice_id", distilled.to_value(req.invoice_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_invoice_pdf_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -505,6 +517,7 @@ pub fn get_msa(req: GetMsaRequest) -> Msa
     target.push("/billing/msa")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetMsa", method: "Billing/GetMsa", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/msa")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_msa_match(f) }, { res, mode => distilled.json_body<Msa>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +556,7 @@ pub fn get_plan(req: GetPlanRequest) -> BillingPlan
     target.push("/billing/plan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetPlan", method: "Billing/GetPlan", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/plan")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plan_match(f) }, { res, mode => distilled.json_body<BillingPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +595,7 @@ pub fn get_wallet(req: GetWalletRequest) -> Wallet
     target.push("/billing/wallet")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetWallet", method: "Billing/GetWallet", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/wallet")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wallet_match(f) }, { res, mode => distilled.json_body<Wallet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +640,7 @@ pub fn list_balances(req: ListBalancesRequest) -> BalancePage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListBalances", method: "Billing/ListBalances", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/balances")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_balances_match(f) }, { res, mode => distilled.json_body<BalancePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +719,7 @@ pub fn list_charges(req: ListChargesRequest) -> ChargePage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListCharges", method: "Billing/ListCharges", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/charges")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_charges_match(f) }, { res, mode => distilled.json_body<ChargePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +801,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> InvoicePage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListInvoices", method: "Billing/ListInvoices", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/invoices")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("unpaid", distilled.told(req.unpaid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoices_match(f) }, { res, mode => distilled.json_body<InvoicePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +880,7 @@ pub fn list_payment_methods(req: ListPaymentMethodsRequest) -> PaymentMethodPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListPaymentMethods", method: "Billing/ListPaymentMethods", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/payment-methods")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_methods_match(f) }, { res, mode => distilled.json_body<PaymentMethodPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -933,6 +952,7 @@ pub fn list_plans(req: ListPlansRequest) -> PlanList
     target.push("/billing/plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListPlans", method: "Billing/ListPlans", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/plans")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_match(f) }, { res, mode => distilled.json_body<PlanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +992,7 @@ pub fn list_region_multipliers(req: ListRegionMultipliersRequest) -> RegionMulti
     target.push("/billing/region-multipliers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRegionMultipliers", method: "Billing/ListRegionMultipliers", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/region-multipliers")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_region_multipliers_match(f) }, { res, mode => distilled.json_body<RegionMultiplierList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1036,7 @@ pub fn list_usage_periods(req: ListUsagePeriodsRequest) -> UsagePeriodPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListUsagePeriods", method: "Billing/ListUsagePeriods", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/usage-periods")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_usage_periods_match(f) }, { res, mode => distilled.json_body<UsagePeriodPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1118,7 @@ pub fn redeem_coupon(req: RedeemCouponRequest) -> CouponRedemption
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.RedeemCoupon", method: "Billing/RedeemCoupon", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/coupons/redeem")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redeem_coupon_match(f) }, { res, mode => distilled.json_body<CouponRedemption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1168,7 @@ pub fn set_automatic_top_up(req: SetAutomaticTopUpRequest) -> AutomaticTopUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetAutomaticTopUp", method: "Billing/SetAutomaticTopUp", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/automatic-top-up")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_automatic_top_up_match(f) }, { res, mode => distilled.json_body<AutomaticTopUp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1214,7 @@ pub fn set_balance_notification(req: SetBalanceNotificationRequest) -> BalanceNo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetBalanceNotification", method: "Billing/SetBalanceNotification", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/balance-notification")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_balance_notification_match(f) }, { res, mode => distilled.json_body<BalanceNotification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1259,7 @@ pub fn set_billing_contact(req: SetBillingContactRequest) -> BillingContact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetBillingContact", method: "Billing/SetBillingContact", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/contact")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_billing_contact_match(f) }, { res, mode => distilled.json_body<BillingContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1311,7 @@ pub fn set_plan(req: SetPlanRequest) -> BillingPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetPlan", method: "Billing/SetPlan", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/billing/plan")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_plan_match(f) }, { res, mode => distilled.json_body<BillingPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

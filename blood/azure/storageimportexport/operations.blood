@@ -29,6 +29,7 @@ pub fn create_job(req: CreateJobRequest) -> JobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storageimportexport.CreateJob", method: "Storageimportexport/CreateJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_job(req: DeleteJobRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storageimportexport.DeleteJob", method: "Storageimportexport/DeleteJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_job(req: GetJobRequest) -> JobResponse
     distilled.push_query(mut target, "api-version", "2020-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storageimportexport.GetJob", method: "Storageimportexport/GetJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn get_location(req: GetLocationRequest) -> Location
     distilled.push_query(mut target, "api-version", "2020-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storageimportexport.GetLocation", method: "Storageimportexport/GetLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ImportExport/locations/{locationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("locationName", distilled.to_value(req.location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn list_bit_locker_keys(req: ListBitLockerKeysRequest) -> GetBitLockerKeysRe
     distilled.push_query(mut target, "api-version", "2020-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storageimportexport.ListBitLockerKeys", method: "Storageimportexport/ListBitLockerKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}/listBitLockerKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBitLockerKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn list_job_by_resource_group(req: ListJobByResourceGroupRequest) -> ListJob
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-08-01")? }
     let op = described(distilled.Operation { name: "Storageimportexport.ListJobByResourceGroup", method: "Storageimportexport/ListJobByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +197,7 @@ pub fn list_job_by_subscription(req: ListJobBySubscriptionRequest) -> ListJobsRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-08-01")? }
     let op = described(distilled.Operation { name: "Storageimportexport.ListJobBySubscription", method: "Storageimportexport/ListJobBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ImportExport/jobs")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -241,6 +248,7 @@ pub fn list_locations(req: ListLocationsRequest) -> LocationsResponse
     distilled.push_query(mut target, "api-version", "2020-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storageimportexport.ListLocations", method: "Storageimportexport/ListLocations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ImportExport/locations")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -256,6 +264,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     distilled.push_query(mut target, "api-version", "2020-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storageimportexport.ListOperations", method: "Storageimportexport/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ImportExport/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -285,6 +294,7 @@ pub fn update_job(req: UpdateJobRequest) -> JobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storageimportexport.UpdateJob", method: "Storageimportexport/UpdateJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ImportExport/jobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ImportExport")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn create_admin_ci_variable(req: CreateAdminCiVariableRequest) -> APIEntitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAdminCiVariable", method: "GitLabCiVariables/CreateAdminCiVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/ci/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_group_variable(req: CreateGroupVariableRequest) -> APIEntitiesCiVa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupVariable", method: "GitLabCiVariables/CreateGroupVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/variables")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn create_project_variable(req: CreateProjectVariableRequest) -> APIEntities
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectVariable", method: "GitLabCiVariables/CreateProjectVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/variables")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn delete_admin_ci_variable(req: DeleteAdminCiVariableRequest) -> APIEntitie
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminCiVariable", method: "GitLabCiVariables/DeleteAdminCiVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/ci/variables/{key}")), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn delete_group_variable(req: DeleteGroupVariableRequest) -> APIEntitiesCiVa
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupVariable", method: "GitLabCiVariables/DeleteGroupVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -147,6 +152,7 @@ pub fn delete_project_variable(req: DeleteProjectVariableRequest) -> APIEntities
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectVariable", method: "GitLabCiVariables/DeleteProjectVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key)), ("filter", distilled.told(req.filter)), ("filter[environment_scope]", distilled.told(req.filter_environment_scope_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn get_admin_ci_variable(req: GetAdminCiVariableRequest) -> APIEntitiesCiVar
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminCiVariable", method: "GitLabCiVariables/GetAdminCiVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/ci/variables/{key}")), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -186,6 +193,7 @@ priv fn get_admin_ci_variables_linked(req: GetAdminCiVariablesRequest) -> (Vec<A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminCiVariables", method: "GitLabCiVariables/GetAdminCiVariables", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/ci/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_admin_ci_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn get_group_variable(req: GetGroupVariableRequest) -> APIEntitiesCiVariable
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupVariable", method: "GitLabCiVariables/GetGroupVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -273,6 +282,7 @@ priv fn get_group_variables_linked(req: GetGroupVariablesRequest) -> (Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupVariables", method: "GitLabCiVariables/GetGroupVariables", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/variables")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -339,6 +349,7 @@ pub fn get_project_variable(req: GetProjectVariableRequest) -> APIEntitiesCiVari
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectVariable", method: "GitLabCiVariables/GetProjectVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key)), ("filter", distilled.told(req.filter)), ("filter[environment_scope]", distilled.told(req.filter_environment_scope_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -365,6 +376,7 @@ priv fn get_project_variables_linked(req: GetProjectVariablesRequest) -> (Vec<AP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectVariables", method: "GitLabCiVariables/GetProjectVariables", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/variables")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -433,6 +445,7 @@ pub fn put_admin_ci_variable(req: PutAdminCiVariableRequest) -> APIEntitiesCiVar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminCiVariable", method: "GitLabCiVariables/PutAdminCiVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/ci/variables/{key}")), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -465,6 +478,7 @@ pub fn put_group_variable(req: PutGroupVariableRequest) -> APIEntitiesCiVariable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupVariable", method: "GitLabCiVariables/PutGroupVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -496,6 +510,7 @@ pub fn put_project_variable(req: PutProjectVariableRequest) -> APIEntitiesCiVari
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectVariable", method: "GitLabCiVariables/PutProjectVariable", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

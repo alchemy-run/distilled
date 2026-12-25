@@ -18,6 +18,7 @@ pub fn cancel_zonal_shift_task(req: CancelZonalShiftTaskRequest) -> CancelZonalS
     target.push(":cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.CancelZonalShiftTask", method: "ZonalShiftService/CancelZonalShiftTask", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/tasks/{taskId}:cancel")), ("yandex_cloud.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CancelZonalShiftTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn create_zonal_shift_config(req: CreateZonalShiftConfigRequest) -> CreateZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateZonalShiftConfig", method: "ZonalShiftService/CreateZonalShiftConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateZonalShiftConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn delete_zonal_shift_config(req: DeleteZonalShiftConfigRequest) -> ()
     distilled.push_label(mut target, "configId", req.config_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteZonalShiftConfig", method: "ZonalShiftService/DeleteZonalShiftConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/configs/{configId}")), ("yandex_cloud.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn get_zonal_shift_config(req: GetZonalShiftConfigRequest) -> GetZonalShiftC
     distilled.push_label(mut target, "configId", req.config_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetZonalShiftConfig", method: "ZonalShiftService/GetZonalShiftConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/configs/{configId}")), ("yandex_cloud.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetZonalShiftConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn list_by_cluster(req: ListByClusterRequest) -> ListByClusterResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListByCluster", method: "ZonalShiftService/ListByCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/clusters/{clusterId}/configs")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListByClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn list_drill_types(req: ListDrillTypesRequest) -> ListDrillTypesResponse
     let target: str = "/managed-zonalshift/v1/drillTypes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDrillTypes", method: "ZonalShiftService/ListDrillTypes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/drillTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDrillTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTasks", method: "ZonalShiftService/ListTasks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/configs/{configId}/tasks")), ("yandex_cloud.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn list_zonal_shift_configs(req: ListZonalShiftConfigsRequest) -> ListZonalS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListZonalShiftConfigs", method: "ZonalShiftService/ListZonalShiftConfigs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListZonalShiftConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -290,6 +298,7 @@ pub fn update_zonal_shift_config(req: UpdateZonalShiftConfigRequest) -> UpdateZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateZonalShiftConfig", method: "ZonalShiftService/UpdateZonalShiftConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-zonalshift/v1/configs/{configId}")), ("yandex_cloud.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateZonalShiftConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

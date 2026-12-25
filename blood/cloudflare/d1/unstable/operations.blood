@@ -43,6 +43,7 @@ pub fn get_insight_databases(req: GetInsightDatabasesRequest) -> Option<Vec<Insi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightDatabases", method: "D1/GetInsightDatabases", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/insights/databases")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_by", distilled.told(req.order_by)), ("database_name", distilled.told(req.database_name)), ("exact", distilled.told(req.exact)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<InsightsDatabaseUsage>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +84,7 @@ pub fn get_insight_queries(req: GetInsightQueriesRequest) -> Option<Vec<Insights
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightQueries", method: "D1/GetInsightQueries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/insights/queries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_by", distilled.told(req.order_by)), ("database_id", distilled.told(req.database_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<InsightsQueryUsage>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -117,6 +119,7 @@ pub fn get_insight_recommendations(req: GetInsightRecommendationsRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightRecommendations", method: "D1/GetInsightRecommendations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/insights/recommendations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.told(req.database_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetInsightRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -138,6 +141,7 @@ pub fn get_insight_settings(req: GetInsightSettingsRequest) -> GetInsightSetting
     target.push("/d1/insights/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInsightSettings", method: "D1/GetInsightSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/insights/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetInsightSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -165,6 +169,7 @@ pub fn update_insight_settings(req: UpdateInsightSettingsRequest) -> UpdateInsig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateInsightSettings", method: "D1/UpdateInsightSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/insights/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateInsightSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -43,6 +43,7 @@ pub fn cancel_draft_transfer(req: CancelDraftTransferRequest) -> CancelDraftTran
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CancelDraftTransfer", method: "Mollie/CancelDraftTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/draft-transfers/{draftTransferId}")), ("mollie.draft_transfer_id", .Str(req.draft_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("draftTransferId", distilled.to_value(req.draft_transfer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_draft_transfer_match(f) }, { res, mode => distilled.json_body<CancelDraftTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn cancel_payment(req: CancelPaymentRequest) -> CancelPaymentResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CancelPayment", method: "Mollie/CancelPayment", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_payment_match(f) }, { res, mode => distilled.json_body<CancelPaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn cancel_payout(req: CancelPayoutRequest) -> EntityPayoutResponseOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.CancelPayout", method: "Mollie/CancelPayout", system: "mollie-api", attributes: [("url.template", .Str("/v2/payouts/{payoutId}")), ("mollie.payout_id", .Str(req.payout_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("payoutId", distilled.to_value(req.payout_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_payout_match(f) }, { res, mode => distilled.json_body<EntityPayoutResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn cancel_refund(req: CancelRefundRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.CancelRefund", method: "Mollie/CancelRefund", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/refunds/{refundId}")), ("mollie.payment_id", .Str(req.payment_id.clone())), ("mollie.refund_id", .Str(req.refund_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("refundId", distilled.to_value(req.refund_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_refund_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> CancelSubscription
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CancelSubscription", method: "Mollie/CancelSubscription", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/subscriptions/{subscriptionId}")), ("mollie.customer_id", .Str(req.customer_id.clone())), ("mollie.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { res, mode => distilled.json_body<CancelSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn create_business_account(req: CreateBusinessAccountRequest) -> CreateBusin
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateBusinessAccount", method: "Mollie/CreateBusinessAccount", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_business_account_match(f) }, { res, mode => distilled.json_body<CreateBusinessAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +319,7 @@ pub fn create_capture(req: CreateCaptureRequest) -> CreateCaptureResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateCapture", method: "Mollie/CreateCapture", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/captures")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capture_match(f) }, { res, mode => distilled.json_body<CreateCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +390,7 @@ pub fn create_client_link(req: CreateClientLinkRequest) -> CreateClientLinkRespo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateClientLink", method: "Mollie/CreateClientLink", system: "mollie-api", attributes: [("url.template", .Str("/v2/client-links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_client_link_match(f) }, { res, mode => distilled.json_body<CreateClientLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +441,7 @@ pub fn create_connect_balance_transfer(req: CreateConnectBalanceTransferRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateConnectBalanceTransfer", method: "Mollie/CreateConnectBalanceTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/balance-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connect_balance_transfer_match(f) }, { res, mode => distilled.json_body<EntityBalanceTransferResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +487,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> CreateCustomerResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateCustomer", method: "Mollie/CreateCustomer", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customer_match(f) }, { res, mode => distilled.json_body<CreateCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +569,7 @@ pub fn create_customer_payment(req: CreateCustomerPaymentRequest) -> CreateCusto
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateCustomerPayment", method: "Mollie/CreateCustomerPayment", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/payments")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], ["applePayPaymentToken", "cardToken", "googlePayPaymentToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_customer_payment_match(f) }, { res, mode => distilled.json_body<CreateCustomerPaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +620,7 @@ pub fn create_defense(req: CreateDefenseRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateDefense", method: "Mollie/CreateDefense", system: "mollie-api", attributes: [("url.template", .Str("/v2/disputes/{disputeId}/defenses")), ("mollie.dispute_id", .Str(req.dispute_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disputeId", distilled.to_value(req.dispute_id)), ("testmode", distilled.told(req.testmode)), ("Idempotency-Key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_defense_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +673,7 @@ pub fn create_dispute_resolution(req: CreateDisputeResolutionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateDisputeResolution", method: "Mollie/CreateDisputeResolution", system: "mollie-api", attributes: [("url.template", .Str("/v2/disputes/{disputeId}/resolutions")), ("mollie.dispute_id", .Str(req.dispute_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disputeId", distilled.to_value(req.dispute_id)), ("testmode", distilled.told(req.testmode)), ("Idempotency-Key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dispute_resolution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +730,7 @@ pub fn create_draft_transfer(req: CreateDraftTransferRequest) -> CreateDraftTran
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateDraftTransfer", method: "Mollie/CreateDraftTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/draft-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_draft_transfer_match(f) }, { res, mode => distilled.json_body<CreateDraftTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +774,7 @@ pub fn create_invoice_template(req: CreateInvoiceTemplateRequest) -> EntityInvoi
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateInvoiceTemplate", method: "Mollie/CreateInvoiceTemplate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/invoice-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invoice_template_match(f) }, { res, mode => distilled.json_body<EntityInvoiceTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +830,7 @@ pub fn create_mandate(req: CreateMandateRequest) -> CreateMandateResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateMandate", method: "Mollie/CreateMandate", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/mandates")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mandate_match(f) }, { res, mode => distilled.json_body<CreateMandateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +914,7 @@ pub fn create_payment(req: CreatePaymentRequest) -> CreatePaymentResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreatePayment", method: "Mollie/CreatePayment", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include", distilled.told(req.include)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], ["applePayPaymentToken", "cardToken", "googlePayPaymentToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_match(f) }, { res, mode => distilled.json_body<CreatePaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +972,7 @@ pub fn create_payment_link(req: CreatePaymentLinkRequest) -> CreatePaymentLinkRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreatePaymentLink", method: "Mollie/CreatePaymentLink", system: "mollie-api", attributes: [("url.template", .Str("/v2/payment-links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_link_match(f) }, { res, mode => distilled.json_body<CreatePaymentLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1017,7 @@ pub fn create_payment_route(req: CreatePaymentRouteRequest) -> CreatePaymentRout
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreatePaymentRoute", method: "Mollie/CreatePaymentRoute", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/routes")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_route_match(f) }, { res, mode => distilled.json_body<CreatePaymentRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1073,7 @@ pub fn create_payout(req: CreatePayoutRequest) -> EntityPayoutResponseOutput
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreatePayout", method: "Mollie/CreatePayout", system: "mollie-api", attributes: [("url.template", .Str("/v2/payouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payout_match(f) }, { res, mode => distilled.json_body<EntityPayoutResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1114,7 @@ pub fn create_pricing_segment(req: CreatePricingSegmentRequest) -> CreatePricing
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreatePricingSegment", method: "Mollie/CreatePricingSegment", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pricing_segment_match(f) }, { res, mode => distilled.json_body<CreatePricingSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1162,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateProfile", method: "Mollie/CreateProfile", system: "mollie-api", attributes: [("url.template", .Str("/v2/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1213,7 @@ pub fn create_refund(req: CreateRefundRequest) -> CreateRefundResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateRefund", method: "Mollie/CreateRefund", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/refunds")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_refund_match(f) }, { res, mode => distilled.json_body<CreateRefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1263,7 @@ pub fn create_report(req: CreateReportRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateReport", method: "Mollie/CreateReport", system: "mollie-api", attributes: [("url.template", .Str("/v2/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1321,7 @@ pub fn create_sales_invoice(req: CreateSalesInvoiceRequest) -> CreateSalesInvoic
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateSalesInvoice", method: "Mollie/CreateSalesInvoice", system: "mollie-api", attributes: [("url.template", .Str("/v2/sales-invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sales_invoice_match(f) }, { res, mode => distilled.json_body<CreateSalesInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1375,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateSession", method: "Mollie/CreateSession", system: "mollie-api", attributes: [("url.template", .Str("/v2/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], ["clientAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1437,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateSubscription", method: "Mollie/CreateSubscription", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/subscriptions")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1453,6 +1480,7 @@ pub fn create_tax_scheme(req: CreateTaxSchemeRequest) -> EntityTaxScheme
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateTaxScheme", method: "Mollie/CreateTaxScheme", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/tax-schemes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tax_scheme_match(f) }, { res, mode => distilled.json_body<EntityTaxScheme>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1503,6 +1531,7 @@ pub fn create_transfer(req: CreateTransferRequest) -> CreateTransferResponse
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateTransfer", method: "Mollie/CreateTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Client-Signature", distilled.to_value(req.x_client_signature)), ("X-Client-Signed-At", distilled.to_value(req.x_client_signed_at)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_transfer_match(f) }, { res, mode => distilled.json_body<CreateTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1574,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.CreateWebhook", method: "Mollie/CreateWebhook", system: "mollie-api", attributes: [("url.template", .Str("/v2/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], ["webhookSecret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1615,7 @@ pub fn delete_customer(req: DeleteCustomerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.DeleteCustomer", method: "Mollie/DeleteCustomer", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1652,7 @@ pub fn delete_invoice_template(req: DeleteInvoiceTemplateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.DeleteInvoiceTemplate", method: "Mollie/DeleteInvoiceTemplate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/invoice-templates/{invoiceTemplateId}")), ("mollie.invoice_template_id", .Str(req.invoice_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceTemplateId", distilled.to_value(req.invoice_template_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invoice_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1667,6 +1699,7 @@ pub fn delete_payment_link(req: DeletePaymentLinkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.DeletePaymentLink", method: "Mollie/DeletePaymentLink", system: "mollie-api", attributes: [("url.template", .Str("/v2/payment-links/{paymentLinkId}")), ("mollie.payment_link_id", .Str(req.payment_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentLinkId", distilled.to_value(req.payment_link_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_payment_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1736,7 @@ pub fn delete_pricing_rate(req: DeletePricingRateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.DeletePricingRate", method: "Mollie/DeletePricingRate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-rates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productVariantId", distilled.to_value(req.product_variant_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pricing_rate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1772,7 @@ pub fn delete_pricing_segment(req: DeletePricingSegmentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.DeletePricingSegment", method: "Mollie/DeletePricingSegment", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pricing_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1773,6 +1808,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.DeleteProfile", method: "Mollie/DeleteProfile", system: "mollie-api", attributes: [("url.template", .Str("/v2/profiles/{profileId}")), ("mollie.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1815,6 +1851,7 @@ pub fn delete_sales_invoice(req: DeleteSalesInvoiceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.DeleteSalesInvoice", method: "Mollie/DeleteSalesInvoice", system: "mollie-api", attributes: [("url.template", .Str("/v2/sales-invoices/{salesInvoiceId}")), ("mollie.sales_invoice_id", .Str(req.sales_invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("salesInvoiceId", distilled.to_value(req.sales_invoice_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sales_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1853,6 +1890,7 @@ pub fn delete_segment_pricing_rate(req: DeleteSegmentPricingRateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.DeleteSegmentPricingRate", method: "Mollie/DeleteSegmentPricingRate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}/rates")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("productVariantId", distilled.to_value(req.product_variant_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_pricing_rate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1928,7 @@ pub fn delete_tax_scheme(req: DeleteTaxSchemeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.DeleteTaxScheme", method: "Mollie/DeleteTaxScheme", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/tax-schemes/{taxSchemeId}")), ("mollie.tax_scheme_id", .Str(req.tax_scheme_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taxSchemeId", distilled.to_value(req.tax_scheme_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tax_scheme_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1971,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.DeleteWebhook", method: "Mollie/DeleteWebhook", system: "mollie-api", attributes: [("url.template", .Str("/v2/webhooks/{webhookId}")), ("mollie.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1973,6 +2013,7 @@ pub fn disable_method(req: DisableMethodRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/profiles/{profileId}/methods/{methodId}")), ("mollie.profile_id", .Str(req.profile_id.clone()))]
     distilled.set_fact(mut facts, "mollie.method_id", .Str(req.method_id.to_str()))
     let op = described(distilled.Operation { name: "Mollie.DisableMethod", method: "Mollie/DisableMethod", system: "mollie-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("methodId", distilled.to_value(req.method_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_method_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2018,6 +2059,7 @@ pub fn disable_method_issuer(req: DisableMethodIssuerRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/profiles/{profileId}/methods/{methodId}/issuers/{issuerId}")), ("mollie.profile_id", .Str(req.profile_id.clone())), ("mollie.issuer_id", .Str(req.issuer_id.clone()))]
     distilled.set_fact(mut facts, "mollie.method_id", .Str(req.method_id.to_str()))
     let op = described(distilled.Operation { name: "Mollie.DisableMethodIssuer", method: "Mollie/DisableMethodIssuer", system: "mollie-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("methodId", distilled.to_value(req.method_id)), ("issuerId", distilled.to_value(req.issuer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_method_issuer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2107,7 @@ pub fn enable_method(req: EnableMethodRequest) -> EnableMethodResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/profiles/{profileId}/methods/{methodId}")), ("mollie.profile_id", .Str(req.profile_id.clone()))]
     distilled.set_fact(mut facts, "mollie.method_id", .Str(req.method_id.to_str()))
     let op = described(distilled.Operation { name: "Mollie.EnableMethod", method: "Mollie/EnableMethod", system: "mollie-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("methodId", distilled.to_value(req.method_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_method_match(f) }, { res, mode => distilled.json_body<EnableMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2117,6 +2160,7 @@ pub fn enable_method_issuer(req: EnableMethodIssuerRequest) -> EnableMethodIssue
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/profiles/{profileId}/methods/{methodId}/issuers/{issuerId}")), ("mollie.profile_id", .Str(req.profile_id.clone())), ("mollie.issuer_id", .Str(req.issuer_id.clone()))]
     distilled.set_fact(mut facts, "mollie.method_id", .Str(req.method_id.to_str()))
     let op = described(distilled.Operation { name: "Mollie.EnableMethodIssuer", method: "Mollie/EnableMethodIssuer", system: "mollie-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("methodId", distilled.to_value(req.method_id)), ("issuerId", distilled.to_value(req.issuer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_method_issuer_match(f) }, { res, mode => distilled.json_body<EnableMethodIssuerResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2164,6 +2208,7 @@ pub fn get_balance(req: GetBalanceRequest) -> EntityBalance
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetBalance", method: "Mollie/GetBalance", system: "mollie-api", attributes: [("url.template", .Str("/v2/balances/{balanceId}")), ("mollie.balance_id", .Str(req.balance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("balanceId", distilled.to_value(req.balance_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_balance_match(f) }, { res, mode => distilled.json_body<EntityBalance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2211,6 +2256,7 @@ pub fn get_balance_report(req: GetBalanceReportRequest) -> EntityBalanceReport
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetBalanceReport", method: "Mollie/GetBalanceReport", system: "mollie-api", attributes: [("url.template", .Str("/v2/balances/{balanceId}/report")), ("mollie.balance_id", .Str(req.balance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("balanceId", distilled.to_value(req.balance_id)), ("from", distilled.to_value(req.r#from)), ("until", distilled.to_value(req.until)), ("grouping", distilled.told(req.grouping)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_balance_report_match(f) }, { res, mode => distilled.json_body<EntityBalanceReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2253,6 +2299,7 @@ pub fn get_billing_configuration(req: GetBillingConfigurationRequest) -> EntityB
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetBillingConfiguration", method: "Mollie/GetBillingConfiguration", system: "mollie-api", attributes: [("url.template", .Str("/v2/clients/{organizationId}/billing-configuration")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("_embed", distilled.told(req.embed)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_configuration_match(f) }, { res, mode => distilled.json_body<EntityBillingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2295,6 +2342,7 @@ pub fn get_business_account(req: GetBusinessAccountRequest) -> GetBusinessAccoun
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetBusinessAccount", method: "Mollie/GetBusinessAccount", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/accounts/{businessAccountId}")), ("mollie.business_account_id", .Str(req.business_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("businessAccountId", distilled.to_value(req.business_account_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_account_match(f) }, { res, mode => distilled.json_body<GetBusinessAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2338,6 +2386,7 @@ pub fn get_business_account_transaction(req: GetBusinessAccountTransactionReques
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetBusinessAccountTransaction", method: "Mollie/GetBusinessAccountTransaction", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/accounts/{businessAccountId}/transactions/{transactionId}")), ("mollie.business_account_id", .Str(req.business_account_id.clone())), ("mollie.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("businessAccountId", distilled.to_value(req.business_account_id)), ("transactionId", distilled.to_value(req.transaction_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_account_transaction_match(f) }, { res, mode => distilled.json_body<GetBusinessAccountTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2379,6 +2428,7 @@ pub fn get_capture(req: GetCaptureRequest) -> GetCaptureResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetCapture", method: "Mollie/GetCapture", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/captures/{captureId}")), ("mollie.payment_id", .Str(req.payment_id.clone())), ("mollie.capture_id", .Str(req.capture_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("captureId", distilled.to_value(req.capture_id)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capture_match(f) }, { res, mode => distilled.json_body<GetCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2471,7 @@ pub fn get_chargeback(req: GetChargebackRequest) -> GetChargebackResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetChargeback", method: "Mollie/GetChargeback", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/chargebacks/{chargebackId}")), ("mollie.payment_id", .Str(req.payment_id.clone())), ("mollie.chargeback_id", .Str(req.chargeback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("chargebackId", distilled.to_value(req.chargeback_id)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chargeback_match(f) }, { res, mode => distilled.json_body<GetChargebackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2508,7 @@ pub fn get_client(req: GetClientRequest) -> GetClientResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetClient", method: "Mollie/GetClient", system: "mollie-api", attributes: [("url.template", .Str("/v2/clients/{organizationId}")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("embed", distilled.told(req.embed)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_match(f) }, { res, mode => distilled.json_body<GetClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2493,6 +2545,7 @@ pub fn get_connect_balance_transfer(req: GetConnectBalanceTransferRequest) -> En
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetConnectBalanceTransfer", method: "Mollie/GetConnectBalanceTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/balance-transfers/{balanceTransferId}")), ("mollie.balance_transfer_id", .Str(req.balance_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("balanceTransferId", distilled.to_value(req.balance_transfer_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connect_balance_transfer_match(f) }, { res, mode => distilled.json_body<EntityBalanceTransferResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2526,6 +2579,7 @@ pub fn get_current_organization(req: GetCurrentOrganizationRequest) -> EntityOrg
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetCurrentOrganization", method: "Mollie/GetCurrentOrganization", system: "mollie-api", attributes: [("url.template", .Str("/v2/organizations/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_organization_match(f) }, { res, mode => distilled.json_body<EntityOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2612,7 @@ pub fn get_current_profile(req: GetCurrentProfileRequest) -> GetCurrentProfileRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetCurrentProfile", method: "Mollie/GetCurrentProfile", system: "mollie-api", attributes: [("url.template", .Str("/v2/profiles/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_profile_match(f) }, { res, mode => distilled.json_body<GetCurrentProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2594,6 +2649,7 @@ pub fn get_customer(req: GetCustomerRequest) -> GetCustomerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetCustomer", method: "Mollie/GetCustomer", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_match(f) }, { res, mode => distilled.json_body<GetCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2637,6 +2693,7 @@ pub fn get_defense(req: GetDefenseRequest) -> EntityDisputeDefense
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetDefense", method: "Mollie/GetDefense", system: "mollie-api", attributes: [("url.template", .Str("/v2/disputes/{disputeId}/defenses/{defenseId}")), ("mollie.dispute_id", .Str(req.dispute_id.clone())), ("mollie.defense_id", .Str(req.defense_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disputeId", distilled.to_value(req.dispute_id)), ("defenseId", distilled.to_value(req.defense_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_defense_match(f) }, { res, mode => distilled.json_body<EntityDisputeDefense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2680,6 +2737,7 @@ pub fn get_dispute(req: GetDisputeRequest) -> EntityDisputeEmbedded
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetDispute", method: "Mollie/GetDispute", system: "mollie-api", attributes: [("url.template", .Str("/v2/disputes/{disputeId}")), ("mollie.dispute_id", .Str(req.dispute_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disputeId", distilled.to_value(req.dispute_id)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dispute_match(f) }, { res, mode => distilled.json_body<EntityDisputeEmbedded>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2723,6 +2781,7 @@ pub fn get_draft_transfer(req: GetDraftTransferRequest) -> GetDraftTransferRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetDraftTransfer", method: "Mollie/GetDraftTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/draft-transfers/{draftTransferId}")), ("mollie.draft_transfer_id", .Str(req.draft_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("draftTransferId", distilled.to_value(req.draft_transfer_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_draft_transfer_match(f) }, { res, mode => distilled.json_body<GetDraftTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2759,6 +2818,7 @@ pub fn get_file(req: GetFileRequest) -> EntityFile
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetFile", method: "Mollie/GetFile", system: "mollie-api", attributes: [("url.template", .Str("/v2/files/{fileId}")), ("mollie.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileId", distilled.to_value(req.file_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_match(f) }, { res, mode => distilled.json_body<EntityFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2795,6 +2855,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> EntityInvoice
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetInvoice", method: "Mollie/GetInvoice", system: "mollie-api", attributes: [("url.template", .Str("/v2/invoices/{invoiceId}")), ("mollie.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { res, mode => distilled.json_body<EntityInvoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2830,6 +2891,7 @@ pub fn get_invoice_template(req: GetInvoiceTemplateRequest) -> EntityInvoiceTemp
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetInvoiceTemplate", method: "Mollie/GetInvoiceTemplate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/invoice-templates/{invoiceTemplateId}")), ("mollie.invoice_template_id", .Str(req.invoice_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceTemplateId", distilled.to_value(req.invoice_template_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_template_match(f) }, { res, mode => distilled.json_body<EntityInvoiceTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2871,6 +2933,7 @@ pub fn get_mandate(req: GetMandateRequest) -> GetMandateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetMandate", method: "Mollie/GetMandate", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/mandates/{mandateId}")), ("mollie.customer_id", .Str(req.customer_id.clone())), ("mollie.mandate_id", .Str(req.mandate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("mandateId", distilled.to_value(req.mandate_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mandate_match(f) }, { res, mode => distilled.json_body<GetMandateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2932,6 +2995,7 @@ pub fn get_method(req: GetMethodRequest) -> GetMethodResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/methods/{methodId}"))]
     distilled.set_fact(mut facts, "mollie.method_id", .Str(req.method_id.to_str()))
     let op = described(distilled.Operation { name: "Mollie.GetMethod", method: "Mollie/GetMethod", system: "mollie-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("methodId", distilled.to_value(req.method_id)), ("locale", distilled.told(req.locale)), ("currency", distilled.told(req.currency)), ("profileId", distilled.told(req.profile_id)), ("include", distilled.told(req.include)), ("sequenceType", distilled.told(req.sequence_type)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_method_match(f) }, { res, mode => distilled.json_body<GetMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2968,6 +3032,7 @@ pub fn get_next_settlement(req: GetNextSettlementRequest) -> GetNextSettlementRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetNextSettlement", method: "Mollie/GetNextSettlement", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/next"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_next_settlement_match(f) }, { res, mode => distilled.json_body<GetNextSettlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2999,6 +3064,7 @@ pub fn get_onboarding_status(req: GetOnboardingStatusRequest) -> EntityOnboardin
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetOnboardingStatus", method: "Mollie/GetOnboardingStatus", system: "mollie-api", attributes: [("url.template", .Str("/v2/onboarding/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_onboarding_status_match(f) }, { res, mode => distilled.json_body<EntityOnboardingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3033,6 +3099,7 @@ pub fn get_open_settlement(req: GetOpenSettlementRequest) -> GetOpenSettlementRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetOpenSettlement", method: "Mollie/GetOpenSettlement", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/open"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_open_settlement_match(f) }, { res, mode => distilled.json_body<GetOpenSettlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3071,6 +3138,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> EntityOrganization
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetOrganization", method: "Mollie/GetOrganization", system: "mollie-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<EntityOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3110,6 +3178,7 @@ pub fn get_partner_client(req: GetPartnerClientRequest) -> GetPartnerClientRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPartnerClient", method: "Mollie/GetPartnerClient", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/clients/{organizationId}")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("embed", distilled.told(req.embed)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_client_match(f) }, { res, mode => distilled.json_body<GetPartnerClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3142,6 +3211,7 @@ pub fn get_partner_status(req: GetPartnerStatusRequest) -> GetPartnerStatusRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPartnerStatus", method: "Mollie/GetPartnerStatus", system: "mollie-api", attributes: [("url.template", .Str("/v2/organizations/me/partner"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_partner_status_match(f) }, { res, mode => distilled.json_body<GetPartnerStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3183,6 +3253,7 @@ pub fn get_payment(req: GetPaymentRequest) -> GetPaymentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPayment", method: "Mollie/GetPayment", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("include", distilled.told(req.include)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payment_match(f) }, { res, mode => distilled.json_body<GetPaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3219,6 +3290,7 @@ pub fn get_payment_link(req: GetPaymentLinkRequest) -> GetPaymentLinkResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPaymentLink", method: "Mollie/GetPaymentLink", system: "mollie-api", attributes: [("url.template", .Str("/v2/payment-links/{paymentLinkId}")), ("mollie.payment_link_id", .Str(req.payment_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentLinkId", distilled.to_value(req.payment_link_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payment_link_match(f) }, { res, mode => distilled.json_body<GetPaymentLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3254,6 +3326,7 @@ pub fn get_payment_route(req: GetPaymentRouteRequest) -> GetPaymentRouteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPaymentRoute", method: "Mollie/GetPaymentRoute", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/routes/{routeId}")), ("mollie.payment_id", .Str(req.payment_id.clone())), ("mollie.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("routeId", distilled.to_value(req.route_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payment_route_match(f) }, { res, mode => distilled.json_body<GetPaymentRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3364,7 @@ pub fn get_payout(req: GetPayoutRequest) -> EntityPayoutResponseOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPayout", method: "Mollie/GetPayout", system: "mollie-api", attributes: [("url.template", .Str("/v2/payouts/{payoutId}")), ("mollie.payout_id", .Str(req.payout_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("payoutId", distilled.to_value(req.payout_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payout_match(f) }, { res, mode => distilled.json_body<EntityPayoutResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3329,6 +3403,7 @@ pub fn get_permission(req: GetPermissionRequest) -> EntityPermission
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPermission", method: "Mollie/GetPermission", system: "mollie-api", attributes: [("url.template", .Str("/v2/permissions/{permissionId}")), ("mollie.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("permissionId", distilled.to_value(req.permission_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permission_match(f) }, { res, mode => distilled.json_body<EntityPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3363,6 +3438,7 @@ pub fn get_pricing_segment(req: GetPricingSegmentRequest) -> GetPricingSegmentRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPricingSegment", method: "Mollie/GetPricingSegment", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pricing_segment_match(f) }, { res, mode => distilled.json_body<GetPricingSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3396,6 +3472,7 @@ pub fn get_primary_balance(req: GetPrimaryBalanceRequest) -> EntityBalance
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetPrimaryBalance", method: "Mollie/GetPrimaryBalance", system: "mollie-api", attributes: [("url.template", .Str("/v2/balances/primary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_primary_balance_match(f) }, { res, mode => distilled.json_body<EntityBalance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3432,6 +3509,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetProfile", method: "Mollie/GetProfile", system: "mollie-api", attributes: [("url.template", .Str("/v2/profiles/{profileId}")), ("mollie.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3474,6 +3552,7 @@ pub fn get_refund(req: GetRefundRequest) -> GetRefundResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetRefund", method: "Mollie/GetRefund", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/refunds/{refundId}")), ("mollie.payment_id", .Str(req.payment_id.clone())), ("mollie.refund_id", .Str(req.refund_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("refundId", distilled.to_value(req.refund_id)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_refund_match(f) }, { res, mode => distilled.json_body<GetRefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3514,6 +3593,7 @@ pub fn get_report(req: GetReportRequest) -> EntityReport
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetReport", method: "Mollie/GetReport", system: "mollie-api", attributes: [("url.template", .Str("/v2/reports/{reportId}")), ("mollie.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_match(f) }, { res, mode => distilled.json_body<EntityReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3631,7 @@ pub fn get_sales_invoice(req: GetSalesInvoiceRequest) -> GetSalesInvoiceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetSalesInvoice", method: "Mollie/GetSalesInvoice", system: "mollie-api", attributes: [("url.template", .Str("/v2/sales-invoices/{salesInvoiceId}")), ("mollie.sales_invoice_id", .Str(req.sales_invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("salesInvoiceId", distilled.to_value(req.sales_invoice_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sales_invoice_match(f) }, { res, mode => distilled.json_body<GetSalesInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3585,6 +3666,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetSession", method: "Mollie/GetSession", system: "mollie-api", attributes: [("url.template", .Str("/v2/sessions/{sessionId}")), ("mollie.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], ["clientAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3624,6 +3706,7 @@ pub fn get_settlement(req: GetSettlementRequest) -> GetSettlementResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetSettlement", method: "Mollie/GetSettlement", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/{settlementId}")), ("mollie.settlement_id", .Str(req.settlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settlementId", distilled.to_value(req.settlement_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settlement_match(f) }, { res, mode => distilled.json_body<GetSettlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3662,6 +3745,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetSubscription", method: "Mollie/GetSubscription", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/subscriptions/{subscriptionId}")), ("mollie.customer_id", .Str(req.customer_id.clone())), ("mollie.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3697,6 +3781,7 @@ pub fn get_tax_scheme(req: GetTaxSchemeRequest) -> EntityTaxScheme
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetTaxScheme", method: "Mollie/GetTaxScheme", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/tax-schemes/{taxSchemeId}")), ("mollie.tax_scheme_id", .Str(req.tax_scheme_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taxSchemeId", distilled.to_value(req.tax_scheme_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tax_scheme_match(f) }, { res, mode => distilled.json_body<EntityTaxScheme>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3734,6 +3819,7 @@ pub fn get_terminal(req: GetTerminalRequest) -> EntityTerminal
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetTerminal", method: "Mollie/GetTerminal", system: "mollie-api", attributes: [("url.template", .Str("/v2/terminals/{terminalId}")), ("mollie.terminal_id", .Str(req.terminal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("terminalId", distilled.to_value(req.terminal_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_terminal_match(f) }, { res, mode => distilled.json_body<EntityTerminal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3775,6 +3861,7 @@ pub fn get_terminal_pairing_code(req: GetTerminalPairingCodeRequest) -> EntityPa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetTerminalPairingCode", method: "Mollie/GetTerminalPairingCode", system: "mollie-api", attributes: [("url.template", .Str("/v2/terminals/pairing-codes/{pairingCodeId}")), ("mollie.pairing_code_id", .Str(req.pairing_code_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pairingCodeId", distilled.to_value(req.pairing_code_id)), ("include", distilled.told(req.include)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_terminal_pairing_code_match(f) }, { res, mode => distilled.json_body<EntityPairingCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3813,6 +3900,7 @@ pub fn get_transfer(req: GetTransferRequest) -> GetTransferResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetTransfer", method: "Mollie/GetTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/transfers/{businessAccountsTransferId}")), ("mollie.business_accounts_transfer_id", .Str(req.business_accounts_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("businessAccountsTransferId", distilled.to_value(req.business_accounts_transfer_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transfer_match(f) }, { res, mode => distilled.json_body<GetTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3848,6 +3936,7 @@ pub fn get_unmatched_credit_transfer(req: GetUnmatchedCreditTransferRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetUnmatchedCreditTransfer", method: "Mollie/GetUnmatchedCreditTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/unmatched-credit-transfers/{unmatchedCreditTransferId}")), ("mollie.unmatched_credit_transfer_id", .Str(req.unmatched_credit_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("unmatchedCreditTransferId", distilled.to_value(req.unmatched_credit_transfer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_unmatched_credit_transfer_match(f) }, { res, mode => distilled.json_body<EntityUnmatchedCreditTransfer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3885,6 +3974,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> EntityWebhook
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetWebhook", method: "Mollie/GetWebhook", system: "mollie-api", attributes: [("url.template", .Str("/v2/webhooks/{webhookId}")), ("mollie.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<EntityWebhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3922,6 +4012,7 @@ pub fn get_webhook_event(req: GetWebhookEventRequest) -> EntityWebhookEventOutpu
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.GetWebhookEvent", method: "Mollie/GetWebhookEvent", system: "mollie-api", attributes: [("url.template", .Str("/v2/events/{webhookEventId}")), ("mollie.webhook_event_id", .Str(req.webhook_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookEventId", distilled.to_value(req.webhook_event_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_event_match(f) }, { res, mode => distilled.json_body<EntityWebhookEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3973,6 +4064,7 @@ pub fn list_all_chargebacks(req: ListAllChargebacksRequest) -> ListAllChargeback
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListAllChargebacks", method: "Mollie/ListAllChargebacks", system: "mollie-api", attributes: [("url.template", .Str("/v2/chargebacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("sort", distilled.told(req.sort)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_all_chargebacks_match(f) }, { res, mode => distilled.json_body<ListAllChargebacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4062,6 +4154,7 @@ pub fn list_all_methods(req: ListAllMethodsRequest) -> ListAllMethodsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListAllMethods", method: "Mollie/ListAllMethods", system: "mollie-api", attributes: [("url.template", .Str("/v2/methods/all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("locale", distilled.told(req.locale)), ("amount", distilled.told(req.amount)), ("include", distilled.told(req.include)), ("sequenceType", distilled.told(req.sequence_type)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_all_methods_match(f) }, { res, mode => distilled.json_body<ListAllMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4112,6 +4205,7 @@ pub fn list_all_refunds(req: ListAllRefundsRequest) -> ListAllRefundsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListAllRefunds", method: "Mollie/ListAllRefunds", system: "mollie-api", attributes: [("url.template", .Str("/v2/refunds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("embed", distilled.told(req.embed)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_all_refunds_match(f) }, { res, mode => distilled.json_body<ListAllRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4192,6 +4286,7 @@ pub fn list_all_subscriptions(req: ListAllSubscriptionsRequest) -> ListAllSubscr
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListAllSubscriptions", method: "Mollie/ListAllSubscriptions", system: "mollie-api", attributes: [("url.template", .Str("/v2/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_all_subscriptions_match(f) }, { res, mode => distilled.json_body<ListAllSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4272,6 +4367,7 @@ pub fn list_balances(req: ListBalancesRequest) -> ListBalancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListBalances", method: "Mollie/ListBalances", system: "mollie-api", attributes: [("url.template", .Str("/v2/balances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("currency", distilled.told(req.currency)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_balances_match(f) }, { res, mode => distilled.json_body<ListBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4353,6 +4449,7 @@ pub fn list_balance_transactions(req: ListBalanceTransactionsRequest) -> ListBal
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListBalanceTransactions", method: "Mollie/ListBalanceTransactions", system: "mollie-api", attributes: [("url.template", .Str("/v2/balances/{balanceId}/transactions")), ("mollie.balance_id", .Str(req.balance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("balanceId", distilled.to_value(req.balance_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_balance_transactions_match(f) }, { res, mode => distilled.json_body<ListBalanceTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4437,6 +4534,7 @@ pub fn list_business_accounts(req: ListBusinessAccountsRequest) -> ListBusinessA
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListBusinessAccounts", method: "Mollie/ListBusinessAccounts", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iban", distilled.told(req.iban)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_business_accounts_match(f) }, { res, mode => distilled.json_body<ListBusinessAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4494,6 +4592,7 @@ pub fn list_business_account_transactions(req: ListBusinessAccountTransactionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListBusinessAccountTransactions", method: "Mollie/ListBusinessAccountTransactions", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/accounts/{businessAccountId}/transactions")), ("mollie.business_account_id", .Str(req.business_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("businessAccountId", distilled.to_value(req.business_account_id)), ("creditDebitIndicator", distilled.told(req.credit_debit_indicator)), ("processedAfter", distilled.told(req.processed_after)), ("processedBefore", distilled.told(req.processed_before)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_business_account_transactions_match(f) }, { res, mode => distilled.json_body<ListBusinessAccountTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4534,6 +4633,7 @@ pub fn list_capabilities(req: ListCapabilitiesRequest) -> ListCapabilitiesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListCapabilities", method: "Mollie/ListCapabilities", system: "mollie-api", attributes: [("url.template", .Str("/v2/capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capabilities_match(f) }, { res, mode => distilled.json_body<ListCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4580,6 +4680,7 @@ pub fn list_captures(req: ListCapturesRequest) -> ListCapturesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListCaptures", method: "Mollie/ListCaptures", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/captures")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_captures_match(f) }, { res, mode => distilled.json_body<ListCapturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4661,6 +4762,7 @@ pub fn list_chargebacks(req: ListChargebacksRequest) -> ListChargebacksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListChargebacks", method: "Mollie/ListChargebacks", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/chargebacks")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chargebacks_match(f) }, { res, mode => distilled.json_body<ListChargebacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4737,6 +4839,7 @@ pub fn list_client_pricing_rates(req: ListClientPricingRatesRequest) -> ListClie
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListClientPricingRates", method: "Mollie/ListClientPricingRates", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/clients/{organizationId}/pricing-rates")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_client_pricing_rates_match(f) }, { res, mode => distilled.json_body<ListClientPricingRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4778,6 +4881,7 @@ pub fn list_clients(req: ListClientsRequest) -> ListClientsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListClients", method: "Mollie/ListClients", system: "mollie-api", attributes: [("url.template", .Str("/v2/clients"))] })
+    if distilled.Telemetry.verbose() { op.tell([("embed", distilled.told(req.embed)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clients_match(f) }, { res, mode => distilled.json_body<ListClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4858,6 +4962,7 @@ pub fn list_connect_balance_transfers(req: ListConnectBalanceTransfersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListConnectBalanceTransfers", method: "Mollie/ListConnectBalanceTransfers", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/balance-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connect_balance_transfers_match(f) }, { res, mode => distilled.json_body<ListConnectBalanceTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4941,6 +5046,7 @@ pub fn list_customer_payments(req: ListCustomerPaymentsRequest) -> ListCustomerP
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListCustomerPayments", method: "Mollie/ListCustomerPayments", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/payments")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_payments_match(f) }, { res, mode => distilled.json_body<ListCustomerPaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5020,6 +5126,7 @@ pub fn list_customers(req: ListCustomersRequest) -> ListCustomersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListCustomers", method: "Mollie/ListCustomers", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_match(f) }, { res, mode => distilled.json_body<ListCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5100,6 +5207,7 @@ pub fn list_defenses(req: ListDefensesRequest) -> ListDefensesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListDefenses", method: "Mollie/ListDefenses", system: "mollie-api", attributes: [("url.template", .Str("/v2/disputes/{disputeId}/defenses")), ("mollie.dispute_id", .Str(req.dispute_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disputeId", distilled.to_value(req.dispute_id)), ("testmode", distilled.told(req.testmode)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_defenses_match(f) }, { res, mode => distilled.json_body<ListDefensesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5164,6 +5272,7 @@ pub fn list_disputes(req: ListDisputesRequest) -> ListDisputesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListDisputes", method: "Mollie/ListDisputes", system: "mollie-api", attributes: [("url.template", .Str("/v2/disputes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("paymentId", distilled.told(req.payment_id)), ("sort[responseDueBefore]", distilled.told(req.sort_response_due_before_)), ("sort[updatedAt]", distilled.told(req.sort_updated_at_)), ("updatedSince", distilled.told(req.updated_since)), ("cursor", distilled.told(req.cursor)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_disputes_match(f) }, { res, mode => distilled.json_body<ListDisputesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5210,6 +5319,7 @@ pub fn list_draft_transfers(req: ListDraftTransfersRequest) -> ListDraftTransfer
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListDraftTransfers", method: "Mollie/ListDraftTransfers", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/draft-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_draft_transfers_match(f) }, { res, mode => distilled.json_body<ListDraftTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5286,6 +5396,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListFiles", method: "Mollie/ListFiles", system: "mollie-api", attributes: [("url.template", .Str("/v2/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("purpose", distilled.told(req.purpose)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_files_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5334,6 +5445,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> ListInvoicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListInvoices", method: "Mollie/ListInvoices", system: "mollie-api", attributes: [("url.template", .Str("/v2/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reference", distilled.told(req.reference)), ("year", distilled.told(req.year)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoices_match(f) }, { res, mode => distilled.json_body<ListInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5408,6 +5520,7 @@ pub fn list_invoice_templates(req: ListInvoiceTemplatesRequest) -> ListInvoiceTe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListInvoiceTemplates", method: "Mollie/ListInvoiceTemplates", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/invoice-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoice_templates_match(f) }, { res, mode => distilled.json_body<ListInvoiceTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5457,6 +5570,7 @@ pub fn list_mandates(req: ListMandatesRequest) -> ListMandatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListMandates", method: "Mollie/ListMandates", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/mandates")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("scopes", distilled.told(req.scopes)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mandates_match(f) }, { res, mode => distilled.json_body<ListMandatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5563,6 +5677,7 @@ pub fn list_methods(req: ListMethodsRequest) -> ListMethodsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListMethods", method: "Mollie/ListMethods", system: "mollie-api", attributes: [("url.template", .Str("/v2/methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceType", distilled.told(req.sequence_type)), ("locale", distilled.told(req.locale)), ("amount", distilled.told(req.amount)), ("resource", distilled.told(req.resource)), ("billingCountry", distilled.told(req.billing_country)), ("includeWallets", distilled.told(req.include_wallets)), ("orderLineCategories", distilled.told(req.order_line_categories)), ("profileId", distilled.told(req.profile_id)), ("include", distilled.told(req.include)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_methods_match(f) }, { res, mode => distilled.json_body<ListMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5607,6 +5722,7 @@ pub fn list_partner_clients(req: ListPartnerClientsRequest) -> ListPartnerClient
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPartnerClients", method: "Mollie/ListPartnerClients", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/clients"))] })
+    if distilled.Telemetry.verbose() { op.tell([("embed", distilled.told(req.embed)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partner_clients_match(f) }, { res, mode => distilled.json_body<ListPartnerClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5652,6 +5768,7 @@ pub fn list_payment_disputes(req: ListPaymentDisputesRequest) -> ListPaymentDisp
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPaymentDisputes", method: "Mollie/ListPaymentDisputes", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/disputes")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("testmode", distilled.told(req.testmode)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_disputes_match(f) }, { res, mode => distilled.json_body<ListPaymentDisputesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5700,6 +5817,7 @@ pub fn list_payment_link_payments(req: ListPaymentLinkPaymentsRequest) -> ListPa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPaymentLinkPayments", method: "Mollie/ListPaymentLinkPayments", system: "mollie-api", attributes: [("url.template", .Str("/v2/payment-links/{paymentLinkId}/payments")), ("mollie.payment_link_id", .Str(req.payment_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentLinkId", distilled.to_value(req.payment_link_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_link_payments_match(f) }, { res, mode => distilled.json_body<ListPaymentLinkPaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5774,6 +5892,7 @@ pub fn list_payment_links(req: ListPaymentLinksRequest) -> ListPaymentLinksRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPaymentLinks", method: "Mollie/ListPaymentLinks", system: "mollie-api", attributes: [("url.template", .Str("/v2/payment-links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_links_match(f) }, { res, mode => distilled.json_body<ListPaymentLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5844,6 +5963,7 @@ pub fn list_payment_routes(req: ListPaymentRoutesRequest) -> ListPaymentRoutesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPaymentRoutes", method: "Mollie/ListPaymentRoutes", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/routes")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_routes_match(f) }, { res, mode => distilled.json_body<ListPaymentRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5892,6 +6012,7 @@ pub fn list_payments(req: ListPaymentsRequest) -> ListPaymentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPayments", method: "Mollie/ListPayments", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payments_match(f) }, { res, mode => distilled.json_body<ListPaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5976,6 +6097,7 @@ pub fn list_payouts(req: ListPayoutsRequest) -> ListPayoutsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPayouts", method: "Mollie/ListPayouts", system: "mollie-api", attributes: [("url.template", .Str("/v2/payouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("balanceId", distilled.told(req.balance_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payouts_match(f) }, { res, mode => distilled.json_body<ListPayoutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6042,6 +6164,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPermissions", method: "Mollie/ListPermissions", system: "mollie-api", attributes: [("url.template", .Str("/v2/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6082,6 +6205,7 @@ pub fn list_pricing_rates(req: ListPricingRatesRequest) -> ListPricingRatesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPricingRates", method: "Mollie/ListPricingRates", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-rates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pricing_rates_match(f) }, { res, mode => distilled.json_body<ListPricingRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6120,6 +6244,7 @@ pub fn list_pricing_segments(req: ListPricingSegmentsRequest) -> ListPricingSegm
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListPricingSegments", method: "Mollie/ListPricingSegments", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pricing_segments_match(f) }, { res, mode => distilled.json_body<ListPricingSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6156,6 +6281,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListProfiles", method: "Mollie/ListProfiles", system: "mollie-api", attributes: [("url.template", .Str("/v2/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6236,6 +6362,7 @@ pub fn list_refunds(req: ListRefundsRequest) -> ListRefundsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListRefunds", method: "Mollie/ListRefunds", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/refunds")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_refunds_match(f) }, { res, mode => distilled.json_body<ListRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6311,6 +6438,7 @@ pub fn list_sales_invoices(req: ListSalesInvoicesRequest) -> ListSalesInvoicesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSalesInvoices", method: "Mollie/ListSalesInvoices", system: "mollie-api", attributes: [("url.template", .Str("/v2/sales-invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sales_invoices_match(f) }, { res, mode => distilled.json_body<ListSalesInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6386,6 +6514,7 @@ pub fn list_segment_clients(req: ListSegmentClientsRequest) -> ListSegmentClient
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSegmentClients", method: "Mollie/ListSegmentClients", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}/clients")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_segment_clients_match(f) }, { res, mode => distilled.json_body<ListSegmentClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6428,6 +6557,7 @@ pub fn list_segment_pricing_rates(req: ListSegmentPricingRatesRequest) -> ListSe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSegmentPricingRates", method: "Mollie/ListSegmentPricingRates", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}/rates")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_segment_pricing_rates_match(f) }, { res, mode => distilled.json_body<ListSegmentPricingRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6472,6 +6602,7 @@ pub fn list_settlement_captures(req: ListSettlementCapturesRequest) -> ListSettl
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSettlementCaptures", method: "Mollie/ListSettlementCaptures", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/{settlementId}/captures")), ("mollie.settlement_id", .Str(req.settlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settlementId", distilled.to_value(req.settlement_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settlement_captures_match(f) }, { res, mode => distilled.json_body<ListSettlementCapturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6554,6 +6685,7 @@ pub fn list_settlement_chargebacks(req: ListSettlementChargebacksRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSettlementChargebacks", method: "Mollie/ListSettlementChargebacks", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/{settlementId}/chargebacks")), ("mollie.settlement_id", .Str(req.settlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settlementId", distilled.to_value(req.settlement_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settlement_chargebacks_match(f) }, { res, mode => distilled.json_body<ListSettlementChargebacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6636,6 +6768,7 @@ pub fn list_settlement_payments(req: ListSettlementPaymentsRequest) -> ListSettl
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSettlementPayments", method: "Mollie/ListSettlementPayments", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/{settlementId}/payments")), ("mollie.settlement_id", .Str(req.settlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settlementId", distilled.to_value(req.settlement_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("profileId", distilled.told(req.profile_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settlement_payments_match(f) }, { res, mode => distilled.json_body<ListSettlementPaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6713,6 +6846,7 @@ pub fn list_settlement_refunds(req: ListSettlementRefundsRequest) -> ListSettlem
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSettlementRefunds", method: "Mollie/ListSettlementRefunds", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements/{settlementId}/refunds")), ("mollie.settlement_id", .Str(req.settlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settlementId", distilled.to_value(req.settlement_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("embed", distilled.told(req.embed)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settlement_refunds_match(f) }, { res, mode => distilled.json_body<ListSettlementRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6797,6 +6931,7 @@ pub fn list_settlements(req: ListSettlementsRequest) -> ListSettlementsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSettlements", method: "Mollie/ListSettlements", system: "mollie-api", attributes: [("url.template", .Str("/v2/settlements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("balanceId", distilled.told(req.balance_id)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("currencies", distilled.told(req.currencies)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settlements_match(f) }, { res, mode => distilled.json_body<ListSettlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6884,6 +7019,7 @@ pub fn list_subscription_payments(req: ListSubscriptionPaymentsRequest) -> ListS
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSubscriptionPayments", method: "Mollie/ListSubscriptionPayments", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/subscriptions/{subscriptionId}/payments")), ("mollie.customer_id", .Str(req.customer_id.clone())), ("mollie.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("profileId", distilled.told(req.profile_id)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_payments_match(f) }, { res, mode => distilled.json_body<ListSubscriptionPaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6965,6 +7101,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListSubscriptions", method: "Mollie/ListSubscriptions", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/subscriptions")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7039,6 +7176,7 @@ pub fn list_tax_schemes(req: ListTaxSchemesRequest) -> ListTaxSchemesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListTaxSchemes", method: "Mollie/ListTaxSchemes", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/tax-schemes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tax_schemes_match(f) }, { res, mode => distilled.json_body<ListTaxSchemesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7085,6 +7223,7 @@ pub fn list_terminal_pairing_codes(req: ListTerminalPairingCodesRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListTerminalPairingCodes", method: "Mollie/ListTerminalPairingCodes", system: "mollie-api", attributes: [("url.template", .Str("/v2/terminals/pairing-codes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("profileId", distilled.told(req.profile_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_terminal_pairing_codes_match(f) }, { res, mode => distilled.json_body<ListTerminalPairingCodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7161,6 +7300,7 @@ pub fn list_terminals(req: ListTerminalsRequest) -> ListTerminalsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListTerminals", method: "Mollie/ListTerminals", system: "mollie-api", attributes: [("url.template", .Str("/v2/terminals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_terminals_match(f) }, { res, mode => distilled.json_body<ListTerminalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7233,6 +7373,7 @@ pub fn list_unmatched_credit_transfers(req: ListUnmatchedCreditTransfersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListUnmatchedCreditTransfers", method: "Mollie/ListUnmatchedCreditTransfers", system: "mollie-api", attributes: [("url.template", .Str("/v2/unmatched-credit-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_unmatched_credit_transfers_match(f) }, { res, mode => distilled.json_body<ListUnmatchedCreditTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7313,6 +7454,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ListWebhooks", method: "Mollie/ListWebhooks", system: "mollie-api", attributes: [("url.template", .Str("/v2/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("eventTypes", distilled.told(req.event_types)), ("testmode", distilled.told(req.testmode)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7390,6 +7532,7 @@ pub fn match_unmatched_credit_transfer(req: MatchUnmatchedCreditTransferRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.MatchUnmatchedCreditTransfer", method: "Mollie/MatchUnmatchedCreditTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/unmatched-credit-transfers/{unmatchedCreditTransferId}/match")), ("mollie.unmatched_credit_transfer_id", .Str(req.unmatched_credit_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("unmatchedCreditTransferId", distilled.to_value(req.unmatched_credit_transfer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => match_unmatched_credit_transfer_match(f) }, { res, mode => distilled.json_body<MatchUnmatchedCreditTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7439,6 +7582,7 @@ pub fn release_authorization(req: ReleaseAuthorizationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.ReleaseAuthorization", method: "Mollie/ReleaseAuthorization", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}/release-authorization")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7496,6 +7640,7 @@ pub fn request_apple_pay_payment_session(req: RequestApplePayPaymentSessionReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.RequestApplePayPaymentSession", method: "Mollie/RequestApplePayPaymentSession", system: "mollie-api", attributes: [("url.template", .Str("/v2/wallets/applepay/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_apple_pay_payment_session_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7542,6 +7687,7 @@ pub fn request_terminal_pairing_code(req: RequestTerminalPairingCodeRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.RequestTerminalPairingCode", method: "Mollie/RequestTerminalPairingCode", system: "mollie-api", attributes: [("url.template", .Str("/v2/terminals/pairing-codes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include", distilled.told(req.include)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_terminal_pairing_code_match(f) }, { res, mode => distilled.json_body<EntityPairingCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7579,6 +7725,7 @@ pub fn return_unmatched_credit_transfer(req: ReturnUnmatchedCreditTransferReques
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Mollie.ReturnUnmatchedCreditTransfer", method: "Mollie/ReturnUnmatchedCreditTransfer", system: "mollie-api", attributes: [("url.template", .Str("/v2/unmatched-credit-transfers/{unmatchedCreditTransferId}/return")), ("mollie.unmatched_credit_transfer_id", .Str(req.unmatched_credit_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("unmatchedCreditTransferId", distilled.to_value(req.unmatched_credit_transfer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => return_unmatched_credit_transfer_match(f) }, { res, mode => distilled.json_body<ReturnUnmatchedCreditTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7622,6 +7769,7 @@ pub fn revoke_mandate(req: RevokeMandateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.RevokeMandate", method: "Mollie/RevokeMandate", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/mandates/{mandateId}")), ("mollie.customer_id", .Str(req.customer_id.clone())), ("mollie.mandate_id", .Str(req.mandate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("mandateId", distilled.to_value(req.mandate_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_mandate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7660,6 +7808,7 @@ pub fn revoke_terminal_pairing_code(req: RevokeTerminalPairingCodeRequest) -> En
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Mollie.RevokeTerminalPairingCode", method: "Mollie/RevokeTerminalPairingCode", system: "mollie-api", attributes: [("url.template", .Str("/v2/terminals/pairing-codes/{pairingCodeId}")), ("mollie.pairing_code_id", .Str(req.pairing_code_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pairingCodeId", distilled.to_value(req.pairing_code_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_terminal_pairing_code_match(f) }, { res, mode => distilled.json_body<EntityPairingCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7703,6 +7852,7 @@ pub fn submit_onboarding_data(req: SubmitOnboardingDataRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.SubmitOnboardingData", method: "Mollie/SubmitOnboardingData", system: "mollie-api", attributes: [("url.template", .Str("/v2/onboarding/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_onboarding_data_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7743,6 +7893,7 @@ pub fn test_webhook(req: TestWebhookRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.TestWebhook", method: "Mollie/TestWebhook", system: "mollie-api", attributes: [("url.template", .Str("/v2/webhooks/{webhookId}/ping")), ("mollie.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7790,6 +7941,7 @@ pub fn update_billing_configuration(req: UpdateBillingConfigurationRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateBillingConfiguration", method: "Mollie/UpdateBillingConfiguration", system: "mollie-api", attributes: [("url.template", .Str("/v2/clients/{organizationId}/billing-configuration")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_billing_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7835,6 +7987,7 @@ pub fn update_client_segment_association(req: UpdateClientSegmentAssociationRequ
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateClientSegmentAssociation", method: "Mollie/UpdateClientSegmentAssociation", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/clients/{organizationId}")), ("mollie.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_client_segment_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7880,6 +8033,7 @@ pub fn update_customer(req: UpdateCustomerRequest) -> UpdateCustomerResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateCustomer", method: "Mollie/UpdateCustomer", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}")), ("mollie.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_customer_match(f) }, { res, mode => distilled.json_body<UpdateCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7926,6 +8080,7 @@ pub fn update_invoice_template(req: UpdateInvoiceTemplateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateInvoiceTemplate", method: "Mollie/UpdateInvoiceTemplate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/invoice-templates/{invoiceTemplateId}")), ("mollie.invoice_template_id", .Str(req.invoice_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceTemplateId", distilled.to_value(req.invoice_template_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_invoice_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7982,6 +8137,7 @@ pub fn update_payment(req: UpdatePaymentRequest) -> UpdatePaymentResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdatePayment", method: "Mollie/UpdatePayment", system: "mollie-api", attributes: [("url.template", .Str("/v2/payments/{paymentId}")), ("mollie.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_payment_match(f) }, { res, mode => distilled.json_body<UpdatePaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8030,6 +8186,7 @@ pub fn update_payment_link(req: UpdatePaymentLinkRequest) -> UpdatePaymentLinkRe
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdatePaymentLink", method: "Mollie/UpdatePaymentLink", system: "mollie-api", attributes: [("url.template", .Str("/v2/payment-links/{paymentLinkId}")), ("mollie.payment_link_id", .Str(req.payment_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentLinkId", distilled.to_value(req.payment_link_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_payment_link_match(f) }, { res, mode => distilled.json_body<UpdatePaymentLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8075,6 +8232,7 @@ pub fn update_pricing_rate(req: UpdatePricingRateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdatePricingRate", method: "Mollie/UpdatePricingRate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-rates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("productVariantId", distilled.to_value(req.product_variant_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pricing_rate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8118,6 +8276,7 @@ pub fn update_pricing_segment(req: UpdatePricingSegmentRequest) -> UpdatePricing
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdatePricingSegment", method: "Mollie/UpdatePricingSegment", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pricing_segment_match(f) }, { res, mode => distilled.json_body<UpdatePricingSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8169,6 +8328,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateProfile", method: "Mollie/UpdateProfile", system: "mollie-api", attributes: [("url.template", .Str("/v2/profiles/{profileId}")), ("mollie.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileId", distilled.to_value(req.profile_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<UpdateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8224,6 +8384,7 @@ pub fn update_sales_invoice(req: UpdateSalesInvoiceRequest) -> UpdateSalesInvoic
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateSalesInvoice", method: "Mollie/UpdateSalesInvoice", system: "mollie-api", attributes: [("url.template", .Str("/v2/sales-invoices/{salesInvoiceId}")), ("mollie.sales_invoice_id", .Str(req.sales_invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("salesInvoiceId", distilled.to_value(req.sales_invoice_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sales_invoice_match(f) }, { res, mode => distilled.json_body<UpdateSalesInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8271,6 +8432,7 @@ pub fn update_segment_pricing_rate(req: UpdateSegmentPricingRateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateSegmentPricingRate", method: "Mollie/UpdateSegmentPricingRate", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/pricing-segments/{pricingSegmentId}/rates")), ("mollie.pricing_segment_id", .Str(req.pricing_segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pricingSegmentId", distilled.to_value(req.pricing_segment_id)), ("productVariantId", distilled.to_value(req.product_variant_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_segment_pricing_rate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8324,6 +8486,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> UpdateSubscription
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateSubscription", method: "Mollie/UpdateSubscription", system: "mollie-api", attributes: [("url.template", .Str("/v2/customers/{customerId}/subscriptions/{subscriptionId}")), ("mollie.customer_id", .Str(req.customer_id.clone())), ("mollie.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8368,6 +8531,7 @@ pub fn update_tax_scheme(req: UpdateTaxSchemeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateTaxScheme", method: "Mollie/UpdateTaxScheme", system: "mollie-api", attributes: [("url.template", .Str("/v2/connect/tax-schemes/{taxSchemeId}")), ("mollie.tax_scheme_id", .Str(req.tax_scheme_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taxSchemeId", distilled.to_value(req.tax_scheme_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tax_scheme_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8414,6 +8578,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> EntityWebhook
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UpdateWebhook", method: "Mollie/UpdateWebhook", system: "mollie-api", attributes: [("url.template", .Str("/v2/webhooks/{webhookId}")), ("mollie.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id)), ("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<EntityWebhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8460,6 +8625,7 @@ pub fn upload_file(req: UploadFileRequest) -> EntityFile
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.UploadFile", method: "Mollie/UploadFile", system: "mollie-api", attributes: [("url.template", .Str("/v2/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_file_match(f) }, { res, mode => distilled.json_body<EntityFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8508,6 +8674,7 @@ pub fn verify_payee(req: VerifyPayeeRequest) -> VerificationOfPayeeResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mollie.VerifyPayee", method: "Mollie/VerifyPayee", system: "mollie-api", attributes: [("url.template", .Str("/v2/business-accounts/payee-verifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idempotency-key", distilled.told(req.idempotency_key)), ("X-Client-Signature", distilled.told(req.x_client_signature)), ("X-Client-Signed-At", distilled.told(req.x_client_signed_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_payee_match(f) }, { res, mode => distilled.json_body<VerificationOfPayeeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

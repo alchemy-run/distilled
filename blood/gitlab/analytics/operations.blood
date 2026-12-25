@@ -17,6 +17,7 @@ pub fn get_analytics_group_activity_issues_count(req: GetAnalyticsGroupActivityI
     distilled.push_query(mut target, "group_path", req.group_path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAnalyticsGroupActivityIssuesCount", method: "GitLabAnalytics/GetAnalyticsGroupActivityIssuesCount", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/analytics/group_activity/issues_count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_path", distilled.to_value(req.group_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAnalyticsGroupActivityIssuesCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_analytics_group_activity_merge_requests_count(req: GetAnalyticsGroupA
     distilled.push_query(mut target, "group_path", req.group_path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAnalyticsGroupActivityMergeRequestsCount", method: "GitLabAnalytics/GetAnalyticsGroupActivityMergeRequestsCount", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/analytics/group_activity/merge_requests_count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_path", distilled.to_value(req.group_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAnalyticsGroupActivityMergeRequestsCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +51,7 @@ pub fn get_analytics_group_activity_new_members_count(req: GetAnalyticsGroupActi
     distilled.push_query(mut target, "group_path", req.group_path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAnalyticsGroupActivityNewMembersCount", method: "GitLabAnalytics/GetAnalyticsGroupActivityNewMembersCount", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/analytics/group_activity/new_members_count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_path", distilled.to_value(req.group_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAnalyticsGroupActivityNewMembersCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +77,7 @@ pub fn get_project_analytics_deployment_frequency(req: GetProjectAnalyticsDeploy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAnalyticsDeploymentFrequency", method: "GitLabAnalytics/GetProjectAnalyticsDeploymentFrequency", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/analytics/deployment_frequency")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("environment", distilled.to_value(req.environment)), ("from", distilled.to_value(req.r#from)), ("to", distilled.told(req.to)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAnalyticsDeploymentFrequency>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

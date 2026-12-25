@@ -25,6 +25,7 @@ pub fn create_vrf(req: CreateVrfRequest) -> CreateVrfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateVrf", method: "VrfService/CreateVrf", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/vrfs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateVrfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_vrf(req: DeleteVrfRequest) -> DeleteVrfResponse
     distilled.push_label(mut target, "vrfId", req.vrf_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteVrf", method: "VrfService/DeleteVrf", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/vrfs/{vrfId}")), ("yandex_cloud.vrf_id", .Str(req.vrf_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrfId", distilled.to_value(req.vrf_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteVrfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_vrf(req: GetVrfRequest) -> GetVrfResponse
     distilled.push_label(mut target, "vrfId", req.vrf_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetVrf", method: "VrfService/GetVrf", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/vrfs/{vrfId}")), ("yandex_cloud.vrf_id", .Str(req.vrf_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrfId", distilled.to_value(req.vrf_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetVrfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "VrfService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/vrfs/{vrfId}/operations")), ("yandex_cloud.vrf_id", .Str(req.vrf_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrfId", distilled.to_value(req.vrf_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn list_vrf(req: ListVrfRequest) -> ListVrfResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVrf", method: "VrfService/ListVrf", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/vrfs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVrfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -200,6 +205,7 @@ pub fn update_vrf(req: UpdateVrfRequest) -> UpdateVrfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateVrf", method: "VrfService/UpdateVrf", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/vrfs/{vrfId}")), ("yandex_cloud.vrf_id", .Str(req.vrf_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrfId", distilled.to_value(req.vrf_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateVrfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

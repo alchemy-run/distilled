@@ -22,6 +22,7 @@ pub fn get_push_access(req: GetPushAccessRequest) -> StorageAccessDto
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetPushAccess", method: "ObjectStorage/GetPushAccess", system: "daytona-api", attributes: [("url.template", .Str("/object-storage/push-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.told(req.region_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["secret", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<StorageAccessDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

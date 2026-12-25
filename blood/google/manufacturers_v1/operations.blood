@@ -28,6 +28,7 @@ pub fn delete_accounts_languages_product_certifications(req: DeleteAccountsLangu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Manufacturers.DeleteAccountsLanguagesProductCertifications", method: "manufacturers/DeleteAccountsLanguagesProductCertifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_languages_product_certifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_accounts_products(req: DeleteAccountsProductsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Manufacturers.DeleteAccountsProducts", method: "manufacturers/DeleteAccountsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+parent}/products/{+name}")), ("gcp.name", .Str(req.name.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn get_accounts_languages_product_certifications(req: GetAccountsLanguagesPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Manufacturers.GetAccountsLanguagesProductCertifications", method: "manufacturers/GetAccountsLanguagesProductCertifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_languages_product_certifications_match(f) }, { res, mode => distilled.json_body<ProductCertification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn get_accounts_products(req: GetAccountsProductsRequest) -> Product
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Manufacturers.GetAccountsProducts", method: "manufacturers/GetAccountsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+parent}/products/{+name}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("include", distilled.told(req.include)), ("parent", distilled.to_value(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_products_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +169,7 @@ pub fn list_accounts_languages_product_certifications(req: ListAccountsLanguages
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Manufacturers.ListAccountsLanguagesProductCertifications", method: "manufacturers/ListAccountsLanguagesProductCertifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+parent}/productCertifications")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_languages_product_certifications_match(f) }, { res, mode => distilled.json_body<ListProductCertificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn list_accounts_products(req: ListAccountsProductsRequest) -> ListProductsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Manufacturers.ListAccountsProducts", method: "manufacturers/ListAccountsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+parent}/products")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("include", distilled.told(req.include)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_products_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn patch_accounts_languages_product_certifications(req: PatchAccountsLanguag
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Manufacturers.PatchAccountsLanguagesProductCertifications", method: "manufacturers/PatchAccountsLanguagesProductCertifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_languages_product_certifications_match(f) }, { res, mode => distilled.json_body<ProductCertification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +385,7 @@ pub fn update_accounts_products(req: UpdateAccountsProductsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Manufacturers.UpdateAccountsProducts", method: "manufacturers/UpdateAccountsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("manufacturers")), ("url.template", .Str("v1/{+parent}/products/{+name}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -15,6 +15,7 @@ pub fn get_general_api_settings(req: GetGeneralAPISettingsRequest) -> GeneralAPI
     let target: str = "/settings/api"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetGeneralAPISettings", method: "ForgejoSettings/GetGeneralAPISettings", system: "forgejo-api", attributes: [("url.template", .Str("/settings/api"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<GeneralAPISettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -29,6 +30,7 @@ pub fn get_general_attachment_settings(req: GetGeneralAttachmentSettingsRequest)
     let target: str = "/settings/attachment"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetGeneralAttachmentSettings", method: "ForgejoSettings/GetGeneralAttachmentSettings", system: "forgejo-api", attributes: [("url.template", .Str("/settings/attachment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<GeneralAttachmentSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -43,6 +45,7 @@ pub fn get_general_repository_settings(req: GetGeneralRepositorySettingsRequest)
     let target: str = "/settings/repository"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetGeneralRepositorySettings", method: "ForgejoSettings/GetGeneralRepositorySettings", system: "forgejo-api", attributes: [("url.template", .Str("/settings/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<GeneralRepoSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -57,6 +60,7 @@ pub fn get_general_ui_settings(req: GetGeneralUISettingsRequest) -> GeneralUISet
     let target: str = "/settings/ui"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetGeneralUISettings", method: "ForgejoSettings/GetGeneralUISettings", system: "forgejo-api", attributes: [("url.template", .Str("/settings/ui"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<GeneralUISettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)

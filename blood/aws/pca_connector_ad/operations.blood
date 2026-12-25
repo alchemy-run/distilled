@@ -47,6 +47,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.CreateConnector", method: "PcaConnectorAd/CreateConnector", system: "aws-api", attributes: [("url.template", .Str("/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_directory_registration(req: CreateDirectoryRegistrationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.CreateDirectoryRegistration", method: "PcaConnectorAd/CreateDirectoryRegistration", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_directory_registration_match(f) }, { res, mode => distilled.json_body<CreateDirectoryRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_service_principal_name(req: CreateServicePrincipalNameRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.CreateServicePrincipalName", method: "PcaConnectorAd/CreateServicePrincipalName", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryRegistrationArn", distilled.to_value(req.directory_registration_arn)), ("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_principal_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.CreateTemplate", method: "PcaConnectorAd/CreateTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn create_template_group_access_control_entry(req: CreateTemplateGroupAccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.CreateTemplateGroupAccessControlEntry", method: "PcaConnectorAd/CreateTemplateGroupAccessControlEntry", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}/accessControlEntries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_group_access_control_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     distilled.push_label(mut target, "ConnectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.DeleteConnector", method: "PcaConnectorAd/DeleteConnector", system: "aws-api", attributes: [("url.template", .Str("/connectors/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +348,7 @@ pub fn delete_directory_registration(req: DeleteDirectoryRegistrationRequest) ->
     distilled.push_label(mut target, "DirectoryRegistrationArn", req.directory_registration_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.DeleteDirectoryRegistration", method: "PcaConnectorAd/DeleteDirectoryRegistration", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations/{DirectoryRegistrationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryRegistrationArn", distilled.to_value(req.directory_registration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_directory_registration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +389,7 @@ pub fn delete_service_principal_name(req: DeleteServicePrincipalNameRequest) -> 
     distilled.push_label(mut target, "ConnectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.DeleteServicePrincipalName", method: "PcaConnectorAd/DeleteServicePrincipalName", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryRegistrationArn", distilled.to_value(req.directory_registration_arn)), ("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_principal_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +430,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     distilled.push_label(mut target, "TemplateArn", req.template_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.DeleteTemplate", method: "PcaConnectorAd/DeleteTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +473,7 @@ pub fn delete_template_group_access_control_entry(req: DeleteTemplateGroupAccess
     distilled.push_label(mut target, "GroupSecurityIdentifier", req.group_security_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.DeleteTemplateGroupAccessControlEntry", method: "PcaConnectorAd/DeleteTemplateGroupAccessControlEntry", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}/accessControlEntries/{GroupSecurityIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("GroupSecurityIdentifier", distilled.to_value(req.group_security_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_group_access_control_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +513,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     distilled.push_label(mut target, "ConnectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.GetConnector", method: "PcaConnectorAd/GetConnector", system: "aws-api", attributes: [("url.template", .Str("/connectors/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +551,7 @@ pub fn get_directory_registration(req: GetDirectoryRegistrationRequest) -> GetDi
     distilled.push_label(mut target, "DirectoryRegistrationArn", req.directory_registration_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.GetDirectoryRegistration", method: "PcaConnectorAd/GetDirectoryRegistration", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations/{DirectoryRegistrationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryRegistrationArn", distilled.to_value(req.directory_registration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_directory_registration_match(f) }, { res, mode => distilled.json_body<GetDirectoryRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +592,7 @@ pub fn get_service_principal_name(req: GetServicePrincipalNameRequest) -> GetSer
     distilled.push_label(mut target, "ConnectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.GetServicePrincipalName", method: "PcaConnectorAd/GetServicePrincipalName", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryRegistrationArn", distilled.to_value(req.directory_registration_arn)), ("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_principal_name_match(f) }, { res, mode => distilled.json_body<GetServicePrincipalNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +631,7 @@ pub fn get_template(req: GetTemplateRequest) -> GetTemplateResponse
     distilled.push_label(mut target, "TemplateArn", req.template_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.GetTemplate", method: "PcaConnectorAd/GetTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<GetTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +671,7 @@ pub fn get_template_group_access_control_entry(req: GetTemplateGroupAccessContro
     distilled.push_label(mut target, "GroupSecurityIdentifier", req.group_security_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.GetTemplateGroupAccessControlEntry", method: "PcaConnectorAd/GetTemplateGroupAccessControlEntry", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}/accessControlEntries/{GroupSecurityIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("GroupSecurityIdentifier", distilled.to_value(req.group_security_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_group_access_control_entry_match(f) }, { res, mode => distilled.json_body<GetTemplateGroupAccessControlEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +714,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.ListConnectors", method: "PcaConnectorAd/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +790,7 @@ pub fn list_directory_registrations(req: ListDirectoryRegistrationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.ListDirectoryRegistrations", method: "PcaConnectorAd/ListDirectoryRegistrations", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_directory_registrations_match(f) }, { res, mode => distilled.json_body<ListDirectoryRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +869,7 @@ pub fn list_service_principal_names(req: ListServicePrincipalNamesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.ListServicePrincipalNames", method: "PcaConnectorAd/ListServicePrincipalNames", system: "aws-api", attributes: [("url.template", .Str("/directoryRegistrations/{DirectoryRegistrationArn}/servicePrincipalNames"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("DirectoryRegistrationArn", distilled.to_value(req.directory_registration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_principal_names_match(f) }, { res, mode => distilled.json_body<ListServicePrincipalNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +941,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.ListTagsForResource", method: "PcaConnectorAd/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +986,7 @@ pub fn list_template_group_access_control_entries(req: ListTemplateGroupAccessCo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.ListTemplateGroupAccessControlEntries", method: "PcaConnectorAd/ListTemplateGroupAccessControlEntries", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}/accessControlEntries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_group_access_control_entries_match(f) }, { res, mode => distilled.json_body<ListTemplateGroupAccessControlEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1064,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     distilled.push_query(mut target, "ConnectorArn", req.connector_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.ListTemplates", method: "PcaConnectorAd/ListTemplates", system: "aws-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1142,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.TagResource", method: "PcaConnectorAd/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1181,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.UntagResource", method: "PcaConnectorAd/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1228,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.UpdateTemplate", method: "PcaConnectorAd/UpdateTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1280,7 @@ pub fn update_template_group_access_control_entry(req: UpdateTemplateGroupAccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorAd.UpdateTemplateGroupAccessControlEntry", method: "PcaConnectorAd/UpdateTemplateGroupAccessControlEntry", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateArn}/accessControlEntries/{GroupSecurityIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("GroupSecurityIdentifier", distilled.to_value(req.group_security_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_group_access_control_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

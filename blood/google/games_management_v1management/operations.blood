@@ -30,6 +30,7 @@ pub fn hide_players(req: HidePlayersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.HidePlayers", method: "gamesManagement/HidePlayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/applications/{applicationId}/players/hidden/{playerId}")), ("gcp.application_id", .Str(req.application_id.clone())), ("gcp.player_id", .Str(req.player_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id)), ("playerId", distilled.to_value(req.player_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hide_players_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn list_hidden_applications(req: ListHiddenApplicationsRequest) -> HiddenPla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GamesManagement.ListHiddenApplications", method: "gamesManagement/ListHiddenApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/applications/{applicationId}/players/hidden")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hidden_applications_match(f) }, { res, mode => distilled.json_body<HiddenPlayerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn reset_achievements(req: ResetAchievementsRequest) -> AchievementResetResp
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAchievements", method: "gamesManagement/ResetAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/achievements/{achievementId}/reset")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_achievements_match(f) }, { res, mode => distilled.json_body<AchievementResetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn reset_all_achievements(req: ResetAllAchievementsRequest) -> AchievementRe
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAllAchievements", method: "gamesManagement/ResetAllAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/achievements/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_achievements_match(f) }, { res, mode => distilled.json_body<AchievementResetAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn reset_all_events(req: ResetAllEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAllEvents", method: "gamesManagement/ResetAllEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/events/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +235,7 @@ pub fn reset_all_for_all_players_achievements(req: ResetAllForAllPlayersAchievem
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAllForAllPlayersAchievements", method: "gamesManagement/ResetAllForAllPlayersAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/achievements/resetAllForAllPlayers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_for_all_players_achievements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +268,7 @@ pub fn reset_all_for_all_players_events(req: ResetAllForAllPlayersEventsRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAllForAllPlayersEvents", method: "gamesManagement/ResetAllForAllPlayersEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/events/resetAllForAllPlayers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_for_all_players_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn reset_all_for_all_players_scores(req: ResetAllForAllPlayersScoresRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAllForAllPlayersScores", method: "gamesManagement/ResetAllForAllPlayersScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/scores/resetAllForAllPlayers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_for_all_players_scores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +334,7 @@ pub fn reset_all_scores(req: ResetAllScoresRequest) -> PlayerScoreResetAllRespon
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetAllScores", method: "gamesManagement/ResetAllScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/scores/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_scores_match(f) }, { res, mode => distilled.json_body<PlayerScoreResetAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +369,7 @@ pub fn reset_events(req: ResetEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetEvents", method: "gamesManagement/ResetEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/events/{eventId}/reset")), ("gcp.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("eventId", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +404,7 @@ pub fn reset_for_all_players_achievements(req: ResetForAllPlayersAchievementsReq
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetForAllPlayersAchievements", method: "gamesManagement/ResetForAllPlayersAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/achievements/{achievementId}/resetForAllPlayers")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_for_all_players_achievements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +439,7 @@ pub fn reset_for_all_players_events(req: ResetForAllPlayersEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetForAllPlayersEvents", method: "gamesManagement/ResetForAllPlayersEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/events/{eventId}/resetForAllPlayers")), ("gcp.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("eventId", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_for_all_players_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +474,7 @@ pub fn reset_for_all_players_scores(req: ResetForAllPlayersScoresRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetForAllPlayersScores", method: "gamesManagement/ResetForAllPlayersScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/leaderboards/{leaderboardId}/scores/resetForAllPlayers")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_for_all_players_scores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +514,7 @@ pub fn reset_multiple_for_all_players_achievements(req: ResetMultipleForAllPlaye
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GamesManagement.ResetMultipleForAllPlayersAchievements", method: "gamesManagement/ResetMultipleForAllPlayersAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/achievements/resetMultipleForAllPlayers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_multiple_for_all_players_achievements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +554,7 @@ pub fn reset_multiple_for_all_players_events(req: ResetMultipleForAllPlayersEven
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GamesManagement.ResetMultipleForAllPlayersEvents", method: "gamesManagement/ResetMultipleForAllPlayersEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/events/resetMultipleForAllPlayers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_multiple_for_all_players_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +594,7 @@ pub fn reset_multiple_for_all_players_scores(req: ResetMultipleForAllPlayersScor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GamesManagement.ResetMultipleForAllPlayersScores", method: "gamesManagement/ResetMultipleForAllPlayersScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/scores/resetMultipleForAllPlayers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_multiple_for_all_players_scores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +629,7 @@ pub fn reset_scores(req: ResetScoresRequest) -> PlayerScoreResetResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GamesManagement.ResetScores", method: "gamesManagement/ResetScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/leaderboards/{leaderboardId}/scores/reset")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_scores_match(f) }, { res, mode => distilled.json_body<PlayerScoreResetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +665,7 @@ pub fn unhide_players(req: UnhidePlayersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GamesManagement.UnhidePlayers", method: "gamesManagement/UnhidePlayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesmanagement")), ("url.template", .Str("games/v1management/applications/{applicationId}/players/hidden/{playerId}")), ("gcp.player_id", .Str(req.player_id.clone())), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("playerId", distilled.to_value(req.player_id)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unhide_players_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

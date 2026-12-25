@@ -23,6 +23,7 @@ pub fn create_federated_credential(req: CreateFederatedCredentialRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFederatedCredential", method: "FederatedCredentialService/CreateFederatedCredential", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/federatedCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFederatedCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn delete_federated_credential(req: DeleteFederatedCredentialRequest) -> Del
     distilled.push_label(mut target, "federatedCredentialId", req.federated_credential_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFederatedCredential", method: "FederatedCredentialService/DeleteFederatedCredential", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/federatedCredentials/{federatedCredentialId}")), ("yandex_cloud.federated_credential_id", .Str(req.federated_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federatedCredentialId", distilled.to_value(req.federated_credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteFederatedCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_federated_credential(req: GetFederatedCredentialRequest) -> GetFedera
     distilled.push_label(mut target, "federatedCredentialId", req.federated_credential_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFederatedCredential", method: "FederatedCredentialService/GetFederatedCredential", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/federatedCredentials/{federatedCredentialId}")), ("yandex_cloud.federated_credential_id", .Str(req.federated_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federatedCredentialId", distilled.to_value(req.federated_credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFederatedCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn list_federated_credentials(req: ListFederatedCredentialsRequest) -> ListF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFederatedCredentials", method: "FederatedCredentialService/ListFederatedCredentials", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/federatedCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountId", distilled.told(req.service_account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFederatedCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

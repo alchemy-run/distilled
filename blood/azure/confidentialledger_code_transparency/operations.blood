@@ -26,6 +26,7 @@ pub fn create_entry(req: CreateEntryRequest) -> std.json.Value
     headers.push(("accept", "application/cose; application/cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.CreateEntry", method: "ConfidentialledgerCodeTransparency/CreateEntry", system: "azure-api", attributes: [("url.template", .Str("/entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("waitForCommit", distilled.told(req.wait_for_commit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_entry(req: GetEntryRequest) -> std.json.Value
     headers.push(("accept", "application/scitt-receipt+cose"))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.GetEntry", method: "ConfidentialledgerCodeTransparency/GetEntry", system: "azure-api", attributes: [("url.template", .Str("/entries/{entryId}")), ("azure.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("entryId", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn get_entry_statement(req: GetEntryStatementRequest) -> std.json.Value
     headers.push(("accept", "application/scitt-statement+cose"))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.GetEntryStatement", method: "ConfidentialledgerCodeTransparency/GetEntryStatement", system: "azure-api", attributes: [("url.template", .Str("/entries/{entryId}/statement")), ("azure.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("entryId", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn get_public_keys(req: GetPublicKeysRequest) -> JsonWebKeySet
     distilled.push_query(mut target, "api-version", "2026-03-26")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.GetPublicKeys", method: "ConfidentialledgerCodeTransparency/GetPublicKeys", system: "azure-api", attributes: [("url.template", .Str("/jwks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JsonWebKeySet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +110,7 @@ pub fn get_scitt_key(req: GetScittKeyRequest) -> std.json.Value
     headers.push(("accept", "application/cbor"))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.GetScittKey", method: "ConfidentialledgerCodeTransparency/GetScittKey", system: "azure-api", attributes: [("url.template", .Str("/.well-known/scitt-keys/{kid}")), ("azure.kid", .Str(req.kid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("kid", distilled.to_value(req.kid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +130,7 @@ pub fn get_transparency_config_cbor(req: GetTransparencyConfigCborRequest) -> st
     headers.push(("accept", "application/cbor"))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.GetTransparencyConfigCbor", method: "ConfidentialledgerCodeTransparency/GetTransparencyConfigCbor", system: "azure-api", attributes: [("url.template", .Str("/.well-known/transparency-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -144,6 +150,7 @@ pub fn list_scitt_keys(req: ListScittKeysRequest) -> std.json.Value
     headers.push(("accept", "application/cbor"))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "ConfidentialledgerCodeTransparency.ListScittKeys", method: "ConfidentialledgerCodeTransparency/ListScittKeys", system: "azure-api", attributes: [("url.template", .Str("/.well-known/scitt-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

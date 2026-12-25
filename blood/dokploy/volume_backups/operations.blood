@@ -44,6 +44,7 @@ pub fn create_volume_backup(req: CreateVolumeBackupRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateVolumeBackup", method: "VolumeBackups/CreateVolumeBackup", system: "dokploy-api", attributes: [("url.template", .Str("/volumeBackups.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_backup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn delete_volume_backup(req: DeleteVolumeBackupRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteVolumeBackup", method: "VolumeBackups/DeleteVolumeBackup", system: "dokploy-api", attributes: [("url.template", .Str("/volumeBackups.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_backup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn get_volume_backup(req: GetVolumeBackupRequest) -> std.json.Value
     distilled.push_query(mut target, "volumeBackupId", req.volume_backup_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetVolumeBackup", method: "VolumeBackups/GetVolumeBackup", system: "dokploy-api", attributes: [("url.template", .Str("/volumeBackups.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeBackupId", distilled.to_value(req.volume_backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_backup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn list_volume_backups(req: ListVolumeBackupsRequest) -> std.json.Value
     distilled.push_query(mut target, "volumeBackupType", req.volume_backup_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListVolumeBackups", method: "VolumeBackups/ListVolumeBackups", system: "dokploy-api", attributes: [("url.template", .Str("/volumeBackups.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("volumeBackupType", distilled.to_value(req.volume_backup_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_backups_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +159,7 @@ pub fn run_volume_backup_manually(req: RunVolumeBackupManuallyRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RunVolumeBackupManually", method: "VolumeBackups/RunVolumeBackupManually", system: "dokploy-api", attributes: [("url.template", .Str("/volumeBackups.runManually"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_volume_backup_manually_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +208,7 @@ pub fn update_volume_backup(req: UpdateVolumeBackupRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateVolumeBackup", method: "VolumeBackups/UpdateVolumeBackup", system: "dokploy-api", attributes: [("url.template", .Str("/volumeBackups.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_volume_backup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

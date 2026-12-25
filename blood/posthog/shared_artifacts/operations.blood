@@ -29,6 +29,7 @@ pub fn create_shared_artifact(req: CreateSharedArtifactRequest) -> Receipt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSharedArtifact", method: "SharedArtifacts/CreateSharedArtifact", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/shared_artifacts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Receipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_shared_artifacts_content(req: CreateSharedArtifactsContentRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSharedArtifactsContent", method: "SharedArtifacts/CreateSharedArtifactsContent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/shared_artifacts/{id}/content/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Replaced>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn create_shared_artifacts_share(req: CreateSharedArtifactsShareRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSharedArtifactsShare", method: "SharedArtifacts/CreateSharedArtifactsShare", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/shared_artifacts/{id}/share/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Receipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn get_shared_artifact(req: GetSharedArtifactRequest) -> ArtifactOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSharedArtifact", method: "SharedArtifacts/GetSharedArtifact", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/shared_artifacts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn list_shared_artifacts(req: ListSharedArtifactsRequest) -> PaginatedArtifa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSharedArtifacts", method: "SharedArtifacts/ListSharedArtifacts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/shared_artifacts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedArtifactOutputList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -134,6 +139,7 @@ pub fn shared_artifacts_destroy(req: SharedArtifactsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SharedArtifactsDestroy", method: "SharedArtifacts/SharedArtifactsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/shared_artifacts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

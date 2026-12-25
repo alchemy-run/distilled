@@ -34,6 +34,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePolicy", method: "ClientSideSecurity/CreatePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/policies")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePolicy", method: "ClientSideSecurity/DeletePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/policies/{policy_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_label(mut target, "connection_id", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConnection", method: "ClientSideSecurity/GetConnection", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/connections/{connection_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn get_cookie(req: GetCookieRequest) -> GetCookieResponse
     distilled.push_label(mut target, "cookie_id", req.cookie_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCookie", method: "ClientSideSecurity/GetCookie", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/cookies/{cookie_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.cookie_id", .Str(req.cookie_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("cookie_id", distilled.to_value(req.cookie_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCookieResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicy", method: "ClientSideSecurity/GetPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/policies/{policy_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +148,7 @@ pub fn get_script(req: GetScriptRequest) -> GetScriptResponse
     distilled.push_label(mut target, "script_id", req.script_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetScript", method: "ClientSideSecurity/GetScript", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/scripts/{script_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("script_id", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetScriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -165,6 +171,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     target.push("/page_shield")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettings", method: "ClientSideSecurity/GetSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +227,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> Option<Vec<ClientSideSec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListConnections", method: "ClientSideSecurity/ListConnections", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/connections")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("exclude_urls", distilled.told(req.exclude_urls)), ("urls", distilled.told(req.urls)), ("hosts", distilled.told(req.hosts)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("direction", distilled.told(req.direction)), ("prioritize_malicious", distilled.told(req.prioritize_malicious)), ("exclude_cdn_cgi", distilled.told(req.exclude_cdn_cgi)), ("status", distilled.told(req.status)), ("page_url", distilled.told(req.page_url)), ("export", distilled.told(req.export))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ClientSideSecurityConnection>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -278,6 +286,7 @@ pub fn list_cookies(req: ListCookiesRequest) -> Option<Vec<ClientSideSecurityCoo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCookies", method: "ClientSideSecurity/ListCookies", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/cookies")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("hosts", distilled.told(req.hosts)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("direction", distilled.told(req.direction)), ("page_url", distilled.told(req.page_url)), ("export", distilled.told(req.export)), ("name", distilled.told(req.name)), ("secure", distilled.told(req.secure)), ("http_only", distilled.told(req.http_only)), ("same_site", distilled.told(req.same_site)), ("type", distilled.told(req.r#type)), ("path", distilled.told(req.path)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ClientSideSecurityCookie>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -299,6 +308,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> Option<Vec<PolicyWithId>>
     target.push("/page_shield/policies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPolicies", method: "ClientSideSecurity/ListPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/policies")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<Option<Vec<PolicyWithId>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +368,7 @@ pub fn list_scripts(req: ListScriptsRequest) -> Option<Vec<ClientSideSecurityScr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListScripts", method: "ClientSideSecurity/ListScripts", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/scripts")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("exclude_urls", distilled.told(req.exclude_urls)), ("urls", distilled.told(req.urls)), ("hosts", distilled.told(req.hosts)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("direction", distilled.told(req.direction)), ("prioritize_malicious", distilled.told(req.prioritize_malicious)), ("exclude_cdn_cgi", distilled.told(req.exclude_cdn_cgi)), ("exclude_duplicates", distilled.told(req.exclude_duplicates)), ("status", distilled.told(req.status)), ("page_url", distilled.told(req.page_url)), ("export", distilled.told(req.export))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ClientSideSecurityScript>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -392,6 +403,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePolicy", method: "ClientSideSecurity/UpdatePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield/policies/{policy_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policy_match(f) }, { res, mode => distilled.json_body<UpdatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +439,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSettings", method: "ClientSideSecurity/UpdateSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/page_shield")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_match(f) }, { res, mode => distilled.json_body<UpdateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

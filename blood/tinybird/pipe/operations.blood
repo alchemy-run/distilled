@@ -32,6 +32,7 @@ pub fn create_pipe(req: PostV0PipesRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.CreatePipe", method: "Pipe/CreatePipe", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("sql", distilled.told(req.sql)), ("from", distilled.told(req.r#from)), ("description", distilled.told(req.description))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -88,6 +89,7 @@ pub fn create_pipe_node(req: CreatePipeNodeRequest) -> Map<str, std.json.Value>
     headers.push(("Content-Type", "text/plain"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tinybird.CreatePipeNode", method: "Pipe/CreatePipeNode", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/nodes")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("token", distilled.told_secret(req.token is .Some(_))), ("type", distilled.told(req.r#type)), ("datasource", distilled.told(req.datasource)), ("override_datasource", distilled.told(req.override_datasource)), ("populate", distilled.told(req.populate)), ("populate_subset", distilled.told(req.populate_subset)), ("populate_condition", distilled.told(req.populate_condition)), ("unlink_on_populate_error", distilled.told(req.unlink_on_populate_error)), ("engine", distilled.told(req.engine))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -104,6 +106,7 @@ pub fn delete_pipe(req: DeletePipeRequest) -> Map<str, std.json.Value>
     distilled.push_label(mut target, "pipe", req.pipe)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeletePipe", method: "Pipe/DeletePipe", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn delete_pipe_by_file_name(req: DeletePipeByFileNameRequest) -> Map<str, st
     target.push(".pipe")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeletePipeByFileName", method: "Pipe/DeletePipeByFileName", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}.pipe")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn delete_pipe_node(req: DeletePipeNodeRequest) -> Map<str, std.json.Value>
     distilled.push_label(mut target, "node", req.node)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeletePipeNode", method: "Pipe/DeletePipeNode", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/nodes/{node}")), ("tinybird.pipe", .Str(req.pipe.clone())), ("tinybird.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn explain_pipe(req: ExplainPipeRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ExplainPipe", method: "Pipe/ExplainPipe", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/explain")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("token", distilled.told_secret(req.token is .Some(_))), ("pipe_name", distilled.told(req.pipe_name)), ("node_name", distilled.told(req.node_name)), ("params", distilled.told(req.params))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -206,6 +212,7 @@ pub fn explain_pipe_node(req: ExplainPipeNodeRequest) -> Map<str, std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ExplainPipeNode", method: "Pipe/ExplainPipeNode", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/nodes/{node}/explain")), ("tinybird.pipe", .Str(req.pipe.clone())), ("tinybird.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("node", distilled.to_value(req.node)), ("token", distilled.told_secret(req.token is .Some(_))), ("pipe_name", distilled.told(req.pipe_name)), ("node_name", distilled.told(req.node_name)), ("params", distilled.told(req.params))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -227,6 +234,7 @@ pub fn get_pipe(req: GetPipeRequest) -> Map<str, std.json.Value>
     distilled.push_label(mut target, "pipe", req.pipe)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetPipe", method: "Pipe/GetPipe", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -249,6 +257,7 @@ pub fn get_pipe_by_file_name(req: GetPipeByFileNameRequest) -> str
     target.push(".pipe")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Tinybird.GetPipeByFileName", method: "Pipe/GetPipeByFileName", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}.pipe")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -277,6 +286,7 @@ pub fn list_pipes(req: ListPipesRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ListPipes", method: "Pipe/ListPipes", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dependencies", distilled.told(req.dependencies)), ("attrs", distilled.told(req.attrs)), ("node_attrs", distilled.told(req.node_attrs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -315,6 +325,7 @@ pub fn query_pipe(req: QueryPipeRequest, f: ([u8]) -> () fails E) -> http.Client
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v0/pipes/{pipe}.{format}")), ("tinybird.pipe", .Str(req.pipe.clone()))]
     distilled.set_fact(mut facts, "tinybird.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "Tinybird.QueryPipe", method: "Pipe/QueryPipe", system: "tinybird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("format", distilled.to_value(req.format)), ("q", distilled.told(req.q)), ("output_format_json_quote_64bit_integers", distilled.told(req.output_format_json_quote_64bit_integers)), ("output_format_json_quote_denormals", distilled.told(req.output_format_json_quote_denormals)), ("output_format_parquet_string_as_string", distilled.told(req.output_format_parquet_string_as_string)), ("__tb__csv_header", distilled.told(req.tb_csv_header))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => tinybird.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -340,6 +351,7 @@ pub fn query_pipe_with_body(req: QueryPipeWithBodyRequest, f: ([u8]) -> () fails
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v0/pipes/{pipe}.{format}")), ("tinybird.pipe", .Str(req.pipe.clone()))]
     distilled.set_fact(mut facts, "tinybird.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "Tinybird.QueryPipeWithBody", method: "Pipe/QueryPipeWithBody", system: "tinybird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("format", distilled.to_value(req.format))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => tinybird.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -365,6 +377,7 @@ pub fn update_pipe(req: UpdatePipeRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Tinybird.UpdatePipe", method: "Pipe/UpdatePipe", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -391,6 +404,7 @@ pub fn update_pipe_by_file_name(req: UpdatePipeByFileNameRequest) -> Map<str, st
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Tinybird.UpdatePipeByFileName", method: "Pipe/UpdatePipeByFileName", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}.pipe")), ("tinybird.pipe", .Str(req.pipe.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -419,6 +433,7 @@ pub fn update_pipe_node(req: UpdatePipeNodeRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Tinybird.UpdatePipeNode", method: "Pipe/UpdatePipeNode", system: "tinybird-api", attributes: [("url.template", .Str("/v0/pipes/{pipe}/nodes/{node}")), ("tinybird.pipe", .Str(req.pipe.clone())), ("tinybird.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipe", distilled.to_value(req.pipe)), ("node", distilled.to_value(req.node)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

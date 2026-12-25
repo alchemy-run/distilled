@@ -26,6 +26,7 @@ pub fn create_identity_operation(req: CreateIdentityOperationRequest) -> Communi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationIdentity.CreateIdentityOperation", method: "CommunicationIdentity/CreateIdentityOperation", system: "azure-api", attributes: [("url.template", .Str("/identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationIdentityAccessTokenResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn delete_identity_operation(req: DeleteIdentityOperationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-09-23")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationIdentity.DeleteIdentityOperation", method: "CommunicationIdentity/DeleteIdentityOperation", system: "azure-api", attributes: [("url.template", .Str("/identities/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_operation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +77,7 @@ pub fn delete_teams_extension_operation_assignment(req: DeleteTeamsExtensionOper
     distilled.push_query(mut target, "api-version", "2026-09-23")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationIdentity.DeleteTeamsExtensionOperationAssignment", method: "CommunicationIdentity/DeleteTeamsExtensionOperationAssignment", system: "azure-api", attributes: [("url.template", .Str("/access/teamsExtension/tenants/{tenantId}/assignments/{objectId}")), ("azure.tenant_id", .Str(req.tenant_id.clone())), ("azure.object_id", .Str(req.object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("tenantId", distilled.to_value(req.tenant_id)), ("objectId", distilled.to_value(req.object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn get_teams_extension_operation_assignment(req: GetTeamsExtensionOperationA
     distilled.push_query(mut target, "api-version", "2026-09-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationIdentity.GetTeamsExtensionOperationAssignment", method: "CommunicationIdentity/GetTeamsExtensionOperationAssignment", system: "azure-api", attributes: [("url.template", .Str("/access/teamsExtension/tenants/{tenantId}/assignments/{objectId}")), ("azure.tenant_id", .Str(req.tenant_id.clone())), ("azure.object_id", .Str(req.object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("tenantId", distilled.to_value(req.tenant_id)), ("objectId", distilled.to_value(req.object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_teams_extension_operation_assignment_match(f) }, { res, mode => distilled.json_body<TeamsExtensionAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +139,7 @@ pub fn identity_operations_issue_access_token(req: IdentityOperationsIssueAccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationIdentity.IdentityOperationsIssueAccessToken", method: "CommunicationIdentity/IdentityOperationsIssueAccessToken", system: "azure-api", attributes: [("url.template", .Str("/identities/{id}/:issueAccessToken")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => identity_operations_issue_access_token_match(f) }, { res, mode => distilled.json_body<CommunicationIdentityAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn revoke_identity_operation_access_tokens(req: RevokeIdentityOperationAcces
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationIdentity.RevokeIdentityOperationAccessTokens", method: "CommunicationIdentity/RevokeIdentityOperationAccessTokens", system: "azure-api", attributes: [("url.template", .Str("/identities/{id}/:revokeAccessTokens")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_identity_operation_access_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +202,7 @@ pub fn teams_extension_operations_exchange_token(req: TeamsExtensionOperationsEx
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationIdentity.TeamsExtensionOperationsExchangeToken", method: "CommunicationIdentity/TeamsExtensionOperationsExchangeToken", system: "azure-api", attributes: [("url.template", .Str("/access/teamsExtension/:exchangeAccessToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => teams_extension_operations_exchange_token_match(f) }, { res, mode => distilled.json_body<CommunicationIdentityAccessTokenResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +238,7 @@ pub fn teams_user_operations_exchange_teams_user_access_token(req: TeamsUserOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationIdentity.TeamsUserOperationsExchangeTeamsUserAccessToken", method: "CommunicationIdentity/TeamsUserOperationsExchangeTeamsUserAccessToken", system: "azure-api", attributes: [("url.template", .Str("/teamsUser/:exchangeAccessToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => teams_user_operations_exchange_teams_user_access_token_match(f) }, { res, mode => distilled.json_body<CommunicationIdentityAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +270,7 @@ pub fn upsert_teams_extension_operation_assignment(req: UpsertTeamsExtensionOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationIdentity.UpsertTeamsExtensionOperationAssignment", method: "CommunicationIdentity/UpsertTeamsExtensionOperationAssignment", system: "azure-api", attributes: [("url.template", .Str("/access/teamsExtension/tenants/{tenantId}/assignments/{objectId}")), ("azure.tenant_id", .Str(req.tenant_id.clone())), ("azure.object_id", .Str(req.object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("tenantId", distilled.to_value(req.tenant_id)), ("objectId", distilled.to_value(req.object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TeamsExtensionAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

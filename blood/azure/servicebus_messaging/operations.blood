@@ -34,6 +34,7 @@ pub fn complete_message(req: CompleteMessageRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.CompleteMessage", method: "ServicebusMessaging/CompleteMessage", system: "azure-api", attributes: [("url.template", .Str("/{queueName+}/messages/{messageId}/{lockToken}")), ("azure.queue_name", .Str(req.queue_name.clone())), ("azure.message_id", .Str(req.message_id.clone())), ("azure.lock_token", .Str(req.lock_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("queueName", distilled.to_value(req.queue_name)), ("messageId", distilled.to_value(req.message_id)), ("lockToken", distilled.to_value(req.lock_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn complete_subscription_message(req: CompleteSubscriptionMessageRequest) ->
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.CompleteSubscriptionMessage", method: "ServicebusMessaging/CompleteSubscriptionMessage", system: "azure-api", attributes: [("url.template", .Str("/{topicName+}/subscriptions/{subscriptionName}/messages/{messageId}/{lockToken}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone())), ("azure.message_id", .Str(req.message_id.clone())), ("azure.lock_token", .Str(req.lock_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("messageId", distilled.to_value(req.message_id)), ("lockToken", distilled.to_value(req.lock_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_subscription_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn peek_lock_message(req: PeekLockMessageRequest, f: ([u8]) -> () fails E) -
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.PeekLockMessage", method: "ServicebusMessaging/PeekLockMessage", system: "azure-api", attributes: [("url.template", .Str("/{queueName+}/messages/head")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout))], [], [], [("Content-Type", "content-type"), ("BrokerProperties", "brokerproperties"), ("Location", "location")]) }
     match move distilled.download(op, to, call, { f => peek_lock_message_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -155,6 +158,7 @@ pub fn peek_lock_subscription_message(req: PeekLockSubscriptionMessageRequest, f
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.PeekLockSubscriptionMessage", method: "ServicebusMessaging/PeekLockSubscriptionMessage", system: "azure-api", attributes: [("url.template", .Str("/{topicName+}/subscriptions/{subscriptionName}/messages/head")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("timeout", distilled.told(req.timeout))], [], [], [("Content-Type", "content-type"), ("BrokerProperties", "brokerproperties"), ("Location", "location")]) }
     match move distilled.download(op, to, call, { f => peek_lock_subscription_message_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn receive_and_delete_message(req: ReceiveAndDeleteMessageRequest, f: ([u8])
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.ReceiveAndDeleteMessage", method: "ServicebusMessaging/ReceiveAndDeleteMessage", system: "azure-api", attributes: [("url.template", .Str("/{queueName+}/messages/head")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout))], [], [], [("Content-Type", "content-type"), ("BrokerProperties", "brokerproperties")]) }
     match move distilled.download(op, to, call, { f => receive_and_delete_message_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn receive_and_delete_subscription_message(req: ReceiveAndDeleteSubscription
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.ReceiveAndDeleteSubscriptionMessage", method: "ServicebusMessaging/ReceiveAndDeleteSubscriptionMessage", system: "azure-api", attributes: [("url.template", .Str("/{topicName+}/subscriptions/{subscriptionName}/messages/head")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("timeout", distilled.told(req.timeout))], [], [], [("Content-Type", "content-type"), ("BrokerProperties", "brokerproperties")]) }
     match move distilled.download(op, to, call, { f => receive_and_delete_subscription_message_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -269,6 +275,7 @@ pub fn renew_message_lock(req: RenewMessageLockRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.RenewMessageLock", method: "ServicebusMessaging/RenewMessageLock", system: "azure-api", attributes: [("url.template", .Str("/{queueName+}/messages/{messageId}/{lockToken}")), ("azure.queue_name", .Str(req.queue_name.clone())), ("azure.message_id", .Str(req.message_id.clone())), ("azure.lock_token", .Str(req.lock_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("queueName", distilled.to_value(req.queue_name)), ("messageId", distilled.to_value(req.message_id)), ("lockToken", distilled.to_value(req.lock_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_message_lock_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +317,7 @@ pub fn renew_subscription_message_lock(req: RenewSubscriptionMessageLockRequest)
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.RenewSubscriptionMessageLock", method: "ServicebusMessaging/RenewSubscriptionMessageLock", system: "azure-api", attributes: [("url.template", .Str("/{topicName+}/subscriptions/{subscriptionName}/messages/{messageId}/{lockToken}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone())), ("azure.message_id", .Str(req.message_id.clone())), ("azure.lock_token", .Str(req.lock_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("messageId", distilled.to_value(req.message_id)), ("lockToken", distilled.to_value(req.lock_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_subscription_message_lock_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +375,7 @@ pub fn send_message(req: SendMessageRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.SendMessage", method: "ServicebusMessaging/SendMessage", system: "azure-api", attributes: [("url.template", .Str("/{entityPath+}/messages")), ("azure.entity_path", .Str(req.entity_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("entityPath", distilled.to_value(req.entity_path)), ("Content-Type", distilled.told(req.content_type)), ("BrokerProperties", distilled.told(req.broker_properties)), ("customProperties", distilled.told(req.custom_properties)), ("timeout", distilled.told(req.timeout)), ("x-ms-retrypolicy", distilled.told(req.retry_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +425,7 @@ pub fn send_message_batch(req: SendMessageBatchRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.SendMessageBatch", method: "ServicebusMessaging/SendMessageBatch", system: "azure-api", attributes: [("url.template", .Str("/{entityPath+}/messages")), ("azure.entity_path", .Str(req.entity_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("entityPath", distilled.to_value(req.entity_path)), ("timeout", distilled.told(req.timeout)), ("x-ms-retrypolicy", distilled.told(req.retry_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn unlock_message(req: UnlockMessageRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.UnlockMessage", method: "ServicebusMessaging/UnlockMessage", system: "azure-api", attributes: [("url.template", .Str("/{queueName+}/messages/{messageId}/{lockToken}")), ("azure.queue_name", .Str(req.queue_name.clone())), ("azure.message_id", .Str(req.message_id.clone())), ("azure.lock_token", .Str(req.lock_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("queueName", distilled.to_value(req.queue_name)), ("messageId", distilled.to_value(req.message_id)), ("lockToken", distilled.to_value(req.lock_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlock_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +508,7 @@ pub fn unlock_subscription_message(req: UnlockSubscriptionMessageRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "ServicebusMessaging.UnlockSubscriptionMessage", method: "ServicebusMessaging/UnlockSubscriptionMessage", system: "azure-api", attributes: [("url.template", .Str("/{topicName+}/subscriptions/{subscriptionName}/messages/{messageId}/{lockToken}")), ("azure.topic_name", .Str(req.topic_name.clone())), ("azure.subscription_name", .Str(req.subscription_name.clone())), ("azure.message_id", .Str(req.message_id.clone())), ("azure.lock_token", .Str(req.lock_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("topicName", distilled.to_value(req.topic_name)), ("subscriptionName", distilled.to_value(req.subscription_name)), ("messageId", distilled.to_value(req.message_id)), ("lockToken", distilled.to_value(req.lock_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlock_subscription_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

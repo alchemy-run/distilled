@@ -22,6 +22,7 @@ pub fn get_app_context(req: GetAppContextRequest) -> AppContextResponse
     target.push("/app_context/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAppContext", method: "AppContext/GetAppContext", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/app_context/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AppContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

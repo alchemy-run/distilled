@@ -38,6 +38,7 @@ pub fn activate_certificate_authority(req: ActivateCertificateAuthorityRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.ActivateCertificateAuthority", method: "Deviceregistry/ActivateCertificateAuthority", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/activate")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => activate_certificate_authority_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn asset_endpoint_profiles_create_or_replace(req: AssetEndpointProfilesCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.AssetEndpointProfilesCreateOrReplace", method: "Deviceregistry/AssetEndpointProfilesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assetEndpointProfiles/{assetEndpointProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_endpoint_profile_name", .Str(req.asset_endpoint_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetEndpointProfileName", distilled.to_value(req.asset_endpoint_profile_name))], ["passwordSecretName"], ["passwordSecretName"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => asset_endpoint_profiles_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -112,6 +114,7 @@ pub fn assets_create_or_replace(req: AssetsCreateOrReplaceRequest) -> AssetsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.AssetsCreateOrReplace", method: "Deviceregistry/AssetsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => assets_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +153,7 @@ pub fn certificate_authorities_create_or_replace(req: CertificateAuthoritiesCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.CertificateAuthoritiesCreateOrReplace", method: "Deviceregistry/CertificateAuthoritiesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => certificate_authorities_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn certificate_authorities_revoke_and_rotate(req: CertificateAuthoritiesRevo
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Deviceregistry.CertificateAuthoritiesRevokeAndRotate", method: "Deviceregistry/CertificateAuthoritiesRevokeAndRotate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/revokeAndRotate")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => certificate_authorities_revoke_and_rotate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +224,7 @@ pub fn certificate_policies_create_or_replace(req: CertificatePoliciesCreateOrRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.CertificatePoliciesCreateOrReplace", method: "Deviceregistry/CertificatePoliciesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/certificatePolicies/{certificatePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone())), ("azure.certificate_policy_name", .Str(req.certificate_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name)), ("certificatePolicyName", distilled.to_value(req.certificate_policy_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => certificate_policies_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -246,6 +252,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> DeleteAssetResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteAsset", method: "Deviceregistry/DeleteAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -273,6 +280,7 @@ pub fn delete_asset_endpoint_profile(req: DeleteAssetEndpointProfileRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteAssetEndpointProfile", method: "Deviceregistry/DeleteAssetEndpointProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assetEndpointProfiles/{assetEndpointProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_endpoint_profile_name", .Str(req.asset_endpoint_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetEndpointProfileName", distilled.to_value(req.asset_endpoint_profile_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_asset_endpoint_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -302,6 +310,7 @@ pub fn delete_certificate_authority(req: DeleteCertificateAuthorityRequest) -> D
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteCertificateAuthority", method: "Deviceregistry/DeleteCertificateAuthority", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_certificate_authority_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -333,6 +342,7 @@ pub fn delete_certificate_policy(req: DeleteCertificatePolicyRequest) -> DeleteC
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteCertificatePolicy", method: "Deviceregistry/DeleteCertificatePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/certificatePolicies/{certificatePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone())), ("azure.certificate_policy_name", .Str(req.certificate_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name)), ("certificatePolicyName", distilled.to_value(req.certificate_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_certificate_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +370,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> DeleteNamespaceResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteNamespace", method: "Deviceregistry/DeleteNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -389,6 +400,7 @@ pub fn delete_namespace_asset(req: DeleteNamespaceAssetRequest) -> DeleteNamespa
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteNamespaceAsset", method: "Deviceregistry/DeleteNamespaceAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -418,6 +430,7 @@ pub fn delete_namespace_device(req: DeleteNamespaceDeviceRequest) -> DeleteNames
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteNamespaceDevice", method: "Deviceregistry/DeleteNamespaceDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -447,6 +460,7 @@ pub fn delete_namespace_discovered_asset(req: DeleteNamespaceDiscoveredAssetRequ
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteNamespaceDiscoveredAsset", method: "Deviceregistry/DeleteNamespaceDiscoveredAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredAssets/{discoveredAssetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_asset_name", .Str(req.discovered_asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredAssetName", distilled.to_value(req.discovered_asset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_discovered_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -476,6 +490,7 @@ pub fn delete_namespace_discovered_device(req: DeleteNamespaceDiscoveredDeviceRe
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteNamespaceDiscoveredDevice", method: "Deviceregistry/DeleteNamespaceDiscoveredDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredDevices/{discoveredDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_device_name", .Str(req.discovered_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredDeviceName", distilled.to_value(req.discovered_device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_discovered_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -505,6 +520,7 @@ pub fn delete_registry_device(req: DeleteRegistryDeviceRequest) -> DeleteRegistr
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteRegistryDevice", method: "Deviceregistry/DeleteRegistryDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/registryDevices/{registryDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.registry_device_name", .Str(req.registry_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("registryDeviceName", distilled.to_value(req.registry_device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_registry_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -534,6 +550,7 @@ pub fn delete_schema(req: DeleteSchemaRequest) -> DeleteSchemaResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteSchema", method: "Deviceregistry/DeleteSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_schema_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -561,6 +578,7 @@ pub fn delete_schema_registry(req: DeleteSchemaRegistryRequest) -> DeleteSchemaR
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteSchemaRegistry", method: "Deviceregistry/DeleteSchemaRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_schema_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -592,6 +610,7 @@ pub fn delete_schema_version(req: DeleteSchemaVersionRequest) -> DeleteSchemaVer
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceregistry.DeleteSchemaVersion", method: "Deviceregistry/DeleteSchemaVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}/schemaVersions/{schemaVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.schema_version_name", .Str(req.schema_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name)), ("schemaVersionName", distilled.to_value(req.schema_version_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_schema_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -632,6 +651,7 @@ pub fn execute_namespace_asset_action(req: ExecuteNamespaceAssetActionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.ExecuteNamespaceAssetAction", method: "Deviceregistry/ExecuteNamespaceAssetAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}/executeAction")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => execute_namespace_asset_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -652,6 +672,7 @@ pub fn get_asset(req: GetAssetRequest) -> GetAssetResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetAsset", method: "Deviceregistry/GetAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -672,6 +693,7 @@ pub fn get_asset_endpoint_profile(req: GetAssetEndpointProfileRequest) -> GetAss
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetAssetEndpointProfile", method: "Deviceregistry/GetAssetEndpointProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assetEndpointProfiles/{assetEndpointProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_endpoint_profile_name", .Str(req.asset_endpoint_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetEndpointProfileName", distilled.to_value(req.asset_endpoint_profile_name))], [], ["passwordSecretName"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAssetEndpointProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -692,6 +714,7 @@ pub fn get_async_operation_status(req: GetAsyncOperationStatusRequest) -> GetAsy
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetAsyncOperationStatus", method: "Deviceregistry/GetAsyncOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/locations/{location}/asyncOperationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAsyncOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -710,6 +733,7 @@ pub fn get_billing_container(req: GetBillingContainerRequest) -> GetBillingConta
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetBillingContainer", method: "Deviceregistry/GetBillingContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/billingContainers/{billingContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.billing_container_name", .Str(req.billing_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("billingContainerName", distilled.to_value(req.billing_container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBillingContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -732,6 +756,7 @@ pub fn get_certificate_authority(req: GetCertificateAuthorityRequest) -> GetCert
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetCertificateAuthority", method: "Deviceregistry/GetCertificateAuthority", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -756,6 +781,7 @@ pub fn get_certificate_policy(req: GetCertificatePolicyRequest) -> GetCertificat
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetCertificatePolicy", method: "Deviceregistry/GetCertificatePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/certificatePolicies/{certificatePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone())), ("azure.certificate_policy_name", .Str(req.certificate_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name)), ("certificatePolicyName", distilled.to_value(req.certificate_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCertificatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -776,6 +802,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> GetNamespaceResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetNamespace", method: "Deviceregistry/GetNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -798,6 +825,7 @@ pub fn get_namespace_asset(req: GetNamespaceAssetRequest) -> GetNamespaceAssetRe
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetNamespaceAsset", method: "Deviceregistry/GetNamespaceAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -820,6 +848,7 @@ pub fn get_namespace_device(req: GetNamespaceDeviceRequest) -> GetNamespaceDevic
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetNamespaceDevice", method: "Deviceregistry/GetNamespaceDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("deviceName", distilled.to_value(req.device_name))], [], ["passwordSecretName"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -842,6 +871,7 @@ pub fn get_namespace_discovered_asset(req: GetNamespaceDiscoveredAssetRequest) -
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetNamespaceDiscoveredAsset", method: "Deviceregistry/GetNamespaceDiscoveredAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredAssets/{discoveredAssetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_asset_name", .Str(req.discovered_asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredAssetName", distilled.to_value(req.discovered_asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceDiscoveredAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -864,6 +894,7 @@ pub fn get_namespace_discovered_device(req: GetNamespaceDiscoveredDeviceRequest)
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetNamespaceDiscoveredDevice", method: "Deviceregistry/GetNamespaceDiscoveredDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredDevices/{discoveredDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_device_name", .Str(req.discovered_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredDeviceName", distilled.to_value(req.discovered_device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceDiscoveredDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -884,6 +915,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> GetOperationStatu
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetOperationStatus", method: "Deviceregistry/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/locations/{location}/operationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -906,6 +938,7 @@ pub fn get_registry_device(req: GetRegistryDeviceRequest) -> GetRegistryDeviceRe
     distilled.push_query(mut target, "api-version", "2026-11-02-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetRegistryDevice", method: "Deviceregistry/GetRegistryDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/registryDevices/{registryDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.registry_device_name", .Str(req.registry_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("registryDeviceName", distilled.to_value(req.registry_device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegistryDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -928,6 +961,7 @@ pub fn get_schema(req: GetSchemaRequest) -> GetSchemaResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetSchema", method: "Deviceregistry/GetSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -948,6 +982,7 @@ pub fn get_schema_registry(req: GetSchemaRegistryRequest) -> GetSchemaRegistryRe
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetSchemaRegistry", method: "Deviceregistry/GetSchemaRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSchemaRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -972,6 +1007,7 @@ pub fn get_schema_version(req: GetSchemaVersionRequest) -> GetSchemaVersionRespo
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceregistry.GetSchemaVersion", method: "Deviceregistry/GetSchemaVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}/schemaVersions/{schemaVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.schema_version_name", .Str(req.schema_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name)), ("schemaVersionName", distilled.to_value(req.schema_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSchemaVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -992,6 +1028,7 @@ pub fn list_asset_by_resource_group(req: ListAssetByResourceGroupRequest) -> Ass
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListAssetByResourceGroup", method: "Deviceregistry/ListAssetByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assets")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1044,6 +1081,7 @@ pub fn list_asset_by_subscription(req: ListAssetBySubscriptionRequest) -> AssetL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListAssetBySubscription", method: "Deviceregistry/ListAssetBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/assets")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1098,6 +1136,7 @@ pub fn list_asset_endpoint_profile_by_resource_group(req: ListAssetEndpointProfi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListAssetEndpointProfileByResourceGroup", method: "Deviceregistry/ListAssetEndpointProfileByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assetEndpointProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["passwordSecretName"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssetEndpointProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1150,6 +1189,7 @@ pub fn list_asset_endpoint_profile_by_subscription(req: ListAssetEndpointProfile
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListAssetEndpointProfileBySubscription", method: "Deviceregistry/ListAssetEndpointProfileBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/assetEndpointProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["passwordSecretName"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssetEndpointProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1202,6 +1242,7 @@ pub fn list_billing_container_by_subscription(req: ListBillingContainerBySubscri
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListBillingContainerBySubscription", method: "Deviceregistry/ListBillingContainerBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/billingContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BillingContainerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1258,6 +1299,7 @@ pub fn list_certificate_authority_by_namespace(req: ListCertificateAuthorityByNa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-02-preview")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListCertificateAuthorityByNamespace", method: "Deviceregistry/ListCertificateAuthorityByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CertificateAuthorityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1316,6 +1358,7 @@ pub fn list_certificate_policy_by_certificate_authority(req: ListCertificatePoli
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-02-preview")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListCertificatePolicyByCertificateAuthority", method: "Deviceregistry/ListCertificatePolicyByCertificateAuthority", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/certificatePolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CertificatePolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1372,6 +1415,7 @@ pub fn list_namespace_asset_by_namespace(req: ListNamespaceAssetByNamespaceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListNamespaceAssetByNamespace", method: "Deviceregistry/ListNamespaceAssetByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespaceAssetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1426,6 +1470,7 @@ pub fn list_namespace_by_resource_group(req: ListNamespaceByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListNamespaceByResourceGroup", method: "Deviceregistry/ListNamespaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1478,6 +1523,7 @@ pub fn list_namespace_by_subscription(req: ListNamespaceBySubscriptionRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListNamespaceBySubscription", method: "Deviceregistry/ListNamespaceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1534,6 +1580,7 @@ pub fn list_namespace_device_by_namespace(req: ListNamespaceDeviceByNamespaceReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListNamespaceDeviceByNamespace", method: "Deviceregistry/ListNamespaceDeviceByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], ["passwordSecretName"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespaceDeviceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1590,6 +1637,7 @@ pub fn list_namespace_discovered_asset_by_namespace(req: ListNamespaceDiscovered
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListNamespaceDiscoveredAssetByNamespace", method: "Deviceregistry/ListNamespaceDiscoveredAssetByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredAssets")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespaceDiscoveredAssetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1646,6 +1694,7 @@ pub fn list_namespace_discovered_device_by_namespace(req: ListNamespaceDiscovere
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListNamespaceDiscoveredDeviceByNamespace", method: "Deviceregistry/ListNamespaceDiscoveredDeviceByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespaceDiscoveredDeviceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1696,6 +1745,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListOperations", method: "Deviceregistry/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DeviceRegistry/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1752,6 +1802,7 @@ pub fn list_registry_device_by_namespace(req: ListRegistryDeviceByNamespaceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-02-preview")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListRegistryDeviceByNamespace", method: "Deviceregistry/ListRegistryDeviceByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/registryDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryDeviceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1808,6 +1859,7 @@ pub fn list_schema_by_schema_registry(req: ListSchemaBySchemaRegistryRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListSchemaBySchemaRegistry", method: "Deviceregistry/ListSchemaBySchemaRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1862,6 +1914,7 @@ pub fn list_schema_registry_by_resource_group(req: ListSchemaRegistryByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListSchemaRegistryByResourceGroup", method: "Deviceregistry/ListSchemaRegistryByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaRegistryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1914,6 +1967,7 @@ pub fn list_schema_registry_by_subscription(req: ListSchemaRegistryBySubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListSchemaRegistryBySubscription", method: "Deviceregistry/ListSchemaRegistryBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceRegistry/schemaRegistries")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaRegistryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1972,6 +2026,7 @@ pub fn list_schema_version_by_schema(req: ListSchemaVersionBySchemaRequest) -> S
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Deviceregistry.ListSchemaVersionBySchema", method: "Deviceregistry/ListSchemaVersionBySchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}/schemaVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2043,6 +2098,7 @@ pub fn migrate_namespace(req: MigrateNamespaceRequest) -> NamespaceMigrateRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.MigrateNamespace", method: "Deviceregistry/MigrateNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/migrate")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => migrate_namespace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2082,6 +2138,7 @@ pub fn namespace_assets_create_or_replace(req: NamespaceAssetsCreateOrReplaceReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.NamespaceAssetsCreateOrReplace", method: "Deviceregistry/NamespaceAssetsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespace_assets_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2121,6 +2178,7 @@ pub fn namespace_devices_create_or_replace(req: NamespaceDevicesCreateOrReplaceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.NamespaceDevicesCreateOrReplace", method: "Deviceregistry/NamespaceDevicesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("deviceName", distilled.to_value(req.device_name))], ["passwordSecretName"], ["passwordSecretName"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespace_devices_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2160,6 +2218,7 @@ pub fn namespace_discovered_assets_create_or_replace(req: NamespaceDiscoveredAss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.NamespaceDiscoveredAssetsCreateOrReplace", method: "Deviceregistry/NamespaceDiscoveredAssetsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredAssets/{discoveredAssetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_asset_name", .Str(req.discovered_asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredAssetName", distilled.to_value(req.discovered_asset_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespace_discovered_assets_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2199,6 +2258,7 @@ pub fn namespace_discovered_devices_create_or_replace(req: NamespaceDiscoveredDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.NamespaceDiscoveredDevicesCreateOrReplace", method: "Deviceregistry/NamespaceDiscoveredDevicesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredDevices/{discoveredDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_device_name", .Str(req.discovered_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredDeviceName", distilled.to_value(req.discovered_device_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespace_discovered_devices_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2236,6 +2296,7 @@ pub fn namespaces_create_or_replace(req: NamespacesCreateOrReplaceRequest) -> Na
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.NamespacesCreateOrReplace", method: "Deviceregistry/NamespacesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespaces_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2274,6 +2335,7 @@ pub fn registry_devices_create_or_replace(req: RegistryDevicesCreateOrReplaceReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.RegistryDevicesCreateOrReplace", method: "Deviceregistry/RegistryDevicesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/registryDevices/{registryDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.registry_device_name", .Str(req.registry_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("registryDeviceName", distilled.to_value(req.registry_device_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => registry_devices_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2311,6 +2373,7 @@ pub fn schema_registries_create_or_replace(req: SchemaRegistriesCreateOrReplaceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.SchemaRegistriesCreateOrReplace", method: "Deviceregistry/SchemaRegistriesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => schema_registries_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2339,6 +2402,7 @@ pub fn schemas_create_or_replace(req: SchemasCreateOrReplaceRequest) -> SchemasC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.SchemasCreateOrReplace", method: "Deviceregistry/SchemasCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemasCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2369,6 +2433,7 @@ pub fn schema_versions_create_or_replace(req: SchemaVersionsCreateOrReplaceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.SchemaVersionsCreateOrReplace", method: "Deviceregistry/SchemaVersionsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}/schemas/{schemaName}/schemaVersions/{schemaVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone())), ("azure.schema_name", .Str(req.schema_name.clone())), ("azure.schema_version_name", .Str(req.schema_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name)), ("schemaName", distilled.to_value(req.schema_name)), ("schemaVersionName", distilled.to_value(req.schema_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaVersionsCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2404,6 +2469,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> UpdateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateAsset", method: "Deviceregistry/UpdateAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2439,6 +2505,7 @@ pub fn update_asset_endpoint_profile(req: UpdateAssetEndpointProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateAssetEndpointProfile", method: "Deviceregistry/UpdateAssetEndpointProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/assetEndpointProfiles/{assetEndpointProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.asset_endpoint_profile_name", .Str(req.asset_endpoint_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("assetEndpointProfileName", distilled.to_value(req.asset_endpoint_profile_name))], ["passwordSecretName"], ["passwordSecretName"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_asset_endpoint_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2475,6 +2542,7 @@ pub fn update_certificate_authority(req: UpdateCertificateAuthorityRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateCertificateAuthority", method: "Deviceregistry/UpdateCertificateAuthority", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_certificate_authority_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2513,6 +2581,7 @@ pub fn update_certificate_policy(req: UpdateCertificatePolicyRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateCertificatePolicy", method: "Deviceregistry/UpdateCertificatePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/certificateAuthorities/{certificateAuthorityName}/certificatePolicies/{certificatePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.certificate_authority_name", .Str(req.certificate_authority_name.clone())), ("azure.certificate_policy_name", .Str(req.certificate_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("certificateAuthorityName", distilled.to_value(req.certificate_authority_name)), ("certificatePolicyName", distilled.to_value(req.certificate_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_certificate_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2549,6 +2618,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateNamespace", method: "Deviceregistry/UpdateNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_namespace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2586,6 +2656,7 @@ pub fn update_namespace_asset(req: UpdateNamespaceAssetRequest) -> UpdateNamespa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateNamespaceAsset", method: "Deviceregistry/UpdateNamespaceAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/assets/{assetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("assetName", distilled.to_value(req.asset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_namespace_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2623,6 +2694,7 @@ pub fn update_namespace_device(req: UpdateNamespaceDeviceRequest) -> UpdateNames
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateNamespaceDevice", method: "Deviceregistry/UpdateNamespaceDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("deviceName", distilled.to_value(req.device_name))], ["passwordSecretName"], ["passwordSecretName"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_namespace_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2660,6 +2732,7 @@ pub fn update_namespace_discovered_asset(req: UpdateNamespaceDiscoveredAssetRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateNamespaceDiscoveredAsset", method: "Deviceregistry/UpdateNamespaceDiscoveredAsset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredAssets/{discoveredAssetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_asset_name", .Str(req.discovered_asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredAssetName", distilled.to_value(req.discovered_asset_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_namespace_discovered_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2697,6 +2770,7 @@ pub fn update_namespace_discovered_device(req: UpdateNamespaceDiscoveredDeviceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateNamespaceDiscoveredDevice", method: "Deviceregistry/UpdateNamespaceDiscoveredDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/discoveredDevices/{discoveredDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.discovered_device_name", .Str(req.discovered_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("discoveredDeviceName", distilled.to_value(req.discovered_device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_namespace_discovered_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2734,6 +2808,7 @@ pub fn update_registry_device(req: UpdateRegistryDeviceRequest) -> UpdateRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateRegistryDevice", method: "Deviceregistry/UpdateRegistryDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/namespaces/{namespaceName}/registryDevices/{registryDeviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.registry_device_name", .Str(req.registry_device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("registryDeviceName", distilled.to_value(req.registry_device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_registry_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2770,6 +2845,7 @@ pub fn update_schema_registry(req: UpdateSchemaRegistryRequest) -> UpdateSchemaR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceregistry.UpdateSchemaRegistry", method: "Deviceregistry/UpdateSchemaRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceRegistry/schemaRegistries/{schemaRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.schema_registry_name", .Str(req.schema_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("schemaRegistryName", distilled.to_value(req.schema_registry_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_schema_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -26,6 +26,7 @@ pub fn delete_dependency_of_relationship(req: DeleteDependencyOfRelationshipRequ
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relationships.DeleteDependencyOfRelationship", method: "Relationships/DeleteDependencyOfRelationship", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/dependencyOf/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dependency_of_relationship_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn delete_dependency_of_relationships_by_service_group(req: DeleteDependency
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relationships.DeleteDependencyOfRelationshipsByServiceGroup", method: "Relationships/DeleteDependencyOfRelationshipsByServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.Relationships/dependencyOf/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dependency_of_relationships_by_service_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn delete_service_group_member_relationship(req: DeleteServiceGroupMemberRel
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Relationships.DeleteServiceGroupMemberRelationship", method: "Relationships/DeleteServiceGroupMemberRelationship", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/serviceGroupMember/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_service_group_member_relationship_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn dependency_of_relationships_by_service_group_create_or_update(req: Depend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relationships.DependencyOfRelationshipsByServiceGroupCreateOrUpdate", method: "Relationships/DependencyOfRelationshipsByServiceGroupCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.Relationships/dependencyOf/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dependency_of_relationships_by_service_group_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn dependency_of_relationships_create_or_update(req: DependencyOfRelationshi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relationships.DependencyOfRelationshipsCreateOrUpdate", method: "Relationships/DependencyOfRelationshipsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/dependencyOf/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dependency_of_relationships_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn get_dependency_of_relationship(req: GetDependencyOfRelationshipRequest) -
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relationships.GetDependencyOfRelationship", method: "Relationships/GetDependencyOfRelationship", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/dependencyOf/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDependencyOfRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -176,6 +182,7 @@ pub fn get_dependency_of_relationships_by_service_group(req: GetDependencyOfRela
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relationships.GetDependencyOfRelationshipsByServiceGroup", method: "Relationships/GetDependencyOfRelationshipsByServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.Relationships/dependencyOf/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.service_group_name", .Str(req.service_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDependencyOfRelationshipsByServiceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -194,6 +201,7 @@ pub fn get_service_group_member_relationship(req: GetServiceGroupMemberRelations
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Relationships.GetServiceGroupMemberRelationship", method: "Relationships/GetServiceGroupMemberRelationship", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/serviceGroupMember/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceGroupMemberRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -217,6 +225,7 @@ pub fn list_contains_relationship_by_resource_group(req: ListContainsRelationshi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Relationships.ListContainsRelationshipByResourceGroup", method: "Relationships/ListContainsRelationshipByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Relationships/contains")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainsRelationshipListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +281,7 @@ pub fn list_contains_relationship_by_subscription(req: ListContainsRelationshipB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Relationships.ListContainsRelationshipBySubscription", method: "Relationships/ListContainsRelationshipBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Relationships/contains")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainsRelationshipListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn list_dependency_of_relationship_by_parent(req: ListDependencyOfRelationsh
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Relationships.ListDependencyOfRelationshipByParent", method: "Relationships/ListDependencyOfRelationshipByParent", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/dependencyOf")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DependencyOfRelationshipListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -376,6 +387,7 @@ pub fn list_dependency_of_relationships_by_service_group(req: ListDependencyOfRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Relationships.ListDependencyOfRelationshipsByServiceGroup", method: "Relationships/ListDependencyOfRelationshipsByServiceGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.Relationships/dependencyOf")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.service_group_name", .Str(req.service_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceGroupName", distilled.to_value(req.service_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DependencyOfRelationshipListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -426,6 +438,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Relationships.ListOperations", method: "Relationships/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Relationships/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -478,6 +491,7 @@ pub fn list_service_group_member_relationship_by_parent(req: ListServiceGroupMem
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Relationships.ListServiceGroupMemberRelationshipByParent", method: "Relationships/ListServiceGroupMemberRelationshipByParent", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/serviceGroupMember")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceGroupMemberRelationshipListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -544,6 +558,7 @@ pub fn service_group_member_relationships_create_or_update(req: ServiceGroupMemb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Relationships.ServiceGroupMemberRelationshipsCreateOrUpdate", method: "Relationships/ServiceGroupMemberRelationshipsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Relationships/serviceGroupMember/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Relationships")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => service_group_member_relationships_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

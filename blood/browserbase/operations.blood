@@ -31,6 +31,7 @@ pub fn attach_function_secret(req: AttachFunctionSecretRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.AttachFunctionSecret", method: "Browserbase/AttachFunctionSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}/secrets")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_function_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn create_agent(req: CreateAgentRequest) -> Agent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateAgent", method: "Browserbase/CreateAgent", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn create_agent_run(req: CreateAgentRunRequest) -> AgentRun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateAgentRun", method: "Browserbase/CreateAgentRun", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<AgentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn create_context(req: CreateContextRequest) -> CreateContextResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateContext", method: "Browserbase/CreateContext", system: "browserbase-api", attributes: [("url.template", .Str("/v1/contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<CreateContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn create_inbox(req: CreateInboxRequest) -> Inbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateInbox", method: "Browserbase/CreateInbox", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/inboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Inbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -146,6 +151,7 @@ pub fn create_inbox_domain(req: CreateInboxDomainRequest) -> EmailDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateInboxDomain", method: "Browserbase/CreateInboxDomain", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<EmailDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -173,6 +179,7 @@ pub fn create_label(req: CreateLabelRequest) -> Label
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateLabel", method: "Browserbase/CreateLabel", system: "browserbase-api", attributes: [("url.template", .Str("/v1/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +214,7 @@ pub fn create_navigation_policy(req: CreateNavigationPolicyRequest) -> Navigatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateNavigationPolicy", method: "Browserbase/CreateNavigationPolicy", system: "browserbase-api", attributes: [("url.template", .Str("/v1/navigation-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<NavigationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -235,6 +243,7 @@ pub fn create_secret(req: CreateSecretRequest) -> Secret
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateSecret", method: "Browserbase/CreateSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["sealedSecretValue", "secretKey"], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => create_secret_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +277,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateSession", method: "Browserbase/CreateSession", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["signingKey"], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -295,6 +305,7 @@ pub fn create_session_recording_downloads(req: CreateSessionRecordingDownloadsRe
     target.push("/recording/downloads")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Browserbase.CreateSessionRecordingDownloads", method: "Browserbase/CreateSessionRecordingDownloads", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/recording/downloads")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_recording_downloads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +335,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.CreateWebhook", method: "Browserbase/CreateWebhook", system: "browserbase-api", attributes: [("url.template", .Str("/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -339,6 +351,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> ()
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteAgent", method: "Browserbase/DeleteAgent", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/{agentId}")), ("browserbase.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -361,6 +374,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteCertificate", method: "Browserbase/DeleteCertificate", system: "browserbase-api", attributes: [("url.template", .Str("/v1/certificates/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +393,7 @@ pub fn delete_context(req: DeleteContextRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteContext", method: "Browserbase/DeleteContext", system: "browserbase-api", attributes: [("url.template", .Str("/v1/contexts/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -399,6 +414,7 @@ pub fn delete_download(req: DeleteDownloadRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteDownload", method: "Browserbase/DeleteDownload", system: "browserbase-api", attributes: [("url.template", .Str("/v1/downloads/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_download_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +438,7 @@ pub fn delete_extension(req: DeleteExtensionRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteExtension", method: "Browserbase/DeleteExtension", system: "browserbase-api", attributes: [("url.template", .Str("/v1/extensions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_extension_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +464,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteFunction", method: "Browserbase/DeleteFunction", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +483,7 @@ pub fn delete_inbox(req: DeleteInboxRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteInbox", method: "Browserbase/DeleteInbox", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/inboxes/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -479,6 +498,7 @@ pub fn delete_inbox_domain(req: DeleteInboxDomainRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteInboxDomain", method: "Browserbase/DeleteInboxDomain", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/domains/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -500,6 +520,7 @@ pub fn delete_label(req: DeleteLabelRequest) -> ()
     distilled.push_label(mut target, "labelId", req.label_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteLabel", method: "Browserbase/DeleteLabel", system: "browserbase-api", attributes: [("url.template", .Str("/v1/labels/{labelId}")), ("browserbase.label_id", .Str(req.label_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("labelId", distilled.to_value(req.label_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +540,7 @@ pub fn delete_navigation_policy(req: DeleteNavigationPolicyRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteNavigationPolicy", method: "Browserbase/DeleteNavigationPolicy", system: "browserbase-api", attributes: [("url.template", .Str("/v1/navigation-policies/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -540,6 +562,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteSecret", method: "Browserbase/DeleteSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/secrets/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +584,7 @@ pub fn delete_session_artifacts(req: DeleteSessionArtifactsRequest) -> ()
     target.push("/artifacts")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteSessionArtifacts", method: "Browserbase/DeleteSessionArtifacts", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/artifacts")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -578,6 +602,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DeleteWebhook", method: "Browserbase/DeleteWebhook", system: "browserbase-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -602,6 +627,7 @@ pub fn detach_function_secret(req: DetachFunctionSecretRequest) -> ()
     distilled.push_label(mut target, "secretId", req.secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Browserbase.DetachFunctionSecret", method: "Browserbase/DetachFunctionSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}/secrets/{secretId}")), ("browserbase.id", .Str(req.id.clone())), ("browserbase.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_function_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +666,7 @@ pub fn fetch_page(req: FetchPageRequest) -> FetchPageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.FetchPage", method: "Browserbase/FetchPage", system: "browserbase-api", attributes: [("url.template", .Str("/v1/fetch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_page_match(f) }, { res, mode => distilled.json_body<FetchPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +687,7 @@ pub fn get_agent(req: GetAgentRequest) -> Agent
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetAgent", method: "Browserbase/GetAgent", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/{agentId}")), ("browserbase.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -677,6 +705,7 @@ pub fn get_agent_run(req: GetAgentRunRequest) -> AgentRun
     distilled.push_label(mut target, "runId", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetAgentRun", method: "Browserbase/GetAgentRun", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/runs/{runId}")), ("browserbase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<AgentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -693,6 +722,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> Certificate
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetCertificate", method: "Browserbase/GetCertificate", system: "browserbase-api", attributes: [("url.template", .Str("/v1/certificates/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -708,6 +738,7 @@ pub fn get_context(req: GetContextRequest) -> Context
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetContext", method: "Browserbase/GetContext", system: "browserbase-api", attributes: [("url.template", .Str("/v1/contexts/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Context>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -729,6 +760,7 @@ pub fn get_download(req: GetDownloadRequest) -> Download
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetDownload", method: "Browserbase/GetDownload", system: "browserbase-api", attributes: [("url.template", .Str("/v1/downloads/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_download_match(f) }, { res, mode => distilled.json_body<Download>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +779,7 @@ pub fn get_extension(req: GetExtensionRequest) -> Extension
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetExtension", method: "Browserbase/GetExtension", system: "browserbase-api", attributes: [("url.template", .Str("/v1/extensions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Extension>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -762,6 +795,7 @@ pub fn get_function(req: GetFunctionRequest) -> Function
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetFunction", method: "Browserbase/GetFunction", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -777,6 +811,7 @@ pub fn get_function_build(req: GetFunctionBuildRequest) -> FunctionBuild
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetFunctionBuild", method: "Browserbase/GetFunctionBuild", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/builds/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<FunctionBuild>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -793,6 +828,7 @@ pub fn get_function_build_logs(req: GetFunctionBuildLogsRequest) -> GetFunctionB
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetFunctionBuildLogs", method: "Browserbase/GetFunctionBuildLogs", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/builds/{id}/logs")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<GetFunctionBuildLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -808,6 +844,7 @@ pub fn get_function_version(req: GetFunctionVersionRequest) -> FunctionVersion
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetFunctionVersion", method: "Browserbase/GetFunctionVersion", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/versions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<FunctionVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -822,6 +859,7 @@ pub fn get_inbox(req: GetInboxRequest) -> Inbox
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetInbox", method: "Browserbase/GetInbox", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/inboxes/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Inbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -836,6 +874,7 @@ pub fn get_inbox_domain(req: GetInboxDomainRequest) -> EmailDomain
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetInboxDomain", method: "Browserbase/GetInboxDomain", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/domains/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<EmailDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -851,6 +890,7 @@ pub fn get_invocation(req: GetInvocationRequest) -> GetInvocationResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetInvocation", method: "Browserbase/GetInvocation", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/invocations/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<GetInvocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -867,6 +907,7 @@ pub fn get_invocation_logs(req: GetInvocationLogsRequest) -> GetInvocationLogsRe
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetInvocationLogs", method: "Browserbase/GetInvocationLogs", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/invocations/{id}/logs")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<GetInvocationLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -882,6 +923,7 @@ pub fn get_navigation_policy(req: GetNavigationPolicyRequest) -> NavigationPolic
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetNavigationPolicy", method: "Browserbase/GetNavigationPolicy", system: "browserbase-api", attributes: [("url.template", .Str("/v1/navigation-policies/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<NavigationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -905,6 +947,7 @@ pub fn get_navigation_policy_version(req: GetNavigationPolicyVersionRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/navigation-policies/{id}/versions/{version}")), ("browserbase.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "browserbase.version", .Int(req.version))
     let op = described(distilled.Operation { name: "Browserbase.GetNavigationPolicyVersion", method: "Browserbase/GetNavigationPolicyVersion", system: "browserbase-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<NavigationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -920,6 +963,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetProject", method: "Browserbase/GetProject", system: "browserbase-api", attributes: [("url.template", .Str("/v1/projects/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -936,6 +980,7 @@ pub fn get_project_usage(req: GetProjectUsageRequest) -> ProjectUsage
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetProjectUsage", method: "Browserbase/GetProjectUsage", system: "browserbase-api", attributes: [("url.template", .Str("/v1/projects/{id}/usage")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ProjectUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -957,6 +1002,7 @@ pub fn get_secret(req: GetSecretRequest) -> Secret
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSecret", method: "Browserbase/GetSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/secrets/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => get_secret_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -975,6 +1021,7 @@ pub fn get_secret_keypair(req: GetSecretKeypairRequest) -> SecretsKeypair
     let target: str = "/v1/secrets/keypair"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSecretKeypair", method: "Browserbase/GetSecretKeypair", system: "browserbase-api", attributes: [("url.template", .Str("/v1/secrets/keypair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<SecretsKeypair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -993,6 +1040,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSession", method: "Browserbase/GetSession", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("includeLabels", distilled.told(req.include_labels))], [], ["signingKey"], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1012,6 +1060,7 @@ pub fn get_session_debug(req: GetSessionDebugRequest) -> SessionLiveUrls
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSessionDebug", method: "Browserbase/GetSessionDebug", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/debug")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("expiresIn", distilled.told(req.expires_in))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<SessionLiveUrls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1028,6 +1077,7 @@ pub fn get_session_logs(req: GetSessionLogsRequest) -> Vec<SessionLog>
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSessionLogs", method: "Browserbase/GetSessionLogs", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/logs")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Vec<SessionLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1045,6 +1095,7 @@ pub fn get_session_replay(req: GetSessionReplayRequest) -> GetSessionReplayRespo
     target.push("/replays")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSessionReplay", method: "Browserbase/GetSessionReplay", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/replays")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<GetSessionReplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1063,6 +1114,7 @@ pub fn get_session_replay_page(req: GetSessionReplayPageRequest) -> ()
     distilled.push_label(mut target, "pageId", req.page_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetSessionReplayPage", method: "Browserbase/GetSessionReplayPage", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/replays/{pageId}")), ("browserbase.id", .Str(req.id.clone())), ("browserbase.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1079,6 +1131,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> Webhook
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.GetWebhook", method: "Browserbase/GetWebhook", system: "browserbase-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1102,6 +1155,7 @@ pub fn invoke_function(req: InvokeFunctionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.InvokeFunction", method: "Browserbase/InvokeFunction", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}/invoke")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1129,6 +1183,7 @@ pub fn list_agent_run_messages(req: ListAgentRunMessagesRequest) -> ListAgentRun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListAgentRunMessages", method: "Browserbase/ListAgentRunMessages", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/runs/{runId}/messages")), ("browserbase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id)), ("since", distilled.told(req.since)), ("limit", distilled.told(req.limit)), ("all", distilled.told(req.r#all))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListAgentRunMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1196,6 +1251,7 @@ pub fn list_agent_runs(req: ListAgentRunsRequest) -> ListAgentRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListAgentRuns", method: "Browserbase/ListAgentRuns", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("agentId", distilled.told(req.agent_id)), ("startAt", distilled.told(req.start_at)), ("endAt", distilled.told(req.end_at)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListAgentRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1256,6 +1312,7 @@ pub fn list_agents(req: ListAgentsRequest) -> ListAgentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListAgents", method: "Browserbase/ListAgents", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("endAt", distilled.told(req.end_at)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1304,6 +1361,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> Vec<Certificate>
     let target: str = "/v1/certificates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListCertificates", method: "Browserbase/ListCertificates", system: "browserbase-api", attributes: [("url.template", .Str("/v1/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Vec<Certificate>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1321,6 +1379,7 @@ pub fn list_context_cookies(req: ListContextCookiesRequest) -> ListContextCookie
     target.push("/cookies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListContextCookies", method: "Browserbase/ListContextCookies", system: "browserbase-api", attributes: [("url.template", .Str("/v1/contexts/{id}/cookies")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListContextCookiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1360,6 +1419,7 @@ pub fn list_downloads(req: ListDownloadsRequest) -> ListDownloadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListDownloads", method: "Browserbase/ListDownloads", system: "browserbase-api", attributes: [("url.template", .Str("/v1/downloads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("filename", distilled.told(req.filename)), ("mimeType", distilled.told(req.mime_type)), ("minSize", distilled.told(req.min_size)), ("maxSize", distilled.told(req.max_size)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListDownloadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1417,6 +1477,7 @@ pub fn list_function_builds(req: ListFunctionBuildsRequest) -> ListFunctionBuild
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListFunctionBuilds", method: "Browserbase/ListFunctionBuilds", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListFunctionBuildsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1471,6 +1532,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> ListFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListFunctions", method: "Browserbase/ListFunctions", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1540,6 +1602,7 @@ pub fn list_function_secrets(req: ListFunctionSecretsRequest) -> ListFunctionSec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListFunctionSecrets", method: "Browserbase/ListFunctionSecrets", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}/secrets")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startAt", distilled.told(req.start_at)), ("endAt", distilled.told(req.end_at)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => list_function_secrets_match(f) }, { res, mode => distilled.json_body<ListFunctionSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1666,7 @@ pub fn list_function_version_invocations(req: ListFunctionVersionInvocationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListFunctionVersionInvocations", method: "Browserbase/ListFunctionVersionInvocations", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/versions/{id}/invocations")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListFunctionVersionInvocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1659,6 +1723,7 @@ pub fn list_function_versions(req: ListFunctionVersionsRequest) -> ListFunctionV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListFunctionVersions", method: "Browserbase/ListFunctionVersions", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}/versions")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListFunctionVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1712,6 +1777,7 @@ pub fn list_inbox_domains(req: ListInboxDomainsRequest) -> ListInboxDomainsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListInboxDomains", method: "Browserbase/ListInboxDomains", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListInboxDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1765,6 +1831,7 @@ pub fn list_inboxes(req: ListInboxesRequest) -> ListInboxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListInboxes", method: "Browserbase/ListInboxes", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/inboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListInboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1823,6 +1890,7 @@ pub fn list_inbox_messages(req: ListInboxMessagesRequest) -> ListInboxMessagesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListInboxMessages", method: "Browserbase/ListInboxMessages", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/inboxes/{id}/messages")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("storedAfter", distilled.told(req.stored_after)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListInboxMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1883,6 +1951,7 @@ pub fn list_labels(req: ListLabelsRequest) -> ListLabelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListLabels", method: "Browserbase/ListLabels", system: "browserbase-api", attributes: [("url.template", .Str("/v1/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_match(f) }, { res, mode => distilled.json_body<ListLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +2003,7 @@ pub fn list_navigation_policies(req: ListNavigationPoliciesRequest) -> ListNavig
     let target: str = "/v1/navigation-policies"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListNavigationPolicies", method: "Browserbase/ListNavigationPolicies", system: "browserbase-api", attributes: [("url.template", .Str("/v1/navigation-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListNavigationPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1948,6 +2018,7 @@ pub fn list_projects(req: ListProjectsRequest) -> Vec<Project>
     let target: str = "/v1/projects"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListProjects", method: "Browserbase/ListProjects", system: "browserbase-api", attributes: [("url.template", .Str("/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Vec<Project>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -1979,6 +2050,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> ListSecretsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListSecrets", method: "Browserbase/ListSecrets", system: "browserbase-api", attributes: [("url.template", .Str("/v1/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("endAt", distilled.told(req.end_at)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => list_secrets_match(f) }, { res, mode => distilled.json_body<ListSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2041,6 +2113,7 @@ pub fn list_session_recording_downloads(req: ListSessionRecordingDownloadsReques
     target.push("/recording/downloads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListSessionRecordingDownloads", method: "Browserbase/ListSessionRecordingDownloads", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/recording/downloads")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_session_recording_downloads_match(f) }, { res, mode => distilled.json_body<ListSessionRecordingDownloadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2140,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> Vec<Session>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListSessions", method: "Browserbase/ListSessions", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Vec<Session>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2092,6 +2166,7 @@ pub fn list_static_proxies(req: ListStaticProxiesRequest) -> ListStaticProxiesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListStaticProxies", method: "Browserbase/ListStaticProxies", system: "browserbase-api", attributes: [("url.template", .Str("/v1/static-proxies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_static_proxies_match(f) }, { res, mode => distilled.json_body<ListStaticProxiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2117,6 +2192,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Browserbase.ListWebhooks", method: "Browserbase/ListWebhooks", system: "browserbase-api", attributes: [("url.template", .Str("/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2175,6 +2251,7 @@ pub fn recover_function(req: RecoverFunctionRequest) -> Function
     target.push("/recover")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Browserbase.RecoverFunction", method: "Browserbase/RecoverFunction", system: "browserbase-api", attributes: [("url.template", .Str("/v1/functions/{id}/recover")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recover_function_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2283,7 @@ pub fn resume_agent_run(req: ResumeAgentRunRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.ResumeAgentRun", method: "Browserbase/ResumeAgentRun", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/runs/{runId}/resume")), ("browserbase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2231,6 +2309,7 @@ pub fn rotate_webhook_secret(req: RotateWebhookSecretRequest) -> RotateWebhookSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.RotateWebhookSecret", method: "Browserbase/RotateWebhookSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/webhooks/{id}/secret")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<RotateWebhookSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2264,6 +2343,7 @@ pub fn search_web(req: SearchWebRequest) -> SearchWebResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.SearchWeb", method: "Browserbase/SearchWeb", system: "browserbase-api", attributes: [("url.template", .Str("/v1/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<SearchWebResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2294,6 +2374,7 @@ pub fn set_session_labels(req: SetSessionLabelsRequest) -> SetSessionLabelsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.SetSessionLabels", method: "Browserbase/SetSessionLabels", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/labels")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_session_labels_match(f) }, { res, mode => distilled.json_body<SetSessionLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2316,6 +2397,7 @@ pub fn stop_agent_run(req: StopAgentRunRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Browserbase.StopAgentRun", method: "Browserbase/StopAgentRun", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/runs/{runId}/stop")), ("browserbase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2340,6 +2422,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> Agent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateAgent", method: "Browserbase/UpdateAgent", system: "browserbase-api", attributes: [("url.template", .Str("/v1/agents/{agentId}")), ("browserbase.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2360,6 +2443,7 @@ pub fn update_inbox(req: UpdateInboxRequest) -> Inbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateInbox", method: "Browserbase/UpdateInbox", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/inboxes/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Inbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2388,6 +2472,7 @@ pub fn update_label(req: UpdateLabelRequest) -> Label
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateLabel", method: "Browserbase/UpdateLabel", system: "browserbase-api", attributes: [("url.template", .Str("/v1/labels/{labelId}")), ("browserbase.label_id", .Str(req.label_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("labelId", distilled.to_value(req.label_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2423,6 +2508,7 @@ pub fn update_navigation_policy(req: UpdateNavigationPolicyRequest) -> Navigatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateNavigationPolicy", method: "Browserbase/UpdateNavigationPolicy", system: "browserbase-api", attributes: [("url.template", .Str("/v1/navigation-policies/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<NavigationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2452,6 +2538,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> Secret
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateSecret", method: "Browserbase/UpdateSecret", system: "browserbase-api", attributes: [("url.template", .Str("/v1/secrets/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["sealedSecretValue"], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => update_secret_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2477,6 +2564,7 @@ pub fn update_session(req: UpdateSessionRequest) -> Session
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateSession", method: "Browserbase/UpdateSession", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2501,6 +2589,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UpdateWebhook", method: "Browserbase/UpdateWebhook", system: "browserbase-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2523,6 +2612,7 @@ pub fn upload_certificate(req: UploadCertificateRequest) -> Certificate
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UploadCertificate", method: "Browserbase/UploadCertificate", system: "browserbase-api", attributes: [("url.template", .Str("/v1/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2543,6 +2633,7 @@ pub fn upload_extension(req: UploadExtensionRequest) -> Extension
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UploadExtension", method: "Browserbase/UploadExtension", system: "browserbase-api", attributes: [("url.template", .Str("/v1/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<Extension>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2565,6 +2656,7 @@ pub fn upload_session_file(req: UploadSessionFileRequest) -> UploadSessionFileRe
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Browserbase.UploadSessionFile", method: "Browserbase/UploadSessionFile", system: "browserbase-api", attributes: [("url.template", .Str("/v1/sessions/{id}/uploads")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<UploadSessionFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)
@@ -2580,6 +2672,7 @@ pub fn verify_inbox_domain(req: VerifyInboxDomainRequest) -> EmailDomain
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Browserbase.VerifyInboxDomain", method: "Browserbase/VerifyInboxDomain", system: "browserbase-api", attributes: [("url.template", .Str("/v1/emails/domains/{id}/verify")), ("browserbase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browserbase.api_match(f) }, { res, mode => distilled.json_body<EmailDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail browserbase.api_error(found.id, failure)

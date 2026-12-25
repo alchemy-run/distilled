@@ -21,6 +21,7 @@ pub fn get_device(req: GetDeviceRequest) -> Device
     distilled.push_label(mut target, "device_id", req.device_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetDevice", method: "ValidatorsV1/GetDevice", system: "ticketco-api", attributes: [("url.template", .Str("/validators/v1/{device_id}")), ("ticketco.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("device_id", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -45,6 +46,7 @@ pub fn unlink_device(req: UnlinkDeviceRequest) -> ()
     target.push("/unlink")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Ticketco.UnlinkDevice", method: "ValidatorsV1/UnlinkDevice", system: "ticketco-api", attributes: [("url.template", .Str("/validators/v1/{device_id}/unlink")), ("ticketco.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("device_id", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

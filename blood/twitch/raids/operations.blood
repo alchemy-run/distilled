@@ -21,6 +21,7 @@ pub fn cancel_a_raid(req: CancelARaidRequest) -> ()
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.CancelARaid", method: "Raids/CancelARaid", system: "twitch-api", attributes: [("url.template", .Str("/raids"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn start_a_raid(req: StartARaidRequest) -> StartARaidResponse
     distilled.push_query(mut target, "to_broadcaster_id", req.to_broadcaster_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.StartARaid", method: "Raids/StartARaid", system: "twitch-api", attributes: [("url.template", .Str("/raids"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from_broadcaster_id", distilled.to_value(req.from_broadcaster_id)), ("to_broadcaster_id", distilled.to_value(req.to_broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<StartARaidResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

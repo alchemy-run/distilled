@@ -27,6 +27,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CreateCommentResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateComment", method: "Comments/CreateComment", system: "notion-api", attributes: [("url.template", .Str("/v1/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreateCommentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> DeleteCommentResponseBody
     distilled.push_label(mut target, "comment_id", req.comment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Notion.DeleteComment", method: "Comments/DeleteComment", system: "notion-api", attributes: [("url.template", .Str("/v1/comments/{comment_id}")), ("notion.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("comment_id", distilled.to_value(req.comment_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<DeleteCommentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_comment(req: GetCommentRequest) -> GetCommentResponseBody
     distilled.push_label(mut target, "comment_id", req.comment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetComment", method: "Comments/GetComment", system: "notion-api", attributes: [("url.template", .Str("/v1/comments/{comment_id}")), ("notion.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("comment_id", distilled.to_value(req.comment_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetCommentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn list_comments(req: ListCommentsRequest) -> ListCommentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListComments", method: "Comments/ListComments", system: "notion-api", attributes: [("url.template", .Str("/v1/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> UpdateCommentResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateComment", method: "Comments/UpdateComment", system: "notion-api", attributes: [("url.template", .Str("/v1/comments/{comment_id}")), ("notion.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("comment_id", distilled.to_value(req.comment_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateCommentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

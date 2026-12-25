@@ -28,6 +28,7 @@ pub fn create_group_protected_environment(req: CreateGroupProtectedEnvironmentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupProtectedEnvironment", method: "GitLabProtectedEnvironments/CreateGroupProtectedEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_environments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_project_protected_environment(req: CreateProjectProtectedEnvironme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectProtectedEnvironment", method: "GitLabProtectedEnvironments/CreateProjectProtectedEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_environments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn delete_group_protected_environment(req: DeleteGroupProtectedEnvironmentRe
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupProtectedEnvironment", method: "GitLabProtectedEnvironments/DeleteGroupProtectedEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_environments/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn delete_project_protected_environment(req: DeleteProjectProtectedEnvironme
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectProtectedEnvironment", method: "GitLabProtectedEnvironments/DeleteProjectProtectedEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_environments/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn get_group_protected_environment(req: GetGroupProtectedEnvironmentRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/protected_environments/{name}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.name", .Str(req.name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProtectedEnvironment", method: "GitLabProtectedEnvironments/GetGroupProtectedEnvironment", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -136,6 +141,7 @@ priv fn get_group_protected_environments_linked(req: GetGroupProtectedEnvironmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProtectedEnvironments", method: "GitLabProtectedEnvironments/GetGroupProtectedEnvironments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/protected_environments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_protected_environments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn get_project_protected_environment(req: GetProjectProtectedEnvironmentRequ
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectProtectedEnvironment", method: "GitLabProtectedEnvironments/GetProjectProtectedEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_environments/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -222,6 +229,7 @@ priv fn get_project_protected_environments_linked(req: GetProjectProtectedEnviro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectProtectedEnvironments", method: "GitLabProtectedEnvironments/GetProjectProtectedEnvironments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_environments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_protected_environments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -294,6 +302,7 @@ pub fn put_group_protected_environment(req: PutGroupProtectedEnvironmentRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/protected_environments/{name}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.name", .Str(req.name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupProtectedEnvironment", method: "GitLabProtectedEnvironments/PutGroupProtectedEnvironment", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -322,6 +331,7 @@ pub fn put_project_protected_environment(req: PutProjectProtectedEnvironmentRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectProtectedEnvironment", method: "GitLabProtectedEnvironments/PutProjectProtectedEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_environments/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

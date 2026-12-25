@@ -27,6 +27,7 @@ pub fn create_admin_migration_mark(req: CreateAdminMigrationMarkRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/migrations/{timestamp}/mark"))]
     distilled.set_fact(mut facts, "gitlab.timestamp", .Int(req.timestamp))
     let op = described(distilled.Operation { name: "Gitlab.CreateAdminMigrationMark", method: "GitLabMigrations/CreateAdminMigrationMark", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("timestamp", distilled.to_value(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_admin_migrations_pending(req: GetAdminMigrationsPendingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminMigrationsPending", method: "GitLabMigrations/GetAdminMigrationsPending", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/migrations/pending"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.told(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

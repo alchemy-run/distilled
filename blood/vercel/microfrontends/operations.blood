@@ -37,6 +37,7 @@ pub fn create_microfrontends_group_with_applications(req: CreateMicrofrontendsGr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateMicrofrontendsGroupWithApplications", method: "Microfrontends/CreateMicrofrontendsGroupWithApplications", system: "vercel-api", attributes: [("url.template", .Str("/v1/microfrontends/group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_microfrontends_group_with_applications_match(f) }, { res, mode => distilled.json_body<CreateMicrofrontendsGroupWithApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn get_microfrontends_config(req: GetMicrofrontendsConfigRequest) -> GetMicr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetMicrofrontendsConfig", method: "Microfrontends/GetMicrofrontendsConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/microfrontends/{deploymentId}/config")), ("vercel.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microfrontends_config_match(f) }, { res, mode => distilled.json_body<GetMicrofrontendsConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn get_microfrontends_config_for_project(req: GetMicrofrontendsConfigForProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetMicrofrontendsConfigForProject", method: "Microfrontends/GetMicrofrontendsConfigForProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/microfrontends/projects/{projectIdOrName}/production-mfe-config")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microfrontends_config_for_project_match(f) }, { res, mode => distilled.json_body<GetMicrofrontendsConfigForProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn get_microfrontends_groups(req: GetMicrofrontendsGroupsRequest) -> GetMicr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetMicrofrontendsGroups", method: "Microfrontends/GetMicrofrontendsGroups", system: "vercel-api", attributes: [("url.template", .Str("/v1/microfrontends/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microfrontends_groups_match(f) }, { res, mode => distilled.json_body<GetMicrofrontendsGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn get_microfrontends_in_group(req: GetMicrofrontendsInGroupRequest) -> GetM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetMicrofrontendsInGroup", method: "Microfrontends/GetMicrofrontendsInGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/microfrontends/groups/{groupId}/projects")), ("vercel.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microfrontends_in_group_match(f) }, { res, mode => distilled.json_body<GetMicrofrontendsInGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

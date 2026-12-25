@@ -33,6 +33,7 @@ pub fn commit_move_collection(req: CommitMoveCollectionRequest) -> OperationStat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.CommitMoveCollection", method: "Resourcemover/CommitMoveCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/commit")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn create_move_collection(req: CreateMoveCollectionRequest) -> MoveCollectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.CreateMoveCollection", method: "Resourcemover/CreateMoveCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn create_move_resource(req: CreateMoveResourceRequest) -> MoveResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.CreateMoveResource", method: "Resourcemover/CreateMoveResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/moveResources/{moveResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone())), ("azure.move_resource_name", .Str(req.move_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name)), ("moveResourceName", distilled.to_value(req.move_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn delete_move_collection(req: DeleteMoveCollectionRequest) -> OperationStat
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resourcemover.DeleteMoveCollection", method: "Resourcemover/DeleteMoveCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn delete_move_resource(req: DeleteMoveResourceRequest) -> OperationStatus
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resourcemover.DeleteMoveResource", method: "Resourcemover/DeleteMoveResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/moveResources/{moveResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone())), ("azure.move_resource_name", .Str(req.move_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name)), ("moveResourceName", distilled.to_value(req.move_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn get_move_collection(req: GetMoveCollectionRequest) -> MoveCollection
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcemover.GetMoveCollection", method: "Resourcemover/GetMoveCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn get_move_resource(req: GetMoveResourceRequest) -> MoveResource
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcemover.GetMoveResource", method: "Resourcemover/GetMoveResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/moveResources/{moveResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone())), ("azure.move_resource_name", .Str(req.move_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name)), ("moveResourceName", distilled.to_value(req.move_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -188,6 +195,7 @@ pub fn get_operations_discovery(req: GetOperationsDiscoveryRequest) -> Operation
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcemover.GetOperationsDiscovery", method: "Resourcemover/GetOperationsDiscovery", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Migrate/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsDiscoveryCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn get_unresolved_dependency(req: GetUnresolvedDependencyRequest) -> Unresol
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-08-01")? }
     let op = described(distilled.Operation { name: "Resourcemover.GetUnresolvedDependency", method: "Resourcemover/GetUnresolvedDependency", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/unresolvedDependencies")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name)), ("dependencyLevel", distilled.told(req.dependency_level)), ("$$orderby", distilled.told(req.orderby)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UnresolvedDependencyCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -275,6 +284,7 @@ pub fn list_move_collection_required_for(req: ListMoveCollectionRequiredForReque
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcemover.ListMoveCollectionRequiredFor", method: "Resourcemover/ListMoveCollectionRequiredFor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/requiredFor")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name)), ("sourceId", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RequiredForResourcesCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -300,6 +310,7 @@ pub fn list_move_resources(req: ListMoveResourcesRequest) -> MoveResourceCollect
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-08-01")? }
     let op = described(distilled.Operation { name: "Resourcemover.ListMoveResources", method: "Resourcemover/ListMoveResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/moveResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -365,6 +376,7 @@ pub fn move_collections_bulk_remove(req: MoveCollectionsBulkRemoveRequest) -> Op
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsBulkRemove", method: "Resourcemover/MoveCollectionsBulkRemove", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/bulkRemove")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -397,6 +409,7 @@ pub fn move_collections_discard(req: MoveCollectionsDiscardRequest) -> Operation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsDiscard", method: "Resourcemover/MoveCollectionsDiscard", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/discard")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -429,6 +442,7 @@ pub fn move_collections_initiate_move(req: MoveCollectionsInitiateMoveRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsInitiateMove", method: "Resourcemover/MoveCollectionsInitiateMove", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/initiateMove")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -449,6 +463,7 @@ pub fn move_collections_list_move_collections_by_resource_group(req: MoveCollect
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-08-01")? }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsListMoveCollectionsByResourceGroup", method: "Resourcemover/MoveCollectionsListMoveCollectionsByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveCollectionResultList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -501,6 +516,7 @@ pub fn move_collections_list_move_collections_by_subscription(req: MoveCollectio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-08-01")? }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsListMoveCollectionsBySubscription", method: "Resourcemover/MoveCollectionsListMoveCollectionsBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Migrate/moveCollections")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveCollectionResultList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -568,6 +584,7 @@ pub fn move_collections_prepare(req: MoveCollectionsPrepareRequest) -> Operation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsPrepare", method: "Resourcemover/MoveCollectionsPrepare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/prepare")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -589,6 +606,7 @@ pub fn move_collections_resolve_dependencies(req: MoveCollectionsResolveDependen
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resourcemover.MoveCollectionsResolveDependencies", method: "Resourcemover/MoveCollectionsResolveDependencies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}/resolveDependencies")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +634,7 @@ pub fn update_move_collection(req: UpdateMoveCollectionRequest) -> MoveCollectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resourcemover.UpdateMoveCollection", method: "Resourcemover/UpdateMoveCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/moveCollections/{moveCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Migrate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.move_collection_name", .Str(req.move_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("moveCollectionName", distilled.to_value(req.move_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MoveCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

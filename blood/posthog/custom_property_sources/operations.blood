@@ -30,6 +30,7 @@ pub fn create_custom_property_source(req: CreateCustomPropertySourceRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCustomPropertySource", method: "CustomPropertySources/CreateCustomPropertySource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertySource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn custom_property_sources_backfill(req: CustomPropertySourcesBackfillReques
     target.push("/backfill/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CustomPropertySourcesBackfill", method: "CustomPropertySources/CustomPropertySourcesBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/backfill/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn custom_property_sources_destroy(req: CustomPropertySourcesDestroyRequest)
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.CustomPropertySourcesDestroy", method: "CustomPropertySources/CustomPropertySourcesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_custom_property_source(req: GetCustomPropertySourceRequest) -> Custom
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCustomPropertySource", method: "CustomPropertySources/GetCustomPropertySource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertySource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn list_custom_property_sources(req: ListCustomPropertySourcesRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCustomPropertySources", method: "CustomPropertySources/ListCustomPropertySources", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedCustomPropertySourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn list_custom_property_sources_runs(req: ListCustomPropertySourcesRunsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCustomPropertySourcesRuns", method: "CustomPropertySources/ListCustomPropertySourcesRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedCustomPropertySyncRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -153,6 +159,7 @@ pub fn sync_custom_property_source(req: SyncCustomPropertySourceRequest) -> ()
     target.push("/sync/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.SyncCustomPropertySource", method: "CustomPropertySources/SyncCustomPropertySource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/sync/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -181,6 +188,7 @@ pub fn update_custom_property_source(req: UpdateCustomPropertySourceRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCustomPropertySource", method: "CustomPropertySources/UpdateCustomPropertySource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertySource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn update_custom_property_sources_partial(req: UpdateCustomPropertySourcesPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCustomPropertySourcesPartial", method: "CustomPropertySources/UpdateCustomPropertySourcesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/custom_property_sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomPropertySource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

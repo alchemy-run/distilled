@@ -26,6 +26,7 @@ pub fn proxy_auto(req: ProxyAutoRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ProxyAuto", method: "Proxy/ProxyAuto", system: "braintrust-api", attributes: [("url.template", .Str("/v1/proxy/auto"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-bt-endpoint-name", distilled.told(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => braintrust.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail braintrust.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn proxy_chat_completions(req: ProxyChatCompletionsRequest) -> std.json.Valu
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ProxyChatCompletions", method: "Proxy/ProxyChatCompletions", system: "braintrust-api", attributes: [("url.template", .Str("/v1/proxy/chat/completions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-bt-endpoint-name", distilled.told(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => braintrust.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail braintrust.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn proxy_completions(req: ProxyCompletionsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ProxyCompletions", method: "Proxy/ProxyCompletions", system: "braintrust-api", attributes: [("url.template", .Str("/v1/proxy/completions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-bt-endpoint-name", distilled.told(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => braintrust.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail braintrust.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn proxy_credentials(req: ProxyCredentialsRequest) -> ProxyCredentialsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ProxyCredentials", method: "Proxy/ProxyCredentials", system: "braintrust-api", attributes: [("url.template", .Str("/v1/proxy/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => proxy_credentials_match(f) }, { res, mode => distilled.json_body<ProxyCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +136,7 @@ pub fn proxy_embeddings(req: ProxyEmbeddingsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ProxyEmbeddings", method: "Proxy/ProxyEmbeddings", system: "braintrust-api", attributes: [("url.template", .Str("/v1/proxy/embeddings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-bt-endpoint-name", distilled.told(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => braintrust.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail braintrust.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn proxy_path(req: ProxyPathRequest) -> std.json.Value
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ProxyPath", method: "Proxy/ProxyPath", system: "braintrust-api", attributes: [("url.template", .Str("/v1/proxy/{path_+}")), ("braintrust.path_", .Str(req.path_.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("path_", distilled.to_value(req.path_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => braintrust.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail braintrust.api_error(found.id, failure)

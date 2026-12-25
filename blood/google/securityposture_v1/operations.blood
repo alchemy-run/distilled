@@ -39,6 +39,7 @@ pub fn cancel_organizations_locations_operations(req: CancelOrganizationsLocatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.CancelOrganizationsLocationsOperations", method: "securityposture/CancelOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_organizations_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn create_ia_c_validation_report_organizations_locations_reports(req: Create
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.CreateIaCValidationReportOrganizationsLocationsReports", method: "securityposture/CreateIaCValidationReportOrganizationsLocationsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/reports:createIaCValidationReport")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ia_c_validation_report_organizations_locations_reports_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_organizations_locations_posture_deployments(req: CreateOrganizatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.CreateOrganizationsLocationsPostureDeployments", method: "securityposture/CreateOrganizationsLocationsPostureDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/postureDeployments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("postureDeploymentId", distilled.told(req.posture_deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_posture_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn create_organizations_locations_postures(req: CreateOrganizationsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.CreateOrganizationsLocationsPostures", method: "securityposture/CreateOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/postures")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("postureId", distilled.told(req.posture_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +226,7 @@ pub fn delete_organizations_locations_operations(req: DeleteOrganizationsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityposture.DeleteOrganizationsLocationsOperations", method: "securityposture/DeleteOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn delete_organizations_locations_posture_deployments(req: DeleteOrganizatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityposture.DeleteOrganizationsLocationsPostureDeployments", method: "securityposture/DeleteOrganizationsLocationsPostureDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_posture_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn delete_organizations_locations_postures(req: DeleteOrganizationsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityposture.DeleteOrganizationsLocationsPostures", method: "securityposture/DeleteOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +342,7 @@ pub fn extract_organizations_locations_postures(req: ExtractOrganizationsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.ExtractOrganizationsLocationsPostures", method: "securityposture/ExtractOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/postures:extract")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => extract_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +373,7 @@ pub fn get_organizations_locations(req: GetOrganizationsLocationsRequest) -> Loc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.GetOrganizationsLocations", method: "securityposture/GetOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +403,7 @@ pub fn get_organizations_locations_operations(req: GetOrganizationsLocationsOper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.GetOrganizationsLocationsOperations", method: "securityposture/GetOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +432,7 @@ pub fn get_organizations_locations_posture_deployments(req: GetOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.GetOrganizationsLocationsPostureDeployments", method: "securityposture/GetOrganizationsLocationsPostureDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_posture_deployments_match(f) }, { res, mode => distilled.json_body<PostureDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +464,7 @@ pub fn get_organizations_locations_postures(req: GetOrganizationsLocationsPostur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.GetOrganizationsLocationsPostures", method: "securityposture/GetOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("revisionId", distilled.told(req.revision_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<Posture>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +496,7 @@ pub fn get_organizations_locations_posture_templates(req: GetOrganizationsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.GetOrganizationsLocationsPostureTemplates", method: "securityposture/GetOrganizationsLocationsPostureTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("revisionId", distilled.told(req.revision_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_posture_templates_match(f) }, { res, mode => distilled.json_body<PostureTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +525,7 @@ pub fn get_organizations_locations_reports(req: GetOrganizationsLocationsReports
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.GetOrganizationsLocationsReports", method: "securityposture/GetOrganizationsLocationsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +575,7 @@ pub fn list_organizations_locations(req: ListOrganizationsLocationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListOrganizationsLocations", method: "securityposture/ListOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +634,7 @@ pub fn list_organizations_locations_operations(req: ListOrganizationsLocationsOp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListOrganizationsLocationsOperations", method: "securityposture/ListOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +689,7 @@ pub fn list_organizations_locations_posture_deployments(req: ListOrganizationsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListOrganizationsLocationsPostureDeployments", method: "securityposture/ListOrganizationsLocationsPostureDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/postureDeployments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_posture_deployments_match(f) }, { res, mode => distilled.json_body<ListPostureDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +745,7 @@ pub fn list_organizations_locations_postures(req: ListOrganizationsLocationsPost
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListOrganizationsLocationsPostures", method: "securityposture/ListOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/postures")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<ListPosturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +800,7 @@ pub fn list_organizations_locations_posture_templates(req: ListOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListOrganizationsLocationsPostureTemplates", method: "securityposture/ListOrganizationsLocationsPostureTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/postureTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_posture_templates_match(f) }, { res, mode => distilled.json_body<ListPostureTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +855,7 @@ pub fn list_organizations_locations_reports(req: ListOrganizationsLocationsRepor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListOrganizationsLocationsReports", method: "securityposture/ListOrganizationsLocationsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +907,7 @@ pub fn list_revisions_organizations_locations_postures(req: ListRevisionsOrganiz
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityposture.ListRevisionsOrganizationsLocationsPostures", method: "securityposture/ListRevisionsOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}:listRevisions")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revisions_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<ListPostureRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +982,7 @@ pub fn patch_organizations_locations_posture_deployments(req: PatchOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.PatchOrganizationsLocationsPostureDeployments", method: "securityposture/PatchOrganizationsLocationsPostureDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_posture_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1042,7 @@ pub fn patch_organizations_locations_postures(req: PatchOrganizationsLocationsPo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securityposture.PatchOrganizationsLocationsPostures", method: "securityposture/PatchOrganizationsLocationsPostures", system: "gcp-api", attributes: [("gcp.client.service", .Str("securityposture")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("revisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_postures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

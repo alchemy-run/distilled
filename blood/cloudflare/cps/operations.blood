@@ -17,6 +17,7 @@ pub fn get_cps(req: GetCpsRequest) -> GetCpsResponse
     let target: str = "/user/communication_preferences"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCps", method: "Cps/GetCps", system: "cloudflare-api", attributes: [("url.template", .Str("/user/communication_preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn update_cps(req: UpdateCpsRequest) -> UpdateCpsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCps", method: "Cps/UpdateCps", system: "cloudflare-api", attributes: [("url.template", .Str("/user/communication_preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

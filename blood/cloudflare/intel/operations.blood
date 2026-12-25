@@ -31,6 +31,7 @@ pub fn create_indicator_feed(req: CreateIndicatorFeedRequest) -> CreateIndicator
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateIndicatorFeed", method: "Intel/CreateIndicatorFeed", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_indicator_feed_match(f) }, { res, mode => distilled.json_body<CreateIndicatorFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn create_indicator_feed_provider(req: CreateIndicatorFeedProviderRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateIndicatorFeedProvider", method: "Intel/CreateIndicatorFeedProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/permissions/createProvider")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateIndicatorFeedProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn create_miscategorization(req: CreateMiscategorizationRequest) -> CreateMi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMiscategorization", method: "Intel/CreateMiscategorization", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/miscategorization")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateMiscategorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn create_sinkhole(req: CreateSinkholeRequest) -> CreateSinkholeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSinkhole", method: "Intel/CreateSinkhole", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/sinkholes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["r2_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSinkholeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn create_sinkhole_ingress(req: CreateSinkholeIngressRequest) -> CreateSinkh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSinkholeIngress", method: "Intel/CreateSinkholeIngress", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSinkholeIngressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -161,6 +166,7 @@ pub fn delete_sinkhole(req: DeleteSinkholeRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "sinkhole_id", req.sinkhole_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSinkhole", method: "Intel/DeleteSinkhole", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/sinkholes/{sinkhole_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -181,6 +187,7 @@ pub fn delete_sinkhole_ingress(req: DeleteSinkholeIngressRequest) -> Option<std.
     distilled.push_label(mut target, "ingress_id", req.ingress_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSinkholeIngress", method: "Intel/DeleteSinkholeIngress", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone())), ("cloudflare.ingress_id", .Str(req.ingress_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id)), ("ingress_id", distilled.to_value(req.ingress_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -206,6 +213,7 @@ pub fn dismiss_attack_surface_report_issue(req: DismissAttackSurfaceReportIssueR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DismissAttackSurfaceReportIssue", method: "Intel/DismissAttackSurfaceReportIssue", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/issues/{issue_id}/dismiss")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DismissAttackSurfaceReportIssueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -231,6 +239,7 @@ pub fn dismiss_attack_surface_report_issue_legacy(req: DismissAttackSurfaceRepor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DismissAttackSurfaceReportIssueLegacy", method: "Intel/DismissAttackSurfaceReportIssueLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/{issue_id}/dismiss")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("issue_id", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -251,6 +260,7 @@ pub fn get_asn(req: GetAsnRequest) -> Option<i64>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/asn/{asn}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.asn", .Int(req.asn))
     let op = described(distilled.Operation { name: "Cloudflare.GetAsn", method: "Intel/GetAsn", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("asn", distilled.to_value(req.asn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn get_attack_surface_report_issue_class(req: GetAttackSurfaceReportIssueCla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAttackSurfaceReportIssueClass", method: "Intel/GetAttackSurfaceReportIssueClass", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/issues/class")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetAttackSurfaceReportIssueClassResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -357,6 +368,7 @@ pub fn get_attack_surface_report_issue_severity(req: GetAttackSurfaceReportIssue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAttackSurfaceReportIssueSeverity", method: "Intel/GetAttackSurfaceReportIssueSeverity", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/issues/severity")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetAttackSurfaceReportIssueSeverityResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -410,6 +422,7 @@ pub fn get_attack_surface_report_issue_type(req: GetAttackSurfaceReportIssueType
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAttackSurfaceReportIssueType", method: "Intel/GetAttackSurfaceReportIssueType", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/issues/type")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetAttackSurfaceReportIssueTypeResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -435,6 +448,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomain", method: "Intel/GetDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/domain")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain", distilled.told(req.domain)), ("skip_dns", distilled.told(req.skip_dns)), ("skip_ranking", distilled.told(req.skip_ranking))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -468,6 +482,7 @@ pub fn get_domain_bulk(req: GetDomainBulkRequest) -> Option<Vec<GetDomainBulkRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomainBulk", method: "Intel/GetDomainBulk", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/domain/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain", distilled.told(req.domain)), ("include_ranking", distilled.told(req.include_ranking)), ("skip_dns", distilled.told(req.skip_dns)), ("skip_ranking", distilled.told(req.skip_ranking))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetDomainBulkResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -488,6 +503,7 @@ pub fn get_domain_history(req: GetDomainHistoryRequest) -> Option<Vec<DomainHist
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomainHistory", method: "Intel/GetDomainHistory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/domain-history")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<DomainHistory>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -513,6 +529,7 @@ pub fn get_indicator_feed(req: GetIndicatorFeedRequest) -> GetIndicatorFeedRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/{feed_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.feed_id", .Int(req.feed_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetIndicatorFeed", method: "Intel/GetIndicatorFeed", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("feed_id", distilled.to_value(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_indicator_feed_match(f) }, { res, mode => distilled.json_body<GetIndicatorFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +554,7 @@ pub fn get_indicator_feed_data(req: GetIndicatorFeedDataRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/{feed_id}/data")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.feed_id", .Int(req.feed_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetIndicatorFeedData", method: "Intel/GetIndicatorFeedData", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("feed_id", distilled.to_value(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -557,6 +575,7 @@ pub fn get_indicator_feed_download(req: GetIndicatorFeedDownloadRequest) -> GetI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/{feed_id}/download")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.feed_id", .Int(req.feed_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetIndicatorFeedDownload", method: "Intel/GetIndicatorFeedDownload", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("feed_id", distilled.to_value(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetIndicatorFeedDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -581,6 +600,7 @@ pub fn get_indicator_feed_upload(req: GetIndicatorFeedUploadRequest) -> GetIndic
     distilled.set_fact(mut facts, "cloudflare.feed_id", .Int(req.feed_id))
     distilled.set_fact(mut facts, "cloudflare.upload_id", .Int(req.upload_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetIndicatorFeedUpload", method: "Intel/GetIndicatorFeedUpload", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("feed_id", distilled.to_value(req.feed_id)), ("upload_id", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetIndicatorFeedUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -605,6 +625,7 @@ pub fn get_ips(req: GetIpsRequest) -> Option<Vec<SchemasIp>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetIps", method: "Intel/GetIps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/ip")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ipv4", distilled.told(req.ipv4)), ("ipv6", distilled.told(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SchemasIp>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -622,6 +643,7 @@ pub fn get_sinkhole(req: GetSinkholeRequest) -> GetSinkholeResponse
     distilled.push_label(mut target, "sinkhole_id", req.sinkhole_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSinkhole", method: "Intel/GetSinkhole", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/sinkholes/{sinkhole_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSinkholeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -642,6 +664,7 @@ pub fn get_sinkhole_ingress(req: GetSinkholeIngressRequest) -> GetSinkholeIngres
     distilled.push_label(mut target, "ingress_id", req.ingress_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSinkholeIngress", method: "Intel/GetSinkholeIngress", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone())), ("cloudflare.ingress_id", .Str(req.ingress_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id)), ("ingress_id", distilled.to_value(req.ingress_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSinkholeIngressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -660,6 +683,7 @@ pub fn get_url(req: GetUrlRequest) -> GetUrlResponse
     distilled.push_query(mut target, "url", req.url)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUrl", method: "Intel/GetUrl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/url")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -680,6 +704,7 @@ pub fn get_whois(req: GetWhoisRequest) -> GetWhoisResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWhois", method: "Intel/GetWhois", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/whois")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetWhoisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -710,6 +735,7 @@ pub fn grant_indicator_feed_permissions(req: GrantIndicatorFeedPermissionsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.GrantIndicatorFeedPermissions", method: "Intel/GrantIndicatorFeedPermissions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/permissions/add")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_indicator_feed_permissions_match(f) }, { res, mode => distilled.json_body<GrantIndicatorFeedPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +760,7 @@ pub fn list_asn_subnets(req: ListAsnSubnetsRequest) -> ListAsnSubnetsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/asn/{asn}/subnets")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.asn", .Int(req.asn))
     let op = described(distilled.Operation { name: "Cloudflare.ListAsnSubnets", method: "Intel/ListAsnSubnets", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("asn", distilled.to_value(req.asn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListAsnSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -796,6 +823,7 @@ priv fn list_attack_surface_report_issues_linked(req: ListAttackSurfaceReportIss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAttackSurfaceReportIssues", method: "Intel/ListAttackSurfaceReportIssues", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/issues")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dismissed", distilled.told(req.dismissed)), ("issue_class", distilled.told(req.issue_class)), ("issue_type", distilled.told(req.issue_type)), ("product", distilled.told(req.product)), ("source", distilled.told(req.source)), ("severity", distilled.told(req.severity)), ("subject", distilled.told(req.subject)), ("issue_class~neq", distilled.told(req.issue_class_neq)), ("issue_type~neq", distilled.told(req.issue_type_neq)), ("product~neq", distilled.told(req.product_neq)), ("severity~neq", distilled.told(req.severity_neq)), ("subject~neq", distilled.told(req.subject_neq)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_attack_surface_report_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -837,6 +865,7 @@ pub fn list_attack_surface_report_issue_types(req: ListAttackSurfaceReportIssueT
     target.push("/intel/attack-surface-report/issue-types")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAttackSurfaceReportIssueTypes", method: "Intel/ListAttackSurfaceReportIssueTypes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/attack-surface-report/issue-types")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -869,6 +898,7 @@ priv fn list_dns_linked(req: ListDnsRequest) -> (ListDnsResponse, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDns", method: "Intel/ListDns", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/dns")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("start_end_params", distilled.told(req.start_end_params)), ("ipv4", distilled.told(req.ipv4)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_dns_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -915,6 +945,7 @@ pub fn list_indicator_feed_permissions(req: ListIndicatorFeedPermissionsRequest)
     target.push("/intel/indicator-feeds/permissions/view")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListIndicatorFeedPermissions", method: "Intel/ListIndicatorFeedPermissions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/permissions/view")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indicator_feed_permissions_match(f) }, { res, mode => distilled.json_body<Option<Vec<PermissionListItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +971,7 @@ pub fn list_indicator_feeds(req: ListIndicatorFeedsRequest) -> Option<Vec<Indica
     target.push("/intel/indicator-feeds")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListIndicatorFeeds", method: "Intel/ListIndicatorFeeds", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indicator_feeds_match(f) }, { res, mode => distilled.json_body<Option<Vec<IndicatorFeedItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +993,7 @@ pub fn list_ip_lists(req: ListIpListsRequest) -> Option<Vec<IpList>>
     target.push("/intel/ip-lists")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListIpLists", method: "Intel/ListIpLists", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/ip-lists")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<IpList>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -979,6 +1012,7 @@ pub fn list_sinkhole_ingresses(req: ListSinkholeIngressesRequest) -> Option<Vec<
     target.push("/ingresses")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSinkholeIngresses", method: "Intel/ListSinkholeIngresses", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<IngressItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -996,6 +1030,7 @@ pub fn list_sinkholes(req: ListSinkholesRequest) -> Option<Vec<SinkholeItem>>
     target.push("/intel/sinkholes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSinkholes", method: "Intel/ListSinkholes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/sinkholes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SinkholeItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1026,6 +1061,7 @@ pub fn revoke_indicator_feed_permissions(req: RevokeIndicatorFeedPermissionsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RevokeIndicatorFeedPermissions", method: "Intel/RevokeIndicatorFeedPermissions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/permissions/remove")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_indicator_feed_permissions_match(f) }, { res, mode => distilled.json_body<RevokeIndicatorFeedPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1101,7 @@ pub fn update_indicator_feed(req: UpdateIndicatorFeedRequest) -> UpdateIndicator
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/{feed_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.feed_id", .Int(req.feed_id))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateIndicatorFeed", method: "Intel/UpdateIndicatorFeed", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("feed_id", distilled.to_value(req.feed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_indicator_feed_match(f) }, { res, mode => distilled.json_body<UpdateIndicatorFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1149,7 @@ pub fn update_indicator_feed_snapshot(req: UpdateIndicatorFeedSnapshotRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.feed_id", .Int(req.feed_id))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateIndicatorFeedSnapshot", method: "Intel/UpdateIndicatorFeedSnapshot", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("feed_id", distilled.to_value(req.feed_id)), ("Cf-Async-Upload", distilled.told(req.cf_async_upload))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_indicator_feed_snapshot_match(f) }, { res, mode => distilled.json_body<UpdateIndicatorFeedSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1182,7 @@ pub fn update_sinkhole(req: UpdateSinkholeRequest) -> Option<std.json.Value>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSinkhole", method: "Intel/UpdateSinkhole", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/intel/sinkholes/{sinkhole_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id))], ["r2_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1170,6 +1209,7 @@ pub fn update_sinkhole_ingress(req: UpdateSinkholeIngressRequest) -> Option<std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSinkholeIngress", method: "Intel/UpdateSinkholeIngress", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.sinkhole_id", .Str(req.sinkhole_id.clone())), ("cloudflare.ingress_id", .Str(req.ingress_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("sinkhole_id", distilled.to_value(req.sinkhole_id)), ("ingress_id", distilled.to_value(req.ingress_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

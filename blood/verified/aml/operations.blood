@@ -27,6 +27,7 @@ pub fn abort_projects_assessments_approval(req: AbortProjectsAssessmentsApproval
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.AbortProjectsAssessmentsApproval", method: "Aml/AbortProjectsAssessmentsApproval", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/approvals/{approvalId}/abort")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.approval_id", .Str(req.approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("approvalId", distilled.to_value(req.approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_projects_assessments_approval_match(f) }, { res, mode => distilled.json_body<AbortProjectsAssessmentsApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn acknowledge_project_changes(req: AcknowledgeProjectChangesRequest) -> Ack
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.AcknowledgeProjectChanges", method: "Aml/AcknowledgeProjectChanges", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/acknowledge-changes")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_project_changes_match(f) }, { res, mode => distilled.json_body<AcknowledgeProjectChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn acknowledge_projects_change(req: AcknowledgeProjectsChangeRequest) -> Ack
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.AcknowledgeProjectsChange", method: "Aml/AcknowledgeProjectsChange", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/changes/{changeId}/acknowledge")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.change_id", .Str(req.change_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("changeId", distilled.to_value(req.change_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_projects_change_match(f) }, { res, mode => distilled.json_body<AcknowledgeProjectsChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +109,7 @@ pub fn add_projects_tag(req: AddProjectsTagRequest) -> AddProjectsTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.AddProjectsTag", method: "Aml/AddProjectsTag", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/tags/add")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<AddProjectsTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -128,6 +132,7 @@ pub fn create_datapoint(req: CreateDatapointRequest) -> CreateDatapointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateDatapoint", method: "Aml/CreateDatapoint", system: "verified-api", attributes: [("url.template", .Str("/datapoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<CreateDatapointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -155,6 +160,7 @@ pub fn create_department(req: CreateDepartmentRequest) -> CreateDepartmentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateDepartment", method: "Aml/CreateDepartment", system: "verified-api", attributes: [("url.template", .Str("/departments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_department_match(f) }, { res, mode => distilled.json_body<CreateDepartmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +183,7 @@ pub fn create_form_actor_reminder(req: CreateFormActorReminderRequest) -> Create
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateFormActorReminder", method: "Aml/CreateFormActorReminder", system: "verified-api", attributes: [("url.template", .Str("/forms/{formId}/actors/{actorId}/reminders")), ("verified.form_id", .Str(req.form_id.clone())), ("verified.actor_id", .Str(req.actor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("formId", distilled.to_value(req.form_id)), ("actorId", distilled.to_value(req.actor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<CreateFormActorReminderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -204,6 +211,7 @@ pub fn create_matrix(req: CreateMatrixRequest) -> CreateMatrixResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateMatrix", method: "Aml/CreateMatrix", system: "verified-api", attributes: [("url.template", .Str("/matrices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matrix_match(f) }, { res, mode => distilled.json_body<CreateMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +237,7 @@ pub fn create_matrix_calculate(req: CreateMatrixCalculateRequest) -> CreateMatri
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateMatrixCalculate", method: "Aml/CreateMatrixCalculate", system: "verified-api", attributes: [("url.template", .Str("/matrices/{matrixKey}/calculate")), ("verified.matrix_key", .Str(req.matrix_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("matrixKey", distilled.to_value(req.matrix_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matrix_calculate_match(f) }, { res, mode => distilled.json_body<CreateMatrixCalculateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +266,7 @@ pub fn create_person(req: CreatePersonRequest) -> CreatePersonResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePerson", method: "Aml/CreatePerson", system: "verified-api", attributes: [("url.template", .Str("/persons"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_person_match(f) }, { res, mode => distilled.json_body<CreatePersonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +300,7 @@ pub fn create_person_attachment(req: CreatePersonAttachmentRequest) -> CreatePer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePersonAttachment", method: "Aml/CreatePersonAttachment", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/attachments")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_person_attachment_match(f) }, { res, mode => distilled.json_body<CreatePersonAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +326,7 @@ pub fn create_person_form(req: CreatePersonFormRequest) -> CreatePersonFormRespo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePersonForm", method: "Aml/CreatePersonForm", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/forms")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_person_form_match(f) }, { res, mode => distilled.json_body<CreatePersonFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +357,7 @@ pub fn create_person_note(req: CreatePersonNoteRequest) -> CreatePersonNoteRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePersonNote", method: "Aml/CreatePersonNote", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/notes")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_person_note_match(f) }, { res, mode => distilled.json_body<CreatePersonNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +392,7 @@ pub fn create_person_people_register_norway(req: CreatePersonPeopleRegisterNorwa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePersonPeopleRegisterNorway", method: "Aml/CreatePersonPeopleRegisterNorway", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/people-register-norway")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_person_people_register_norway_match(f) }, { res, mode => distilled.json_body<CreatePersonPeopleRegisterNorwayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +423,7 @@ pub fn create_person_tag(req: CreatePersonTagRequest) -> CreatePersonTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePersonTag", method: "Aml/CreatePersonTag", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/tags")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_person_tag_match(f) }, { res, mode => distilled.json_body<CreatePersonTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +455,7 @@ pub fn create_policy_group(req: CreatePolicyGroupRequest) -> CreatePolicyGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreatePolicyGroup", method: "Aml/CreatePolicyGroup", system: "verified-api", attributes: [("url.template", .Str("/policy/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_group_match(f) }, { res, mode => distilled.json_body<CreatePolicyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +495,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProject", method: "Aml/CreateProject", system: "verified-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +521,7 @@ pub fn create_project_assessment(req: CreateProjectAssessmentRequest) -> CreateP
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessment", method: "Aml/CreateProjectAssessment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +555,7 @@ pub fn create_project_assessment_approval(req: CreateProjectAssessmentApprovalRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessmentApproval", method: "Aml/CreateProjectAssessmentApproval", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/approvals")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_approval_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +591,7 @@ pub fn create_project_assessment_approval_decision(req: CreateProjectAssessmentA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessmentApprovalDecision", method: "Aml/CreateProjectAssessmentApprovalDecision", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/approvals/{approvalId}/decisions")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.approval_id", .Str(req.approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("approvalId", distilled.to_value(req.approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_approval_decision_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentApprovalDecisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +623,7 @@ pub fn create_project_assessment_comment(req: CreateProjectAssessmentCommentRequ
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessmentComment", method: "Aml/CreateProjectAssessmentComment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/comments")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_comment_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +658,7 @@ pub fn create_project_assessment_score(req: CreateProjectAssessmentScoreRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessmentScore", method: "Aml/CreateProjectAssessmentScore", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/score")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_score_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +687,7 @@ pub fn create_project_assessment_upgrade_matrix(req: CreateProjectAssessmentUpgr
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessmentUpgradeMatrix", method: "Aml/CreateProjectAssessmentUpgradeMatrix", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/upgrade-matrix")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_upgrade_matrix_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentUpgradeMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +720,7 @@ pub fn create_project_assessment_value(req: CreateProjectAssessmentValueRequest)
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAssessmentValue", method: "Aml/CreateProjectAssessmentValue", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/values")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_assessment_value_match(f) }, { res, mode => distilled.json_body<CreateProjectAssessmentValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +754,7 @@ pub fn create_project_attachment(req: CreateProjectAttachmentRequest) -> CreateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectAttachment", method: "Aml/CreateProjectAttachment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/attachments")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_attachment_match(f) }, { res, mode => distilled.json_body<CreateProjectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +785,7 @@ pub fn create_project_company(req: CreateProjectCompanyRequest) -> CreateProject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectCompany", method: "Aml/CreateProjectCompany", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/company")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_company_match(f) }, { res, mode => distilled.json_body<CreateProjectCompanyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +822,7 @@ pub fn create_project_form(req: CreateProjectFormRequest) -> CreateProjectFormRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectForm", method: "Aml/CreateProjectForm", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/forms")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_form_match(f) }, { res, mode => distilled.json_body<CreateProjectFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +850,7 @@ pub fn create_project_form_archived(req: CreateProjectFormArchivedRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectFormArchived", method: "Aml/CreateProjectFormArchived", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/forms/{formId}/archived")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<CreateProjectFormArchivedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -847,6 +875,7 @@ pub fn create_project_form_selected(req: CreateProjectFormSelectedRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectFormSelected", method: "Aml/CreateProjectFormSelected", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/forms/{formId}/selected")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<CreateProjectFormSelectedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -881,6 +910,7 @@ pub fn create_project_kar(req: CreateProjectKarRequest) -> CreateProjectKarRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateProjectKar", method: "Aml/CreateProjectKar", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/kar")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_kar_match(f) }, { res, mode => distilled.json_body<CreateProjectKarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +940,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateWebhook", method: "Aml/CreateWebhook", system: "verified-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -937,6 +968,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateWorkflow", method: "Aml/CreateWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_match(f) }, { res, mode => distilled.json_body<CreateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +990,7 @@ pub fn create_workflow_upgrade_project(req: CreateWorkflowUpgradeProjectRequest)
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.CreateWorkflowUpgradeProject", method: "Aml/CreateWorkflowUpgradeProject", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}/upgrade-projects")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<CreateWorkflowUpgradeProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -979,6 +1012,7 @@ pub fn delete_department(req: DeleteDepartmentRequest) -> std.json.Value
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteDepartment", method: "Aml/DeleteDepartment", system: "verified-api", attributes: [("url.template", .Str("/departments/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_department_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1037,7 @@ pub fn delete_form(req: DeleteFormRequest) -> DeleteFormResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteForm", method: "Aml/DeleteForm", system: "verified-api", attributes: [("url.template", .Str("/forms/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_form_match(f) }, { res, mode => distilled.json_body<DeleteFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1061,7 @@ pub fn delete_matrix(req: DeleteMatrixRequest) -> DeleteMatrixResponse
     distilled.push_label(mut target, "matrixKey", req.matrix_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteMatrix", method: "Aml/DeleteMatrix", system: "verified-api", attributes: [("url.template", .Str("/matrices/{matrixKey}")), ("verified.matrix_key", .Str(req.matrix_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("matrixKey", distilled.to_value(req.matrix_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matrix_match(f) }, { res, mode => distilled.json_body<DeleteMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1085,7 @@ pub fn delete_person(req: DeletePersonRequest) -> DeletePersonResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeletePerson", method: "Aml/DeletePerson", system: "verified-api", attributes: [("url.template", .Str("/persons/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_person_match(f) }, { res, mode => distilled.json_body<DeletePersonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1111,7 @@ pub fn delete_person_attachment(req: DeletePersonAttachmentRequest) -> DeletePer
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeletePersonAttachment", method: "Aml/DeletePersonAttachment", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/attachments/{attachmentId}")), ("verified.person_id", .Str(req.person_id.clone())), ("verified.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_person_attachment_match(f) }, { res, mode => distilled.json_body<DeletePersonAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1136,7 @@ pub fn delete_person_idcontrol(req: DeletePersonIdcontrolRequest) -> DeletePerso
     target.push("/idcontrol")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeletePersonIdcontrol", method: "Aml/DeletePersonIdcontrol", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/idcontrol")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_person_idcontrol_match(f) }, { res, mode => distilled.json_body<DeletePersonIdcontrolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1123,6 +1162,7 @@ pub fn delete_person_note(req: DeletePersonNoteRequest) -> DeletePersonNoteRespo
     distilled.push_label(mut target, "noteId", req.note_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeletePersonNote", method: "Aml/DeletePersonNote", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/notes/{noteId}")), ("verified.person_id", .Str(req.person_id.clone())), ("verified.note_id", .Str(req.note_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id)), ("noteId", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_person_note_match(f) }, { res, mode => distilled.json_body<DeletePersonNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1193,7 @@ pub fn delete_person_tags(req: DeletePersonTagsRequest) -> DeletePersonTagsRespo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Verified.DeletePersonTags", method: "Aml/DeletePersonTags", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/tags")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_person_tags_match(f) }, { res, mode => distilled.json_body<DeletePersonTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1176,6 +1217,7 @@ pub fn delete_policy_group(req: DeletePolicyGroupRequest) -> std.json.Value
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeletePolicyGroup", method: "Aml/DeletePolicyGroup", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_group_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1241,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> DeleteProjectResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProject", method: "Aml/DeleteProject", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<DeleteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1269,7 @@ pub fn delete_project_assessment_approval(req: DeleteProjectAssessmentApprovalRe
     distilled.push_label(mut target, "approvalId", req.approval_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProjectAssessmentApproval", method: "Aml/DeleteProjectAssessmentApproval", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/approvals/{approvalId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.approval_id", .Str(req.approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("approvalId", distilled.to_value(req.approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_assessment_approval_match(f) }, { res, mode => distilled.json_body<DeleteProjectAssessmentApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1297,7 @@ pub fn delete_project_assessment_comment(req: DeleteProjectAssessmentCommentRequ
     distilled.push_label(mut target, "commentId", req.comment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProjectAssessmentComment", method: "Aml/DeleteProjectAssessmentComment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/comments/{commentId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_assessment_comment_match(f) }, { res, mode => distilled.json_body<DeleteProjectAssessmentCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1324,7 @@ pub fn delete_project_assessment_score(req: DeleteProjectAssessmentScoreRequest)
     target.push("/score")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProjectAssessmentScore", method: "Aml/DeleteProjectAssessmentScore", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/score")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_assessment_score_match(f) }, { res, mode => distilled.json_body<DeleteProjectAssessmentScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1352,7 @@ pub fn delete_project_assessment_value(req: DeleteProjectAssessmentValueRequest)
     distilled.push_label(mut target, "valueId", req.value_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProjectAssessmentValue", method: "Aml/DeleteProjectAssessmentValue", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/values/{valueId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.value_id", .Str(req.value_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("valueId", distilled.to_value(req.value_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_assessment_value_match(f) }, { res, mode => distilled.json_body<DeleteProjectAssessmentValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1378,7 @@ pub fn delete_project_attachment(req: DeleteProjectAttachmentRequest) -> DeleteP
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProjectAttachment", method: "Aml/DeleteProjectAttachment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/attachments/{attachmentId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_attachment_match(f) }, { res, mode => distilled.json_body<DeleteProjectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1403,7 @@ pub fn delete_project_dependency(req: DeleteProjectDependencyRequest) -> DeleteP
     target.push("/dependency")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteProjectDependency", method: "Aml/DeleteProjectDependency", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/dependency")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_dependency_match(f) }, { res, mode => distilled.json_body<DeleteProjectDependencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1427,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteWebhook", method: "Aml/DeleteWebhook", system: "verified-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1454,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Verified.DeleteWorkflow", method: "Aml/DeleteWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1480,7 @@ pub fn disable_workflow(req: DisableWorkflowRequest) -> DisableWorkflowResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.DisableWorkflow", method: "Aml/DisableWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}/disable")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_workflow_match(f) }, { res, mode => distilled.json_body<DisableWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1506,7 @@ pub fn enable_workflow(req: EnableWorkflowRequest) -> EnableWorkflowResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.EnableWorkflow", method: "Aml/EnableWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}/enable")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_workflow_match(f) }, { res, mode => distilled.json_body<EnableWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1487,6 +1540,7 @@ pub fn export(req: ExportRequest) -> ExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.Export", method: "Aml/Export", system: "verified-api", attributes: [("url.template", .Str("/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_match(f) }, { res, mode => distilled.json_body<ExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1513,6 +1567,7 @@ pub fn get_asset(req: GetAssetRequest) -> GetAssetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/assets/{assetKey}"))]
     distilled.set_fact(mut facts, "verified.asset_key", .Str(req.asset_key.to_str()))
     let op = described(distilled.Operation { name: "Verified.GetAsset", method: "Aml/GetAsset", system: "verified-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("assetKey", distilled.to_value(req.asset_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_match(f) }, { res, mode => distilled.json_body<GetAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1592,7 @@ pub fn get_department(req: GetDepartmentRequest) -> GetDepartmentResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetDepartment", method: "Aml/GetDepartment", system: "verified-api", attributes: [("url.template", .Str("/departments/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_department_match(f) }, { res, mode => distilled.json_body<GetDepartmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1618,7 @@ pub fn get_export(req: GetExportRequest) -> GetExportResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetExport", method: "Aml/GetExport", system: "verified-api", attributes: [("url.template", .Str("/export/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_match(f) }, { res, mode => distilled.json_body<GetExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1592,6 +1649,7 @@ pub fn get_export_url(req: GetExportUrlRequest) -> GetExportUrlResponse
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetExportUrl", method: "Aml/GetExportUrl", system: "verified-api", attributes: [("url.template", .Str("/export/{id}/{fileId}/url")), ("verified.id", .Str(req.id.clone())), ("verified.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_url_match(f) }, { res, mode => distilled.json_body<GetExportUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1672,7 @@ pub fn get_form_actor_formlink(req: GetFormActorFormlinkRequest) -> str
     target.push("/formlink")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Verified.GetFormActorFormlink", method: "Aml/GetFormActorFormlink", system: "verified-api", attributes: [("url.template", .Str("/forms/{formId}/actors/{actorId}/formlink")), ("verified.form_id", .Str(req.form_id.clone())), ("verified.actor_id", .Str(req.actor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("formId", distilled.to_value(req.form_id)), ("actorId", distilled.to_value(req.actor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1631,6 +1690,7 @@ pub fn get_form_file(req: GetFormFileRequest) -> GetFormFileResponse
     distilled.push_label(mut target, "fileId", req.file_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetFormFile", method: "Aml/GetFormFile", system: "verified-api", attributes: [("url.template", .Str("/forms/{formId}/files/{fileId}")), ("verified.form_id", .Str(req.form_id.clone())), ("verified.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("formId", distilled.to_value(req.form_id)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<GetFormFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1647,6 +1707,7 @@ pub fn get_formtemplate_possiblevalues(req: GetFormtemplatePossiblevaluesRequest
     target.push("/possiblevalues")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetFormtemplatePossiblevalues", method: "Aml/GetFormtemplatePossiblevalues", system: "verified-api", attributes: [("url.template", .Str("/formtemplates/{templateId}/possiblevalues")), ("verified.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1662,6 +1723,7 @@ pub fn get_matrix(req: GetMatrixRequest) -> GetMatrixResponse
     distilled.push_label(mut target, "matrixKey", req.matrix_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetMatrix", method: "Aml/GetMatrix", system: "verified-api", attributes: [("url.template", .Str("/matrices/{matrixKey}")), ("verified.matrix_key", .Str(req.matrix_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("matrixKey", distilled.to_value(req.matrix_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<GetMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1682,6 +1744,7 @@ pub fn get_person(req: GetPersonRequest) -> GetPersonResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetPerson", method: "Aml/GetPerson", system: "verified-api", attributes: [("url.template", .Str("/persons/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_match(f) }, { res, mode => distilled.json_body<GetPersonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1771,7 @@ pub fn get_person_attachment_url(req: GetPersonAttachmentUrlRequest) -> GetPerso
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetPersonAttachmentUrl", method: "Aml/GetPersonAttachmentUrl", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/attachments/{attachmentId}/url")), ("verified.person_id", .Str(req.person_id.clone())), ("verified.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_attachment_url_match(f) }, { res, mode => distilled.json_body<GetPersonAttachmentUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1731,6 +1795,7 @@ pub fn get_policy_group(req: GetPolicyGroupRequest) -> GetPolicyGroupResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetPolicyGroup", method: "Aml/GetPolicyGroup", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_group_match(f) }, { res, mode => distilled.json_body<GetPolicyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1754,6 +1819,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetProject", method: "Aml/GetProject", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1845,7 @@ pub fn get_project_assessment(req: GetProjectAssessmentRequest) -> GetProjectAss
     distilled.push_label(mut target, "assessmentId", req.assessment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetProjectAssessment", method: "Aml/GetProjectAssessment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_assessment_match(f) }, { res, mode => distilled.json_body<GetProjectAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1805,6 +1872,7 @@ pub fn get_project_attachment_url(req: GetProjectAttachmentUrlRequest) -> GetPro
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetProjectAttachmentUrl", method: "Aml/GetProjectAttachmentUrl", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/attachments/{attachmentId}/url")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_attachment_url_match(f) }, { res, mode => distilled.json_body<GetProjectAttachmentUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1825,6 +1893,7 @@ pub fn get_project_form(req: GetProjectFormRequest) -> GetProjectFormResponse
     distilled.push_label(mut target, "formId", req.form_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetProjectForm", method: "Aml/GetProjectForm", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/forms/{formId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<GetProjectFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1845,6 +1914,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetUsage", method: "Aml/GetUsage", system: "verified-api", attributes: [("url.template", .Str("/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<GetUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1860,6 +1930,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetWebhook", method: "Aml/GetWebhook", system: "verified-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1883,6 +1954,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetWorkflow", method: "Aml/GetWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1902,6 +1974,7 @@ pub fn get_workflow_projectcount(req: GetWorkflowProjectcountRequest) -> GetWork
     target.push("/projectcount")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.GetWorkflowProjectcount", method: "Aml/GetWorkflowProjectcount", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}/projectcount")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowProjectcountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -1988,6 +2061,7 @@ pub fn list_aggregate_projects(req: ListAggregateProjectsRequest) -> ListAggrega
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListAggregateProjects", method: "Aml/ListAggregateProjects", system: "verified-api", attributes: [("url.template", .Str("/aggregates/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("updatedFrom", distilled.told(req.updated_from)), ("updatedTo", distilled.told(req.updated_to)), ("sort", distilled.told(req.sort)), ("assignee", distilled.told(req.assignee)), ("manager", distilled.told(req.manager)), ("assigneeOrManager", distilled.told(req.assignee_or_manager)), ("identity", distilled.told(req.identity)), ("externalId", distilled.told(req.external_id)), ("workflow", distilled.told(req.workflow)), ("risk", distilled.told(req.risk)), ("type", distilled.told(req.r#type)), ("assessmentStatus", distilled.told(req.assessment_status)), ("tags", distilled.told(req.tags)), ("expires", distilled.told(req.expires)), ("sortBy", distilled.told(req.sort_by)), ("approver", distilled.told(req.approver)), ("approverDecision", distilled.told(req.approver_decision)), ("approvalStatus", distilled.told(req.approval_status)), ("department", distilled.told(req.department))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListAggregateProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2004,6 +2078,7 @@ pub fn list_datapoints(req: ListDatapointsRequest) -> ListDatapointsResponse
     let target: str = "/datapoints"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListDatapoints", method: "Aml/ListDatapoints", system: "verified-api", attributes: [("url.template", .Str("/datapoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListDatapointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2032,6 +2107,7 @@ pub fn list_departments(req: ListDepartmentsRequest) -> Vec<ListDepartmentsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListDepartments", method: "Aml/ListDepartments", system: "verified-api", attributes: [("url.template", .Str("/departments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_departments_match(f) }, { res, mode => distilled.json_body<Vec<ListDepartmentsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2125,7 @@ pub fn list_employees(req: ListEmployeesRequest) -> Vec<ListEmployeesResponseBod
     let target: str = "/employees"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListEmployees", method: "Aml/ListEmployees", system: "verified-api", attributes: [("url.template", .Str("/employees"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<Vec<ListEmployeesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2084,6 +2161,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListEvents", method: "Aml/ListEvents", system: "verified-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.told(req.r#type)), ("resource", distilled.told(req.resource)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2099,6 +2177,7 @@ pub fn list_export_exportable_datapoints(req: ListExportExportableDatapointsRequ
     let target: str = "/export/exportable-datapoints"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListExportExportableDatapoints", method: "Aml/ListExportExportableDatapoints", system: "verified-api", attributes: [("url.template", .Str("/export/exportable-datapoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListExportExportableDatapointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2114,6 +2193,7 @@ pub fn list_export_fields(req: ListExportFieldsRequest) -> ListExportFieldsRespo
     let target: str = "/export/fields"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListExportFields", method: "Aml/ListExportFields", system: "verified-api", attributes: [("url.template", .Str("/export/fields"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListExportFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2146,6 +2226,7 @@ pub fn list_exports(req: ListExportsRequest) -> ListExportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListExports", method: "Aml/ListExports", system: "verified-api", attributes: [("url.template", .Str("/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("createdBy", distilled.told(req.created_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exports_match(f) }, { res, mode => distilled.json_body<ListExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2163,6 +2244,7 @@ pub fn list_formtemplates(req: ListFormtemplatesRequest) -> ListFormtemplatesRes
     let target: str = "/formtemplates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListFormtemplates", method: "Aml/ListFormtemplates", system: "verified-api", attributes: [("url.template", .Str("/formtemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListFormtemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2190,6 +2272,7 @@ pub fn list_lookup_company_search(req: ListLookupCompanySearchRequest) -> ListLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListLookupCompanySearch", method: "Aml/ListLookupCompanySearch", system: "verified-api", attributes: [("url.template", .Str("/lookup/company-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country", distilled.to_value(req.country)), ("name", distilled.to_value(req.name)), ("orgNumber", distilled.to_value(req.org_number)), ("limit", distilled.to_value(req.limit)), ("from", distilled.told(req.r#from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lookup_company_search_match(f) }, { res, mode => distilled.json_body<ListLookupCompanySearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2291,7 @@ pub fn list_matrices(req: ListMatricesRequest) -> ListMatricesResponse
     let target: str = "/matrices"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListMatrices", method: "Aml/ListMatrices", system: "verified-api", attributes: [("url.template", .Str("/matrices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListMatricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2245,6 +2329,7 @@ pub fn list_person_events(req: ListPersonEventsRequest) -> ListPersonEventsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPersonEvents", method: "Aml/ListPersonEvents", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/events")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id)), ("type", distilled.told(req.r#type)), ("resource", distilled.told(req.resource)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListPersonEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2266,6 +2351,7 @@ pub fn list_person_hits(req: ListPersonHitsRequest) -> ListPersonHitsResponse
     target.push("/hits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPersonHits", method: "Aml/ListPersonHits", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/hits")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_person_hits_match(f) }, { res, mode => distilled.json_body<ListPersonHitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2291,6 +2377,7 @@ pub fn list_person_merge_candidates(req: ListPersonMergeCandidatesRequest) -> Li
     target.push("/merge-candidates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPersonMergeCandidates", method: "Aml/ListPersonMergeCandidates", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/merge-candidates")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_person_merge_candidates_match(f) }, { res, mode => distilled.json_body<ListPersonMergeCandidatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2316,6 +2403,7 @@ pub fn list_person_projects(req: ListPersonProjectsRequest) -> Vec<ListPersonPro
     target.push("/projects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPersonProjects", method: "Aml/ListPersonProjects", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/projects")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_person_projects_match(f) }, { res, mode => distilled.json_body<Vec<ListPersonProjectsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2351,6 +2439,7 @@ pub fn list_persons(req: ListPersonsRequest) -> ListPersonsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPersons", method: "Aml/ListPersons", system: "verified-api", attributes: [("url.template", .Str("/persons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("nationalIdentificationNumber", distilled.told(req.national_identification_number)), ("monitor", distilled.told(req.monitor)), ("hitType", distilled.told(req.hit_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListPersonsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2365,6 +2454,7 @@ pub fn list_policy(req: ListPolicyRequest) -> Vec<ListPolicyResponseBodyItem>
     let target: str = "/policy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPolicy", method: "Aml/ListPolicy", system: "verified-api", attributes: [("url.template", .Str("/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<Vec<ListPolicyResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2382,6 +2472,7 @@ pub fn list_policy_groups(req: ListPolicyGroupsRequest) -> ListPolicyGroupsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListPolicyGroups", method: "Aml/ListPolicyGroups", system: "verified-api", attributes: [("url.template", .Str("/policy/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("members", distilled.told(req.members))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListPolicyGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2405,6 +2496,7 @@ pub fn list_project_assessment_attachments(req: ListProjectAssessmentAttachments
     target.push("/attachments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectAssessmentAttachments", method: "Aml/ListProjectAssessmentAttachments", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/attachments")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_assessment_attachments_match(f) }, { res, mode => distilled.json_body<ListProjectAssessmentAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2431,6 +2523,7 @@ pub fn list_project_assessment_report(req: ListProjectAssessmentReportRequest) -
     target.push("/report")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectAssessmentReport", method: "Aml/ListProjectAssessmentReport", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/report")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_assessment_report_match(f) }, { res, mode => distilled.json_body<ListProjectAssessmentReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2455,6 +2548,7 @@ pub fn list_project_assessments(req: ListProjectAssessmentsRequest) -> Vec<ListP
     target.push("/assessments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectAssessments", method: "Aml/ListProjectAssessments", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_assessments_match(f) }, { res, mode => distilled.json_body<Vec<ListProjectAssessmentsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2481,6 +2575,7 @@ pub fn list_project_assessment_urls(req: ListProjectAssessmentUrlsRequest) -> Li
     target.push("/urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectAssessmentUrls", method: "Aml/ListProjectAssessmentUrls", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/urls")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_assessment_urls_match(f) }, { res, mode => distilled.json_body<ListProjectAssessmentUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2524,6 +2619,7 @@ pub fn list_project_changes(req: ListProjectChangesRequest) -> ListProjectChange
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectChanges", method: "Aml/ListProjectChanges", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/changes")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("type", distilled.told(req.r#type)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_changes_match(f) }, { res, mode => distilled.json_body<ListProjectChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2565,6 +2661,7 @@ pub fn list_project_events(req: ListProjectEventsRequest) -> ListProjectEventsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectEvents", method: "Aml/ListProjectEvents", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/events")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("type", distilled.told(req.r#type)), ("resource", distilled.told(req.resource)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListProjectEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2581,6 +2678,7 @@ pub fn list_project_forms(req: ListProjectFormsRequest) -> ListProjectFormsRespo
     target.push("/forms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectForms", method: "Aml/ListProjectForms", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/forms")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListProjectFormsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2602,6 +2700,7 @@ pub fn list_project_hits(req: ListProjectHitsRequest) -> ListProjectHitsResponse
     target.push("/hits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectHits", method: "Aml/ListProjectHits", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/hits")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_hits_match(f) }, { res, mode => distilled.json_body<ListProjectHitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2626,6 +2725,7 @@ pub fn list_project_persons(req: ListProjectPersonsRequest) -> Vec<ListProjectPe
     target.push("/persons")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectPersons", method: "Aml/ListProjectPersons", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/persons")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_persons_match(f) }, { res, mode => distilled.json_body<Vec<ListProjectPersonsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2653,6 +2753,7 @@ pub fn list_project_process(req: ListProjectProcessRequest) -> ListProjectProces
     target.push("/process")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjectProcess", method: "Aml/ListProjectProcess", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/process")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_process_match(f) }, { res, mode => distilled.json_body<ListProjectProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2742,6 +2843,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListProjects", method: "Aml/ListProjects", system: "verified-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("updatedFrom", distilled.told(req.updated_from)), ("updatedTo", distilled.told(req.updated_to)), ("sort", distilled.told(req.sort)), ("assignee", distilled.told(req.assignee)), ("manager", distilled.told(req.manager)), ("assigneeOrManager", distilled.told(req.assignee_or_manager)), ("identity", distilled.told(req.identity)), ("externalId", distilled.told(req.external_id)), ("workflow", distilled.told(req.workflow)), ("risk", distilled.told(req.risk)), ("type", distilled.told(req.r#type)), ("assessmentStatus", distilled.told(req.assessment_status)), ("tags", distilled.told(req.tags)), ("expires", distilled.told(req.expires)), ("sortBy", distilled.told(req.sort_by)), ("approver", distilled.told(req.approver)), ("approverDecision", distilled.told(req.approver_decision)), ("approvalStatus", distilled.told(req.approval_status)), ("department", distilled.told(req.department))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2771,6 +2873,7 @@ pub fn list_roles(req: ListRolesRequest) -> ListRolesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListRoles", method: "Aml/ListRoles", system: "verified-api", attributes: [("url.template", .Str("/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.told(req.person_id)), ("projectId", distilled.told(req.project_id)), ("from", distilled.told(req.r#from)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2790,6 +2893,7 @@ pub fn list_settings(req: ListSettingsRequest) -> ListSettingsResponse
     let target: str = "/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListSettings", method: "Aml/ListSettings", system: "verified-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settings_match(f) }, { res, mode => distilled.json_body<ListSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2813,6 +2917,7 @@ pub fn list_statistics_pending_approvals(req: ListStatisticsPendingApprovalsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListStatisticsPendingApprovals", method: "Aml/ListStatisticsPendingApprovals", system: "verified-api", attributes: [("url.template", .Str("/statistics/pending-approvals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListStatisticsPendingApprovalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2832,6 +2937,7 @@ pub fn list_statistics_riskdistribution(req: ListStatisticsRiskdistributionReque
     let target: str = "/statistics/riskdistribution"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListStatisticsRiskdistribution", method: "Aml/ListStatisticsRiskdistribution", system: "verified-api", attributes: [("url.template", .Str("/statistics/riskdistribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_statistics_riskdistribution_match(f) }, { res, mode => distilled.json_body<Vec<ListStatisticsRiskdistributionResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2849,6 +2955,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> Vec<ListWebhooksResponseBodyIt
     let target: str = "/webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListWebhooks", method: "Aml/ListWebhooks", system: "verified-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<Vec<ListWebhooksResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2863,6 +2970,7 @@ pub fn list_workflow_actions(req: ListWorkflowActionsRequest) -> Vec<ListWorkflo
     let target: str = "/workflow-actions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListWorkflowActions", method: "Aml/ListWorkflowActions", system: "verified-api", attributes: [("url.template", .Str("/workflow-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<Vec<ListWorkflowActionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2886,6 +2994,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Verified.ListWorkflows", method: "Aml/ListWorkflows", system: "verified-api", attributes: [("url.template", .Str("/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit)), ("excludeDrafts", distilled.told(req.exclude_drafts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2915,6 +3024,7 @@ pub fn lock_projects_assessment(req: LockProjectsAssessmentRequest) -> LockProje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.LockProjectsAssessment", method: "Aml/LockProjectsAssessment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/lock")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lock_projects_assessment_match(f) }, { res, mode => distilled.json_body<LockProjectsAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2947,6 +3057,7 @@ pub fn merge_person(req: MergePersonRequest) -> MergePersonResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.MergePerson", method: "Aml/MergePerson", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/merge")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_person_match(f) }, { res, mode => distilled.json_body<MergePersonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2968,6 +3079,7 @@ pub fn ping_webhook(req: PingWebhookRequest) -> PingWebhookResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PingWebhook", method: "Aml/PingWebhook", system: "verified-api", attributes: [("url.template", .Str("/webhooks/{id}/ping")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<PingWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -2991,6 +3103,7 @@ pub fn promote_workflow(req: PromoteWorkflowRequest) -> PromoteWorkflowResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PromoteWorkflow", method: "Aml/PromoteWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}/promote")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_workflow_match(f) }, { res, mode => distilled.json_body<PromoteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3023,6 +3136,7 @@ pub fn put_department(req: PutDepartmentRequest) -> PutDepartmentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutDepartment", method: "Aml/PutDepartment", system: "verified-api", attributes: [("url.template", .Str("/departments/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_department_match(f) }, { res, mode => distilled.json_body<PutDepartmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3055,6 +3169,7 @@ pub fn put_department_member_add(req: PutDepartmentMemberAddRequest) -> PutDepar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutDepartmentMemberAdd", method: "Aml/PutDepartmentMemberAdd", system: "verified-api", attributes: [("url.template", .Str("/departments/{id}/members/add")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_department_member_add_match(f) }, { res, mode => distilled.json_body<PutDepartmentMemberAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3087,6 +3202,7 @@ pub fn put_department_member_remove(req: PutDepartmentMemberRemoveRequest) -> Pu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutDepartmentMemberRemove", method: "Aml/PutDepartmentMemberRemove", system: "verified-api", attributes: [("url.template", .Str("/departments/{id}/members/remove")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_department_member_remove_match(f) }, { res, mode => distilled.json_body<PutDepartmentMemberRemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3112,6 +3228,7 @@ pub fn put_form_editor(req: PutFormEditorRequest) -> std.json.Value
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutFormEditor", method: "Aml/PutFormEditor", system: "verified-api", attributes: [("url.template", .Str("/forms/{formId}/editor")), ("verified.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_form_editor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3146,6 +3263,7 @@ pub fn put_matrix(req: PutMatrixRequest) -> PutMatrixResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutMatrix", method: "Aml/PutMatrix", system: "verified-api", attributes: [("url.template", .Str("/matrices/{matrixKey}")), ("verified.matrix_key", .Str(req.matrix_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("matrixKey", distilled.to_value(req.matrix_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_matrix_match(f) }, { res, mode => distilled.json_body<PutMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3172,6 +3290,7 @@ pub fn put_matrix_promote(req: PutMatrixPromoteRequest) -> PutMatrixPromoteRespo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutMatrixPromote", method: "Aml/PutMatrixPromote", system: "verified-api", attributes: [("url.template", .Str("/matrices/{matrixKey}/promote")), ("verified.matrix_key", .Str(req.matrix_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("matrixKey", distilled.to_value(req.matrix_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_matrix_promote_match(f) }, { res, mode => distilled.json_body<PutMatrixPromoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3206,6 +3325,7 @@ pub fn put_person_attachment(req: PutPersonAttachmentRequest) -> PutPersonAttach
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonAttachment", method: "Aml/PutPersonAttachment", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/attachments/{attachmentId}")), ("verified.person_id", .Str(req.person_id.clone())), ("verified.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_attachment_match(f) }, { res, mode => distilled.json_body<PutPersonAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3237,6 +3357,7 @@ pub fn put_person_data(req: PutPersonDataRequest) -> PutPersonDataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonData", method: "Aml/PutPersonData", system: "verified-api", attributes: [("url.template", .Str("/persons/{id}/data")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_data_match(f) }, { res, mode => distilled.json_body<PutPersonDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3269,6 +3390,7 @@ pub fn put_person_data_select_active_source(req: PutPersonDataSelectActiveSource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonDataSelectActiveSource", method: "Aml/PutPersonDataSelectActiveSource", system: "verified-api", attributes: [("url.template", .Str("/persons/{id}/data/select-active-source")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_data_select_active_source_match(f) }, { res, mode => distilled.json_body<PutPersonDataSelectActiveSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3309,6 +3431,7 @@ pub fn put_person_idcontrol(req: PutPersonIdcontrolRequest) -> PutPersonIdcontro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonIdcontrol", method: "Aml/PutPersonIdcontrol", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/idcontrol")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_idcontrol_match(f) }, { res, mode => distilled.json_body<PutPersonIdcontrolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3339,6 +3462,7 @@ pub fn put_person_mark_false_positives(req: PutPersonMarkFalsePositivesRequest) 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonMarkFalsePositives", method: "Aml/PutPersonMarkFalsePositives", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/mark-false-positives")), ("verified.person_id", .Str(req.person_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_mark_false_positives_match(f) }, { res, mode => distilled.json_body<PutPersonMarkFalsePositivesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3372,6 +3496,7 @@ pub fn put_person_monitor(req: PutPersonMonitorRequest) -> PutPersonMonitorRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonMonitor", method: "Aml/PutPersonMonitor", system: "verified-api", attributes: [("url.template", .Str("/persons/{id}/monitor")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_monitor_match(f) }, { res, mode => distilled.json_body<PutPersonMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3405,6 +3530,7 @@ pub fn put_person_note(req: PutPersonNoteRequest) -> PutPersonNoteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPersonNote", method: "Aml/PutPersonNote", system: "verified-api", attributes: [("url.template", .Str("/persons/{personId}/notes/{noteId}")), ("verified.person_id", .Str(req.person_id.clone())), ("verified.note_id", .Str(req.note_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("personId", distilled.to_value(req.person_id)), ("noteId", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_person_note_match(f) }, { res, mode => distilled.json_body<PutPersonNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3436,6 +3562,7 @@ pub fn put_policy_group(req: PutPolicyGroupRequest) -> PutPolicyGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPolicyGroup", method: "Aml/PutPolicyGroup", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_group_match(f) }, { res, mode => distilled.json_body<PutPolicyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3467,6 +3594,7 @@ pub fn put_policy_group_member_add(req: PutPolicyGroupMemberAddRequest) -> PutPo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPolicyGroupMemberAdd", method: "Aml/PutPolicyGroupMemberAdd", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}/members/add")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_group_member_add_match(f) }, { res, mode => distilled.json_body<PutPolicyGroupMemberAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3498,6 +3626,7 @@ pub fn put_policy_group_member_remove(req: PutPolicyGroupMemberRemoveRequest) ->
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPolicyGroupMemberRemove", method: "Aml/PutPolicyGroupMemberRemove", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}/members/remove")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_group_member_remove_match(f) }, { res, mode => distilled.json_body<PutPolicyGroupMemberRemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3529,6 +3658,7 @@ pub fn put_policy_group_policy_add(req: PutPolicyGroupPolicyAddRequest) -> PutPo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPolicyGroupPolicyAdd", method: "Aml/PutPolicyGroupPolicyAdd", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}/policies/add")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_group_policy_add_match(f) }, { res, mode => distilled.json_body<PutPolicyGroupPolicyAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3560,6 +3690,7 @@ pub fn put_policy_group_policy_remove(req: PutPolicyGroupPolicyRemoveRequest) ->
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutPolicyGroupPolicyRemove", method: "Aml/PutPolicyGroupPolicyRemove", system: "verified-api", attributes: [("url.template", .Str("/policy/groups/{id}/policies/remove")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_group_policy_remove_match(f) }, { res, mode => distilled.json_body<PutPolicyGroupPolicyRemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3591,6 +3722,7 @@ pub fn put_project_acl_add(req: PutProjectAclAddRequest) -> PutProjectAclAddResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectAclAdd", method: "Aml/PutProjectAclAdd", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/acl/add")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_acl_add_match(f) }, { res, mode => distilled.json_body<PutProjectAclAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3753,7 @@ pub fn put_project_acl_remove(req: PutProjectAclRemoveRequest) -> PutProjectAclR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectAclRemove", method: "Aml/PutProjectAclRemove", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/acl/remove")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_acl_remove_match(f) }, { res, mode => distilled.json_body<PutProjectAclRemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3655,6 +3788,7 @@ pub fn put_project_assessment_comment(req: PutProjectAssessmentCommentRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectAssessmentComment", method: "Aml/PutProjectAssessmentComment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/comments/{commentId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_assessment_comment_match(f) }, { res, mode => distilled.json_body<PutProjectAssessmentCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3688,6 +3822,7 @@ pub fn put_project_assessment_notapplicableindicators(req: PutProjectAssessmentN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectAssessmentNotapplicableindicators", method: "Aml/PutProjectAssessmentNotapplicableindicators", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/notapplicableindicators")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_assessment_notapplicableindicators_match(f) }, { res, mode => distilled.json_body<PutProjectAssessmentNotapplicableindicatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3722,6 +3857,7 @@ pub fn put_project_assessment_value(req: PutProjectAssessmentValueRequest) -> Pu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectAssessmentValue", method: "Aml/PutProjectAssessmentValue", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/values/{valueId}")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone())), ("verified.value_id", .Str(req.value_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("valueId", distilled.to_value(req.value_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_assessment_value_match(f) }, { res, mode => distilled.json_body<PutProjectAssessmentValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3758,6 +3894,7 @@ pub fn put_project_data(req: PutProjectDataRequest) -> PutProjectDataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectData", method: "Aml/PutProjectData", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/data")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_data_match(f) }, { res, mode => distilled.json_body<PutProjectDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3795,6 +3932,7 @@ pub fn put_project_data_select_active_source(req: PutProjectDataSelectActiveSour
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectDataSelectActiveSource", method: "Aml/PutProjectDataSelectActiveSource", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/data/select-active-source")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_data_select_active_source_match(f) }, { res, mode => distilled.json_body<PutProjectDataSelectActiveSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3826,6 +3964,7 @@ pub fn put_project_dependency(req: PutProjectDependencyRequest) -> PutProjectDep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectDependency", method: "Aml/PutProjectDependency", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/dependency")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_dependency_match(f) }, { res, mode => distilled.json_body<PutProjectDependencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3856,6 +3995,7 @@ pub fn put_project_mark_false_positives(req: PutProjectMarkFalsePositivesRequest
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectMarkFalsePositives", method: "Aml/PutProjectMarkFalsePositives", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/mark-false-positives")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_mark_false_positives_match(f) }, { res, mode => distilled.json_body<PutProjectMarkFalsePositivesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3888,6 +4028,7 @@ pub fn put_project_monitor(req: PutProjectMonitorRequest) -> PutProjectMonitorRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutProjectMonitor", method: "Aml/PutProjectMonitor", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/monitor")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_monitor_match(f) }, { res, mode => distilled.json_body<PutProjectMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3919,6 +4060,7 @@ pub fn put_role_add(req: PutRoleAddRequest) -> PutRoleAddResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutRoleAdd", method: "Aml/PutRoleAdd", system: "verified-api", attributes: [("url.template", .Str("/roles/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<PutRoleAddResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -3941,6 +4083,7 @@ pub fn put_role_key_role(req: PutRoleKeyRoleRequest) -> PutRoleKeyRoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutRoleKeyRole", method: "Aml/PutRoleKeyRole", system: "verified-api", attributes: [("url.template", .Str("/roles/key-role"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<PutRoleKeyRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -3968,6 +4111,7 @@ pub fn put_role_remove(req: PutRoleRemoveRequest) -> PutRoleRemoveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutRoleRemove", method: "Aml/PutRoleRemove", system: "verified-api", attributes: [("url.template", .Str("/roles/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<PutRoleRemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -4000,6 +4144,7 @@ pub fn put_settings(req: PutSettingsRequest) -> PutSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutSettings", method: "Aml/PutSettings", system: "verified-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_settings_match(f) }, { res, mode => distilled.json_body<PutSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4027,6 +4172,7 @@ pub fn put_webhook(req: PutWebhookRequest) -> PutWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutWebhook", method: "Aml/PutWebhook", system: "verified-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<PutWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -4054,6 +4200,7 @@ pub fn put_workflow(req: PutWorkflowRequest) -> PutWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Verified.PutWorkflow", method: "Aml/PutWorkflow", system: "verified-api", attributes: [("url.template", .Str("/workflows/{key}")), ("verified.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_workflow_match(f) }, { res, mode => distilled.json_body<PutWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4080,6 +4227,7 @@ pub fn refresh_project(req: RefreshProjectRequest) -> RefreshProjectResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.RefreshProject", method: "Aml/RefreshProject", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/refresh")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_project_match(f) }, { res, mode => distilled.json_body<RefreshProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4107,6 +4255,7 @@ pub fn refresh_projects_form(req: RefreshProjectsFormRequest) -> RefreshProjects
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.RefreshProjectsForm", method: "Aml/RefreshProjectsForm", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/forms/{formId}/refresh")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.form_id", .Str(req.form_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("formId", distilled.to_value(req.form_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<RefreshProjectsFormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -4129,6 +4278,7 @@ pub fn remove_projects_tag(req: RemoveProjectsTagRequest) -> RemoveProjectsTagRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.RemoveProjectsTag", method: "Aml/RemoveProjectsTag", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/tags/remove")), ("verified.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<RemoveProjectsTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)
@@ -4158,6 +4308,7 @@ pub fn seal_projects_assessment(req: SealProjectsAssessmentRequest) -> SealProje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.SealProjectsAssessment", method: "Aml/SealProjectsAssessment", system: "verified-api", attributes: [("url.template", .Str("/projects/{projectId}/assessments/{assessmentId}/seal")), ("verified.project_id", .Str(req.project_id.clone())), ("verified.assessment_id", .Str(req.assessment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => seal_projects_assessment_match(f) }, { res, mode => distilled.json_body<SealProjectsAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4189,6 +4340,7 @@ pub fn update_person_data(req: UpdatePersonDataRequest) -> UpdatePersonDataRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Verified.UpdatePersonData", method: "Aml/UpdatePersonData", system: "verified-api", attributes: [("url.template", .Str("/persons/{id}/data")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_person_data_match(f) }, { res, mode => distilled.json_body<UpdatePersonDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4228,6 +4380,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Verified.UpdateProject", method: "Aml/UpdateProject", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4265,6 +4418,7 @@ pub fn update_project_data(req: UpdateProjectDataRequest) -> UpdateProjectDataRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Verified.UpdateProjectData", method: "Aml/UpdateProjectData", system: "verified-api", attributes: [("url.template", .Str("/projects/{id}/data")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_data_match(f) }, { res, mode => distilled.json_body<UpdateProjectDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4292,6 +4446,7 @@ pub fn verify_webhook(req: VerifyWebhookRequest) -> VerifyWebhookResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verified.VerifyWebhook", method: "Aml/VerifyWebhook", system: "verified-api", attributes: [("url.template", .Str("/webhooks/{id}/verify")), ("verified.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified.api_match(f) }, { res, mode => distilled.json_body<VerifyWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified.api_error(found.id, failure)

@@ -29,6 +29,7 @@ pub fn get_account_history(req: GetAccountHistoryRequest) -> GetAccountHistoryRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetAccountHistory", method: "OzoneHosting/GetAccountHistory", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.hosting.getAccountHistory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("did", distilled.to_value(req.did)), ("events", distilled.told(req.events)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetAccountHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

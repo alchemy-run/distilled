@@ -38,6 +38,7 @@ pub fn detect_detections(req: DetectDetectionsRequest) -> DetectionsListResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.DetectDetections", method: "translate/DetectDetections", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v2/detect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pp", distilled.told(req.pp)), ("fields", distilled.told(req.fields)), ("bearer_token", distilled.told_secret(req.bearer_token is .Some(_)))], ["bearer_token"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_detections_match(f) }, { res, mode => distilled.json_body<DetectionsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn list_detections(req: ListDetectionsRequest) -> DetectionsListResponse
     for item in req.q { distilled.push_query(mut target, "q", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.ListDetections", method: "translate/ListDetections", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v2/detect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pp", distilled.told(req.pp)), ("fields", distilled.told(req.fields)), ("bearer_token", distilled.told_secret(req.bearer_token is .Some(_))), ("q", distilled.to_value(req.q))], ["bearer_token"], [], []) }
     match move distilled.execute(op, to, call, { f => list_detections_match(f) }, { res, mode => distilled.json_body<DetectionsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn list_languages(req: ListLanguagesRequest) -> LanguagesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.ListLanguages", method: "translate/ListLanguages", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v2/languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pp", distilled.told(req.pp)), ("fields", distilled.told(req.fields)), ("bearer_token", distilled.told_secret(req.bearer_token is .Some(_))), ("target", distilled.told(req.target)), ("model", distilled.told(req.model))], ["bearer_token"], [], []) }
     match move distilled.execute(op, to, call, { f => list_languages_match(f) }, { res, mode => distilled.json_body<LanguagesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn list_translations(req: ListTranslationsRequest) -> TranslationsListRespon
     distilled.push_query(mut target, "target", req.target)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Translate.ListTranslations", method: "translate/ListTranslations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pp", distilled.told(req.pp)), ("fields", distilled.told(req.fields)), ("bearer_token", distilled.told_secret(req.bearer_token is .Some(_))), ("format", distilled.told(req.format)), ("source", distilled.told(req.source)), ("model", distilled.told(req.model)), ("q", distilled.to_value(req.q)), ("cid", distilled.told(req.cid)), ("target", distilled.to_value(req.target))], ["bearer_token"], [], []) }
     match move distilled.execute(op, to, call, { f => list_translations_match(f) }, { res, mode => distilled.json_body<TranslationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn translate_translations(req: TranslateTranslationsRequest) -> Translations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Translate.TranslateTranslations", method: "translate/TranslateTranslations", system: "gcp-api", attributes: [("gcp.client.service", .Str("translation")), ("url.template", .Str("v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pp", distilled.told(req.pp)), ("fields", distilled.told(req.fields)), ("bearer_token", distilled.told_secret(req.bearer_token is .Some(_)))], ["bearer_token"], [], []) }
     match move distilled.execute(op, to, call, { f => translate_translations_match(f) }, { res, mode => distilled.json_body<TranslationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -26,6 +26,7 @@ pub fn delete_cloud_server(req: DeleteCloudServerRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteCloudServer", method: "CloudServer/DeleteCloudServer", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn disable_cloud_server_firewall(req: DisableCloudServerFirewallRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DisableCloudServerFirewall", method: "CloudServer/DisableCloudServerFirewall", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.disableFirewall"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_cloud_server_firewall_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn get_cloud_server(req: GetCloudServerRequest) -> std.json.Value
     distilled.push_query(mut target, "cloudServerId", req.cloud_server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServer", method: "CloudServer/GetCloudServer", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudServerId", distilled.to_value(req.cloud_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +108,7 @@ pub fn get_cloud_server_credit_balance(req: GetCloudServerCreditBalanceRequest) 
     let target: str = "/cloudServer.creditBalance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServerCreditBalance", method: "CloudServer/GetCloudServerCreditBalance", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.creditBalance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_credit_balance_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +134,7 @@ pub fn get_cloud_server_data_centers(req: GetCloudServerDataCentersRequest) -> s
     let target: str = "/cloudServer.getDataCenters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServerDataCenters", method: "CloudServer/GetCloudServerDataCenters", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.getDataCenters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_data_centers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +161,7 @@ pub fn get_cloud_server_firewall(req: GetCloudServerFirewallRequest) -> std.json
     distilled.push_query(mut target, "cloudServerId", req.cloud_server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServerFirewall", method: "CloudServer/GetCloudServerFirewall", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.firewall"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudServerId", distilled.to_value(req.cloud_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_firewall_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +187,7 @@ pub fn get_cloud_server_plans(req: GetCloudServerPlansRequest) -> std.json.Value
     let target: str = "/cloudServer.getPlans"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServerPlans", method: "CloudServer/GetCloudServerPlans", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.getPlans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_plans_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +215,7 @@ pub fn get_cloud_server_power_action_status(req: GetCloudServerPowerActionStatus
     distilled.push_query(mut target, "actionId", "${req.action_id}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServerPowerActionStatus", method: "CloudServer/GetCloudServerPowerActionStatus", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.powerActionStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudServerId", distilled.to_value(req.cloud_server_id)), ("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_power_action_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +242,7 @@ pub fn get_cloud_server_vm_info(req: GetCloudServerVmInfoRequest) -> std.json.Va
     distilled.push_query(mut target, "cloudServerId", req.cloud_server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCloudServerVmInfo", method: "CloudServer/GetCloudServerVmInfo", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.vmInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudServerId", distilled.to_value(req.cloud_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_server_vm_info_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +268,7 @@ pub fn list_cloud_servers(req: ListCloudServersRequest) -> std.json.Value
     let target: str = "/cloudServer.list"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListCloudServers", method: "CloudServer/ListCloudServers", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_servers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +300,7 @@ pub fn power_cloud_server_action(req: PowerCloudServerActionRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.PowerCloudServerAction", method: "CloudServer/PowerCloudServerAction", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.powerAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => power_cloud_server_action_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +332,7 @@ pub fn purchase_cloud_server(req: PurchaseCloudServerRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.PurchaseCloudServer", method: "CloudServer/PurchaseCloudServer", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.purchase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_cloud_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +362,7 @@ pub fn reconnect_cloud_server(req: ReconnectCloudServerRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReconnectCloudServer", method: "CloudServer/ReconnectCloudServer", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.reconnect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reconnect_cloud_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +393,7 @@ pub fn update_cloud_server_firewall(req: UpdateCloudServerFirewallRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateCloudServerFirewall", method: "CloudServer/UpdateCloudServerFirewall", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.updateFirewall"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_server_firewall_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +425,7 @@ pub fn upgrade_cloud_server(req: UpgradeCloudServerRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpgradeCloudServer", method: "CloudServer/UpgradeCloudServer", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.upgrade"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_cloud_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +451,7 @@ pub fn upgrade_cloud_server_options(req: UpgradeCloudServerOptionsRequest) -> st
     distilled.push_query(mut target, "cloudServerId", req.cloud_server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.UpgradeCloudServerOptions", method: "CloudServer/UpgradeCloudServerOptions", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.upgradeOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudServerId", distilled.to_value(req.cloud_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_cloud_server_options_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +479,7 @@ pub fn upgrade_cloud_server_preview(req: UpgradeCloudServerPreviewRequest) -> st
     distilled.push_query(mut target, "plan", req.plan)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.UpgradeCloudServerPreview", method: "CloudServer/UpgradeCloudServerPreview", system: "dokploy-api", attributes: [("url.template", .Str("/cloudServer.upgradePreview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudServerId", distilled.to_value(req.cloud_server_id)), ("plan", distilled.to_value(req.plan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_cloud_server_preview_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn clear_calendars(req: ClearCalendarsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Calendar.ClearCalendars", method: "calendar/ClearCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/clear")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_calendars_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_acl(req: DeleteAclRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Calendar.DeleteAcl", method: "calendar/DeleteAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl/{ruleId}")), ("gcp.rule_id", .Str(req.rule_id.clone())), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ruleId", distilled.to_value(req.rule_id)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acl_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn delete_calendar_list(req: DeleteCalendarListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Calendar.DeleteCalendarList", method: "calendar/DeleteCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_calendar_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn delete_calendars(req: DeleteCalendarsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Calendar.DeleteCalendars", method: "calendar/DeleteCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_calendars_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn delete_events(req: DeleteEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Calendar.DeleteEvents", method: "calendar/DeleteEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/{eventId}")), ("gcp.event_id", .Str(req.event_id.clone())), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendNotifications", distilled.told(req.send_notifications)), ("eventId", distilled.to_value(req.event_id)), ("sendUpdates", distilled.told(req.send_updates)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +204,7 @@ pub fn get_acl(req: GetAclRequest) -> AclRule
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.GetAcl", method: "calendar/GetAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl/{ruleId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone())), ("gcp.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_acl_match(f) }, { res, mode => distilled.json_body<AclRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +233,7 @@ pub fn get_calendar_list(req: GetCalendarListRequest) -> CalendarListEntry
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.GetCalendarList", method: "calendar/GetCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calendar_list_match(f) }, { res, mode => distilled.json_body<CalendarListEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +262,7 @@ pub fn get_calendars(req: GetCalendarsRequest) -> Calendar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.GetCalendars", method: "calendar/GetCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calendars_match(f) }, { res, mode => distilled.json_body<Calendar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +290,7 @@ pub fn get_colors(req: GetColorsRequest) -> Colors
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.GetColors", method: "calendar/GetColors", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("colors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_colors_match(f) }, { res, mode => distilled.json_body<Colors>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +331,7 @@ pub fn get_events(req: GetEventsRequest) -> Event
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.GetEvents", method: "calendar/GetEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/{eventId}")), ("gcp.event_id", .Str(req.event_id.clone())), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("eventId", distilled.to_value(req.event_id)), ("alwaysIncludeEmail", distilled.told(req.always_include_email)), ("timeZone", distilled.told(req.time_zone)), ("calendarId", distilled.to_value(req.calendar_id)), ("maxAttendees", distilled.told(req.max_attendees))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +360,7 @@ pub fn get_settings(req: GetSettingsRequest) -> Setting
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.GetSettings", method: "calendar/GetSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/settings/{setting}")), ("gcp.setting", .Str(req.setting.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("setting", distilled.to_value(req.setting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<Setting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +453,7 @@ pub fn import_events(req: ImportEventsRequest) -> Event
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.ImportEvents", method: "calendar/ImportEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/import")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id)), ("conferenceDataVersion", distilled.told(req.conference_data_version)), ("supportsAttachments", distilled.told(req.supports_attachments)), ("eventLabelVersion", distilled.told(req.event_label_version))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => import_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +500,7 @@ pub fn insert_acl(req: InsertAclRequest) -> AclRule
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.InsertAcl", method: "calendar/InsertAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendNotifications", distilled.told(req.send_notifications)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_acl_match(f) }, { res, mode => distilled.json_body<AclRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +561,7 @@ pub fn insert_calendar_list(req: InsertCalendarListRequest) -> CalendarListEntry
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.InsertCalendarList", method: "calendar/InsertCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("colorRgbFormat", distilled.told(req.color_rgb_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_calendar_list_match(f) }, { res, mode => distilled.json_body<CalendarListEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +615,7 @@ pub fn insert_calendars(req: InsertCalendarsRequest) -> Calendar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.InsertCalendars", method: "calendar/InsertCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_calendars_match(f) }, { res, mode => distilled.json_body<Calendar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +716,7 @@ pub fn insert_events(req: InsertEventsRequest) -> Event
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.InsertEvents", method: "calendar/InsertEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendUpdates", distilled.told(req.send_updates)), ("sendNotifications", distilled.told(req.send_notifications)), ("eventLabelVersion", distilled.told(req.event_label_version)), ("calendarId", distilled.to_value(req.calendar_id)), ("conferenceDataVersion", distilled.told(req.conference_data_version)), ("supportsAttachments", distilled.told(req.supports_attachments)), ("maxAttendees", distilled.told(req.max_attendees))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => insert_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +777,7 @@ pub fn instances_events(req: InstancesEventsRequest) -> Events
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.InstancesEvents", method: "calendar/InstancesEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/{eventId}/instances")), ("gcp.event_id", .Str(req.event_id.clone())), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("alwaysIncludeEmail", distilled.told(req.always_include_email)), ("eventId", distilled.to_value(req.event_id)), ("timeMin", distilled.told(req.time_min)), ("pageToken", distilled.told(req.page_token)), ("maxAttendees", distilled.told(req.max_attendees)), ("timeMax", distilled.told(req.time_max)), ("calendarId", distilled.to_value(req.calendar_id)), ("maxResults", distilled.told(req.max_results)), ("timeZone", distilled.told(req.time_zone)), ("showDeleted", distilled.told(req.show_deleted)), ("originalStart", distilled.told(req.original_start))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => instances_events_match(f) }, { res, mode => distilled.json_body<Events>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +853,7 @@ pub fn list_acl(req: ListAclRequest) -> Acl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.ListAcl", method: "calendar/ListAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("syncToken", distilled.told(req.sync_token)), ("calendarId", distilled.to_value(req.calendar_id)), ("maxResults", distilled.told(req.max_results)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_acl_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +936,7 @@ pub fn list_calendar_list(req: ListCalendarListRequest) -> CalendarList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.ListCalendarList", method: "calendar/ListCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("showOwnOrganizationOnly", distilled.told(req.show_own_organization_only)), ("showDeleted", distilled.told(req.show_deleted)), ("syncToken", distilled.told(req.sync_token)), ("minAccessRole", distilled.told(req.min_access_role)), ("showHidden", distilled.told(req.show_hidden)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_calendar_list_match(f) }, { res, mode => distilled.json_body<CalendarList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1035,6 +1054,7 @@ pub fn list_events(req: ListEventsRequest) -> Events
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.ListEvents", method: "calendar/ListEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updatedMin", distilled.told(req.updated_min)), ("timeMin", distilled.told(req.time_min)), ("showDeleted", distilled.told(req.show_deleted)), ("timeMax", distilled.told(req.time_max)), ("singleEvents", distilled.told(req.single_events)), ("orderBy", distilled.told(req.order_by)), ("timeZone", distilled.told(req.time_zone)), ("alwaysIncludeEmail", distilled.told(req.always_include_email)), ("privateExtendedProperty", distilled.told(req.private_extended_property)), ("eventTypes", distilled.told(req.event_types)), ("syncToken", distilled.told(req.sync_token)), ("maxAttendees", distilled.told(req.max_attendees)), ("q", distilled.told(req.q)), ("pageToken", distilled.told(req.page_token)), ("sharedExtendedProperty", distilled.told(req.shared_extended_property)), ("showHiddenInvitations", distilled.told(req.show_hidden_invitations)), ("calendarId", distilled.to_value(req.calendar_id)), ("maxResults", distilled.told(req.max_results)), ("iCalUID", distilled.told(req.i_cal_uid))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_events_match(f) }, { res, mode => distilled.json_body<Events>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1125,7 @@ pub fn list_settings(req: ListSettingsRequest) -> Settings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Calendar.ListSettings", method: "calendar/ListSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("syncToken", distilled.told(req.sync_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_settings_match(f) }, { res, mode => distilled.json_body<Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1202,7 @@ pub fn move_events(req: MoveEventsRequest) -> Event
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Calendar.MoveEvents", method: "calendar/MoveEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/{eventId}/move")), ("gcp.calendar_id", .Str(req.calendar_id.clone())), ("gcp.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id)), ("sendUpdates", distilled.told(req.send_updates)), ("eventId", distilled.to_value(req.event_id)), ("destination", distilled.to_value(req.destination)), ("sendNotifications", distilled.told(req.send_notifications))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => move_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1250,7 @@ pub fn patch_acl(req: PatchAclRequest) -> AclRule
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.PatchAcl", method: "calendar/PatchAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl/{ruleId}")), ("gcp.rule_id", .Str(req.rule_id.clone())), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ruleId", distilled.to_value(req.rule_id)), ("sendNotifications", distilled.told(req.send_notifications)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_acl_match(f) }, { res, mode => distilled.json_body<AclRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1312,7 @@ pub fn patch_calendar_list(req: PatchCalendarListRequest) -> CalendarListEntry
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.PatchCalendarList", method: "calendar/PatchCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("colorRgbFormat", distilled.told(req.color_rgb_format)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_calendar_list_match(f) }, { res, mode => distilled.json_body<CalendarListEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1362,7 @@ pub fn patch_calendars(req: PatchCalendarsRequest) -> Calendar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.PatchCalendars", method: "calendar/PatchCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_calendars_match(f) }, { res, mode => distilled.json_body<Calendar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1442,6 +1467,7 @@ pub fn patch_events(req: PatchEventsRequest) -> Event
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.PatchEvents", method: "calendar/PatchEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/{eventId}")), ("gcp.event_id", .Str(req.event_id.clone())), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendNotifications", distilled.told(req.send_notifications)), ("eventId", distilled.to_value(req.event_id)), ("supportsAttachments", distilled.told(req.supports_attachments)), ("maxAttendees", distilled.told(req.max_attendees)), ("eventLabelVersion", distilled.told(req.event_label_version)), ("conferenceDataVersion", distilled.told(req.conference_data_version)), ("calendarId", distilled.to_value(req.calendar_id)), ("sendUpdates", distilled.told(req.send_updates)), ("alwaysIncludeEmail", distilled.told(req.always_include_email))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1484,6 +1510,7 @@ pub fn query_freebusy(req: QueryFreebusyRequest) -> FreeBusyResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.QueryFreebusy", method: "calendar/QueryFreebusy", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("freeBusy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_freebusy_match(f) }, { res, mode => distilled.json_body<FreeBusyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1551,7 @@ pub fn quick_add_events(req: QuickAddEventsRequest) -> Event
     distilled.push_query(mut target, "text", req.text)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Calendar.QuickAddEvents", method: "calendar/QuickAddEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/quickAdd")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendUpdates", distilled.told(req.send_updates)), ("calendarId", distilled.to_value(req.calendar_id)), ("sendNotifications", distilled.told(req.send_notifications)), ("text", distilled.to_value(req.text))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => quick_add_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1570,6 +1598,7 @@ pub fn stop_channels(req: StopChannelsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.StopChannels", method: "calendar/StopChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("channels/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_channels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1610,6 +1639,7 @@ pub fn transfer_ownership_calendars(req: TransferOwnershipCalendarsRequest) -> (
     distilled.push_query(mut target, "useAdminAccess", "${req.use_admin_access}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Calendar.TransferOwnershipCalendars", method: "calendar/TransferOwnershipCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/transferOwnership")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("newDataOwner", distilled.to_value(req.new_data_owner)), ("useAdminAccess", distilled.to_value(req.use_admin_access)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_ownership_calendars_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1657,6 +1687,7 @@ pub fn update_acl(req: UpdateAclRequest) -> AclRule
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.UpdateAcl", method: "calendar/UpdateAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl/{ruleId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone())), ("gcp.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id)), ("sendNotifications", distilled.told(req.send_notifications)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acl_match(f) }, { res, mode => distilled.json_body<AclRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1749,7 @@ pub fn update_calendar_list(req: UpdateCalendarListRequest) -> CalendarListEntry
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.UpdateCalendarList", method: "calendar/UpdateCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id)), ("colorRgbFormat", distilled.told(req.color_rgb_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_calendar_list_match(f) }, { res, mode => distilled.json_body<CalendarListEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1799,7 @@ pub fn update_calendars(req: UpdateCalendarsRequest) -> Calendar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.UpdateCalendars", method: "calendar/UpdateCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarId", distilled.to_value(req.calendar_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_calendars_match(f) }, { res, mode => distilled.json_body<Calendar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1871,6 +1904,7 @@ pub fn update_events(req: UpdateEventsRequest) -> Event
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.UpdateEvents", method: "calendar/UpdateEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/{eventId}")), ("gcp.calendar_id", .Str(req.calendar_id.clone())), ("gcp.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sendUpdates", distilled.told(req.send_updates)), ("sendNotifications", distilled.told(req.send_notifications)), ("maxAttendees", distilled.told(req.max_attendees)), ("supportsAttachments", distilled.told(req.supports_attachments)), ("alwaysIncludeEmail", distilled.told(req.always_include_email)), ("calendarId", distilled.to_value(req.calendar_id)), ("eventId", distilled.to_value(req.event_id)), ("conferenceDataVersion", distilled.told(req.conference_data_version)), ("eventLabelVersion", distilled.told(req.event_label_version))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1965,7 @@ pub fn watch_acl(req: WatchAclRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.WatchAcl", method: "calendar/WatchAcl", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/acl/watch")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showDeleted", distilled.told(req.show_deleted)), ("syncToken", distilled.told(req.sync_token)), ("calendarId", distilled.to_value(req.calendar_id)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_acl_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1998,6 +2033,7 @@ pub fn watch_calendar_list(req: WatchCalendarListRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.WatchCalendarList", method: "calendar/WatchCalendarList", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/calendarList/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("syncToken", distilled.told(req.sync_token)), ("minAccessRole", distilled.told(req.min_access_role)), ("showDeleted", distilled.told(req.show_deleted)), ("pageToken", distilled.told(req.page_token)), ("showHidden", distilled.told(req.show_hidden)), ("showOwnOrganizationOnly", distilled.told(req.show_own_organization_only))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_calendar_list_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2100,6 +2136,7 @@ pub fn watch_events(req: WatchEventsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.WatchEvents", method: "calendar/WatchEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("calendars/{calendarId}/events/watch")), ("gcp.calendar_id", .Str(req.calendar_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("alwaysIncludeEmail", distilled.told(req.always_include_email)), ("eventTypes", distilled.told(req.event_types)), ("orderBy", distilled.told(req.order_by)), ("singleEvents", distilled.told(req.single_events)), ("showHiddenInvitations", distilled.told(req.show_hidden_invitations)), ("showDeleted", distilled.told(req.show_deleted)), ("calendarId", distilled.to_value(req.calendar_id)), ("maxResults", distilled.told(req.max_results)), ("timeMax", distilled.told(req.time_max)), ("timeMin", distilled.told(req.time_min)), ("privateExtendedProperty", distilled.told(req.private_extended_property)), ("iCalUID", distilled.told(req.i_cal_uid)), ("updatedMin", distilled.told(req.updated_min)), ("q", distilled.told(req.q)), ("timeZone", distilled.told(req.time_zone)), ("sharedExtendedProperty", distilled.told(req.shared_extended_property)), ("maxAttendees", distilled.told(req.max_attendees)), ("syncToken", distilled.told(req.sync_token)), ("pageToken", distilled.told(req.page_token))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_events_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2155,6 +2192,7 @@ pub fn watch_settings(req: WatchSettingsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Calendar.WatchSettings", method: "calendar/WatchSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("users/me/settings/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("syncToken", distilled.told(req.sync_token)), ("maxResults", distilled.told(req.max_results))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_settings_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

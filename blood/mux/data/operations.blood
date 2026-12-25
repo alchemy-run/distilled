@@ -23,6 +23,7 @@ pub fn create_annotation(req: CreateAnnotationRequest) -> AnnotationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAnnotation", method: "MuxData/CreateAnnotation", system: "mux-api", attributes: [("url.template", .Str("/data/v1/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AnnotationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn delete_annotation(req: DeleteAnnotationRequest) -> ()
     distilled.push_label(mut target, "ANNOTATION_ID", req.annotation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteAnnotation", method: "MuxData/DeleteAnnotation", system: "mux-api", attributes: [("url.template", .Str("/data/v1/annotations/{ANNOTATION_ID}")), ("mux.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ANNOTATION_ID", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_annotation(req: GetAnnotationRequest) -> AnnotationResponse
     distilled.push_label(mut target, "ANNOTATION_ID", req.annotation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAnnotation", method: "MuxData/GetAnnotation", system: "mux-api", attributes: [("url.template", .Str("/data/v1/annotations/{ANNOTATION_ID}")), ("mux.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ANNOTATION_ID", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AnnotationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn get_engagement_heatmap_asset(req: GetEngagementHeatmapAssetRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEngagementHeatmapAsset", method: "MuxData/GetEngagementHeatmapAsset", system: "mux-api", attributes: [("url.template", .Str("/data/v1/engagement/assets/{ASSET_ID}/heatmap")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetEngagementHeatmapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn get_engagement_heatmap_playback_id(req: GetEngagementHeatmapPlaybackIdReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEngagementHeatmapPlaybackId", method: "MuxData/GetEngagementHeatmapPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/data/v1/engagement/playback-ids/{PLAYBACK_ID}/heatmap")), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_ID", distilled.to_value(req.playback_id)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetEngagementHeatmapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -121,6 +126,7 @@ pub fn get_engagement_heatmap_video(req: GetEngagementHeatmapVideoRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEngagementHeatmapVideo", method: "MuxData/GetEngagementHeatmapVideo", system: "mux-api", attributes: [("url.template", .Str("/data/v1/engagement/videos/{VIDEO_ID}/heatmap")), ("mux.video_id", .Str(req.video_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("VIDEO_ID", distilled.to_value(req.video_id)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetEngagementHeatmapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -149,6 +155,7 @@ pub fn get_engagement_hotspots_asset(req: GetEngagementHotspotsAssetRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEngagementHotspotsAsset", method: "MuxData/GetEngagementHotspotsAsset", system: "mux-api", attributes: [("url.template", .Str("/data/v1/engagement/assets/{ASSET_ID}/hotspots")), ("mux.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ASSET_ID", distilled.to_value(req.asset_id)), ("timeframe[]", distilled.told(req.timeframe_)), ("limit", distilled.told(req.limit)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetEngagementHotspotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn get_engagement_hotspots_playback_id(req: GetEngagementHotspotsPlaybackIdR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEngagementHotspotsPlaybackId", method: "MuxData/GetEngagementHotspotsPlaybackId", system: "mux-api", attributes: [("url.template", .Str("/data/v1/engagement/playback-ids/{PLAYBACK_ID}/hotspots")), ("mux.playback_id", .Str(req.playback_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("PLAYBACK_ID", distilled.to_value(req.playback_id)), ("timeframe[]", distilled.told(req.timeframe_)), ("limit", distilled.told(req.limit)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetEngagementHotspotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -207,6 +215,7 @@ pub fn get_engagement_hotspots_video(req: GetEngagementHotspotsVideoRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEngagementHotspotsVideo", method: "MuxData/GetEngagementHotspotsVideo", system: "mux-api", attributes: [("url.template", .Str("/data/v1/engagement/videos/{VIDEO_ID}/hotspots")), ("mux.video_id", .Str(req.video_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("VIDEO_ID", distilled.to_value(req.video_id)), ("timeframe[]", distilled.told(req.timeframe_)), ("limit", distilled.told(req.limit)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetEngagementHotspotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -222,6 +231,7 @@ pub fn get_incident(req: GetIncidentRequest) -> IncidentResponse
     distilled.push_label(mut target, "INCIDENT_ID", req.incident_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetIncident", method: "MuxData/GetIncident", system: "mux-api", attributes: [("url.template", .Str("/data/v1/incidents/{INCIDENT_ID}")), ("mux.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("INCIDENT_ID", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<IncidentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -261,6 +271,7 @@ pub fn get_metric_timeseries_data(req: GetMetricTimeseriesDataRequest) -> GetMet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/metrics/{METRIC_ID}/timeseries"))]
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetMetricTimeseriesData", method: "MuxData/GetMetricTimeseriesData", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("measurement", distilled.told(req.measurement)), ("order_direction", distilled.told(req.order_direction)), ("group_by", distilled.told(req.group_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetMetricTimeseriesDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -295,6 +306,7 @@ pub fn get_monitoring_breakdown(req: GetMonitoringBreakdownRequest) -> GetMonito
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/monitoring/metrics/{MONITORING_METRIC_ID}/breakdown"))]
     distilled.set_fact(mut facts, "mux.monitoring_metric_id", .Str(req.monitoring_metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetMonitoringBreakdown", method: "MuxData/GetMonitoringBreakdown", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("MONITORING_METRIC_ID", distilled.to_value(req.monitoring_metric_id)), ("dimension", distilled.told(req.dimension)), ("timestamp", distilled.told(req.timestamp)), ("filters[]", distilled.told(req.filters_)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetMonitoringBreakdownResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -332,6 +344,7 @@ pub fn get_monitoring_breakdown_timeseries(req: GetMonitoringBreakdownTimeseries
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/monitoring/metrics/{MONITORING_METRIC_ID}/breakdown-timeseries"))]
     distilled.set_fact(mut facts, "mux.monitoring_metric_id", .Str(req.monitoring_metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetMonitoringBreakdownTimeseries", method: "MuxData/GetMonitoringBreakdownTimeseries", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("MONITORING_METRIC_ID", distilled.to_value(req.monitoring_metric_id)), ("dimension", distilled.told(req.dimension)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("limit", distilled.told(req.limit)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetMonitoringBreakdownTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -353,6 +366,7 @@ pub fn get_monitoring_histogram_timeseries(req: GetMonitoringHistogramTimeseries
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/monitoring/metrics/{MONITORING_HISTOGRAM_METRIC_ID}/histogram-timeseries"))]
     distilled.set_fact(mut facts, "mux.monitoring_histogram_metric_id", .Str(req.monitoring_histogram_metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetMonitoringHistogramTimeseries", method: "MuxData/GetMonitoringHistogramTimeseries", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("MONITORING_HISTOGRAM_METRIC_ID", distilled.to_value(req.monitoring_histogram_metric_id)), ("filters[]", distilled.told(req.filters_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetMonitoringHistogramTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -378,6 +392,7 @@ pub fn get_monitoring_timeseries(req: GetMonitoringTimeseriesRequest) -> GetMoni
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/monitoring/metrics/{MONITORING_METRIC_ID}/timeseries"))]
     distilled.set_fact(mut facts, "mux.monitoring_metric_id", .Str(req.monitoring_metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetMonitoringTimeseries", method: "MuxData/GetMonitoringTimeseries", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("MONITORING_METRIC_ID", distilled.to_value(req.monitoring_metric_id)), ("filters[]", distilled.told(req.filters_)), ("timestamp", distilled.told(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetMonitoringTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -409,6 +424,7 @@ pub fn get_overall_values(req: GetOverallValuesRequest) -> GetOverallValuesRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/metrics/{METRIC_ID}/overall"))]
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetOverallValues", method: "MuxData/GetOverallValues", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("measurement", distilled.told(req.measurement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetOverallValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -449,6 +465,7 @@ pub fn get_subview_breakdown_timeseries(req: GetSubviewBreakdownTimeseriesReques
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     distilled.set_fact(mut facts, "mux.subview_type", .Str(req.subview_type.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetSubviewBreakdownTimeseries", method: "MuxData/GetSubviewBreakdownTimeseries", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("SUBVIEW_TYPE", distilled.to_value(req.subview_type)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("group_by[]", distilled.told(req.group_by_)), ("time_granularity", distilled.told(req.time_granularity)), ("breakdown_value_limit", distilled.told(req.breakdown_value_limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetSubviewBreakdownTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -477,6 +494,7 @@ pub fn get_subview_overall_values(req: GetSubviewOverallValuesRequest) -> GetSub
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     distilled.set_fact(mut facts, "mux.subview_type", .Str(req.subview_type.to_str()))
     let op = described(distilled.Operation { name: "Mux.GetSubviewOverallValues", method: "MuxData/GetSubviewOverallValues", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("SUBVIEW_TYPE", distilled.to_value(req.subview_type)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<GetSubviewOverallValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -492,6 +510,7 @@ pub fn get_video_view(req: GetVideoViewRequest) -> VideoViewResponse
     distilled.push_label(mut target, "VIDEO_VIEW_ID", req.video_view_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetVideoView", method: "MuxData/GetVideoView", system: "mux-api", attributes: [("url.template", .Str("/data/v1/video-views/{VIDEO_VIEW_ID}")), ("mux.video_view_id", .Str(req.video_view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("VIDEO_VIEW_ID", distilled.to_value(req.video_view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<VideoViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -521,6 +540,7 @@ pub fn list_all_metric_values(req: ListAllMetricValuesRequest) -> ListAllMetricV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListAllMetricValues", method: "MuxData/ListAllMetricValues", system: "mux-api", attributes: [("url.template", .Str("/data/v1/metrics/comparison"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("dimension", distilled.told(req.dimension)), ("value", distilled.told(req.value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListAllMetricValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -547,6 +567,7 @@ pub fn list_annotations(req: ListAnnotationsRequest) -> ListAnnotationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListAnnotations", method: "MuxData/ListAnnotations", system: "mux-api", attributes: [("url.template", .Str("/data/v1/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order_direction", distilled.told(req.order_direction)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListAnnotationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -626,6 +647,7 @@ pub fn list_breakdown_values(req: ListBreakdownValuesRequest) -> ListBreakdownVa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/metrics/{METRIC_ID}/breakdown"))]
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.ListBreakdownValues", method: "MuxData/ListBreakdownValues", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("group_by", distilled.told(req.group_by)), ("measurement", distilled.told(req.measurement)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListBreakdownValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -699,6 +721,7 @@ pub fn list_dimension_elements(req: ListDimensionElementsRequest) -> ListDimensi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDimensionElements", method: "MuxData/ListDimensionElements", system: "mux-api", attributes: [("url.template", .Str("/data/v1/dimensions/{DIMENSION_ID}/elements")), ("mux.dimension_id", .Str(req.dimension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIMENSION_ID", distilled.to_value(req.dimension_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("timeframe[]", distilled.told(req.timeframe_)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListDimensionValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -748,6 +771,7 @@ pub fn list_dimensions(req: ListDimensionsRequest) -> ListDimensionsResponse
     let target: str = "/data/v1/dimensions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDimensions", method: "MuxData/ListDimensions", system: "mux-api", attributes: [("url.template", .Str("/data/v1/dimensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListDimensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -779,6 +803,7 @@ pub fn list_dimension_values(req: ListDimensionValuesRequest) -> ListDimensionVa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDimensionValues", method: "MuxData/ListDimensionValues", system: "mux-api", attributes: [("url.template", .Str("/data/v1/dimensions/{DIMENSION_ID}")), ("mux.dimension_id", .Str(req.dimension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIMENSION_ID", distilled.to_value(req.dimension_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListDimensionValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -836,6 +861,7 @@ pub fn list_errors(req: ListErrorsRequest) -> ListErrorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListErrors", method: "MuxData/ListErrors", system: "mux-api", attributes: [("url.template", .Str("/data/v1/errors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -851,6 +877,7 @@ pub fn list_exports_views(req: ListExportsViewsRequest) -> ListVideoViewExportsR
     let target: str = "/data/v1/exports/views"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListExportsViews", method: "MuxData/ListExportsViews", system: "mux-api", attributes: [("url.template", .Str("/data/v1/exports/views"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListVideoViewExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -883,6 +910,7 @@ pub fn list_incidents(req: ListIncidentsRequest) -> ListIncidentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListIncidents", method: "MuxData/ListIncidents", system: "mux-api", attributes: [("url.template", .Str("/data/v1/incidents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction)), ("status", distilled.told(req.status)), ("severity", distilled.told(req.severity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListIncidentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -951,6 +979,7 @@ pub fn list_insights(req: ListInsightsRequest) -> ListInsightsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/metrics/{METRIC_ID}/insights"))]
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     let op = described(distilled.Operation { name: "Mux.ListInsights", method: "MuxData/ListInsights", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("measurement", distilled.told(req.measurement)), ("order_direction", distilled.told(req.order_direction)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -965,6 +994,7 @@ pub fn list_monitoring_dimensions(req: ListMonitoringDimensionsRequest) -> ListM
     let target: str = "/data/v1/monitoring/dimensions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListMonitoringDimensions", method: "MuxData/ListMonitoringDimensions", system: "mux-api", attributes: [("url.template", .Str("/data/v1/monitoring/dimensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListMonitoringDimensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -979,6 +1009,7 @@ pub fn list_monitoring_metrics(req: ListMonitoringMetricsRequest) -> ListMonitor
     let target: str = "/data/v1/monitoring/metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListMonitoringMetrics", method: "MuxData/ListMonitoringMetrics", system: "mux-api", attributes: [("url.template", .Str("/data/v1/monitoring/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListMonitoringMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1007,6 +1038,7 @@ pub fn list_related_incidents(req: ListRelatedIncidentsRequest) -> ListRelatedIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListRelatedIncidents", method: "MuxData/ListRelatedIncidents", system: "mux-api", attributes: [("url.template", .Str("/data/v1/incidents/{INCIDENT_ID}/related")), ("mux.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("INCIDENT_ID", distilled.to_value(req.incident_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListRelatedIncidentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1080,6 +1112,7 @@ pub fn list_subview_breakdown_values(req: ListSubviewBreakdownValuesRequest) -> 
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     distilled.set_fact(mut facts, "mux.subview_type", .Str(req.subview_type.to_str()))
     let op = described(distilled.Operation { name: "Mux.ListSubviewBreakdownValues", method: "MuxData/ListSubviewBreakdownValues", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("SUBVIEW_TYPE", distilled.to_value(req.subview_type)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("group_by[]", distilled.told(req.group_by_)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListSubviewBreakdownValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1151,6 +1184,7 @@ pub fn list_subview_comparison_values(req: ListSubviewComparisonValuesRequest) -
     distilled.set_fact(mut facts, "mux.metric_id", .Str(req.metric_id.to_str()))
     distilled.set_fact(mut facts, "mux.subview_type", .Str(req.subview_type.to_str()))
     let op = described(distilled.Operation { name: "Mux.ListSubviewComparisonValues", method: "MuxData/ListSubviewComparisonValues", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("METRIC_ID", distilled.to_value(req.metric_id)), ("SUBVIEW_TYPE", distilled.to_value(req.subview_type)), ("dimension", distilled.to_value(req.dimension)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("values[]", distilled.to_value(req.values_)), ("group_by[]", distilled.told(req.group_by_)), ("breakdown_value_limit", distilled.told(req.breakdown_value_limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListSubviewComparisonValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1172,6 +1206,7 @@ pub fn list_subview_dimensions(req: ListSubviewDimensionsRequest) -> ListSubview
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/subview-metrics/{SUBVIEW_TYPE}/dimensions"))]
     distilled.set_fact(mut facts, "mux.subview_type", .Str(req.subview_type.to_str()))
     let op = described(distilled.Operation { name: "Mux.ListSubviewDimensions", method: "MuxData/ListSubviewDimensions", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("SUBVIEW_TYPE", distilled.to_value(req.subview_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListSubviewDimensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1213,6 +1248,7 @@ pub fn list_subview_dimension_values(req: ListSubviewDimensionValuesRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data/v1/subview-metrics/{SUBVIEW_TYPE}/dimensions/{DIMENSION_NAME}")), ("mux.dimension_name", .Str(req.dimension_name.clone()))]
     distilled.set_fact(mut facts, "mux.subview_type", .Str(req.subview_type.to_str()))
     let op = described(distilled.Operation { name: "Mux.ListSubviewDimensionValues", method: "MuxData/ListSubviewDimensionValues", system: "mux-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("SUBVIEW_TYPE", distilled.to_value(req.subview_type)), ("DIMENSION_NAME", distilled.to_value(req.dimension_name)), ("timeframe[]", distilled.told(req.timeframe_)), ("filters[]", distilled.told(req.filters_)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("order_direction", distilled.told(req.order_direction)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListSubviewDimensionValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1286,6 +1322,7 @@ pub fn list_video_views(req: ListVideoViewsRequest) -> ListVideoViewsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListVideoViews", method: "MuxData/ListVideoViews", system: "mux-api", attributes: [("url.template", .Str("/data/v1/video-views"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("viewer_id", distilled.told(req.viewer_id)), ("error_id", distilled.told(req.error_id)), ("order_direction", distilled.told(req.order_direction)), ("filters[]", distilled.told(req.filters_)), ("metric_filters[]", distilled.told(req.metric_filters_)), ("timeframe[]", distilled.told(req.timeframe_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListVideoViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -1343,6 +1380,7 @@ pub fn update_annotation(req: UpdateAnnotationRequest) -> AnnotationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateAnnotation", method: "MuxData/UpdateAnnotation", system: "mux-api", attributes: [("url.template", .Str("/data/v1/annotations/{ANNOTATION_ID}")), ("mux.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ANNOTATION_ID", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<AnnotationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)

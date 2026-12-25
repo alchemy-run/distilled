@@ -46,6 +46,7 @@ pub fn associate_file_system_aliases(req: AssociateFileSystemAliasesRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.AssociateFileSystemAliases", method: "FSx/AssociateFileSystemAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_file_system_aliases_match(f) }, { res, mode => distilled.json_body<AssociateFileSystemAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn cancel_data_repository_task(req: CancelDataRepositoryTaskRequest) -> Canc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CancelDataRepositoryTask", method: "FSx/CancelDataRepositoryTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_data_repository_task_match(f) }, { res, mode => distilled.json_body<CancelDataRepositoryTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +165,7 @@ pub fn copy_backup(req: CopyBackupRequest) -> CopyBackupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CopyBackup", method: "FSx/CopyBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => copy_backup_match(f) }, { res, mode => distilled.json_body<CopyBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +219,7 @@ pub fn copy_snapshot_and_update_volume(req: CopySnapshotAndUpdateVolumeRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CopySnapshotAndUpdateVolume", method: "FSx/CopySnapshotAndUpdateVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => copy_snapshot_and_update_volume_match(f) }, { res, mode => distilled.json_body<CopySnapshotAndUpdateVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +284,7 @@ pub fn create_and_attach_s3_access_point(req: CreateAndAttachS3AccessPointReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateAndAttachS3AccessPoint", method: "FSx/CreateAndAttachS3AccessPoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_and_attach_s3_access_point_match(f) }, { res, mode => distilled.json_body<CreateAndAttachS3AccessPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +365,7 @@ pub fn create_backup(req: CreateBackupRequest) -> CreateBackupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateBackup", method: "FSx/CreateBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_backup_match(f) }, { res, mode => distilled.json_body<CreateBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +420,7 @@ pub fn create_cluster_peer(req: CreateClusterPeerRequest) -> CreateClusterPeerRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateClusterPeer", method: "FSx/CreateClusterPeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_peer_match(f) }, { res, mode => distilled.json_body<CreateClusterPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +481,7 @@ pub fn create_data_repository_association(req: CreateDataRepositoryAssociationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateDataRepositoryAssociation", method: "FSx/CreateDataRepositoryAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_repository_association_match(f) }, { res, mode => distilled.json_body<CreateDataRepositoryAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +546,7 @@ pub fn create_data_repository_task(req: CreateDataRepositoryTaskRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateDataRepositoryTask", method: "FSx/CreateDataRepositoryTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_repository_task_match(f) }, { res, mode => distilled.json_body<CreateDataRepositoryTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +614,7 @@ pub fn create_file_cache(req: CreateFileCacheRequest) -> CreateFileCacheResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateFileCache", method: "FSx/CreateFileCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_file_cache_match(f) }, { res, mode => distilled.json_body<CreateFileCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +698,7 @@ pub fn create_file_system(req: CreateFileSystemRequest) -> CreateFileSystemRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateFileSystem", method: "FSx/CreateFileSystem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FsxAdminPassword", "Password"], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_file_system_match(f) }, { res, mode => distilled.json_body<CreateFileSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +781,7 @@ pub fn create_file_system_from_backup(req: CreateFileSystemFromBackupRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateFileSystemFromBackup", method: "FSx/CreateFileSystemFromBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_file_system_from_backup_match(f) }, { res, mode => distilled.json_body<CreateFileSystemFromBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +842,7 @@ pub fn create_snapmirror_policy(req: CreateSnapmirrorPolicyRequest) -> CreateSna
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateSnapmirrorPolicy", method: "FSx/CreateSnapmirrorPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapmirror_policy_match(f) }, { res, mode => distilled.json_body<CreateSnapmirrorPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +895,7 @@ pub fn create_snapmirror_relationship(req: CreateSnapmirrorRelationshipRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateSnapmirrorRelationship", method: "FSx/CreateSnapmirrorRelationship", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapmirror_relationship_match(f) }, { res, mode => distilled.json_body<CreateSnapmirrorRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +959,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> CreateSnapshotResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateSnapshot", method: "FSx/CreateSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => distilled.json_body<CreateSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1013,7 @@ pub fn create_snapshot_policy(req: CreateSnapshotPolicyRequest) -> CreateSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateSnapshotPolicy", method: "FSx/CreateSnapshotPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_policy_match(f) }, { res, mode => distilled.json_body<CreateSnapshotPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1063,7 @@ pub fn create_storage_virtual_machine(req: CreateStorageVirtualMachineRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateStorageVirtualMachine", method: "FSx/CreateStorageVirtualMachine", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "SvmAdminPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_storage_virtual_machine_match(f) }, { res, mode => distilled.json_body<CreateStorageVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1117,7 @@ pub fn create_storage_virtual_machine_peer(req: CreateStorageVirtualMachinePeerR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateStorageVirtualMachinePeer", method: "FSx/CreateStorageVirtualMachinePeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_storage_virtual_machine_peer_match(f) }, { res, mode => distilled.json_body<CreateStorageVirtualMachinePeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1168,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> CreateVolumeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateVolume", method: "FSx/CreateVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_volume_match(f) }, { res, mode => distilled.json_body<CreateVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1221,7 @@ pub fn create_volume_from_backup(req: CreateVolumeFromBackupRequest) -> CreateVo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.CreateVolumeFromBackup", method: "FSx/CreateVolumeFromBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_volume_from_backup_match(f) }, { res, mode => distilled.json_body<CreateVolumeFromBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1271,7 @@ pub fn delete_backup(req: DeleteBackupRequest) -> DeleteBackupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteBackup", method: "FSx/DeleteBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_match(f) }, { res, mode => distilled.json_body<DeleteBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1314,7 @@ pub fn delete_cluster_peer(req: DeleteClusterPeerRequest) -> DeleteClusterPeerRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteClusterPeer", method: "FSx/DeleteClusterPeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_peer_match(f) }, { res, mode => distilled.json_body<DeleteClusterPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1361,7 @@ pub fn delete_data_repository_association(req: DeleteDataRepositoryAssociationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteDataRepositoryAssociation", method: "FSx/DeleteDataRepositoryAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_repository_association_match(f) }, { res, mode => distilled.json_body<DeleteDataRepositoryAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1410,7 @@ pub fn delete_file_cache(req: DeleteFileCacheRequest) -> DeleteFileCacheResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteFileCache", method: "FSx/DeleteFileCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_cache_match(f) }, { res, mode => distilled.json_body<DeleteFileCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1467,6 +1491,7 @@ pub fn delete_file_system(req: DeleteFileSystemRequest) -> DeleteFileSystemRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteFileSystem", method: "FSx/DeleteFileSystem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_system_match(f) }, { res, mode => distilled.json_body<DeleteFileSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1532,7 @@ pub fn delete_snapmirror_policy(req: DeleteSnapmirrorPolicyRequest) -> DeleteSna
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteSnapmirrorPolicy", method: "FSx/DeleteSnapmirrorPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapmirror_policy_match(f) }, { res, mode => distilled.json_body<DeleteSnapmirrorPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1572,7 @@ pub fn delete_snapmirror_relationship(req: DeleteSnapmirrorRelationshipRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteSnapmirrorRelationship", method: "FSx/DeleteSnapmirrorRelationship", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapmirror_relationship_match(f) }, { res, mode => distilled.json_body<DeleteSnapmirrorRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1616,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> DeleteSnapshotResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteSnapshot", method: "FSx/DeleteSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1656,7 @@ pub fn delete_snapshot_policy(req: DeleteSnapshotPolicyRequest) -> DeleteSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteSnapshotPolicy", method: "FSx/DeleteSnapshotPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_policy_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1668,6 +1697,7 @@ pub fn delete_storage_virtual_machine(req: DeleteStorageVirtualMachineRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteStorageVirtualMachine", method: "FSx/DeleteStorageVirtualMachine", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_virtual_machine_match(f) }, { res, mode => distilled.json_body<DeleteStorageVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1737,7 @@ pub fn delete_storage_virtual_machine_peer(req: DeleteStorageVirtualMachinePeerR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteStorageVirtualMachinePeer", method: "FSx/DeleteStorageVirtualMachinePeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_virtual_machine_peer_match(f) }, { res, mode => distilled.json_body<DeleteStorageVirtualMachinePeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1749,6 +1780,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> DeleteVolumeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DeleteVolume", method: "FSx/DeleteVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { res, mode => distilled.json_body<DeleteVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1839,7 @@ pub fn describe_backups(req: DescribeBackupsRequest) -> DescribeBackupsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeBackups", method: "FSx/DescribeBackups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_backups_match(f) }, { res, mode => distilled.json_body<DescribeBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1871,6 +1904,7 @@ pub fn describe_cluster_peers(req: DescribeClusterPeersRequest) -> DescribeClust
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeClusterPeers", method: "FSx/DescribeClusterPeers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_peers_match(f) }, { res, mode => distilled.json_body<DescribeClusterPeersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +1996,7 @@ pub fn describe_data_repository_associations(req: DescribeDataRepositoryAssociat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeDataRepositoryAssociations", method: "FSx/DescribeDataRepositoryAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_repository_associations_match(f) }, { res, mode => distilled.json_body<DescribeDataRepositoryAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2063,7 @@ pub fn describe_data_repository_tasks(req: DescribeDataRepositoryTasksRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeDataRepositoryTasks", method: "FSx/DescribeDataRepositoryTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_repository_tasks_match(f) }, { res, mode => distilled.json_body<DescribeDataRepositoryTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2098,6 +2134,7 @@ pub fn describe_file_caches(req: DescribeFileCachesRequest) -> DescribeFileCache
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeFileCaches", method: "FSx/DescribeFileCaches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_file_caches_match(f) }, { res, mode => distilled.json_body<DescribeFileCachesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2193,7 @@ pub fn describe_file_system_aliases(req: DescribeFileSystemAliasesRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeFileSystemAliases", method: "FSx/DescribeFileSystemAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_file_system_aliases_match(f) }, { res, mode => distilled.json_body<DescribeFileSystemAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2225,6 +2263,7 @@ pub fn describe_file_systems(req: DescribeFileSystemsRequest) -> DescribeFileSys
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeFileSystems", method: "FSx/DescribeFileSystems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_file_systems_match(f) }, { res, mode => distilled.json_body<DescribeFileSystemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2321,7 @@ pub fn describe_s3_access_point_attachments(req: DescribeS3AccessPointAttachment
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeS3AccessPointAttachments", method: "FSx/DescribeS3AccessPointAttachments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_s3_access_point_attachments_match(f) }, { res, mode => distilled.json_body<DescribeS3AccessPointAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2390,7 @@ pub fn describe_shared_vpc_configuration(req: DescribeSharedVpcConfigurationRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeSharedVpcConfiguration", method: "FSx/DescribeSharedVpcConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_shared_vpc_configuration_match(f) }, { res, mode => distilled.json_body<DescribeSharedVpcConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2395,6 +2436,7 @@ pub fn describe_snapmirror_policies(req: DescribeSnapmirrorPoliciesRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeSnapmirrorPolicies", method: "FSx/DescribeSnapmirrorPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapmirror_policies_match(f) }, { res, mode => distilled.json_body<DescribeSnapmirrorPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2476,6 +2518,7 @@ pub fn describe_snapmirror_relationships(req: DescribeSnapmirrorRelationshipsReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeSnapmirrorRelationships", method: "FSx/DescribeSnapmirrorRelationships", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapmirror_relationships_match(f) }, { res, mode => distilled.json_body<DescribeSnapmirrorRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2556,6 +2599,7 @@ pub fn describe_snapshot_policies(req: DescribeSnapshotPoliciesRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeSnapshotPolicies", method: "FSx/DescribeSnapshotPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshot_policies_match(f) }, { res, mode => distilled.json_body<DescribeSnapshotPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2645,6 +2689,7 @@ pub fn describe_snapshots(req: DescribeSnapshotsRequest) -> DescribeSnapshotsRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeSnapshots", method: "FSx/DescribeSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshots_match(f) }, { res, mode => distilled.json_body<DescribeSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2771,7 @@ pub fn describe_storage_virtual_machine_peers(req: DescribeStorageVirtualMachine
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeStorageVirtualMachinePeers", method: "FSx/DescribeStorageVirtualMachinePeers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_storage_virtual_machine_peers_match(f) }, { res, mode => distilled.json_body<DescribeStorageVirtualMachinePeersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2800,6 +2846,7 @@ pub fn describe_storage_virtual_machines(req: DescribeStorageVirtualMachinesRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeStorageVirtualMachines", method: "FSx/DescribeStorageVirtualMachines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_storage_virtual_machines_match(f) }, { res, mode => distilled.json_body<DescribeStorageVirtualMachinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2919,7 @@ pub fn describe_volumes(req: DescribeVolumesRequest) -> DescribeVolumesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DescribeVolumes", method: "FSx/DescribeVolumes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_volumes_match(f) }, { res, mode => distilled.json_body<DescribeVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2948,6 +2996,7 @@ pub fn detach_and_delete_s3_access_point(req: DetachAndDeleteS3AccessPointReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DetachAndDeleteS3AccessPoint", method: "FSx/DetachAndDeleteS3AccessPoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_and_delete_s3_access_point_match(f) }, { res, mode => distilled.json_body<DetachAndDeleteS3AccessPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2995,6 +3044,7 @@ pub fn disassociate_file_system_aliases(req: DisassociateFileSystemAliasesReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.DisassociateFileSystemAliases", method: "FSx/DisassociateFileSystemAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_file_system_aliases_match(f) }, { res, mode => distilled.json_body<DisassociateFileSystemAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3047,6 +3097,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.ListTagsForResource", method: "FSx/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3104,6 +3155,7 @@ pub fn release_file_system_nfs_v3_locks(req: ReleaseFileSystemNfsV3LocksRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.ReleaseFileSystemNfsV3Locks", method: "FSx/ReleaseFileSystemNfsV3Locks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => release_file_system_nfs_v3_locks_match(f) }, { res, mode => distilled.json_body<ReleaseFileSystemNfsV3LocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3146,6 +3198,7 @@ pub fn restore_volume_from_snapshot(req: RestoreVolumeFromSnapshotRequest) -> Re
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.RestoreVolumeFromSnapshot", method: "FSx/RestoreVolumeFromSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_volume_from_snapshot_match(f) }, { res, mode => distilled.json_body<RestoreVolumeFromSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3186,6 +3239,7 @@ pub fn start_misconfigured_state_recovery(req: StartMisconfiguredStateRecoveryRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.StartMisconfiguredStateRecovery", method: "FSx/StartMisconfiguredStateRecovery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_misconfigured_state_recovery_match(f) }, { res, mode => distilled.json_body<StartMisconfiguredStateRecoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3224,6 +3278,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.TagResource", method: "FSx/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3264,6 +3319,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UntagResource", method: "FSx/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3306,6 +3362,7 @@ pub fn update_cluster_peer(req: UpdateClusterPeerRequest) -> UpdateClusterPeerRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateClusterPeer", method: "FSx/UpdateClusterPeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_peer_match(f) }, { res, mode => distilled.json_body<UpdateClusterPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3350,6 +3407,7 @@ pub fn update_data_repository_association(req: UpdateDataRepositoryAssociationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateDataRepositoryAssociation", method: "FSx/UpdateDataRepositoryAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_repository_association_match(f) }, { res, mode => distilled.json_body<UpdateDataRepositoryAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3395,6 +3453,7 @@ pub fn update_file_cache(req: UpdateFileCacheRequest) -> UpdateFileCacheResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateFileCache", method: "FSx/UpdateFileCache", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_cache_match(f) }, { res, mode => distilled.json_body<UpdateFileCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3486,6 +3545,7 @@ pub fn update_file_system(req: UpdateFileSystemRequest) -> UpdateFileSystemRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateFileSystem", method: "FSx/UpdateFileSystem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FsxAdminPassword", "Password"], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_match(f) }, { res, mode => distilled.json_body<UpdateFileSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3537,6 +3597,7 @@ pub fn update_shared_vpc_configuration(req: UpdateSharedVpcConfigurationRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateSharedVpcConfiguration", method: "FSx/UpdateSharedVpcConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_shared_vpc_configuration_match(f) }, { res, mode => distilled.json_body<UpdateSharedVpcConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3579,6 +3640,7 @@ pub fn update_snapmirror_policy(req: UpdateSnapmirrorPolicyRequest) -> UpdateSna
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateSnapmirrorPolicy", method: "FSx/UpdateSnapmirrorPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snapmirror_policy_match(f) }, { res, mode => distilled.json_body<UpdateSnapmirrorPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3622,6 +3684,7 @@ pub fn update_snapmirror_relationship(req: UpdateSnapmirrorRelationshipRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateSnapmirrorRelationship", method: "FSx/UpdateSnapmirrorRelationship", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snapmirror_relationship_match(f) }, { res, mode => distilled.json_body<UpdateSnapmirrorRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3666,6 +3729,7 @@ pub fn update_snapshot(req: UpdateSnapshotRequest) -> UpdateSnapshotResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateSnapshot", method: "FSx/UpdateSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_snapshot_match(f) }, { res, mode => distilled.json_body<UpdateSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3708,6 +3772,7 @@ pub fn update_snapshot_policy(req: UpdateSnapshotPolicyRequest) -> UpdateSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateSnapshotPolicy", method: "FSx/UpdateSnapshotPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snapshot_policy_match(f) }, { res, mode => distilled.json_body<UpdateSnapshotPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3750,6 +3815,7 @@ pub fn update_storage_virtual_machine(req: UpdateStorageVirtualMachineRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateStorageVirtualMachine", method: "FSx/UpdateStorageVirtualMachine", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "SvmAdminPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_storage_virtual_machine_match(f) }, { res, mode => distilled.json_body<UpdateStorageVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3793,6 +3859,7 @@ pub fn update_storage_virtual_machine_peer(req: UpdateStorageVirtualMachinePeerR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateStorageVirtualMachinePeer", method: "FSx/UpdateStorageVirtualMachinePeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_storage_virtual_machine_peer_match(f) }, { res, mode => distilled.json_body<UpdateStorageVirtualMachinePeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3837,6 +3904,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> UpdateVolumeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FSx.UpdateVolume", method: "FSx/UpdateVolume", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FsxAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_volume_match(f) }, { res, mode => distilled.json_body<UpdateVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

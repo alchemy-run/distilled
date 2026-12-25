@@ -26,6 +26,7 @@ pub fn accept_project_transfer_request(req: AcceptProjectTransferRequestRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Neon.AcceptProjectTransferRequest", method: "Neon/AcceptProjectTransferRequest", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/transfer_requests/{request_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn add_project_jwks(req: AddProjectJWKSRequest) -> AddProjectJWKSResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.AddProjectJWKS", method: "Neon/AddProjectJWKS", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/jwks")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<AddProjectJWKSResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn assign_organization_vpc_endpoint(req: AssignOrganizationVPCEndpointReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.AssignOrganizationVPCEndpoint", method: "Neon/AssignOrganizationVPCEndpoint", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/vpc/region/{region_id}/vpc_endpoints/{vpc_endpoint_id}")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.region_id", .Str(req.region_id.clone())), ("neon.vpc_endpoint_id", .Str(req.vpc_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("vpc_endpoint_id", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn assign_project_vpc_endpoint(req: AssignProjectVPCEndpointRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.AssignProjectVPCEndpoint", method: "Neon/AssignProjectVPCEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/vpc_endpoints/{vpc_endpoint_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.vpc_endpoint_id", .Str(req.vpc_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("vpc_endpoint_id", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn count_project_branches(req: CountProjectBranchesRequest) -> CountProjectB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.CountProjectBranches", method: "Neon/CountProjectBranches", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/count")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_project_branches_match(f) }, { res, mode => distilled.json_body<CountProjectBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +167,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> ApiKeyCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateApiKey", method: "Neon/CreateApiKey", system: "neon-api", attributes: [("url.template", .Str("/api_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ApiKeyCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn create_neon_auth_provider_sdk_keys(req: CreateNeonAuthProviderSDKKeysRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateNeonAuthProviderSDKKeys", method: "Neon/CreateNeonAuthProviderSDKKeys", system: "neon-api", attributes: [("url.template", .Str("/projects/auth/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthCreateIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -210,6 +217,7 @@ pub fn create_organization_invitations(req: CreateOrganizationInvitationsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateOrganizationInvitations", method: "Neon/CreateOrganizationInvitations", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/invitations")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<OrganizationInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn create_org_api_key(req: CreateOrgApiKeyRequest) -> CreateOrgApiKeyRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateOrgApiKey", method: "Neon/CreateOrgApiKey", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/api_keys")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<CreateOrgApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -264,6 +273,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProject", method: "Neon/CreateProject", system: "neon-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["connection_uri", "password"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn create_project_branch(req: CreateProjectBranchRequest) -> CreateProjectBr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectBranch", method: "Neon/CreateProjectBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["connection_uri", "password"], []) }
     match move distilled.execute(op, to, call, { f => create_project_branch_match(f) }, { res, mode => distilled.json_body<CreateProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +342,7 @@ pub fn create_project_branch_anonymized(req: CreateProjectBranchAnonymizedReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectBranchAnonymized", method: "Neon/CreateProjectBranchAnonymized", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branch_anonymized")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["connection_uri", "password"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<CreateProjectBranchAnonymizedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -364,6 +376,7 @@ pub fn create_project_branch_data_api(req: CreateProjectBranchDataAPIRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectBranchDataAPI", method: "Neon/CreateProjectBranchDataAPI", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/data-api/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<DataAPICreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -398,6 +411,7 @@ pub fn create_project_branch_database(req: CreateProjectBranchDatabaseRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectBranchDatabase", method: "Neon/CreateProjectBranchDatabase", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/databases")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_branch_database_match(f) }, { res, mode => distilled.json_body<CreateProjectBranchDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +451,7 @@ pub fn create_project_branch_role(req: CreateProjectBranchRoleRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectBranchRole", method: "Neon/CreateProjectBranchRole", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/roles")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_project_branch_role_match(f) }, { res, mode => distilled.json_body<CreateProjectBranchRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +488,7 @@ pub fn create_project_endpoint(req: CreateProjectEndpointRequest) -> CreateProje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectEndpoint", method: "Neon/CreateProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_endpoint_match(f) }, { res, mode => distilled.json_body<CreateProjectEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +518,7 @@ pub fn create_project_transfer_request(req: CreateProjectTransferRequestRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.CreateProjectTransferRequest", method: "Neon/CreateProjectTransferRequest", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/transfer_requests")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectTransferRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -533,6 +550,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> CreateSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.CreateSnapshot", method: "Neon/CreateSnapshot", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/snapshot")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("lsn", distilled.told(req.lsn)), ("timestamp", distilled.told(req.timestamp)), ("name", distilled.told(req.name)), ("expires_at", distilled.told(req.expires_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<CreateSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -554,6 +572,7 @@ pub fn delete_organization_vpc_endpoint(req: DeleteOrganizationVPCEndpointReques
     distilled.push_label(mut target, "vpc_endpoint_id", req.vpc_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteOrganizationVPCEndpoint", method: "Neon/DeleteOrganizationVPCEndpoint", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/vpc/region/{region_id}/vpc_endpoints/{vpc_endpoint_id}")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.region_id", .Str(req.region_id.clone())), ("neon.vpc_endpoint_id", .Str(req.vpc_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("vpc_endpoint_id", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -577,6 +596,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ProjectResponse
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProject", method: "Neon/DeleteProject", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<ProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +630,7 @@ pub fn delete_project_branch(req: DeleteProjectBranchRequest) -> DeleteProjectBr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectBranch", method: "Neon/DeleteProjectBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("hard_delete", distilled.told(req.hard_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_branch_match(f) }, { res, mode => distilled.json_body<DeleteProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +655,7 @@ pub fn delete_project_branch_data_api(req: DeleteProjectBranchDataAPIRequest) ->
     distilled.push_label(mut target, "database_name", req.database_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectBranchDataAPI", method: "Neon/DeleteProjectBranchDataAPI", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/data-api/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -659,6 +681,7 @@ pub fn delete_project_branch_database(req: DeleteProjectBranchDatabaseRequest) -
     distilled.push_label(mut target, "database_name", req.database_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectBranchDatabase", method: "Neon/DeleteProjectBranchDatabase", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/databases/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_branch_database_match(f) }, { res, mode => distilled.json_body<DeleteProjectBranchDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +711,7 @@ pub fn delete_project_branch_role(req: DeleteProjectBranchRoleRequest) -> Delete
     distilled.push_label(mut target, "role_name", req.role_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectBranchRole", method: "Neon/DeleteProjectBranchRole", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/roles/{role_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("role_name", distilled.to_value(req.role_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => delete_project_branch_role_match(f) }, { res, mode => distilled.json_body<DeleteProjectBranchRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +742,7 @@ pub fn delete_project_endpoint(req: DeleteProjectEndpointRequest) -> DeleteProje
     distilled.push_label(mut target, "endpoint_id", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectEndpoint", method: "Neon/DeleteProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints/{endpoint_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteProjectEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +764,7 @@ pub fn delete_project_jwks(req: DeleteProjectJWKSRequest) -> JWKS
     distilled.push_label(mut target, "jwks_id", req.jwks_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectJWKS", method: "Neon/DeleteProjectJWKS", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/jwks/{jwks_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.jwks_id", .Str(req.jwks_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("jwks_id", distilled.to_value(req.jwks_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<JWKS>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -757,6 +783,7 @@ pub fn delete_project_vpc_endpoint(req: DeleteProjectVPCEndpointRequest) -> ()
     distilled.push_label(mut target, "vpc_endpoint_id", req.vpc_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteProjectVPCEndpoint", method: "Neon/DeleteProjectVPCEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/vpc_endpoints/{vpc_endpoint_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.vpc_endpoint_id", .Str(req.vpc_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("vpc_endpoint_id", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -774,6 +801,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> ()
     distilled.push_label(mut target, "snapshot_id", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.DeleteSnapshot", method: "Neon/DeleteSnapshot", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/snapshots/{snapshot_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("snapshot_id", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -803,6 +831,7 @@ pub fn finalize_restore_branch(req: FinalizeRestoreBranchRequest) -> OperationsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.FinalizeRestoreBranch", method: "Neon/FinalizeRestoreBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/finalize_restore")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<OperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -822,6 +851,7 @@ pub fn get_active_regions(req: GetActiveRegionsRequest) -> ActiveRegionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetActiveRegions", method: "Neon/GetActiveRegions", system: "neon-api", attributes: [("url.template", .Str("/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ActiveRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -843,6 +873,7 @@ pub fn get_anonymized_branch_status(req: GetAnonymizedBranchStatusRequest) -> An
     target.push("/anonymized_status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetAnonymizedBranchStatus", method: "Neon/GetAnonymizedBranchStatus", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/anonymized_status")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<AnonymizedBranchStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -859,6 +890,7 @@ pub fn get_auth_details(req: GetAuthDetailsRequest) -> AuthDetailsResponse
     let target: str = "/auth"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetAuthDetails", method: "Neon/GetAuthDetails", system: "neon-api", attributes: [("url.template", .Str("/auth"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<AuthDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -879,6 +911,7 @@ pub fn get_available_preload_libraries(req: GetAvailablePreloadLibrariesRequest)
     target.push("/available_preload_libraries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetAvailablePreloadLibraries", method: "Neon/GetAvailablePreloadLibraries", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/available_preload_libraries")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<AvailablePreloadLibraries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -913,6 +946,7 @@ pub fn get_connection_uri(req: GetConnectionURIRequest) -> ConnectionURIResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetConnectionURI", method: "Neon/GetConnectionURI", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/connection_uri")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.told(req.branch_id)), ("endpoint_id", distilled.told(req.endpoint_id)), ("database_name", distilled.to_value(req.database_name)), ("role_name", distilled.to_value(req.role_name)), ("pooled", distilled.told(req.pooled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_uri_match(f) }, { res, mode => distilled.json_body<ConnectionURIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +1001,7 @@ pub fn get_consumption_history_per_branch_v2(req: GetConsumptionHistoryPerBranch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetConsumptionHistoryPerBranchV2", method: "Neon/GetConsumptionHistoryPerBranchV2", system: "neon-api", attributes: [("url.template", .Str("/consumption_history/v2/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("project_ids", distilled.to_value(req.project_ids)), ("branch_ids", distilled.told(req.branch_ids)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("granularity", distilled.to_value(req.granularity)), ("org_id", distilled.to_value(req.org_id)), ("metrics", distilled.to_value(req.metrics)), ("group_by", distilled.told(req.group_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_consumption_history_per_branch_v2_match(f) }, { res, mode => distilled.json_body<GetConsumptionHistoryPerBranchV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1084,7 @@ pub fn get_consumption_history_per_project(req: GetConsumptionHistoryPerProjectR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetConsumptionHistoryPerProject", method: "Neon/GetConsumptionHistoryPerProject", system: "neon-api", attributes: [("url.template", .Str("/consumption_history/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("project_ids", distilled.told(req.project_ids)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("granularity", distilled.to_value(req.granularity)), ("org_id", distilled.told(req.org_id)), ("include_v1_metrics", distilled.told(req.include_v1_metrics)), ("metrics", distilled.told(req.metrics))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_consumption_history_per_project_match(f) }, { res, mode => distilled.json_body<GetConsumptionHistoryPerProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1137,6 +1173,7 @@ pub fn get_consumption_history_per_project_v2(req: GetConsumptionHistoryPerProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetConsumptionHistoryPerProjectV2", method: "Neon/GetConsumptionHistoryPerProjectV2", system: "neon-api", attributes: [("url.template", .Str("/consumption_history/v2/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("project_ids", distilled.told(req.project_ids)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("granularity", distilled.to_value(req.granularity)), ("org_id", distilled.to_value(req.org_id)), ("metrics", distilled.to_value(req.metrics)), ("group_by", distilled.told(req.group_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_consumption_history_per_project_v2_match(f) }, { res, mode => distilled.json_body<GetConsumptionHistoryPerProjectV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1227,7 @@ pub fn get_current_user_info(req: GetCurrentUserInfoRequest) -> CurrentUserInfoR
     let target: str = "/users/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetCurrentUserInfo", method: "Neon/GetCurrentUserInfo", system: "neon-api", attributes: [("url.template", .Str("/users/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<CurrentUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1206,6 +1244,7 @@ pub fn get_current_user_organizations(req: GetCurrentUserOrganizationsRequest) -
     let target: str = "/users/me/organizations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetCurrentUserOrganizations", method: "Neon/GetCurrentUserOrganizations", system: "neon-api", attributes: [("url.template", .Str("/users/me/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<OrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1226,6 +1265,7 @@ pub fn get_masking_rules(req: GetMaskingRulesRequest) -> MaskingRulesResponse
     target.push("/masking_rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetMaskingRules", method: "Neon/GetMaskingRules", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/masking_rules")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<MaskingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1246,6 +1286,7 @@ pub fn get_neon_auth_allow_localhost(req: GetNeonAuthAllowLocalhostRequest) -> N
     target.push("/auth/allow_localhost")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetNeonAuthAllowLocalhost", method: "Neon/GetNeonAuthAllowLocalhost", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/allow_localhost")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthAllowLocalhostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1266,6 +1307,7 @@ pub fn get_neon_auth_email_and_password_config(req: GetNeonAuthEmailAndPasswordC
     target.push("/auth/email_and_password")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetNeonAuthEmailAndPasswordConfig", method: "Neon/GetNeonAuthEmailAndPasswordConfig", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/email_and_password")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthEmailAndPasswordConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1285,6 +1327,7 @@ pub fn get_neon_auth_email_provider(req: GetNeonAuthEmailProviderRequest) -> Neo
     target.push("/auth/email_provider")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetNeonAuthEmailProvider", method: "Neon/GetNeonAuthEmailProvider", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/email_provider")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthEmailServerConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1304,6 +1347,7 @@ pub fn get_neon_auth_phone_number_plugin(req: GetNeonAuthPhoneNumberPluginReques
     target.push("/auth/plugins/phone-number")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetNeonAuthPhoneNumberPlugin", method: "Neon/GetNeonAuthPhoneNumberPlugin", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/plugins/phone-number")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthPhoneNumberConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1324,6 +1368,7 @@ pub fn get_neon_auth_plugin_configs(req: GetNeonAuthPluginConfigsRequest) -> Neo
     target.push("/auth/plugins")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetNeonAuthPluginConfigs", method: "Neon/GetNeonAuthPluginConfigs", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/plugins")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], ["client_secret", "password"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthPluginConfigs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1343,6 +1388,7 @@ pub fn get_neon_auth_webhook_config(req: GetNeonAuthWebhookConfigRequest) -> Neo
     target.push("/auth/webhooks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetNeonAuthWebhookConfig", method: "Neon/GetNeonAuthWebhookConfig", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/webhooks")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthWebhookConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1359,6 +1405,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "org_id", req.org_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetOrganization", method: "Neon/GetOrganization", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1376,6 +1423,7 @@ pub fn get_organization_invitations(req: GetOrganizationInvitationsRequest) -> O
     target.push("/invitations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetOrganizationInvitations", method: "Neon/GetOrganizationInvitations", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/invitations")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<OrganizationInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1394,6 +1442,7 @@ pub fn get_organization_member(req: GetOrganizationMemberRequest) -> Member
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetOrganizationMember", method: "Neon/GetOrganizationMember", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/members/{member_id}")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1422,6 +1471,7 @@ pub fn get_organization_members(req: GetOrganizationMembersRequest) -> GetOrgani
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetOrganizationMembers", method: "Neon/GetOrganizationMembers", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/members")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("sort_by", distilled.told(req.sort_by)), ("cursor", distilled.told(req.cursor)), ("sort_order", distilled.told(req.sort_order)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1476,6 +1526,7 @@ pub fn get_organization_vpc_endpoint_details(req: GetOrganizationVPCEndpointDeta
     distilled.push_label(mut target, "vpc_endpoint_id", req.vpc_endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetOrganizationVPCEndpointDetails", method: "Neon/GetOrganizationVPCEndpointDetails", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/vpc/region/{region_id}/vpc_endpoints/{vpc_endpoint_id}")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.region_id", .Str(req.region_id.clone())), ("neon.vpc_endpoint_id", .Str(req.vpc_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("vpc_endpoint_id", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<VPCEndpointDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1500,6 +1551,7 @@ pub fn get_project(req: GetProjectRequest) -> ProjectResponse
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProject", method: "Neon/GetProject", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<ProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1583,7 @@ pub fn get_project_branch(req: GetProjectBranchRequest) -> GetProjectBranchRespo
     distilled.push_label(mut target, "branch_id", req.branch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranch", method: "Neon/GetProjectBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_match(f) }, { res, mode => distilled.json_body<GetProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1607,7 @@ pub fn get_project_branch_data_api(req: GetProjectBranchDataAPIRequest) -> DataA
     distilled.push_label(mut target, "database_name", req.database_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranchDataAPI", method: "Neon/GetProjectBranchDataAPI", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/data-api/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<DataAPIReponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1579,6 +1633,7 @@ pub fn get_project_branch_database(req: GetProjectBranchDatabaseRequest) -> Data
     distilled.push_label(mut target, "database_name", req.database_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranchDatabase", method: "Neon/GetProjectBranchDatabase", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/databases/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_database_match(f) }, { res, mode => distilled.json_body<DatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1663,7 @@ pub fn get_project_branch_role(req: GetProjectBranchRoleRequest) -> RoleResponse
     distilled.push_label(mut target, "role_name", req.role_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranchRole", method: "Neon/GetProjectBranchRole", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/roles/{role_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("role_name", distilled.to_value(req.role_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_role_match(f) }, { res, mode => distilled.json_body<RoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1637,6 +1693,7 @@ pub fn get_project_branch_role_password(req: GetProjectBranchRolePasswordRequest
     target.push("/reveal_password")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranchRolePassword", method: "Neon/GetProjectBranchRolePassword", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/roles/{role_name}/reveal_password")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("role_name", distilled.to_value(req.role_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_role_password_match(f) }, { res, mode => distilled.json_body<RolePasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1674,6 +1731,7 @@ pub fn get_project_branch_schema(req: GetProjectBranchSchemaRequest) -> BranchSc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranchSchema", method: "Neon/GetProjectBranchSchema", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/schema")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("db_name", distilled.to_value(req.db_name)), ("lsn", distilled.told(req.lsn)), ("timestamp", distilled.told(req.timestamp)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_schema_match(f) }, { res, mode => distilled.json_body<BranchSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1717,6 +1775,7 @@ pub fn get_project_branch_schema_comparison(req: GetProjectBranchSchemaCompariso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectBranchSchemaComparison", method: "Neon/GetProjectBranchSchemaComparison", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/compare_schema")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("base_branch_id", distilled.told(req.base_branch_id)), ("db_name", distilled.to_value(req.db_name)), ("lsn", distilled.told(req.lsn)), ("timestamp", distilled.told(req.timestamp)), ("base_lsn", distilled.told(req.base_lsn)), ("base_timestamp", distilled.told(req.base_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_branch_schema_comparison_match(f) }, { res, mode => distilled.json_body<BranchSchemaCompareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1745,6 +1804,7 @@ pub fn get_project_endpoint(req: GetProjectEndpointRequest) -> EndpointResponse
     distilled.push_label(mut target, "endpoint_id", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectEndpoint", method: "Neon/GetProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints/{endpoint_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_endpoint_match(f) }, { res, mode => distilled.json_body<EndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1825,7 @@ pub fn get_project_jwks(req: GetProjectJWKSRequest) -> ProjectJWKSResponse
     target.push("/jwks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectJWKS", method: "Neon/GetProjectJWKS", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/jwks")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectJWKSResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1788,6 +1849,7 @@ pub fn get_project_operation(req: GetProjectOperationRequest) -> OperationRespon
     distilled.push_label(mut target, "operation_id", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetProjectOperation", method: "Neon/GetProjectOperation", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/operations/{operation_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_operation_match(f) }, { res, mode => distilled.json_body<OperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1810,6 +1872,7 @@ pub fn get_snapshot_schedule(req: GetSnapshotScheduleRequest) -> BackupSchedule
     target.push("/backup_schedule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.GetSnapshotSchedule", method: "Neon/GetSnapshotSchedule", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/backup_schedule")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<BackupSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1833,6 +1896,7 @@ pub fn grant_permission_to_project(req: GrantPermissionToProjectRequest) -> Proj
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.GrantPermissionToProject", method: "Neon/GrantPermissionToProject", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/permissions")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1850,6 +1914,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> Vec<ApiKeysListResponseItem>
     let target: str = "/api_keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListApiKeys", method: "Neon/ListApiKeys", system: "neon-api", attributes: [("url.template", .Str("/api_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<Vec<ApiKeysListResponseItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1868,6 +1933,7 @@ pub fn list_organization_vpc_endpoints(req: ListOrganizationVPCEndpointsRequest)
     target.push("/vpc_endpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListOrganizationVPCEndpoints", method: "Neon/ListOrganizationVPCEndpoints", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/vpc/region/{region_id}/vpc_endpoints")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<VPCEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1885,6 +1951,7 @@ pub fn list_organization_vpc_endpoints_all_regions(req: ListOrganizationVPCEndpo
     target.push("/vpc/vpc_endpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListOrganizationVPCEndpointsAllRegions", method: "Neon/ListOrganizationVPCEndpointsAllRegions", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/vpc/vpc_endpoints")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<VPCEndpointsWithRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1904,6 +1971,7 @@ pub fn list_org_api_keys(req: ListOrgApiKeysRequest) -> Vec<OrgApiKeysListRespon
     target.push("/api_keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListOrgApiKeys", method: "Neon/ListOrgApiKeys", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/api_keys")), ("neon.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<Vec<OrgApiKeysListResponseItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -1929,6 +1997,7 @@ pub fn list_project_branch_databases(req: ListProjectBranchDatabasesRequest) -> 
     target.push("/databases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectBranchDatabases", method: "Neon/ListProjectBranchDatabases", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/databases")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_branch_databases_match(f) }, { res, mode => distilled.json_body<DatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +2026,7 @@ pub fn list_project_branch_endpoints(req: ListProjectBranchEndpointsRequest) -> 
     target.push("/endpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectBranchEndpoints", method: "Neon/ListProjectBranchEndpoints", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/endpoints")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_branch_endpoints_match(f) }, { res, mode => distilled.json_body<EndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2003,6 +2073,7 @@ pub fn list_project_branches(req: ListProjectBranchesRequest) -> ListProjectBran
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectBranches", method: "Neon/ListProjectBranches", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("search", distilled.told(req.search)), ("sort_by", distilled.told(req.sort_by)), ("cursor", distilled.told(req.cursor)), ("sort_order", distilled.told(req.sort_order)), ("limit", distilled.told(req.limit)), ("include_deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_branches_match(f) }, { res, mode => distilled.json_body<ListProjectBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2064,6 +2135,7 @@ pub fn list_project_branch_roles(req: ListProjectBranchRolesRequest) -> RolesRes
     target.push("/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectBranchRoles", method: "Neon/ListProjectBranchRoles", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/roles")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_project_branch_roles_match(f) }, { res, mode => distilled.json_body<RolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2162,7 @@ pub fn list_project_endpoints(req: ListProjectEndpointsRequest) -> EndpointsResp
     target.push("/endpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectEndpoints", method: "Neon/ListProjectEndpoints", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_endpoints_match(f) }, { res, mode => distilled.json_body<EndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2118,6 +2191,7 @@ pub fn list_project_members(req: ListProjectMembersRequest) -> ProjectMembers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectMembers", method: "Neon/ListProjectMembers", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/members")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2183,6 +2257,7 @@ pub fn list_project_operations(req: ListProjectOperationsRequest) -> ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectOperations", method: "Neon/ListProjectOperations", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/operations")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_operations_match(f) }, { res, mode => distilled.json_body<ListProjectOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2242,6 +2317,7 @@ pub fn list_project_permissions(req: ListProjectPermissionsRequest) -> ProjectPe
     target.push("/permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectPermissions", method: "Neon/ListProjectPermissions", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/permissions")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_permissions_match(f) }, { res, mode => distilled.json_body<ProjectPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2281,6 +2357,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjects", method: "Neon/ListProjects", system: "neon-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("org_id", distilled.told(req.org_id)), ("timeout", distilled.told(req.timeout)), ("recoverable", distilled.told(req.recoverable))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2331,6 +2408,7 @@ pub fn list_project_vpc_endpoints(req: ListProjectVPCEndpointsRequest) -> VPCEnd
     target.push("/vpc_endpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListProjectVPCEndpoints", method: "Neon/ListProjectVPCEndpoints", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/vpc_endpoints")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<VPCEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2358,6 +2436,7 @@ pub fn list_shared_projects(req: ListSharedProjectsRequest) -> ListSharedProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListSharedProjects", method: "Neon/ListSharedProjects", system: "neon-api", attributes: [("url.template", .Str("/projects/shared"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ListSharedProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2409,6 +2488,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     target.push("/snapshots")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Neon.ListSnapshots", method: "Neon/ListSnapshots", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/snapshots")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ListSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2427,6 +2507,7 @@ pub fn remove_organization_member(req: RemoveOrganizationMemberRequest) -> std.j
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.RemoveOrganizationMember", method: "Neon/RemoveOrganizationMember", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/members/{member_id}")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2450,6 +2531,7 @@ pub fn remove_project_member_role(req: RemoveProjectMemberRoleRequest) -> Projec
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.RemoveProjectMemberRole", method: "Neon/RemoveProjectMemberRole", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/members/{member_id}/role")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("member_id", distilled.to_value(req.member_id)), ("confirm_self_lockout", distilled.told(req.confirm_self_lockout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectMemberRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2479,6 +2561,7 @@ pub fn reset_project_branch_role_password(req: ResetProjectBranchRolePasswordReq
     target.push("/reset_password")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.ResetProjectBranchRolePassword", method: "Neon/ResetProjectBranchRolePassword", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/roles/{role_name}/reset_password")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("role_name", distilled.to_value(req.role_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => reset_project_branch_role_password_match(f) }, { res, mode => distilled.json_body<ResetProjectBranchRolePasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2507,6 +2590,7 @@ pub fn restart_project_endpoint(req: RestartProjectEndpointRequest) -> RestartPr
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.RestartProjectEndpoint", method: "Neon/RestartProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints/{endpoint_id}/restart")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_project_endpoint_match(f) }, { res, mode => distilled.json_body<RestartProjectEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2544,6 +2628,7 @@ pub fn restore_project_branch(req: RestoreProjectBranchRequest) -> RestoreProjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.RestoreProjectBranch", method: "Neon/RestoreProjectBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/restore")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_project_branch_match(f) }, { res, mode => distilled.json_body<RestoreProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2571,6 +2656,7 @@ pub fn revoke_api_key(req: RevokeApiKeyRequest) -> ApiKeyRevokeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api_keys/{key_id}"))]
     distilled.set_fact(mut facts, "neon.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Neon.RevokeApiKey", method: "Neon/RevokeApiKey", system: "neon-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyRevokeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2595,6 +2681,7 @@ pub fn revoke_org_api_key(req: RevokeOrgApiKeyRequest) -> RevokeOrgApiKeyRespons
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/organizations/{org_id}/api_keys/{key_id}")), ("neon.org_id", .Str(req.org_id.clone()))]
     distilled.set_fact(mut facts, "neon.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Neon.RevokeOrgApiKey", method: "Neon/RevokeOrgApiKey", system: "neon-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<RevokeOrgApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2613,6 +2700,7 @@ pub fn revoke_permission_from_project(req: RevokePermissionFromProjectRequest) -
     distilled.push_label(mut target, "permission_id", req.permission_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Neon.RevokePermissionFromProject", method: "Neon/RevokePermissionFromProject", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/permissions/{permission_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("permission_id", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2638,6 +2726,7 @@ pub fn set_default_project_branch(req: SetDefaultProjectBranchRequest) -> SetDef
     target.push("/set_as_default")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.SetDefaultProjectBranch", method: "Neon/SetDefaultProjectBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/set_as_default")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_project_branch_match(f) }, { res, mode => distilled.json_body<SetDefaultProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2669,6 +2758,7 @@ pub fn set_project_member_role(req: SetProjectMemberRoleRequest) -> ProjectMembe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Neon.SetProjectMemberRole", method: "Neon/SetProjectMemberRole", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/members/{member_id}/role")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("member_id", distilled.to_value(req.member_id)), ("confirm_self_demotion", distilled.told(req.confirm_self_demotion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<ProjectMemberRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2695,6 +2785,7 @@ pub fn set_snapshot_schedule(req: SetSnapshotScheduleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Neon.SetSnapshotSchedule", method: "Neon/SetSnapshotSchedule", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/backup_schedule")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2716,6 +2807,7 @@ pub fn start_anonymization(req: StartAnonymizationRequest) -> AnonymizedBranchSt
     target.push("/anonymize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.StartAnonymization", method: "Neon/StartAnonymization", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/anonymize")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<AnonymizedBranchStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2742,6 +2834,7 @@ pub fn start_project_endpoint(req: StartProjectEndpointRequest) -> StartProjectE
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.StartProjectEndpoint", method: "Neon/StartProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints/{endpoint_id}/start")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_project_endpoint_match(f) }, { res, mode => distilled.json_body<StartProjectEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2863,7 @@ pub fn suspend_project_endpoint(req: SuspendProjectEndpointRequest) -> SuspendPr
     target.push("/suspend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Neon.SuspendProjectEndpoint", method: "Neon/SuspendProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints/{endpoint_id}/suspend")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_project_endpoint_match(f) }, { res, mode => distilled.json_body<SuspendProjectEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2795,6 +2889,7 @@ pub fn transfer_neon_auth_provider_project(req: TransferNeonAuthProviderProjectR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.TransferNeonAuthProviderProject", method: "Neon/TransferNeonAuthProviderProject", system: "neon-api", attributes: [("url.template", .Str("/projects/auth/transfer_ownership"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthTransferAuthProviderProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2824,6 +2919,7 @@ pub fn transfer_projects_from_org_to_org(req: TransferProjectsFromOrgToOrgReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Neon.TransferProjectsFromOrgToOrg", method: "Neon/TransferProjectsFromOrgToOrg", system: "neon-api", attributes: [("url.template", .Str("/organizations/{source_org_id}/projects/transfer")), ("neon.source_org_id", .Str(req.source_org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_org_id", distilled.to_value(req.source_org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_projects_from_org_to_org_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2853,6 +2949,7 @@ pub fn update_masking_rules(req: UpdateMaskingRulesRequest) -> MaskingRulesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateMaskingRules", method: "Neon/UpdateMaskingRules", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/masking_rules")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<MaskingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2879,6 +2976,7 @@ pub fn update_neon_auth_allow_localhost(req: UpdateNeonAuthAllowLocalhostRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthAllowLocalhost", method: "Neon/UpdateNeonAuthAllowLocalhost", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/allow_localhost")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthAllowLocalhostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2904,6 +3002,7 @@ pub fn update_neon_auth_config(req: UpdateNeonAuthConfigRequest) -> NeonAuthConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthConfig", method: "Neon/UpdateNeonAuthConfig", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/config")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2937,6 +3036,7 @@ pub fn update_neon_auth_email_and_password_config(req: UpdateNeonAuthEmailAndPas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthEmailAndPasswordConfig", method: "Neon/UpdateNeonAuthEmailAndPasswordConfig", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/email_and_password")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthEmailAndPasswordConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2964,6 +3064,7 @@ pub fn update_neon_auth_email_provider(req: UpdateNeonAuthEmailProviderRequest) 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthEmailProvider", method: "Neon/UpdateNeonAuthEmailProvider", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/email_provider")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthEmailServerConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -2991,6 +3092,7 @@ pub fn update_neon_auth_magic_link_plugin(req: UpdateNeonAuthMagicLinkPluginRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthMagicLinkPlugin", method: "Neon/UpdateNeonAuthMagicLinkPlugin", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/plugins/magic-link")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthMagicLinkConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3020,6 +3122,7 @@ pub fn update_neon_auth_organization_plugin(req: UpdateNeonAuthOrganizationPlugi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthOrganizationPlugin", method: "Neon/UpdateNeonAuthOrganizationPlugin", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/plugins/organization")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthOrganizationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3049,6 +3152,7 @@ pub fn update_neon_auth_phone_number_plugin(req: UpdateNeonAuthPhoneNumberPlugin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthPhoneNumberPlugin", method: "Neon/UpdateNeonAuthPhoneNumberPlugin", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/plugins/phone-number")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthPhoneNumberConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3076,6 +3180,7 @@ pub fn update_neon_auth_user_role(req: UpdateNeonAuthUserRoleRequest) -> UpdateN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthUserRole", method: "Neon/UpdateNeonAuthUserRole", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}/role")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.auth_user_id", .Str(req.auth_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("auth_user_id", distilled.to_value(req.auth_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<UpdateNeonAuthUserRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3105,6 +3210,7 @@ pub fn update_neon_auth_webhook_config(req: UpdateNeonAuthWebhookConfigRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateNeonAuthWebhookConfig", method: "Neon/UpdateNeonAuthWebhookConfig", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/auth/webhooks")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<NeonAuthWebhookConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3130,6 +3236,7 @@ pub fn update_organization_member(req: UpdateOrganizationMemberRequest) -> Membe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateOrganizationMember", method: "Neon/UpdateOrganizationMember", system: "neon-api", attributes: [("url.template", .Str("/organizations/{org_id}/members/{member_id}")), ("neon.org_id", .Str(req.org_id.clone())), ("neon.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3158,6 +3265,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateProject", method: "Neon/UpdateProject", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}")), ("neon.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3192,6 +3300,7 @@ pub fn update_project_branch(req: UpdateProjectBranchRequest) -> UpdateProjectBr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateProjectBranch", method: "Neon/UpdateProjectBranch", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_branch_match(f) }, { res, mode => distilled.json_body<UpdateProjectBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3223,6 +3332,7 @@ pub fn update_project_branch_data_api(req: UpdateProjectBranchDataAPIRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateProjectBranchDataAPI", method: "Neon/UpdateProjectBranchDataAPI", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/data-api/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)
@@ -3254,6 +3364,7 @@ pub fn update_project_branch_database(req: UpdateProjectBranchDatabaseRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateProjectBranchDatabase", method: "Neon/UpdateProjectBranchDatabase", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/branches/{branch_id}/databases/{database_name}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.branch_id", .Str(req.branch_id.clone())), ("neon.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch_id", distilled.to_value(req.branch_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_branch_database_match(f) }, { res, mode => distilled.json_body<UpdateProjectBranchDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3402,7 @@ pub fn update_project_endpoint(req: UpdateProjectEndpointRequest) -> UpdateProje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateProjectEndpoint", method: "Neon/UpdateProjectEndpoint", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/endpoints/{endpoint_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateProjectEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3317,6 +3429,7 @@ pub fn update_snapshot(req: UpdateSnapshotRequest) -> UpdateSnapshotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Neon.UpdateSnapshot", method: "Neon/UpdateSnapshot", system: "neon-api", attributes: [("url.template", .Str("/projects/{project_id}/snapshots/{snapshot_id}")), ("neon.project_id", .Str(req.project_id.clone())), ("neon.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("snapshot_id", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => neon.api_match(f) }, { res, mode => distilled.json_body<UpdateSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail neon.api_error(found.id, failure)

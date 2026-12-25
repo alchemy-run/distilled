@@ -44,6 +44,7 @@ pub fn list_public_catalog_products(req: ListPublicCatalogProductsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListPublicCatalogProducts", method: "ProductCatalogPublicCatalogV2alpha1/ListPublicCatalogProducts", system: "scaleway-api", attributes: [("url.template", .Str("/product-catalog/v2alpha1/public-catalog/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("product_types", distilled.told(req.product_types)), ("status", distilled.told(req.status)), ("api_ids", distilled.told(req.api_ids)), ("global", distilled.told(req.global)), ("region", distilled.told(req.r#region)), ("zone", distilled.told(req.zone)), ("datacenter", distilled.told(req.datacenter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPublicCatalogProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

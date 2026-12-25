@@ -33,6 +33,7 @@ pub fn add_chat_thread_chat_participants(req: AddChatThreadChatParticipantsReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.AddChatThreadChatParticipants", method: "CommunicationChat/AddChatThreadChatParticipants", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/participants/:add")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_chat_thread_chat_participants_match(f) }, { res, mode => distilled.json_body<AddChatParticipantsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn chat_thread_list_chat_read_receipts(req: ChatThreadListChatReadReceiptsRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-15")? }
     let op = described(distilled.Operation { name: "CommunicationChat.ChatThreadListChatReadReceipts", method: "CommunicationChat/ChatThreadListChatReadReceipts", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/readReceipts")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id)), ("maxPageSize", distilled.told(req.max_page_size)), ("skip", distilled.told(req.skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chat_thread_list_chat_read_receipts_match(f) }, { res, mode => distilled.json_body<ChatMessageReadReceiptsCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn chat_thread_send_chat_read_receipt(req: ChatThreadSendChatReadReceiptRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.ChatThreadSendChatReadReceipt", method: "CommunicationChat/ChatThreadSendChatReadReceipt", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/readReceipts")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chat_thread_send_chat_read_receipt_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_chat_chat_thread(req: CreateChatChatThreadRequest) -> CreateChatTh
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.CreateChatChatThread", method: "CommunicationChat/CreateChatChatThread", system: "azure-api", attributes: [("url.template", .Str("/chat/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("repeatability-request-id", distilled.told(req.repeatability_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_chat_chat_thread_match(f) }, { res, mode => distilled.json_body<CreateChatThreadResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn delete_chat_chat_thread(req: DeleteChatChatThreadRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-03-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationChat.DeleteChatChatThread", method: "CommunicationChat/DeleteChatChatThread", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chat_chat_thread_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +247,7 @@ pub fn delete_chat_thread_chat_message(req: DeleteChatThreadChatMessageRequest) 
     distilled.push_query(mut target, "api-version", "2025-03-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationChat.DeleteChatThreadChatMessage", method: "CommunicationChat/DeleteChatThreadChatMessage", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/messages/{chatMessageId}")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone())), ("azure.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chat_thread_chat_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +280,7 @@ pub fn get_chat_thread_chat_message(req: GetChatThreadChatMessageRequest) -> Cha
     distilled.push_query(mut target, "api-version", "2025-03-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationChat.GetChatThreadChatMessage", method: "CommunicationChat/GetChatThreadChatMessage", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/messages/{chatMessageId}")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone())), ("azure.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_thread_chat_message_match(f) }, { res, mode => distilled.json_body<ChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +311,7 @@ pub fn get_chat_thread_chat_thread_properties(req: GetChatThreadChatThreadProper
     distilled.push_query(mut target, "api-version", "2025-03-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationChat.GetChatThreadChatThreadProperties", method: "CommunicationChat/GetChatThreadChatThreadProperties", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_thread_chat_thread_properties_match(f) }, { res, mode => distilled.json_body<ChatThreadProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +346,7 @@ pub fn list_chat_chat_threads(req: ListChatChatThreadsRequest) -> ChatThreadsIte
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-15")? }
     let op = described(distilled.Operation { name: "CommunicationChat.ListChatChatThreads", method: "CommunicationChat/ListChatChatThreads", system: "azure-api", attributes: [("url.template", .Str("/chat/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxPageSize", distilled.told(req.max_page_size)), ("startTime", distilled.told(req.start_time)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chat_chat_threads_match(f) }, { res, mode => distilled.json_body<ChatThreadsItemCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn list_chat_thread_chat_messages(req: ListChatThreadChatMessagesRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-15")? }
     let op = described(distilled.Operation { name: "CommunicationChat.ListChatThreadChatMessages", method: "CommunicationChat/ListChatThreadChatMessages", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/messages")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id)), ("maxPageSize", distilled.told(req.max_page_size)), ("startTime", distilled.told(req.start_time)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chat_thread_chat_messages_match(f) }, { res, mode => distilled.json_body<ChatMessagesCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +490,7 @@ pub fn list_chat_thread_chat_participants(req: ListChatThreadChatParticipantsReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-15")? }
     let op = described(distilled.Operation { name: "CommunicationChat.ListChatThreadChatParticipants", method: "CommunicationChat/ListChatThreadChatParticipants", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/participants")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id)), ("maxPageSize", distilled.told(req.max_page_size)), ("skip", distilled.told(req.skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chat_thread_chat_participants_match(f) }, { res, mode => distilled.json_body<ChatParticipantsCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +568,7 @@ pub fn remove_chat_thread_chat_participant(req: RemoveChatThreadChatParticipantR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.RemoveChatThreadChatParticipant", method: "CommunicationChat/RemoveChatThreadChatParticipant", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/participants/:remove")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_chat_thread_chat_participant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +609,7 @@ pub fn send_chat_thread_chat_message(req: SendChatThreadChatMessageRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.SendChatThreadChatMessage", method: "CommunicationChat/SendChatThreadChatMessage", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/messages")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_chat_thread_chat_message_match(f) }, { res, mode => distilled.json_body<SendChatMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +647,7 @@ pub fn send_chat_thread_typing_notification(req: SendChatThreadTypingNotificatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.SendChatThreadTypingNotification", method: "CommunicationChat/SendChatThreadTypingNotification", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/typing")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_chat_thread_typing_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +689,7 @@ pub fn update_chat_thread_chat_message(req: UpdateChatThreadChatMessageRequest) 
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.UpdateChatThreadChatMessage", method: "CommunicationChat/UpdateChatThreadChatMessage", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}/messages/{chatMessageId}")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone())), ("azure.chat_message_id", .Str(req.chat_message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id)), ("chatMessageId", distilled.to_value(req.chat_message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chat_thread_chat_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +730,7 @@ pub fn update_chat_thread_chat_thread_properties(req: UpdateChatThreadChatThread
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationChat.UpdateChatThreadChatThreadProperties", method: "CommunicationChat/UpdateChatThreadChatThreadProperties", system: "azure-api", attributes: [("url.template", .Str("/chat/threads/{chatThreadId}")), ("azure.chat_thread_id", .Str(req.chat_thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("chatThreadId", distilled.to_value(req.chat_thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chat_thread_chat_thread_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

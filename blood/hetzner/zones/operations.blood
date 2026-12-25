@@ -28,6 +28,7 @@ pub fn create_zone(req: CreateZoneRequest) -> CreateZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateZone", method: "Zones/CreateZone", system: "hetzner-api", attributes: [("url.template", .Str("/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_zone(req: DeleteZoneRequest) -> DeleteZoneResponse
     distilled.push_label(mut target, "id_or_name", req.id_or_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hetzner.DeleteZone", method: "Zones/DeleteZone", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DeleteZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_zone(req: GetZoneRequest) -> GetZoneResponse
     distilled.push_label(mut target, "id_or_name", req.id_or_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.GetZone", method: "Zones/GetZone", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn get_zone_zonefile(req: GetZoneZonefileRequest) -> GetZoneZonefileResponse
     target.push("/zonefile")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.GetZoneZonefile", method: "Zones/GetZoneZonefile", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/zonefile")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetZoneZonefileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn list_zones(req: ListZonesRequest) -> ListZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListZones", method: "Zones/ListZones", system: "hetzner-api", attributes: [("url.template", .Str("/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("mode", distilled.told(req.mode)), ("label_selector", distilled.told(req.label_selector)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn update_zone(req: UpdateZoneRequest) -> UpdateZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.UpdateZone", method: "Zones/UpdateZone", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

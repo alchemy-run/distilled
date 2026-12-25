@@ -34,6 +34,7 @@ pub fn accept_shared_directory(req: AcceptSharedDirectoryRequest) -> AcceptShare
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.AcceptSharedDirectory", method: "DirectoryService/AcceptSharedDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ShareNotes"], []) }
     match move distilled.execute(op, to, call, { f => accept_shared_directory_match(f) }, { res, mode => distilled.json_body<AcceptSharedDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn add_ip_routes(req: AddIpRoutesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.AddIpRoutes", method: "DirectoryService/AddIpRoutes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_ip_routes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn add_region(req: AddRegionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.AddRegion", method: "DirectoryService/AddRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.AddTagsToResource", method: "DirectoryService/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn cancel_schema_extension(req: CancelSchemaExtensionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CancelSchemaExtension", method: "DirectoryService/CancelSchemaExtension", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_schema_extension_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn connect_directory(req: ConnectDirectoryRequest) -> ConnectDirectoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ConnectDirectory", method: "DirectoryService/ConnectDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => connect_directory_match(f) }, { res, mode => distilled.json_body<ConnectDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +317,7 @@ pub fn create_alias(req: CreateAliasRequest) -> CreateAliasResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateAlias", method: "DirectoryService/CreateAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alias_match(f) }, { res, mode => distilled.json_body<CreateAliasResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +364,7 @@ pub fn create_computer(req: CreateComputerRequest) -> CreateComputerResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateComputer", method: "DirectoryService/CreateComputer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_computer_match(f) }, { res, mode => distilled.json_body<CreateComputerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +414,7 @@ pub fn create_conditional_forwarder(req: CreateConditionalForwarderRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateConditionalForwarder", method: "DirectoryService/CreateConditionalForwarder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conditional_forwarder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +470,7 @@ pub fn create_directory(req: CreateDirectoryRequest) -> CreateDirectoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateDirectory", method: "DirectoryService/CreateDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_directory_match(f) }, { res, mode => distilled.json_body<CreateDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +518,7 @@ pub fn create_hybrid_ad(req: CreateHybridADRequest) -> CreateHybridADResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateHybridAD", method: "DirectoryService/CreateHybridAD", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hybrid_ad_match(f) }, { res, mode => distilled.json_body<CreateHybridADResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +563,7 @@ pub fn create_log_subscription(req: CreateLogSubscriptionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateLogSubscription", method: "DirectoryService/CreateLogSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_log_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +619,7 @@ pub fn create_microsoft_ad(req: CreateMicrosoftADRequest) -> CreateMicrosoftADRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateMicrosoftAD", method: "DirectoryService/CreateMicrosoftAD", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_microsoft_ad_match(f) }, { res, mode => distilled.json_body<CreateMicrosoftADResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +661,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> CreateSnapshotResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateSnapshot", method: "DirectoryService/CreateSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => distilled.json_body<CreateSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +715,7 @@ pub fn create_trust(req: CreateTrustRequest) -> CreateTrustResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.CreateTrust", method: "DirectoryService/CreateTrust", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TrustPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_trust_match(f) }, { res, mode => distilled.json_body<CreateTrustResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +759,7 @@ pub fn delete_ad_assessment(req: DeleteADAssessmentRequest) -> DeleteADAssessmen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeleteADAssessment", method: "DirectoryService/DeleteADAssessment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ad_assessment_match(f) }, { res, mode => distilled.json_body<DeleteADAssessmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +802,7 @@ pub fn delete_conditional_forwarder(req: DeleteConditionalForwarderRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeleteConditionalForwarder", method: "DirectoryService/DeleteConditionalForwarder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_conditional_forwarder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +846,7 @@ pub fn delete_directory(req: DeleteDirectoryRequest) -> DeleteDirectoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeleteDirectory", method: "DirectoryService/DeleteDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_directory_match(f) }, { res, mode => distilled.json_body<DeleteDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +883,7 @@ pub fn delete_log_subscription(req: DeleteLogSubscriptionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeleteLogSubscription", method: "DirectoryService/DeleteLogSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +921,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> DeleteSnapshotResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeleteSnapshot", method: "DirectoryService/DeleteSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +962,7 @@ pub fn delete_trust(req: DeleteTrustRequest) -> DeleteTrustResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeleteTrust", method: "DirectoryService/DeleteTrust", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_match(f) }, { res, mode => distilled.json_body<DeleteTrustResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1007,7 @@ pub fn deregister_certificate(req: DeregisterCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeregisterCertificate", method: "DirectoryService/DeregisterCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1050,7 @@ pub fn deregister_event_topic(req: DeregisterEventTopicRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DeregisterEventTopic", method: "DirectoryService/DeregisterEventTopic", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_event_topic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1091,7 @@ pub fn describe_ad_assessment(req: DescribeADAssessmentRequest) -> DescribeADAss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeADAssessment", method: "DirectoryService/DescribeADAssessment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ad_assessment_match(f) }, { res, mode => distilled.json_body<DescribeADAssessmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1132,7 @@ pub fn describe_ca_enrollment_policy(req: DescribeCAEnrollmentPolicyRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeCAEnrollmentPolicy", method: "DirectoryService/DescribeCAEnrollmentPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ca_enrollment_policy_match(f) }, { res, mode => distilled.json_body<DescribeCAEnrollmentPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1174,7 @@ pub fn describe_certificate(req: DescribeCertificateRequest) -> DescribeCertific
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeCertificate", method: "DirectoryService/DescribeCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificate_match(f) }, { res, mode => distilled.json_body<DescribeCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1222,7 @@ pub fn describe_client_authentication_settings(req: DescribeClientAuthentication
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeClientAuthenticationSettings", method: "DirectoryService/DescribeClientAuthenticationSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_client_authentication_settings_match(f) }, { res, mode => distilled.json_body<DescribeClientAuthenticationSettingsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1274,6 +1301,7 @@ pub fn describe_conditional_forwarders(req: DescribeConditionalForwardersRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeConditionalForwarders", method: "DirectoryService/DescribeConditionalForwarders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_conditional_forwarders_match(f) }, { res, mode => distilled.json_body<DescribeConditionalForwardersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1351,7 @@ pub fn describe_directories(req: DescribeDirectoriesRequest) -> DescribeDirector
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeDirectories", method: "DirectoryService/DescribeDirectories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ShareNotes", "SharedSecret"], []) }
     match move distilled.execute(op, to, call, { f => describe_directories_match(f) }, { res, mode => distilled.json_body<DescribeDirectoriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1426,7 @@ pub fn describe_directory_data_access(req: DescribeDirectoryDataAccessRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeDirectoryDataAccess", method: "DirectoryService/DescribeDirectoryDataAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_directory_data_access_match(f) }, { res, mode => distilled.json_body<DescribeDirectoryDataAccessResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1470,7 @@ pub fn describe_domain_controllers(req: DescribeDomainControllersRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeDomainControllers", method: "DirectoryService/DescribeDomainControllers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_controllers_match(f) }, { res, mode => distilled.json_body<DescribeDomainControllersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1498,6 +1529,7 @@ pub fn describe_event_topics(req: DescribeEventTopicsRequest) -> DescribeEventTo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeEventTopics", method: "DirectoryService/DescribeEventTopics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_topics_match(f) }, { res, mode => distilled.json_body<DescribeEventTopicsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1541,6 +1573,7 @@ pub fn describe_hybrid_ad_update(req: DescribeHybridADUpdateRequest) -> Describe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeHybridADUpdate", method: "DirectoryService/DescribeHybridADUpdate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_hybrid_ad_update_match(f) }, { res, mode => distilled.json_body<DescribeHybridADUpdateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1618,7 @@ pub fn describe_ldaps_settings(req: DescribeLDAPSSettingsRequest) -> DescribeLDA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeLDAPSSettings", method: "DirectoryService/DescribeLDAPSSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ldaps_settings_match(f) }, { res, mode => distilled.json_body<DescribeLDAPSSettingsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1663,6 +1697,7 @@ pub fn describe_regions(req: DescribeRegionsRequest) -> DescribeRegionsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeRegions", method: "DirectoryService/DescribeRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_regions_match(f) }, { res, mode => distilled.json_body<DescribeRegionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1776,7 @@ pub fn describe_settings(req: DescribeSettingsRequest) -> DescribeSettingsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeSettings", method: "DirectoryService/DescribeSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_settings_match(f) }, { res, mode => distilled.json_body<DescribeSettingsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1785,6 +1821,7 @@ pub fn describe_shared_directories(req: DescribeSharedDirectoriesRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeSharedDirectories", method: "DirectoryService/DescribeSharedDirectories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ShareNotes"], []) }
     match move distilled.execute(op, to, call, { f => describe_shared_directories_match(f) }, { res, mode => distilled.json_body<DescribeSharedDirectoriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1867,6 +1904,7 @@ pub fn describe_snapshots(req: DescribeSnapshotsRequest) -> DescribeSnapshotsRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeSnapshots", method: "DirectoryService/DescribeSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshots_match(f) }, { res, mode => distilled.json_body<DescribeSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1946,6 +1984,7 @@ pub fn describe_trusts(req: DescribeTrustsRequest) -> DescribeTrustsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeTrusts", method: "DirectoryService/DescribeTrusts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trusts_match(f) }, { res, mode => distilled.json_body<DescribeTrustsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2024,6 +2063,7 @@ pub fn describe_update_directory(req: DescribeUpdateDirectoryRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DescribeUpdateDirectory", method: "DirectoryService/DescribeUpdateDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_update_directory_match(f) }, { res, mode => distilled.json_body<DescribeUpdateDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2105,6 +2145,7 @@ pub fn disable_ca_enrollment_policy(req: DisableCAEnrollmentPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DisableCAEnrollmentPolicy", method: "DirectoryService/DisableCAEnrollmentPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_ca_enrollment_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2149,6 +2190,7 @@ pub fn disable_client_authentication(req: DisableClientAuthenticationRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DisableClientAuthentication", method: "DirectoryService/DisableClientAuthentication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_client_authentication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2194,6 +2236,7 @@ pub fn disable_directory_data_access(req: DisableDirectoryDataAccessRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DisableDirectoryDataAccess", method: "DirectoryService/DisableDirectoryDataAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_directory_data_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2238,6 +2281,7 @@ pub fn disable_ldaps(req: DisableLDAPSRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DisableLDAPS", method: "DirectoryService/DisableLDAPS", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_ldaps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2322,7 @@ pub fn disable_radius(req: DisableRadiusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DisableRadius", method: "DirectoryService/DisableRadius", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_radius_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2317,6 +2362,7 @@ pub fn disable_sso(req: DisableSsoRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.DisableSso", method: "DirectoryService/DisableSso", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => disable_sso_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2365,6 +2411,7 @@ pub fn enable_ca_enrollment_policy(req: EnableCAEnrollmentPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.EnableCAEnrollmentPolicy", method: "DirectoryService/EnableCAEnrollmentPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_ca_enrollment_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2411,6 +2458,7 @@ pub fn enable_client_authentication(req: EnableClientAuthenticationRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.EnableClientAuthentication", method: "DirectoryService/EnableClientAuthentication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_client_authentication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2505,7 @@ pub fn enable_directory_data_access(req: EnableDirectoryDataAccessRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.EnableDirectoryDataAccess", method: "DirectoryService/EnableDirectoryDataAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_directory_data_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2551,7 @@ pub fn enable_ldaps(req: EnableLDAPSRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.EnableLDAPS", method: "DirectoryService/EnableLDAPS", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_ldaps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2546,6 +2596,7 @@ pub fn enable_radius(req: EnableRadiusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.EnableRadius", method: "DirectoryService/EnableRadius", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SharedSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => enable_radius_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2589,6 +2640,7 @@ pub fn enable_sso(req: EnableSsoRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.EnableSso", method: "DirectoryService/EnableSso", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => enable_sso_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2621,6 +2673,7 @@ pub fn get_directory_limits(req: GetDirectoryLimitsRequest) -> GetDirectoryLimit
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.GetDirectoryLimits", method: "DirectoryService/GetDirectoryLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_directory_limits_match(f) }, { res, mode => distilled.json_body<GetDirectoryLimitsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2656,6 +2709,7 @@ pub fn get_snapshot_limits(req: GetSnapshotLimitsRequest) -> GetSnapshotLimitsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.GetSnapshotLimits", method: "DirectoryService/GetSnapshotLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_limits_match(f) }, { res, mode => distilled.json_body<GetSnapshotLimitsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2697,6 +2751,7 @@ pub fn list_ad_assessments(req: ListADAssessmentsRequest) -> ListADAssessmentsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ListADAssessments", method: "DirectoryService/ListADAssessments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ad_assessments_match(f) }, { res, mode => distilled.json_body<ListADAssessmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2774,6 +2829,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ListCertificates", method: "DirectoryService/ListCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificates_match(f) }, { res, mode => distilled.json_body<ListCertificatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2850,6 +2906,7 @@ pub fn list_ip_routes(req: ListIpRoutesRequest) -> ListIpRoutesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ListIpRoutes", method: "DirectoryService/ListIpRoutes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ip_routes_match(f) }, { res, mode => distilled.json_body<ListIpRoutesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2924,6 +2981,7 @@ pub fn list_log_subscriptions(req: ListLogSubscriptionsRequest) -> ListLogSubscr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ListLogSubscriptions", method: "DirectoryService/ListLogSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_log_subscriptions_match(f) }, { res, mode => distilled.json_body<ListLogSubscriptionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2997,6 +3055,7 @@ pub fn list_schema_extensions(req: ListSchemaExtensionsRequest) -> ListSchemaExt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ListSchemaExtensions", method: "DirectoryService/ListSchemaExtensions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_extensions_match(f) }, { res, mode => distilled.json_body<ListSchemaExtensionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3071,6 +3130,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ListTagsForResource", method: "DirectoryService/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3151,6 +3211,7 @@ pub fn register_certificate(req: RegisterCertificateRequest) -> RegisterCertific
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RegisterCertificate", method: "DirectoryService/RegisterCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_certificate_match(f) }, { res, mode => distilled.json_body<RegisterCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3198,6 +3259,7 @@ pub fn register_event_topic(req: RegisterEventTopicRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RegisterEventTopic", method: "DirectoryService/RegisterEventTopic", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_event_topic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3236,6 +3298,7 @@ pub fn reject_shared_directory(req: RejectSharedDirectoryRequest) -> RejectShare
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RejectSharedDirectory", method: "DirectoryService/RejectSharedDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_shared_directory_match(f) }, { res, mode => distilled.json_body<RejectSharedDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3277,6 +3340,7 @@ pub fn remove_ip_routes(req: RemoveIpRoutesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RemoveIpRoutes", method: "DirectoryService/RemoveIpRoutes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_ip_routes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3319,6 +3383,7 @@ pub fn remove_region(req: RemoveRegionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RemoveRegion", method: "DirectoryService/RemoveRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3359,6 +3424,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RemoveTagsFromResource", method: "DirectoryService/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3411,6 +3477,7 @@ pub fn reset_user_password(req: ResetUserPasswordRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ResetUserPassword", method: "DirectoryService/ResetUserPassword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NewPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => reset_user_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3456,6 +3523,7 @@ pub fn restore_from_snapshot(req: RestoreFromSnapshotRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.RestoreFromSnapshot", method: "DirectoryService/RestoreFromSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_from_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3515,6 +3583,7 @@ pub fn share_directory(req: ShareDirectoryRequest) -> ShareDirectoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.ShareDirectory", method: "DirectoryService/ShareDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ShareNotes"], [], []) }
     match move distilled.execute(op, to, call, { f => share_directory_match(f) }, { res, mode => distilled.json_body<ShareDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3574,6 +3643,7 @@ pub fn start_ad_assessment(req: StartADAssessmentRequest) -> StartADAssessmentRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.StartADAssessment", method: "DirectoryService/StartADAssessment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ad_assessment_match(f) }, { res, mode => distilled.json_body<StartADAssessmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3618,6 +3688,7 @@ pub fn start_schema_extension(req: StartSchemaExtensionRequest) -> StartSchemaEx
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.StartSchemaExtension", method: "DirectoryService/StartSchemaExtension", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_schema_extension_match(f) }, { res, mode => distilled.json_body<StartSchemaExtensionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3659,6 +3730,7 @@ pub fn unshare_directory(req: UnshareDirectoryRequest) -> UnshareDirectoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UnshareDirectory", method: "DirectoryService/UnshareDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_directory_match(f) }, { res, mode => distilled.json_body<UnshareDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3703,6 +3775,7 @@ pub fn update_conditional_forwarder(req: UpdateConditionalForwarderRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateConditionalForwarder", method: "DirectoryService/UpdateConditionalForwarder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conditional_forwarder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3752,6 +3825,7 @@ pub fn update_directory_setup(req: UpdateDirectorySetupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateDirectorySetup", method: "DirectoryService/UpdateDirectorySetup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_directory_setup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3808,6 +3882,7 @@ pub fn update_hybrid_ad(req: UpdateHybridADRequest) -> UpdateHybridADResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateHybridAD", method: "DirectoryService/UpdateHybridAD", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hybrid_ad_match(f) }, { res, mode => distilled.json_body<UpdateHybridADResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3855,6 +3930,7 @@ pub fn update_number_of_domain_controllers(req: UpdateNumberOfDomainControllersR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateNumberOfDomainControllers", method: "DirectoryService/UpdateNumberOfDomainControllers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_number_of_domain_controllers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3897,6 +3973,7 @@ pub fn update_radius(req: UpdateRadiusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateRadius", method: "DirectoryService/UpdateRadius", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SharedSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_radius_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3939,6 +4016,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateSettings", method: "DirectoryService/UpdateSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_match(f) }, { res, mode => distilled.json_body<UpdateSettingsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3982,6 +4060,7 @@ pub fn update_trust(req: UpdateTrustRequest) -> UpdateTrustResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.UpdateTrust", method: "DirectoryService/UpdateTrust", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trust_match(f) }, { res, mode => distilled.json_body<UpdateTrustResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4022,6 +4101,7 @@ pub fn verify_trust(req: VerifyTrustRequest) -> VerifyTrustResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryService.VerifyTrust", method: "DirectoryService/VerifyTrust", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_trust_match(f) }, { res, mode => distilled.json_body<VerifyTrustResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

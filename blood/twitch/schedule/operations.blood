@@ -33,6 +33,7 @@ pub fn create_channel_stream_schedule_segment(req: CreateChannelStreamScheduleSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.CreateChannelStreamScheduleSegment", method: "Schedule/CreateChannelStreamScheduleSegment", system: "twitch-api", attributes: [("url.template", .Str("/schedule/segment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateChannelStreamScheduleSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn delete_channel_stream_schedule_segment(req: DeleteChannelStreamScheduleSe
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteChannelStreamScheduleSegment", method: "Schedule/DeleteChannelStreamScheduleSegment", system: "twitch-api", attributes: [("url.template", .Str("/schedule/segment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn get_channel_icalendar(req: GetChannelIcalendarRequest) -> ()
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChannelIcalendar", method: "Schedule/GetChannelIcalendar", system: "twitch-api", attributes: [("url.template", .Str("/schedule/icalendar"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn get_channel_stream_schedule(req: GetChannelStreamScheduleRequest) -> GetC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChannelStreamSchedule", method: "Schedule/GetChannelStreamSchedule", system: "twitch-api", attributes: [("url.template", .Str("/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.told(req.id)), ("start_time", distilled.told(req.start_time)), ("utc_offset", distilled.told(req.utc_offset)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChannelStreamScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -173,6 +177,7 @@ pub fn update_channel_stream_schedule(req: UpdateChannelStreamScheduleRequest) -
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Twitch.UpdateChannelStreamSchedule", method: "Schedule/UpdateChannelStreamSchedule", system: "twitch-api", attributes: [("url.template", .Str("/schedule/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("is_vacation_enabled", distilled.told(req.is_vacation_enabled)), ("vacation_start_time", distilled.told(req.vacation_start_time)), ("vacation_end_time", distilled.told(req.vacation_end_time)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -206,6 +211,7 @@ pub fn update_channel_stream_schedule_segment(req: UpdateChannelStreamScheduleSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateChannelStreamScheduleSegment", method: "Schedule/UpdateChannelStreamScheduleSegment", system: "twitch-api", attributes: [("url.template", .Str("/schedule/segment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateChannelStreamScheduleSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

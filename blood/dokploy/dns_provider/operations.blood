@@ -27,6 +27,7 @@ pub fn create_dns_provider(req: CreateDnsProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateDnsProvider", method: "DnsProvider/CreateDnsProvider", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "apiKey", "apiToken", "applicationSecret", "secretAccessKey", "secretApiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn create_dns_provider_record(req: CreateDnsProviderRecordRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateDnsProviderRecord", method: "DnsProvider/CreateDnsProviderRecord", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.createRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_provider_record_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn delete_dns_provider(req: DeleteDnsProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteDnsProvider", method: "DnsProvider/DeleteDnsProvider", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn delete_dns_provider_record(req: DeleteDnsProviderRecordRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteDnsProviderRecord", method: "DnsProvider/DeleteDnsProviderRecord", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.deleteRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_provider_record_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn get_dns_provider(req: GetDnsProviderRequest) -> std.json.Value
     distilled.push_query(mut target, "dnsProviderId", req.dns_provider_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDnsProvider", method: "DnsProvider/GetDnsProvider", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsProviderId", distilled.to_value(req.dns_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +179,7 @@ pub fn list_dns_provider_records(req: ListDnsProviderRecordsRequest) -> std.json
     distilled.push_query(mut target, "zoneId", req.zone_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDnsProviderRecords", method: "DnsProvider/ListDnsProviderRecords", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.listRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsProviderId", distilled.to_value(req.dns_provider_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_provider_records_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +205,7 @@ pub fn list_dns_providers(req: ListDnsProvidersRequest) -> std.json.Value
     let target: str = "/dnsProvider.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDnsProviders", method: "DnsProvider/ListDnsProviders", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +232,7 @@ pub fn list_dns_provider_zones(req: ListDnsProviderZonesRequest) -> std.json.Val
     distilled.push_query(mut target, "dnsProviderId", req.dns_provider_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDnsProviderZones", method: "DnsProvider/ListDnsProviderZones", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.listZones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsProviderId", distilled.to_value(req.dns_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_provider_zones_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +264,7 @@ pub fn test_dns_provider_connection(req: TestDnsProviderConnectionRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestDnsProviderConnection", method: "DnsProvider/TestDnsProviderConnection", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.testConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "apiKey", "apiToken", "applicationSecret", "secretAccessKey", "secretApiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => test_dns_provider_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +296,7 @@ pub fn update_dns_provider(req: UpdateDnsProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateDnsProvider", method: "DnsProvider/UpdateDnsProvider", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "apiKey", "apiToken", "applicationSecret", "secretAccessKey", "secretApiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_dns_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +333,7 @@ pub fn update_dns_provider_record(req: UpdateDnsProviderRecordRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateDnsProviderRecord", method: "DnsProvider/UpdateDnsProviderRecord", system: "dokploy-api", attributes: [("url.template", .Str("/dnsProvider.updateRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dns_provider_record_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

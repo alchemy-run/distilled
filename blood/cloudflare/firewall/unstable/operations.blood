@@ -17,6 +17,7 @@ pub fn delete_payload_logging_key_for_account(req: DeletePayloadLoggingKeyForAcc
     target.push("/firewall/payload_logging/key")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePayloadLoggingKeyForAccount", method: "Firewall/DeletePayloadLoggingKeyForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/firewall/payload_logging/key")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePayloadLoggingKeyForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn delete_payload_logging_key_for_zone(req: DeletePayloadLoggingKeyForZoneRe
     target.push("/firewall/payload_logging/key")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePayloadLoggingKeyForZone", method: "Firewall/DeletePayloadLoggingKeyForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/firewall/payload_logging/key")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePayloadLoggingKeyForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn get_payload_logging_key_for_account(req: GetPayloadLoggingKeyForAccountRe
     target.push("/firewall/payload_logging/key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPayloadLoggingKeyForAccount", method: "Firewall/GetPayloadLoggingKeyForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/firewall/payload_logging/key")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPayloadLoggingKeyForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -67,6 +70,7 @@ pub fn get_payload_logging_key_for_zone(req: GetPayloadLoggingKeyForZoneRequest)
     target.push("/firewall/payload_logging/key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPayloadLoggingKeyForZone", method: "Firewall/GetPayloadLoggingKeyForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/firewall/payload_logging/key")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPayloadLoggingKeyForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -91,6 +95,7 @@ pub fn update_payload_logging_key_for_account(req: UpdatePayloadLoggingKeyForAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePayloadLoggingKeyForAccount", method: "Firewall/UpdatePayloadLoggingKeyForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/firewall/payload_logging/key")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdatePayloadLoggingKeyForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -115,6 +120,7 @@ pub fn update_payload_logging_key_for_zone(req: UpdatePayloadLoggingKeyForZoneRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePayloadLoggingKeyForZone", method: "Firewall/UpdatePayloadLoggingKeyForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/firewall/payload_logging/key")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdatePayloadLoggingKeyForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

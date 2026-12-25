@@ -34,6 +34,7 @@ pub fn download_prepare(req: DownloadPrepareRequest) -> DownloadPrepareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DownloadPrepare", method: "ResultsService/DownloadPrepare", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.remote.ResultsService/PrepareDownload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_prepare_match(f) }, { res, mode => distilled.json_body<DownloadPrepareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn expire_result(req: ExpireResultRequest) -> ExpireResultResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExpireResult", method: "ResultsService/ExpireResult", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.remote.ResultsService/ExpireResult"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_result_match(f) }, { res, mode => distilled.json_body<ExpireResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn fetch_result(req: FetchResultRequest) -> FetchResultResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FetchResult", method: "ResultsService/FetchResult", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.remote.ResultsService/FetchResult"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_result_match(f) }, { res, mode => distilled.json_body<FetchResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn finalize_upload_result(req: FinalizeUploadResultRequest) -> FinalizeUploa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FinalizeUploadResult", method: "ResultsService/FinalizeUploadResult", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.remote.ResultsService/FinalizeUploadResult"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["finalizeToken"], [], []) }
     match move distilled.execute(op, to, call, { f => finalize_upload_result_match(f) }, { res, mode => distilled.json_body<FinalizeUploadResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn list_results(req: ListResultsRequest) -> ListResultsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListResults", method: "ResultsService/ListResults", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.remote.ResultsService/ListResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_results_match(f) }, { res, mode => distilled.json_body<ListResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +287,7 @@ pub fn prepare_upload_result(req: PrepareUploadResultRequest) -> PrepareUploadRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.PrepareUploadResult", method: "ResultsService/PrepareUploadResult", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.remote.ResultsService/PrepareUploadResult"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["finalizeToken"], []) }
     match move distilled.execute(op, to, call, { f => prepare_upload_result_match(f) }, { res, mode => distilled.json_body<PrepareUploadResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

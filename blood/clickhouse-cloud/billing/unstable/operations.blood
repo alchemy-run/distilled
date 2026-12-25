@@ -22,6 +22,7 @@ pub fn get_credit_balances(req: GetCreditBalancesRequest) -> CreditBalances
     target.push("/creditBalances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetCreditBalances", method: "Billing/GetCreditBalances", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/creditBalances")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<CreditBalances>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_inference_usage_cost(req: GetInferenceUsageCostRequest) -> InferenceU
     distilled.push_query(mut target, "to_date", req.to_date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetInferenceUsageCost", method: "Billing/GetInferenceUsageCost", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/inferenceUsageCost")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<InferenceUsageCost>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn get_observability_usage_cost(req: GetObservabilityUsageCostRequest) -> Ob
     distilled.push_query(mut target, "to_date", req.to_date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetObservabilityUsageCost", method: "Billing/GetObservabilityUsageCost", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/observabilityUsageCost")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ObservabilityUsageCost>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

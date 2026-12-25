@@ -23,6 +23,7 @@ pub fn get_services(req: GetServicesRequest) -> GetServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetServices", method: "BskyLabeler/GetServices", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.labeler.getServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dids", distilled.to_value(req.dids)), ("detailed", distilled.told(req.detailed)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

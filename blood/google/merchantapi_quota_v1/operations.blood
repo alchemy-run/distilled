@@ -25,6 +25,7 @@ pub fn get_accounts_limits(req: GetAccountsLimitsRequest) -> AccountLimit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsLimits", method: "merchantapi/GetAccountsLimits", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("quota/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_limits_match(f) }, { res, mode => distilled.json_body<AccountLimit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn list_accounts_limits(req: ListAccountsLimitsRequest) -> ListAccountLimits
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsLimits", method: "merchantapi/ListAccountsLimits", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("quota/v1/{+parent}/limits")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_limits_match(f) }, { res, mode => distilled.json_body<ListAccountLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn list_accounts_quotas(req: ListAccountsQuotasRequest) -> ListQuotaGroupsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsQuotas", method: "merchantapi/ListAccountsQuotas", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("quota/v1/{+parent}/quotas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_quotas_match(f) }, { res, mode => distilled.json_body<ListQuotaGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

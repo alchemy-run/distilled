@@ -28,6 +28,7 @@ pub fn add_item(req: AddItemRequest) -> AddItemResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.AddItem", method: "Collections/AddItem", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}/items")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<AddItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn add_item_by_slug(req: AddItemBySlugRequest) -> AddItemBySlugResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.AddItemBySlug", method: "Collections/AddItemBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}/items")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<AddItemBySlugResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn batch_update_items(req: BatchUpdateItemsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.BatchUpdateItems", method: "Collections/BatchUpdateItems", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}/items/batch")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn batch_update_items_by_slug(req: BatchUpdateItemsBySlugRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.BatchUpdateItemsBySlug", method: "Collections/BatchUpdateItemsBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}/items/batch")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CreateCollectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateCollection", method: "Collections/CreateCollection", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<CreateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +158,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteCollection", method: "Collections/DeleteCollection", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -170,6 +176,7 @@ pub fn delete_collection_by_slug(req: DeleteCollectionBySlugRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteCollectionBySlug", method: "Collections/DeleteCollectionBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -191,6 +198,7 @@ pub fn delete_item(req: DeleteItemRequest) -> ()
     distilled.push_label(mut target, "itemId", req.item_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteItem", method: "Collections/DeleteItem", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}/items/{itemId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone())), ("huggingface.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -210,6 +218,7 @@ pub fn delete_item_by_slug(req: DeleteItemBySlugRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteItemBySlug", method: "Collections/DeleteItemBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}/items/{slug}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -229,6 +238,7 @@ pub fn get_collection(req: GetCollectionRequest) -> GetCollectionResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetCollection", method: "Collections/GetCollection", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -246,6 +256,7 @@ pub fn get_collection_by_slug(req: GetCollectionBySlugRequest) -> GetCollectionB
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetCollectionBySlug", method: "Collections/GetCollectionBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetCollectionBySlugResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -266,6 +277,7 @@ pub fn get_collection_resource_group(req: GetCollectionResourceGroupRequest) -> 
     target.push("/resource-group")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetCollectionResourceGroup", method: "Collections/GetCollectionResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetCollectionResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -284,6 +296,7 @@ pub fn get_collection_resource_group_by_slug(req: GetCollectionResourceGroupBySl
     target.push("/resource-group")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetCollectionResourceGroupBySlug", method: "Collections/GetCollectionResourceGroupBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetCollectionResourceGroupBySlugResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -319,6 +332,7 @@ pub fn get_collections(req: GetCollectionsRequest) -> GetCollectionsResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetCollections", method: "Collections/GetCollections", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("item", distilled.told(req.item)), ("owner", distilled.told(req.owner)), ("q", distilled.told(req.q)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("expand", distilled.told(req.expand)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetCollectionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -346,6 +360,7 @@ pub fn set_collection_resource_group(req: SetCollectionResourceGroupRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetCollectionResourceGroup", method: "Collections/SetCollectionResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<SetCollectionResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -371,6 +386,7 @@ pub fn set_collection_resource_group_by_slug(req: SetCollectionResourceGroupBySl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetCollectionResourceGroupBySlug", method: "Collections/SetCollectionResourceGroupBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<SetCollectionResourceGroupBySlugResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -401,6 +417,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> UpdateCollectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateCollection", method: "Collections/UpdateCollection", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -429,6 +446,7 @@ pub fn update_collection_by_slug(req: UpdateCollectionBySlugRequest) -> UpdateCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateCollectionBySlug", method: "Collections/UpdateCollectionBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateCollectionBySlugResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -458,6 +476,7 @@ pub fn update_item(req: UpdateItemRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateItem", method: "Collections/UpdateItem", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}-{id}/items/{itemId}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.id", .Str(req.id.clone())), ("huggingface.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("id", distilled.to_value(req.id)), ("itemId", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -485,6 +504,7 @@ pub fn update_item_by_slug(req: UpdateItemBySlugRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateItemBySlug", method: "Collections/UpdateItemBySlug", system: "huggingface-api", attributes: [("url.template", .Str("/api/collections/{namespace}/{slug}/items/{slug}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn create_group_repository_storage_move(req: CreateGroupRepositoryStorageMov
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupRepositoryStorageMove", method: "GitLabStorageMoves/CreateGroupRepositoryStorageMove", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/group_repository_storage_moves"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_group_repository_storage_move2(req: CreateGroupRepositoryStorageMo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupRepositoryStorageMove2", method: "GitLabStorageMoves/CreateGroupRepositoryStorageMove2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/repository_storage_moves")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn create_project_repository_storage_move(req: CreateProjectRepositoryStorag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRepositoryStorageMove", method: "GitLabStorageMoves/CreateProjectRepositoryStorageMove", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/project_repository_storage_moves"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn create_project_repository_storage_move2(req: CreateProjectRepositoryStora
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRepositoryStorageMove2", method: "GitLabStorageMoves/CreateProjectRepositoryStorageMove2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository_storage_moves")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn create_snippet_repository_storage_move(req: CreateSnippetRepositoryStorag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSnippetRepositoryStorageMove", method: "GitLabStorageMoves/CreateSnippetRepositoryStorageMove", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippet_repository_storage_moves"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn create_snippet_repository_storage_move2(req: CreateSnippetRepositoryStora
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSnippetRepositoryStorageMove2", method: "GitLabStorageMoves/CreateSnippetRepositoryStorageMove2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets/{id}/repository_storage_moves")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSnippetsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -157,6 +163,7 @@ pub fn get_group_repository_storage_move(req: GetGroupRepositoryStorageMoveReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/group_repository_storage_moves/{repository_storage_move_id}"))]
     distilled.set_fact(mut facts, "gitlab.repository_storage_move_id", .Int(req.repository_storage_move_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupRepositoryStorageMove", method: "GitLabStorageMoves/GetGroupRepositoryStorageMove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repository_storage_move_id", distilled.to_value(req.repository_storage_move_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -177,6 +184,7 @@ pub fn get_group_repository_storage_move_by_repository_storage_move_id(req: GetG
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/repository_storage_moves/{repository_storage_move_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_storage_move_id", .Int(req.repository_storage_move_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupRepositoryStorageMoveByRepositoryStorageMoveId", method: "GitLabStorageMoves/GetGroupRepositoryStorageMoveByRepositoryStorageMoveId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_storage_move_id", distilled.to_value(req.repository_storage_move_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -201,6 +209,7 @@ priv fn get_group_repository_storage_moves_linked(req: GetGroupRepositoryStorage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupRepositoryStorageMoves", method: "GitLabStorageMoves/GetGroupRepositoryStorageMoves", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/group_repository_storage_moves"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_repository_storage_moves_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -269,6 +278,7 @@ priv fn get_group_repository_storage_moves2_linked(req: GetGroupRepositoryStorag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupRepositoryStorageMoves2", method: "GitLabStorageMoves/GetGroupRepositoryStorageMoves2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/repository_storage_moves")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_repository_storage_moves2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -329,6 +339,7 @@ pub fn get_project_repository_storage_move(req: GetProjectRepositoryStorageMoveR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/project_repository_storage_moves/{repository_storage_move_id}"))]
     distilled.set_fact(mut facts, "gitlab.repository_storage_move_id", .Int(req.repository_storage_move_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryStorageMove", method: "GitLabStorageMoves/GetProjectRepositoryStorageMove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repository_storage_move_id", distilled.to_value(req.repository_storage_move_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -349,6 +360,7 @@ pub fn get_project_repository_storage_move_by_repository_storage_move_id(req: Ge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/repository_storage_moves/{repository_storage_move_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_storage_move_id", .Int(req.repository_storage_move_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryStorageMoveByRepositoryStorageMoveId", method: "GitLabStorageMoves/GetProjectRepositoryStorageMoveByRepositoryStorageMoveId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_storage_move_id", distilled.to_value(req.repository_storage_move_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -373,6 +385,7 @@ priv fn get_project_repository_storage_moves_linked(req: GetProjectRepositorySto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryStorageMoves", method: "GitLabStorageMoves/GetProjectRepositoryStorageMoves", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/project_repository_storage_moves"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_storage_moves_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -440,6 +453,7 @@ priv fn get_project_repository_storage_moves2_linked(req: GetProjectRepositorySt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryStorageMoves2", method: "GitLabStorageMoves/GetProjectRepositoryStorageMoves2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository_storage_moves")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_storage_moves2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -500,6 +514,7 @@ pub fn get_snippet_repository_storage_move(req: GetSnippetRepositoryStorageMoveR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippet_repository_storage_moves/{repository_storage_move_id}"))]
     distilled.set_fact(mut facts, "gitlab.repository_storage_move_id", .Int(req.repository_storage_move_id))
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetRepositoryStorageMove", method: "GitLabStorageMoves/GetSnippetRepositoryStorageMove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repository_storage_move_id", distilled.to_value(req.repository_storage_move_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSnippetsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -520,6 +535,7 @@ pub fn get_snippet_repository_storage_move_by_repository_storage_move_id(req: Ge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippets/{id}/repository_storage_moves/{repository_storage_move_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_storage_move_id", .Int(req.repository_storage_move_id))
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetRepositoryStorageMoveByRepositoryStorageMoveId", method: "GitLabStorageMoves/GetSnippetRepositoryStorageMoveByRepositoryStorageMoveId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_storage_move_id", distilled.to_value(req.repository_storage_move_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSnippetsRepositoryStorageMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -544,6 +560,7 @@ priv fn get_snippet_repository_storage_moves_linked(req: GetSnippetRepositorySto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetRepositoryStorageMoves", method: "GitLabStorageMoves/GetSnippetRepositoryStorageMoves", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippet_repository_storage_moves"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_snippet_repository_storage_moves_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -612,6 +629,7 @@ priv fn get_snippet_repository_storage_moves2_linked(req: GetSnippetRepositorySt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetRepositoryStorageMoves2", method: "GitLabStorageMoves/GetSnippetRepositoryStorageMoves2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets/{id}/repository_storage_moves")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_snippet_repository_storage_moves2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

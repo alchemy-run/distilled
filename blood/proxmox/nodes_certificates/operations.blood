@@ -17,6 +17,7 @@ pub fn delete_nodes_by_node_certificates_acme_certificate(req: DeleteNodesByNode
     target.push("/certificates/acme/certificate")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCertificatesAcmeCertificate", method: "NodesCertificates/DeleteNodesByNodeCertificatesAcmeCertificate", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/acme/certificate")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn delete_nodes_by_node_certificates_custom(req: DeleteNodesByNodeCertificat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCertificatesCustom", method: "NodesCertificates/DeleteNodesByNodeCertificatesCustom", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/custom")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("restart", distilled.told(req.restart))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_nodes_by_node_certificates(req: GetNodesByNodeCertificatesRequest) ->
     target.push("/certificates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCertificates", method: "NodesCertificates/GetNodesByNodeCertificates", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -68,6 +71,7 @@ pub fn get_nodes_by_node_certificates_acme(req: GetNodesByNodeCertificatesAcmeRe
     target.push("/certificates/acme")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCertificatesAcme", method: "NodesCertificates/GetNodesByNodeCertificatesAcme", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/acme")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -84,6 +88,7 @@ pub fn get_nodes_by_node_certificates_info(req: GetNodesByNodeCertificatesInfoRe
     target.push("/certificates/info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCertificatesInfo", method: "NodesCertificates/GetNodesByNodeCertificatesInfo", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/info")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCertificatesInfoResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -108,6 +113,7 @@ pub fn post_nodes_by_node_certificates_acme_certificate(req: PostNodesByNodeCert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCertificatesAcmeCertificate", method: "NodesCertificates/PostNodesByNodeCertificatesAcmeCertificate", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/acme/certificate")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -137,6 +143,7 @@ pub fn post_nodes_by_node_certificates_custom(req: PostNodesByNodeCertificatesCu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCertificatesCustom", method: "NodesCertificates/PostNodesByNodeCertificatesCustom", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/custom")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostNodesByNodeCertificatesCustomResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -161,6 +168,7 @@ pub fn put_nodes_by_node_certificates_acme_certificate(req: PutNodesByNodeCertif
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeCertificatesAcmeCertificate", method: "NodesCertificates/PutNodesByNodeCertificatesAcmeCertificate", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/certificates/acme/certificate")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

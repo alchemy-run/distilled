@@ -19,6 +19,7 @@ pub fn delete_storage_by_storage(req: DeleteStorageByStorageRequest) -> std.json
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteStorageByStorage", method: "Storage/DeleteStorageByStorage", system: "proxmox-api", attributes: [("url.template", .Str("/storage/{storage}")), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("digest", distilled.told(req.digest)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_storage(req: GetStorageRequest) -> Vec<GetStorageResultItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetStorage", method: "Storage/GetStorage", system: "proxmox-api", attributes: [("url.template", .Str("/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetStorageResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -51,6 +53,7 @@ pub fn get_storage_by_storage(req: GetStorageByStorageRequest) -> Map<str, std.j
     distilled.push_label(mut target, "storage", req.storage)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetStorageByStorage", method: "Storage/GetStorageByStorage", system: "proxmox-api", attributes: [("url.template", .Str("/storage/{storage}")), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -65,6 +68,7 @@ pub fn post_storage(req: PostStorageRequest) -> PostStorageResult
     let target: str = "/storage"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Proxmox.PostStorage", method: "Storage/PostStorage", system: "proxmox-api", attributes: [("url.template", .Str("/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["encryption-key"], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostStorageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -80,6 +84,7 @@ pub fn put_storage_by_storage(req: PutStorageByStorageRequest) -> PutStorageBySt
     distilled.push_label(mut target, "storage", req.storage)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Proxmox.PutStorageByStorage", method: "Storage/PutStorageByStorage", system: "proxmox-api", attributes: [("url.template", .Str("/storage/{storage}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("storage", distilled.to_value(req.storage))], [], ["encryption-key"], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PutStorageByStorageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

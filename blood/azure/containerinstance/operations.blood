@@ -25,6 +25,7 @@ pub fn attach_container(req: AttachContainerRequest) -> ContainerAttachResponse
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.AttachContainer", method: "Containerinstance/AttachContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/attach")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name)), ("containerName", distilled.to_value(req.container_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerAttachResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn cg_profile_create_or_update(req: CGProfileCreateOrUpdateRequest) -> CGPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.CGProfileCreateOrUpdate", method: "Containerinstance/CGProfileCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles/{containerGroupProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_profile_name", .Str(req.container_group_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupProfileName", distilled.to_value(req.container_group_profile_name))], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CGProfileCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn connect_sandbox_group(req: ConnectSandboxGroupRequest) -> SandboxGroupAcc
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.ConnectSandboxGroup", method: "Containerinstance/ConnectSandboxGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}/connect")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sandbox_group_name", .Str(req.sandbox_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sandboxGroupName", distilled.to_value(req.sandbox_group_name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SandboxGroupAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn container_groups_create_or_update(req: ContainerGroupsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.ContainerGroupsCreateOrUpdate", method: "Containerinstance/ContainerGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => container_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn delete_cg_profile(req: DeleteCGProfileRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerinstance.DeleteCGProfile", method: "Containerinstance/DeleteCGProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles/{containerGroupProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_profile_name", .Str(req.container_group_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupProfileName", distilled.to_value(req.container_group_profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn delete_container_group(req: DeleteContainerGroupRequest) -> DeleteContain
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerinstance.DeleteContainerGroup", method: "Containerinstance/DeleteContainerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_container_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -194,6 +200,7 @@ pub fn delete_n_group(req: DeleteNGroupRequest) -> DeleteNGroupResponse
     distilled.push_query(mut target, "api-version", "2024-11-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerinstance.DeleteNGroup", method: "Containerinstance/DeleteNGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_n_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -221,6 +228,7 @@ pub fn delete_sandbox_group(req: DeleteSandboxGroupRequest) -> DeleteSandboxGrou
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerinstance.DeleteSandboxGroup", method: "Containerinstance/DeleteSandboxGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sandbox_group_name", .Str(req.sandbox_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sandboxGroupName", distilled.to_value(req.sandbox_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sandbox_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -252,6 +260,7 @@ pub fn delete_subnet_service_association_link(req: DeleteSubnetServiceAssociatio
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerinstance.DeleteSubnetServiceAssociationLink", method: "Containerinstance/DeleteSubnetServiceAssociationLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}/providers/Microsoft.ContainerInstance/serviceAssociationLinks/default")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone())), ("azure.subnet_name", .Str(req.subnet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name)), ("subnetName", distilled.to_value(req.subnet_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_subnet_service_association_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +292,7 @@ pub fn execute_container_command(req: ExecuteContainerCommandRequest) -> Contain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.ExecuteContainerCommand", method: "Containerinstance/ExecuteContainerCommand", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/exec")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name)), ("containerName", distilled.to_value(req.container_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerExecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn get_cg_profile(req: GetCGProfileRequest) -> GetCGProfileResponse
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.GetCGProfile", method: "Containerinstance/GetCGProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles/{containerGroupProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_profile_name", .Str(req.container_group_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupProfileName", distilled.to_value(req.container_group_profile_name))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCGProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -330,6 +341,7 @@ pub fn get_cg_profile_by_revision_number(req: GetCGProfileByRevisionNumberReques
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.GetCGProfileByRevisionNumber", method: "Containerinstance/GetCGProfileByRevisionNumber", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles/{containerGroupProfileName}/revisions/{revisionNumber}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_profile_name", .Str(req.container_group_profile_name.clone())), ("azure.revision_number", .Str(req.revision_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupProfileName", distilled.to_value(req.container_group_profile_name)), ("revisionNumber", distilled.to_value(req.revision_number))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCGProfileByRevisionNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -353,6 +365,7 @@ pub fn get_container_group(req: GetContainerGroupRequest) -> GetContainerGroupRe
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.GetContainerGroup", method: "Containerinstance/GetContainerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetContainerGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -376,6 +389,7 @@ pub fn get_container_group_outbound_network_dependencies_endpoints(req: GetConta
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.GetContainerGroupOutboundNetworkDependenciesEndpoints", method: "Containerinstance/GetContainerGroupOutboundNetworkDependenciesEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/outboundNetworkDependenciesEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -396,6 +410,7 @@ pub fn get_n_group(req: GetNGroupRequest) -> GetNGroupResponse
     distilled.push_query(mut target, "api-version", "2024-11-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.GetNGroup", method: "Containerinstance/GetNGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], [], ["storageAccountKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -416,6 +431,7 @@ pub fn get_sandbox_group(req: GetSandboxGroupRequest) -> GetSandboxGroupResponse
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.GetSandboxGroup", method: "Containerinstance/GetSandboxGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sandbox_group_name", .Str(req.sandbox_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sandboxGroupName", distilled.to_value(req.sandbox_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSandboxGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -442,6 +458,7 @@ pub fn list_cg_profile_all_revisions(req: ListCGProfileAllRevisionsRequest) -> C
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListCGProfileAllRevisions", method: "Containerinstance/ListCGProfileAllRevisions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles/{containerGroupProfileName}/revisions")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_profile_name", .Str(req.container_group_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupProfileName", distilled.to_value(req.container_group_profile_name)), ("nextLink", distilled.told(req.next_link))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerGroupProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -497,6 +514,7 @@ pub fn list_cg_profile_by_resource_group(req: ListCGProfileByResourceGroupReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListCGProfileByResourceGroup", method: "Containerinstance/ListCGProfileByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerGroupProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -550,6 +568,7 @@ pub fn list_cg_profile_by_subscription(req: ListCGProfileBySubscriptionRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListCGProfileBySubscription", method: "Containerinstance/ListCGProfileBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/containerGroupProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerGroupProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -607,6 +626,7 @@ pub fn list_container_group_by_resource_group(req: ListContainerGroupByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListContainerGroupByResourceGroup", method: "Containerinstance/ListContainerGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -662,6 +682,7 @@ pub fn list_container_groups(req: ListContainerGroupsRequest) -> ContainerGroupL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListContainerGroups", method: "Containerinstance/ListContainerGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/containerGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -726,6 +747,7 @@ pub fn list_container_logs(req: ListContainerLogsRequest) -> Logs
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerinstance.ListContainerLogs", method: "Containerinstance/ListContainerLogs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/containers/{containerName}/logs")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name)), ("containerName", distilled.to_value(req.container_name)), ("tail", distilled.told(req.tail)), ("timestamps", distilled.told(req.timestamps))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Logs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -747,6 +769,7 @@ pub fn list_location_cached_images(req: ListLocationCachedImagesRequest) -> Cach
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListLocationCachedImages", method: "Containerinstance/ListLocationCachedImages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/locations/{location}/cachedImages")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CachedImagesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -802,6 +825,7 @@ pub fn list_location_capabilities(req: ListLocationCapabilitiesRequest) -> Capab
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListLocationCapabilities", method: "Containerinstance/ListLocationCapabilities", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/locations/{location}/capabilities")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilitiesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -856,6 +880,7 @@ pub fn list_location_usage(req: ListLocationUsageRequest) -> UsageListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListLocationUsage", method: "Containerinstance/ListLocationUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/locations/{location}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsageListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -911,6 +936,7 @@ pub fn list_n_group_by_resource_group(req: ListNGroupByResourceGroupRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01-preview")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListNGroupByResourceGroup", method: "Containerinstance/ListNGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["storageAccountKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NGroupsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -963,6 +989,7 @@ pub fn list_n_groups(req: ListNGroupsRequest) -> NGroupsListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01-preview")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListNGroups", method: "Containerinstance/ListNGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/ngroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["storageAccountKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NGroupsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1013,6 +1040,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListOperations", method: "Containerinstance/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ContainerInstance/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1067,6 +1095,7 @@ pub fn list_sandbox_group_by_resource_group(req: ListSandboxGroupByResourceGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListSandboxGroupByResourceGroup", method: "Containerinstance/ListSandboxGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SandboxGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1119,6 +1148,7 @@ pub fn list_sandbox_group_by_subscription(req: ListSandboxGroupBySubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Containerinstance.ListSandboxGroupBySubscription", method: "Containerinstance/ListSandboxGroupBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerInstance/sandboxGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SandboxGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1191,6 +1221,7 @@ pub fn n_groups_create_or_update(req: NGroupsCreateOrUpdateRequest) -> NGroupsCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.NGroupsCreateOrUpdate", method: "Containerinstance/NGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], ["storageAccountKey"], ["storageAccountKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => n_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1220,6 +1251,7 @@ pub fn restart_container_group(req: RestartContainerGroupRequest) -> RestartCont
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.RestartContainerGroup", method: "Containerinstance/RestartContainerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_container_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1251,6 +1283,7 @@ pub fn restart_n_group(req: RestartNGroupRequest) -> RestartNGroupResponse
     distilled.push_query(mut target, "api-version", "2024-11-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.RestartNGroup", method: "Containerinstance/RestartNGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_n_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1288,6 +1321,7 @@ pub fn sandbox_groups_create_or_update(req: SandboxGroupsCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.SandboxGroupsCreateOrUpdate", method: "Containerinstance/SandboxGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sandbox_group_name", .Str(req.sandbox_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sandboxGroupName", distilled.to_value(req.sandbox_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sandbox_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1317,6 +1351,7 @@ pub fn start_container_group(req: StartContainerGroupRequest) -> StartContainerG
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.StartContainerGroup", method: "Containerinstance/StartContainerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_container_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1347,6 +1382,7 @@ pub fn start_n_group(req: StartNGroupRequest) -> StartNGroupResponse
     distilled.push_query(mut target, "api-version", "2024-11-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.StartNGroup", method: "Containerinstance/StartNGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_n_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1369,6 +1405,7 @@ pub fn stop_container_group(req: StopContainerGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.StopContainerGroup", method: "Containerinstance/StopContainerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1391,6 +1428,7 @@ pub fn stop_n_group(req: StopNGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-11-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerinstance.StopNGroup", method: "Containerinstance/StopNGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1417,6 +1455,7 @@ pub fn update_cg_profile(req: UpdateCGProfileRequest) -> UpdateCGProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.UpdateCGProfile", method: "Containerinstance/UpdateCGProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroupProfiles/{containerGroupProfileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_profile_name", .Str(req.container_group_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupProfileName", distilled.to_value(req.container_group_profile_name))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCGProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1445,6 +1484,7 @@ pub fn update_container_group(req: UpdateContainerGroupRequest) -> UpdateContain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.UpdateContainerGroup", method: "Containerinstance/UpdateContainerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/containerGroups/{containerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.container_group_name", .Str(req.container_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("containerGroupName", distilled.to_value(req.container_group_name))], [], ["password", "passwordReference", "secret", "secureValue", "storageAccountKey", "workspaceKey", "workspaceResourceId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateContainerGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1483,6 +1523,7 @@ pub fn update_n_group(req: UpdateNGroupRequest) -> UpdateNGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.UpdateNGroup", method: "Containerinstance/UpdateNGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/ngroups/{ngroupsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.ngroups_name", .Str(req.ngroups_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ngroupsName", distilled.to_value(req.ngroups_name))], ["storageAccountKey"], ["storageAccountKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_n_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1518,6 +1559,7 @@ pub fn update_sandbox_group(req: UpdateSandboxGroupRequest) -> UpdateSandboxGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerinstance.UpdateSandboxGroup", method: "Containerinstance/UpdateSandboxGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerInstance/sandboxGroups/{sandboxGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sandbox_group_name", .Str(req.sandbox_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sandboxGroupName", distilled.to_value(req.sandbox_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sandbox_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

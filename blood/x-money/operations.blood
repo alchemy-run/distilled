@@ -44,6 +44,7 @@ pub fn capture_payment(req: CapturePaymentRequest) -> Payment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.CapturePayment", method: "XMoney/CapturePayment", system: "x-money-api", attributes: [("url.template", .Str("/v1/payments/{id}/capture")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn close_dispute(req: CloseDisputeRequest) -> Dispute
     target.push("/close")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "XMoney.CloseDispute", method: "XMoney/CloseDispute", system: "x-money-api", attributes: [("url.template", .Str("/v1/disputes/{id}/close")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn create_account_exchange(req: CreateAccountExchangeRequest) -> AccountExch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.CreateAccountExchange", method: "XMoney/CreateAccountExchange", system: "x-money-api", attributes: [("url.template", .Str("/v1/account_exchanges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<AccountExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -143,6 +146,7 @@ pub fn create_checkout_session(req: CreateCheckoutSessionRequest) -> CheckoutSes
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.CreateCheckoutSession", method: "XMoney/CreateCheckoutSession", system: "x-money-api", attributes: [("url.template", .Str("/v1/checkout_sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<CheckoutSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -173,6 +177,7 @@ pub fn create_dispute_evidence_upload(req: CreateDisputeEvidenceUploadRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "XMoney.CreateDisputeEvidenceUpload", method: "XMoney/CreateDisputeEvidenceUpload", system: "x-money-api", attributes: [("url.template", .Str("/v1/disputes/{id}/evidence_uploads")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<DisputeEvidenceUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -214,6 +219,7 @@ pub fn create_payment(req: CreatePaymentRequest) -> Payment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.CreatePayment", method: "XMoney/CreatePayment", system: "x-money-api", attributes: [("url.template", .Str("/v1/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -248,6 +254,7 @@ pub fn create_payout(req: CreatePayoutRequest) -> Payout
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.CreatePayout", method: "XMoney/CreatePayout", system: "x-money-api", attributes: [("url.template", .Str("/v1/payouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -281,6 +288,7 @@ pub fn create_refund(req: CreateRefundRequest) -> Refund
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.CreateRefund", method: "XMoney/CreateRefund", system: "x-money-api", attributes: [("url.template", .Str("/v1/refunds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -297,6 +305,7 @@ pub fn get_account(req: GetAccountRequest) -> Account
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetAccount", method: "XMoney/GetAccount", system: "x-money-api", attributes: [("url.template", .Str("/v1/accounts/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -315,6 +324,7 @@ pub fn get_account_exchange(req: GetAccountExchangeRequest) -> AccountExchange
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetAccountExchange", method: "XMoney/GetAccountExchange", system: "x-money-api", attributes: [("url.template", .Str("/v1/account_exchanges/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<AccountExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -333,6 +343,7 @@ pub fn get_checkout_session(req: GetCheckoutSessionRequest) -> CheckoutSession
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetCheckoutSession", method: "XMoney/GetCheckoutSession", system: "x-money-api", attributes: [("url.template", .Str("/v1/checkout_sessions/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<CheckoutSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -350,6 +361,7 @@ pub fn get_customer(req: GetCustomerRequest) -> Customer
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetCustomer", method: "XMoney/GetCustomer", system: "x-money-api", attributes: [("url.template", .Str("/v1/customers/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -367,6 +379,7 @@ pub fn get_dispute(req: GetDisputeRequest) -> Dispute
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetDispute", method: "XMoney/GetDispute", system: "x-money-api", attributes: [("url.template", .Str("/v1/disputes/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -383,6 +396,7 @@ pub fn get_payment(req: GetPaymentRequest) -> Payment
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetPayment", method: "XMoney/GetPayment", system: "x-money-api", attributes: [("url.template", .Str("/v1/payments/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -399,6 +413,7 @@ pub fn get_payout(req: GetPayoutRequest) -> Payout
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetPayout", method: "XMoney/GetPayout", system: "x-money-api", attributes: [("url.template", .Str("/v1/payouts/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -415,6 +430,7 @@ pub fn get_refund(req: GetRefundRequest) -> Refund
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetRefund", method: "XMoney/GetRefund", system: "x-money-api", attributes: [("url.template", .Str("/v1/refunds/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -433,6 +449,7 @@ pub fn get_settlement(req: GetSettlementRequest) -> Settlement
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetSettlement", method: "XMoney/GetSettlement", system: "x-money-api", attributes: [("url.template", .Str("/v1/settlements/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Settlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -461,6 +478,7 @@ pub fn get_settlement_file(req: GetSettlementFileRequest) -> SettlementFile
     target.push("/file")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.GetSettlementFile", method: "XMoney/GetSettlementFile", system: "x-money-api", attributes: [("url.template", .Str("/v1/settlements/{id}/file")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<SettlementFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -489,6 +507,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListAccounts", method: "XMoney/ListAccounts", system: "x-money-api", attributes: [("url.template", .Str("/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.told(req.customer_id)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -547,6 +566,7 @@ pub fn list_customers(req: ListCustomersRequest) -> ListCustomersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListCustomers", method: "XMoney/ListCustomers", system: "x-money-api", attributes: [("url.template", .Str("/v1/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -610,6 +630,7 @@ pub fn list_disputes(req: ListDisputesRequest) -> ListDisputesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListDisputes", method: "XMoney/ListDisputes", system: "x-money-api", attributes: [("url.template", .Str("/v1/disputes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("payment", distilled.told(req.payment)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListDisputesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -681,6 +702,7 @@ pub fn list_payments(req: ListPaymentsRequest) -> ListPaymentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListPayments", method: "XMoney/ListPayments", system: "x-money-api", attributes: [("url.template", .Str("/v1/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("origin_type", distilled.told(req.origin_type)), ("origin_id", distilled.told(req.origin_id)), ("customer_id", distilled.told(req.customer_id)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("capture_id", distilled.told(req.capture_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListPaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -746,6 +768,7 @@ pub fn list_payouts(req: ListPayoutsRequest) -> ListPayoutsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListPayouts", method: "XMoney/ListPayouts", system: "x-money-api", attributes: [("url.template", .Str("/v1/payouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("customer_id", distilled.told(req.customer_id)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListPayoutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -805,6 +828,7 @@ pub fn list_refunds(req: ListRefundsRequest) -> ListRefundsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListRefunds", method: "XMoney/ListRefunds", system: "x-money-api", attributes: [("url.template", .Str("/v1/refunds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("payment", distilled.told(req.payment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -875,6 +899,7 @@ pub fn list_settlements(req: ListSettlementsRequest) -> ListSettlementsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "XMoney.ListSettlements", method: "XMoney/ListSettlements", system: "x-money-api", attributes: [("url.template", .Str("/v1/settlements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("settlement_date_gte", distilled.told(req.settlement_date_gte)), ("settlement_date_lte", distilled.told(req.settlement_date_lte)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("merchant_account_id", distilled.told(req.merchant_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<ListSettlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -935,6 +960,7 @@ pub fn release_authorization(req: ReleaseAuthorizationRequest) -> Payment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "XMoney.ReleaseAuthorization", method: "XMoney/ReleaseAuthorization", system: "x-money-api", attributes: [("url.template", .Str("/v1/payments/{id}/release_authorization")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -956,6 +982,7 @@ pub fn reverse_payout(req: ReversePayoutRequest) -> Payout
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "XMoney.ReversePayout", method: "XMoney/ReversePayout", system: "x-money-api", attributes: [("url.template", .Str("/v1/payouts/{id}/reverse")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -978,6 +1005,7 @@ pub fn revoke_account(req: RevokeAccountRequest) -> Account
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "XMoney.RevokeAccount", method: "XMoney/RevokeAccount", system: "x-money-api", attributes: [("url.template", .Str("/v1/accounts/{id}/revoke")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -1011,6 +1039,7 @@ pub fn update_authorization(req: UpdateAuthorizationRequest) -> Payment
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.UpdateAuthorization", method: "XMoney/UpdateAuthorization", system: "x-money-api", attributes: [("url.template", .Str("/v1/payments/{id}/update_authorization")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Payment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)
@@ -1047,6 +1076,7 @@ pub fn update_dispute(req: UpdateDisputeRequest) -> Dispute
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "XMoney.UpdateDispute", method: "XMoney/UpdateDispute", system: "x-money-api", attributes: [("url.template", .Str("/v1/disputes/{id}")), ("x_money.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Xm-Test-Outcome", distilled.told(req.xm_test_outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => x_money.api_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail x_money.api_error(found.id, failure)

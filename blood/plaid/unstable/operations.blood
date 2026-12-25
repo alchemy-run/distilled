@@ -25,6 +25,7 @@ pub fn beta_issues_v1_match(req: BetaIssuesV1MatchRequest) -> BetaIssuesV1MatchR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.BetaIssuesV1Match", method: "Plaid/BetaIssuesV1Match", system: "plaid-api", attributes: [("url.template", .Str("/beta/issues/v1/match"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaIssuesV1MatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn create_beta_partner_customer_v1(req: CreateBetaPartnerCustomerV1Request) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.CreateBetaPartnerCustomerV1", method: "Plaid/CreateBetaPartnerCustomerV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/partner/customer/v1/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaPartnerCustomerV1CreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -92,6 +94,7 @@ pub fn create_transactions_rule(req: CreateTransactionsRuleRequest) -> Transacti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.CreateTransactionsRule", method: "Plaid/CreateTransactionsRule", system: "plaid-api", attributes: [("url.template", .Str("/beta/transactions/rules/v1/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<TransactionsRulesCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn enable_beta_partner_customer_v1(req: EnableBetaPartnerCustomerV1Request) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.EnableBetaPartnerCustomerV1", method: "Plaid/EnableBetaPartnerCustomerV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/partner/customer/v1/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], ["production_secret"], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaPartnerCustomerV1EnableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn get_beta_cash_advance_income_insights_v1(req: GetBetaCashAdvanceIncomeIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetBetaCashAdvanceIncomeInsightsV1", method: "Plaid/GetBetaCashAdvanceIncomeInsightsV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/cash_advance/income_insights/v1/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaCashAdvanceIncomeInsightsV1GetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn get_beta_ewa_report_v1(req: GetBetaEwaReportV1Request) -> BetaEwaReportV1
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetBetaEwaReportV1", method: "Plaid/GetBetaEwaReportV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/ewa_report/v1/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token", "secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaEwaReportV1GetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn get_beta_incidents_v1(req: GetBetaIncidentsV1Request) -> BetaIncidentsV1G
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetBetaIncidentsV1", method: "Plaid/GetBetaIncidentsV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/incidents/v1/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaIncidentsV1GetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -219,6 +226,7 @@ pub fn get_beta_issues_v1(req: GetBetaIssuesV1Request) -> GetBetaIssuesV1Respons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetBetaIssuesV1", method: "Plaid/GetBetaIssuesV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/issues/v1/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<GetBetaIssuesV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -242,6 +250,7 @@ pub fn get_beta_partner_customer_v1(req: GetBetaPartnerCustomerV1Request) -> Bet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetBetaPartnerCustomerV1", method: "Plaid/GetBetaPartnerCustomerV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/partner/customer/v1/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaPartnerCustomerV1GetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -266,6 +275,7 @@ pub fn get_credit_bank_employment(req: GetCreditBankEmploymentRequest) -> Credit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetCreditBankEmployment", method: "Plaid/GetCreditBankEmployment", system: "plaid-api", attributes: [("url.template", .Str("/beta/credit/v1/bank_employment/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret", "user_token"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<CreditBankEmploymentGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -290,6 +300,7 @@ pub fn get_transactions_user_insight(req: GetTransactionsUserInsightRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.GetTransactionsUserInsight", method: "Plaid/GetTransactionsUserInsight", system: "plaid-api", attributes: [("url.template", .Str("/beta/transactions/user_insights/v1/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<TransactionsUserInsightsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -312,6 +323,7 @@ pub fn list_beta_issues_v1(req: ListBetaIssuesV1Request) -> BetaIssuesV1ListResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.ListBetaIssuesV1", method: "Plaid/ListBetaIssuesV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/issues/v1/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaIssuesV1ListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -356,6 +368,7 @@ pub fn list_beta_webhook_events(req: ListBetaWebhookEventsRequest) -> BetaWebhoo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.ListBetaWebhookEvents", method: "Plaid/ListBetaWebhookEvents", system: "plaid-api", attributes: [("url.template", .Str("/beta/webhook_events/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaWebhookEventsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -379,6 +392,7 @@ pub fn list_transactions_rules(req: ListTransactionsRulesRequest) -> Transaction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.ListTransactionsRules", method: "Plaid/ListTransactionsRules", system: "plaid-api", attributes: [("url.template", .Str("/beta/transactions/rules/v1/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<TransactionsRulesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -403,6 +417,7 @@ pub fn remove_transactions_rule(req: RemoveTransactionsRuleRequest) -> Transacti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.RemoveTransactionsRule", method: "Plaid/RemoveTransactionsRule", system: "plaid-api", attributes: [("url.template", .Str("/beta/transactions/rules/v1/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<TransactionsRulesRemoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -428,6 +443,7 @@ pub fn subscribe_beta_issues_v1(req: SubscribeBetaIssuesV1Request) -> BetaIssues
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.SubscribeBetaIssuesV1", method: "Plaid/SubscribeBetaIssuesV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/issues/v1/subscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaIssuesV1SubscribeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -452,6 +468,7 @@ pub fn unsubscribe_beta_issues_v1(req: UnsubscribeBetaIssuesV1Request) -> BetaIs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.UnsubscribeBetaIssuesV1", method: "Plaid/UnsubscribeBetaIssuesV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/issues/v1/unsubscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaIssuesV1UnsubscribeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)
@@ -479,6 +496,7 @@ pub fn update_beta_partner_customer_v1(req: UpdateBetaPartnerCustomerV1Request) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Plaid.UpdateBetaPartnerCustomerV1", method: "Plaid/UpdateBetaPartnerCustomerV1", system: "plaid-api", attributes: [("url.template", .Str("/beta/partner/customer/v1/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => plaid.api_match(f) }, { res, mode => distilled.json_body<BetaPartnerCustomerV1UpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail plaid.api_error(found.id, failure)

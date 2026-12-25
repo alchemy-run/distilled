@@ -25,6 +25,7 @@ pub fn get_docker_image_config(req: GetDockerImageConfigRequest) -> std.json.Val
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerImageConfig", method: "DockerImage/GetDockerImageConfig", system: "dokploy-api", attributes: [("url.template", .Str("/dockerImage.getImageConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageRef", distilled.to_value(req.image_ref)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_image_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_docker_images(req: GetDockerImagesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerImages", method: "DockerImage/GetDockerImages", system: "dokploy-api", attributes: [("url.template", .Str("/dockerImage.getImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_images_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn remove_docker_image(req: RemoveDockerImageRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveDockerImage", method: "DockerImage/RemoveDockerImage", system: "dokploy-api", attributes: [("url.template", .Str("/dockerImage.removeImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_docker_image_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -33,6 +33,7 @@ pub fn create_warehouse_saved_queries_ancestor(req: CreateWarehouseSavedQueriesA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesAncestor", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesAncestor", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/ancestors/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_queries_ancestor_match(f) }, { res, mode => distilled.json_body<SavedQueryAncestors>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn create_warehouse_saved_queries_check_incremental(req: CreateWarehouseSave
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesCheckIncremental", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesCheckIncremental", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/check_incremental/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<IncrementalEligibility>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn create_warehouse_saved_queries_descendant(req: CreateWarehouseSavedQuerie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesDescendant", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesDescendant", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/descendants/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_queries_descendant_match(f) }, { res, mode => distilled.json_body<SavedQueryDescendants>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn create_warehouse_saved_queries_materialize(req: CreateWarehouseSavedQueri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesMaterialize", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesMaterialize", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/materialize/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_queries_materialize_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +174,7 @@ pub fn create_warehouse_saved_queries_revert(req: CreateWarehouseSavedQueriesRev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesRevert", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesRevert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/revert/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_queries_revert_match(f) }, { res, mode => distilled.json_body<SavedQueryRevertOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +220,7 @@ pub fn create_warehouse_saved_queries_revert_materialization(req: CreateWarehous
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesRevertMaterialization", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesRevertMaterialization", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/revert_materialization/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_queries_revert_materialization_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +259,7 @@ pub fn create_warehouse_saved_queries_run(req: CreateWarehouseSavedQueriesRunReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQueriesRun", method: "WarehouseSavedQueries/CreateWarehouseSavedQueriesRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/run/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_queries_run_match(f) }, { res, mode => distilled.json_body<SavedQueryRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +303,7 @@ pub fn create_warehouse_saved_query(req: CreateWarehouseSavedQueryRequest) -> Da
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSavedQuery", method: "WarehouseSavedQueries/CreateWarehouseSavedQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_warehouse_saved_query_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +333,7 @@ pub fn get_warehouse_saved_queries_activity(req: GetWarehouseSavedQueriesActivit
     target.push("/activity/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSavedQueriesActivity", method: "WarehouseSavedQueries/GetWarehouseSavedQueriesActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/activity/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_saved_queries_activity_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +362,7 @@ pub fn get_warehouse_saved_queries_dependency(req: GetWarehouseSavedQueriesDepen
     target.push("/dependencies/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSavedQueriesDependency", method: "WarehouseSavedQueries/GetWarehouseSavedQueriesDependency", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/dependencies/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_saved_queries_dependency_match(f) }, { res, mode => distilled.json_body<SavedQueryDependencies>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +391,7 @@ pub fn get_warehouse_saved_queries_run_history(req: GetWarehouseSavedQueriesRunH
     target.push("/run_history/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSavedQueriesRunHistory", method: "WarehouseSavedQueries/GetWarehouseSavedQueriesRunHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/run_history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_saved_queries_run_history_match(f) }, { res, mode => distilled.json_body<SavedQueryRunHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +421,7 @@ pub fn get_warehouse_saved_queries_version(req: GetWarehouseSavedQueriesVersionR
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSavedQueriesVersion", method: "WarehouseSavedQueries/GetWarehouseSavedQueriesVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/versions/{commit_sha}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.commit_sha", .Str(req.commit_sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("commit_sha", distilled.to_value(req.commit_sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_saved_queries_version_match(f) }, { res, mode => distilled.json_body<SavedQueryVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +449,7 @@ pub fn get_warehouse_saved_query(req: GetWarehouseSavedQueryRequest) -> DataWare
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSavedQuery", method: "WarehouseSavedQueries/GetWarehouseSavedQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_saved_query_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +486,7 @@ pub fn list_warehouse_saved_queries(req: ListWarehouseSavedQueriesRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseSavedQueries", method: "WarehouseSavedQueries/ListWarehouseSavedQueries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("include_columns", distilled.told(req.include_columns)), ("page", distilled.told(req.page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_warehouse_saved_queries_match(f) }, { res, mode => distilled.json_body<PaginatedDataWarehouseSavedQueryMinimalList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +516,7 @@ pub fn list_warehouse_saved_queries_versions(req: ListWarehouseSavedQueriesVersi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseSavedQueriesVersions", method: "WarehouseSavedQueries/ListWarehouseSavedQueriesVersions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SavedQueryVersions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -542,6 +557,7 @@ pub fn update_warehouse_saved_queries_partial(req: UpdateWarehouseSavedQueriesPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseSavedQueriesPartial", method: "WarehouseSavedQueries/UpdateWarehouseSavedQueriesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_warehouse_saved_queries_partial_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +603,7 @@ pub fn update_warehouse_saved_query(req: UpdateWarehouseSavedQueryRequest) -> Da
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseSavedQuery", method: "WarehouseSavedQueries/UpdateWarehouseSavedQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_warehouse_saved_query_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +641,7 @@ pub fn warehouse_saved_queries_bulk_update_tags_create(req: WarehouseSavedQuerie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesBulkUpdateTagsCreate", method: "WarehouseSavedQueries/WarehouseSavedQueriesBulkUpdateTagsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/bulk_update_tags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BulkUpdateTagsUUIDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -664,6 +682,7 @@ pub fn warehouse_saved_queries_cancel_create(req: WarehouseSavedQueriesCancelCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesCancelCreate", method: "WarehouseSavedQueries/WarehouseSavedQueriesCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => warehouse_saved_queries_cancel_create_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +712,7 @@ pub fn warehouse_saved_queries_destroy(req: WarehouseSavedQueriesDestroyRequest)
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesDestroy", method: "WarehouseSavedQueries/WarehouseSavedQueriesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => warehouse_saved_queries_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +751,7 @@ pub fn warehouse_saved_queries_rename_create(req: WarehouseSavedQueriesRenameCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesRenameCreate", method: "WarehouseSavedQueries/WarehouseSavedQueriesRenameCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/rename/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["plan_token"], [], []) }
     match move distilled.execute(op, to, call, { f => warehouse_saved_queries_rename_create_match(f) }, { res, mode => distilled.json_body<DataWarehouseSavedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +786,7 @@ pub fn warehouse_saved_queries_rename_plan_create(req: WarehouseSavedQueriesRena
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesRenamePlanCreate", method: "WarehouseSavedQueries/WarehouseSavedQueriesRenamePlanCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/rename_plan/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], ["plan_token"], []) }
     match move distilled.execute(op, to, call, { f => warehouse_saved_queries_rename_plan_create_match(f) }, { res, mode => distilled.json_body<SavedQueryRenamePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +815,7 @@ pub fn warehouse_saved_queries_resume_create(req: WarehouseSavedQueriesResumeCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesResumeCreate", method: "WarehouseSavedQueries/WarehouseSavedQueriesResumeCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/{id}/resume/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SavedQueryResume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -824,6 +847,7 @@ pub fn warehouse_saved_queries_resume_schedules_create(req: WarehouseSavedQuerie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSavedQueriesResumeSchedulesCreate", method: "WarehouseSavedQueries/WarehouseSavedQueriesResumeSchedulesCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_saved_queries/resume_schedules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => warehouse_saved_queries_resume_schedules_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -42,6 +42,7 @@ pub fn get_role_credentials(req: GetRoleCredentialsRequest) -> GetRoleCredential
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccessRuntime.GetRoleCredentials", method: "AccountAccessRuntime/GetRoleCredentials", system: "aws-api", attributes: [("url.template", .Str("/access/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenantId", distilled.to_value(req.tenant_id)), ("roleArn", distilled.to_value(req.role_arn)), ("accessType", distilled.to_value(req.access_type)), ("sessionName", distilled.told(req.session_name)), ("sessionDuration", distilled.told(req.session_duration))], [], ["credentialsDetails"], []) }
     match move distilled.execute(op, to, call, { f => get_role_credentials_match(f) }, { res, mode => distilled.json_body<GetRoleCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn list_roles(req: ListRolesRequest) -> ListRolesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccessRuntime.ListRoles", method: "AccountAccessRuntime/ListRoles", system: "aws-api", attributes: [("url.template", .Str("/access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenantId", distilled.to_value(req.tenant_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => distilled.json_body<ListRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

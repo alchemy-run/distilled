@@ -21,6 +21,7 @@ pub fn ask_docs_question(req: AskDocsQuestionRequest) -> AskDocsQuestionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.AskDocsQuestion", method: "MotherDuckMcp/AskDocsQuestion", system: "motherduck-api", attributes: [("url.template", .Str("/tools/ask_docs_question"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<AskDocsQuestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn cancel_flight_run(req: CancelFlightRunRequest) -> CancelFlightRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CancelFlightRun", method: "MotherDuckMcp/CancelFlightRun", system: "motherduck-api", attributes: [("url.template", .Str("/tools/cancel_flight_run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_flight_run_match(f) }, { res, mode => distilled.json_body<CancelFlightRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn create_flight(req: CreateFlightRequest) -> CreateFlightResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CreateFlight", method: "MotherDuckMcp/CreateFlight", system: "motherduck-api", attributes: [("url.template", .Str("/tools/create_flight"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flight_match(f) }, { res, mode => distilled.json_body<CreateFlightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn create_guide(req: CreateGuideRequest) -> CreateGuideResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CreateGuide", method: "MotherDuckMcp/CreateGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/create_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_guide_match(f) }, { res, mode => distilled.json_body<CreateGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +175,7 @@ pub fn delete_dive(req: DeleteDiveRequest) -> DeleteDiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.DeleteDive", method: "MotherDuckMcp/DeleteDive", system: "motherduck-api", attributes: [("url.template", .Str("/tools/delete_dive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dive_match(f) }, { res, mode => distilled.json_body<DeleteDiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +206,7 @@ pub fn delete_flight(req: DeleteFlightRequest) -> DeleteFlightResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.DeleteFlight", method: "MotherDuckMcp/DeleteFlight", system: "motherduck-api", attributes: [("url.template", .Str("/tools/delete_flight"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flight_match(f) }, { res, mode => distilled.json_body<DeleteFlightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +235,7 @@ pub fn delete_guide(req: DeleteGuideRequest) -> DeleteGuideResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.DeleteGuide", method: "MotherDuckMcp/DeleteGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/delete_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_guide_match(f) }, { res, mode => distilled.json_body<DeleteGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +268,7 @@ pub fn dive_query(req: DiveQueryRequest) -> DiveQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.DiveQuery", method: "MotherDuckMcp/DiveQuery", system: "motherduck-api", attributes: [("url.template", .Str("/tools/dive_query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dive_query_match(f) }, { res, mode => distilled.json_body<DiveQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +305,7 @@ pub fn edit_dive_content(req: EditDiveContentRequest) -> EditDiveContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.EditDiveContent", method: "MotherDuckMcp/EditDiveContent", system: "motherduck-api", attributes: [("url.template", .Str("/tools/edit_dive_content"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_dive_content_match(f) }, { res, mode => distilled.json_body<EditDiveContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +341,7 @@ pub fn edit_flight_source(req: EditFlightSourceRequest) -> EditFlightSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.EditFlightSource", method: "MotherDuckMcp/EditFlightSource", system: "motherduck-api", attributes: [("url.template", .Str("/tools/edit_flight_source"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_flight_source_match(f) }, { res, mode => distilled.json_body<EditFlightSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +376,7 @@ pub fn edit_guide_content(req: EditGuideContentRequest) -> EditGuideContentRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.EditGuideContent", method: "MotherDuckMcp/EditGuideContent", system: "motherduck-api", attributes: [("url.template", .Str("/tools/edit_guide_content"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_guide_content_match(f) }, { res, mode => distilled.json_body<EditGuideContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +397,7 @@ pub fn get_connection_info(req: GetConnectionInfoRequest) -> GetConnectionInfoRe
     let target: str = "/tools/get_connection_info"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Motherduck.GetConnectionInfo", method: "MotherDuckMcp/GetConnectionInfo", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_connection_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<GetConnectionInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -409,6 +421,7 @@ pub fn get_dive_guide(req: GetDiveGuideRequest) -> GetDiveGuideResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GetDiveGuide", method: "MotherDuckMcp/GetDiveGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_dive_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<GetDiveGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -446,6 +459,7 @@ pub fn get_flight(req: GetFlightRequest) -> GetFlightResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GetFlight", method: "MotherDuckMcp/GetFlight", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_flight"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flight_match(f) }, { res, mode => distilled.json_body<GetFlightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +480,7 @@ pub fn get_flight_guide(req: GetFlightGuideRequest) -> GetFlightGuideResponse
     let target: str = "/tools/get_flight_guide"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Motherduck.GetFlightGuide", method: "MotherDuckMcp/GetFlightGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_flight_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<GetFlightGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -501,6 +516,7 @@ pub fn get_flight_logs(req: GetFlightLogsRequest) -> GetFlightLogsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GetFlightLogs", method: "MotherDuckMcp/GetFlightLogs", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_flight_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flight_logs_match(f) }, { res, mode => distilled.json_body<GetFlightLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +551,7 @@ pub fn get_flight_run(req: GetFlightRunRequest) -> GetFlightRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GetFlightRun", method: "MotherDuckMcp/GetFlightRun", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_flight_run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flight_run_match(f) }, { res, mode => distilled.json_body<GetFlightRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +586,7 @@ pub fn get_flight_viz_guide(req: GetFlightVizGuideRequest) -> GetFlightVizGuideR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GetFlightVizGuide", method: "MotherDuckMcp/GetFlightVizGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_flight_viz_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<GetFlightVizGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -605,6 +623,7 @@ pub fn get_guide(req: GetGuideRequest) -> GetGuideResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GetGuide", method: "MotherDuckMcp/GetGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_guide_match(f) }, { res, mode => distilled.json_body<GetGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +645,7 @@ pub fn get_query_guide(req: GetQueryGuideRequest) -> GetQueryGuideResponse
     let target: str = "/tools/get_query_guide"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Motherduck.GetQueryGuide", method: "MotherDuckMcp/GetQueryGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_query_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<GetQueryGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -640,6 +660,7 @@ pub fn get_short_lived_token(req: GetShortLivedTokenRequest) -> GetShortLivedTok
     let target: str = "/tools/get_short_lived_token"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Motherduck.GetShortLivedToken", method: "MotherDuckMcp/GetShortLivedToken", system: "motherduck-api", attributes: [("url.template", .Str("/tools/get_short_lived_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["shortLivedToken"], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<GetShortLivedTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -698,6 +719,7 @@ pub fn grant_access(req: GrantAccessRequest) -> GrantAccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.GrantAccess", method: "MotherDuckMcp/GrantAccess", system: "motherduck-api", attributes: [("url.template", .Str("/tools/grant_access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_access_match(f) }, { res, mode => distilled.json_body<GrantAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +751,7 @@ pub fn list_columns(req: ListColumnsRequest) -> ListColumnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListColumns", method: "MotherDuckMcp/ListColumns", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_columns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -752,6 +775,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> ListDatabasesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListDatabases", method: "MotherDuckMcp/ListDatabases", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -781,6 +805,7 @@ pub fn list_dives(req: ListDivesRequest) -> ListDivesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListDives", method: "MotherDuckMcp/ListDives", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_dives"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListDivesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -811,6 +836,7 @@ pub fn list_flight_runs(req: ListFlightRunsRequest) -> ListFlightRunsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListFlightRuns", method: "MotherDuckMcp/ListFlightRuns", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_flight_runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flight_runs_match(f) }, { res, mode => distilled.json_body<ListFlightRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +865,7 @@ pub fn list_flights(req: ListFlightsRequest) -> ListFlightsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListFlights", method: "MotherDuckMcp/ListFlights", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_flights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListFlightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -868,6 +895,7 @@ pub fn list_flight_versions(req: ListFlightVersionsRequest) -> ListFlightVersion
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListFlightVersions", method: "MotherDuckMcp/ListFlightVersions", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_flight_versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flight_versions_match(f) }, { res, mode => distilled.json_body<ListFlightVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +923,7 @@ pub fn list_guides(req: ListGuidesRequest) -> ListGuidesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListGuides", method: "MotherDuckMcp/ListGuides", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_guides"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListGuidesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -919,6 +948,7 @@ pub fn list_macros(req: ListMacrosRequest) -> ListMacrosResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListMacros", method: "MotherDuckMcp/ListMacros", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_macros"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListMacrosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -942,6 +972,7 @@ pub fn list_shares(req: ListSharesRequest) -> ListSharesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListShares", method: "MotherDuckMcp/ListShares", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListSharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -967,6 +998,7 @@ pub fn list_tables(req: ListTablesRequest) -> ListTablesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListTables", method: "MotherDuckMcp/ListTables", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -991,6 +1023,7 @@ pub fn list_views(req: ListViewsRequest) -> ListViewsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ListViews", method: "MotherDuckMcp/ListViews", system: "motherduck-api", attributes: [("url.template", .Str("/tools/list_views"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ListViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -1023,6 +1056,7 @@ pub fn log_dive_viewer_event(req: LogDiveViewerEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.LogDiveViewerEvent", method: "MotherDuckMcp/LogDiveViewerEvent", system: "motherduck-api", attributes: [("url.template", .Str("/tools/log_dive_viewer_event"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -1047,6 +1081,7 @@ pub fn mint_dive_state_reference(req: MintDiveStateReferenceRequest) -> MintDive
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.MintDiveStateReference", method: "MotherDuckMcp/MintDiveStateReference", system: "motherduck-api", attributes: [("url.template", .Str("/tools/mint_dive_state_reference"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<MintDiveStateReferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -1080,6 +1115,7 @@ pub fn query(req: QueryRequest) -> QueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.Query", method: "MotherDuckMcp/Query", system: "motherduck-api", attributes: [("url.template", .Str("/tools/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_match(f) }, { res, mode => distilled.json_body<QueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1154,7 @@ pub fn query_rw(req: QueryRwRequest) -> QueryRwResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.QueryRw", method: "MotherDuckMcp/QueryRw", system: "motherduck-api", attributes: [("url.template", .Str("/tools/query_rw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_rw_match(f) }, { res, mode => distilled.json_body<QueryRwResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1204,7 @@ pub fn read_dive(req: ReadDiveRequest) -> ReadDiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ReadDive", method: "MotherDuckMcp/ReadDive", system: "motherduck-api", attributes: [("url.template", .Str("/tools/read_dive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_dive_match(f) }, { res, mode => distilled.json_body<ReadDiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1254,7 @@ pub fn revoke_access(req: RevokeAccessRequest) -> RevokeAccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.RevokeAccess", method: "MotherDuckMcp/RevokeAccess", system: "motherduck-api", attributes: [("url.template", .Str("/tools/revoke_access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_access_match(f) }, { res, mode => distilled.json_body<RevokeAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1292,7 @@ pub fn run_flight(req: RunFlightRequest) -> RunFlightResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.RunFlight", method: "MotherDuckMcp/RunFlight", system: "motherduck-api", attributes: [("url.template", .Str("/tools/run_flight"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_flight_match(f) }, { res, mode => distilled.json_body<RunFlightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1325,7 @@ pub fn save_dive(req: SaveDiveRequest) -> SaveDiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.SaveDive", method: "MotherDuckMcp/SaveDive", system: "motherduck-api", attributes: [("url.template", .Str("/tools/save_dive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_dive_match(f) }, { res, mode => distilled.json_body<SaveDiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1312,6 +1353,7 @@ pub fn search_catalog(req: SearchCatalogRequest) -> SearchCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.SearchCatalog", method: "MotherDuckMcp/SearchCatalog", system: "motherduck-api", attributes: [("url.template", .Str("/tools/search_catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<SearchCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -1342,6 +1384,7 @@ pub fn set_guide_access(req: SetGuideAccessRequest) -> SetGuideAccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.SetGuideAccess", method: "MotherDuckMcp/SetGuideAccess", system: "motherduck-api", attributes: [("url.template", .Str("/tools/set_guide_access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_guide_access_match(f) }, { res, mode => distilled.json_body<SetGuideAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1388,6 +1431,7 @@ pub fn share_dive_data(req: ShareDiveDataRequest) -> ShareDiveDataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ShareDiveData", method: "MotherDuckMcp/ShareDiveData", system: "motherduck-api", attributes: [("url.template", .Str("/tools/share_dive_data"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => share_dive_data_match(f) }, { res, mode => distilled.json_body<ShareDiveDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1467,7 @@ pub fn update_dive(req: UpdateDiveRequest) -> UpdateDiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.UpdateDive", method: "MotherDuckMcp/UpdateDive", system: "motherduck-api", attributes: [("url.template", .Str("/tools/update_dive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dive_match(f) }, { res, mode => distilled.json_body<UpdateDiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1516,7 @@ pub fn update_flight(req: UpdateFlightRequest) -> UpdateFlightResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.UpdateFlight", method: "MotherDuckMcp/UpdateFlight", system: "motherduck-api", attributes: [("url.template", .Str("/tools/update_flight"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flight_match(f) }, { res, mode => distilled.json_body<UpdateFlightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1510,6 +1556,7 @@ pub fn update_guide(req: UpdateGuideRequest) -> UpdateGuideResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.UpdateGuide", method: "MotherDuckMcp/UpdateGuide", system: "motherduck-api", attributes: [("url.template", .Str("/tools/update_guide"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_guide_match(f) }, { res, mode => distilled.json_body<UpdateGuideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1589,7 @@ pub fn update_guide_metadata(req: UpdateGuideMetadataRequest) -> UpdateGuideMeta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.UpdateGuideMetadata", method: "MotherDuckMcp/UpdateGuideMetadata", system: "motherduck-api", attributes: [("url.template", .Str("/tools/update_guide_metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_guide_metadata_match(f) }, { res, mode => distilled.json_body<UpdateGuideMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1568,6 +1616,7 @@ pub fn view_dive(req: ViewDiveRequest) -> ViewDiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ViewDive", method: "MotherDuckMcp/ViewDive", system: "motherduck-api", attributes: [("url.template", .Str("/tools/view_dive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => motherduck.api_match(f) }, { res, mode => distilled.json_body<ViewDiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail motherduck.api_error(found.id, failure)
@@ -1601,6 +1650,7 @@ pub fn view_flight_run(req: ViewFlightRunRequest) -> ViewFlightRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.ViewFlightRun", method: "MotherDuckMcp/ViewFlightRun", system: "motherduck-api", attributes: [("url.template", .Str("/tools/view_flight_run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => view_flight_run_match(f) }, { res, mode => distilled.json_body<ViewFlightRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

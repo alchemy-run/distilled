@@ -25,6 +25,7 @@ pub fn create_health_issues_resolve(req: CreateHealthIssuesResolveRequest) -> He
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateHealthIssuesResolve", method: "HealthIssues/CreateHealthIssuesResolve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/health_issues/{id}/resolve/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HealthIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn get_health_issue(req: GetHealthIssueRequest) -> HealthIssueDetail
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHealthIssue", method: "HealthIssues/GetHealthIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/health_issues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HealthIssueDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn get_health_issues_summary(req: GetHealthIssuesSummaryRequest) -> HealthIs
     target.push("/health_issues/summary/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHealthIssuesSummary", method: "HealthIssues/GetHealthIssuesSummary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/health_issues/summary/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HealthIssueSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn health_issues_refresh_create(req: HealthIssuesRefreshCreateRequest) -> ()
     target.push("/health_issues/refresh/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.HealthIssuesRefreshCreate", method: "HealthIssues/HealthIssuesRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/health_issues/refresh/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn list_health_issues(req: ListHealthIssuesRequest) -> PaginatedHealthIssueL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListHealthIssues", method: "HealthIssues/ListHealthIssues", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/health_issues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dismissed", distilled.told(req.dismissed)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("severity", distilled.told(req.severity)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedHealthIssueList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn update_health_issues_partial(req: UpdateHealthIssuesPartialRequest) -> He
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateHealthIssuesPartial", method: "HealthIssues/UpdateHealthIssuesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/health_issues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HealthIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

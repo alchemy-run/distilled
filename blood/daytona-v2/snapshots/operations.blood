@@ -35,6 +35,7 @@ pub fn create_sandbox_snapshot(req: CreateSandboxSnapshotRequest) -> AsyncOperat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateSandboxSnapshot", method: "Snapshots/CreateSandboxSnapshot", system: "daytona-v2-api", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/snapshots")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_snapshot_match(f) }, { res, mode => distilled.json_body<AsyncOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteSnapshot", method: "Snapshots/DeleteSnapshot", system: "daytona-v2-api", attributes: [("url.template", .Str("/snapshots/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("id_only", distilled.told(req.id_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> Snapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetSnapshot", method: "Snapshots/GetSnapshot", system: "daytona-v2-api", attributes: [("url.template", .Str("/snapshots/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("wait", distilled.told(req.wait)), ("timeout_ms", distilled.told(req.timeout_ms)), ("id_only", distilled.told(req.id_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn search_snapshots(req: SearchSnapshotsRequest) -> SnapshotSearchPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.SearchSnapshots", method: "Snapshots/SearchSnapshots", system: "daytona-v2-api", attributes: [("url.template", .Str("/snapshots/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("name_prefix", distilled.told(req.name_prefix)), ("status", distilled.told(req.status)), ("class", distilled.told(req.class)), ("kind", distilled.told(req.kind)), ("region_ids", distilled.told(req.region_ids)), ("sandbox_id", distilled.told(req.sandbox_id)), ("created_start_at", distilled.told(req.created_start_at)), ("created_end_at", distilled.told(req.created_end_at)), ("updated_start_at", distilled.told(req.updated_start_at)), ("updated_end_at", distilled.told(req.updated_end_at)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_snapshots_match(f) }, { res, mode => distilled.json_body<SnapshotSearchPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

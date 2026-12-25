@@ -26,6 +26,7 @@ pub fn cancel_scheduled_actions(req: CancelScheduledActionsRequest) -> CancelSch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CancelScheduledActions", method: "OzoneModeration/CancelScheduledActions", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.cancelScheduledActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<CancelScheduledActionsCancellationResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn emit_event(req: EmitEventRequest) -> ModEventView
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.EmitEvent", method: "OzoneModeration/EmitEvent", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.emitEvent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => emit_event_match(f) }, { res, mode => distilled.json_body<ModEventView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn emit_events(req: EmitEventsRequest) -> EmitEventsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.EmitEvents", method: "OzoneModeration/EmitEvents", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.emitEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => emit_events_match(f) }, { res, mode => distilled.json_body<EmitEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn get_account_preferences(req: GetAccountPreferencesRequest) -> GetAccountP
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetAccountPreferences", method: "OzoneModeration/GetAccountPreferences", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getAccountPreferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("did", distilled.to_value(req.did)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetAccountPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn get_account_timeline(req: GetAccountTimelineRequest) -> GetAccountTimelin
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetAccountTimeline", method: "OzoneModeration/GetAccountTimeline", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getAccountTimeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([("did", distilled.to_value(req.did)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_timeline_match(f) }, { res, mode => distilled.json_body<GetAccountTimelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +179,7 @@ pub fn get_event(req: GetEventRequest) -> ModEventViewDetail
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetEvent", method: "OzoneModeration/GetEvent", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getEvent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ModEventViewDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn get_record(req: GetRecordRequest) -> RecordViewDetail
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetRecord", method: "OzoneModeration/GetRecord", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("uri", distilled.to_value(req.uri)), ("cid", distilled.told(req.cid)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_record_match(f) }, { res, mode => distilled.json_body<RecordViewDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +230,7 @@ pub fn get_records(req: GetRecordsRequest) -> GetRecordsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetRecords", method: "OzoneModeration/GetRecords", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("uris", distilled.to_value(req.uris)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn get_repo(req: GetRepoRequest) -> RepoViewDetail
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetRepo", method: "OzoneModeration/GetRepo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getRepo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("did", distilled.to_value(req.did)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repo_match(f) }, { res, mode => distilled.json_body<RepoViewDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +278,7 @@ pub fn get_reporter_stats(req: GetReporterStatsRequest) -> GetReporterStatsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetReporterStats", method: "OzoneModeration/GetReporterStats", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getReporterStats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dids", distilled.to_value(req.dids)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetReporterStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -288,6 +298,7 @@ pub fn get_repos(req: GetReposRequest) -> GetReposResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetRepos", method: "OzoneModeration/GetRepos", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getRepos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dids", distilled.to_value(req.dids)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetReposResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -307,6 +318,7 @@ pub fn get_subjects(req: GetSubjectsRequest) -> GetSubjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetSubjects", method: "OzoneModeration/GetSubjects", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.getSubjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjects", distilled.to_value(req.subjects)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetSubjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -336,6 +348,7 @@ pub fn list_scheduled_actions(req: ListScheduledActionsRequest) -> ListScheduled
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ListScheduledActions", method: "OzoneModeration/ListScheduledActions", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.listScheduledActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListScheduledActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -457,6 +470,7 @@ pub fn query_events(req: QueryEventsRequest) -> QueryEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.QueryEvents", method: "OzoneModeration/QueryEvents", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.queryEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("types", distilled.told(req.types)), ("createdBy", distilled.told(req.created_by)), ("sortDirection", distilled.told(req.sort_direction)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("subject", distilled.told(req.subject)), ("collections", distilled.told(req.collections)), ("subjectType", distilled.told(req.subject_type)), ("includeAllUserRecords", distilled.told(req.include_all_user_records)), ("limit", distilled.told(req.limit)), ("hasComment", distilled.told(req.has_comment)), ("comment", distilled.told(req.comment)), ("addedLabels", distilled.told(req.added_labels)), ("removedLabels", distilled.told(req.removed_labels)), ("addedTags", distilled.told(req.added_tags)), ("removedTags", distilled.told(req.removed_tags)), ("reportTypes", distilled.told(req.report_types)), ("policies", distilled.told(req.policies)), ("modTool", distilled.told(req.mod_tool)), ("batchId", distilled.told(req.batch_id)), ("ageAssuranceState", distilled.told(req.age_assurance_state)), ("withStrike", distilled.told(req.with_strike)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<QueryEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -608,6 +622,7 @@ pub fn query_statuses(req: QueryStatusesRequest) -> QueryStatusesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.QueryStatuses", method: "OzoneModeration/QueryStatuses", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.queryStatuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("queueCount", distilled.told(req.queue_count)), ("queueIndex", distilled.told(req.queue_index)), ("queueSeed", distilled.told(req.queue_seed)), ("includeAllUserRecords", distilled.told(req.include_all_user_records)), ("subject", distilled.told(req.subject)), ("comment", distilled.told(req.comment)), ("reportedAfter", distilled.told(req.reported_after)), ("reportedBefore", distilled.told(req.reported_before)), ("reviewedAfter", distilled.told(req.reviewed_after)), ("hostingDeletedAfter", distilled.told(req.hosting_deleted_after)), ("hostingDeletedBefore", distilled.told(req.hosting_deleted_before)), ("hostingUpdatedAfter", distilled.told(req.hosting_updated_after)), ("hostingUpdatedBefore", distilled.told(req.hosting_updated_before)), ("hostingStatuses", distilled.told(req.hosting_statuses)), ("reviewedBefore", distilled.told(req.reviewed_before)), ("includeMuted", distilled.told(req.include_muted)), ("onlyMuted", distilled.told(req.only_muted)), ("reviewState", distilled.told(req.review_state)), ("ignoreSubjects", distilled.told(req.ignore_subjects)), ("lastReviewedBy", distilled.told(req.last_reviewed_by)), ("sortField", distilled.told(req.sort_field)), ("sortDirection", distilled.told(req.sort_direction)), ("takendown", distilled.told(req.takendown)), ("appealed", distilled.told(req.appealed)), ("limit", distilled.told(req.limit)), ("tags", distilled.told(req.tags)), ("excludeTags", distilled.told(req.exclude_tags)), ("cursor", distilled.told(req.cursor)), ("collections", distilled.told(req.collections)), ("subjectType", distilled.told(req.subject_type)), ("minPriorityScore", distilled.told(req.min_priority_score)), ("minStrikeCount", distilled.told(req.min_strike_count)), ("ageAssuranceState", distilled.told(req.age_assurance_state)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<QueryStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -670,6 +685,7 @@ pub fn schedule_action(req: ScheduleActionRequest) -> ScheduleActionScheduledAct
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ScheduleAction", method: "OzoneModeration/ScheduleAction", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.scheduleAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ScheduleActionScheduledActionResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -700,6 +716,7 @@ pub fn search_repos(req: SearchReposRequest) -> SearchReposResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.SearchRepos", method: "OzoneModeration/SearchRepos", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.moderation.searchRepos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("term", distilled.told(req.term)), ("q", distilled.told(req.q)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<SearchReposResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

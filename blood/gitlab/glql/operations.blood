@@ -24,6 +24,7 @@ pub fn create_glql(req: CreateGlqlRequest) -> APIEntitiesGlqlResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGlql", method: "GitLabGlql/CreateGlql", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/glql"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGlqlResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn get_glql_schema(req: GetGlqlSchemaRequest) -> ()
     let target: str = "/api/v4/glql/schema"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGlqlSchema", method: "GitLabGlql/GetGlqlSchema", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/glql/schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

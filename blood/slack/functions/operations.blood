@@ -34,6 +34,7 @@ pub fn add_distributions_permissions(req: AddDistributionsPermissionsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddDistributionsPermissions", method: "Functions/AddDistributionsPermissions", system: "slack-api", attributes: [("url.template", .Str("/functions.distributions.permissions.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddDistributionsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn complete_error(req: CompleteErrorRequest) -> CompleteErrorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CompleteError", method: "Functions/CompleteError", system: "slack-api", attributes: [("url.template", .Str("/functions.completeError"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CompleteErrorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn complete_success(req: CompleteSuccessRequest) -> CompleteSuccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CompleteSuccess", method: "Functions/CompleteSuccess", system: "slack-api", attributes: [("url.template", .Str("/functions.completeSuccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CompleteSuccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn export_workflows_steps_response(req: ExportWorkflowsStepsResponseRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ExportWorkflowsStepsResponse", method: "Functions/ExportWorkflowsStepsResponse", system: "slack-api", attributes: [("url.template", .Str("/functions.workflows.steps.responses.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ExportWorkflowsStepsResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn list_distributions_permissions(req: ListDistributionsPermissionsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListDistributionsPermissions", method: "Functions/ListDistributionsPermissions", system: "slack-api", attributes: [("url.template", .Str("/functions.distributions.permissions.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListDistributionsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -178,6 +183,7 @@ pub fn list_workflows_steps(req: ListWorkflowsStepsRequest) -> ListWorkflowsStep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListWorkflowsSteps", method: "Functions/ListWorkflowsSteps", system: "slack-api", attributes: [("url.template", .Str("/functions.workflows.steps.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowsStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn remove_distributions_permissions(req: RemoveDistributionsPermissionsReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveDistributionsPermissions", method: "Functions/RemoveDistributionsPermissions", system: "slack-api", attributes: [("url.template", .Str("/functions.distributions.permissions.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveDistributionsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -248,6 +255,7 @@ pub fn set_distributions_permissions(req: SetDistributionsPermissionsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetDistributionsPermissions", method: "Functions/SetDistributionsPermissions", system: "slack-api", attributes: [("url.template", .Str("/functions.distributions.permissions.set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetDistributionsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

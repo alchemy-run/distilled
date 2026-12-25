@@ -32,6 +32,7 @@ pub fn dismiss_match(req: DismissMatchRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DismissMatch", method: "BskyContact/DismissMatch", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.dismissMatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dismiss_match_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn get_matches(req: GetMatchesRequest) -> GetMatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetMatches", method: "BskyContact/GetMatches", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.getMatches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matches_match(f) }, { res, mode => distilled.json_body<GetMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn get_sync_status(req: GetSyncStatusRequest) -> GetSyncStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetSyncStatus", method: "BskyContact/GetSyncStatus", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.getSyncStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sync_status_match(f) }, { res, mode => distilled.json_body<GetSyncStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn import_contacts(req: ImportContactsRequest) -> ImportContactsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ImportContacts", method: "BskyContact/ImportContacts", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.importContacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => import_contacts_match(f) }, { res, mode => distilled.json_body<ImportContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn remove_data(req: RemoveDataRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.RemoveData", method: "BskyContact/RemoveData", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.removeData"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_data_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn send_notification(req: SendNotificationRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.SendNotification", method: "BskyContact/SendNotification", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.sendNotification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -266,6 +272,7 @@ pub fn start_phone_verification(req: StartPhoneVerificationRequest) -> std.json.
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.StartPhoneVerification", method: "BskyContact/StartPhoneVerification", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.startPhoneVerification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_phone_verification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn verify_phone(req: VerifyPhoneRequest) -> VerifyPhoneResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.VerifyPhone", method: "BskyContact/VerifyPhone", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.contact.verifyPhone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => verify_phone_match(f) }, { res, mode => distilled.json_body<VerifyPhoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

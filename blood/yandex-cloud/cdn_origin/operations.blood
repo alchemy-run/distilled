@@ -27,6 +27,7 @@ pub fn create_origin(req: CreateOriginRequest) -> CreateOriginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateOrigin", method: "OriginService/CreateOrigin", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/origins"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_origin(req: DeleteOriginRequest) -> DeleteOriginResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteOrigin", method: "OriginService/DeleteOrigin", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/origins/{originId}")), ("yandex_cloud.origin_id", .Str(req.origin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("originId", distilled.to_value(req.origin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn get_origin(req: GetOriginRequest) -> GetOriginResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetOrigin", method: "OriginService/GetOrigin", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/origins/{originId}")), ("yandex_cloud.origin_id", .Str(req.origin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("originId", distilled.to_value(req.origin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_origins(req: ListOriginsRequest) -> ListOriginsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOrigins", method: "OriginService/ListOrigins", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/origins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("originGroupId", distilled.told(req.origin_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOriginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn update_origin(req: UpdateOriginRequest) -> UpdateOriginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateOrigin", method: "OriginService/UpdateOrigin", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cdn/v1/origins/{originId}")), ("yandex_cloud.origin_id", .Str(req.origin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("originId", distilled.to_value(req.origin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

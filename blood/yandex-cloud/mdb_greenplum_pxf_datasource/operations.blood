@@ -23,6 +23,7 @@ pub fn create_pxf_datasource(req: CreatePXFDatasourceRequest) -> CreatePXFDataso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreatePXFDatasource", method: "PXFDatasourceService/CreatePXFDatasource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/pxf_datasources")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], ["password", "secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreatePXFDatasourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_pxf_datasource(req: DeletePXFDatasourceRequest) -> DeletePXFDataso
     distilled.push_label(mut target, "datasourceName", req.datasource_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePXFDatasource", method: "PXFDatasourceService/DeletePXFDatasource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/pxf_datasource/{datasourceName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.datasource_name", .Str(req.datasource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("datasourceName", distilled.to_value(req.datasource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePXFDatasourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn list_pxf_datasources(req: ListPXFDatasourcesRequest) -> ListPXFDatasource
     target.push("/pxf_datasources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPXFDatasources", method: "PXFDatasourceService/ListPXFDatasources", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/pxf_datasources")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], ["password", "secretKey"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPXFDatasourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn update_pxf_datasource(req: UpdatePXFDatasourceRequest) -> UpdatePXFDataso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePXFDatasource", method: "PXFDatasourceService/UpdatePXFDatasource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/pxf_datasources")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], ["password", "secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePXFDatasourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

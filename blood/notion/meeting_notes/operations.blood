@@ -25,6 +25,7 @@ pub fn create_meeting_note(req: CreateMeetingNoteRequest) -> CreateMeetingNoteRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateMeetingNote", method: "MeetingNotes/CreateMeetingNote", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/meeting_notes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreateMeetingNoteResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_meeting_note_page(req: CreateMeetingNotePageRequest) -> CreateMeet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateMeetingNotePage", method: "MeetingNotes/CreateMeetingNotePage", system: "notion-api", attributes: [("url.template", .Str("/v1/meeting_notes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreateMeetingNotePageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn query_meeting_notes(req: QueryMeetingNotesRequest) -> QueryMeetingNotesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.QueryMeetingNotes", method: "MeetingNotes/QueryMeetingNotes", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/meeting_notes/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<QueryMeetingNotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn update_meeting_note_page(req: UpdateMeetingNotePageRequest) -> UpdateMeet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateMeetingNotePage", method: "MeetingNotes/UpdateMeetingNotePage", system: "notion-api", attributes: [("url.template", .Str("/v1/meeting_notes/{meeting_note_id}")), ("notion.meeting_note_id", .Str(req.meeting_note_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_note_id", distilled.to_value(req.meeting_note_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateMeetingNotePageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

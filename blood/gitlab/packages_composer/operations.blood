@@ -24,6 +24,7 @@ pub fn create_project_packages_composer(req: CreateProjectPackagesComposerReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesComposer", method: "GitLabPackagesComposer/CreateProjectPackagesComposer", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/composer")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn get_api_v4_group_id_dash_packages_composer_p2_package_name(req: GetApiV4G
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupIdDashPackagesComposerP2PackageName", method: "GitLabPackagesComposer/GetApiV4GroupIdDashPackagesComposerP2PackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/group/{id}/-/packages/composer/p2/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn get_api_v4_group_id_dash_packages_composer_package_name(req: GetApiV4Grou
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupIdDashPackagesComposerPackageName", method: "GitLabPackagesComposer/GetApiV4GroupIdDashPackagesComposerPackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/group/{id}/-/packages/composer/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn get_api_v4_group_id_dash_packages_composer_packages(req: GetApiV4GroupIdD
     target.push("/-/packages/composer/packages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupIdDashPackagesComposerPackages", method: "GitLabPackagesComposer/GetApiV4GroupIdDashPackagesComposerPackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/group/{id}/-/packages/composer/packages")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn get_api_v4_group_id_dash_packages_composer_p_sha(req: GetApiV4GroupIdDash
     distilled.push_label(mut target, "sha", req.sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupIdDashPackagesComposerPSha", method: "GitLabPackagesComposer/GetApiV4GroupIdDashPackagesComposerPSha", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/group/{id}/-/packages/composer/p/{sha}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -119,6 +124,7 @@ pub fn get_project_packages_composer_archives_package_name(req: GetProjectPackag
     distilled.push_query(mut target, "sha", req.sha)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesComposerArchivesPackageName", method: "GitLabPackagesComposer/GetProjectPackagesComposerArchivesPackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/composer/archives/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

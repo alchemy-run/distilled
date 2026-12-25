@@ -35,6 +35,7 @@ pub fn describe_persistent_volume(req: DescribePersistentVolumeRequest) -> Descr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribePersistentVolume", method: "StorageService/DescribePersistentVolume", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/DescribePersistentVolume"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_persistent_volume_match(f) }, { res, mode => distilled.json_body<DescribePersistentVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn describe_persistent_volume_snapshot(req: DescribePersistentVolumeSnapshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribePersistentVolumeSnapshot", method: "StorageService/DescribePersistentVolumeSnapshot", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/DescribePersistentVolumeSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_persistent_volume_snapshot_match(f) }, { res, mode => distilled.json_body<DescribePersistentVolumeSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn destroy_cache_volume(req: DestroyCacheVolumeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DestroyCacheVolume", method: "StorageService/DestroyCacheVolume", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/DestroyCacheVolume"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => destroy_cache_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn destroy_persistent_volumes(req: DestroyPersistentVolumesRequest) -> Destr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DestroyPersistentVolumes", method: "StorageService/DestroyPersistentVolumes", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/DestroyPersistentVolumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => destroy_persistent_volumes_match(f) }, { res, mode => distilled.json_body<DestroyPersistentVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn destroy_persistent_volume_snapshot(req: DestroyPersistentVolumeSnapshotRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DestroyPersistentVolumeSnapshot", method: "StorageService/DestroyPersistentVolumeSnapshot", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/DestroyPersistentVolumeSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => destroy_persistent_volume_snapshot_match(f) }, { res, mode => distilled.json_body<DestroyPersistentVolumeSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +257,7 @@ pub fn get_cache_volume(req: GetCacheVolumeRequest) -> GetCacheVolumeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetCacheVolume", method: "StorageService/GetCacheVolume", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/GetCacheVolume"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cache_volume_match(f) }, { res, mode => distilled.json_body<GetCacheVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn get_volume_tag_summary(req: GetVolumeTagSummaryRequest) -> GetVolumeTagSu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetVolumeTagSummary", method: "StorageService/GetVolumeTagSummary", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/GetVolumeTagSummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_tag_summary_match(f) }, { res, mode => distilled.json_body<GetVolumeTagSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +334,7 @@ pub fn list_cache_volumes(req: ListCacheVolumesRequest) -> ListCacheVolumesRespo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListCacheVolumes", method: "StorageService/ListCacheVolumes", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/ListCacheVolumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cache_volumes_match(f) }, { res, mode => distilled.json_body<ListCacheVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +378,7 @@ pub fn list_persistent_volumes(req: ListPersistentVolumesRequest) -> ListPersist
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListPersistentVolumes", method: "StorageService/ListPersistentVolumes", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/ListPersistentVolumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_persistent_volumes_match(f) }, { res, mode => distilled.json_body<ListPersistentVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +455,7 @@ pub fn list_persistent_volume_snapshots(req: ListPersistentVolumeSnapshotsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListPersistentVolumeSnapshots", method: "StorageService/ListPersistentVolumeSnapshots", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/ListPersistentVolumeSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_persistent_volume_snapshots_match(f) }, { res, mode => distilled.json_body<ListPersistentVolumeSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +491,7 @@ pub fn list_volume_tag_summaries(req: ListVolumeTagSummariesRequest) -> ListVolu
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListVolumeTagSummaries", method: "StorageService/ListVolumeTagSummaries", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.StorageService/ListVolumeTagSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_tag_summaries_match(f) }, { res, mode => distilled.json_body<ListVolumeTagSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

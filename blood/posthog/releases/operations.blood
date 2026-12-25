@@ -31,6 +31,7 @@ pub fn create_release(req: CreateReleaseRequest) -> ReleaseDTO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateRelease", method: "Releases/CreateRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReleaseDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_releases_merge(req: CreateReleasesMergeRequest) -> ReleaseDTO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateReleasesMerge", method: "Releases/CreateReleasesMerge", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/{id}/merge/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReleaseDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn get_release(req: GetReleaseRequest) -> ReleaseDTO
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetRelease", method: "Releases/GetRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReleaseDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn get_releases_catalog_flag(req: GetReleasesCatalogFlagRequest) -> CatalogF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetReleasesCatalogFlag", method: "Releases/GetReleasesCatalogFlag", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/catalog_flags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CatalogFlagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn get_releases_catalog_release(req: GetReleasesCatalogReleaseRequest) -> Ca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetReleasesCatalogRelease", method: "Releases/GetReleasesCatalogRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/catalog_releases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("feature_flag_id", distilled.told(req.feature_flag_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("owner", distilled.told(req.owner)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CatalogReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn get_releases_flag_suggestion(req: GetReleasesFlagSuggestionRequest) -> Fl
     distilled.push_query(mut target, "feature_flag_id", "${req.feature_flag_id}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetReleasesFlagSuggestion", method: "Releases/GetReleasesFlagSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/flag_suggestions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("feature_flag_id", distilled.to_value(req.feature_flag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FlagReleases>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -180,6 +186,7 @@ pub fn list_releases(req: ListReleasesRequest) -> PaginatedReleaseDTOList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListReleases", method: "Releases/ListReleases", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReleaseDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -199,6 +206,7 @@ pub fn releases_broadcast_search_retrieve(req: ReleasesBroadcastSearchRetrieveRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ReleasesBroadcastSearchRetrieve", method: "Releases/ReleasesBroadcastSearchRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/broadcast_search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<BroadcastOption>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -217,6 +225,7 @@ pub fn releases_destroy(req: ReleasesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ReleasesDestroy", method: "Releases/ReleasesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -233,6 +242,7 @@ pub fn releases_import_all_create(req: ReleasesImportAllCreateRequest) -> Import
     target.push("/releases/import_all/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ReleasesImportAllCreate", method: "Releases/ReleasesImportAllCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/import_all/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ImportAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -266,6 +276,7 @@ pub fn update_releases_partial(req: UpdateReleasesPartialRequest) -> ReleaseDTO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateReleasesPartial", method: "Releases/UpdateReleasesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/releases/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReleaseDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

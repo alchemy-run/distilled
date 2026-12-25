@@ -36,6 +36,7 @@ pub fn add_product_projects_locations_product_sets(req: AddProductProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AddProductProjectsLocationsProductSets", method: "vision/AddProductProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}:addProduct")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_product_projects_locations_product_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn annotate_files(req: AnnotateFilesRequest) -> BatchAnnotateFilesResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateFiles", method: "vision/AnnotateFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/files:annotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_files_match(f) }, { res, mode => distilled.json_body<BatchAnnotateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn annotate_images(req: AnnotateImagesRequest) -> BatchAnnotateImagesRespons
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateImages", method: "vision/AnnotateImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/images:annotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_images_match(f) }, { res, mode => distilled.json_body<BatchAnnotateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn annotate_projects_files(req: AnnotateProjectsFilesRequest) -> BatchAnnota
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsFiles", method: "vision/AnnotateProjectsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/files:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_files_match(f) }, { res, mode => distilled.json_body<BatchAnnotateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn annotate_projects_images(req: AnnotateProjectsImagesRequest) -> BatchAnno
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsImages", method: "vision/AnnotateProjectsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/images:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_images_match(f) }, { res, mode => distilled.json_body<BatchAnnotateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +248,7 @@ pub fn annotate_projects_locations_files(req: AnnotateProjectsLocationsFilesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsLocationsFiles", method: "vision/AnnotateProjectsLocationsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/files:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_locations_files_match(f) }, { res, mode => distilled.json_body<BatchAnnotateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn annotate_projects_locations_images(req: AnnotateProjectsLocationsImagesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsLocationsImages", method: "vision/AnnotateProjectsLocationsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/images:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_locations_images_match(f) }, { res, mode => distilled.json_body<BatchAnnotateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +333,7 @@ pub fn async_batch_annotate_files(req: AsyncBatchAnnotateFilesRequest) -> Operat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateFiles", method: "vision/AsyncBatchAnnotateFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/files:asyncBatchAnnotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +379,7 @@ pub fn async_batch_annotate_images(req: AsyncBatchAnnotateImagesRequest) -> Oper
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateImages", method: "vision/AsyncBatchAnnotateImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/images:asyncBatchAnnotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_images_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +424,7 @@ pub fn async_batch_annotate_projects_files(req: AsyncBatchAnnotateProjectsFilesR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsFiles", method: "vision/AsyncBatchAnnotateProjectsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/files:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +471,7 @@ pub fn async_batch_annotate_projects_images(req: AsyncBatchAnnotateProjectsImage
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsImages", method: "vision/AsyncBatchAnnotateProjectsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/images:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_images_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn async_batch_annotate_projects_locations_files(req: AsyncBatchAnnotateProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsLocationsFiles", method: "vision/AsyncBatchAnnotateProjectsLocationsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/files:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_locations_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +563,7 @@ pub fn async_batch_annotate_projects_locations_images(req: AsyncBatchAnnotatePro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsLocationsImages", method: "vision/AsyncBatchAnnotateProjectsLocationsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/images:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_locations_images_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +608,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.CancelOperations", method: "vision/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +659,7 @@ pub fn create_projects_locations_products(req: CreateProjectsLocationsProductsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.CreateProjectsLocationsProducts", method: "vision/CreateProjectsLocationsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/products")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.told(req.product_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_products_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +708,7 @@ pub fn create_projects_locations_product_sets(req: CreateProjectsLocationsProduc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.CreateProjectsLocationsProductSets", method: "vision/CreateProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/productSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("productSetId", distilled.told(req.product_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_product_sets_match(f) }, { res, mode => distilled.json_body<ProductSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +764,7 @@ pub fn create_projects_locations_products_reference_images(req: CreateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.CreateProjectsLocationsProductsReferenceImages", method: "vision/CreateProjectsLocationsProductsReferenceImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/referenceImages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("referenceImageId", distilled.told(req.reference_image_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_products_reference_images_match(f) }, { res, mode => distilled.json_body<ReferenceImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +800,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vision.DeleteOperations", method: "vision/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +835,7 @@ pub fn delete_projects_locations_products(req: DeleteProjectsLocationsProductsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vision.DeleteProjectsLocationsProducts", method: "vision/DeleteProjectsLocationsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +869,7 @@ pub fn delete_projects_locations_product_sets(req: DeleteProjectsLocationsProduc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vision.DeleteProjectsLocationsProductSets", method: "vision/DeleteProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_product_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +904,7 @@ pub fn delete_projects_locations_products_reference_images(req: DeleteProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vision.DeleteProjectsLocationsProductsReferenceImages", method: "vision/DeleteProjectsLocationsProductsReferenceImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_products_reference_images_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +936,7 @@ pub fn get_locations_operations(req: GetLocationsOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetLocationsOperations", method: "vision/GetLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +966,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetOperations", method: "vision/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +996,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetProjectsLocationsOperations", method: "vision/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1026,7 @@ pub fn get_projects_locations_products(req: GetProjectsLocationsProductsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetProjectsLocationsProducts", method: "vision/GetProjectsLocationsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_products_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1056,7 @@ pub fn get_projects_locations_product_sets(req: GetProjectsLocationsProductSetsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetProjectsLocationsProductSets", method: "vision/GetProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_product_sets_match(f) }, { res, mode => distilled.json_body<ProductSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1086,7 @@ pub fn get_projects_locations_products_reference_images(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetProjectsLocationsProductsReferenceImages", method: "vision/GetProjectsLocationsProductsReferenceImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_products_reference_images_match(f) }, { res, mode => distilled.json_body<ReferenceImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1116,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.GetProjectsOperations", method: "vision/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1159,7 @@ pub fn import_projects_locations_product_sets(req: ImportProjectsLocationsProduc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.ImportProjectsLocationsProductSets", method: "vision/ImportProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/productSets:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_product_sets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1203,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.ListOperations", method: "vision/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1256,7 @@ pub fn list_projects_locations_products(req: ListProjectsLocationsProductsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.ListProjectsLocationsProducts", method: "vision/ListProjectsLocationsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/products")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_products_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1309,7 @@ pub fn list_projects_locations_product_sets(req: ListProjectsLocationsProductSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.ListProjectsLocationsProductSets", method: "vision/ListProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/productSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_product_sets_match(f) }, { res, mode => distilled.json_body<ListProductSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1363,7 @@ pub fn list_projects_locations_product_sets_products(req: ListProjectsLocationsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.ListProjectsLocationsProductSetsProducts", method: "vision/ListProjectsLocationsProductSetsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}/products")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_product_sets_products_match(f) }, { res, mode => distilled.json_body<ListProductsInProductSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1416,7 @@ pub fn list_projects_locations_products_reference_images(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vision.ListProjectsLocationsProductsReferenceImages", method: "vision/ListProjectsLocationsProductsReferenceImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/referenceImages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_products_reference_images_match(f) }, { res, mode => distilled.json_body<ListReferenceImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1481,7 @@ pub fn patch_projects_locations_products(req: PatchProjectsLocationsProductsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vision.PatchProjectsLocationsProducts", method: "vision/PatchProjectsLocationsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_products_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1528,7 @@ pub fn patch_projects_locations_product_sets(req: PatchProjectsLocationsProductS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vision.PatchProjectsLocationsProductSets", method: "vision/PatchProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_product_sets_match(f) }, { res, mode => distilled.json_body<ProductSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1582,7 @@ pub fn purge_projects_locations_products(req: PurgeProjectsLocationsProductsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.PurgeProjectsLocationsProducts", method: "vision/PurgeProjectsLocationsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+parent}/products:purge")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_projects_locations_products_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1622,7 @@ pub fn remove_product_projects_locations_product_sets(req: RemoveProductProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.RemoveProductProjectsLocationsProductSets", method: "vision/RemoveProductProjectsLocationsProductSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1/{+name}:removeProduct")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_product_projects_locations_product_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

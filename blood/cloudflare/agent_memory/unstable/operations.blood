@@ -23,6 +23,7 @@ pub fn create_agent_memory_namespace(req: CreateAgentMemoryNamespaceRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAgentMemoryNamespace", method: "AgentMemory/CreateAgentMemoryNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAgentMemoryNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_agent_memory_summary(req: CreateAgentMemorySummaryRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAgentMemorySummary", method: "AgentMemory/CreateAgentMemorySummary", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAgentMemorySummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn delete_agent_memory(req: DeleteAgentMemoryRequest) -> DeleteAgentMemoryRe
     distilled.push_label(mut target, "memory_id", req.memory_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAgentMemory", method: "AgentMemory/DeleteAgentMemory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone())), ("cloudflare.memory_id", .Str(req.memory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name)), ("memory_id", distilled.to_value(req.memory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteAgentMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn delete_agent_memory_namespace(req: DeleteAgentMemoryNamespaceRequest) -> 
     distilled.push_label(mut target, "namespace_name", req.namespace_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAgentMemoryNamespace", method: "AgentMemory/DeleteAgentMemoryNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn delete_agent_memory_profile(req: DeleteAgentMemoryProfileRequest) -> Opti
     distilled.push_label(mut target, "profile_name", req.profile_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAgentMemoryProfile", method: "AgentMemory/DeleteAgentMemoryProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn delete_agent_memory_session(req: DeleteAgentMemorySessionRequest) -> Opti
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAgentMemorySession", method: "AgentMemory/DeleteAgentMemorySession", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/sessions/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn get_agent_memory(req: GetAgentMemoryRequest) -> GetAgentMemoryResponse
     distilled.push_label(mut target, "memory_id", req.memory_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAgentMemory", method: "AgentMemory/GetAgentMemory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone())), ("cloudflare.memory_id", .Str(req.memory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name)), ("memory_id", distilled.to_value(req.memory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAgentMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -168,6 +175,7 @@ pub fn get_agent_memory_namespace(req: GetAgentMemoryNamespaceRequest) -> GetAge
     distilled.push_label(mut target, "namespace_name", req.namespace_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAgentMemoryNamespace", method: "AgentMemory/GetAgentMemoryNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAgentMemoryNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -196,6 +204,7 @@ pub fn ingest_agent_memory(req: IngestAgentMemoryRequest) -> Option<std.json.Val
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.IngestAgentMemory", method: "AgentMemory/IngestAgentMemory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/ingest")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -232,6 +241,7 @@ priv fn list_agent_memories_linked(req: ListAgentMemoriesRequest) -> (Option<Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAgentMemories", method: "AgentMemory/ListAgentMemories", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("session_id", distilled.told(req.session_id)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_agent_memories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -305,6 +315,7 @@ priv fn list_agent_memory_namespaces_linked(req: ListAgentMemoryNamespacesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAgentMemoryNamespaces", method: "AgentMemory/ListAgentMemoryNamespaces", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_agent_memory_namespaces_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -374,6 +385,7 @@ priv fn list_agent_memory_profiles_linked(req: ListAgentMemoryProfilesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAgentMemoryProfiles", method: "AgentMemory/ListAgentMemoryProfiles", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_agent_memory_profiles_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -445,6 +457,7 @@ pub fn recall_agent_memory(req: RecallAgentMemoryRequest) -> RecallAgentMemoryRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RecallAgentMemory", method: "AgentMemory/RecallAgentMemory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/recall")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RecallAgentMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -472,6 +485,7 @@ pub fn remember_agent_memory(req: RememberAgentMemoryRequest) -> RememberAgentMe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RememberAgentMemory", method: "AgentMemory/RememberAgentMemory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/remember")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_name", .Str(req.namespace_name.clone())), ("cloudflare.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_name", distilled.to_value(req.namespace_name)), ("profile_name", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RememberAgentMemoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

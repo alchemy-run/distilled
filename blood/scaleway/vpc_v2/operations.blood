@@ -31,6 +31,7 @@ pub fn add_private_network_object_storage_private_access(req: AddPrivateNetworkO
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddPrivateNetworkObjectStoragePrivateAccess", method: "VpcV2/AddPrivateNetworkObjectStoragePrivateAccess", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AddPrivateNetworkObjectStoragePrivateAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn create_ingress_rule(req: CreateIngressRuleRequest) -> IngressRule
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateIngressRule", method: "VpcV2/CreateIngressRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IngressRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn create_private_network(req: CreatePrivateNetworkRequest) -> PrivateNetwor
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreatePrivateNetwork", method: "VpcV2/CreatePrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -129,6 +132,7 @@ pub fn create_route(req: CreateRouteRequest) -> Route
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateRoute", method: "VpcV2/CreateRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -160,6 +164,7 @@ pub fn create_vpc(req: CreateVPCRequest) -> VPC
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateVPC", method: "VpcV2/CreateVPC", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn create_vpc_connector(req: CreateVPCConnectorRequest) -> VPCConnector
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateVPCConnector", method: "VpcV2/CreateVPCConnector", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPCConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -212,6 +218,7 @@ pub fn delete_ingress_rule(req: DeleteIngressRuleRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteIngressRule", method: "VpcV2/DeleteIngressRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -235,6 +242,7 @@ pub fn delete_private_network(req: DeletePrivateNetworkRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeletePrivateNetwork", method: "VpcV2/DeletePrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -260,6 +268,7 @@ pub fn delete_private_network_object_storage_private_access(req: DeletePrivateNe
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeletePrivateNetworkObjectStoragePrivateAccess", method: "VpcV2/DeletePrivateNetworkObjectStoragePrivateAccess", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -282,6 +291,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteRoute", method: "VpcV2/DeleteRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn delete_vpc(req: DeleteVPCRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteVPC", method: "VpcV2/DeleteVPC", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -326,6 +337,7 @@ pub fn delete_vpc_connector(req: DeleteVPCConnectorRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteVPCConnector", method: "VpcV2/DeleteVPCConnector", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_connector_id", distilled.to_value(req.vpc_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -349,6 +361,7 @@ pub fn disable_object_storage_private_access(req: DisableObjectStoragePrivateAcc
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DisableObjectStoragePrivateAccess", method: "VpcV2/DisableObjectStoragePrivateAccess", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -373,6 +386,7 @@ pub fn enable_dhcp(req: EnableDHCPRequest) -> PrivateNetwork
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableDHCP", method: "VpcV2/EnableDHCP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -402,6 +416,7 @@ pub fn enable_object_storage_private_access(req: EnableObjectStoragePrivateAcces
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableObjectStoragePrivateAccess", method: "VpcV2/EnableObjectStoragePrivateAccess", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -426,6 +441,7 @@ pub fn enable_routing(req: EnableRoutingRequest) -> VPC
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableRouting", method: "VpcV2/EnableRouting", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -450,6 +466,7 @@ pub fn get_acl(req: GetAclRequest) -> GetAclResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetAcl", method: "VpcV2/GetAcl", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id)), ("is_ipv6", distilled.to_value(req.is_ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -473,6 +490,7 @@ pub fn get_ingress_rule(req: GetIngressRuleRequest) -> IngressRule
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetIngressRule", method: "VpcV2/GetIngressRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IngressRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -496,6 +514,7 @@ pub fn get_private_network(req: GetPrivateNetworkRequest) -> PrivateNetwork
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetPrivateNetwork", method: "VpcV2/GetPrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -518,6 +537,7 @@ pub fn get_route(req: GetRouteRequest) -> Route
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetRoute", method: "VpcV2/GetRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -540,6 +560,7 @@ pub fn get_vpc(req: GetVPCRequest) -> VPC
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetVPC", method: "VpcV2/GetVPC", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -563,6 +584,7 @@ pub fn get_vpc_connector(req: GetVPCConnectorRequest) -> VPCConnector
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetVPCConnector", method: "VpcV2/GetVPCConnector", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_connector_id", distilled.to_value(req.vpc_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPCConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -614,6 +636,7 @@ pub fn list_ingress_rules(req: ListIngressRulesRequest) -> ListIngressRulesRespo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListIngressRules", method: "VpcV2/ListIngressRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("vpc_id", distilled.told(req.vpc_id)), ("nexthop_resource_ip", distilled.told(req.nexthop_resource_ip)), ("nexthop_private_network_id", distilled.told(req.nexthop_private_network_id)), ("is_ipv6", distilled.told(req.is_ipv6)), ("tags", distilled.told(req.tags)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIngressRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -704,6 +727,7 @@ pub fn list_private_networks(req: ListPrivateNetworksRequest) -> ListPrivateNetw
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListPrivateNetworks", method: "VpcV2/ListPrivateNetworks", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("private_network_ids", distilled.told(req.private_network_ids)), ("vpc_id", distilled.told(req.vpc_id)), ("dhcp_enabled", distilled.told(req.dhcp_enabled)), ("object_storage_private_access_enabled", distilled.told(req.object_storage_private_access_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPrivateNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -771,6 +795,7 @@ pub fn list_subnet_overlaps(req: ListSubnetOverlapsRequest) -> ListSubnetOverlap
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSubnetOverlaps", method: "VpcV2/ListSubnetOverlaps", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_connector_id", distilled.to_value(req.vpc_connector_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSubnetOverlapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -848,6 +873,7 @@ pub fn list_subnets(req: ListSubnetsRequest) -> ListSubnetsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSubnets", method: "VpcV2/ListSubnets", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("subnet_ids", distilled.told(req.subnet_ids)), ("vpc_id", distilled.told(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -933,6 +959,7 @@ pub fn list_vpc_connectors(req: ListVPCConnectorsRequest) -> ListVPCConnectorsRe
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListVPCConnectors", method: "VpcV2/ListVPCConnectors", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("vpc_id", distilled.told(req.vpc_id)), ("target_vpc_id", distilled.told(req.target_vpc_id)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListVPCConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1018,6 +1045,7 @@ pub fn list_vp_cs(req: ListVPCsRequest) -> ListVPCsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListVPCs", method: "VpcV2/ListVPCs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("is_default", distilled.told(req.is_default)), ("routing_enabled", distilled.told(req.routing_enabled)), ("object_storage_private_access_enabled", distilled.told(req.object_storage_private_access_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListVPCsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1083,6 +1111,7 @@ pub fn set_acl(req: SetAclRequest) -> SetAclResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetAcl", method: "VpcV2/SetAcl", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1113,6 +1142,7 @@ pub fn set_private_networks_object_storage_private_access(req: SetPrivateNetwork
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetPrivateNetworksObjectStoragePrivateAccess", method: "VpcV2/SetPrivateNetworksObjectStoragePrivateAccess", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetPrivateNetworksObjectStoragePrivateAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1145,6 +1175,7 @@ pub fn update_ingress_rule(req: UpdateIngressRuleRequest) -> IngressRule
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateIngressRule", method: "VpcV2/UpdateIngressRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IngressRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1176,6 +1207,7 @@ pub fn update_private_network(req: UpdatePrivateNetworkRequest) -> PrivateNetwor
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdatePrivateNetwork", method: "VpcV2/UpdatePrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1209,6 +1241,7 @@ pub fn update_route(req: UpdateRouteRequest) -> Route
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateRoute", method: "VpcV2/UpdateRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1238,6 +1271,7 @@ pub fn update_vpc(req: UpdateVPCRequest) -> VPC
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateVPC", method: "VpcV2/UpdateVPC", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_id", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1267,6 +1301,7 @@ pub fn update_vpc_connector(req: UpdateVPCConnectorRequest) -> VPCConnector
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateVPCConnector", method: "VpcV2/UpdateVPCConnector", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("vpc_connector_id", distilled.to_value(req.vpc_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VPCConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

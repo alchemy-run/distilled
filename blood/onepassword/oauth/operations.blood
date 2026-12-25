@@ -37,6 +37,7 @@ pub fn introspect_access_token(req: IntrospectAccessTokenRequest) -> Introspecti
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "OnePassword.IntrospectAccessToken", method: "OnepasswordOAuth/IntrospectAccessToken", system: "onepassword-api", attributes: [("url.template", .Str("/v1/oauth/introspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => introspect_access_token_match(f) }, { res, mode => distilled.json_body<IntrospectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn request_access_token(req: RequestAccessTokenRequest) -> TokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "OnePassword.RequestAccessToken", method: "OnepasswordOAuth/RequestAccessToken", system: "onepassword-api", attributes: [("url.template", .Str("/v1/oauth/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => request_access_token_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn revoke_access_token(req: RevokeAccessTokenRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "OnePassword.RevokeAccessToken", method: "OnepasswordOAuth/RevokeAccessToken", system: "onepassword-api", attributes: [("url.template", .Str("/v1/oauth/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -27,6 +27,7 @@ pub fn add_question_answering_project_feedback(req: AddQuestionAnsweringProjectF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.AddQuestionAnsweringProjectFeedback", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/AddQuestionAnsweringProjectFeedback", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/feedback")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_question_answering_project_project(req: CreateQuestionAnsweringPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.CreateQuestionAnsweringProjectProject", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/CreateQuestionAnsweringProjectProject", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringProjectMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn delete_question_answering_project_project(req: DeleteQuestionAnsweringPro
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.DeleteQuestionAnsweringProjectProject", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/DeleteQuestionAnsweringProjectProject", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_question_answering_project_project_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn deploy_question_answering_project_project(req: DeployQuestionAnsweringPro
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.DeployQuestionAnsweringProjectProject", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/DeployQuestionAnsweringProjectProject", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/deployments/{deploymentName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => deploy_question_answering_project_project_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn export_question_answering_project(req: ExportQuestionAnsweringProjectRequ
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.ExportQuestionAnsweringProject", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/ExportQuestionAnsweringProject", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/:export")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("format", distilled.told(req.format)), ("assetKind", distilled.told(req.asset_kind))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => export_question_answering_project_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn get_question_answering_project_project_details(req: GetQuestionAnsweringP
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.GetQuestionAnsweringProjectProjectDetails", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/GetQuestionAnsweringProjectProjectDetails", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringProjectMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn get_question_answering_project_qnas(req: GetQuestionAnsweringProjectQnasR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.GetQuestionAnsweringProjectQnas", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/GetQuestionAnsweringProjectQnas", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/qnas")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("source", distilled.told(req.source)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedRetrieveQnaRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -257,6 +264,7 @@ pub fn get_question_answering_project_sources(req: GetQuestionAnsweringProjectSo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.GetQuestionAnsweringProjectSources", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/GetQuestionAnsweringProjectSources", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/sources")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedQnaSourceRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +329,7 @@ pub fn get_question_answering_project_synonyms(req: GetQuestionAnsweringProjectS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.GetQuestionAnsweringProjectSynonyms", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/GetQuestionAnsweringProjectSynonyms", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/synonyms")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedWordAlterations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -395,6 +404,7 @@ pub fn import_question_answering_project(req: ImportQuestionAnsweringProjectRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.ImportQuestionAnsweringProject", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/ImportQuestionAnsweringProject", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/:import")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("format", distilled.told(req.format)), ("assetKind", distilled.told(req.asset_kind))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => import_question_answering_project_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -425,6 +435,7 @@ pub fn list_question_answering_project_deployments(req: ListQuestionAnsweringPro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.ListQuestionAnsweringProjectDeployments", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/ListQuestionAnsweringProjectDeployments", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/deployments")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedProjectDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -487,6 +498,7 @@ pub fn list_question_answering_project_projects(req: ListQuestionAnsweringProjec
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-04-01")? }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.ListQuestionAnsweringProjectProjects", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/ListQuestionAnsweringProjectProjects", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedQuestionAnsweringProjectMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -540,6 +552,7 @@ pub fn question_answering_projects_get_delete_status(req: QuestionAnsweringProje
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.QuestionAnsweringProjectsGetDeleteStatus", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/QuestionAnsweringProjectsGetDeleteStatus", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/deletion-jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringAuthoringProjectDeletionJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -563,6 +576,7 @@ pub fn question_answering_projects_get_deploy_status(req: QuestionAnsweringProje
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.QuestionAnsweringProjectsGetDeployStatus", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/QuestionAnsweringProjectsGetDeployStatus", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/deployments/{deploymentName}/jobs/{jobId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("deploymentName", distilled.to_value(req.deployment_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringAuthoringProjectDeploymentJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -584,6 +598,7 @@ pub fn question_answering_projects_get_export_status(req: QuestionAnsweringProje
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.QuestionAnsweringProjectsGetExportStatus", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/QuestionAnsweringProjectsGetExportStatus", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/export/jobs/{jobId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringAuthoringExportJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -605,6 +620,7 @@ pub fn question_answering_projects_get_import_status(req: QuestionAnsweringProje
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.QuestionAnsweringProjectsGetImportStatus", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/QuestionAnsweringProjectsGetImportStatus", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/import/jobs/{jobId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringAuthoringImportJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -626,6 +642,7 @@ pub fn question_answering_projects_get_update_qnas_status(req: QuestionAnswering
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.QuestionAnsweringProjectsGetUpdateQnasStatus", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/QuestionAnsweringProjectsGetUpdateQnasStatus", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/qnas/jobs/{jobId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringAuthoringUpdateQnasJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +664,7 @@ pub fn question_answering_projects_get_update_sources_status(req: QuestionAnswer
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.QuestionAnsweringProjectsGetUpdateSourcesStatus", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/QuestionAnsweringProjectsGetUpdateSourcesStatus", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/sources/jobs/{jobId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QuestionAnsweringAuthoringUpdateSourcesJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -676,6 +694,7 @@ pub fn update_question_answering_project_qnas(req: UpdateQuestionAnsweringProjec
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.UpdateQuestionAnsweringProjectQnas", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/UpdateQuestionAnsweringProjectQnas", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/qnas")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_question_answering_project_qnas_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -705,6 +724,7 @@ pub fn update_question_answering_project_sources(req: UpdateQuestionAnsweringPro
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.UpdateQuestionAnsweringProjectSources", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/UpdateQuestionAnsweringProjectSources", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/sources")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_question_answering_project_sources_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -732,6 +752,7 @@ pub fn update_question_answering_project_synonyms(req: UpdateQuestionAnsweringPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageQuestionAnsweringAuthoring.UpdateQuestionAnsweringProjectSynonyms", method: "CognitiveservicesLanguageQuestionAnsweringAuthoring/UpdateQuestionAnsweringProjectSynonyms", system: "azure-api", attributes: [("url.template", .Str("/authoring/query-knowledgebases/projects/{projectName}/synonyms")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn create_vulnerability_scanner_credential_set(req: CreateVulnerabilityScann
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityScannerCredentialSet", method: "ApiSecurity/CreateVulnerabilityScannerCredentialSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVulnerabilityScannerCredentialSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_vulnerability_scanner_credential_set_credentials(req: CreateVulner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityScannerCredentialSetCredentials", method: "ApiSecurity/CreateVulnerabilityScannerCredentialSetCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_vulnerability_scanner_credential_set_credentials_match(f) }, { res, mode => distilled.json_body<CreateVulnerabilityScannerCredentialSetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn create_vulnerability_scanner_scan(req: CreateVulnerabilityScannerScanRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityScannerScan", method: "ApiSecurity/CreateVulnerabilityScannerScan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/scans")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVulnerabilityScannerScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn create_vulnerability_scanner_target_environment(req: CreateVulnerabilityS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityScannerTargetEnvironment", method: "ApiSecurity/CreateVulnerabilityScannerTargetEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/target_environments")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vulnerability_scanner_target_environment_match(f) }, { res, mode => distilled.json_body<CreateVulnerabilityScannerTargetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +147,7 @@ pub fn delete_vulnerability_scanner_credential_set(req: DeleteVulnerabilityScann
     distilled.push_label(mut target, "credential_set_id", req.credential_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVulnerabilityScannerCredentialSet", method: "ApiSecurity/DeleteVulnerabilityScannerCredentialSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vulnerability_scanner_credential_set_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +178,7 @@ pub fn delete_vulnerability_scanner_credential_set_credentials(req: DeleteVulner
     distilled.push_label(mut target, "credential_id", req.credential_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVulnerabilityScannerCredentialSetCredentials", method: "ApiSecurity/DeleteVulnerabilityScannerCredentialSetCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id)), ("credential_id", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vulnerability_scanner_credential_set_credentials_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +203,7 @@ pub fn delete_vulnerability_scanner_scan(req: DeleteVulnerabilityScannerScanRequ
     distilled.push_label(mut target, "scan_id", req.scan_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVulnerabilityScannerScan", method: "ApiSecurity/DeleteVulnerabilityScannerScan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/scans/{scan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("scan_id", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteVulnerabilityScannerScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn delete_vulnerability_scanner_target_environment(req: DeleteVulnerabilityS
     distilled.push_label(mut target, "target_environment_id", req.target_environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVulnerabilityScannerTargetEnvironment", method: "ApiSecurity/DeleteVulnerabilityScannerTargetEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.target_environment_id", .Str(req.target_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("target_environment_id", distilled.to_value(req.target_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vulnerability_scanner_target_environment_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +262,7 @@ pub fn edit_vulnerability_scanner_credential_set(req: EditVulnerabilityScannerCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVulnerabilityScannerCredentialSet", method: "ApiSecurity/EditVulnerabilityScannerCredentialSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_vulnerability_scanner_credential_set_match(f) }, { res, mode => distilled.json_body<EditVulnerabilityScannerCredentialSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +303,7 @@ pub fn edit_vulnerability_scanner_credential_set_credentials(req: EditVulnerabil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVulnerabilityScannerCredentialSetCredentials", method: "ApiSecurity/EditVulnerabilityScannerCredentialSetCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id)), ("credential_id", distilled.to_value(req.credential_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => edit_vulnerability_scanner_credential_set_credentials_match(f) }, { res, mode => distilled.json_body<EditVulnerabilityScannerCredentialSetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +342,7 @@ pub fn edit_vulnerability_scanner_target_environment(req: EditVulnerabilityScann
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVulnerabilityScannerTargetEnvironment", method: "ApiSecurity/EditVulnerabilityScannerTargetEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.target_environment_id", .Str(req.target_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("target_environment_id", distilled.to_value(req.target_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_vulnerability_scanner_target_environment_match(f) }, { res, mode => distilled.json_body<EditVulnerabilityScannerTargetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +371,7 @@ pub fn get_vulnerability_scanner_credential_set(req: GetVulnerabilityScannerCred
     distilled.push_label(mut target, "credential_set_id", req.credential_set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityScannerCredentialSet", method: "ApiSecurity/GetVulnerabilityScannerCredentialSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vulnerability_scanner_credential_set_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityScannerCredentialSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +402,7 @@ pub fn get_vulnerability_scanner_credential_set_credentials(req: GetVulnerabilit
     distilled.push_label(mut target, "credential_id", req.credential_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityScannerCredentialSetCredentials", method: "ApiSecurity/GetVulnerabilityScannerCredentialSetCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id)), ("credential_id", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vulnerability_scanner_credential_set_credentials_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityScannerCredentialSetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +425,7 @@ pub fn get_vulnerability_scanner_scan(req: GetVulnerabilityScannerScanRequest) -
     distilled.push_label(mut target, "scan_id", req.scan_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityScannerScan", method: "ApiSecurity/GetVulnerabilityScannerScan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/scans/{scan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("scan_id", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityScannerScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -435,6 +449,7 @@ pub fn get_vulnerability_scanner_target_environment(req: GetVulnerabilityScanner
     distilled.push_label(mut target, "target_environment_id", req.target_environment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityScannerTargetEnvironment", method: "ApiSecurity/GetVulnerabilityScannerTargetEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.target_environment_id", .Str(req.target_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("target_environment_id", distilled.to_value(req.target_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vulnerability_scanner_target_environment_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityScannerTargetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +488,7 @@ priv fn list_vulnerability_scanner_credential_set_credentials_linked(req: ListVu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVulnerabilityScannerCredentialSetCredentials", method: "ApiSecurity/ListVulnerabilityScannerCredentialSetCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vulnerability_scanner_credential_set_credentials_match(f) }, { res, mode => list_vulnerability_scanner_credential_set_credentials_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +560,7 @@ priv fn list_vulnerability_scanner_credential_sets_linked(req: ListVulnerability
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVulnerabilityScannerCredentialSets", method: "ApiSecurity/ListVulnerabilityScannerCredentialSets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_vulnerability_scanner_credential_sets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -611,6 +628,7 @@ priv fn list_vulnerability_scanner_scans_linked(req: ListVulnerabilityScannerSca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVulnerabilityScannerScans", method: "ApiSecurity/ListVulnerabilityScannerScans", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/scans")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_vulnerability_scanner_scans_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -678,6 +696,7 @@ priv fn list_vulnerability_scanner_target_environments_linked(req: ListVulnerabi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVulnerabilityScannerTargetEnvironments", method: "ApiSecurity/ListVulnerabilityScannerTargetEnvironments", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/target_environments")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_vulnerability_scanner_target_environments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -748,6 +767,7 @@ pub fn update_vulnerability_scanner_credential_set(req: UpdateVulnerabilityScann
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateVulnerabilityScannerCredentialSet", method: "ApiSecurity/UpdateVulnerabilityScannerCredentialSet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vulnerability_scanner_credential_set_match(f) }, { res, mode => distilled.json_body<UpdateVulnerabilityScannerCredentialSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +807,7 @@ pub fn update_vulnerability_scanner_credential_set_credentials(req: UpdateVulner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateVulnerabilityScannerCredentialSetCredentials", method: "ApiSecurity/UpdateVulnerabilityScannerCredentialSetCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/credential_sets/{credential_set_id}/credentials/{credential_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_set_id", .Str(req.credential_set_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_set_id", distilled.to_value(req.credential_set_id)), ("credential_id", distilled.to_value(req.credential_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_vulnerability_scanner_credential_set_credentials_match(f) }, { res, mode => distilled.json_body<UpdateVulnerabilityScannerCredentialSetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +845,7 @@ pub fn update_vulnerability_scanner_target_environment(req: UpdateVulnerabilityS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateVulnerabilityScannerTargetEnvironment", method: "ApiSecurity/UpdateVulnerabilityScannerTargetEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vuln_scanner/target_environments/{target_environment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.target_environment_id", .Str(req.target_environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("target_environment_id", distilled.to_value(req.target_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vulnerability_scanner_target_environment_match(f) }, { res, mode => distilled.json_body<UpdateVulnerabilityScannerTargetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

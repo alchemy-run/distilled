@@ -30,6 +30,7 @@ pub fn cancel_job_run(req: CancelJobRunRequest) -> CancelJobRunResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.CancelJobRun", method: "EMRcontainers/CancelJobRun", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/jobruns/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("virtualClusterId", distilled.to_value(req.virtual_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_run_match(f) }, { res, mode => distilled.json_body<CancelJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_job_template(req: CreateJobTemplateRequest) -> CreateJobTemplateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.CreateJobTemplate", method: "EMRcontainers/CreateJobTemplate", system: "aws-api", attributes: [("url.template", .Str("/jobtemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["entryPoint", "entryPointArguments", "properties", "sparkSqlParameters", "sparkSubmitParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => create_job_template_match(f) }, { res, mode => distilled.json_body<CreateJobTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_managed_endpoint(req: CreateManagedEndpointRequest) -> CreateManag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.CreateManagedEndpoint", method: "EMRcontainers/CreateManagedEndpoint", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualClusterId", distilled.to_value(req.virtual_cluster_id))], ["properties"], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_endpoint_match(f) }, { res, mode => distilled.json_body<CreateManagedEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn create_security_configuration(req: CreateSecurityConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.CreateSecurityConfiguration", method: "EMRcontainers/CreateSecurityConfiguration", system: "aws-api", attributes: [("url.template", .Str("/securityconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_configuration_match(f) }, { res, mode => distilled.json_body<CreateSecurityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn create_virtual_cluster(req: CreateVirtualClusterRequest) -> CreateVirtual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.CreateVirtualCluster", method: "EMRcontainers/CreateVirtualCluster", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_cluster_match(f) }, { res, mode => distilled.json_body<CreateVirtualClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn delete_job_template(req: DeleteJobTemplateRequest) -> DeleteJobTemplateRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DeleteJobTemplate", method: "EMRcontainers/DeleteJobTemplate", system: "aws-api", attributes: [("url.template", .Str("/jobtemplates/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_template_match(f) }, { res, mode => distilled.json_body<DeleteJobTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn delete_managed_endpoint(req: DeleteManagedEndpointRequest) -> DeleteManag
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DeleteManagedEndpoint", method: "EMRcontainers/DeleteManagedEndpoint", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/endpoints/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("virtualClusterId", distilled.to_value(req.virtual_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteManagedEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +313,7 @@ pub fn delete_security_configuration(req: DeleteSecurityConfigurationRequest) ->
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DeleteSecurityConfiguration", method: "EMRcontainers/DeleteSecurityConfiguration", system: "aws-api", attributes: [("url.template", .Str("/securityconfigurations/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_configuration_match(f) }, { res, mode => distilled.json_body<DeleteSecurityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +347,7 @@ pub fn delete_virtual_cluster(req: DeleteVirtualClusterRequest) -> DeleteVirtual
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DeleteVirtualCluster", method: "EMRcontainers/DeleteVirtualCluster", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_cluster_match(f) }, { res, mode => distilled.json_body<DeleteVirtualClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +381,7 @@ pub fn describe_job_run(req: DescribeJobRunRequest) -> DescribeJobRunResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DescribeJobRun", method: "EMRcontainers/DescribeJobRun", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/jobruns/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("virtualClusterId", distilled.to_value(req.virtual_cluster_id))], [], ["entryPoint", "entryPointArguments", "properties", "sparkSqlParameters", "sparkSubmitParameters"], []) }
     match move distilled.execute(op, to, call, { f => describe_job_run_match(f) }, { res, mode => distilled.json_body<DescribeJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +416,7 @@ pub fn describe_job_template(req: DescribeJobTemplateRequest) -> DescribeJobTemp
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DescribeJobTemplate", method: "EMRcontainers/DescribeJobTemplate", system: "aws-api", attributes: [("url.template", .Str("/jobtemplates/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["entryPoint", "entryPointArguments", "properties", "sparkSqlParameters", "sparkSubmitParameters"], []) }
     match move distilled.execute(op, to, call, { f => describe_job_template_match(f) }, { res, mode => distilled.json_body<DescribeJobTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +452,7 @@ pub fn describe_managed_endpoint(req: DescribeManagedEndpointRequest) -> Describ
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DescribeManagedEndpoint", method: "EMRcontainers/DescribeManagedEndpoint", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/endpoints/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("virtualClusterId", distilled.to_value(req.virtual_cluster_id))], [], ["properties"], []) }
     match move distilled.execute(op, to, call, { f => describe_managed_endpoint_match(f) }, { res, mode => distilled.json_body<DescribeManagedEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +487,7 @@ pub fn describe_security_configuration(req: DescribeSecurityConfigurationRequest
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DescribeSecurityConfiguration", method: "EMRcontainers/DescribeSecurityConfiguration", system: "aws-api", attributes: [("url.template", .Str("/securityconfigurations/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_security_configuration_match(f) }, { res, mode => distilled.json_body<DescribeSecurityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +523,7 @@ pub fn describe_virtual_cluster(req: DescribeVirtualClusterRequest) -> DescribeV
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.DescribeVirtualCluster", method: "EMRcontainers/DescribeVirtualCluster", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_cluster_match(f) }, { res, mode => distilled.json_body<DescribeVirtualClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +570,7 @@ pub fn get_managed_endpoint_session_credentials(req: GetManagedEndpointSessionCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.GetManagedEndpointSessionCredentials", method: "EMRcontainers/GetManagedEndpointSessionCredentials", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterIdentifier}/endpoints/{endpointIdentifier}/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointIdentifier", distilled.to_value(req.endpoint_identifier)), ("virtualClusterIdentifier", distilled.to_value(req.virtual_cluster_identifier))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_managed_endpoint_session_credentials_match(f) }, { res, mode => distilled.json_body<GetManagedEndpointSessionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +623,7 @@ pub fn list_job_runs(req: ListJobRunsRequest) -> ListJobRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.ListJobRuns", method: "EMRcontainers/ListJobRuns", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/jobruns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualClusterId", distilled.to_value(req.virtual_cluster_id)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("name", distilled.told(req.name)), ("states", distilled.told(req.states)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["entryPoint", "entryPointArguments", "properties", "sparkSqlParameters", "sparkSubmitParameters"], []) }
     match move distilled.execute(op, to, call, { f => list_job_runs_match(f) }, { res, mode => distilled.json_body<ListJobRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +702,7 @@ pub fn list_job_templates(req: ListJobTemplatesRequest) -> ListJobTemplatesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.ListJobTemplates", method: "EMRcontainers/ListJobTemplates", system: "aws-api", attributes: [("url.template", .Str("/jobtemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["entryPoint", "entryPointArguments", "properties", "sparkSqlParameters", "sparkSubmitParameters"], []) }
     match move distilled.execute(op, to, call, { f => list_job_templates_match(f) }, { res, mode => distilled.json_body<ListJobTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +788,7 @@ pub fn list_managed_endpoints(req: ListManagedEndpointsRequest) -> ListManagedEn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.ListManagedEndpoints", method: "EMRcontainers/ListManagedEndpoints", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualClusterId", distilled.to_value(req.virtual_cluster_id)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("types", distilled.told(req.types)), ("states", distilled.told(req.states)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["properties"], []) }
     match move distilled.execute(op, to, call, { f => list_managed_endpoints_match(f) }, { res, mode => distilled.json_body<ListManagedEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +867,7 @@ pub fn list_security_configurations(req: ListSecurityConfigurationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.ListSecurityConfigurations", method: "EMRcontainers/ListSecurityConfigurations", system: "aws-api", attributes: [("url.template", .Str("/securityconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_configurations_match(f) }, { res, mode => distilled.json_body<ListSecurityConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +932,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.ListTagsForResource", method: "EMRcontainers/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +991,7 @@ pub fn list_virtual_clusters(req: ListVirtualClustersRequest) -> ListVirtualClus
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.ListVirtualClusters", method: "EMRcontainers/ListVirtualClusters", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerProviderId", distilled.told(req.container_provider_id)), ("containerProviderType", distilled.told(req.container_provider_type)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("states", distilled.told(req.states)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("eksAccessEntryIntegrated", distilled.told(req.eks_access_entry_integrated))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_clusters_match(f) }, { res, mode => distilled.json_body<ListVirtualClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1073,7 @@ pub fn start_job_run(req: StartJobRunRequest) -> StartJobRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.StartJobRun", method: "EMRcontainers/StartJobRun", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{virtualClusterId}/jobruns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualClusterId", distilled.to_value(req.virtual_cluster_id))], ["entryPoint", "entryPointArguments", "properties", "sparkSqlParameters", "sparkSubmitParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => start_job_run_match(f) }, { res, mode => distilled.json_body<StartJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1119,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.TagResource", method: "EMRcontainers/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1154,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.UntagResource", method: "EMRcontainers/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1197,7 @@ pub fn update_virtual_cluster(req: UpdateVirtualClusterRequest) -> UpdateVirtual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRcontainers.UpdateVirtualCluster", method: "EMRcontainers/UpdateVirtualCluster", system: "aws-api", attributes: [("url.template", .Str("/virtualclusters/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_cluster_match(f) }, { res, mode => distilled.json_body<UpdateVirtualClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn adjust_inventory_stock_levels(req: AdjustInventoryStockLevelsRequest) -> 
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Squarespace.AdjustInventoryStockLevels", method: "Squarespace/AdjustInventoryStockLevels", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/inventory/adjustments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adjust_inventory_stock_levels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn associate_product_variant_image(req: AssociateProductVariantImageRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.AssociateProductVariantImage", method: "Squarespace/AssociateProductVariantImage", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/variants/{variantId}/image")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("variantId", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_product_variant_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn create_address_book_entry(req: CreateAddressBookEntryRequest) -> CreateAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateAddressBookEntry", method: "Squarespace/CreateAddressBookEntry", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}/address-book")), ("squarespace.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_address_book_entry_match(f) }, { res, mode => distilled.json_body<CreateAddressBookEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn create_contact(req: CreateContactRequest) -> CreateContactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateContact", method: "Squarespace/CreateContact", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_match(f) }, { res, mode => distilled.json_body<CreateContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn create_discount(req: CreateDiscountRequest) -> DiscountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateDiscount", method: "Squarespace/CreateDiscount", system: "squarespace-api", attributes: [("url.template", .Str("/v1/commerce/discounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_discount_match(f) }, { res, mode => distilled.json_body<DiscountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +245,7 @@ pub fn create_order(req: CreateOrderRequest) -> Order
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateOrder", method: "Squarespace/CreateOrder", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_order_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +273,7 @@ pub fn create_product(req: CreateProductRequest) -> ProductV2
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateProduct", method: "Squarespace/CreateProduct", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_match(f) }, { res, mode => distilled.json_body<ProductV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn create_product_variant(req: CreateProductVariantRequest) -> ProductVarian
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateProductVariant", method: "Squarespace/CreateProductVariant", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/variants")), ("squarespace.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_variant_match(f) }, { res, mode => distilled.json_body<ProductVariantV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +353,7 @@ pub fn create_webhook_subscription(req: CreateWebhookSubscriptionRequest) -> Ext
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.CreateWebhookSubscription", method: "Squarespace/CreateWebhookSubscription", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_subscription_match(f) }, { res, mode => distilled.json_body<ExternalCreateWebhookSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +385,7 @@ pub fn delete_address_book_entry(req: DeleteAddressBookEntryRequest) -> ()
     distilled.push_label(mut target, "addressBookEntryId", req.address_book_entry_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteAddressBookEntry", method: "Squarespace/DeleteAddressBookEntry", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}/address-book/{addressBookEntryId}")), ("squarespace.contact_id", .Str(req.contact_id.clone())), ("squarespace.address_book_entry_id", .Str(req.address_book_entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id)), ("addressBookEntryId", distilled.to_value(req.address_book_entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_address_book_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +413,7 @@ pub fn delete_contact(req: DeleteContactRequest) -> ()
     distilled.push_label(mut target, "contactId", req.contact_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteContact", method: "Squarespace/DeleteContact", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}")), ("squarespace.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +442,7 @@ pub fn delete_discount(req: DeleteDiscountRequest) -> ()
     distilled.push_label(mut target, "discountId", req.discount_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteDiscount", method: "Squarespace/DeleteDiscount", system: "squarespace-api", attributes: [("url.template", .Str("/v1/commerce/discounts/{discountId}")), ("squarespace.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("discountId", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_discount_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +467,7 @@ pub fn delete_product(req: DeleteProductRequest) -> ()
     distilled.push_label(mut target, "productId", req.product_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteProduct", method: "Squarespace/DeleteProduct", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}")), ("squarespace.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +493,7 @@ pub fn delete_product_image(req: DeleteProductImageRequest) -> ()
     distilled.push_label(mut target, "imageId", req.image_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteProductImage", method: "Squarespace/DeleteProductImage", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/images/{imageId}")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +520,7 @@ pub fn delete_product_variant(req: DeleteProductVariantRequest) -> ()
     distilled.push_label(mut target, "variantId", req.variant_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteProductVariant", method: "Squarespace/DeleteProductVariant", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/variants/{variantId}")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("variantId", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_variant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +546,7 @@ pub fn delete_webhook_subscription(req: DeleteWebhookSubscriptionRequest) -> ()
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Squarespace.DeleteWebhookSubscription", method: "Squarespace/DeleteWebhookSubscription", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions/{subscriptionId}")), ("squarespace.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +581,7 @@ pub fn fulfill_order(req: FulfillOrderRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.FulfillOrder", method: "Squarespace/FulfillOrder", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/orders/{id}/fulfillments")), ("squarespace.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fulfill_order_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +620,7 @@ pub fn get_address_book(req: GetAddressBookRequest) -> GetAddressBookResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetAddressBook", method: "Squarespace/GetAddressBook", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}/address-book")), ("squarespace.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id)), ("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_address_book_match(f) }, { res, mode => distilled.json_body<GetAddressBookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +650,7 @@ pub fn get_address_book_entry(req: GetAddressBookEntryRequest) -> GetAddressBook
     distilled.push_label(mut target, "addressBookEntryId", req.address_book_entry_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetAddressBookEntry", method: "Squarespace/GetAddressBookEntry", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}/address-book/{addressBookEntryId}")), ("squarespace.contact_id", .Str(req.contact_id.clone())), ("squarespace.address_book_entry_id", .Str(req.address_book_entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id)), ("addressBookEntryId", distilled.to_value(req.address_book_entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_address_book_entry_match(f) }, { res, mode => distilled.json_body<GetAddressBookEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +678,7 @@ pub fn get_contact(req: GetContactRequest) -> GetContactResponse
     distilled.push_label(mut target, "contactId", req.contact_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetContact", method: "Squarespace/GetContact", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}")), ("squarespace.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_match(f) }, { res, mode => distilled.json_body<GetContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +711,7 @@ pub fn get_contacts(req: GetContactsRequest) -> PaginatedGetContactsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetContacts", method: "Squarespace/GetContacts", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contacts_match(f) }, { res, mode => distilled.json_body<PaginatedGetContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +772,7 @@ pub fn get_discount(req: GetDiscountRequest) -> DiscountResponse
     distilled.push_label(mut target, "discountId", req.discount_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetDiscount", method: "Squarespace/GetDiscount", system: "squarespace-api", attributes: [("url.template", .Str("/v1/commerce/discounts/{discountId}")), ("squarespace.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("discountId", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discount_match(f) }, { res, mode => distilled.json_body<DiscountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +800,7 @@ pub fn get_documents_by_id(req: GetDocumentsByIdRequest) -> TransactionListRespo
     distilled.push_label(mut target, "documentIds", req.document_ids)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetDocumentsById", method: "Squarespace/GetDocumentsById", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/transactions/{documentIds}")), ("squarespace.document_ids", .Str(req.document_ids.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("documentIds", distilled.to_value(req.document_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documents_by_id_match(f) }, { res, mode => distilled.json_body<TransactionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +838,7 @@ pub fn get_documents_by_updated_on(req: GetDocumentsByUpdatedOnRequest) -> Pagin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetDocumentsByUpdatedOn", method: "Squarespace/GetDocumentsByUpdatedOn", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("modifiedAfter", distilled.told(req.modified_after)), ("modifiedBefore", distilled.told(req.modified_before)), ("orderId", distilled.told(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documents_by_updated_on_match(f) }, { res, mode => distilled.json_body<PaginatedTransactionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +898,7 @@ pub fn get_fulfillment_options(req: GetFulfillmentOptionsRequest) -> Fulfillment
     let target: str = "/v1/fulfillments/fulfillment-options"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetFulfillmentOptions", method: "Squarespace/GetFulfillmentOptions", system: "squarespace-api", attributes: [("url.template", .Str("/v1/fulfillments/fulfillment-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fulfillment_options_match(f) }, { res, mode => distilled.json_body<FulfillmentOptionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +928,7 @@ pub fn get_inventory_items(req: GetInventoryItemsRequest) -> PaginatedInventoryI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetInventoryItems", method: "Squarespace/GetInventoryItems", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/inventory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_items_match(f) }, { res, mode => distilled.json_body<PaginatedInventoryItemListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +987,7 @@ pub fn get_member_profile(req: GetMemberProfileRequest) -> MemberProfile
     let target: str = "/1.0/authorization/member"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetMemberProfile", method: "Squarespace/GetMemberProfile", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/authorization/member"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_profile_match(f) }, { res, mode => distilled.json_body<MemberProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1013,7 @@ pub fn get_order(req: GetOrderRequest) -> Order
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetOrder", method: "Squarespace/GetOrder", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/orders/{id}")), ("squarespace.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_order_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1057,7 @@ pub fn get_orders(req: GetOrdersRequest) -> OrderListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetOrders", method: "Squarespace/GetOrders", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.told(req.customer_id)), ("modifiedAfter", distilled.told(req.modified_after)), ("modifiedBefore", distilled.told(req.modified_before)), ("cursor", distilled.told(req.cursor)), ("fulfillmentStatus", distilled.told(req.fulfillment_status)), ("paymentStates", distilled.told(req.payment_states))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_orders_match(f) }, { res, mode => distilled.json_body<OrderListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1119,7 @@ pub fn get_product_image_processing_status(req: GetProductImageProcessingStatusR
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetProductImageProcessingStatus", method: "Squarespace/GetProductImageProcessingStatus", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/images/{imageId}/status")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_image_processing_status_match(f) }, { res, mode => distilled.json_body<ProductImageProcessingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1159,7 @@ pub fn get_products(req: GetProductsRequest) -> PaginatedProductListResponseV2
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetProducts", method: "Squarespace/GetProducts", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modifiedAfter", distilled.told(req.modified_after)), ("modifiedBefore", distilled.told(req.modified_before)), ("cursor", distilled.told(req.cursor)), ("query", distilled.told(req.query)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_products_match(f) }, { res, mode => distilled.json_body<PaginatedProductListResponseV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1233,7 @@ pub fn get_profiles(req: GetProfilesRequest) -> PaginatedProfileListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetProfiles", method: "Squarespace/GetProfiles", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sortDirection", distilled.told(req.sort_direction)), ("sortField", distilled.told(req.sort_field)), ("filter", distilled.told(req.filter)), ("email", distilled.told(req.email)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profiles_match(f) }, { res, mode => distilled.json_body<PaginatedProfileListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1295,7 @@ pub fn get_specific_inventory_items(req: GetSpecificInventoryItemsRequest) -> In
     distilled.push_label(mut target, "variantIdCsvs", req.variant_id_csvs)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetSpecificInventoryItems", method: "Squarespace/GetSpecificInventoryItems", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/inventory/{variantIdCsvs}")), ("squarespace.variant_id_csvs", .Str(req.variant_id_csvs.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variantIdCsvs", distilled.to_value(req.variant_id_csvs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_specific_inventory_items_match(f) }, { res, mode => distilled.json_body<InventoryItemListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1322,7 @@ pub fn get_specific_products(req: GetSpecificProductsRequest) -> ProductListResp
     distilled.push_label(mut target, "productIdCsvs", req.product_id_csvs)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetSpecificProducts", method: "Squarespace/GetSpecificProducts", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productIdCsvs}")), ("squarespace.product_id_csvs", .Str(req.product_id_csvs.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productIdCsvs", distilled.to_value(req.product_id_csvs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_specific_products_match(f) }, { res, mode => distilled.json_body<ProductListResponseV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1350,7 @@ pub fn get_specific_profiles(req: GetSpecificProfilesRequest) -> ProfileListResp
     distilled.push_label(mut target, "profileIdCsvs", req.profile_id_csvs)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetSpecificProfiles", method: "Squarespace/GetSpecificProfiles", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/profiles/{profileIdCsvs}")), ("squarespace.profile_id_csvs", .Str(req.profile_id_csvs.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileIdCsvs", distilled.to_value(req.profile_id_csvs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_specific_profiles_match(f) }, { res, mode => distilled.json_body<ProfileListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1378,7 @@ pub fn get_store_pages(req: GetStorePagesRequest) -> PaginatedStorePagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetStorePages", method: "Squarespace/GetStorePages", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/commerce/store_pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_store_pages_match(f) }, { res, mode => distilled.json_body<PaginatedStorePagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1442,7 @@ pub fn get_transactions_summaries(req: GetTransactionsSummariesRequest) -> Retri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.GetTransactionsSummaries", method: "Squarespace/GetTransactionsSummaries", system: "squarespace-api", attributes: [("url.template", .Str("/v1/analytics/transaction-summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transactions_summaries_match(f) }, { res, mode => distilled.json_body<RetrieveTransactionsSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1467,7 @@ pub fn get_webhook_subscription(req: GetWebhookSubscriptionRequest) -> ExternalW
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetWebhookSubscription", method: "Squarespace/GetWebhookSubscription", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions/{subscriptionId}")), ("squarespace.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_subscription_match(f) }, { res, mode => distilled.json_body<ExternalWebhookSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1492,7 @@ pub fn get_webhook_subscriptions(req: GetWebhookSubscriptionsRequest) -> Externa
     let target: str = "/1.0/webhook_subscriptions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetWebhookSubscriptions", method: "Squarespace/GetWebhookSubscriptions", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_subscriptions_match(f) }, { res, mode => distilled.json_body<ExternalWebhookSubscriptionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1516,7 @@ pub fn get_website_profile(req: GetWebsiteProfileRequest) -> WebsiteProfile
     let target: str = "/1.0/authorization/website"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.GetWebsiteProfile", method: "Squarespace/GetWebsiteProfile", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/authorization/website"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_website_profile_match(f) }, { res, mode => distilled.json_body<WebsiteProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1572,7 @@ pub fn list_discounts(req: ListDiscountsRequest) -> PaginatedDiscountListRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Squarespace.ListDiscounts", method: "Squarespace/ListDiscounts", system: "squarespace-api", attributes: [("url.template", .Str("/v1/commerce/discounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("criteria", distilled.told(req.criteria)), ("template", distilled.told(req.template)), ("trigger", distilled.told(req.trigger)), ("limitedUseOnly", distilled.told(req.limited_use_only)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discounts_match(f) }, { res, mode => distilled.json_body<PaginatedDiscountListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1578,6 +1619,7 @@ pub fn query_contacts(req: QueryContactsRequest) -> PaginatedQueryContactsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.QueryContacts", method: "Squarespace/QueryContacts", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_contacts_match(f) }, { res, mode => distilled.json_body<PaginatedQueryContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1639,6 +1681,7 @@ pub fn rotate_subscription_secret(req: RotateSubscriptionSecretRequest) -> Exter
     target.push("/actions/rotateSecret")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Squarespace.RotateSubscriptionSecret", method: "Squarespace/RotateSubscriptionSecret", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions/{subscriptionId}/actions/rotateSecret")), ("squarespace.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_subscription_secret_match(f) }, { res, mode => distilled.json_body<ExternalRotateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1672,6 +1715,7 @@ pub fn send_test_notification_for_webhook_subscription(req: SendTestNotification
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.SendTestNotificationForWebhookSubscription", method: "Squarespace/SendTestNotificationForWebhookSubscription", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions/{subscriptionId}/actions/sendTestNotification")), ("squarespace.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_test_notification_for_webhook_subscription_match(f) }, { res, mode => distilled.json_body<ExternalTestNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1754,7 @@ pub fn update_address_book_entry(req: UpdateAddressBookEntryRequest) -> UpdateAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateAddressBookEntry", method: "Squarespace/UpdateAddressBookEntry", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}/address-book/{addressBookEntryId}")), ("squarespace.contact_id", .Str(req.contact_id.clone())), ("squarespace.address_book_entry_id", .Str(req.address_book_entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id)), ("addressBookEntryId", distilled.to_value(req.address_book_entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_address_book_entry_match(f) }, { res, mode => distilled.json_body<UpdateAddressBookEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1785,7 @@ pub fn update_contact(req: UpdateContactRequest) -> PatchContactResponse
     distilled.push_label(mut target, "contactId", req.contact_id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Squarespace.UpdateContact", method: "Squarespace/UpdateContact", system: "squarespace-api", attributes: [("url.template", .Str("/v1/contacts/{contactId}")), ("squarespace.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_match(f) }, { res, mode => distilled.json_body<PatchContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1786,6 +1832,7 @@ pub fn update_discount(req: UpdateDiscountRequest) -> DiscountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateDiscount", method: "Squarespace/UpdateDiscount", system: "squarespace-api", attributes: [("url.template", .Str("/v1/commerce/discounts/{discountId}")), ("squarespace.discount_id", .Str(req.discount_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("discountId", distilled.to_value(req.discount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_discount_match(f) }, { res, mode => distilled.json_body<DiscountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1827,6 +1874,7 @@ pub fn update_product(req: UpdateProductRequest) -> ProductV2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateProduct", method: "Squarespace/UpdateProduct", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}")), ("squarespace.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_match(f) }, { res, mode => distilled.json_body<ProductV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1862,6 +1910,7 @@ pub fn update_product_image(req: UpdateProductImageRequest) -> ProductImage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateProductImage", method: "Squarespace/UpdateProductImage", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/images/{imageId}")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_image_match(f) }, { res, mode => distilled.json_body<ProductImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1896,6 +1945,7 @@ pub fn update_product_image_order(req: UpdateProductImageOrderRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateProductImageOrder", method: "Squarespace/UpdateProductImageOrder", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/images/{imageId}/order")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_image_order_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1935,6 +1985,7 @@ pub fn update_product_variant(req: UpdateProductVariantRequest) -> ProductVarian
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateProductVariant", method: "Squarespace/UpdateProductVariant", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/variants/{variantId}")), ("squarespace.product_id", .Str(req.product_id.clone())), ("squarespace.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("variantId", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_variant_match(f) }, { res, mode => distilled.json_body<ProductVariantV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1973,6 +2024,7 @@ pub fn update_webhook_subscription(req: UpdateWebhookSubscriptionRequest) -> Ext
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UpdateWebhookSubscription", method: "Squarespace/UpdateWebhookSubscription", system: "squarespace-api", attributes: [("url.template", .Str("/1.0/webhook_subscriptions/{subscriptionId}")), ("squarespace.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_subscription_match(f) }, { res, mode => distilled.json_body<ExternalWebhookSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2059,7 @@ pub fn upload_product_image(req: UploadProductImageRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Squarespace.UploadProductImage", method: "Squarespace/UploadProductImage", system: "squarespace-api", attributes: [("url.template", .Str("/v2/commerce/products/{productId}/images")), ("squarespace.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_product_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

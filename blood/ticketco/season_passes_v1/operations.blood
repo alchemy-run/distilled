@@ -27,6 +27,7 @@ pub fn get_season_pass(req: GetSeasonPassRequest) -> SeasonPass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSeasonPass", method: "SeasonPassesV1/GetSeasonPass", system: "ticketco-api", attributes: [("url.template", .Str("/season_passes/v1/{account_id}/{id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_season_pass_match(f) }, { res, mode => distilled.json_body<SeasonPass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn list_season_pass_tickets(req: ListSeasonPassTicketsRequest) -> InventoryT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSeasonPassTickets", method: "SeasonPassesV1/ListSeasonPassTickets", system: "ticketco-api", attributes: [("url.template", .Str("/season_passes/v1/{account_id}/{season_pass_id}/tickets")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.season_pass_id", .Str(req.season_pass_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("season_pass_id", distilled.to_value(req.season_pass_id)), ("filter[status]", distilled.told(req.filter_status_)), ("filter[payment_status]", distilled.told(req.filter_payment_status_)), ("fields", distilled.told(req.fields)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_season_pass_tickets_match(f) }, { res, mode => distilled.json_body<InventoryTickets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

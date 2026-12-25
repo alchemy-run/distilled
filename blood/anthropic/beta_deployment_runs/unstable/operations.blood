@@ -28,6 +28,7 @@ pub fn get_deployment_run(req: GetDeploymentRunRequest) -> BetaManagedAgentsDepl
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetDeploymentRun", method: "BetaDeploymentRuns/GetDeploymentRun", system: "anthropic-api", attributes: [("url.template", .Str("/v1/deployment_runs/{deployment_run_id}")), ("anthropic.deployment_run_id", .Str(req.deployment_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deployment_run_id", distilled.to_value(req.deployment_run_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsDeploymentRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -81,6 +82,7 @@ pub fn list_deployment_runs(req: ListDeploymentRunsRequest) -> BetaManagedAgents
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListDeploymentRuns", method: "BetaDeploymentRuns/ListDeploymentRuns", system: "anthropic-api", attributes: [("url.template", .Str("/v1/deployment_runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("deployment_id", distilled.told(req.deployment_id)), ("trigger_type", distilled.told(req.trigger_type)), ("has_error", distilled.told(req.has_error)), ("created_at[gte]", distilled.told(req.created_at_gte_)), ("created_at[lte]", distilled.told(req.created_at_lte_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListDeploymentRunsData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

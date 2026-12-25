@@ -37,6 +37,7 @@ pub fn cancel_knowledge_base_indexing(req: CancelKnowledgeBaseIndexingRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.CancelKnowledgeBaseIndexing", method: "DiscoveryBookshelf/CancelKnowledgeBaseIndexing", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}:cancelIndexing")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_knowledge_base_indexing_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn delete_knowledge_base(req: DeleteKnowledgeBaseRequest) -> DeleteKnowledge
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.DeleteKnowledgeBase", method: "DiscoveryBookshelf/DeleteKnowledgeBase", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_knowledge_base_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn get_knowledge_base(req: GetKnowledgeBaseRequest) -> KnowledgeBase
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.GetKnowledgeBase", method: "DiscoveryBookshelf/GetKnowledgeBase", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn get_knowledge_base_operation_status(req: GetKnowledgeBaseOperationStatusR
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.GetKnowledgeBaseOperationStatus", method: "DiscoveryBookshelf/GetKnowledgeBaseOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}/operations/{operationId}")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeBaseOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn knowledge_bases_create_or_update(req: KnowledgeBasesCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.KnowledgeBasesCreateOrUpdate", method: "DiscoveryBookshelf/KnowledgeBasesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => knowledge_bases_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn list_knowledge_bases(req: ListKnowledgeBasesRequest) -> PagedKnowledgeBas
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.ListKnowledgeBases", method: "DiscoveryBookshelf/ListKnowledgeBases", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedKnowledgeBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +232,7 @@ pub fn search_knowledge_base(req: SearchKnowledgeBaseRequest) -> SearchKnowledge
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.SearchKnowledgeBase", method: "DiscoveryBookshelf/SearchKnowledgeBase", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}:search")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => search_knowledge_base_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -268,6 +275,7 @@ pub fn start_knowledge_base_indexing(req: StartKnowledgeBaseIndexingRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DiscoveryBookshelf.StartKnowledgeBaseIndexing", method: "DiscoveryBookshelf/StartKnowledgeBaseIndexing", system: "azure-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseName}:startIndexing")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_knowledge_base_indexing_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -30,6 +30,7 @@ pub fn create_data_deletion_request(req: CreateDataDeletionRequestRequest) -> Da
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataDeletionRequest", method: "DataDeletionRequests/CreateDataDeletionRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_deletion_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_deletion_request_match(f) }, { res, mode => distilled.json_body<DataDeletionRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn create_data_deletion_requests_preview(req: CreateDataDeletionRequestsPrev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataDeletionRequestsPreview", method: "DataDeletionRequests/CreateDataDeletionRequestsPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_deletion_requests/preview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataDeletionPreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn get_data_deletion_request(req: GetDataDeletionRequestRequest) -> DataDele
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataDeletionRequest", method: "DataDeletionRequests/GetDataDeletionRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_deletion_requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataDeletionRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn list_data_deletion_requests(req: ListDataDeletionRequestsRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataDeletionRequests", method: "DataDeletionRequests/ListDataDeletionRequests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_deletion_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataDeletionRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

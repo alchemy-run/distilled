@@ -20,6 +20,7 @@ pub fn list_ips(req: ListIpsRequest) -> Option<ListIpsResponseResult>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListIps", method: "Ips/ListIps", system: "cloudflare-api", attributes: [("url.template", .Str("/ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networks", distilled.told(req.networks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<ListIpsResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

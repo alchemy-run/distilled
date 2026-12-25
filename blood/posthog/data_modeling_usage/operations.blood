@@ -46,6 +46,7 @@ pub fn list_data_modeling_usage(req: ListDataModelingUsageRequest) -> ModelUsage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataModelingUsage", method: "DataModelingUsage/ListDataModelingUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_modeling_usage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("days", distilled.told(req.days)), ("engine", distilled.told(req.engine)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("saved_query_id", distilled.told(req.saved_query_id)), ("saved_query_ids", distilled.told(req.saved_query_ids)), ("sort_by", distilled.told(req.sort_by)), ("sort_direction", distilled.told(req.sort_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ModelUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

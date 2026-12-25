@@ -22,6 +22,7 @@ pub fn create_network_policy(req: CreateNetworkPolicyRequest) -> NetworkPolicyIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "S2.CreateNetworkPolicy", method: "NetworkPolicies/CreateNetworkPolicy", system: "s2-api", attributes: [("url.template", .Str("/network-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<NetworkPolicyInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_network_policy(req: DeleteNetworkPolicyRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "S2.DeleteNetworkPolicy", method: "NetworkPolicies/DeleteNetworkPolicy", system: "s2-api", attributes: [("url.template", .Str("/network-policies/{id}")), ("s2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_network_policy(req: GetNetworkPolicyRequest) -> NetworkPolicyInfo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.GetNetworkPolicy", method: "NetworkPolicies/GetNetworkPolicy", system: "s2-api", attributes: [("url.template", .Str("/network-policies/{id}")), ("s2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<NetworkPolicyInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn list_network_policies(req: ListNetworkPoliciesRequest) -> ListNetworkPoli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.ListNetworkPolicies", method: "NetworkPolicies/ListNetworkPolicies", system: "s2-api", attributes: [("url.template", .Str("/network-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("prefix", distilled.told(req.prefix)), ("start_after", distilled.told(req.start_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<ListNetworkPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)

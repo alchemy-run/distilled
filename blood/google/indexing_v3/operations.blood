@@ -29,6 +29,7 @@ pub fn get_metadata_url_notifications(req: GetMetadataUrlNotificationsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Indexing.GetMetadataUrlNotifications", method: "indexing/GetMetadataUrlNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("indexing")), ("url.template", .Str("v3/urlNotifications/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("url", distilled.told(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_url_notifications_match(f) }, { res, mode => distilled.json_body<UrlNotificationMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn publish_url_notifications(req: PublishUrlNotificationsRequest) -> Publish
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Indexing.PublishUrlNotifications", method: "indexing/PublishUrlNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("indexing")), ("url.template", .Str("v3/urlNotifications:publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_url_notifications_match(f) }, { res, mode => distilled.json_body<PublishUrlNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

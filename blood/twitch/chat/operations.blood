@@ -23,6 +23,7 @@ pub fn get_channel_chat_badges(req: GetChannelChatBadgesRequest) -> GetChannelCh
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChannelChatBadges", method: "Chat/GetChannelChatBadges", system: "twitch-api", attributes: [("url.template", .Str("/chat/badges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChannelChatBadgesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn get_channel_emotes(req: GetChannelEmotesRequest) -> GetChannelEmotesRespo
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChannelEmotes", method: "Chat/GetChannelEmotes", system: "twitch-api", attributes: [("url.template", .Str("/chat/emotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChannelEmotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn get_chat_settings(req: GetChatSettingsRequest) -> GetChatSettingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChatSettings", method: "Chat/GetChatSettings", system: "twitch-api", attributes: [("url.template", .Str("/chat/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.told(req.moderator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChatSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn get_chatters(req: GetChattersRequest) -> GetChattersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChatters", method: "Chat/GetChatters", system: "twitch-api", attributes: [("url.template", .Str("/chat/chatters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChattersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn get_emote_sets(req: GetEmoteSetsRequest) -> GetEmoteSetsResponse
     for item in req.emote_set_id { distilled.push_query(mut target, "emote_set_id", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetEmoteSets", method: "Chat/GetEmoteSets", system: "twitch-api", attributes: [("url.template", .Str("/chat/emotes/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("emote_set_id", distilled.to_value(req.emote_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetEmoteSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -182,6 +187,7 @@ pub fn get_global_chat_badges(req: GetGlobalChatBadgesRequest) -> GetGlobalChatB
     let target: str = "/chat/badges/global"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetGlobalChatBadges", method: "Chat/GetGlobalChatBadges", system: "twitch-api", attributes: [("url.template", .Str("/chat/badges/global"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetGlobalChatBadgesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -202,6 +208,7 @@ pub fn get_global_emotes(req: GetGlobalEmotesRequest) -> GetGlobalEmotesResponse
     let target: str = "/chat/emotes/global"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetGlobalEmotes", method: "Chat/GetGlobalEmotes", system: "twitch-api", attributes: [("url.template", .Str("/chat/emotes/global"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetGlobalEmotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn get_pinned_chat_message(req: GetPinnedChatMessageRequest) -> GetPinnedCha
     distilled.push_query(mut target, "moderator_id", req.moderator_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetPinnedChatMessage", method: "Chat/GetPinnedChatMessage", system: "twitch-api", attributes: [("url.template", .Str("/chat/pins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetPinnedChatMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -246,6 +254,7 @@ pub fn get_shared_chat_session(req: GetSharedChatSessionRequest) -> GetSharedCha
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetSharedChatSession", method: "Chat/GetSharedChatSession", system: "twitch-api", attributes: [("url.template", .Str("/shared_chat/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetSharedChatSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn get_user_chat_color(req: GetUserChatColorRequest) -> GetUserChatColorResp
     for item in req.user_id { distilled.push_query(mut target, "user_id", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetUserChatColor", method: "Chat/GetUserChatColor", system: "twitch-api", attributes: [("url.template", .Str("/chat/color"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetUserChatColorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -290,6 +300,7 @@ pub fn get_user_emotes(req: GetUserEmotesRequest) -> GetUserEmotesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetUserEmotes", method: "Chat/GetUserEmotes", system: "twitch-api", attributes: [("url.template", .Str("/chat/emotes/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("after", distilled.told(req.after)), ("broadcaster_id", distilled.told(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetUserEmotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -353,6 +364,7 @@ pub fn pin_chat_message(req: PinChatMessageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Twitch.PinChatMessage", method: "Chat/PinChatMessage", system: "twitch-api", attributes: [("url.template", .Str("/chat/pins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("message_id", distilled.to_value(req.message_id)), ("duration_seconds", distilled.told(req.duration_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -391,6 +403,7 @@ pub fn send_a_shoutout(req: SendAShoutoutRequest) -> ()
     distilled.push_query(mut target, "moderator_id", req.moderator_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.SendAShoutout", method: "Chat/SendAShoutout", system: "twitch-api", attributes: [("url.template", .Str("/chat/shoutouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from_broadcaster_id", distilled.to_value(req.from_broadcaster_id)), ("to_broadcaster_id", distilled.to_value(req.to_broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -430,6 +443,7 @@ pub fn send_chat_announcement(req: SendChatAnnouncementRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SendChatAnnouncement", method: "Chat/SendChatAnnouncement", system: "twitch-api", attributes: [("url.template", .Str("/chat/announcements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -470,6 +484,7 @@ pub fn send_chat_message(req: SendChatMessageRequest) -> SendChatMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SendChatMessage", method: "Chat/SendChatMessage", system: "twitch-api", attributes: [("url.template", .Str("/chat/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<SendChatMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -495,6 +510,7 @@ pub fn unpin_chat_message(req: UnpinChatMessageRequest) -> ()
     distilled.push_query(mut target, "message_id", req.message_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.UnpinChatMessage", method: "Chat/UnpinChatMessage", system: "twitch-api", attributes: [("url.template", .Str("/chat/pins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -533,6 +549,7 @@ pub fn update_chat_settings(req: UpdateChatSettingsRequest) -> UpdateChatSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateChatSettings", method: "Chat/UpdateChatSettings", system: "twitch-api", attributes: [("url.template", .Str("/chat/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateChatSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -561,6 +578,7 @@ pub fn update_pinned_chat_message(req: UpdatePinnedChatMessageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Twitch.UpdatePinnedChatMessage", method: "Chat/UpdatePinnedChatMessage", system: "twitch-api", attributes: [("url.template", .Str("/chat/pins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("moderator_id", distilled.to_value(req.moderator_id)), ("message_id", distilled.to_value(req.message_id)), ("duration_seconds", distilled.told(req.duration_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -581,6 +599,7 @@ pub fn update_user_chat_color(req: UpdateUserChatColorRequest) -> ()
     distilled.push_query(mut target, "color", req.color)
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Twitch.UpdateUserChatColor", method: "Chat/UpdateUserChatColor", system: "twitch-api", attributes: [("url.template", .Str("/chat/color"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("color", distilled.to_value(req.color))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

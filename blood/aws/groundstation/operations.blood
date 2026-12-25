@@ -32,6 +32,7 @@ pub fn cancel_contact(req: CancelContactRequest) -> ContactIdResponse
     distilled.push_label(mut target, "contactId", req.contact_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.CancelContact", method: "GroundStation/CancelContact", system: "aws-api", attributes: [("url.template", .Str("/contact/{contactId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_contact_match(f) }, { res, mode => distilled.json_body<ContactIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_config(req: CreateConfigRequest) -> ConfigIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.CreateConfig", method: "GroundStation/CreateConfig", system: "aws-api", attributes: [("url.template", .Str("/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_config_match(f) }, { res, mode => distilled.json_body<ConfigIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn create_dataflow_endpoint_group(req: CreateDataflowEndpointGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.CreateDataflowEndpointGroup", method: "GroundStation/CreateDataflowEndpointGroup", system: "aws-api", attributes: [("url.template", .Str("/dataflowEndpointGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataflow_endpoint_group_match(f) }, { res, mode => distilled.json_body<DataflowEndpointGroupIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn create_dataflow_endpoint_group_v2(req: CreateDataflowEndpointGroupV2Reque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.CreateDataflowEndpointGroupV2", method: "GroundStation/CreateDataflowEndpointGroupV2", system: "aws-api", attributes: [("url.template", .Str("/dataflowEndpointGroupV2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataflow_endpoint_group_v2_match(f) }, { res, mode => distilled.json_body<CreateDataflowEndpointGroupV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn create_ephemeris(req: CreateEphemerisRequest) -> EphemerisIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.CreateEphemeris", method: "GroundStation/CreateEphemeris", system: "aws-api", attributes: [("url.template", .Str("/ephemeris"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ephemeris_match(f) }, { res, mode => distilled.json_body<EphemerisIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn create_mission_profile(req: CreateMissionProfileRequest) -> MissionProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.CreateMissionProfile", method: "GroundStation/CreateMissionProfile", system: "aws-api", attributes: [("url.template", .Str("/missionprofile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mission_profile_match(f) }, { res, mode => distilled.json_body<MissionProfileIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn delete_config(req: DeleteConfigRequest) -> ConfigIdResponse
     distilled.push_label(mut target, "configId", req.config_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DeleteConfig", method: "GroundStation/DeleteConfig", system: "aws-api", attributes: [("url.template", .Str("/config/{configType}/{configId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id)), ("configType", distilled.to_value(req.config_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_config_match(f) }, { res, mode => distilled.json_body<ConfigIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn delete_dataflow_endpoint_group(req: DeleteDataflowEndpointGroupRequest) -
     distilled.push_label(mut target, "dataflowEndpointGroupId", req.dataflow_endpoint_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DeleteDataflowEndpointGroup", method: "GroundStation/DeleteDataflowEndpointGroup", system: "aws-api", attributes: [("url.template", .Str("/dataflowEndpointGroup/{dataflowEndpointGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataflowEndpointGroupId", distilled.to_value(req.dataflow_endpoint_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataflow_endpoint_group_match(f) }, { res, mode => distilled.json_body<DataflowEndpointGroupIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +360,7 @@ pub fn delete_ephemeris(req: DeleteEphemerisRequest) -> EphemerisIdResponse
     distilled.push_label(mut target, "ephemerisId", req.ephemeris_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DeleteEphemeris", method: "GroundStation/DeleteEphemeris", system: "aws-api", attributes: [("url.template", .Str("/ephemeris/{ephemerisId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ephemerisId", distilled.to_value(req.ephemeris_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ephemeris_match(f) }, { res, mode => distilled.json_body<EphemerisIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +393,7 @@ pub fn delete_mission_profile(req: DeleteMissionProfileRequest) -> MissionProfil
     distilled.push_label(mut target, "missionProfileId", req.mission_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DeleteMissionProfile", method: "GroundStation/DeleteMissionProfile", system: "aws-api", attributes: [("url.template", .Str("/missionprofile/{missionProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("missionProfileId", distilled.to_value(req.mission_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mission_profile_match(f) }, { res, mode => distilled.json_body<MissionProfileIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +425,7 @@ pub fn describe_contact(req: DescribeContactRequest) -> DescribeContactResponse
     distilled.push_label(mut target, "contactId", req.contact_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DescribeContact", method: "GroundStation/DescribeContact", system: "aws-api", attributes: [("url.template", .Str("/contact/{contactId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_contact_match(f) }, { res, mode => distilled.json_body<DescribeContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +459,7 @@ pub fn describe_contact_version(req: DescribeContactVersionRequest) -> DescribeC
     distilled.push_label(mut target, "versionId", "${req.version_id}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DescribeContactVersion", method: "GroundStation/DescribeContactVersion", system: "aws-api", attributes: [("url.template", .Str("/contact/{contactId}/versions/{versionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id)), ("versionId", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_contact_version_match(f) }, { res, mode => distilled.json_body<DescribeContactVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +491,7 @@ pub fn describe_ephemeris(req: DescribeEphemerisRequest) -> DescribeEphemerisRes
     distilled.push_label(mut target, "ephemerisId", req.ephemeris_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.DescribeEphemeris", method: "GroundStation/DescribeEphemeris", system: "aws-api", attributes: [("url.template", .Str("/ephemeris/{ephemerisId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ephemerisId", distilled.to_value(req.ephemeris_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ephemeris_match(f) }, { res, mode => distilled.json_body<DescribeEphemerisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +525,7 @@ pub fn get_agent_configuration(req: GetAgentConfigurationRequest) -> GetAgentCon
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetAgentConfiguration", method: "GroundStation/GetAgentConfiguration", system: "aws-api", attributes: [("url.template", .Str("/agent/{agentId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_configuration_match(f) }, { res, mode => distilled.json_body<GetAgentConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +560,7 @@ pub fn get_agent_task_response_url(req: GetAgentTaskResponseUrlRequest) -> GetAg
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetAgentTaskResponseUrl", method: "GroundStation/GetAgentTaskResponseUrl", system: "aws-api", attributes: [("url.template", .Str("/agentResponseUrl/{agentId}/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_task_response_url_match(f) }, { res, mode => distilled.json_body<GetAgentTaskResponseUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +595,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     distilled.push_label(mut target, "configId", req.config_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetConfig", method: "GroundStation/GetConfig", system: "aws-api", attributes: [("url.template", .Str("/config/{configType}/{configId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id)), ("configType", distilled.to_value(req.config_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +627,7 @@ pub fn get_dataflow_endpoint_group(req: GetDataflowEndpointGroupRequest) -> GetD
     distilled.push_label(mut target, "dataflowEndpointGroupId", req.dataflow_endpoint_group_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetDataflowEndpointGroup", method: "GroundStation/GetDataflowEndpointGroup", system: "aws-api", attributes: [("url.template", .Str("/dataflowEndpointGroup/{dataflowEndpointGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataflowEndpointGroupId", distilled.to_value(req.dataflow_endpoint_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataflow_endpoint_group_match(f) }, { res, mode => distilled.json_body<GetDataflowEndpointGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +665,7 @@ pub fn get_minute_usage(req: GetMinuteUsageRequest) -> GetMinuteUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetMinuteUsage", method: "GroundStation/GetMinuteUsage", system: "aws-api", attributes: [("url.template", .Str("/minute-usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_minute_usage_match(f) }, { res, mode => distilled.json_body<GetMinuteUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +697,7 @@ pub fn get_mission_profile(req: GetMissionProfileRequest) -> GetMissionProfileRe
     distilled.push_label(mut target, "missionProfileId", req.mission_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetMissionProfile", method: "GroundStation/GetMissionProfile", system: "aws-api", attributes: [("url.template", .Str("/missionprofile/{missionProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("missionProfileId", distilled.to_value(req.mission_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mission_profile_match(f) }, { res, mode => distilled.json_body<GetMissionProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +729,7 @@ pub fn get_satellite(req: GetSatelliteRequest) -> GetSatelliteResponse
     distilled.push_label(mut target, "satelliteId", req.satellite_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.GetSatellite", method: "GroundStation/GetSatellite", system: "aws-api", attributes: [("url.template", .Str("/satellite/{satelliteId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("satelliteId", distilled.to_value(req.satellite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_satellite_match(f) }, { res, mode => distilled.json_body<GetSatelliteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +766,7 @@ pub fn list_antennas(req: ListAntennasRequest) -> ListAntennasResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListAntennas", method: "GroundStation/ListAntennas", system: "aws-api", attributes: [("url.template", .Str("/groundstation/{groundStationId}/antenna"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groundStationId", distilled.to_value(req.ground_station_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_antennas_match(f) }, { res, mode => distilled.json_body<ListAntennasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +836,7 @@ pub fn list_configs(req: ListConfigsRequest) -> ListConfigsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListConfigs", method: "GroundStation/ListConfigs", system: "aws-api", attributes: [("url.template", .Str("/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configs_match(f) }, { res, mode => distilled.json_body<ListConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +917,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ListContactsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListContacts", method: "GroundStation/ListContacts", system: "aws-api", attributes: [("url.template", .Str("/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contacts_match(f) }, { res, mode => distilled.json_body<ListContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +990,7 @@ pub fn list_contact_versions(req: ListContactVersionsRequest) -> ListContactVers
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListContactVersions", method: "GroundStation/ListContactVersions", system: "aws-api", attributes: [("url.template", .Str("/contact/{contactId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_versions_match(f) }, { res, mode => distilled.json_body<ListContactVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1061,7 @@ pub fn list_dataflow_endpoint_groups(req: ListDataflowEndpointGroupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListDataflowEndpointGroups", method: "GroundStation/ListDataflowEndpointGroups", system: "aws-api", attributes: [("url.template", .Str("/dataflowEndpointGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataflow_endpoint_groups_match(f) }, { res, mode => distilled.json_body<ListDataflowEndpointGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1142,7 @@ pub fn list_ephemerides(req: ListEphemeridesRequest) -> ListEphemeridesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListEphemerides", method: "GroundStation/ListEphemerides", system: "aws-api", attributes: [("url.template", .Str("/ephemerides"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ephemerides_match(f) }, { res, mode => distilled.json_body<ListEphemeridesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1218,7 @@ pub fn list_ground_station_reservations(req: ListGroundStationReservationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListGroundStationReservations", method: "GroundStation/ListGroundStationReservations", system: "aws-api", attributes: [("url.template", .Str("/groundstation/{groundStationId}/reservation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groundStationId", distilled.to_value(req.ground_station_id)), ("startTime", distilled.to_value(req.start_time)), ("endTime", distilled.to_value(req.end_time)), ("reservationTypes", distilled.told(req.reservation_types)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ground_station_reservations_match(f) }, { res, mode => distilled.json_body<ListGroundStationReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1291,7 @@ pub fn list_ground_stations(req: ListGroundStationsRequest) -> ListGroundStation
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListGroundStations", method: "GroundStation/ListGroundStations", system: "aws-api", attributes: [("url.template", .Str("/groundstation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("satelliteId", distilled.told(req.satellite_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ground_stations_match(f) }, { res, mode => distilled.json_body<ListGroundStationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1362,7 @@ pub fn list_mission_profiles(req: ListMissionProfilesRequest) -> ListMissionProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListMissionProfiles", method: "GroundStation/ListMissionProfiles", system: "aws-api", attributes: [("url.template", .Str("/missionprofile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mission_profiles_match(f) }, { res, mode => distilled.json_body<ListMissionProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1433,7 @@ pub fn list_satellites(req: ListSatellitesRequest) -> ListSatellitesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListSatellites", method: "GroundStation/ListSatellites", system: "aws-api", attributes: [("url.template", .Str("/satellite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_satellites_match(f) }, { res, mode => distilled.json_body<ListSatellitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1499,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ListTagsForResource", method: "GroundStation/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1539,7 @@ pub fn register_agent(req: RegisterAgentRequest) -> RegisterAgentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.RegisterAgent", method: "GroundStation/RegisterAgent", system: "aws-api", attributes: [("url.template", .Str("/agent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_agent_match(f) }, { res, mode => distilled.json_body<RegisterAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1584,7 @@ pub fn reserve_contact(req: ReserveContactRequest) -> ContactIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.ReserveContact", method: "GroundStation/ReserveContact", system: "aws-api", attributes: [("url.template", .Str("/contact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reserve_contact_match(f) }, { res, mode => distilled.json_body<ContactIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1623,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.TagResource", method: "GroundStation/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1622,6 +1656,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.UntagResource", method: "GroundStation/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1697,7 @@ pub fn update_agent_status(req: UpdateAgentStatusRequest) -> UpdateAgentStatusRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.UpdateAgentStatus", method: "GroundStation/UpdateAgentStatus", system: "aws-api", attributes: [("url.template", .Str("/agent/{agentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_status_match(f) }, { res, mode => distilled.json_body<UpdateAgentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1740,7 @@ pub fn update_config(req: UpdateConfigRequest) -> ConfigIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.UpdateConfig", method: "GroundStation/UpdateConfig", system: "aws-api", attributes: [("url.template", .Str("/config/{configType}/{configId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id)), ("configType", distilled.to_value(req.config_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_match(f) }, { res, mode => distilled.json_body<ConfigIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1784,7 @@ pub fn update_contact(req: UpdateContactRequest) -> UpdateContactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.UpdateContact", method: "GroundStation/UpdateContact", system: "aws-api", attributes: [("url.template", .Str("/contact/{contactId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_match(f) }, { res, mode => distilled.json_body<UpdateContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1787,6 +1825,7 @@ pub fn update_ephemeris(req: UpdateEphemerisRequest) -> EphemerisIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.UpdateEphemeris", method: "GroundStation/UpdateEphemeris", system: "aws-api", attributes: [("url.template", .Str("/ephemeris/{ephemerisId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ephemerisId", distilled.to_value(req.ephemeris_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ephemeris_match(f) }, { res, mode => distilled.json_body<EphemerisIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1833,6 +1872,7 @@ pub fn update_mission_profile(req: UpdateMissionProfileRequest) -> MissionProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GroundStation.UpdateMissionProfile", method: "GroundStation/UpdateMissionProfile", system: "aws-api", attributes: [("url.template", .Str("/missionprofile/{missionProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("missionProfileId", distilled.to_value(req.mission_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mission_profile_match(f) }, { res, mode => distilled.json_body<MissionProfileIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

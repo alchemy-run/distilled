@@ -35,6 +35,7 @@ pub fn accept_administrator_invitation(req: AcceptAdministratorInvitationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.AcceptAdministratorInvitation", method: "GuardDuty/AcceptAdministratorInvitation", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/administrator"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_administrator_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn accept_invitation(req: AcceptInvitationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.AcceptInvitation", method: "GuardDuty/AcceptInvitation", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/master"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn archive_findings(req: ArchiveFindingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ArchiveFindings", method: "GuardDuty/ArchiveFindings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_findings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn create_custom_detection_rule_association(req: CreateCustomDetectionRuleAs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateCustomDetectionRuleAssociation", method: "GuardDuty/CreateCustomDetectionRuleAssociation", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/association"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_detection_rule_association_match(f) }, { res, mode => distilled.json_body<CreateCustomDetectionRuleAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn create_custom_detection_rule_org_configuration(req: CreateCustomDetection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateCustomDetectionRuleOrgConfiguration", method: "GuardDuty/CreateCustomDetectionRuleOrgConfiguration", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/org-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_detection_rule_org_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn create_detector(req: CreateDetectorRequest) -> CreateDetectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateDetector", method: "GuardDuty/CreateDetector", system: "aws-api", attributes: [("url.template", .Str("/detector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_detector_match(f) }, { res, mode => distilled.json_body<CreateDetectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn create_filter(req: CreateFilterRequest) -> CreateFilterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateFilter", method: "GuardDuty/CreateFilter", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/filter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_filter_match(f) }, { res, mode => distilled.json_body<CreateFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +367,7 @@ pub fn create_investigation(req: CreateInvestigationRequest) -> CreateInvestigat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateInvestigation", method: "GuardDuty/CreateInvestigation", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/investigation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_investigation_match(f) }, { res, mode => distilled.json_body<CreateInvestigationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +417,7 @@ pub fn create_ip_set(req: CreateIPSetRequest) -> CreateIPSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateIPSet", method: "GuardDuty/CreateIPSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/ipset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ip_set_match(f) }, { res, mode => distilled.json_body<CreateIPSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +465,7 @@ pub fn create_malware_protection_plan(req: CreateMalwareProtectionPlanRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateMalwareProtectionPlan", method: "GuardDuty/CreateMalwareProtectionPlan", system: "aws-api", attributes: [("url.template", .Str("/malware-protection-plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_malware_protection_plan_match(f) }, { res, mode => distilled.json_body<CreateMalwareProtectionPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +523,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateMembers", method: "GuardDuty/CreateMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], ["email"], [], []) }
     match move distilled.execute(op, to, call, { f => create_members_match(f) }, { res, mode => distilled.json_body<CreateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +564,7 @@ pub fn create_publishing_destination(req: CreatePublishingDestinationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreatePublishingDestination", method: "GuardDuty/CreatePublishingDestination", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/publishingDestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_publishing_destination_match(f) }, { res, mode => distilled.json_body<CreatePublishingDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +602,7 @@ pub fn create_sample_findings(req: CreateSampleFindingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateSampleFindings", method: "GuardDuty/CreateSampleFindings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sample_findings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +648,7 @@ pub fn create_threat_entity_set(req: CreateThreatEntitySetRequest) -> CreateThre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateThreatEntitySet", method: "GuardDuty/CreateThreatEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatentityset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_threat_entity_set_match(f) }, { res, mode => distilled.json_body<CreateThreatEntitySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +695,7 @@ pub fn create_threat_intel_set(req: CreateThreatIntelSetRequest) -> CreateThreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateThreatIntelSet", method: "GuardDuty/CreateThreatIntelSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatintelset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_threat_intel_set_match(f) }, { res, mode => distilled.json_body<CreateThreatIntelSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +744,7 @@ pub fn create_trusted_entity_set(req: CreateTrustedEntitySetRequest) -> CreateTr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.CreateTrustedEntitySet", method: "GuardDuty/CreateTrustedEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/trustedentityset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trusted_entity_set_match(f) }, { res, mode => distilled.json_body<CreateTrustedEntitySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +779,7 @@ pub fn decline_invitations(req: DeclineInvitationsRequest) -> DeclineInvitations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeclineInvitations", method: "GuardDuty/DeclineInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitation/decline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decline_invitations_match(f) }, { res, mode => distilled.json_body<DeclineInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +815,7 @@ pub fn delete_custom_detection_rule_association(req: DeleteCustomDetectionRuleAs
     distilled.push_label(mut target, "AssociationId", req.association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteCustomDetectionRuleAssociation", method: "GuardDuty/DeleteCustomDetectionRuleAssociation", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/rule/{RuleId}/association/{AssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id)), ("AssociationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_detection_rule_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +854,7 @@ pub fn delete_custom_detection_rule_org_configuration(req: DeleteCustomDetection
     distilled.push_query(mut target, "mode", req.mode.to_str())
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteCustomDetectionRuleOrgConfiguration", method: "GuardDuty/DeleteCustomDetectionRuleOrgConfiguration", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/org-configuration/{RuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id)), ("mode", distilled.to_value(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_detection_rule_org_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +886,7 @@ pub fn delete_detector(req: DeleteDetectorRequest) -> ()
     distilled.push_label(mut target, "DetectorId", req.detector_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteDetector", method: "GuardDuty/DeleteDetector", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_detector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +917,7 @@ pub fn delete_filter(req: DeleteFilterRequest) -> ()
     distilled.push_label(mut target, "FilterName", req.filter_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteFilter", method: "GuardDuty/DeleteFilter", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/filter/{FilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("FilterName", distilled.to_value(req.filter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +952,7 @@ pub fn delete_invitations(req: DeleteInvitationsRequest) -> DeleteInvitationsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteInvitations", method: "GuardDuty/DeleteInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitation/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invitations_match(f) }, { res, mode => distilled.json_body<DeleteInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +984,7 @@ pub fn delete_ip_set(req: DeleteIPSetRequest) -> ()
     distilled.push_label(mut target, "IpSetId", req.ip_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteIPSet", method: "GuardDuty/DeleteIPSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/ipset/{IpSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("IpSetId", distilled.to_value(req.ip_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1019,7 @@ pub fn delete_malware_protection_plan(req: DeleteMalwareProtectionPlanRequest) -
     distilled.push_label(mut target, "MalwareProtectionPlanId", req.malware_protection_plan_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteMalwareProtectionPlan", method: "GuardDuty/DeleteMalwareProtectionPlan", system: "aws-api", attributes: [("url.template", .Str("/malware-protection-plan/{MalwareProtectionPlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MalwareProtectionPlanId", distilled.to_value(req.malware_protection_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_malware_protection_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1060,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> DeleteMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteMembers", method: "GuardDuty/DeleteMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_members_match(f) }, { res, mode => distilled.json_body<DeleteMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1066,6 +1091,7 @@ pub fn delete_publishing_destination(req: DeletePublishingDestinationRequest) ->
     distilled.push_label(mut target, "DestinationId", req.destination_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeletePublishingDestination", method: "GuardDuty/DeletePublishingDestination", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/publishingDestination/{DestinationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("DestinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_publishing_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1123,7 @@ pub fn delete_threat_entity_set(req: DeleteThreatEntitySetRequest) -> ()
     distilled.push_label(mut target, "ThreatEntitySetId", req.threat_entity_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteThreatEntitySet", method: "GuardDuty/DeleteThreatEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatentityset/{ThreatEntitySetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("ThreatEntitySetId", distilled.to_value(req.threat_entity_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_threat_entity_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1154,7 @@ pub fn delete_threat_intel_set(req: DeleteThreatIntelSetRequest) -> ()
     distilled.push_label(mut target, "ThreatIntelSetId", req.threat_intel_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteThreatIntelSet", method: "GuardDuty/DeleteThreatIntelSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatintelset/{ThreatIntelSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("ThreatIntelSetId", distilled.to_value(req.threat_intel_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_threat_intel_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1186,7 @@ pub fn delete_trusted_entity_set(req: DeleteTrustedEntitySetRequest) -> ()
     distilled.push_label(mut target, "TrustedEntitySetId", req.trusted_entity_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DeleteTrustedEntitySet", method: "GuardDuty/DeleteTrustedEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/trustedentityset/{TrustedEntitySetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("TrustedEntitySetId", distilled.to_value(req.trusted_entity_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trusted_entity_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1201,6 +1230,7 @@ pub fn describe_malware_scans(req: DescribeMalwareScansRequest) -> DescribeMalwa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DescribeMalwareScans", method: "GuardDuty/DescribeMalwareScans", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/malware-scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_malware_scans_match(f) }, { res, mode => distilled.json_body<DescribeMalwareScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1275,6 +1305,7 @@ pub fn describe_organization_configuration(req: DescribeOrganizationConfiguratio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DescribeOrganizationConfiguration", method: "GuardDuty/DescribeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_configuration_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1353,7 @@ pub fn describe_publishing_destination(req: DescribePublishingDestinationRequest
     distilled.push_label(mut target, "DestinationId", req.destination_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DescribePublishingDestination", method: "GuardDuty/DescribePublishingDestination", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/publishingDestination/{DestinationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("DestinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_publishing_destination_match(f) }, { res, mode => distilled.json_body<DescribePublishingDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1388,7 @@ pub fn disable_organization_admin_account(req: DisableOrganizationAdminAccountRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DisableOrganizationAdminAccount", method: "GuardDuty/DisableOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1430,7 @@ pub fn disassociate_from_administrator_account(req: DisassociateFromAdministrato
     target.push("/administrator/disassociate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DisassociateFromAdministratorAccount", method: "GuardDuty/DisassociateFromAdministratorAccount", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/administrator/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_from_administrator_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1470,7 @@ pub fn disassociate_from_master_account(req: DisassociateFromMasterAccountReques
     target.push("/master/disassociate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DisassociateFromMasterAccount", method: "GuardDuty/DisassociateFromMasterAccount", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/master/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_from_master_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1528,7 @@ pub fn disassociate_members(req: DisassociateMembersRequest) -> DisassociateMemb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.DisassociateMembers", method: "GuardDuty/DisassociateMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_members_match(f) }, { res, mode => distilled.json_body<DisassociateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1563,7 @@ pub fn enable_organization_admin_account(req: EnableOrganizationAdminAccountRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.EnableOrganizationAdminAccount", method: "GuardDuty/EnableOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1600,7 @@ pub fn get_administrator_account(req: GetAdministratorAccountRequest) -> GetAdmi
     target.push("/administrator")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetAdministratorAccount", method: "GuardDuty/GetAdministratorAccount", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/administrator"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_administrator_account_match(f) }, { res, mode => distilled.json_body<GetAdministratorAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1602,6 +1640,7 @@ pub fn get_coverage_statistics(req: GetCoverageStatisticsRequest) -> GetCoverage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetCoverageStatistics", method: "GuardDuty/GetCoverageStatistics", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/coverage/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_coverage_statistics_match(f) }, { res, mode => distilled.json_body<GetCoverageStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1634,6 +1673,7 @@ pub fn get_custom_detection_rule(req: GetCustomDetectionRuleRequest) -> GetCusto
     distilled.push_label(mut target, "RuleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetCustomDetectionRule", method: "GuardDuty/GetCustomDetectionRule", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/rule/{RuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_detection_rule_match(f) }, { res, mode => distilled.json_body<GetCustomDetectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1710,7 @@ pub fn get_custom_detection_rule_association(req: GetCustomDetectionRuleAssociat
     distilled.push_label(mut target, "AssociationId", req.association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetCustomDetectionRuleAssociation", method: "GuardDuty/GetCustomDetectionRuleAssociation", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/rule/{RuleId}/association/{AssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id)), ("AssociationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_detection_rule_association_match(f) }, { res, mode => distilled.json_body<GetCustomDetectionRuleAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1746,7 @@ pub fn get_custom_detection_rule_org_configuration(req: GetCustomDetectionRuleOr
     distilled.push_query(mut target, "mode", req.mode.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetCustomDetectionRuleOrgConfiguration", method: "GuardDuty/GetCustomDetectionRuleOrgConfiguration", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/org-configuration/{RuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id)), ("mode", distilled.to_value(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_detection_rule_org_configuration_match(f) }, { res, mode => distilled.json_body<GetCustomDetectionRuleOrgConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1739,6 +1781,7 @@ pub fn get_detector(req: GetDetectorRequest) -> GetDetectorResponse
     distilled.push_label(mut target, "DetectorId", req.detector_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetDetector", method: "GuardDuty/GetDetector", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_detector_match(f) }, { res, mode => distilled.json_body<GetDetectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1812,7 @@ pub fn get_filter(req: GetFilterRequest) -> GetFilterResponse
     distilled.push_label(mut target, "FilterName", req.filter_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetFilter", method: "GuardDuty/GetFilter", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/filter/{FilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("FilterName", distilled.to_value(req.filter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_filter_match(f) }, { res, mode => distilled.json_body<GetFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1805,6 +1849,7 @@ pub fn get_findings(req: GetFindingsRequest) -> GetFindingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetFindings", method: "GuardDuty/GetFindings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], ["ipAddressV4", "ipAddressV6", "privateIpAddress"], []) }
     match move distilled.execute(op, to, call, { f => get_findings_match(f) }, { res, mode => distilled.json_body<GetFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1850,6 +1895,7 @@ pub fn get_findings_statistics(req: GetFindingsStatisticsRequest) -> GetFindings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetFindingsStatistics", method: "GuardDuty/GetFindingsStatistics", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_statistics_match(f) }, { res, mode => distilled.json_body<GetFindingsStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1896,6 +1942,7 @@ pub fn get_investigation(req: GetInvestigationRequest) -> GetInvestigationRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetInvestigation", method: "GuardDuty/GetInvestigation", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/investigation/{InvestigationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("InvestigationId", distilled.to_value(req.investigation_id)), ("summaryFormat", distilled.told(req.summary_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_investigation_match(f) }, { res, mode => distilled.json_body<GetInvestigationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1926,6 +1973,7 @@ pub fn get_invitations_count(req: GetInvitationsCountRequest) -> GetInvitationsC
     let target: str = "/invitation/count"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetInvitationsCount", method: "GuardDuty/GetInvitationsCount", system: "aws-api", attributes: [("url.template", .Str("/invitation/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invitations_count_match(f) }, { res, mode => distilled.json_body<GetInvitationsCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +2004,7 @@ pub fn get_ip_set(req: GetIPSetRequest) -> GetIPSetResponse
     distilled.push_label(mut target, "IpSetId", req.ip_set_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetIPSet", method: "GuardDuty/GetIPSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/ipset/{IpSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("IpSetId", distilled.to_value(req.ip_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ip_set_match(f) }, { res, mode => distilled.json_body<GetIPSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1989,6 +2038,7 @@ pub fn get_malware_protection_plan(req: GetMalwareProtectionPlanRequest) -> GetM
     distilled.push_label(mut target, "MalwareProtectionPlanId", req.malware_protection_plan_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetMalwareProtectionPlan", method: "GuardDuty/GetMalwareProtectionPlan", system: "aws-api", attributes: [("url.template", .Str("/malware-protection-plan/{MalwareProtectionPlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MalwareProtectionPlanId", distilled.to_value(req.malware_protection_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_malware_protection_plan_match(f) }, { res, mode => distilled.json_body<GetMalwareProtectionPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2027,6 +2077,7 @@ pub fn get_malware_scan(req: GetMalwareScanRequest) -> GetMalwareScanResponse
     distilled.push_label(mut target, "ScanId", req.scan_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetMalwareScan", method: "GuardDuty/GetMalwareScan", system: "aws-api", attributes: [("url.template", .Str("/malware-scan/{ScanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ScanId", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_malware_scan_match(f) }, { res, mode => distilled.json_body<GetMalwareScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2061,6 +2112,7 @@ pub fn get_malware_scan_settings(req: GetMalwareScanSettingsRequest) -> GetMalwa
     target.push("/malware-scan-settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetMalwareScanSettings", method: "GuardDuty/GetMalwareScanSettings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/malware-scan-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_malware_scan_settings_match(f) }, { res, mode => distilled.json_body<GetMalwareScanSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2091,6 +2143,7 @@ pub fn get_master_account(req: GetMasterAccountRequest) -> GetMasterAccountRespo
     target.push("/master")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetMasterAccount", method: "GuardDuty/GetMasterAccount", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/master"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_master_account_match(f) }, { res, mode => distilled.json_body<GetMasterAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2130,6 +2183,7 @@ pub fn get_member_detectors(req: GetMemberDetectorsRequest) -> GetMemberDetector
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetMemberDetectors", method: "GuardDuty/GetMemberDetectors", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/detector/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_detectors_match(f) }, { res, mode => distilled.json_body<GetMemberDetectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2166,6 +2220,7 @@ pub fn get_members(req: GetMembersRequest) -> GetMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetMembers", method: "GuardDuty/GetMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => get_members_match(f) }, { res, mode => distilled.json_body<GetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2196,6 +2251,7 @@ pub fn get_organization_statistics(req: GetOrganizationStatisticsRequest) -> Get
     let target: str = "/organization/statistics"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetOrganizationStatistics", method: "GuardDuty/GetOrganizationStatistics", system: "aws-api", attributes: [("url.template", .Str("/organization/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_statistics_match(f) }, { res, mode => distilled.json_body<GetOrganizationStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2231,6 +2287,7 @@ pub fn get_remaining_free_trial_days(req: GetRemainingFreeTrialDaysRequest) -> G
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetRemainingFreeTrialDays", method: "GuardDuty/GetRemainingFreeTrialDays", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/freeTrial/daysRemaining"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_remaining_free_trial_days_match(f) }, { res, mode => distilled.json_body<GetRemainingFreeTrialDaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2262,6 +2319,7 @@ pub fn get_threat_entity_set(req: GetThreatEntitySetRequest) -> GetThreatEntityS
     distilled.push_label(mut target, "ThreatEntitySetId", req.threat_entity_set_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetThreatEntitySet", method: "GuardDuty/GetThreatEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatentityset/{ThreatEntitySetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("ThreatEntitySetId", distilled.to_value(req.threat_entity_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_threat_entity_set_match(f) }, { res, mode => distilled.json_body<GetThreatEntitySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2292,6 +2350,7 @@ pub fn get_threat_intel_set(req: GetThreatIntelSetRequest) -> GetThreatIntelSetR
     distilled.push_label(mut target, "ThreatIntelSetId", req.threat_intel_set_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetThreatIntelSet", method: "GuardDuty/GetThreatIntelSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatintelset/{ThreatIntelSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("ThreatIntelSetId", distilled.to_value(req.threat_intel_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_threat_intel_set_match(f) }, { res, mode => distilled.json_body<GetThreatIntelSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2323,6 +2382,7 @@ pub fn get_trusted_entity_set(req: GetTrustedEntitySetRequest) -> GetTrustedEnti
     distilled.push_label(mut target, "TrustedEntitySetId", req.trusted_entity_set_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetTrustedEntitySet", method: "GuardDuty/GetTrustedEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/trustedentityset/{TrustedEntitySetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("TrustedEntitySetId", distilled.to_value(req.trusted_entity_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trusted_entity_set_match(f) }, { res, mode => distilled.json_body<GetTrustedEntitySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2427,7 @@ pub fn get_usage_statistics(req: GetUsageStatisticsRequest) -> GetUsageStatistic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.GetUsageStatistics", method: "GuardDuty/GetUsageStatistics", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/usage/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_statistics_match(f) }, { res, mode => distilled.json_body<GetUsageStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2451,6 +2512,7 @@ pub fn invite_members(req: InviteMembersRequest) -> InviteMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.InviteMembers", method: "GuardDuty/InviteMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_members_match(f) }, { res, mode => distilled.json_body<InviteMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2492,6 +2554,7 @@ pub fn list_coverage(req: ListCoverageRequest) -> ListCoverageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListCoverage", method: "GuardDuty/ListCoverage", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/coverage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_coverage_match(f) }, { res, mode => distilled.json_body<ListCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2568,6 +2631,7 @@ pub fn list_custom_detection_rule_associations(req: ListCustomDetectionRuleAssoc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListCustomDetectionRuleAssociations", method: "GuardDuty/ListCustomDetectionRuleAssociations", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/association"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("ruleId", distilled.told(req.rule_id)), ("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_detection_rule_associations_match(f) }, { res, mode => distilled.json_body<ListCustomDetectionRuleAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2706,7 @@ pub fn list_custom_detection_rule_org_configurations(req: ListCustomDetectionRul
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListCustomDetectionRuleOrgConfigurations", method: "GuardDuty/ListCustomDetectionRuleOrgConfigurations", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/org-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_detection_rule_org_configurations_match(f) }, { res, mode => distilled.json_body<ListCustomDetectionRuleOrgConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2715,6 +2780,7 @@ pub fn list_custom_detection_rules(req: ListCustomDetectionRulesRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListCustomDetectionRules", method: "GuardDuty/ListCustomDetectionRules", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_detection_rules_match(f) }, { res, mode => distilled.json_body<ListCustomDetectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2783,6 +2849,7 @@ pub fn list_detectors(req: ListDetectorsRequest) -> ListDetectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListDetectors", method: "GuardDuty/ListDetectors", system: "aws-api", attributes: [("url.template", .Str("/detector"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_detectors_match(f) }, { res, mode => distilled.json_body<ListDetectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2919,7 @@ pub fn list_filters(req: ListFiltersRequest) -> ListFiltersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListFilters", method: "GuardDuty/ListFilters", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/filter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_filters_match(f) }, { res, mode => distilled.json_body<ListFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2928,6 +2996,7 @@ pub fn list_findings(req: ListFindingsRequest) -> ListFindingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListFindings", method: "GuardDuty/ListFindings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3011,6 +3080,7 @@ pub fn list_investigation_records(req: ListInvestigationRecordsRequest) -> ListI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListInvestigationRecords", method: "GuardDuty/ListInvestigationRecords", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/investigation/records"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], ["indicator", "privateIpAddress", "value"], []) }
     match move distilled.execute(op, to, call, { f => list_investigation_records_match(f) }, { res, mode => distilled.json_body<ListInvestigationRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3094,6 +3164,7 @@ pub fn list_investigations(req: ListInvestigationsRequest) -> ListInvestigations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListInvestigations", method: "GuardDuty/ListInvestigations", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/investigation/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_investigations_match(f) }, { res, mode => distilled.json_body<ListInvestigationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3163,6 +3234,7 @@ pub fn list_invitations(req: ListInvitationsRequest) -> ListInvitationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListInvitations", method: "GuardDuty/ListInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invitations_match(f) }, { res, mode => distilled.json_body<ListInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3234,6 +3306,7 @@ pub fn list_ip_sets(req: ListIPSetsRequest) -> ListIPSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListIPSets", method: "GuardDuty/ListIPSets", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/ipset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ip_sets_match(f) }, { res, mode => distilled.json_body<ListIPSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3301,6 +3374,7 @@ pub fn list_malware_protection_plans(req: ListMalwareProtectionPlansRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListMalwareProtectionPlans", method: "GuardDuty/ListMalwareProtectionPlans", system: "aws-api", attributes: [("url.template", .Str("/malware-protection-plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_malware_protection_plans_match(f) }, { res, mode => distilled.json_body<ListMalwareProtectionPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3343,6 +3417,7 @@ pub fn list_malware_scans(req: ListMalwareScansRequest) -> ListMalwareScansRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListMalwareScans", method: "GuardDuty/ListMalwareScans", system: "aws-api", attributes: [("url.template", .Str("/malware-scan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_malware_scans_match(f) }, { res, mode => distilled.json_body<ListMalwareScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3415,6 +3490,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListMembers", method: "GuardDuty/ListMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("onlyAssociated", distilled.told(req.only_associated))], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3483,6 +3559,7 @@ pub fn list_organization_admin_accounts(req: ListOrganizationAdminAccountsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListOrganizationAdminAccounts", method: "GuardDuty/ListOrganizationAdminAccounts", system: "aws-api", attributes: [("url.template", .Str("/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_admin_accounts_match(f) }, { res, mode => distilled.json_body<ListOrganizationAdminAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3553,6 +3630,7 @@ pub fn list_publishing_destinations(req: ListPublishingDestinationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListPublishingDestinations", method: "GuardDuty/ListPublishingDestinations", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/publishingDestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_publishing_destinations_match(f) }, { res, mode => distilled.json_body<ListPublishingDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3601,6 +3679,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListTagsForResource", method: "GuardDuty/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3639,6 +3718,7 @@ pub fn list_threat_entity_sets(req: ListThreatEntitySetsRequest) -> ListThreatEn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListThreatEntitySets", method: "GuardDuty/ListThreatEntitySets", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatentityset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_threat_entity_sets_match(f) }, { res, mode => distilled.json_body<ListThreatEntitySetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3710,6 +3790,7 @@ pub fn list_threat_intel_sets(req: ListThreatIntelSetsRequest) -> ListThreatInte
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListThreatIntelSets", method: "GuardDuty/ListThreatIntelSets", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatintelset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_threat_intel_sets_match(f) }, { res, mode => distilled.json_body<ListThreatIntelSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3781,6 +3862,7 @@ pub fn list_trusted_entity_sets(req: ListTrustedEntitySetsRequest) -> ListTruste
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.ListTrustedEntitySets", method: "GuardDuty/ListTrustedEntitySets", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/trustedentityset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trusted_entity_sets_match(f) }, { res, mode => distilled.json_body<ListTrustedEntitySetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3855,6 +3937,7 @@ pub fn send_object_malware_scan(req: SendObjectMalwareScanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.SendObjectMalwareScan", method: "GuardDuty/SendObjectMalwareScan", system: "aws-api", attributes: [("url.template", .Str("/object-malware-scan/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_object_malware_scan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3905,6 +3988,7 @@ pub fn start_malware_scan(req: StartMalwareScanRequest) -> StartMalwareScanRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.StartMalwareScan", method: "GuardDuty/StartMalwareScan", system: "aws-api", attributes: [("url.template", .Str("/malware-scan/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_malware_scan_match(f) }, { res, mode => distilled.json_body<StartMalwareScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3944,6 +4028,7 @@ pub fn start_monitoring_members(req: StartMonitoringMembersRequest) -> StartMoni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.StartMonitoringMembers", method: "GuardDuty/StartMonitoringMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_monitoring_members_match(f) }, { res, mode => distilled.json_body<StartMonitoringMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3983,6 +4068,7 @@ pub fn stop_monitoring_members(req: StopMonitoringMembersRequest) -> StopMonitor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.StopMonitoringMembers", method: "GuardDuty/StopMonitoringMembers", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_monitoring_members_match(f) }, { res, mode => distilled.json_body<StopMonitoringMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4019,6 +4105,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.TagResource", method: "GuardDuty/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4055,6 +4142,7 @@ pub fn unarchive_findings(req: UnarchiveFindingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UnarchiveFindings", method: "GuardDuty/UnarchiveFindings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings/unarchive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_findings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4086,6 +4174,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UntagResource", method: "GuardDuty/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4129,6 +4218,7 @@ pub fn update_custom_detection_rule_association(req: UpdateCustomDetectionRuleAs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateCustomDetectionRuleAssociation", method: "GuardDuty/UpdateCustomDetectionRuleAssociation", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/rule/{RuleId}/association/{AssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id)), ("AssociationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_detection_rule_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4175,6 +4265,7 @@ pub fn update_custom_detection_rule_org_configuration(req: UpdateCustomDetection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateCustomDetectionRuleOrgConfiguration", method: "GuardDuty/UpdateCustomDetectionRuleOrgConfiguration", system: "aws-api", attributes: [("url.template", .Str("/custom-detection-rule/org-configuration/{RuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_detection_rule_org_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4225,6 +4316,7 @@ pub fn update_detector(req: UpdateDetectorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateDetector", method: "GuardDuty/UpdateDetector", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_detector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4264,6 +4356,7 @@ pub fn update_filter(req: UpdateFilterRequest) -> UpdateFilterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateFilter", method: "GuardDuty/UpdateFilter", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/filter/{FilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("FilterName", distilled.to_value(req.filter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_filter_match(f) }, { res, mode => distilled.json_body<UpdateFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4301,6 +4394,7 @@ pub fn update_findings_feedback(req: UpdateFindingsFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateFindingsFeedback", method: "GuardDuty/UpdateFindingsFeedback", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/findings/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], ["comments"], [], []) }
     match move distilled.execute(op, to, call, { f => update_findings_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4342,6 +4436,7 @@ pub fn update_ip_set(req: UpdateIPSetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateIPSet", method: "GuardDuty/UpdateIPSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/ipset/{IpSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("IpSetId", distilled.to_value(req.ip_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ip_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4383,6 +4478,7 @@ pub fn update_malware_protection_plan(req: UpdateMalwareProtectionPlanRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateMalwareProtectionPlan", method: "GuardDuty/UpdateMalwareProtectionPlan", system: "aws-api", attributes: [("url.template", .Str("/malware-protection-plan/{MalwareProtectionPlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MalwareProtectionPlanId", distilled.to_value(req.malware_protection_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_malware_protection_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4425,6 +4521,7 @@ pub fn update_malware_scan_settings(req: UpdateMalwareScanSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateMalwareScanSettings", method: "GuardDuty/UpdateMalwareScanSettings", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/malware-scan-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_malware_scan_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4472,6 +4569,7 @@ pub fn update_member_detectors(req: UpdateMemberDetectorsRequest) -> UpdateMembe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateMemberDetectors", method: "GuardDuty/UpdateMemberDetectors", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/member/detector/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_detectors_match(f) }, { res, mode => distilled.json_body<UpdateMemberDetectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4521,6 +4619,7 @@ pub fn update_organization_configuration(req: UpdateOrganizationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateOrganizationConfiguration", method: "GuardDuty/UpdateOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4558,6 +4657,7 @@ pub fn update_publishing_destination(req: UpdatePublishingDestinationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdatePublishingDestination", method: "GuardDuty/UpdatePublishingDestination", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/publishingDestination/{DestinationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("DestinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_publishing_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4598,6 +4698,7 @@ pub fn update_threat_entity_set(req: UpdateThreatEntitySetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateThreatEntitySet", method: "GuardDuty/UpdateThreatEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatentityset/{ThreatEntitySetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("ThreatEntitySetId", distilled.to_value(req.threat_entity_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_threat_entity_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4639,6 +4740,7 @@ pub fn update_threat_intel_set(req: UpdateThreatIntelSetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateThreatIntelSet", method: "GuardDuty/UpdateThreatIntelSet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/threatintelset/{ThreatIntelSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("ThreatIntelSetId", distilled.to_value(req.threat_intel_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_threat_intel_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4680,6 +4782,7 @@ pub fn update_trusted_entity_set(req: UpdateTrustedEntitySetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GuardDuty.UpdateTrustedEntitySet", method: "GuardDuty/UpdateTrustedEntitySet", system: "aws-api", attributes: [("url.template", .Str("/detector/{DetectorId}/trustedentityset/{TrustedEntitySetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DetectorId", distilled.to_value(req.detector_id)), ("TrustedEntitySetId", distilled.to_value(req.trusted_entity_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trusted_entity_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

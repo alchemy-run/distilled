@@ -45,6 +45,7 @@ pub fn create_configuration_set(req: CreateConfigurationSetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.CreateConfigurationSet", method: "PinpointEmail/CreateConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_configuration_set_event_destination(req: CreateConfigurationSetEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.CreateConfigurationSetEventDestination", method: "PinpointEmail/CreateConfigurationSetEventDestination", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_dedicated_ip_pool(req: CreateDedicatedIpPoolRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.CreateDedicatedIpPool", method: "PinpointEmail/CreateDedicatedIpPool", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ip-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dedicated_ip_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn create_deliverability_test_report(req: CreateDeliverabilityTestReportRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.CreateDeliverabilityTestReport", method: "PinpointEmail/CreateDeliverabilityTestReport", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deliverability_test_report_match(f) }, { res, mode => distilled.json_body<CreateDeliverabilityTestReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +246,7 @@ pub fn create_email_identity(req: CreateEmailIdentityRequest) -> CreateEmailIden
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.CreateEmailIdentity", method: "PinpointEmail/CreateEmailIdentity", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_identity_match(f) }, { res, mode => distilled.json_body<CreateEmailIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +285,7 @@ pub fn delete_configuration_set(req: DeleteConfigurationSetRequest) -> ()
     distilled.push_label(mut target, "ConfigurationSetName", req.configuration_set_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.DeleteConfigurationSet", method: "PinpointEmail/DeleteConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +324,7 @@ pub fn delete_configuration_set_event_destination(req: DeleteConfigurationSetEve
     distilled.push_label(mut target, "EventDestinationName", req.event_destination_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.DeleteConfigurationSetEventDestination", method: "PinpointEmail/DeleteConfigurationSetEventDestination", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name)), ("EventDestinationName", distilled.to_value(req.event_destination_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn delete_dedicated_ip_pool(req: DeleteDedicatedIpPoolRequest) -> ()
     distilled.push_label(mut target, "PoolName", req.pool_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.DeleteDedicatedIpPool", method: "PinpointEmail/DeleteDedicatedIpPool", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ip-pools/{PoolName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PoolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dedicated_ip_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn delete_email_identity(req: DeleteEmailIdentityRequest) -> ()
     distilled.push_label(mut target, "EmailIdentity", req.email_identity)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.DeleteEmailIdentity", method: "PinpointEmail/DeleteEmailIdentity", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities/{EmailIdentity}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +425,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     let target: str = "/v1/email/account"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetAccount", method: "PinpointEmail/GetAccount", system: "aws-api", attributes: [("url.template", .Str("/v1/email/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn get_blacklist_reports(req: GetBlacklistReportsRequest) -> GetBlacklistRep
     for item in req.blacklist_item_names { distilled.push_query(mut target, "BlacklistItemNames", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetBlacklistReports", method: "PinpointEmail/GetBlacklistReports", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/blacklist-report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BlacklistItemNames", distilled.to_value(req.blacklist_item_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blacklist_reports_match(f) }, { res, mode => distilled.json_body<GetBlacklistReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +493,7 @@ pub fn get_configuration_set(req: GetConfigurationSetRequest) -> GetConfiguratio
     distilled.push_label(mut target, "ConfigurationSetName", req.configuration_set_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetConfigurationSet", method: "PinpointEmail/GetConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_set_match(f) }, { res, mode => distilled.json_body<GetConfigurationSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +531,7 @@ pub fn get_configuration_set_event_destinations(req: GetConfigurationSetEventDes
     target.push("/event-destinations")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetConfigurationSetEventDestinations", method: "PinpointEmail/GetConfigurationSetEventDestinations", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_set_event_destinations_match(f) }, { res, mode => distilled.json_body<GetConfigurationSetEventDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +565,7 @@ pub fn get_dedicated_ip(req: GetDedicatedIpRequest) -> GetDedicatedIpResponse
     distilled.push_label(mut target, "Ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetDedicatedIp", method: "PinpointEmail/GetDedicatedIp", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ips/{Ip}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dedicated_ip_match(f) }, { res, mode => distilled.json_body<GetDedicatedIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +605,7 @@ pub fn get_dedicated_ips(req: GetDedicatedIpsRequest) -> GetDedicatedIpsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetDedicatedIps", method: "PinpointEmail/GetDedicatedIps", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PoolName", distilled.told(req.pool_name)), ("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dedicated_ips_match(f) }, { res, mode => distilled.json_body<GetDedicatedIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +657,7 @@ pub fn get_deliverability_dashboard_options(req: GetDeliverabilityDashboardOptio
     let target: str = "/v1/email/deliverability-dashboard"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetDeliverabilityDashboardOptions", method: "PinpointEmail/GetDeliverabilityDashboardOptions", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deliverability_dashboard_options_match(f) }, { res, mode => distilled.json_body<GetDeliverabilityDashboardOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +689,7 @@ pub fn get_deliverability_test_report(req: GetDeliverabilityTestReportRequest) -
     distilled.push_label(mut target, "ReportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetDeliverabilityTestReport", method: "PinpointEmail/GetDeliverabilityTestReport", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/test-reports/{ReportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deliverability_test_report_match(f) }, { res, mode => distilled.json_body<GetDeliverabilityTestReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +723,7 @@ pub fn get_domain_deliverability_campaign(req: GetDomainDeliverabilityCampaignRe
     distilled.push_label(mut target, "CampaignId", req.campaign_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetDomainDeliverabilityCampaign", method: "PinpointEmail/GetDomainDeliverabilityCampaign", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/campaigns/{CampaignId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CampaignId", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_deliverability_campaign_match(f) }, { res, mode => distilled.json_body<GetDomainDeliverabilityCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +757,7 @@ pub fn get_domain_statistics_report(req: GetDomainStatisticsReportRequest) -> Ge
     distilled.push_query(mut target, "EndDate", req.end_date)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetDomainStatisticsReport", method: "PinpointEmail/GetDomainStatisticsReport", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/statistics-report/{Domain}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Domain", distilled.to_value(req.domain)), ("StartDate", distilled.to_value(req.start_date)), ("EndDate", distilled.to_value(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_statistics_report_match(f) }, { res, mode => distilled.json_body<GetDomainStatisticsReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -772,6 +791,7 @@ pub fn get_email_identity(req: GetEmailIdentityRequest) -> GetEmailIdentityRespo
     distilled.push_label(mut target, "EmailIdentity", req.email_identity)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.GetEmailIdentity", method: "PinpointEmail/GetEmailIdentity", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities/{EmailIdentity}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_identity_match(f) }, { res, mode => distilled.json_body<GetEmailIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +830,7 @@ pub fn list_configuration_sets(req: ListConfigurationSetsRequest) -> ListConfigu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.ListConfigurationSets", method: "PinpointEmail/ListConfigurationSets", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_sets_match(f) }, { res, mode => distilled.json_body<ListConfigurationSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +881,7 @@ pub fn list_dedicated_ip_pools(req: ListDedicatedIpPoolsRequest) -> ListDedicate
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.ListDedicatedIpPools", method: "PinpointEmail/ListDedicatedIpPools", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ip-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dedicated_ip_pools_match(f) }, { res, mode => distilled.json_body<ListDedicatedIpPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +935,7 @@ pub fn list_deliverability_test_reports(req: ListDeliverabilityTestReportsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.ListDeliverabilityTestReports", method: "PinpointEmail/ListDeliverabilityTestReports", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/test-reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deliverability_test_reports_match(f) }, { res, mode => distilled.json_body<ListDeliverabilityTestReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +995,7 @@ pub fn list_domain_deliverability_campaigns(req: ListDomainDeliverabilityCampaig
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.ListDomainDeliverabilityCampaigns", method: "PinpointEmail/ListDomainDeliverabilityCampaigns", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("StartDate", distilled.to_value(req.start_date)), ("EndDate", distilled.to_value(req.end_date)), ("SubscribedDomain", distilled.to_value(req.subscribed_domain)), ("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_deliverability_campaigns_match(f) }, { res, mode => distilled.json_body<ListDomainDeliverabilityCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1048,7 @@ pub fn list_email_identities(req: ListEmailIdentitiesRequest) -> ListEmailIdenti
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.ListEmailIdentities", method: "PinpointEmail/ListEmailIdentities", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_identities_match(f) }, { res, mode => distilled.json_body<ListEmailIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1099,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "ResourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.ListTagsForResource", method: "PinpointEmail/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/email/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1134,7 @@ pub fn put_account_dedicated_ip_warmup_attributes(req: PutAccountDedicatedIpWarm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutAccountDedicatedIpWarmupAttributes", method: "PinpointEmail/PutAccountDedicatedIpWarmupAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/email/account/dedicated-ips/warmup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_dedicated_ip_warmup_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1168,7 @@ pub fn put_account_sending_attributes(req: PutAccountSendingAttributesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutAccountSendingAttributes", method: "PinpointEmail/PutAccountSendingAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/email/account/sending"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_sending_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1208,7 @@ pub fn put_configuration_set_delivery_options(req: PutConfigurationSetDeliveryOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutConfigurationSetDeliveryOptions", method: "PinpointEmail/PutConfigurationSetDeliveryOptions", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/delivery-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_delivery_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1248,7 @@ pub fn put_configuration_set_reputation_options(req: PutConfigurationSetReputati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutConfigurationSetReputationOptions", method: "PinpointEmail/PutConfigurationSetReputationOptions", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/reputation-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_reputation_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1258,6 +1288,7 @@ pub fn put_configuration_set_sending_options(req: PutConfigurationSetSendingOpti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutConfigurationSetSendingOptions", method: "PinpointEmail/PutConfigurationSetSendingOptions", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/sending"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_sending_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1328,7 @@ pub fn put_configuration_set_tracking_options(req: PutConfigurationSetTrackingOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutConfigurationSetTrackingOptions", method: "PinpointEmail/PutConfigurationSetTrackingOptions", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/tracking-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_tracking_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1370,7 @@ pub fn put_dedicated_ip_in_pool(req: PutDedicatedIpInPoolRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutDedicatedIpInPool", method: "PinpointEmail/PutDedicatedIpInPool", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ips/{Ip}/pool"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dedicated_ip_in_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1409,7 @@ pub fn put_dedicated_ip_warmup_attributes(req: PutDedicatedIpWarmupAttributesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutDedicatedIpWarmupAttributes", method: "PinpointEmail/PutDedicatedIpWarmupAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/email/dedicated-ips/{Ip}/warmup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dedicated_ip_warmup_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1421,6 +1455,7 @@ pub fn put_deliverability_dashboard_option(req: PutDeliverabilityDashboardOption
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutDeliverabilityDashboardOption", method: "PinpointEmail/PutDeliverabilityDashboardOption", system: "aws-api", attributes: [("url.template", .Str("/v1/email/deliverability-dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_deliverability_dashboard_option_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1496,7 @@ pub fn put_email_identity_dkim_attributes(req: PutEmailIdentityDkimAttributesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutEmailIdentityDkimAttributes", method: "PinpointEmail/PutEmailIdentityDkimAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities/{EmailIdentity}/dkim"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_dkim_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1544,7 @@ pub fn put_email_identity_feedback_attributes(req: PutEmailIdentityFeedbackAttri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutEmailIdentityFeedbackAttributes", method: "PinpointEmail/PutEmailIdentityFeedbackAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities/{EmailIdentity}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_feedback_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1585,7 @@ pub fn put_email_identity_mail_from_attributes(req: PutEmailIdentityMailFromAttr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.PutEmailIdentityMailFromAttributes", method: "PinpointEmail/PutEmailIdentityMailFromAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/email/identities/{EmailIdentity}/mail-from"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_mail_from_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1638,7 @@ pub fn send_email(req: SendEmailRequest) -> SendEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.SendEmail", method: "PinpointEmail/SendEmail", system: "aws-api", attributes: [("url.template", .Str("/v1/email/outbound-emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_email_match(f) }, { res, mode => distilled.json_body<SendEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1689,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.TagResource", method: "PinpointEmail/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/email/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1685,6 +1725,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "TagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.UntagResource", method: "PinpointEmail/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/email/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("TagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1730,6 +1771,7 @@ pub fn update_configuration_set_event_destination(req: UpdateConfigurationSetEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointEmail.UpdateConfigurationSetEventDestination", method: "PinpointEmail/UpdateConfigurationSetEventDestination", system: "aws-api", attributes: [("url.template", .Str("/v1/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name)), ("EventDestinationName", distilled.to_value(req.event_destination_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

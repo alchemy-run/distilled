@@ -45,6 +45,7 @@ pub fn acknowledge_dead_letter_queue_records(req: AcknowledgeDeadLetterQueueReco
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.AcknowledgeDeadLetterQueueRecords", method: "Kinesis/AcknowledgeDeadLetterQueueRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_dead_letter_queue_records_match(f) }, { res, mode => distilled.json_body<AcknowledgeDeadLetterQueueRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn acknowledge_queue_records(req: AcknowledgeQueueRecordsInput) -> Acknowled
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.AcknowledgeQueueRecords", method: "Kinesis/AcknowledgeQueueRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_queue_records_match(f) }, { res, mode => distilled.json_body<AcknowledgeQueueRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +162,7 @@ pub fn add_tags_to_stream(req: AddTagsToStreamInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.AddTagsToStream", method: "Kinesis/AddTagsToStream", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +230,7 @@ pub fn create_channel(req: CreateChannelInput) -> CreateChannelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.CreateChannel", method: "Kinesis/CreateChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +310,7 @@ pub fn create_queue(req: CreateQueueInput) -> CreateQueueOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.CreateQueue", method: "Kinesis/CreateQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_match(f) }, { res, mode => distilled.json_body<CreateQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +400,7 @@ pub fn create_stream(req: CreateStreamInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.CreateStream", method: "Kinesis/CreateStream", system: "aws-api", attributes: [("aws.kinesis.stream_name", .Str(req.stream_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +464,7 @@ pub fn decrease_stream_retention_period(req: DecreaseStreamRetentionPeriodInput)
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DecreaseStreamRetentionPeriod", method: "Kinesis/DecreaseStreamRetentionPeriod", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decrease_stream_retention_period_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +512,7 @@ pub fn delete_channel(req: DeleteChannelInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DeleteChannel", method: "Kinesis/DeleteChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +566,7 @@ pub fn delete_queue(req: DeleteQueueInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DeleteQueue", method: "Kinesis/DeleteQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +621,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DeleteResourcePolicy", method: "Kinesis/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +697,7 @@ pub fn delete_stream(req: DeleteStreamInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DeleteStream", method: "Kinesis/DeleteStream", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +759,7 @@ pub fn deregister_stream_consumer(req: DeregisterStreamConsumerInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DeregisterStreamConsumer", method: "Kinesis/DeregisterStreamConsumer", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_stream_consumer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +794,7 @@ pub fn describe_account_settings(req: DescribeAccountSettingsInput) -> DescribeA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DescribeAccountSettings", method: "Kinesis/DescribeAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_settings_match(f) }, { res, mode => distilled.json_body<DescribeAccountSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +838,7 @@ pub fn describe_channel(req: DescribeChannelInput) -> DescribeChannelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DescribeChannel", method: "Kinesis/DescribeChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_match(f) }, { res, mode => distilled.json_body<DescribeChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +873,7 @@ pub fn describe_limits(req: DescribeLimitsInput) -> DescribeLimitsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DescribeLimits", method: "Kinesis/DescribeLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_limits_match(f) }, { res, mode => distilled.json_body<DescribeLimitsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +915,7 @@ pub fn describe_queue(req: DescribeQueueInput) -> DescribeQueueOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.DescribeQueue", method: "Kinesis/DescribeQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_queue_match(f) }, { res, mode => distilled.json_body<DescribeQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +992,7 @@ pub fn describe_stream(req: DescribeStreamInput) -> DescribeStreamOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DescribeStream", method: "Kinesis/DescribeStream", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_match(f) }, { res, mode => distilled.json_body<DescribeStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1055,7 @@ pub fn describe_stream_consumer(req: DescribeStreamConsumerInput) -> DescribeStr
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DescribeStreamConsumer", method: "Kinesis/DescribeStreamConsumer", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_consumer_match(f) }, { res, mode => distilled.json_body<DescribeStreamConsumerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1115,7 @@ pub fn describe_stream_summary(req: DescribeStreamSummaryInput) -> DescribeStrea
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DescribeStreamSummary", method: "Kinesis/DescribeStreamSummary", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_summary_match(f) }, { res, mode => distilled.json_body<DescribeStreamSummaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1174,7 @@ pub fn disable_enhanced_monitoring(req: DisableEnhancedMonitoringInput) -> Enhan
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.DisableEnhancedMonitoring", method: "Kinesis/DisableEnhancedMonitoring", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_enhanced_monitoring_match(f) }, { res, mode => distilled.json_body<EnhancedMonitoringOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1235,7 @@ pub fn enable_enhanced_monitoring(req: EnableEnhancedMonitoringInput) -> Enhance
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.EnableEnhancedMonitoring", method: "Kinesis/EnableEnhancedMonitoring", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_enhanced_monitoring_match(f) }, { res, mode => distilled.json_body<EnhancedMonitoringOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1329,6 +1350,7 @@ pub fn get_records(req: GetRecordsInput) -> GetRecordsOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.GetRecords", method: "Kinesis/GetRecords", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_records_match(f) }, { res, mode => distilled.json_body<GetRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1412,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.GetResourcePolicy", method: "Kinesis/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1509,7 @@ pub fn get_shard_iterator(req: GetShardIteratorInput) -> GetShardIteratorOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.GetShardIterator", method: "Kinesis/GetShardIterator", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shard_iterator_match(f) }, { res, mode => distilled.json_body<GetShardIteratorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1578,7 @@ pub fn increase_stream_retention_period(req: IncreaseStreamRetentionPeriodInput)
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.IncreaseStreamRetentionPeriod", method: "Kinesis/IncreaseStreamRetentionPeriod", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => increase_stream_retention_period_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1602,6 +1627,7 @@ pub fn list_channels(req: ListChannelsInput) -> ListChannelsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.ListChannels", method: "Kinesis/ListChannels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1684,6 +1710,7 @@ pub fn list_queues(req: ListQueuesInput) -> ListQueuesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.ListQueues", method: "Kinesis/ListQueues", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queues_match(f) }, { res, mode => distilled.json_body<ListQueuesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1793,6 +1820,7 @@ pub fn list_shards(req: ListShardsInput) -> ListShardsOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.ListShards", method: "Kinesis/ListShards", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shards_match(f) }, { res, mode => distilled.json_body<ListShardsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1875,7 @@ pub fn list_stream_consumers(req: ListStreamConsumersInput) -> ListStreamConsume
     let facts: Vec<(str, distilled.Attr)> = []
     distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(req.stream_arn, ":")))
     let op = described(distilled.Operation { name: "Kinesis.ListStreamConsumers", method: "Kinesis/ListStreamConsumers", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stream_consumers_match(f) }, { res, mode => distilled.json_body<ListStreamConsumersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1915,6 +1944,7 @@ pub fn list_streams(req: ListStreamsInput) -> ListStreamsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.ListStreams", method: "Kinesis/ListStreams", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streams_match(f) }, { res, mode => distilled.json_body<ListStreamsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1982,6 +2012,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.ListTagsForResource", method: "Kinesis/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2075,7 @@ pub fn list_tags_for_stream(req: ListTagsForStreamInput) -> ListTagsForStreamOut
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.ListTagsForStream", method: "Kinesis/ListTagsForStream", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_stream_match(f) }, { res, mode => distilled.json_body<ListTagsForStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2133,6 +2165,7 @@ pub fn merge_shards(req: MergeShardsInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.MergeShards", method: "Kinesis/MergeShards", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_shards_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2267,7 @@ pub fn put_record(req: PutRecordInput) -> PutRecordOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.PutRecord", method: "Kinesis/PutRecord", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_record_match(f) }, { res, mode => distilled.json_body<PutRecordOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2393,7 @@ pub fn put_records(req: PutRecordsInput) -> PutRecordsOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.PutRecords", method: "Kinesis/PutRecords", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_records_match(f) }, { res, mode => distilled.json_body<PutRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2429,6 +2464,7 @@ pub fn put_resource_policy(req: PutResourcePolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.PutResourcePolicy", method: "Kinesis/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2495,6 +2531,7 @@ pub fn receive_dead_letter_queue_records(req: ReceiveDeadLetterQueueRecordsInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.ReceiveDeadLetterQueueRecords", method: "Kinesis/ReceiveDeadLetterQueueRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => receive_dead_letter_queue_records_match(f) }, { res, mode => distilled.json_body<ReceiveDeadLetterQueueRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2567,6 +2604,7 @@ pub fn receive_queue_records(req: ReceiveQueueRecordsInput) -> ReceiveQueueRecor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.ReceiveQueueRecords", method: "Kinesis/ReceiveQueueRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => receive_queue_records_match(f) }, { res, mode => distilled.json_body<ReceiveQueueRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2641,6 +2679,7 @@ pub fn register_stream_consumer(req: RegisterStreamConsumerInput) -> RegisterStr
     let facts: Vec<(str, distilled.Attr)> = []
     distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(req.stream_arn, ":")))
     let op = described(distilled.Operation { name: "Kinesis.RegisterStreamConsumer", method: "Kinesis/RegisterStreamConsumer", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_stream_consumer_match(f) }, { res, mode => distilled.json_body<RegisterStreamConsumerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2702,6 +2741,7 @@ pub fn remove_tags_from_stream(req: RemoveTagsFromStreamInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.RemoveTagsFromStream", method: "Kinesis/RemoveTagsFromStream", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2753,6 +2793,7 @@ pub fn restore_dead_letter_queue_records(req: RestoreDeadLetterQueueRecordsInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.RestoreDeadLetterQueueRecords", method: "Kinesis/RestoreDeadLetterQueueRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_dead_letter_queue_records_match(f) }, { res, mode => distilled.json_body<RestoreDeadLetterQueueRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2849,6 +2890,7 @@ pub fn split_shard(req: SplitShardInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.SplitShard", method: "Kinesis/SplitShard", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => split_shard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2929,6 +2971,7 @@ pub fn start_stream_encryption(req: StartStreamEncryptionInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.StartStreamEncryption", method: "Kinesis/StartStreamEncryption", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_stream_encryption_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3007,6 +3050,7 @@ pub fn stop_stream_encryption(req: StopStreamEncryptionInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.StopStreamEncryption", method: "Kinesis/StopStreamEncryption", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_stream_encryption_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3078,6 +3122,7 @@ pub fn subscribe_to_shard(req: SubscribeToShardInput, f: (move SubscribeToShardE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.SubscribeToShard", method: "Kinesis/SubscribeToShard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.stream<SubscribeToShardEventStream>(op, to, call, { f => subscribe_to_shard_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -3131,6 +3176,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.TagResource", method: "Kinesis/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3184,6 +3230,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.UntagResource", method: "Kinesis/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3232,6 +3279,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsInput) -> UpdateAccount
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.UpdateAccountSettings", method: "Kinesis/UpdateAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_settings_match(f) }, { res, mode => distilled.json_body<UpdateAccountSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3332,7 @@ pub fn update_channel(req: UpdateChannelInput) -> UpdateChannelOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.UpdateChannel", method: "Kinesis/UpdateChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3382,7 @@ pub fn update_dead_letter_queue_records_visibility(req: UpdateDeadLetterQueueRec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.UpdateDeadLetterQueueRecordsVisibility", method: "Kinesis/UpdateDeadLetterQueueRecordsVisibility", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dead_letter_queue_records_visibility_match(f) }, { res, mode => distilled.json_body<UpdateDeadLetterQueueRecordsVisibilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3388,6 +3438,7 @@ pub fn update_max_record_size(req: UpdateMaxRecordSizeInput) -> ()
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.UpdateMaxRecordSize", method: "Kinesis/UpdateMaxRecordSize", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_max_record_size_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3445,6 +3496,7 @@ pub fn update_queue(req: UpdateQueueInput) -> UpdateQueueOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.UpdateQueue", method: "Kinesis/UpdateQueue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_match(f) }, { res, mode => distilled.json_body<UpdateQueueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3499,6 +3551,7 @@ pub fn update_queue_records_visibility(req: UpdateQueueRecordsVisibilityInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Kinesis.UpdateQueueRecordsVisibility", method: "Kinesis/UpdateQueueRecordsVisibility", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_records_visibility_match(f) }, { res, mode => distilled.json_body<UpdateQueueRecordsVisibilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3587,6 +3640,7 @@ pub fn update_shard_count(req: UpdateShardCountInput) -> UpdateShardCountOutput
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: "Kinesis.UpdateShardCount", method: "Kinesis/UpdateShardCount", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_shard_count_match(f) }, { res, mode => distilled.json_body<UpdateShardCountOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3646,6 +3700,7 @@ pub fn update_stream_mode(req: UpdateStreamModeInput) -> ()
     let facts: Vec<(str, distilled.Attr)> = []
     distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(req.stream_arn, ":")))
     let op = described(distilled.Operation { name: "Kinesis.UpdateStreamMode", method: "Kinesis/UpdateStreamMode", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_mode_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3714,6 +3769,7 @@ pub fn update_stream_record_distribution_strategy(req: UpdateStreamRecordDistrib
     let facts: Vec<(str, distilled.Attr)> = []
     distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(distilled.after_last(req.stream_arn, ":")))
     let op = described(distilled.Operation { name: "Kinesis.UpdateStreamRecordDistributionStrategy", method: "Kinesis/UpdateStreamRecordDistributionStrategy", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_record_distribution_strategy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3798,6 +3854,7 @@ pub fn update_stream_warm_throughput(req: UpdateStreamWarmThroughputInput) -> Up
         distilled.set_fact(mut facts, "aws.kinesis.stream_name", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Kinesis.UpdateStreamWarmThroughput", method: "Kinesis/UpdateStreamWarmThroughput", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_warm_throughput_match(f) }, { res, mode => distilled.json_body<UpdateStreamWarmThroughputOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

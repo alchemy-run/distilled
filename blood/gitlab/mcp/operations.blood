@@ -24,6 +24,7 @@ pub fn create_mcp(req: CreateMcpRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateMcp", method: "GitLabMcp/CreateMcp", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/mcp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn get_mcp(req: GetMcpRequest) -> ()
     let target: str = "/api/v4/mcp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetMcp", method: "GitLabMcp/GetMcp", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/mcp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

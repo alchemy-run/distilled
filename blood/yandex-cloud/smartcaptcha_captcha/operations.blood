@@ -34,6 +34,7 @@ pub fn create_captcha(req: CreateCaptchaRequest) -> CreateCaptchaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateCaptcha", method: "CaptchaService/CreateCaptcha", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateCaptchaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_captcha(req: DeleteCaptchaRequest) -> DeleteCaptchaResponse
     distilled.push_label(mut target, "captchaId", req.captcha_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCaptcha", method: "CaptchaService/DeleteCaptcha", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas/{captchaId}")), ("yandex_cloud.captcha_id", .Str(req.captcha_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("captchaId", distilled.to_value(req.captcha_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteCaptchaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn get_captcha(req: GetCaptchaRequest) -> GetCaptchaResponse
     distilled.push_label(mut target, "captchaId", req.captcha_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCaptcha", method: "CaptchaService/GetCaptcha", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas/{captchaId}")), ("yandex_cloud.captcha_id", .Str(req.captcha_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("captchaId", distilled.to_value(req.captcha_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetCaptchaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn get_keys(req: GetKeysRequest) -> GetKeysResponse
     target.push(":getKeys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetKeys", method: "CaptchaService/GetKeys", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas/{captchaId}:getKeys")), ("yandex_cloud.captcha_id", .Str(req.captcha_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("captchaId", distilled.to_value(req.captcha_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -96,6 +100,7 @@ pub fn get_secret_key(req: GetSecretKeyRequest) -> GetSecretKeyResponse
     target.push(":getSecretKey")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSecretKey", method: "CaptchaService/GetSecretKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas/{captchaId}:getSecretKey")), ("yandex_cloud.captcha_id", .Str(req.captcha_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("captchaId", distilled.to_value(req.captcha_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSecretKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -113,6 +118,7 @@ pub fn list_captchas(req: ListCaptchasRequest) -> ListCaptchasResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCaptchas", method: "CaptchaService/ListCaptchas", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCaptchasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -147,6 +153,7 @@ pub fn update_captcha(req: UpdateCaptchaRequest) -> UpdateCaptchaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateCaptcha", method: "CaptchaService/UpdateCaptcha", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartcaptcha/v1/captchas/{captchaId}")), ("yandex_cloud.captcha_id", .Str(req.captcha_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("captchaId", distilled.to_value(req.captcha_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateCaptchaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

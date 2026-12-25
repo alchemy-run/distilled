@@ -35,6 +35,7 @@ pub fn get_protected_resources_summary_projects_locations_key_rings_crypto_keys(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kmsinventory.GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeys", method: "kmsinventory/GetProtectedResourcesSummaryProjectsLocationsKeyRingsCryptoKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("kmsinventory")), ("url.template", .Str("v1/{+name}/protectedResourcesSummary")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("fallbackScope", distilled.told(req.fallback_scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_protected_resources_summary_projects_locations_key_rings_crypto_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudKmsInventoryV1ProtectedResourcesSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn list_projects_crypto_keys(req: ListProjectsCryptoKeysRequest) -> GoogleCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kmsinventory.ListProjectsCryptoKeys", method: "kmsinventory/ListProjectsCryptoKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("kmsinventory")), ("url.template", .Str("v1/{+parent}/cryptoKeys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_crypto_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudKmsInventoryV1ListCryptoKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn search_organizations_protected_resources(req: SearchOrganizationsProtecte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kmsinventory.SearchOrganizationsProtectedResources", method: "kmsinventory/SearchOrganizationsProtectedResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("kmsinventory")), ("url.template", .Str("v1/{+scope}/protectedResources:search")), ("gcp.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("cryptoKey", distilled.told(req.crypto_key)), ("pageToken", distilled.told(req.page_token)), ("scope", distilled.to_value(req.r#scope)), ("resourceTypes", distilled.told(req.resource_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_organizations_protected_resources_match(f) }, { res, mode => distilled.json_body<GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn search_projects_protected_resources(req: SearchProjectsProtectedResources
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kmsinventory.SearchProjectsProtectedResources", method: "kmsinventory/SearchProjectsProtectedResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("kmsinventory")), ("url.template", .Str("v1/{+scope}/protectedResources:search")), ("gcp.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("resourceTypes", distilled.told(req.resource_types)), ("cryptoKey", distilled.told(req.crypto_key)), ("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_protected_resources_match(f) }, { res, mode => distilled.json_body<GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

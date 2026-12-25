@@ -27,6 +27,7 @@ pub fn check_workspace_collection_name_availability(req: CheckWorkspaceCollectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiembedded.CheckWorkspaceCollectionNameAvailability", method: "Powerbiembedded/CheckWorkspaceCollectionNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBI/locations/{location}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_workspace_collection(req: CreateWorkspaceCollectionRequest) -> Wor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiembedded.CreateWorkspaceCollection", method: "Powerbiembedded/CreateWorkspaceCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn delete_workspace_collection(req: DeleteWorkspaceCollectionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.DeleteWorkspaceCollection", method: "Powerbiembedded/DeleteWorkspaceCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn get_available_operations(req: GetAvailableOperationsRequest) -> Operation
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.GetAvailableOperations", method: "Powerbiembedded/GetAvailableOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PowerBI/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn get_workspace_collection_access_keys(req: GetWorkspaceCollectionAccessKey
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.GetWorkspaceCollectionAccessKeys", method: "Powerbiembedded/GetWorkspaceCollectionAccessKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollectionAccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn get_workspace_collection_by_name(req: GetWorkspaceCollectionByNameRequest
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.GetWorkspaceCollectionByName", method: "Powerbiembedded/GetWorkspaceCollectionByName", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +158,7 @@ pub fn list_workspace_collection_by_resource_group(req: ListWorkspaceCollectionB
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.ListWorkspaceCollectionByResourceGroup", method: "Powerbiembedded/ListWorkspaceCollectionByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -169,6 +176,7 @@ pub fn list_workspace_collection_by_subscription(req: ListWorkspaceCollectionByS
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.ListWorkspaceCollectionBySubscription", method: "Powerbiembedded/ListWorkspaceCollectionBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBI/workspaceCollections")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -190,6 +198,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> WorkspaceList
     distilled.push_query(mut target, "api-version", "2016-01-29")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiembedded.ListWorkspaces", method: "Powerbiembedded/ListWorkspaces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}/workspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -217,6 +226,7 @@ pub fn migrate_workspace_collection(req: MigrateWorkspaceCollectionRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiembedded.MigrateWorkspaceCollection", method: "Powerbiembedded/MigrateWorkspaceCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/moveResources")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -244,6 +254,7 @@ pub fn regenerate_workspace_collection_key(req: RegenerateWorkspaceCollectionKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiembedded.RegenerateWorkspaceCollectionKey", method: "Powerbiembedded/RegenerateWorkspaceCollectionKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}/regenerateKey")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollectionAccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -271,6 +282,7 @@ pub fn update_workspace_collection(req: UpdateWorkspaceCollectionRequest) -> Wor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiembedded.UpdateWorkspaceCollection", method: "Powerbiembedded/UpdateWorkspaceCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/workspaceCollections/{workspaceCollectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_collection_name", .Str(req.workspace_collection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceCollectionName", distilled.to_value(req.workspace_collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

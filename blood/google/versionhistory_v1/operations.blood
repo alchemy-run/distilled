@@ -33,6 +33,7 @@ pub fn list_platforms(req: ListPlatformsRequest) -> ListPlatformsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Versionhistory.ListPlatforms", method: "versionhistory/ListPlatforms", system: "gcp-api", attributes: [("gcp.client.service", .Str("versionhistory")), ("url.template", .Str("v1/{+parent}/platforms")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_match(f) }, { res, mode => distilled.json_body<ListPlatformsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn list_platforms_channels(req: ListPlatformsChannelsRequest) -> ListChannel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Versionhistory.ListPlatformsChannels", method: "versionhistory/ListPlatformsChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("versionhistory")), ("url.template", .Str("v1/{+parent}/channels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn list_platforms_channels_versions(req: ListPlatformsChannelsVersionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Versionhistory.ListPlatformsChannelsVersions", method: "versionhistory/ListPlatformsChannelsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("versionhistory")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_channels_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +201,7 @@ pub fn list_platforms_channels_versions_releases(req: ListPlatformsChannelsVersi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Versionhistory.ListPlatformsChannelsVersionsReleases", method: "versionhistory/ListPlatformsChannelsVersionsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("versionhistory")), ("url.template", .Str("v1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_channels_versions_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

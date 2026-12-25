@@ -53,6 +53,7 @@ pub fn send_event(req: SendEventRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "EventhubsMessaging.SendEvent", method: "EventhubsMessaging/SendEvent", system: "azure-api", attributes: [("url.template", .Str("/{eventHubName}/messages")), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("Content-Type", distilled.told(req.content_type)), ("BrokerProperties", distilled.told(req.broker_properties)), ("userProperties", distilled.told(req.user_properties)), ("timeout", distilled.told(req.timeout)), ("x-ms-retrypolicy", distilled.told(req.retry_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn send_event_batch(req: SendEventBatchRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "EventhubsMessaging.SendEventBatch", method: "EventhubsMessaging/SendEventBatch", system: "azure-api", attributes: [("url.template", .Str("/{eventHubName}/messages")), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-retrypolicy", distilled.told(req.retry_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_event_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +170,7 @@ pub fn send_partition_event(req: SendPartitionEventRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "EventhubsMessaging.SendPartitionEvent", method: "EventhubsMessaging/SendPartitionEvent", system: "azure-api", attributes: [("url.template", .Str("/{eventHubName}/partitions/{partitionId}/messages")), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.partition_id", .Str(req.partition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("partitionId", distilled.to_value(req.partition_id)), ("Content-Type", distilled.told(req.content_type)), ("BrokerProperties", distilled.told(req.broker_properties)), ("userProperties", distilled.told(req.user_properties)), ("timeout", distilled.told(req.timeout)), ("x-ms-retrypolicy", distilled.told(req.retry_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_partition_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +234,7 @@ pub fn send_publisher_event(req: SendPublisherEventRequest) -> ()
     headers.push(("Accept", "*/*"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "EventhubsMessaging.SendPublisherEvent", method: "EventhubsMessaging/SendPublisherEvent", system: "azure-api", attributes: [("url.template", .Str("/{eventHubName}/publishers/{publisherId}/messages")), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.publisher_id", .Str(req.publisher_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("publisherId", distilled.to_value(req.publisher_id)), ("Content-Type", distilled.told(req.content_type)), ("BrokerProperties", distilled.told(req.broker_properties)), ("userProperties", distilled.told(req.user_properties)), ("timeout", distilled.told(req.timeout)), ("x-ms-retrypolicy", distilled.told(req.retry_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_publisher_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

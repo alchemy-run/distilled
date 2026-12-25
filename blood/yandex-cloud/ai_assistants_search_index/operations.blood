@@ -30,6 +30,7 @@ pub fn create_search_index(req: CreateSearchIndexRequest) -> CreateSearchIndexRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSearchIndex", method: "SearchIndexService/CreateSearchIndex", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSearchIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_search_index(req: DeleteSearchIndexRequest) -> ()
     distilled.push_label(mut target, "searchIndexId", req.search_index_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSearchIndex", method: "SearchIndexService/DeleteSearchIndex", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndex/{searchIndexId}")), ("yandex_cloud.search_index_id", .Str(req.search_index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("searchIndexId", distilled.to_value(req.search_index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_search_index(req: GetSearchIndexRequest) -> GetSearchIndexResponse
     distilled.push_label(mut target, "searchIndexId", req.search_index_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSearchIndex", method: "SearchIndexService/GetSearchIndex", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndex/{searchIndexId}")), ("yandex_cloud.search_index_id", .Str(req.search_index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("searchIndexId", distilled.to_value(req.search_index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSearchIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_search_indices(req: ListSearchIndicesRequest) -> ListSearchIndicesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSearchIndices", method: "SearchIndexService/ListSearchIndices", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSearchIndicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn update_search_index(req: UpdateSearchIndexRequest) -> UpdateSearchIndexRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSearchIndex", method: "SearchIndexService/UpdateSearchIndex", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/searchIndex/{searchIndexId}")), ("yandex_cloud.search_index_id", .Str(req.search_index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("searchIndexId", distilled.to_value(req.search_index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSearchIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

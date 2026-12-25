@@ -23,6 +23,7 @@ pub fn apply_policy(req: ApplyPolicyRequest) -> ApplyPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ApplyPolicy", method: "PolicyService/ApplyPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}:apply")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ApplyPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreatePolicy", method: "PolicyService/CreatePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> DeletePolicyResponse
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePolicy", method: "PolicyService/DeletePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn execute_policy(req: ExecutePolicyRequest) -> ExecutePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ExecutePolicy", method: "PolicyService/ExecutePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}:execute")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ExecutePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPolicy", method: "PolicyService/GetPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListApplications", method: "PolicyService/ListApplications", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}/applications")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("policyId", distilled.to_value(req.policy_id)), ("computeInstanceId", distilled.told(req.compute_instance_id)), ("showProcessing", distilled.told(req.show_processing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -144,6 +150,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPolicies", method: "PolicyService/ListPolicies", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("computeInstanceId", distilled.told(req.compute_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -166,6 +173,7 @@ pub fn revoke_policy(req: RevokePolicyRequest) -> RevokePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RevokePolicy", method: "PolicyService/RevokePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}:revoke")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RevokePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -187,6 +195,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePolicy", method: "PolicyService/UpdatePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/backup/v1/policies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

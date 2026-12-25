@@ -40,6 +40,7 @@ pub fn batch_get_invoice_profile(req: BatchGetInvoiceProfileRequest) -> BatchGet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.BatchGetInvoiceProfile", method: "Invoicing/BatchGetInvoiceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ReceiverAddress", "ReceiverEmail", "TaxRegistrationNumber"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_invoice_profile_match(f) }, { res, mode => distilled.json_body<BatchGetInvoiceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_invoice_unit(req: CreateInvoiceUnitRequest) -> CreateInvoiceUnitRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.CreateInvoiceUnit", method: "Invoicing/CreateInvoiceUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invoice_unit_match(f) }, { res, mode => distilled.json_body<CreateInvoiceUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn create_procurement_portal_preference(req: CreateProcurementPortalPreferen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.CreateProcurementPortalPreference", method: "Invoicing/CreateProcurementPortalPreference", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Contacts", "EinvoiceDeliveryEmail", "ProcurementPortalSharedSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_procurement_portal_preference_match(f) }, { res, mode => distilled.json_body<CreateProcurementPortalPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +215,7 @@ pub fn delete_invoice_unit(req: DeleteInvoiceUnitRequest) -> DeleteInvoiceUnitRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.DeleteInvoiceUnit", method: "Invoicing/DeleteInvoiceUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invoice_unit_match(f) }, { res, mode => distilled.json_body<DeleteInvoiceUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +270,7 @@ pub fn delete_procurement_portal_preference(req: DeleteProcurementPortalPreferen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.DeleteProcurementPortalPreference", method: "Invoicing/DeleteProcurementPortalPreference", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_procurement_portal_preference_match(f) }, { res, mode => distilled.json_body<DeleteProcurementPortalPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +328,7 @@ pub fn get_einvoice_document(req: GetEinvoiceDocumentRequest) -> GetEinvoiceDocu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.GetEinvoiceDocument", method: "Invoicing/GetEinvoiceDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Document"], []) }
     match move distilled.execute(op, to, call, { f => get_einvoice_document_match(f) }, { res, mode => distilled.json_body<GetEinvoiceDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +378,7 @@ pub fn get_invoice_pdf(req: GetInvoicePDFRequest) -> GetInvoicePDFResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.GetInvoicePDF", method: "Invoicing/GetInvoicePDF", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_pdf_match(f) }, { res, mode => distilled.json_body<GetInvoicePDFResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +424,7 @@ pub fn get_invoice_unit(req: GetInvoiceUnitRequest) -> GetInvoiceUnitResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.GetInvoiceUnit", method: "Invoicing/GetInvoiceUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_unit_match(f) }, { res, mode => distilled.json_body<GetInvoiceUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +476,7 @@ pub fn get_procurement_portal_preference(req: GetProcurementPortalPreferenceRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.GetProcurementPortalPreference", method: "Invoicing/GetProcurementPortalPreference", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Contacts", "EinvoiceDeliveryEmail"], []) }
     match move distilled.execute(op, to, call, { f => get_procurement_portal_preference_match(f) }, { res, mode => distilled.json_body<GetProcurementPortalPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -517,6 +526,7 @@ pub fn list_invoice_summaries(req: ListInvoiceSummariesRequest) -> ListInvoiceSu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.ListInvoiceSummaries", method: "Invoicing/ListInvoiceSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoice_summaries_match(f) }, { res, mode => distilled.json_body<ListInvoiceSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +607,7 @@ pub fn list_invoice_units(req: ListInvoiceUnitsRequest) -> ListInvoiceUnitsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.ListInvoiceUnits", method: "Invoicing/ListInvoiceUnits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoice_units_match(f) }, { res, mode => distilled.json_body<ListInvoiceUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +691,7 @@ pub fn list_procurement_portal_preferences(req: ListProcurementPortalPreferences
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.ListProcurementPortalPreferences", method: "Invoicing/ListProcurementPortalPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_procurement_portal_preferences_match(f) }, { res, mode => distilled.json_body<ListProcurementPortalPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +773,7 @@ pub fn list_procurement_portals(req: ListProcurementPortalsRequest) -> ListProcu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.ListProcurementPortals", method: "Invoicing/ListProcurementPortals", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_procurement_portals_match(f) }, { res, mode => distilled.json_body<ListProcurementPortalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +855,7 @@ pub fn list_procurement_portal_suppliers(req: ListProcurementPortalSuppliersRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.ListProcurementPortalSuppliers", method: "Invoicing/ListProcurementPortalSuppliers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_procurement_portal_suppliers_match(f) }, { res, mode => distilled.json_body<ListProcurementPortalSuppliersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +934,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.ListTagsForResource", method: "Invoicing/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +998,7 @@ pub fn put_procurement_portal_preference(req: PutProcurementPortalPreferenceRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.PutProcurementPortalPreference", method: "Invoicing/PutProcurementPortalPreference", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Contacts", "EinvoiceDeliveryEmail", "ProcurementPortalSharedSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => put_procurement_portal_preference_match(f) }, { res, mode => distilled.json_body<PutProcurementPortalPreferenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1053,7 @@ pub fn send_procurement_portal_validation(req: SendProcurementPortalValidationRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.SendProcurementPortalValidation", method: "Invoicing/SendProcurementPortalValidation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_procurement_portal_validation_match(f) }, { res, mode => distilled.json_body<SendProcurementPortalValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1101,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.TagResource", method: "Invoicing/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1148,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.UntagResource", method: "Invoicing/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1199,7 @@ pub fn update_invoice_unit(req: UpdateInvoiceUnitRequest) -> UpdateInvoiceUnitRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.UpdateInvoiceUnit", method: "Invoicing/UpdateInvoiceUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_invoice_unit_match(f) }, { res, mode => distilled.json_body<UpdateInvoiceUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1257,7 @@ pub fn update_procurement_portal_preference_status(req: UpdateProcurementPortalP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.UpdateProcurementPortalPreferenceStatus", method: "Invoicing/UpdateProcurementPortalPreferenceStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_procurement_portal_preference_status_match(f) }, { res, mode => distilled.json_body<UpdateProcurementPortalPreferenceStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1291,6 +1312,7 @@ pub fn verify_procurement_portal_validation(req: VerifyProcurementPortalValidati
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Invoicing.VerifyProcurementPortalValidation", method: "Invoicing/VerifyProcurementPortalValidation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_procurement_portal_validation_match(f) }, { res, mode => distilled.json_body<VerifyProcurementPortalValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

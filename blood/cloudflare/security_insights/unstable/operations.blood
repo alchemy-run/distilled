@@ -19,6 +19,7 @@ pub fn get_partner_insight_count_for_account(req: GetPartnerInsightCountForAccou
     distilled.push_query(mut target, "source", req.source.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPartnerInsightCountForAccount", method: "SecurityInsights/GetPartnerInsightCountForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/security-center/insights/partner-count")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("source", distilled.to_value(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPartnerInsightCountForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn get_partner_insight_count_for_zone(req: GetPartnerInsightCountForZoneRequ
     distilled.push_query(mut target, "source", req.source.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPartnerInsightCountForZone", method: "SecurityInsights/GetPartnerInsightCountForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/insights/partner-count")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("source", distilled.to_value(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPartnerInsightCountForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_partner_settings(req: GetPartnerSettingsRequest) -> GetPartnerSetting
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/security-center/partners/{partner}/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.partner", .Str(req.partner.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetPartnerSettings", method: "SecurityInsights/GetPartnerSettings", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("partner", distilled.to_value(req.partner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPartnerSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn list_partner_shadow_hosts(req: ListPartnerShadowHostsRequest) -> ListPart
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/security-center/partners/{partner}/shadow-hosts")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.partner", .Str(req.partner.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListPartnerShadowHosts", method: "SecurityInsights/ListPartnerShadowHosts", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("partner", distilled.to_value(req.partner)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListPartnerShadowHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn list_partner_shadow_zone_hosts(req: ListPartnerShadowZoneHostsRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/security-center/partners/{partner}/shadow-zones/{domain}/hosts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "cloudflare.partner", .Str(req.partner.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListPartnerShadowZoneHosts", method: "SecurityInsights/ListPartnerShadowZoneHosts", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("partner", distilled.to_value(req.partner)), ("domain", distilled.to_value(req.domain)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListPartnerShadowZoneHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn list_partner_shadow_zones(req: ListPartnerShadowZonesRequest) -> ListPart
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/security-center/partners/{partner}/shadow-zones")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.partner", .Str(req.partner.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListPartnerShadowZones", method: "SecurityInsights/ListPartnerShadowZones", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("partner", distilled.to_value(req.partner)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListPartnerShadowZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -172,6 +178,7 @@ pub fn update_partner_settings(req: UpdatePartnerSettingsRequest) -> UpdatePartn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/security-center/partners/{partner}/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.partner", .Str(req.partner.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePartnerSettings", method: "SecurityInsights/UpdatePartnerSettings", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("partner", distilled.to_value(req.partner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdatePartnerSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

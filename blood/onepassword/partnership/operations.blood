@@ -31,6 +31,7 @@ pub fn create_partner_account(req: CreatePartnerAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.CreatePartnerAccount", method: "OnepasswordPartnership/CreatePartnerAccount", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/partners/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["activation_token"], []) }
     match move distilled.execute(op, to, call, { f => create_partner_account_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> ()
     distilled.push_label(mut target, "customer_account_uid", req.customer_account_uid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OnePassword.DeleteAccount", method: "OnepasswordPartnership/DeleteAccount", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/partners/accounts/{customer_account_uid}")), ("onepassword.customer_account_uid", .Str(req.customer_account_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_account_uid", distilled.to_value(req.customer_account_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_account(req: GetAccountRequest) -> Account
     distilled.push_label(mut target, "customer_account_uid", req.customer_account_uid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetAccount", method: "OnepasswordPartnership/GetAccount", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/partners/accounts/{customer_account_uid}")), ("onepassword.customer_account_uid", .Str(req.customer_account_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_account_uid", distilled.to_value(req.customer_account_uid))], [], ["activation_token"], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn update_account(req: UpdateAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.UpdateAccount", method: "OnepasswordPartnership/UpdateAccount", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/partners/accounts/{customer_account_uid}")), ("onepassword.customer_account_uid", .Str(req.customer_account_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_account_uid", distilled.to_value(req.customer_account_uid))], [], ["activation_token"], []) }
     match move distilled.execute(op, to, call, { f => update_account_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

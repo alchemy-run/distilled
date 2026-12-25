@@ -33,6 +33,7 @@ pub fn create_row_filter(req: CreateRowFilterRequest) -> RowFilter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateRowFilter", method: "RowFilterService/CreateRowFilter", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/rowFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_row_filter_match(f) }, { res, mode => distilled.json_body<RowFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_row_filter(req: DeleteRowFilterRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteRowFilter", method: "RowFilterService/DeleteRowFilter", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/rowFilter/{rowFilterId}")), ("starburst_galaxy.row_filter_id", .Str(req.row_filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rowFilterId", distilled.to_value(req.row_filter_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_row_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn get_row_filter(req: GetRowFilterRequest) -> RowFilter
     distilled.push_label(mut target, "rowFilterId", req.row_filter_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetRowFilter", method: "RowFilterService/GetRowFilter", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/rowFilter/{rowFilterId}")), ("starburst_galaxy.row_filter_id", .Str(req.row_filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rowFilterId", distilled.to_value(req.row_filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_row_filter_match(f) }, { res, mode => distilled.json_body<RowFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn list_row_filters(req: ListRowFiltersRequest) -> PaginatedRowFilter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListRowFilters", method: "RowFilterService/ListRowFilters", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/rowFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_row_filters_match(f) }, { res, mode => distilled.json_body<PaginatedRowFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn update_row_filter(req: UpdateRowFilterRequest) -> RowFilter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateRowFilter", method: "RowFilterService/UpdateRowFilter", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/rowFilter/{rowFilterId}")), ("starburst_galaxy.row_filter_id", .Str(req.row_filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rowFilterId", distilled.to_value(req.row_filter_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_row_filter_match(f) }, { res, mode => distilled.json_body<RowFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

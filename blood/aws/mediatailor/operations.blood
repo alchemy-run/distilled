@@ -23,6 +23,7 @@ pub fn configure_logs_for_channel(req: ConfigureLogsForChannelRequest) -> Config
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ConfigureLogsForChannel", method: "MediaTailor/ConfigureLogsForChannel", system: "aws-api", attributes: [("url.template", .Str("/configureLogs/channel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ConfigureLogsForChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn configure_logs_for_playback_configuration(req: ConfigureLogsForPlaybackCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ConfigureLogsForPlaybackConfiguration", method: "MediaTailor/ConfigureLogsForPlaybackConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configureLogs/playbackConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ConfigureLogsForPlaybackConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.CreateChannel", method: "MediaTailor/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn create_live_source(req: CreateLiveSourceRequest) -> CreateLiveSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.CreateLiveSource", method: "MediaTailor/CreateLiveSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LiveSourceName", distilled.to_value(req.live_source_name)), ("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<CreateLiveSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn create_prefetch_schedule(req: CreatePrefetchScheduleRequest) -> CreatePre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.CreatePrefetchSchedule", method: "MediaTailor/CreatePrefetchSchedule", system: "aws-api", attributes: [("url.template", .Str("/prefetchSchedule/{PlaybackConfigurationName}/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("PlaybackConfigurationName", distilled.to_value(req.playback_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prefetch_schedule_match(f) }, { res, mode => distilled.json_body<CreatePrefetchScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +189,7 @@ pub fn create_program(req: CreateProgramRequest) -> CreateProgramResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.CreateProgram", method: "MediaTailor/CreateProgram", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/program/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_program_match(f) }, { res, mode => distilled.json_body<CreateProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +222,7 @@ pub fn create_source_location(req: CreateSourceLocationRequest) -> CreateSourceL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.CreateSourceLocation", method: "MediaTailor/CreateSourceLocation", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<CreateSourceLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -240,6 +247,7 @@ pub fn create_vod_source(req: CreateVodSourceRequest) -> CreateVodSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.CreateVodSource", method: "MediaTailor/CreateVodSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name)), ("VodSourceName", distilled.to_value(req.vod_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<CreateVodSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -257,6 +265,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> ()
     distilled.push_label(mut target, "ChannelName", req.channel_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteChannel", method: "MediaTailor/DeleteChannel", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -273,6 +282,7 @@ pub fn delete_channel_policy(req: DeleteChannelPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteChannelPolicy", method: "MediaTailor/DeleteChannelPolicy", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -292,6 +302,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> ()
     distilled.push_label(mut target, "FunctionId", req.function_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteFunction", method: "MediaTailor/DeleteFunction", system: "aws-api", attributes: [("url.template", .Str("/function/{FunctionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -309,6 +320,7 @@ pub fn delete_live_source(req: DeleteLiveSourceRequest) -> ()
     distilled.push_label(mut target, "LiveSourceName", req.live_source_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteLiveSource", method: "MediaTailor/DeleteLiveSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LiveSourceName", distilled.to_value(req.live_source_name)), ("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -326,6 +338,7 @@ pub fn delete_playback_configuration(req: DeletePlaybackConfigurationRequest) ->
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeletePlaybackConfiguration", method: "MediaTailor/DeletePlaybackConfiguration", system: "aws-api", attributes: [("url.template", .Str("/playbackConfiguration/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -355,6 +368,7 @@ pub fn delete_prefetch_schedule(req: DeletePrefetchScheduleRequest) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeletePrefetchSchedule", method: "MediaTailor/DeletePrefetchSchedule", system: "aws-api", attributes: [("url.template", .Str("/prefetchSchedule/{PlaybackConfigurationName}/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("PlaybackConfigurationName", distilled.to_value(req.playback_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prefetch_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +400,7 @@ pub fn delete_program(req: DeleteProgramRequest) -> ()
     distilled.push_label(mut target, "ProgramName", req.program_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteProgram", method: "MediaTailor/DeleteProgram", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/program/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_program_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +423,7 @@ pub fn delete_source_location(req: DeleteSourceLocationRequest) -> ()
     distilled.push_label(mut target, "SourceLocationName", req.source_location_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteSourceLocation", method: "MediaTailor/DeleteSourceLocation", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -425,6 +441,7 @@ pub fn delete_vod_source(req: DeleteVodSourceRequest) -> ()
     distilled.push_label(mut target, "VodSourceName", req.vod_source_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DeleteVodSource", method: "MediaTailor/DeleteVodSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name)), ("VodSourceName", distilled.to_value(req.vod_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -442,6 +459,7 @@ pub fn describe_channel(req: DescribeChannelRequest) -> DescribeChannelResponse
     distilled.push_label(mut target, "ChannelName", req.channel_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DescribeChannel", method: "MediaTailor/DescribeChannel", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -459,6 +477,7 @@ pub fn describe_live_source(req: DescribeLiveSourceRequest) -> DescribeLiveSourc
     distilled.push_label(mut target, "LiveSourceName", req.live_source_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DescribeLiveSource", method: "MediaTailor/DescribeLiveSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LiveSourceName", distilled.to_value(req.live_source_name)), ("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeLiveSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -486,6 +505,7 @@ pub fn describe_program(req: DescribeProgramRequest) -> DescribeProgramResponse
     distilled.push_label(mut target, "ProgramName", req.program_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DescribeProgram", method: "MediaTailor/DescribeProgram", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/program/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_program_match(f) }, { res, mode => distilled.json_body<DescribeProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +528,7 @@ pub fn describe_source_location(req: DescribeSourceLocationRequest) -> DescribeS
     distilled.push_label(mut target, "SourceLocationName", req.source_location_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DescribeSourceLocation", method: "MediaTailor/DescribeSourceLocation", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeSourceLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -526,6 +547,7 @@ pub fn describe_vod_source(req: DescribeVodSourceRequest) -> DescribeVodSourceRe
     distilled.push_label(mut target, "VodSourceName", req.vod_source_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.DescribeVodSource", method: "MediaTailor/DescribeVodSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name)), ("VodSourceName", distilled.to_value(req.vod_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeVodSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -543,6 +565,7 @@ pub fn get_channel_policy(req: GetChannelPolicyRequest) -> GetChannelPolicyRespo
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.GetChannelPolicy", method: "MediaTailor/GetChannelPolicy", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<GetChannelPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -579,6 +602,7 @@ pub fn get_channel_schedule(req: GetChannelScheduleRequest) -> GetChannelSchedul
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.GetChannelSchedule", method: "MediaTailor/GetChannelSchedule", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name)), ("durationMinutes", distilled.told(req.duration_minutes)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("audience", distilled.told(req.audience))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_channel_schedule_match(f) }, { res, mode => distilled.json_body<GetChannelScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +659,7 @@ pub fn get_function(req: GetFunctionRequest) -> GetFunctionResponse
     distilled.push_label(mut target, "FunctionId", req.function_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.GetFunction", method: "MediaTailor/GetFunction", system: "aws-api", attributes: [("url.template", .Str("/function/{FunctionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -657,6 +682,7 @@ pub fn get_playback_configuration(req: GetPlaybackConfigurationRequest) -> GetPl
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.GetPlaybackConfiguration", method: "MediaTailor/GetPlaybackConfiguration", system: "aws-api", attributes: [("url.template", .Str("/playbackConfiguration/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_playback_configuration_match(f) }, { res, mode => distilled.json_body<GetPlaybackConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +715,7 @@ pub fn get_prefetch_schedule(req: GetPrefetchScheduleRequest) -> GetPrefetchSche
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.GetPrefetchSchedule", method: "MediaTailor/GetPrefetchSchedule", system: "aws-api", attributes: [("url.template", .Str("/prefetchSchedule/{PlaybackConfigurationName}/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("PlaybackConfigurationName", distilled.to_value(req.playback_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prefetch_schedule_match(f) }, { res, mode => distilled.json_body<GetPrefetchScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +748,7 @@ pub fn list_alerts(req: ListAlertsRequest) -> ListAlertsResponse
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListAlerts", method: "MediaTailor/ListAlerts", system: "aws-api", attributes: [("url.template", .Str("/alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alerts_match(f) }, { res, mode => distilled.json_body<ListAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +807,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListChannels", method: "MediaTailor/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -836,6 +865,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> ListFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListFunctions", method: "MediaTailor/ListFunctions", system: "aws-api", attributes: [("url.template", .Str("/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -893,6 +923,7 @@ pub fn list_live_sources(req: ListLiveSourcesRequest) -> ListLiveSourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListLiveSources", method: "MediaTailor/ListLiveSources", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/liveSources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListLiveSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -949,6 +980,7 @@ pub fn list_playback_configurations(req: ListPlaybackConfigurationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListPlaybackConfigurations", method: "MediaTailor/ListPlaybackConfigurations", system: "aws-api", attributes: [("url.template", .Str("/playbackConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListPlaybackConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1015,6 +1047,7 @@ pub fn list_prefetch_schedules(req: ListPrefetchSchedulesRequest) -> ListPrefetc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListPrefetchSchedules", method: "MediaTailor/ListPrefetchSchedules", system: "aws-api", attributes: [("url.template", .Str("/prefetchSchedule/{PlaybackConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PlaybackConfigurationName", distilled.to_value(req.playback_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prefetch_schedules_match(f) }, { res, mode => distilled.json_body<ListPrefetchSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1107,7 @@ pub fn list_source_locations(req: ListSourceLocationsRequest) -> ListSourceLocat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListSourceLocations", method: "MediaTailor/ListSourceLocations", system: "aws-api", attributes: [("url.template", .Str("/sourceLocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListSourceLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1134,6 +1168,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListTagsForResource", method: "MediaTailor/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1195,7 @@ pub fn list_vod_sources(req: ListVodSourcesRequest) -> ListVodSourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.ListVodSources", method: "MediaTailor/ListVodSources", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/vodSources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListVodSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1217,6 +1253,7 @@ pub fn put_channel_policy(req: PutChannelPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.PutChannelPolicy", method: "MediaTailor/PutChannelPolicy", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1250,6 +1287,7 @@ pub fn put_function(req: PutFunctionRequest) -> PutFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.PutFunction", method: "MediaTailor/PutFunction", system: "aws-api", attributes: [("url.template", .Str("/function/{FunctionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<PutFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1293,6 +1331,7 @@ pub fn put_playback_configuration(req: PutPlaybackConfigurationRequest) -> PutPl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.PutPlaybackConfiguration", method: "MediaTailor/PutPlaybackConfiguration", system: "aws-api", attributes: [("url.template", .Str("/playbackConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<PutPlaybackConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1319,6 +1358,7 @@ pub fn start_channel(req: StartChannelRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.StartChannel", method: "MediaTailor/StartChannel", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1389,7 @@ pub fn stop_channel(req: StopChannelRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.StopChannel", method: "MediaTailor/StopChannel", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1384,6 +1425,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.TagResource", method: "MediaTailor/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1452,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.UntagResource", method: "MediaTailor/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1439,6 +1482,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.UpdateChannel", method: "MediaTailor/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1462,6 +1506,7 @@ pub fn update_live_source(req: UpdateLiveSourceRequest) -> UpdateLiveSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.UpdateLiveSource", method: "MediaTailor/UpdateLiveSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/liveSource/{LiveSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LiveSourceName", distilled.to_value(req.live_source_name)), ("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<UpdateLiveSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1496,6 +1541,7 @@ pub fn update_program(req: UpdateProgramRequest) -> UpdateProgramResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.UpdateProgram", method: "MediaTailor/UpdateProgram", system: "aws-api", attributes: [("url.template", .Str("/channel/{ChannelName}/program/{ProgramName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelName", distilled.to_value(req.channel_name)), ("ProgramName", distilled.to_value(req.program_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_program_match(f) }, { res, mode => distilled.json_body<UpdateProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1573,7 @@ pub fn update_source_location(req: UpdateSourceLocationRequest) -> UpdateSourceL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.UpdateSourceLocation", method: "MediaTailor/UpdateSourceLocation", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<UpdateSourceLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1550,6 +1597,7 @@ pub fn update_vod_source(req: UpdateVodSourceRequest) -> UpdateVodSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaTailor.UpdateVodSource", method: "MediaTailor/UpdateVodSource", system: "aws-api", attributes: [("url.template", .Str("/sourceLocation/{SourceLocationName}/vodSource/{VodSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceLocationName", distilled.to_value(req.source_location_name)), ("VodSourceName", distilled.to_value(req.vod_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<UpdateVodSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)

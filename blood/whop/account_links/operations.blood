@@ -33,6 +33,7 @@ pub fn create_account_link(req: CreateAccountLinkRequest) -> AccountLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAccountLink", method: "AccountLinks/CreateAccountLink", system: "whop-api", attributes: [("url.template", .Str("/account_links"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_link_match(f) }, { res, mode => distilled.json_body<AccountLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

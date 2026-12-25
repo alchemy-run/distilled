@@ -32,6 +32,7 @@ pub fn bgp_peers_create_or_update(req: BgpPeersCreateOrUpdateRequest) -> BgpPeer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetesruntime.BgpPeersCreateOrUpdate", method: "Kubernetesruntime/BgpPeersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/bgpPeers/{bgpPeerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.bgp_peer_name", .Str(req.bgp_peer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("bgpPeerName", distilled.to_value(req.bgp_peer_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => bgp_peers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_bgp_peer(req: DeleteBgpPeerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.DeleteBgpPeer", method: "Kubernetesruntime/DeleteBgpPeer", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/bgpPeers/{bgpPeerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.bgp_peer_name", .Str(req.bgp_peer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("bgpPeerName", distilled.to_value(req.bgp_peer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_load_balancer(req: DeleteLoadBalancerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.DeleteLoadBalancer", method: "Kubernetesruntime/DeleteLoadBalancer", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/loadBalancers/{loadBalancerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.load_balancer_name", .Str(req.load_balancer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("loadBalancerName", distilled.to_value(req.load_balancer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.DeleteService", method: "Kubernetesruntime/DeleteService", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn delete_storage_class(req: DeleteStorageClassRequest) -> DeleteStorageClas
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.DeleteStorageClass", method: "Kubernetesruntime/DeleteStorageClass", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/storageClasses/{storageClassName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.storage_class_name", .Str(req.storage_class_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("storageClassName", distilled.to_value(req.storage_class_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_storage_class_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_bgp_peer(req: GetBgpPeerRequest) -> GetBgpPeerResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.GetBgpPeer", method: "Kubernetesruntime/GetBgpPeer", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/bgpPeers/{bgpPeerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.bgp_peer_name", .Str(req.bgp_peer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("bgpPeerName", distilled.to_value(req.bgp_peer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBgpPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -147,6 +153,7 @@ pub fn get_load_balancer(req: GetLoadBalancerRequest) -> GetLoadBalancerResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.GetLoadBalancer", method: "Kubernetesruntime/GetLoadBalancer", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/loadBalancers/{loadBalancerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.load_balancer_name", .Str(req.load_balancer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("loadBalancerName", distilled.to_value(req.load_balancer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -165,6 +172,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.GetService", method: "Kubernetesruntime/GetService", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -183,6 +191,7 @@ pub fn get_storage_class(req: GetStorageClassRequest) -> GetStorageClassResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetesruntime.GetStorageClass", method: "Kubernetesruntime/GetStorageClass", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/storageClasses/{storageClassName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.storage_class_name", .Str(req.storage_class_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("storageClassName", distilled.to_value(req.storage_class_name))], [], ["azureStorageAccountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageClassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -201,6 +210,7 @@ pub fn list_bgp_peers(req: ListBgpPeersRequest) -> BgpPeerListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Kubernetesruntime.ListBgpPeers", method: "Kubernetesruntime/ListBgpPeers", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/bgpPeers")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BgpPeerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +263,7 @@ pub fn list_load_balancers(req: ListLoadBalancersRequest) -> LoadBalancerListRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Kubernetesruntime.ListLoadBalancers", method: "Kubernetesruntime/ListLoadBalancers", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/loadBalancers")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LoadBalancerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +314,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Kubernetesruntime.ListOperations", method: "Kubernetesruntime/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.KubernetesRuntime/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -355,6 +367,7 @@ pub fn list_services(req: ListServicesRequest) -> ServiceResourceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Kubernetesruntime.ListServices", method: "Kubernetesruntime/ListServices", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/services")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -407,6 +420,7 @@ pub fn list_storage_class(req: ListStorageClassRequest) -> StorageClassResourceL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Kubernetesruntime.ListStorageClass", method: "Kubernetesruntime/ListStorageClass", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/storageClasses")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["azureStorageAccountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageClassResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -472,6 +486,7 @@ pub fn load_balancers_create_or_update(req: LoadBalancersCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetesruntime.LoadBalancersCreateOrUpdate", method: "Kubernetesruntime/LoadBalancersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/loadBalancers/{loadBalancerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.load_balancer_name", .Str(req.load_balancer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("loadBalancerName", distilled.to_value(req.load_balancer_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => load_balancers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -496,6 +511,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> Services
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetesruntime.ServicesCreateOrUpdate", method: "Kubernetesruntime/ServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -527,6 +543,7 @@ pub fn storage_class_create_or_update(req: StorageClassCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetesruntime.StorageClassCreateOrUpdate", method: "Kubernetesruntime/StorageClassCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/storageClasses/{storageClassName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.storage_class_name", .Str(req.storage_class_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("storageClassName", distilled.to_value(req.storage_class_name))], ["azureStorageAccountKey", "password"], ["azureStorageAccountKey", "password"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => storage_class_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -559,6 +576,7 @@ pub fn update_storage_class(req: UpdateStorageClassRequest) -> UpdateStorageClas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetesruntime.UpdateStorageClass", method: "Kubernetesruntime/UpdateStorageClass", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.KubernetesRuntime/storageClasses/{storageClassName}")), ("azure.resource_provider.namespace", .Str("Microsoft.KubernetesRuntime")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.storage_class_name", .Str(req.storage_class_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("storageClassName", distilled.to_value(req.storage_class_name))], ["azureStorageAccountKey", "password"], ["azureStorageAccountKey", "password"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_storage_class_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

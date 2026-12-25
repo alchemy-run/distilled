@@ -33,6 +33,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> ApiKeyResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateApiKey", method: "ApiKeys/CreateApiKey", system: "daytona-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteApiKey", method: "ApiKeys/DeleteApiKey", system: "daytona-api", attributes: [("url.template", .Str("/api-keys/{name}")), ("daytona.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn delete_api_key_for_user(req: DeleteApiKeyForUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteApiKeyForUser", method: "ApiKeys/DeleteApiKeyForUser", system: "daytona-api", attributes: [("url.template", .Str("/api-keys/{userId}/{name}")), ("daytona.user_id", .Str(req.user_id.clone())), ("daytona.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("name", distilled.to_value(req.name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_for_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> ApiKeyList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetApiKey", method: "ApiKeys/GetApiKey", system: "daytona-api", attributes: [("url.template", .Str("/api-keys/{name}")), ("daytona.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn get_current_api_key(req: GetCurrentApiKeyRequest) -> ApiKeyList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetCurrentApiKey", method: "ApiKeys/GetCurrentApiKey", system: "daytona-api", attributes: [("url.template", .Str("/api-keys/current"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<ApiKeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> Vec<ApiKeyList>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ListApiKeys", method: "ApiKeys/ListApiKeys", system: "daytona-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => list_api_keys_match(f) }, { res, mode => distilled.json_body<Vec<ApiKeyList>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -24,6 +24,7 @@ pub fn delete_nodes_by_node_disks_directory_by_name(req: DeleteNodesByNodeDisksD
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeDisksDirectoryByName", method: "NodesDisks/DeleteNodesByNodeDisksDirectoryByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/directory/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cleanup-config", distilled.told(req.cleanup_config)), ("cleanup-disks", distilled.told(req.cleanup_disks)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_nodes_by_node_disks_lvm_by_name(req: DeleteNodesByNodeDisksLvmByNa
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeDisksLvmByName", method: "NodesDisks/DeleteNodesByNodeDisksLvmByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/lvm/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cleanup-config", distilled.told(req.cleanup_config)), ("cleanup-disks", distilled.told(req.cleanup_disks)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn delete_nodes_by_node_disks_lvmthin_by_name(req: DeleteNodesByNodeDisksLvm
     distilled.push_query(mut target, "volume-group", req.volume_group)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeDisksLvmthinByName", method: "NodesDisks/DeleteNodesByNodeDisksLvmthinByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/lvmthin/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cleanup-config", distilled.told(req.cleanup_config)), ("cleanup-disks", distilled.told(req.cleanup_disks)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("volume-group", distilled.to_value(req.volume_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn delete_nodes_by_node_disks_zfs_by_name(req: DeleteNodesByNodeDisksZfsByNa
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeDisksZfsByName", method: "NodesDisks/DeleteNodesByNodeDisksZfsByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/zfs/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cleanup-config", distilled.told(req.cleanup_config)), ("cleanup-disks", distilled.told(req.cleanup_disks)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn get_nodes_by_node_disks(req: GetNodesByNodeDisksRequest) -> Vec<Map<str, 
     target.push("/disks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisks", method: "NodesDisks/GetNodesByNodeDisks", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -126,6 +131,7 @@ pub fn get_nodes_by_node_disks_directory(req: GetNodesByNodeDisksDirectoryReques
     target.push("/disks/directory")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksDirectory", method: "NodesDisks/GetNodesByNodeDisksDirectory", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/directory")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeDisksDirectoryResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn get_nodes_by_node_disks_list(req: GetNodesByNodeDisksListRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksList", method: "NodesDisks/GetNodesByNodeDisksList", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/list")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("include-partitions", distilled.told(req.include_partitions)), ("node", distilled.to_value(req.node)), ("skipsmart", distilled.told(req.skipsmart)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeDisksListResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn get_nodes_by_node_disks_lvm(req: GetNodesByNodeDisksLvmRequest) -> GetNod
     target.push("/disks/lvm")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksLvm", method: "NodesDisks/GetNodesByNodeDisksLvm", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/lvm")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeDisksLvmResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -183,6 +191,7 @@ pub fn get_nodes_by_node_disks_lvmthin(req: GetNodesByNodeDisksLvmthinRequest) -
     target.push("/disks/lvmthin")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksLvmthin", method: "NodesDisks/GetNodesByNodeDisksLvmthin", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/lvmthin")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeDisksLvmthinResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -203,6 +212,7 @@ pub fn get_nodes_by_node_disks_smart(req: GetNodesByNodeDisksSmartRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksSmart", method: "NodesDisks/GetNodesByNodeDisksSmart", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/smart")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disk", distilled.to_value(req.disk)), ("healthonly", distilled.told(req.healthonly)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeDisksSmartResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -219,6 +229,7 @@ pub fn get_nodes_by_node_disks_zfs(req: GetNodesByNodeDisksZfsRequest) -> Vec<Ge
     target.push("/disks/zfs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksZfs", method: "NodesDisks/GetNodesByNodeDisksZfs", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/zfs")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeDisksZfsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -236,6 +247,7 @@ pub fn get_nodes_by_node_disks_zfs_by_name(req: GetNodesByNodeDisksZfsByNameRequ
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeDisksZfsByName", method: "NodesDisks/GetNodesByNodeDisksZfsByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/zfs/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeDisksZfsByNameResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -263,6 +275,7 @@ pub fn post_nodes_by_node_disks_directory(req: PostNodesByNodeDisksDirectoryRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeDisksDirectory", method: "NodesDisks/PostNodesByNodeDisksDirectory", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/directory")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -286,6 +299,7 @@ pub fn post_nodes_by_node_disks_initgpt(req: PostNodesByNodeDisksInitgptRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeDisksInitgpt", method: "NodesDisks/PostNodesByNodeDisksInitgpt", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/initgpt")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -312,6 +326,7 @@ pub fn post_nodes_by_node_disks_lvm(req: PostNodesByNodeDisksLvmRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeDisksLvm", method: "NodesDisks/PostNodesByNodeDisksLvm", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/lvm")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -338,6 +353,7 @@ pub fn post_nodes_by_node_disks_lvmthin(req: PostNodesByNodeDisksLvmthinRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeDisksLvmthin", method: "NodesDisks/PostNodesByNodeDisksLvmthin", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/lvmthin")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -368,6 +384,7 @@ pub fn post_nodes_by_node_disks_zfs(req: PostNodesByNodeDisksZfsRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeDisksZfs", method: "NodesDisks/PostNodesByNodeDisksZfs", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/zfs")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -390,6 +407,7 @@ pub fn put_nodes_by_node_disks_wipedisk(req: PutNodesByNodeDisksWipediskRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeDisksWipedisk", method: "NodesDisks/PutNodesByNodeDisksWipedisk", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/disks/wipedisk")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

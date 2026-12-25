@@ -23,6 +23,7 @@ pub fn create_attribute_mapping_function_schema(req: CreateAttributeMappingFunct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAttributeMappingFunctionSchema", method: "Functions/CreateAttributeMappingFunctionSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAttributeMappingFunctionSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_attribute_mapping_function_schema(req: DeleteAttributeMappingFunct
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAttributeMappingFunctionSchema", method: "Functions/DeleteAttributeMappingFunctionSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/functions/{attributeMappingFunctionSchemaId}")), ("microsoft_graph.attribute_mapping_function_schema_id", .Str(req.attribute_mapping_function_schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("attributeMappingFunctionSchemaId", distilled.to_value(req.attribute_mapping_function_schema_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_attribute_mapping_function_schema(req: GetAttributeMappingFunctionSch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAttributeMappingFunctionSchema", method: "Functions/GetAttributeMappingFunctionSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/functions/{attributeMappingFunctionSchemaId}")), ("microsoft_graph.attribute_mapping_function_schema_id", .Str(req.attribute_mapping_function_schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("attributeMappingFunctionSchemaId", distilled.to_value(req.attribute_mapping_function_schema_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAttributeMappingFunctionSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Functions/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/functions/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn list_attribute_mapping_function_schema(req: ListAttributeMappingFunctionS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAttributeMappingFunctionSchema", method: "Functions/ListAttributeMappingFunctionSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAttributeMappingFunctionSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn update_attribute_mapping_function_schema(req: UpdateAttributeMappingFunct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAttributeMappingFunctionSchema", method: "Functions/UpdateAttributeMappingFunctionSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/functions/{attributeMappingFunctionSchemaId}")), ("microsoft_graph.attribute_mapping_function_schema_id", .Str(req.attribute_mapping_function_schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("attributeMappingFunctionSchemaId", distilled.to_value(req.attribute_mapping_function_schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAttributeMappingFunctionSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

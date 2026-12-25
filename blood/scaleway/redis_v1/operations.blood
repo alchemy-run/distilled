@@ -31,6 +31,7 @@ pub fn add_acl_rules(req: AddAclRulesRequest) -> AddAclRulesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddAclRules", method: "RedisV1/AddAclRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AddAclRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn add_cluster_settings(req: AddClusterSettingsRequest) -> ClusterSettingsRe
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddClusterSettings", method: "RedisV1/AddClusterSettings", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ClusterSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn add_endpoints(req: AddEndpointsRequest) -> AddEndpointsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddEndpoints", method: "RedisV1/AddEndpoints", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AddEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -132,6 +135,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateCluster", method: "RedisV1/CreateCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -155,6 +159,7 @@ pub fn delete_acl_rule(req: DeleteAclRuleRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteAclRule", method: "RedisV1/DeleteAclRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -179,6 +184,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteCluster", method: "RedisV1/DeleteCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -204,6 +210,7 @@ pub fn delete_cluster_setting(req: DeleteClusterSettingRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteClusterSetting", method: "RedisV1/DeleteClusterSetting", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id)), ("setting_name", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -229,6 +236,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteEndpoint", method: "RedisV1/DeleteEndpoint", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -252,6 +260,7 @@ pub fn get_acl_rule(req: GetAclRuleRequest) -> ACLRule
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetAclRule", method: "RedisV1/GetAclRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ACLRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -277,6 +286,7 @@ pub fn get_cluster(req: GetClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetCluster", method: "RedisV1/GetCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -301,6 +311,7 @@ pub fn get_cluster_certificate(req: GetClusterCertificateRequest) -> ScalewayStd
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetClusterCertificate", method: "RedisV1/GetClusterCertificate", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -326,6 +337,7 @@ pub fn get_cluster_certificate_raw(req: GetClusterCertificateRawRequest, f: ([u8
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetClusterCertificateRaw", method: "RedisV1/GetClusterCertificateRaw", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -360,6 +372,7 @@ pub fn get_cluster_metrics(req: GetClusterMetricsRequest) -> ClusterMetricsRespo
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetClusterMetrics", method: "RedisV1/GetClusterMetrics", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id)), ("start_at", distilled.told(req.start_at)), ("end_at", distilled.told(req.end_at)), ("metric_name", distilled.told(req.metric_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ClusterMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -384,6 +397,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> Endpoint
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetEndpoint", method: "RedisV1/GetEndpoint", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -432,6 +446,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListClusters", method: "RedisV1/ListClusters", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("tags", distilled.told(req.tags)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("version", distilled.told(req.version)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -501,6 +516,7 @@ pub fn list_cluster_versions(req: ListClusterVersionsRequest) -> ListClusterVers
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListClusterVersions", method: "RedisV1/ListClusterVersions", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("include_disabled", distilled.to_value(req.include_disabled)), ("include_beta", distilled.to_value(req.include_beta)), ("include_deprecated", distilled.to_value(req.include_deprecated)), ("version", distilled.told(req.version)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListClusterVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -565,6 +581,7 @@ pub fn list_node_types(req: ListNodeTypesRequest) -> ListNodeTypesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListNodeTypes", method: "RedisV1/ListNodeTypes", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("include_disabled_types", distilled.to_value(req.include_disabled_types)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListNodeTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -635,6 +652,7 @@ pub fn migrate_cluster(req: MigrateClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.MigrateCluster", method: "RedisV1/MigrateCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -661,6 +679,7 @@ pub fn renew_cluster_certificate(req: RenewClusterCertificateRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RenewClusterCertificate", method: "RedisV1/RenewClusterCertificate", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -691,6 +710,7 @@ pub fn set_acl_rules(req: SetAclRulesRequest) -> SetAclRulesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetAclRules", method: "RedisV1/SetAclRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetAclRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -722,6 +742,7 @@ pub fn set_cluster_settings(req: SetClusterSettingsRequest) -> ClusterSettingsRe
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetClusterSettings", method: "RedisV1/SetClusterSettings", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ClusterSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -752,6 +773,7 @@ pub fn set_endpoints(req: SetEndpointsRequest) -> SetEndpointsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetEndpoints", method: "RedisV1/SetEndpoints", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -784,6 +806,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateCluster", method: "RedisV1/UpdateCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("cluster_id", distilled.to_value(req.cluster_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -815,6 +838,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> Endpoint
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateEndpoint", method: "RedisV1/UpdateEndpoint", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

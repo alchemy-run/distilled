@@ -23,6 +23,7 @@ pub fn create_project_issue_todo(req: CreateProjectIssueTodoRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/todo")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueTodo", method: "GitLabToDos/CreateProjectIssueTodo", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTodo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_project_merge_request_todo(req: CreateProjectMergeRequestTodoReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/todo")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestTodo", method: "GitLabToDos/CreateProjectMergeRequestTodo", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTodo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn create_todos_mark_as_done(req: CreateTodosMarkAsDoneRequest) -> APIEntiti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/todos/{id}/mark_as_done"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateTodosMarkAsDone", method: "GitLabToDos/CreateTodosMarkAsDone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTodo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn create_todos_mark_as_done2(req: CreateTodosMarkAsDone2Request) -> ()
     let target: str = "/api/v4/todos/mark_as_done"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateTodosMarkAsDone2", method: "GitLabToDos/CreateTodosMarkAsDone2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/todos/mark_as_done"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -121,6 +125,7 @@ priv fn get_todos_linked(req: GetTodosRequest) -> (Vec<APIEntitiesTodo>, Option<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTodos", method: "GitLabToDos/GetTodos", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/todos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("action", distilled.told(req.action)), ("author_id", distilled.told(req.author_id)), ("project_id", distilled.told(req.project_id)), ("group_id", distilled.told(req.group_id)), ("state", distilled.told(req.state)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_todos_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

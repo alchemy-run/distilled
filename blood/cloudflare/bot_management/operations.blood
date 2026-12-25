@@ -37,6 +37,7 @@ pub fn create_feedback(req: CreateFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateFeedback", method: "BotManagement/CreateFeedback", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/bot_management/feedback")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn get_bot_management(req: GetBotManagementRequest) -> Option<GetBotManageme
     target.push("/bot_management")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBotManagement", method: "BotManagement/GetBotManagement", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/bot_management")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bot_management_match(f) }, { res, mode => distilled.json_body<Option<GetBotManagementResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +81,7 @@ pub fn list_feedback(req: ListFeedbackRequest) -> Option<Vec<FeedbackReport>>
     target.push("/bot_management/feedback")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListFeedback", method: "BotManagement/ListFeedback", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/bot_management/feedback")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<FeedbackReport>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -143,6 +146,7 @@ pub fn update_bot_management(req: UpdateBotManagementRequest) -> Option<UpdateBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateBotManagement", method: "BotManagement/UpdateBotManagement", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/bot_management")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bot_management_match(f) }, { res, mode => distilled.json_body<Option<UpdateBotManagementResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

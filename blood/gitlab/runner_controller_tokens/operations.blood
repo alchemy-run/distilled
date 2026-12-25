@@ -25,6 +25,7 @@ pub fn create_runner_controller_token(req: CreateRunnerControllerTokenRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{runner_controller_id}/tokens"))]
     distilled.set_fact(mut facts, "gitlab.runner_controller_id", .Int(req.runner_controller_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateRunnerControllerToken", method: "GitLabRunnerControllerTokens/CreateRunnerControllerToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("runner_controller_id", distilled.to_value(req.runner_controller_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerControllerTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_runner_controller_token_rotate(req: CreateRunnerControllerTokenRot
     distilled.set_fact(mut facts, "gitlab.runner_controller_id", .Int(req.runner_controller_id))
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateRunnerControllerTokenRotate", method: "GitLabRunnerControllerTokens/CreateRunnerControllerTokenRotate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("runner_controller_id", distilled.to_value(req.runner_controller_id)), ("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerControllerTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn delete_runner_controller_token(req: DeleteRunnerControllerTokenRequest) -
     distilled.set_fact(mut facts, "gitlab.runner_controller_id", .Int(req.runner_controller_id))
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteRunnerControllerToken", method: "GitLabRunnerControllerTokens/DeleteRunnerControllerToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("runner_controller_id", distilled.to_value(req.runner_controller_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_runner_controller_token(req: GetRunnerControllerTokenRequest) -> APIE
     distilled.set_fact(mut facts, "gitlab.runner_controller_id", .Int(req.runner_controller_id))
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetRunnerControllerToken", method: "GitLabRunnerControllerTokens/GetRunnerControllerToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("runner_controller_id", distilled.to_value(req.runner_controller_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerControllerToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -115,6 +119,7 @@ priv fn get_runner_controller_tokens_linked(req: GetRunnerControllerTokensReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{runner_controller_id}/tokens"))]
     distilled.set_fact(mut facts, "gitlab.runner_controller_id", .Int(req.runner_controller_id))
     let op = described(distilled.Operation { name: "Gitlab.GetRunnerControllerTokens", method: "GitLabRunnerControllerTokens/GetRunnerControllerTokens", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("runner_controller_id", distilled.to_value(req.runner_controller_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_runner_controller_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

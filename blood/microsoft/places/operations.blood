@@ -49,6 +49,7 @@ pub fn as_building(req: AsBuildingRequest) -> AsBuildingResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsBuilding", method: "Places/AsBuilding", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.building"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsBuildingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -131,6 +132,7 @@ pub fn as_desk(req: AsDeskRequest) -> AsDeskResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsDesk", method: "Places/AsDesk", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.desk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsDeskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -213,6 +215,7 @@ pub fn as_floor(req: AsFloorRequest) -> AsFloorResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsFloor", method: "Places/AsFloor", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.floor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsFloorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -295,6 +298,7 @@ pub fn as_room(req: AsRoomRequest) -> AsRoomResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsRoom", method: "Places/AsRoom", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.room"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -377,6 +381,7 @@ pub fn as_section(req: AsSectionRequest) -> AsSectionResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsSection", method: "Places/AsSection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.section"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsSectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -459,6 +464,7 @@ pub fn as_workspace(req: AsWorkspaceRequest) -> AsWorkspaceResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsWorkspace", method: "Places/AsWorkspace", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.workspace"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -518,6 +524,7 @@ pub fn create_as_building_check_ins(req: CreateAsBuildingCheckInsRequest) -> Che
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsBuildingCheckIns", method: "Places/CreateAsBuildingCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -543,6 +550,7 @@ pub fn create_as_desk_check_ins(req: CreateAsDeskCheckInsRequest) -> CheckInClai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsDeskCheckIns", method: "Places/CreateAsDeskCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -568,6 +576,7 @@ pub fn create_as_floor_check_ins(req: CreateAsFloorCheckInsRequest) -> CheckInCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsFloorCheckIns", method: "Places/CreateAsFloorCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -593,6 +602,7 @@ pub fn create_as_room_check_ins(req: CreateAsRoomCheckInsRequest) -> CheckInClai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsRoomCheckIns", method: "Places/CreateAsRoomCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -618,6 +628,7 @@ pub fn create_as_room_list_check_ins(req: CreateAsRoomListCheckInsRequest) -> Ch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsRoomListCheckIns", method: "Places/CreateAsRoomListCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -643,6 +654,7 @@ pub fn create_as_section_check_ins(req: CreateAsSectionCheckInsRequest) -> Check
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsSectionCheckIns", method: "Places/CreateAsSectionCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -668,6 +680,7 @@ pub fn create_as_workspace_check_ins(req: CreateAsWorkspaceCheckInsRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAsWorkspaceCheckIns", method: "Places/CreateAsWorkspaceCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -696,6 +709,7 @@ pub fn create_check_ins(req: CreateCheckInsRequest) -> CheckInClaim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateCheckIns", method: "Places/CreateCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -723,6 +737,7 @@ pub fn create_fixtures(req: CreateFixturesRequest) -> CreateFixturesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateFixtures", method: "Places/CreateFixtures", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}/fixtures")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateFixturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -747,6 +762,7 @@ pub fn create_footprints(req: CreateFootprintsRequest) -> CreateFootprintsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateFootprints", method: "Places/CreateFootprints", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/footprints")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateFootprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -772,6 +788,7 @@ pub fn create_levels(req: CreateLevelsRequest) -> CreateLevelsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLevels", method: "Places/CreateLevels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLevelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -804,6 +821,7 @@ pub fn create_place(req: CreatePlaceRequest) -> CreatePlaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePlace", method: "Places/CreatePlace", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePlaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -848,6 +866,7 @@ pub fn create_rooms(req: CreateRoomsRequest) -> CreateRoomsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRooms", method: "Places/CreateRooms", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.roomList/rooms")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRoomsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -875,6 +894,7 @@ pub fn create_rooms_check_ins(req: CreateRoomsCheckInsRequest) -> CheckInClaim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRoomsCheckIns", method: "Places/CreateRoomsCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -902,6 +922,7 @@ pub fn create_sections(req: CreateSectionsRequest) -> CreateSectionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSections", method: "Places/CreateSections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}/sections")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -929,6 +950,7 @@ pub fn create_units(req: CreateUnitsRequest) -> CreateUnitsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateUnits", method: "Places/CreateUnits", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}/units")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -967,6 +989,7 @@ pub fn create_workspaces(req: CreateWorkspacesRequest) -> CreateWorkspacesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateWorkspaces", method: "Places/CreateWorkspaces", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.roomList/workspaces")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -994,6 +1017,7 @@ pub fn create_workspaces_check_ins(req: CreateWorkspacesCheckInsRequest) -> Chec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateWorkspacesCheckIns", method: "Places/CreateWorkspacesCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1015,6 +1039,7 @@ pub fn delete_as_building_check_ins(req: DeleteAsBuildingCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsBuildingCheckIns", method: "Places/DeleteAsBuildingCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1036,6 +1061,7 @@ pub fn delete_as_desk_check_ins(req: DeleteAsDeskCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsDeskCheckIns", method: "Places/DeleteAsDeskCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1057,6 +1083,7 @@ pub fn delete_as_floor_check_ins(req: DeleteAsFloorCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsFloorCheckIns", method: "Places/DeleteAsFloorCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1078,6 +1105,7 @@ pub fn delete_as_room_check_ins(req: DeleteAsRoomCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsRoomCheckIns", method: "Places/DeleteAsRoomCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1099,6 +1127,7 @@ pub fn delete_as_room_list_check_ins(req: DeleteAsRoomListCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsRoomListCheckIns", method: "Places/DeleteAsRoomListCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1120,6 +1149,7 @@ pub fn delete_as_section_check_ins(req: DeleteAsSectionCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsSectionCheckIns", method: "Places/DeleteAsSectionCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1141,6 +1171,7 @@ pub fn delete_as_workspace_check_ins(req: DeleteAsWorkspaceCheckInsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAsWorkspaceCheckIns", method: "Places/DeleteAsWorkspaceCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1162,6 +1193,7 @@ pub fn delete_check_ins(req: DeleteCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteCheckIns", method: "Places/DeleteCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1185,6 +1217,7 @@ pub fn delete_fixtures(req: DeleteFixturesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFixtures", method: "Places/DeleteFixtures", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/fixtures/{fixtureMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.fixture_map_id", .Str(req.fixture_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("fixtureMapId", distilled.to_value(req.fixture_map_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1206,6 +1239,7 @@ pub fn delete_footprints(req: DeleteFootprintsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFootprints", method: "Places/DeleteFootprints", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/footprints/{footprintMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.footprint_map_id", .Str(req.footprint_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("footprintMapId", distilled.to_value(req.footprint_map_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1227,6 +1261,7 @@ pub fn delete_levels(req: DeleteLevelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLevels", method: "Places/DeleteLevels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1247,6 +1282,7 @@ pub fn delete_map(req: DeleteMapRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMap", method: "Places/DeleteMap", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1267,6 +1303,7 @@ pub fn delete_place(req: DeletePlaceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlace", method: "Places/DeletePlace", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1288,6 +1325,7 @@ pub fn delete_rooms(req: DeleteRoomsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRooms", method: "Places/DeleteRooms", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1311,6 +1349,7 @@ pub fn delete_rooms_check_ins(req: DeleteRoomsCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRoomsCheckIns", method: "Places/DeleteRoomsCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1334,6 +1373,7 @@ pub fn delete_sections(req: DeleteSectionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSections", method: "Places/DeleteSections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/sections/{sectionMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.section_map_id", .Str(req.section_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("sectionMapId", distilled.to_value(req.section_map_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1357,6 +1397,7 @@ pub fn delete_units(req: DeleteUnitsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUnits", method: "Places/DeleteUnits", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/units/{unitMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.unit_map_id", .Str(req.unit_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("unitMapId", distilled.to_value(req.unit_map_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1378,6 +1419,7 @@ pub fn delete_workspaces(req: DeleteWorkspacesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteWorkspaces", method: "Places/DeleteWorkspaces", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1401,6 +1443,7 @@ pub fn delete_workspaces_check_ins(req: DeleteWorkspacesCheckInsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteWorkspacesCheckIns", method: "Places/DeleteWorkspacesCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1448,6 +1491,7 @@ pub fn descendants(req: DescendantsRequest) -> DescendantsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Descendants", method: "Places/Descendants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/descendants()")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DescendantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1510,6 +1554,7 @@ pub fn get_as_building_check_ins(req: GetAsBuildingCheckInsRequest) -> CheckInCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsBuildingCheckIns", method: "Places/GetAsBuildingCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1532,6 +1577,7 @@ pub fn get_as_building_check_ins_count(req: GetAsBuildingCheckInsCountRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsBuildingCheckInsCount", method: "Places/GetAsBuildingCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1560,6 +1606,7 @@ pub fn get_as_desk_check_ins(req: GetAsDeskCheckInsRequest) -> CheckInClaim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsDeskCheckIns", method: "Places/GetAsDeskCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1582,6 +1629,7 @@ pub fn get_as_desk_check_ins_count(req: GetAsDeskCheckInsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsDeskCheckInsCount", method: "Places/GetAsDeskCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1610,6 +1658,7 @@ pub fn get_as_floor_check_ins(req: GetAsFloorCheckInsRequest) -> CheckInClaim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsFloorCheckIns", method: "Places/GetAsFloorCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1632,6 +1681,7 @@ pub fn get_as_floor_check_ins_count(req: GetAsFloorCheckInsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsFloorCheckInsCount", method: "Places/GetAsFloorCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1660,6 +1710,7 @@ pub fn get_as_room_check_ins(req: GetAsRoomCheckInsRequest) -> CheckInClaim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsRoomCheckIns", method: "Places/GetAsRoomCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1682,6 +1733,7 @@ pub fn get_as_room_check_ins_count(req: GetAsRoomCheckInsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsRoomCheckInsCount", method: "Places/GetAsRoomCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1710,6 +1762,7 @@ pub fn get_as_room_list_check_ins(req: GetAsRoomListCheckInsRequest) -> CheckInC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsRoomListCheckIns", method: "Places/GetAsRoomListCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1732,6 +1785,7 @@ pub fn get_as_room_list_check_ins_count(req: GetAsRoomListCheckInsCountRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsRoomListCheckInsCount", method: "Places/GetAsRoomListCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1760,6 +1814,7 @@ pub fn get_as_section_check_ins(req: GetAsSectionCheckInsRequest) -> CheckInClai
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsSectionCheckIns", method: "Places/GetAsSectionCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1782,6 +1837,7 @@ pub fn get_as_section_check_ins_count(req: GetAsSectionCheckInsCountRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsSectionCheckInsCount", method: "Places/GetAsSectionCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1810,6 +1866,7 @@ pub fn get_as_workspace_check_ins(req: GetAsWorkspaceCheckInsRequest) -> CheckIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsWorkspaceCheckIns", method: "Places/GetAsWorkspaceCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1832,6 +1889,7 @@ pub fn get_as_workspace_check_ins_count(req: GetAsWorkspaceCheckInsCountRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAsWorkspaceCheckInsCount", method: "Places/GetAsWorkspaceCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1861,6 +1919,7 @@ pub fn get_check_ins(req: GetCheckInsRequest) -> CheckInClaim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCheckIns", method: "Places/GetCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1883,6 +1942,7 @@ pub fn get_check_ins_count(req: GetCheckInsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCheckInsCount", method: "Places/GetCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1903,6 +1963,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Places/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1923,6 +1984,7 @@ pub fn get_count_as_building(req: GetCountAsBuildingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsBuilding", method: "Places/GetCountAsBuilding", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.building/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1943,6 +2005,7 @@ pub fn get_count_as_desk(req: GetCountAsDeskRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsDesk", method: "Places/GetCountAsDesk", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.desk/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1963,6 +2026,7 @@ pub fn get_count_as_floor(req: GetCountAsFloorRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsFloor", method: "Places/GetCountAsFloor", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.floor/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1983,6 +2047,7 @@ pub fn get_count_as_room(req: GetCountAsRoomRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsRoom", method: "Places/GetCountAsRoom", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.room/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2003,6 +2068,7 @@ pub fn get_count_as_room_list(req: GetCountAsRoomListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsRoomList", method: "Places/GetCountAsRoomList", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.roomList/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2023,6 +2089,7 @@ pub fn get_count_as_section(req: GetCountAsSectionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsSection", method: "Places/GetCountAsSection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.section/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2043,6 +2110,7 @@ pub fn get_count_as_workspace(req: GetCountAsWorkspaceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsWorkspace", method: "Places/GetCountAsWorkspace", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.workspace/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2073,6 +2141,7 @@ pub fn get_fixtures(req: GetFixturesRequest) -> GetFixturesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFixtures", method: "Places/GetFixtures", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/fixtures/{fixtureMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.fixture_map_id", .Str(req.fixture_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("fixtureMapId", distilled.to_value(req.fixture_map_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFixturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2097,6 +2166,7 @@ pub fn get_fixtures_count(req: GetFixturesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFixturesCount", method: "Places/GetFixturesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/fixtures/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2125,6 +2195,7 @@ pub fn get_footprints(req: GetFootprintsRequest) -> GetFootprintsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFootprints", method: "Places/GetFootprints", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/footprints/{footprintMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.footprint_map_id", .Str(req.footprint_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("footprintMapId", distilled.to_value(req.footprint_map_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFootprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2147,6 +2218,7 @@ pub fn get_footprints_count(req: GetFootprintsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFootprintsCount", method: "Places/GetFootprintsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/footprints/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2175,6 +2247,7 @@ pub fn get_levels(req: GetLevelsRequest) -> GetLevelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLevels", method: "Places/GetLevels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLevelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2197,6 +2270,7 @@ pub fn get_levels_count(req: GetLevelsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLevelsCount", method: "Places/GetLevelsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2223,6 +2297,7 @@ pub fn get_map(req: GetMapRequest) -> GetMapResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMap", method: "Places/GetMap", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2252,6 +2327,7 @@ pub fn get_place_as_building(req: GetPlaceAsBuildingRequest) -> GetPlaceAsBuildi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsBuilding", method: "Places/GetPlaceAsBuilding", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsBuildingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2281,6 +2357,7 @@ pub fn get_place_as_desk(req: GetPlaceAsDeskRequest) -> GetPlaceAsDeskResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsDesk", method: "Places/GetPlaceAsDesk", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsDeskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2310,6 +2387,7 @@ pub fn get_place_as_floor(req: GetPlaceAsFloorRequest) -> GetPlaceAsFloorRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsFloor", method: "Places/GetPlaceAsFloor", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsFloorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2339,6 +2417,7 @@ pub fn get_place_as_room(req: GetPlaceAsRoomRequest) -> GetPlaceAsRoomResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsRoom", method: "Places/GetPlaceAsRoom", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2366,6 +2445,7 @@ pub fn get_place_as_room_list(req: GetPlaceAsRoomListRequest) -> GetPlaceAsRoomL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsRoomList", method: "Places/GetPlaceAsRoomList", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsRoomListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2395,6 +2475,7 @@ pub fn get_place_as_section(req: GetPlaceAsSectionRequest) -> GetPlaceAsSectionR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsSection", method: "Places/GetPlaceAsSection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsSectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2424,6 +2505,7 @@ pub fn get_place_as_workspace(req: GetPlaceAsWorkspaceRequest) -> GetPlaceAsWork
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlaceAsWorkspace", method: "Places/GetPlaceAsWorkspace", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlaceAsWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2451,6 +2533,7 @@ pub fn get_rooms(req: GetRoomsRequest) -> GetRoomsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRooms", method: "Places/GetRooms", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRoomsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2481,6 +2564,7 @@ pub fn get_rooms_check_ins(req: GetRoomsCheckInsRequest) -> CheckInClaim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRoomsCheckIns", method: "Places/GetRoomsCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2505,6 +2589,7 @@ pub fn get_rooms_check_ins_count(req: GetRoomsCheckInsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRoomsCheckInsCount", method: "Places/GetRoomsCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2527,6 +2612,7 @@ pub fn get_rooms_count(req: GetRoomsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRoomsCount", method: "Places/GetRoomsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2557,6 +2643,7 @@ pub fn get_sections(req: GetSectionsRequest) -> GetSectionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSections", method: "Places/GetSections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/sections/{sectionMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.section_map_id", .Str(req.section_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("sectionMapId", distilled.to_value(req.section_map_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2581,6 +2668,7 @@ pub fn get_sections_count(req: GetSectionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSectionsCount", method: "Places/GetSectionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/sections/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2611,6 +2699,7 @@ pub fn get_units(req: GetUnitsRequest) -> GetUnitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUnits", method: "Places/GetUnits", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/units/{unitMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.unit_map_id", .Str(req.unit_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("unitMapId", distilled.to_value(req.unit_map_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2635,6 +2724,7 @@ pub fn get_units_count(req: GetUnitsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUnitsCount", method: "Places/GetUnitsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/units/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2662,6 +2752,7 @@ pub fn get_workspaces(req: GetWorkspacesRequest) -> GetWorkspacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetWorkspaces", method: "Places/GetWorkspaces", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2692,6 +2783,7 @@ pub fn get_workspaces_check_ins(req: GetWorkspacesCheckInsRequest) -> CheckInCla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetWorkspacesCheckIns", method: "Places/GetWorkspacesCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2716,6 +2808,7 @@ pub fn get_workspaces_check_ins_count(req: GetWorkspacesCheckInsCountRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetWorkspacesCheckInsCount", method: "Places/GetWorkspacesCheckInsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}/checkIns/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2738,6 +2831,7 @@ pub fn get_workspaces_count(req: GetWorkspacesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetWorkspacesCount", method: "Places/GetWorkspacesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/$$count")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2786,6 +2880,7 @@ pub fn list_as_building_check_ins(req: ListAsBuildingCheckInsRequest) -> ListAsB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsBuildingCheckIns", method: "Places/ListAsBuildingCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsBuildingCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2868,6 +2963,7 @@ pub fn list_as_desk_check_ins(req: ListAsDeskCheckInsRequest) -> ListAsDeskCheck
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsDeskCheckIns", method: "Places/ListAsDeskCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsDeskCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2950,6 +3046,7 @@ pub fn list_as_floor_check_ins(req: ListAsFloorCheckInsRequest) -> ListAsFloorCh
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsFloorCheckIns", method: "Places/ListAsFloorCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsFloorCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3030,6 +3127,7 @@ pub fn list_as_room(req: ListAsRoomRequest) -> ListAsRoomResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsRoom", method: "Places/ListAsRoom", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/graph.roomList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3112,6 +3210,7 @@ pub fn list_as_room_check_ins(req: ListAsRoomCheckInsRequest) -> ListAsRoomCheck
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsRoomCheckIns", method: "Places/ListAsRoomCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsRoomCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3194,6 +3293,7 @@ pub fn list_as_room_list_check_ins(req: ListAsRoomListCheckInsRequest) -> ListAs
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsRoomListCheckIns", method: "Places/ListAsRoomListCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsRoomListCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3276,6 +3376,7 @@ pub fn list_as_section_check_ins(req: ListAsSectionCheckInsRequest) -> ListAsSec
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsSectionCheckIns", method: "Places/ListAsSectionCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsSectionCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3358,6 +3459,7 @@ pub fn list_as_workspace_check_ins(req: ListAsWorkspaceCheckInsRequest) -> ListA
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAsWorkspaceCheckIns", method: "Places/ListAsWorkspaceCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAsWorkspaceCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3441,6 +3543,7 @@ pub fn list_check_ins(req: ListCheckInsRequest) -> ListCheckInsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListCheckIns", method: "Places/ListCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3524,6 +3627,7 @@ pub fn list_fixtures(req: ListFixturesRequest) -> ListFixturesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListFixtures", method: "Places/ListFixtures", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/fixtures")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListFixturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3605,6 +3709,7 @@ pub fn list_footprints(req: ListFootprintsRequest) -> ListFootprintsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListFootprints", method: "Places/ListFootprints", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/footprints")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListFootprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3686,6 +3791,7 @@ pub fn list_levels(req: ListLevelsRequest) -> ListLevelsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLevels", method: "Places/ListLevels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLevelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3767,6 +3873,7 @@ pub fn list_rooms(req: ListRoomsRequest) -> ListRoomsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRooms", method: "Places/ListRooms", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRoomsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3851,6 +3958,7 @@ pub fn list_rooms_check_ins(req: ListRoomsCheckInsRequest) -> ListRoomsCheckInsR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRoomsCheckIns", method: "Places/ListRoomsCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRoomsCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3934,6 +4042,7 @@ pub fn list_sections(req: ListSectionsRequest) -> ListSectionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSections", method: "Places/ListSections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/sections")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4017,6 +4126,7 @@ pub fn list_units(req: ListUnitsRequest) -> ListUnitsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListUnits", method: "Places/ListUnits", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/levels/{levelMapId}/units")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4098,6 +4208,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListWorkspaces", method: "Places/ListWorkspaces", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4182,6 +4293,7 @@ pub fn list_workspaces_check_ins(req: ListWorkspacesCheckInsRequest) -> ListWork
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListWorkspacesCheckIns", method: "Places/ListWorkspacesCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}/checkIns")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListWorkspacesCheckInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4242,6 +4354,7 @@ pub fn update_as_building_check_ins(req: UpdateAsBuildingCheckInsRequest) -> Che
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsBuildingCheckIns", method: "Places/UpdateAsBuildingCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4268,6 +4381,7 @@ pub fn update_as_desk_check_ins(req: UpdateAsDeskCheckInsRequest) -> CheckInClai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsDeskCheckIns", method: "Places/UpdateAsDeskCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.desk/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4294,6 +4408,7 @@ pub fn update_as_floor_check_ins(req: UpdateAsFloorCheckInsRequest) -> CheckInCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsFloorCheckIns", method: "Places/UpdateAsFloorCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.floor/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4320,6 +4435,7 @@ pub fn update_as_room_check_ins(req: UpdateAsRoomCheckInsRequest) -> CheckInClai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsRoomCheckIns", method: "Places/UpdateAsRoomCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.room/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4346,6 +4462,7 @@ pub fn update_as_room_list_check_ins(req: UpdateAsRoomListCheckInsRequest) -> Ch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsRoomListCheckIns", method: "Places/UpdateAsRoomListCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4372,6 +4489,7 @@ pub fn update_as_section_check_ins(req: UpdateAsSectionCheckInsRequest) -> Check
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsSectionCheckIns", method: "Places/UpdateAsSectionCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.section/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4398,6 +4516,7 @@ pub fn update_as_workspace_check_ins(req: UpdateAsWorkspaceCheckInsRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAsWorkspaceCheckIns", method: "Places/UpdateAsWorkspaceCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.workspace/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4424,6 +4543,7 @@ pub fn update_check_ins(req: UpdateCheckInsRequest) -> CheckInClaim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateCheckIns", method: "Places/UpdateCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4453,6 +4573,7 @@ pub fn update_fixtures(req: UpdateFixturesRequest) -> UpdateFixturesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFixtures", method: "Places/UpdateFixtures", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}/fixtures/{fixtureMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.fixture_map_id", .Str(req.fixture_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("fixtureMapId", distilled.to_value(req.fixture_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFixturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4478,6 +4599,7 @@ pub fn update_footprints(req: UpdateFootprintsRequest) -> UpdateFootprintsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFootprints", method: "Places/UpdateFootprints", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.building/map/footprints/{footprintMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.footprint_map_id", .Str(req.footprint_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("footprintMapId", distilled.to_value(req.footprint_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFootprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4504,6 +4626,7 @@ pub fn update_levels(req: UpdateLevelsRequest) -> UpdateLevelsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLevels", method: "Places/UpdateLevels", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLevelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4529,6 +4652,7 @@ pub fn update_map(req: UpdateMapRequest) -> UpdateMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMap", method: "Places/UpdateMap", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4562,6 +4686,7 @@ pub fn update_place(req: UpdatePlaceRequest) -> UpdatePlaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlace", method: "Places/UpdatePlace", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}")), ("microsoft_graph.place_id", .Str(req.place_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4607,6 +4732,7 @@ pub fn update_rooms(req: UpdateRoomsRequest) -> UpdateRoomsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRooms", method: "Places/UpdateRooms", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.roomList/rooms/{roomId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRoomsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4635,6 +4761,7 @@ pub fn update_rooms_check_ins(req: UpdateRoomsCheckInsRequest) -> CheckInClaim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRoomsCheckIns", method: "Places/UpdateRoomsCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/rooms/{roomId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.room_id", .Str(req.room_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("roomId", distilled.to_value(req.room_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4663,6 +4790,7 @@ pub fn update_sections(req: UpdateSectionsRequest) -> UpdateSectionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSections", method: "Places/UpdateSections", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}/sections/{sectionMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.section_map_id", .Str(req.section_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("sectionMapId", distilled.to_value(req.section_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4692,6 +4820,7 @@ pub fn update_units(req: UpdateUnitsRequest) -> UpdateUnitsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUnits", method: "Places/UpdateUnits", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.building/map/levels/{levelMapId}/units/{unitMapId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.level_map_id", .Str(req.level_map_id.clone())), ("microsoft_graph.unit_map_id", .Str(req.unit_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("levelMapId", distilled.to_value(req.level_map_id)), ("unitMapId", distilled.to_value(req.unit_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4731,6 +4860,7 @@ pub fn update_workspaces(req: UpdateWorkspacesRequest) -> UpdateWorkspacesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateWorkspaces", method: "Places/UpdateWorkspaces", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{place_id}/graph.roomList/workspaces/{workspaceId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("place_id", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4759,6 +4889,7 @@ pub fn update_workspaces_check_ins(req: UpdateWorkspacesCheckInsRequest) -> Chec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateWorkspacesCheckIns", method: "Places/UpdateWorkspacesCheckIns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/places/{placeId}/graph.roomList/workspaces/{workspaceId}/checkIns/{checkInClaimCalendarEventId}")), ("microsoft_graph.place_id", .Str(req.place_id.clone())), ("microsoft_graph.workspace_id", .Str(req.workspace_id.clone())), ("microsoft_graph.check_in_claim_calendar_event_id", .Str(req.check_in_claim_calendar_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("placeId", distilled.to_value(req.place_id)), ("workspaceId", distilled.to_value(req.workspace_id)), ("checkInClaimCalendarEventId", distilled.to_value(req.check_in_claim_calendar_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckInClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

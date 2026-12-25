@@ -26,6 +26,7 @@ pub fn create_backup_retention_policy(req: CreateBackupRetentionPolicyRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBackupRetentionPolicy", method: "BackupRetentionPolicyService/CreateBackupRetentionPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mongodb/v1/clusters/{clusterId}/retention_policies")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBackupRetentionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_backup_retention_policy(req: DeleteBackupRetentionPolicyRequest) -
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBackupRetentionPolicy", method: "BackupRetentionPolicyService/DeleteBackupRetentionPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mongodb/v1/clusters/{clusterId}/retention_policies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone())), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBackupRetentionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_backup_retention_policy(req: GetBackupRetentionPolicyRequest) -> GetB
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBackupRetentionPolicy", method: "BackupRetentionPolicyService/GetBackupRetentionPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mongodb/v1/clusters/{clusterId}/retention_policies/{policyId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBackupRetentionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn list_backup_retention_policies(req: ListBackupRetentionPoliciesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBackupRetentionPolicies", method: "BackupRetentionPolicyService/ListBackupRetentionPolicies", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mongodb/v1/clusters/{clusterId}/retention_policies")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBackupRetentionPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn list_by_folder(req: ListByFolderRequest) -> ListByFolderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListByFolder", method: "BackupRetentionPolicyService/ListByFolder", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mongodb/v1/folders/{folderId}/retention_policies")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListByFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

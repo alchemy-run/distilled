@@ -40,6 +40,7 @@ pub fn create_tenant(req: CreateTenantRequest) -> CreateTenantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateTenant", method: "TenantService/CreateTenant", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/CreateTenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tenant_match(f) }, { res, mode => distilled.json_body<CreateTenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn create_trust_relationship(req: CreateTrustRelationshipRequest) -> CreateT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateTrustRelationship", method: "TenantService/CreateTrustRelationship", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/CreateTrustRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trust_relationship_match(f) }, { res, mode => distilled.json_body<CreateTrustRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn delete_tenant_group(req: DeleteTenantGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteTenantGroup", method: "TenantService/DeleteTenantGroup", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/DeleteTenantGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tenant_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn delete_trust_relationship(req: DeleteTrustRelationshipRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteTrustRelationship", method: "TenantService/DeleteTrustRelationship", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/DeleteTrustRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_relationship_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn describe_policies(req: DescribePoliciesRequest) -> DescribePoliciesRespon
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribePolicies", method: "TenantService/DescribePolicies", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/DescribePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_policies_match(f) }, { res, mode => distilled.json_body<DescribePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +248,7 @@ pub fn describe_tenant_group(req: DescribeTenantGroupRequest) -> DescribeTenantG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribeTenantGroup", method: "TenantService/DescribeTenantGroup", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/DescribeTenantGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tenant_group_match(f) }, { res, mode => distilled.json_body<DescribeTenantGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +290,7 @@ pub fn describe_trust_relationship(req: DescribeTrustRelationshipRequest) -> Des
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribeTrustRelationship", method: "TenantService/DescribeTrustRelationship", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/DescribeTrustRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trust_relationship_match(f) }, { res, mode => distilled.json_body<DescribeTrustRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +340,7 @@ pub fn ensure_tenant_for_external_account(req: EnsureTenantForExternalAccountReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureTenantForExternalAccount", method: "TenantService/EnsureTenantForExternalAccount", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/EnsureTenantForExternalAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_tenant_for_external_account_match(f) }, { res, mode => distilled.json_body<EnsureTenantForExternalAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +384,7 @@ pub fn ensure_tenant_group(req: EnsureTenantGroupRequest) -> EnsureTenantGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureTenantGroup", method: "TenantService/EnsureTenantGroup", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/EnsureTenantGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_tenant_group_match(f) }, { res, mode => distilled.json_body<EnsureTenantGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +427,7 @@ pub fn exchange_tenant_token_for_client_cert(req: ExchangeTenantTokenForClientCe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExchangeTenantTokenForClientCert", method: "TenantService/ExchangeTenantTokenForClientCert", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/ExchangeTenantTokenForClientCert"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => exchange_tenant_token_for_client_cert_match(f) }, { res, mode => distilled.json_body<ExchangeTenantTokenForClientCertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +475,7 @@ pub fn issue_tenant_client_certificate(req: IssueTenantClientCertificateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.IssueTenantClientCertificate", method: "TenantService/IssueTenantClientCertificate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/IssueTenantClientCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privateKeyPem"], []) }
     match move distilled.execute(op, to, call, { f => issue_tenant_client_certificate_match(f) }, { res, mode => distilled.json_body<IssueTenantClientCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +522,7 @@ pub fn issue_tenant_token(req: IssueTenantTokenRequest) -> IssueTenantTokenRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.IssueTenantToken", method: "TenantService/IssueTenantToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/IssueTenantToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["bearerToken"], []) }
     match move distilled.execute(op, to, call, { f => issue_tenant_token_match(f) }, { res, mode => distilled.json_body<IssueTenantTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +558,7 @@ pub fn list_tenant_groups(req: ListTenantGroupsRequest) -> ListTenantGroupsRespo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTenantGroups", method: "TenantService/ListTenantGroups", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/ListTenantGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tenant_groups_match(f) }, { res, mode => distilled.json_body<ListTenantGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +602,7 @@ pub fn list_tenants(req: ListTenantsRequest) -> ListTenantsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTenants", method: "TenantService/ListTenants", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/ListTenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tenants_match(f) }, { res, mode => distilled.json_body<ListTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +672,7 @@ pub fn list_trust_relationships(req: ListTrustRelationshipsRequest) -> ListTrust
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTrustRelationships", method: "TenantService/ListTrustRelationships", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/ListTrustRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trust_relationships_match(f) }, { res, mode => distilled.json_body<ListTrustRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +719,7 @@ pub fn remove_tenant(req: RemoveTenantRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RemoveTenant", method: "TenantService/RemoveTenant", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/RemoveTenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +761,7 @@ pub fn resume_tenant(req: ResumeTenantRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ResumeTenant", method: "TenantService/ResumeTenant", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/ResumeTenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +805,7 @@ pub fn suspend_tenant(req: SuspendTenantRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.SuspendTenant", method: "TenantService/SuspendTenant", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/SuspendTenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +850,7 @@ pub fn update_policies(req: UpdatePoliciesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdatePolicies", method: "TenantService/UpdatePolicies", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/UpdatePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +895,7 @@ pub fn update_tenant(req: UpdateTenantRequest) -> UpdateTenantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateTenant", method: "TenantService/UpdateTenant", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/UpdateTenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tenant_match(f) }, { res, mode => distilled.json_body<UpdateTenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +941,7 @@ pub fn update_trust_relationship(req: UpdateTrustRelationshipRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateTrustRelationship", method: "TenantService/UpdateTrustRelationship", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantService/UpdateTrustRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trust_relationship_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -26,6 +26,7 @@ pub fn alerts_destinations_delete_create(req: AlertsDestinationsDeleteCreateRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AlertsDestinationsDeleteCreate", method: "Alerts/AlertsDestinationsDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/delete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn alerts_destinations_reset_create(req: AlertsDestinationsResetCreateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AlertsDestinationsResetCreate", method: "Alerts/AlertsDestinationsResetCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/reset/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AlertResetDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn alerts_destroy(req: AlertsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AlertsDestroy", method: "Alerts/AlertsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => alerts_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn create_alert(req: CreateAlertRequest) -> Alert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlert", method: "Alerts/CreateAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alert_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +160,7 @@ pub fn create_alerts_destination(req: CreateAlertsDestinationRequest) -> AlertCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsDestination", method: "Alerts/CreateAlertsDestination", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AlertCreatedDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn create_alerts_destinations_customize(req: CreateAlertsDestinationsCustomi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsDestinationsCustomize", method: "Alerts/CreateAlertsDestinationsCustomize", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/customize/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AlertDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -211,6 +217,7 @@ pub fn create_alerts_destinations_pagerduty(req: CreateAlertsDestinationsPagerdu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsDestinationsPagerduty", method: "Alerts/CreateAlertsDestinationsPagerduty", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/pagerduty/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AlertCreatedDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -237,6 +244,7 @@ pub fn create_alerts_destinations_webhook(req: CreateAlertsDestinationsWebhookRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsDestinationsWebhook", method: "Alerts/CreateAlertsDestinationsWebhook", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/webhook/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AlertCreatedDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -274,6 +282,7 @@ pub fn create_alerts_simulate(req: CreateAlertsSimulateRequest) -> AlertSimulate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsSimulate", method: "Alerts/CreateAlertsSimulate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/simulate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alerts_simulate_match(f) }, { res, mode => distilled.json_body<AlertSimulateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +314,7 @@ pub fn create_alerts_take_ownership(req: CreateAlertsTakeOwnershipRequest) -> Al
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsTakeOwnership", method: "Alerts/CreateAlertsTakeOwnership", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/take_ownership/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn create_alerts_test_delivery(req: CreateAlertsTestDeliveryRequest) -> ()
     target.push("/test-delivery/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAlertsTestDelivery", method: "Alerts/CreateAlertsTestDelivery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/test-delivery/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -360,6 +371,7 @@ pub fn get_alert(req: GetAlertRequest) -> Alert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAlert", method: "Alerts/GetAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("checks_date_from", distilled.told(req.checks_date_from)), ("checks_date_to", distilled.told(req.checks_date_to)), ("checks_limit", distilled.told(req.checks_limit)), ("checks_offset", distilled.told(req.checks_offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alert_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +397,7 @@ pub fn get_alerts_pagerduty_availability(req: GetAlertsPagerdutyAvailabilityRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAlertsPagerdutyAvailability", method: "Alerts/GetAlertsPagerdutyAvailability", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/pagerduty_availability/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("calculation_interval", distilled.to_value(req.calculation_interval)), ("investigation_agent_enabled", distilled.told(req.investigation_agent_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AlertPagerDutyAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -428,6 +441,7 @@ pub fn list_alerts(req: ListAlertsRequest) -> PaginatedAlertList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAlerts", method: "Alerts/ListAlerts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("has_detector", distilled.told(req.has_detector)), ("insight_id", distilled.told(req.insight_id)), ("insight_tag", distilled.told(req.insight_tag)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alerts_match(f) }, { res, mode => distilled.json_body<PaginatedAlertList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +466,7 @@ pub fn list_alerts_destinations(req: ListAlertsDestinationsRequest) -> Vec<Alert
     target.push("/destinations/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAlertsDestinations", method: "Alerts/ListAlertsDestinations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/destinations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AlertDestinationListItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -498,6 +513,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> Alert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAlert", method: "Alerts/UpdateAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alert_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +565,7 @@ pub fn update_alerts_partial(req: UpdateAlertsPartialRequest) -> Alert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAlertsPartial", method: "Alerts/UpdateAlertsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alerts_partial_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -23,6 +23,7 @@ pub fn create_from_yaml(req: CreateFromYamlRequest) -> CreateFromYamlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFromYaml", method: "InstanceGroupService/CreateFromYaml", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups:yaml"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFromYamlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_instance_group(req: CreateInstanceGroupRequest) -> CreateInstanceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateInstanceGroup", method: "InstanceGroupService/CreateInstanceGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateInstanceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn delete_instance_group(req: DeleteInstanceGroupRequest) -> DeleteInstanceG
     distilled.push_label(mut target, "instanceGroupId", req.instance_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteInstanceGroup", method: "InstanceGroupService/DeleteInstanceGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn delete_instances(req: DeleteInstancesRequest) -> DeleteInstancesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteInstances", method: "InstanceGroupService/DeleteInstances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:deleteInstances")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn get_instance_group(req: GetInstanceGroupRequest) -> GetInstanceGroupRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetInstanceGroup", method: "InstanceGroupService/GetInstanceGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetInstanceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "InstanceGroupService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn list_instance_groups(req: ListInstanceGroupsRequest) -> ListInstanceGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListInstanceGroups", method: "InstanceGroupService/ListInstanceGroups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListInstanceGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -259,6 +266,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListInstances", method: "InstanceGroupService/ListInstances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}/instances")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -318,6 +326,7 @@ pub fn list_log_records(req: ListLogRecordsRequest) -> ListLogRecordsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLogRecords", method: "InstanceGroupService/ListLogRecords", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:logs")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLogRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -377,6 +386,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "InstanceGroupService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}/operations")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -428,6 +438,7 @@ pub fn pause_processes(req: PauseProcessesRequest) -> PauseProcessesResponse
     target.push(":pauseProcesses")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.PauseProcesses", method: "InstanceGroupService/PauseProcesses", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:pauseProcesses")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PauseProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -451,6 +462,7 @@ pub fn recreate_rolling(req: RecreateRollingRequest) -> RecreateRollingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RecreateRolling", method: "InstanceGroupService/RecreateRolling", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:rollingRecreate")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RecreateRollingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -474,6 +486,7 @@ pub fn restart_rolling(req: RestartRollingRequest) -> RestartRollingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RestartRolling", method: "InstanceGroupService/RestartRolling", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:rollingRestart")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RestartRollingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -491,6 +504,7 @@ pub fn resume_processes(req: ResumeProcessesRequest) -> ResumeProcessesResponse
     target.push(":resumeProcesses")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResumeProcesses", method: "InstanceGroupService/ResumeProcesses", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:resumeProcesses")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResumeProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -513,6 +527,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "InstanceGroupService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -529,6 +544,7 @@ pub fn start_instance_group(req: StartInstanceGroupRequest) -> StartInstanceGrou
     target.push(":start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartInstanceGroup", method: "InstanceGroupService/StartInstanceGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:start")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartInstanceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -545,6 +561,7 @@ pub fn stop_instance_group(req: StopInstanceGroupRequest) -> StopInstanceGroupRe
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopInstanceGroup", method: "InstanceGroupService/StopInstanceGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:stop")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopInstanceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -567,6 +584,7 @@ pub fn stop_instances(req: StopInstancesRequest) -> StopInstancesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.StopInstances", method: "InstanceGroupService/StopInstances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:stopInstances")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -589,6 +607,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "InstanceGroupService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -612,6 +631,7 @@ pub fn update_from_yaml(req: UpdateFromYamlRequest) -> UpdateFromYamlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFromYaml", method: "InstanceGroupService/UpdateFromYaml", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}:yaml")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFromYamlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -648,6 +668,7 @@ pub fn update_instance_group(req: UpdateInstanceGroupRequest) -> UpdateInstanceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateInstanceGroup", method: "InstanceGroupService/UpdateInstanceGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instanceGroups/{instanceGroupId}")), ("yandex_cloud.instance_group_id", .Str(req.instance_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceGroupId", distilled.to_value(req.instance_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateInstanceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -33,6 +33,7 @@ pub fn activate_subscriptions(req: ActivateSubscriptionsRequest) -> Subscription
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reseller.ActivateSubscriptions", method: "reseller/ActivateSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}/activate")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn change_plan_subscriptions(req: ChangePlanSubscriptionsRequest) -> Subscri
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.ChangePlanSubscriptions", method: "reseller/ChangePlanSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}/changePlan")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_plan_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn change_renewal_settings_subscriptions(req: ChangeRenewalSettingsSubscript
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.ChangeRenewalSettingsSubscriptions", method: "reseller/ChangeRenewalSettingsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}/changeRenewalSettings")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_renewal_settings_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn change_seats_subscriptions(req: ChangeSeatsSubscriptionsRequest) -> Subsc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.ChangeSeatsSubscriptions", method: "reseller/ChangeSeatsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}/changeSeats")), ("gcp.subscription_id", .Str(req.subscription_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_seats_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +219,7 @@ pub fn delete_subscriptions(req: DeleteSubscriptionsRequest) -> ()
     distilled.push_query(mut target, "deletionType", req.deletion_type.to_str())
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Reseller.DeleteSubscriptions", method: "reseller/DeleteSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}")), ("gcp.subscription_id", .Str(req.subscription_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("customerId", distilled.to_value(req.customer_id)), ("deletionType", distilled.to_value(req.deletion_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +256,7 @@ pub fn get_customers(req: GetCustomersRequest) -> Customer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reseller.GetCustomers", method: "reseller/GetCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +293,7 @@ pub fn get_subscriptions(req: GetSubscriptionsRequest) -> Subscription
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reseller.GetSubscriptions", method: "reseller/GetSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}")), ("gcp.subscription_id", .Str(req.subscription_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +323,7 @@ pub fn getwatchdetails_resellernotify(req: GetwatchdetailsResellernotifyRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reseller.GetwatchdetailsResellernotify", method: "reseller/GetwatchdetailsResellernotify", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/resellernotify/getwatchdetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getwatchdetails_resellernotify_match(f) }, { res, mode => distilled.json_body<ResellernotifyGetwatchdetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +386,7 @@ pub fn insert_customers(req: InsertCustomersRequest) -> Customer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.InsertCustomers", method: "reseller/InsertCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerAuthToken", distilled.told_secret(req.customer_auth_token is .Some(_)))], ["customerAuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => insert_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +464,7 @@ pub fn insert_subscriptions(req: InsertSubscriptionsRequest) -> Subscription
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.InsertSubscriptions", method: "reseller/InsertSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("action", distilled.told(req.action)), ("customerId", distilled.to_value(req.customer_id)), ("sourceSkuId", distilled.told(req.source_sku_id)), ("customerAuthToken", distilled.told_secret(req.customer_auth_token is .Some(_)))], ["customerAuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => insert_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +514,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> Subscriptions
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reseller.ListSubscriptions", method: "reseller/ListSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerNamePrefix", distilled.told(req.customer_name_prefix)), ("pageToken", distilled.told(req.page_token)), ("customerId", distilled.told(req.customer_id)), ("customerAuthToken", distilled.told_secret(req.customer_auth_token is .Some(_))), ("maxResults", distilled.told(req.max_results))], ["customerAuthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscriptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +580,7 @@ pub fn patch_customers(req: PatchCustomersRequest) -> Customer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.PatchCustomers", method: "reseller/PatchCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +617,7 @@ pub fn register_resellernotify(req: RegisterResellernotifyRequest) -> Resellerno
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reseller.RegisterResellernotify", method: "reseller/RegisterResellernotify", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/resellernotify/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceAccountEmailAddress", distilled.told(req.service_account_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_resellernotify_match(f) }, { res, mode => distilled.json_body<ResellernotifyResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +658,7 @@ pub fn start_paid_service_subscriptions(req: StartPaidServiceSubscriptionsReques
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reseller.StartPaidServiceSubscriptions", method: "reseller/StartPaidServiceSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}/startPaidService")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_paid_service_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +703,7 @@ pub fn suspend_subscriptions(req: SuspendSubscriptionsRequest) -> Subscription
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reseller.SuspendSubscriptions", method: "reseller/SuspendSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}/subscriptions/{subscriptionId}/suspend")), ("gcp.subscription_id", .Str(req.subscription_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +740,7 @@ pub fn unregister_resellernotify(req: UnregisterResellernotifyRequest) -> Resell
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reseller.UnregisterResellernotify", method: "reseller/UnregisterResellernotify", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/resellernotify/unregister"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceAccountEmailAddress", distilled.told(req.service_account_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unregister_resellernotify_match(f) }, { res, mode => distilled.json_body<ResellernotifyResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +792,7 @@ pub fn update_customers(req: UpdateCustomersRequest) -> Customer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Reseller.UpdateCustomers", method: "reseller/UpdateCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("reseller")), ("url.template", .Str("apps/reseller/v1/customers/{customerId}")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

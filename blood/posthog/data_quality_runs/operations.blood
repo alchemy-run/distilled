@@ -29,6 +29,7 @@ pub fn create_data_quality_run(req: CreateDataQualityRunRequest) -> DataQualityS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataQualityRun", method: "DataQualityRuns/CreateDataQualityRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualitySuiteRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn get_data_quality_run(req: GetDataQualityRunRequest) -> DataQualitySuiteRu
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataQualityRun", method: "DataQualityRuns/GetDataQualityRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_runs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualitySuiteRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn list_data_quality_runs(req: ListDataQualityRunsRequest) -> PaginatedDataQ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityRuns", method: "DataQualityRuns/ListDataQualityRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("subject_type", distilled.told(req.subject_type)), ("subject_uuid", distilled.told(req.subject_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataQualitySuiteRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn list_data_quality_runs_check_runs(req: ListDataQualityRunsCheckRunsReques
     target.push("/check_runs/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataQualityRunsCheckRuns", method: "DataQualityRuns/ListDataQualityRunsCheckRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_quality_runs/{id}/check_runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<DataQualityCheckRun>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

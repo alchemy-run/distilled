@@ -21,6 +21,7 @@ pub fn delete_api_v4_groups_id_dash_packages_npm_dash_package_package_name_dist_
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashPackagesNpmDashPackagePackageNameDistTagsTag", method: "GitLabPackagesNpm/DeleteApiV4GroupsIdDashPackagesNpmDashPackagePackageNameDistTagsTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/npm/-/package/{package_name}/dist-tags/{tag}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn delete_api_v4_packages_npm_dash_package_package_name_dist_tags_tag(req: D
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4PackagesNpmDashPackagePackageNameDistTagsTag", method: "GitLabPackagesNpm/DeleteApiV4PackagesNpmDashPackagePackageNameDistTagsTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/npm/-/package/{package_name}/dist-tags/{tag}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn delete_api_v4_projects_id_packages_npm_dash_package_package_name_dist_tag
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4ProjectsIdPackagesNpmDashPackagePackageNameDistTagsTag", method: "GitLabPackagesNpm/DeleteApiV4ProjectsIdPackagesNpmDashPackagePackageNameDistTagsTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/-/package/{package_name}/dist-tags/{tag}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn get_api_v4_groups_id_dash_packages_npm_dash_package_package_name_dist_tag
     target.push("/dist-tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesNpmDashPackagePackageNameDistTags", method: "GitLabPackagesNpm/GetApiV4GroupsIdDashPackagesNpmDashPackagePackageNameDistTags", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/npm/-/package/{package_name}/dist-tags")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNpmPackageTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -96,6 +100,7 @@ pub fn get_api_v4_groups_id_dash_packages_npm_package_name(req: GetApiV4GroupsId
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesNpmPackageName", method: "GitLabPackagesNpm/GetApiV4GroupsIdDashPackagesNpmPackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/npm/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNpmPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -113,6 +118,7 @@ pub fn get_api_v4_packages_npm_dash_package_package_name_dist_tags(req: GetApiV4
     target.push("/dist-tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4PackagesNpmDashPackagePackageNameDistTags", method: "GitLabPackagesNpm/GetApiV4PackagesNpmDashPackagePackageNameDistTags", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/npm/-/package/{package_name}/dist-tags")), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNpmPackageTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -132,6 +138,7 @@ pub fn get_api_v4_projects_id_packages_npm_dash_package_package_name_dist_tags(r
     target.push("/dist-tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesNpmDashPackagePackageNameDistTags", method: "GitLabPackagesNpm/GetApiV4ProjectsIdPackagesNpmDashPackagePackageNameDistTags", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/-/package/{package_name}/dist-tags")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNpmPackageTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -152,6 +159,7 @@ pub fn get_api_v4_projects_id_packages_npm_package_name_dash_file_name(req: GetA
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesNpmPackageNameDashFileName", method: "GitLabPackagesNpm/GetApiV4ProjectsIdPackagesNpmPackageNameDashFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/{package_name}/-/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -168,6 +176,7 @@ pub fn get_packages_npm_package_name(req: GetPackagesNpmPackageNameRequest) -> A
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesNpmPackageName", method: "GitLabPackagesNpm/GetPackagesNpmPackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/npm/{package_name}")), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNpmPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -186,6 +195,7 @@ pub fn get_project_packages_npm_package_name(req: GetProjectPackagesNpmPackageNa
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesNpmPackageName", method: "GitLabPackagesNpm/GetProjectPackagesNpmPackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNpmPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -202,6 +212,7 @@ pub fn post_api_v4_groups_id_dash_packages_npm_dash_npm_v1_security_advisories_b
     target.push("/-/packages/npm/-/npm/v1/security/advisories/bulk")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashPackagesNpmDashNpmV1SecurityAdvisoriesBulk", method: "GitLabPackagesNpm/PostApiV4GroupsIdDashPackagesNpmDashNpmV1SecurityAdvisoriesBulk", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/npm/-/npm/v1/security/advisories/bulk")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -218,6 +229,7 @@ pub fn post_api_v4_groups_id_dash_packages_npm_dash_npm_v1_security_audits_quick
     target.push("/-/packages/npm/-/npm/v1/security/audits/quick")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashPackagesNpmDashNpmV1SecurityAuditsQuick", method: "GitLabPackagesNpm/PostApiV4GroupsIdDashPackagesNpmDashNpmV1SecurityAuditsQuick", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/npm/-/npm/v1/security/audits/quick")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -232,6 +244,7 @@ pub fn post_api_v4_packages_npm_dash_npm_v1_security_advisories_bulk(req: PostAp
     let target: str = "/api/v4/packages/npm/-/npm/v1/security/advisories/bulk"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4PackagesNpmDashNpmV1SecurityAdvisoriesBulk", method: "GitLabPackagesNpm/PostApiV4PackagesNpmDashNpmV1SecurityAdvisoriesBulk", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/npm/-/npm/v1/security/advisories/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -246,6 +259,7 @@ pub fn post_api_v4_packages_npm_dash_npm_v1_security_audits_quick(req: PostApiV4
     let target: str = "/api/v4/packages/npm/-/npm/v1/security/audits/quick"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4PackagesNpmDashNpmV1SecurityAuditsQuick", method: "GitLabPackagesNpm/PostApiV4PackagesNpmDashNpmV1SecurityAuditsQuick", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/npm/-/npm/v1/security/audits/quick"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -262,6 +276,7 @@ pub fn post_api_v4_projects_id_packages_npm_dash_npm_v1_security_advisories_bulk
     target.push("/packages/npm/-/npm/v1/security/advisories/bulk")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdPackagesNpmDashNpmV1SecurityAdvisoriesBulk", method: "GitLabPackagesNpm/PostApiV4ProjectsIdPackagesNpmDashNpmV1SecurityAdvisoriesBulk", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/-/npm/v1/security/advisories/bulk")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -278,6 +293,7 @@ pub fn post_api_v4_projects_id_packages_npm_dash_npm_v1_security_audits_quick(re
     target.push("/packages/npm/-/npm/v1/security/audits/quick")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdPackagesNpmDashNpmV1SecurityAuditsQuick", method: "GitLabPackagesNpm/PostApiV4ProjectsIdPackagesNpmDashNpmV1SecurityAuditsQuick", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/-/npm/v1/security/audits/quick")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -298,6 +314,7 @@ pub fn put_api_v4_groups_id_dash_packages_npm_dash_package_package_name_dist_tag
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashPackagesNpmDashPackagePackageNameDistTagsTag", method: "GitLabPackagesNpm/PutApiV4GroupsIdDashPackagesNpmDashPackagePackageNameDistTagsTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/npm/-/package/{package_name}/dist-tags/{tag}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -316,6 +333,7 @@ pub fn put_api_v4_packages_npm_dash_package_package_name_dist_tags_tag(req: PutA
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4PackagesNpmDashPackagePackageNameDistTagsTag", method: "GitLabPackagesNpm/PutApiV4PackagesNpmDashPackagePackageNameDistTagsTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/npm/-/package/{package_name}/dist-tags/{tag}")), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -336,6 +354,7 @@ pub fn put_api_v4_projects_id_packages_npm_dash_package_package_name_dist_tags_t
     distilled.push_label(mut target, "tag", req.tag)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4ProjectsIdPackagesNpmDashPackagePackageNameDistTagsTag", method: "GitLabPackagesNpm/PutApiV4ProjectsIdPackagesNpmDashPackagePackageNameDistTagsTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/-/package/{package_name}/dist-tags/{tag}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -362,6 +381,7 @@ pub fn put_project_packages_npm_package_name(req: PutProjectPackagesNpmPackageNa
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesNpmPackageName", method: "GitLabPackagesNpm/PutProjectPackagesNpmPackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/npm/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

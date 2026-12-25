@@ -43,6 +43,7 @@ pub fn create_projects_locations_connections(req: CreateProjectsLocationsConnect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryconnection.CreateProjectsLocationsConnections", method: "bigqueryconnection/CreateProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("connectionId", distilled.told(req.connection_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn delete_projects_locations_connections(req: DeleteProjectsLocationsConnect
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigqueryconnection.DeleteProjectsLocationsConnections", method: "bigqueryconnection/DeleteProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn get_iam_policy_projects_locations_connections(req: GetIamPolicyProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryconnection.GetIamPolicyProjectsLocationsConnections", method: "bigqueryconnection/GetIamPolicyProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +148,7 @@ pub fn get_projects_locations_connections(req: GetProjectsLocationsConnectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryconnection.GetProjectsLocationsConnections", method: "bigqueryconnection/GetProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn list_projects_locations_connections(req: ListProjectsLocationsConnections
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryconnection.ListProjectsLocationsConnections", method: "bigqueryconnection/ListProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +246,7 @@ pub fn patch_projects_locations_connections(req: PatchProjectsLocationsConnectio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryconnection.PatchProjectsLocationsConnections", method: "bigqueryconnection/PatchProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +288,7 @@ pub fn set_iam_policy_projects_locations_connections(req: SetIamPolicyProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryconnection.SetIamPolicyProjectsLocationsConnections", method: "bigqueryconnection/SetIamPolicyProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +331,7 @@ pub fn test_iam_permissions_projects_locations_connections(req: TestIamPermissio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryconnection.TestIamPermissionsProjectsLocationsConnections", method: "bigqueryconnection/TestIamPermissionsProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_connections_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +370,7 @@ pub fn update_credential_projects_locations_connections(req: UpdateCredentialPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryconnection.UpdateCredentialProjectsLocationsConnections", method: "bigqueryconnection/UpdateCredentialProjectsLocationsConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryconnection")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_credential_projects_locations_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

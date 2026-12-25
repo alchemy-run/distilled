@@ -50,6 +50,7 @@ pub fn attach_automation_tag(req: AttachAutomationTagRequest) -> AttachAutomatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.AttachAutomationTag", method: "AgentAutomations/AttachAutomationTag", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone())), ("github.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id)), ("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AttachAutomationTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -101,6 +102,7 @@ pub fn create_repo_automation(req: CreateRepoAutomationRequest) -> CreateRepoAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepoAutomation", method: "AgentAutomations/CreateRepoAutomation", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateRepoAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -141,6 +143,7 @@ pub fn create_repo_automation_tag(req: CreateRepoAutomationTagRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepoAutomationTag", method: "AgentAutomations/CreateRepoAutomationTag", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automation-tags")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateRepoAutomationTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -190,6 +193,7 @@ pub fn create_repo_automation_task(req: CreateRepoAutomationTaskRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepoAutomationTask", method: "AgentAutomations/CreateRepoAutomationTask", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}/tasks")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -226,6 +230,7 @@ pub fn delete_repo_automation(req: DeleteRepoAutomationRequest) -> ()
     distilled.push_label(mut target, "automation_id", req.automation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoAutomation", method: "AgentAutomations/DeleteRepoAutomation", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -261,6 +266,7 @@ pub fn delete_repo_automation_tag(req: DeleteRepoAutomationTagRequest) -> ()
     distilled.push_query(mut target, "expected_tag_version", req.expected_tag_version)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoAutomationTag", method: "AgentAutomations/DeleteRepoAutomationTag", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automation-tags/{tag_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tag_id", distilled.to_value(req.tag_id)), ("expected_tag_version", distilled.to_value(req.expected_tag_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -295,6 +301,7 @@ pub fn detach_automation_tag(req: DetachAutomationTagRequest) -> DetachAutomatio
     distilled.push_query(mut target, "expected_tag_membership_version", req.expected_tag_membership_version)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DetachAutomationTag", method: "AgentAutomations/DetachAutomationTag", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone())), ("github.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id)), ("tag_id", distilled.to_value(req.tag_id)), ("expected_tag_membership_version", distilled.to_value(req.expected_tag_membership_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DetachAutomationTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -345,6 +352,7 @@ pub fn edit_repo_automation(req: EditRepoAutomationRequest) -> EditRepoAutomatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.EditRepoAutomation", method: "AgentAutomations/EditRepoAutomation", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<EditRepoAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -378,6 +386,7 @@ pub fn get_automation_revision(req: GetAutomationRevisionRequest) -> GetAutomati
     distilled.push_label(mut target, "revision_id", req.revision_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAutomationRevision", method: "AgentAutomations/GetAutomationRevision", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}/revisions/{revision_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone())), ("github.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id)), ("revision_id", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetAutomationRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -416,6 +425,7 @@ pub fn get_repo_automation(req: GetRepoAutomationRequest) -> GetRepoAutomationRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoAutomation", method: "AgentAutomations/GetRepoAutomation", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id)), ("is_tag_membership_included", distilled.told(req.is_tag_membership_included))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetRepoAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -452,6 +462,7 @@ pub fn get_repo_automation_configuration(req: GetRepoAutomationConfigurationRequ
     target.push("/automations/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoAutomationConfiguration", method: "AgentAutomations/GetRepoAutomationConfiguration", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/configuration")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetRepoAutomationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -481,6 +492,7 @@ pub fn get_repo_automation_tag(req: GetRepoAutomationTagRequest) -> GetRepoAutom
     distilled.push_label(mut target, "tag_id", req.tag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoAutomationTag", method: "AgentAutomations/GetRepoAutomationTag", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automation-tags/{tag_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetRepoAutomationTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -519,6 +531,7 @@ pub fn list_automation_revisions(req: ListAutomationRevisionsRequest) -> ListAut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAutomationRevisions", method: "AgentAutomations/ListAutomationRevisions", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}/revisions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListAutomationRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -546,6 +559,7 @@ priv fn list_automations_linked(req: ListAutomationsRequest) -> (Vec<ListAutomat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAutomations", method: "AgentAutomations/ListAutomations", system: "github-api", attributes: [("url.template", .Str("/agents/automations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_automations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -639,6 +653,7 @@ pub fn list_available_repo_automation_tools(req: ListAvailableRepoAutomationTool
     target.push("/automations/available-tools")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAvailableRepoAutomationTools", method: "AgentAutomations/ListAvailableRepoAutomationTools", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/available-tools")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListAvailableRepoAutomationToolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -672,6 +687,7 @@ pub fn list_available_repo_automation_triggers(req: ListAvailableRepoAutomationT
     target.push("/automations/available-triggers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAvailableRepoAutomationTriggers", method: "AgentAutomations/ListAvailableRepoAutomationTriggers", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/available-triggers")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ListAvailableRepoAutomationTriggersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -709,6 +725,7 @@ priv fn list_repo_automations_linked(req: ListRepoAutomationsRequest) -> (ListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoAutomations", method: "AgentAutomations/ListRepoAutomations", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("type", distilled.told(req.r#type)), ("tag_id", distilled.told(req.tag_id)), ("is_tag_membership_included", distilled.told(req.is_tag_membership_included))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_automations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -794,6 +811,7 @@ priv fn list_repo_automation_tags_linked(req: ListRepoAutomationTagsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoAutomationTags", method: "AgentAutomations/ListRepoAutomationTags", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automation-tags")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_automation_tags_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -890,6 +908,7 @@ priv fn list_repo_automation_tasks_linked(req: ListRepoAutomationTasksRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoAutomationTasks", method: "AgentAutomations/ListRepoAutomationTasks", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automations/{automation_id}/tasks")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("automation_id", distilled.to_value(req.automation_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("state", distilled.told(req.state)), ("is_archived", distilled.told(req.is_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_automation_tasks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -986,6 +1005,7 @@ pub fn update_repo_automation_tag(req: UpdateRepoAutomationTagRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRepoAutomationTag", method: "AgentAutomations/UpdateRepoAutomationTag", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/automation-tags/{tag_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<UpdateRepoAutomationTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

@@ -42,6 +42,7 @@ pub fn create_projects_brands(req: CreateProjectsBrandsRequest) -> Brand
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.CreateProjectsBrands", method: "iap/CreateProjectsBrands", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+parent}/brands")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_brands_match(f) }, { res, mode => distilled.json_body<Brand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_projects_brands_identity_aware_proxy_clients(req: CreateProjectsBr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.CreateProjectsBrandsIdentityAwareProxyClients", method: "iap/CreateProjectsBrandsIdentityAwareProxyClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+parent}/identityAwareProxyClients")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_brands_identity_aware_proxy_clients_match(f) }, { res, mode => distilled.json_body<IdentityAwareProxyClient>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn create_projects_iap_tunnel_locations_dest_groups(req: CreateProjectsIapTu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.CreateProjectsIap_tunnelLocationsDestGroups", method: "iap/CreateProjectsIap_tunnelLocationsDestGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+parent}/destGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tunnelDestGroupId", distilled.told(req.tunnel_dest_group_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_iap_tunnel_locations_dest_groups_match(f) }, { res, mode => distilled.json_body<TunnelDestGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn delete_projects_brands_identity_aware_proxy_clients(req: DeleteProjectsBr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iap.DeleteProjectsBrandsIdentityAwareProxyClients", method: "iap/DeleteProjectsBrandsIdentityAwareProxyClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_brands_identity_aware_proxy_clients_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn delete_projects_iap_tunnel_locations_dest_groups(req: DeleteProjectsIapTu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iap.DeleteProjectsIap_tunnelLocationsDestGroups", method: "iap/DeleteProjectsIap_tunnelLocationsDestGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_iap_tunnel_locations_dest_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn get_iam_policy_v1(req: GetIamPolicyV1Request) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.GetIamPolicyV1", method: "iap/GetIamPolicyV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_v1_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +272,7 @@ pub fn get_iap_settings_v1(req: GetIapSettingsV1Request) -> IapSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.GetIapSettingsV1", method: "iap/GetIapSettingsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}:iapSettings")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_iap_settings_v1_match(f) }, { res, mode => distilled.json_body<IapSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn get_projects_brands(req: GetProjectsBrandsRequest) -> Brand
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.GetProjectsBrands", method: "iap/GetProjectsBrands", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_brands_match(f) }, { res, mode => distilled.json_body<Brand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn get_projects_brands_identity_aware_proxy_clients(req: GetProjectsBrandsId
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.GetProjectsBrandsIdentityAwareProxyClients", method: "iap/GetProjectsBrandsIdentityAwareProxyClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_brands_identity_aware_proxy_clients_match(f) }, { res, mode => distilled.json_body<IdentityAwareProxyClient>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +359,7 @@ pub fn get_projects_iap_tunnel_locations_dest_groups(req: GetProjectsIapTunnelLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.GetProjectsIap_tunnelLocationsDestGroups", method: "iap/GetProjectsIap_tunnelLocationsDestGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_iap_tunnel_locations_dest_groups_match(f) }, { res, mode => distilled.json_body<TunnelDestGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +389,7 @@ pub fn list_projects_brands(req: ListProjectsBrandsRequest) -> ListBrandsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.ListProjectsBrands", method: "iap/ListProjectsBrands", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+parent}/brands")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_brands_match(f) }, { res, mode => distilled.json_body<ListBrandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +425,7 @@ pub fn list_projects_brands_identity_aware_proxy_clients(req: ListProjectsBrands
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.ListProjectsBrandsIdentityAwareProxyClients", method: "iap/ListProjectsBrandsIdentityAwareProxyClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+parent}/identityAwareProxyClients")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_brands_identity_aware_proxy_clients_match(f) }, { res, mode => distilled.json_body<ListIdentityAwareProxyClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +478,7 @@ pub fn list_projects_iap_tunnel_locations_dest_groups(req: ListProjectsIapTunnel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iap.ListProjectsIap_tunnelLocationsDestGroups", method: "iap/ListProjectsIap_tunnelLocationsDestGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+parent}/destGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_iap_tunnel_locations_dest_groups_match(f) }, { res, mode => distilled.json_body<ListTunnelDestGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +535,7 @@ pub fn patch_projects_iap_tunnel_locations_dest_groups(req: PatchProjectsIapTunn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Iap.PatchProjectsIap_tunnelLocationsDestGroups", method: "iap/PatchProjectsIap_tunnelLocationsDestGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_iap_tunnel_locations_dest_groups_match(f) }, { res, mode => distilled.json_body<TunnelDestGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +575,7 @@ pub fn reset_secret_projects_brands_identity_aware_proxy_clients(req: ResetSecre
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.ResetSecretProjectsBrandsIdentityAwareProxyClients", method: "iap/ResetSecretProjectsBrandsIdentityAwareProxyClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}:resetSecret")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => reset_secret_projects_brands_identity_aware_proxy_clients_match(f) }, { res, mode => distilled.json_body<IdentityAwareProxyClient>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +617,7 @@ pub fn set_iam_policy_v1(req: SetIamPolicyV1Request) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.SetIamPolicyV1", method: "iap/SetIamPolicyV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_v1_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +659,7 @@ pub fn test_iam_permissions_v1(req: TestIamPermissionsV1Request) -> TestIamPermi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iap.TestIamPermissionsV1", method: "iap/TestIamPermissionsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_v1_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +704,7 @@ pub fn update_iap_settings_v1(req: UpdateIapSettingsV1Request) -> IapSettings
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Iap.UpdateIapSettingsV1", method: "iap/UpdateIapSettingsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}:iapSettings")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["clientSecret"], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => update_iap_settings_v1_match(f) }, { res, mode => distilled.json_body<IapSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +741,7 @@ pub fn validate_attribute_expression_v1(req: ValidateAttributeExpressionV1Reques
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Iap.ValidateAttributeExpressionV1", method: "iap/ValidateAttributeExpressionV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("iap")), ("url.template", .Str("v1/{+name}:validateAttributeExpression")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("expression", distilled.told(req.expression))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_attribute_expression_v1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

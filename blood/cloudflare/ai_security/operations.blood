@@ -26,6 +26,7 @@ pub fn get_ai_security(req: GetAiSecurityRequest) -> GetAiSecurityResponse
     target.push("/ai-security/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAiSecurity", method: "AiSecurity/GetAiSecurity", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ai-security/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_security_match(f) }, { res, mode => distilled.json_body<GetAiSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn get_custom_topic(req: GetCustomTopicRequest) -> GetCustomTopicResponse
     target.push("/ai-security/custom-topics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomTopic", method: "AiSecurity/GetCustomTopic", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ai-security/custom-topics")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_topic_match(f) }, { res, mode => distilled.json_body<GetCustomTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn update_ai_security(req: UpdateAiSecurityRequest) -> UpdateAiSecurityRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAiSecurity", method: "AiSecurity/UpdateAiSecurity", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ai-security/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_security_match(f) }, { res, mode => distilled.json_body<UpdateAiSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn update_custom_topic(req: UpdateCustomTopicRequest) -> UpdateCustomTopicRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomTopic", method: "AiSecurity/UpdateCustomTopic", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ai-security/custom-topics")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_topic_match(f) }, { res, mode => distilled.json_body<UpdateCustomTopicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

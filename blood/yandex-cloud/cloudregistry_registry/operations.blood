@@ -28,6 +28,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateRegistry", method: "RegistryService/CreateRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_force(req: DeleteForceRequest) -> DeleteForceResponse
     target.push(":forceDelete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteForce", method: "RegistryService/DeleteForce", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}:forceDelete")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteForceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> DeleteRegistryResponse
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteRegistry", method: "RegistryService/DeleteRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn get_registry(req: GetRegistryRequest) -> GetRegistryResponse
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRegistry", method: "RegistryService/GetRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "RegistryService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -156,6 +161,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> ListArtifactsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListArtifacts", method: "RegistryService/ListArtifacts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}:listArtifacts")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("path", distilled.told(req.path)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -206,6 +212,7 @@ pub fn list_ip_permissions(req: ListIpPermissionsRequest) -> ListIpPermissionsRe
     target.push(":listIpPermissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListIpPermissions", method: "RegistryService/ListIpPermissions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}:listIpPermissions")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListIpPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -241,6 +248,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> ListRegistriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRegistries", method: "RegistryService/ListRegistries", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("nameFilter", distilled.told(req.name_filter)), ("kind", distilled.told(req.kind)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -297,6 +305,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "RegistryService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -319,6 +328,7 @@ pub fn set_ip_permissions(req: SetIpPermissionsRequest) -> SetIpPermissionsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetIpPermissions", method: "RegistryService/SetIpPermissions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}:setIpPermissions")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetIpPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -341,6 +351,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "RegistryService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -363,6 +374,7 @@ pub fn update_ip_permissions(req: UpdateIpPermissionsRequest) -> UpdateIpPermiss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateIpPermissions", method: "RegistryService/UpdateIpPermissions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}:updateIpPermissions")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateIpPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -389,6 +401,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRegistry", method: "RegistryService/UpdateRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/registries/{registryId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -17,6 +17,7 @@ pub fn create_data_warehouse_deprovision(req: CreateDataWarehouseDeprovisionRequ
     target.push("/data_warehouse/deprovision/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateDataWarehouseDeprovision", method: "DataWarehouse/CreateDataWarehouseDeprovision", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/deprovision/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn create_data_warehouse_hoglake_credentials(req: CreateDataWarehouseHoglake
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataWarehouseHoglakeCredentials", method: "DataWarehouse/CreateDataWarehouseHoglakeCredentials", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/hoglake_credentials/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialIssued>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn create_data_warehouse_my_hoglake_credentials(req: CreateDataWarehouseMyHo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataWarehouseMyHoglakeCredentials", method: "DataWarehouse/CreateDataWarehouseMyHoglakeCredentials", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/my_hoglake_credentials/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialIssued>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn create_data_warehouse_onboard_team(req: CreateDataWarehouseOnboardTeamReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataWarehouseOnboardTeam", method: "DataWarehouse/CreateDataWarehouseOnboardTeam", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/onboard-team/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<OnboardWarehouseTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn create_data_warehouse_provision(req: CreateDataWarehouseProvisionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataWarehouseProvision", method: "DataWarehouse/CreateDataWarehouseProvision", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/provision/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -135,6 +140,7 @@ pub fn data_warehouse_hoglake_credentials_destroy(req: DataWarehouseHoglakeCrede
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DataWarehouseHoglakeCredentialsDestroy", method: "DataWarehouse/DataWarehouseHoglakeCredentialsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/hoglake_credentials/{credential_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("credential_id", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialRevoked>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -154,6 +160,7 @@ pub fn data_warehouse_hoglake_credentials_rotate_create(req: DataWarehouseHoglak
     target.push("/rotate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DataWarehouseHoglakeCredentialsRotateCreate", method: "DataWarehouse/DataWarehouseHoglakeCredentialsRotateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/hoglake_credentials/{credential_id}/rotate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("credential_id", distilled.to_value(req.credential_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialIssued>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -173,6 +180,7 @@ pub fn data_warehouse_my_hoglake_credentials_destroy(req: DataWarehouseMyHoglake
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DataWarehouseMyHoglakeCredentialsDestroy", method: "DataWarehouse/DataWarehouseMyHoglakeCredentialsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/my_hoglake_credentials/{credential_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("credential_id", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialRevoked>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -192,6 +200,7 @@ pub fn data_warehouse_my_hoglake_credentials_rotate_create(req: DataWarehouseMyH
     target.push("/rotate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DataWarehouseMyHoglakeCredentialsRotateCreate", method: "DataWarehouse/DataWarehouseMyHoglakeCredentialsRotateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/my_hoglake_credentials/{credential_id}/rotate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("credential_id", distilled.to_value(req.credential_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialIssued>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -208,6 +217,7 @@ pub fn data_warehouse_reset_password_create(req: DataWarehouseResetPasswordCreat
     target.push("/data_warehouse/reset-password/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DataWarehouseResetPasswordCreate", method: "DataWarehouse/DataWarehouseResetPasswordCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/reset-password/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ResetPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -226,6 +236,7 @@ pub fn delete_data_warehouse_org_destroy(req: DeleteDataWarehouseOrgDestroyReque
     target.push("/data_warehouse/delete-org/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.DeleteDataWarehouseOrgDestroy", method: "DataWarehouse/DeleteDataWarehouseOrgDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/delete-org/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DeleteWarehouseOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -243,6 +254,7 @@ pub fn get_data_warehouse_check_database_name(req: GetDataWarehouseCheckDatabase
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseCheckDatabaseName", method: "DataWarehouse/GetDataWarehouseCheckDatabaseName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/check-database-name/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CheckDatabaseNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -260,6 +272,7 @@ pub fn get_data_warehouse_check_schema_name(req: GetDataWarehouseCheckSchemaName
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseCheckSchemaName", method: "DataWarehouse/GetDataWarehouseCheckSchemaName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/check-schema-name/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CheckSchemaNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -292,6 +305,7 @@ pub fn get_data_warehouse_completed_activity(req: GetDataWarehouseCompletedActiv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseCompletedActivity", method: "DataWarehouse/GetDataWarehouseCompletedActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/completed_activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cutoff_days", distilled.told(req.cutoff_days)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("outcome", distilled.told(req.outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PipelineActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -309,6 +323,7 @@ pub fn get_data_warehouse_data_health_issue(req: GetDataWarehouseDataHealthIssue
     target.push("/data_warehouse/data_health_issues/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseDataHealthIssue", method: "DataWarehouse/GetDataWarehouseDataHealthIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/data_health_issues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataHealthIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -325,6 +340,7 @@ pub fn get_data_warehouse_data_ops_dashboard(req: GetDataWarehouseDataOpsDashboa
     target.push("/data_warehouse/data_ops_dashboard/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseDataOpsDashboard", method: "DataWarehouse/GetDataWarehouseDataOpsDashboard", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/data_ops_dashboard/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -342,6 +358,7 @@ pub fn get_data_warehouse_data_quality_gate(req: GetDataWarehouseDataQualityGate
     target.push("/data_warehouse/data_quality_gate/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseDataQualityGate", method: "DataWarehouse/GetDataWarehouseDataQualityGate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/data_quality_gate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityGateConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -359,6 +376,7 @@ pub fn get_data_warehouse_hoglake_credentials(req: GetDataWarehouseHoglakeCreden
     target.push("/data_warehouse/hoglake_credentials/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseHoglakeCredentials", method: "DataWarehouse/GetDataWarehouseHoglakeCredentials", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/hoglake_credentials/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HoglakeCredentialListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -384,6 +402,7 @@ pub fn get_data_warehouse_job_stat(req: GetDataWarehouseJobStatRequest) -> Pipel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseJobStat", method: "DataWarehouse/GetDataWarehouseJobStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/job_stats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_warehouse_job_stat_match(f) }, { res, mode => distilled.json_body<PipelineJobStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +422,7 @@ pub fn get_data_warehouse_managed_warehouse_data_status(req: GetDataWarehouseMan
     target.push("/data_warehouse/managed-warehouse-data-status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseDataStatus", method: "DataWarehouse/GetDataWarehouseManagedWarehouseDataStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-data-status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseDataStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -423,6 +443,7 @@ pub fn get_data_warehouse_managed_warehouse_landing_history(req: GetDataWarehous
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseLandingHistory", method: "DataWarehouse/GetDataWarehouseManagedWarehouseLandingHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-landing-history/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseLandingHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -447,6 +468,7 @@ pub fn get_data_warehouse_managed_warehouse_monitoring(req: GetDataWarehouseMana
     target.push("/data_warehouse/managed-warehouse-monitoring/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseMonitoring", method: "DataWarehouse/GetDataWarehouseManagedWarehouseMonitoring", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-monitoring/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_warehouse_managed_warehouse_monitoring_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseMonitoringSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +502,7 @@ pub fn get_data_warehouse_managed_warehouse_monitoring_timeseries(req: GetDataWa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseMonitoringTimeseries", method: "DataWarehouse/GetDataWarehouseManagedWarehouseMonitoringTimeseries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-monitoring-timeseries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("metric", distilled.to_value(req.metric)), ("window", distilled.told(req.window))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_warehouse_managed_warehouse_monitoring_timeseries_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseMonitoringSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +527,7 @@ pub fn get_data_warehouse_managed_warehouse_source_schema(req: GetDataWarehouseM
     distilled.push_query(mut target, "source_id", req.source_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseSourceSchema", method: "DataWarehouse/GetDataWarehouseManagedWarehouseSourceSchema", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-source-schemas/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseSourceSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -528,6 +552,7 @@ pub fn get_data_warehouse_managed_warehouse_trino_monitoring(req: GetDataWarehou
     target.push("/data_warehouse/managed-warehouse-trino-monitoring/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseTrinoMonitoring", method: "DataWarehouse/GetDataWarehouseManagedWarehouseTrinoMonitoring", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-trino-monitoring/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_warehouse_managed_warehouse_trino_monitoring_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseTrinoMonitoringSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +586,7 @@ pub fn get_data_warehouse_managed_warehouse_trino_monitoring_timeseries(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseManagedWarehouseTrinoMonitoringTimeseries", method: "DataWarehouse/GetDataWarehouseManagedWarehouseTrinoMonitoringTimeseries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/managed-warehouse-trino-monitoring-timeseries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("metric", distilled.to_value(req.metric)), ("window", distilled.told(req.window))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_warehouse_managed_warehouse_trino_monitoring_timeseries_match(f) }, { res, mode => distilled.json_body<ManagedWarehouseMonitoringSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +609,7 @@ pub fn get_data_warehouse_my_hoglake_credentials(req: GetDataWarehouseMyHoglakeC
     target.push("/data_warehouse/my_hoglake_credentials/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseMyHoglakeCredentials", method: "DataWarehouse/GetDataWarehouseMyHoglakeCredentials", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/my_hoglake_credentials/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MyHoglakeCredentialListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -599,6 +626,7 @@ pub fn get_data_warehouse_property_value(req: GetDataWarehousePropertyValueReque
     target.push("/data_warehouse/property_values/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehousePropertyValue", method: "DataWarehouse/GetDataWarehousePropertyValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/property_values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -628,6 +656,7 @@ pub fn get_data_warehouse_running_activity(req: GetDataWarehouseRunningActivityR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseRunningActivity", method: "DataWarehouse/GetDataWarehouseRunningActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/running_activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cutoff_days", distilled.told(req.cutoff_days)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PipelineActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -645,6 +674,7 @@ pub fn get_data_warehouse_total_rows_stat(req: GetDataWarehouseTotalRowsStatRequ
     target.push("/data_warehouse/total_rows_stats/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseTotalRowsStat", method: "DataWarehouse/GetDataWarehouseTotalRowsStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/total_rows_stats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PipelineRowsStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -662,6 +692,7 @@ pub fn get_data_warehouse_warehouse_status(req: GetDataWarehouseWarehouseStatusR
     target.push("/data_warehouse/warehouse_status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataWarehouseWarehouseStatus", method: "DataWarehouse/GetDataWarehouseWarehouseStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/warehouse_status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -685,6 +716,7 @@ pub fn update_data_warehouse_data_quality_gate_partial(req: UpdateDataWarehouseD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDataWarehouseDataQualityGatePartial", method: "DataWarehouse/UpdateDataWarehouseDataQualityGatePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_warehouse/data_quality_gate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataQualityGateConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

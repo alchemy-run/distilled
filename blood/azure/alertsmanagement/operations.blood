@@ -29,6 +29,7 @@ pub fn alert_processing_rules_create_or_update(req: AlertProcessingRulesCreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.AlertProcessingRulesCreateOrUpdate", method: "Alertsmanagement/AlertProcessingRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/actionRules/{alertProcessingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_processing_rule_name", .Str(req.alert_processing_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertProcessingRuleName", distilled.to_value(req.alert_processing_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertProcessingRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn alerts_change_state(req: AlertsChangeStateRequest) -> AlertsChangeStateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.AlertsChangeState", method: "Alertsmanagement/AlertsChangeState", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/changestate")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("alertId", distilled.to_value(req.alert_id)), ("newState", distilled.to_value(req.new_state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertsChangeStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn alerts_meta_data2(req: AlertsMetaDataRequest) -> AlertsMetaData
     distilled.push_query(mut target, "api-version", "2019-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.AlertsMetaData2", method: "Alertsmanagement/AlertsMetaData2", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AlertsManagement/alertsMetaData")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertsMetaData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn delete_alert_processing_rule(req: DeleteAlertProcessingRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-08")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.DeleteAlertProcessingRule", method: "Alertsmanagement/DeleteAlertProcessingRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/actionRules/{alertProcessingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_processing_rule_name", .Str(req.alert_processing_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertProcessingRuleName", distilled.to_value(req.alert_processing_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn delete_prometheus_rule_group(req: DeletePrometheusRuleGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.DeletePrometheusRuleGroup", method: "Alertsmanagement/DeletePrometheusRuleGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/prometheusRuleGroups/{ruleGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_group_name", .Str(req.rule_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleGroupName", distilled.to_value(req.rule_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -136,6 +141,7 @@ pub fn delete_smart_detector_alert_rule(req: DeleteSmartDetectorAlertRuleRequest
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.DeleteSmartDetectorAlertRule", method: "Alertsmanagement/DeleteSmartDetectorAlertRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}")), ("azure.resource_provider.namespace", .Str("microsoft.alertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_rule_name", .Str(req.alert_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertRuleName", distilled.to_value(req.alert_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn get_alert_all(req: GetAlertAllRequest) -> AlertsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-03-01")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetAlertAll", method: "Alertsmanagement/GetAlertAll", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.AlertsManagement/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("targetResource", distilled.told(req.target_resource)), ("targetResourceType", distilled.told(req.target_resource_type)), ("targetResourceGroup", distilled.told(req.target_resource_group)), ("monitorService", distilled.told(req.monitor_service)), ("monitorCondition", distilled.told(req.monitor_condition)), ("severity", distilled.told(req.severity)), ("alertState", distilled.told(req.alert_state)), ("alertRule", distilled.told(req.alert_rule)), ("smartGroupId", distilled.told(req.smart_group_id)), ("includeContext", distilled.told(req.include_context)), ("includeEgressConfig", distilled.told(req.include_egress_config)), ("pageCount", distilled.told(req.page_count)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("select", distilled.told(req.select)), ("timeRange", distilled.told(req.time_range)), ("customTimeRange", distilled.told(req.custom_time_range)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +272,7 @@ pub fn get_alert_by_id(req: GetAlertByIdRequest) -> GetAlertByIdResponse
     distilled.push_query(mut target, "api-version", "2019-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetAlertById", method: "Alertsmanagement/GetAlertById", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -291,6 +299,7 @@ pub fn get_alert_history(req: GetAlertHistoryRequest) -> GetAlertHistoryResponse
     distilled.push_query(mut target, "api-version", "2019-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetAlertHistory", method: "Alertsmanagement/GetAlertHistory", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.AlertsManagement/alerts/{alertId}/history")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -311,6 +320,7 @@ pub fn get_alert_processing_rule_by_name(req: GetAlertProcessingRuleByNameReques
     distilled.push_query(mut target, "api-version", "2021-08-08")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetAlertProcessingRuleByName", method: "Alertsmanagement/GetAlertProcessingRuleByName", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/actionRules/{alertProcessingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_processing_rule_name", .Str(req.alert_processing_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertProcessingRuleName", distilled.to_value(req.alert_processing_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertProcessingRuleByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -363,6 +373,7 @@ pub fn get_alert_summary(req: GetAlertSummaryRequest) -> GetAlertSummaryResponse
     distilled.push_query(mut target, "api-version", "2019-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetAlertSummary", method: "Alertsmanagement/GetAlertSummary", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.AlertsManagement/alertsSummary")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("groupby", distilled.to_value(req.groupby)), ("includeSmartGroupsCount", distilled.told(req.include_smart_groups_count)), ("targetResource", distilled.told(req.target_resource)), ("targetResourceType", distilled.told(req.target_resource_type)), ("targetResourceGroup", distilled.told(req.target_resource_group)), ("monitorService", distilled.told(req.monitor_service)), ("monitorCondition", distilled.told(req.monitor_condition)), ("severity", distilled.told(req.severity)), ("alertState", distilled.told(req.alert_state)), ("alertRule", distilled.told(req.alert_rule)), ("timeRange", distilled.told(req.time_range)), ("customTimeRange", distilled.told(req.custom_time_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -383,6 +394,7 @@ pub fn get_prometheus_rule_group(req: GetPrometheusRuleGroupRequest) -> GetProme
     distilled.push_query(mut target, "api-version", "2023-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetPrometheusRuleGroup", method: "Alertsmanagement/GetPrometheusRuleGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/prometheusRuleGroups/{ruleGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_group_name", .Str(req.rule_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleGroupName", distilled.to_value(req.rule_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrometheusRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -406,6 +418,7 @@ pub fn get_smart_detector_alert_rule(req: GetSmartDetectorAlertRuleRequest) -> G
     distilled.push_query(mut target, "api-version", "2021-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertsmanagement.GetSmartDetectorAlertRule", method: "Alertsmanagement/GetSmartDetectorAlertRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}")), ("azure.resource_provider.namespace", .Str("microsoft.alertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_rule_name", .Str(req.alert_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertRuleName", distilled.to_value(req.alert_rule_name)), ("expandDetector", distilled.told(req.expand_detector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSmartDetectorAlertRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -426,6 +439,7 @@ pub fn list_alert_processing_rule_by_resource_group(req: ListAlertProcessingRule
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-08")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListAlertProcessingRuleByResourceGroup", method: "Alertsmanagement/ListAlertProcessingRuleByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/actionRules")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertProcessingRulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -478,6 +492,7 @@ pub fn list_alert_processing_rule_by_subscription(req: ListAlertProcessingRuleBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-08")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListAlertProcessingRuleBySubscription", method: "Alertsmanagement/ListAlertProcessingRuleBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AlertsManagement/actionRules")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertProcessingRulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -528,6 +543,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-03-01")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListOperations", method: "Alertsmanagement/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AlertsManagement/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -582,6 +598,7 @@ pub fn list_prometheus_rule_group_by_resource_group(req: ListPrometheusRuleGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-03-01")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListPrometheusRuleGroupByResourceGroup", method: "Alertsmanagement/ListPrometheusRuleGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/prometheusRuleGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrometheusRuleGroupResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -634,6 +651,7 @@ pub fn list_prometheus_rule_group_by_subscription(req: ListPrometheusRuleGroupBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-03-01")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListPrometheusRuleGroupBySubscription", method: "Alertsmanagement/ListPrometheusRuleGroupBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AlertsManagement/prometheusRuleGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrometheusRuleGroupResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -691,6 +709,7 @@ pub fn list_smart_detector_alert_rule_by_resource_group(req: ListSmartDetectorAl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-04-01")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListSmartDetectorAlertRuleByResourceGroup", method: "Alertsmanagement/ListSmartDetectorAlertRuleByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules")), ("azure.resource_provider.namespace", .Str("microsoft.alertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("expandDetector", distilled.told(req.expand_detector)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -746,6 +765,7 @@ pub fn list_smart_detector_alert_rules(req: ListSmartDetectorAlertRulesRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-04-01")? }
     let op = described(distilled.Operation { name: "Alertsmanagement.ListSmartDetectorAlertRules", method: "Alertsmanagement/ListSmartDetectorAlertRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/microsoft.alertsManagement/smartDetectorAlertRules")), ("azure.resource_provider.namespace", .Str("microsoft.alertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("expandDetector", distilled.told(req.expand_detector)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -807,6 +827,7 @@ pub fn patch_smart_detector_alert_rule(req: PatchSmartDetectorAlertRuleRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.PatchSmartDetectorAlertRule", method: "Alertsmanagement/PatchSmartDetectorAlertRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}")), ("azure.resource_provider.namespace", .Str("microsoft.alertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_rule_name", .Str(req.alert_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertRuleName", distilled.to_value(req.alert_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PatchSmartDetectorAlertRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -835,6 +856,7 @@ pub fn prometheus_rule_groups_create_or_update(req: PrometheusRuleGroupsCreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.PrometheusRuleGroupsCreateOrUpdate", method: "Alertsmanagement/PrometheusRuleGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/prometheusRuleGroups/{ruleGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_group_name", .Str(req.rule_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleGroupName", distilled.to_value(req.rule_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrometheusRuleGroupsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -863,6 +885,7 @@ pub fn smart_detector_alert_rules_create_or_update(req: SmartDetectorAlertRulesC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.SmartDetectorAlertRulesCreateOrUpdate", method: "Alertsmanagement/SmartDetectorAlertRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/microsoft.alertsManagement/smartDetectorAlertRules/{alertRuleName}")), ("azure.resource_provider.namespace", .Str("microsoft.alertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_rule_name", .Str(req.alert_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertRuleName", distilled.to_value(req.alert_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SmartDetectorAlertRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -890,6 +913,7 @@ pub fn update_alert_processing_rule(req: UpdateAlertProcessingRuleRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.UpdateAlertProcessingRule", method: "Alertsmanagement/UpdateAlertProcessingRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/actionRules/{alertProcessingRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.alert_processing_rule_name", .Str(req.alert_processing_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("alertProcessingRuleName", distilled.to_value(req.alert_processing_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAlertProcessingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -917,6 +941,7 @@ pub fn update_prometheus_rule_group(req: UpdatePrometheusRuleGroupRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alertsmanagement.UpdatePrometheusRuleGroup", method: "Alertsmanagement/UpdatePrometheusRuleGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AlertsManagement/prometheusRuleGroups/{ruleGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AlertsManagement")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_group_name", .Str(req.rule_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleGroupName", distilled.to_value(req.rule_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePrometheusRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

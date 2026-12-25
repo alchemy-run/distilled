@@ -59,6 +59,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.CreateApp", method: "Amplify/CreateApp", system: "aws-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "basicAuthCredentials", "buildSpec", "oauthToken"], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn create_backend_environment(req: CreateBackendEnvironmentRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.CreateBackendEnvironment", method: "Amplify/CreateBackendEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/backendenvironments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backend_environment_match(f) }, { res, mode => distilled.json_body<CreateBackendEnvironmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +180,7 @@ pub fn create_branch(req: CreateBranchRequest) -> CreateBranchResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.CreateBranch", method: "Amplify/CreateBranch", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], ["basicAuthCredentials", "buildSpec"], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => create_branch_match(f) }, { res, mode => distilled.json_body<CreateBranchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +232,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.CreateDeployment", method: "Amplify/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +286,7 @@ pub fn create_domain_association(req: CreateDomainAssociationRequest) -> CreateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.CreateDomainAssociation", method: "Amplify/CreateDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_association_match(f) }, { res, mode => distilled.json_body<CreateDomainAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +337,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.CreateWebhook", method: "Amplify/CreateWebhook", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +378,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResult
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.DeleteApp", method: "Amplify/DeleteApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +424,7 @@ pub fn delete_backend_environment(req: DeleteBackendEnvironmentRequest) -> Delet
     distilled.push_label(mut target, "environmentName", req.environment_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.DeleteBackendEnvironment", method: "Amplify/DeleteBackendEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/backendenvironments/{environmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backend_environment_match(f) }, { res, mode => distilled.json_body<DeleteBackendEnvironmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +466,7 @@ pub fn delete_branch(req: DeleteBranchRequest) -> DeleteBranchResult
     distilled.push_label(mut target, "branchName", req.branch_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.DeleteBranch", method: "Amplify/DeleteBranch", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name))], [], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { res, mode => distilled.json_body<DeleteBranchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +508,7 @@ pub fn delete_domain_association(req: DeleteDomainAssociationRequest) -> DeleteD
     distilled.push_label(mut target, "domainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.DeleteDomainAssociation", method: "Amplify/DeleteDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/domains/{domainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_association_match(f) }, { res, mode => distilled.json_body<DeleteDomainAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +552,7 @@ pub fn delete_job(req: DeleteJobRequest) -> DeleteJobResult
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.DeleteJob", method: "Amplify/DeleteJob", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_match(f) }, { res, mode => distilled.json_body<DeleteJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +592,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResult
     distilled.push_label(mut target, "webhookId", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.DeleteWebhook", method: "Amplify/DeleteWebhook", system: "aws-api", attributes: [("url.template", .Str("/webhooks/{webhookId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +639,7 @@ pub fn generate_access_logs(req: GenerateAccessLogsRequest) -> GenerateAccessLog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GenerateAccessLogs", method: "Amplify/GenerateAccessLogs", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/accesslogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_access_logs_match(f) }, { res, mode => distilled.json_body<GenerateAccessLogsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +676,7 @@ pub fn get_app(req: GetAppRequest) -> GetAppResult
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetApp", method: "Amplify/GetApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<GetAppResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +715,7 @@ pub fn get_artifact_url(req: GetArtifactUrlRequest) -> GetArtifactUrlResult
     distilled.push_label(mut target, "artifactId", req.artifact_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetArtifactUrl", method: "Amplify/GetArtifactUrl", system: "aws-api", attributes: [("url.template", .Str("/artifacts/{artifactId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("artifactId", distilled.to_value(req.artifact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_artifact_url_match(f) }, { res, mode => distilled.json_body<GetArtifactUrlResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +759,7 @@ pub fn get_backend_environment(req: GetBackendEnvironmentRequest) -> GetBackendE
     distilled.push_label(mut target, "environmentName", req.environment_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetBackendEnvironment", method: "Amplify/GetBackendEnvironment", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/backendenvironments/{environmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backend_environment_match(f) }, { res, mode => distilled.json_body<GetBackendEnvironmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +798,7 @@ pub fn get_branch(req: GetBranchRequest) -> GetBranchResult
     distilled.push_label(mut target, "branchName", req.branch_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetBranch", method: "Amplify/GetBranch", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name))], [], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => get_branch_match(f) }, { res, mode => distilled.json_body<GetBranchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +837,7 @@ pub fn get_domain_association(req: GetDomainAssociationRequest) -> GetDomainAsso
     distilled.push_label(mut target, "domainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetDomainAssociation", method: "Amplify/GetDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/domains/{domainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_association_match(f) }, { res, mode => distilled.json_body<GetDomainAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +880,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResult
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetJob", method: "Amplify/GetJob", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<GetJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +920,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResult
     distilled.push_label(mut target, "webhookId", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.GetWebhook", method: "Amplify/GetWebhook", system: "aws-api", attributes: [("url.template", .Str("/webhooks/{webhookId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -941,6 +961,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListApps", method: "Amplify/ListApps", system: "aws-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1048,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> ListArtifactsResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListArtifacts", method: "Amplify/ListArtifacts", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/jobs/{jobId}/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name)), ("jobId", distilled.to_value(req.job_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_artifacts_match(f) }, { res, mode => distilled.json_body<ListArtifactsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1097,7 @@ pub fn list_backend_environments(req: ListBackendEnvironmentsRequest) -> ListBac
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListBackendEnvironments", method: "Amplify/ListBackendEnvironments", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/backendenvironments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.told(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backend_environments_match(f) }, { res, mode => distilled.json_body<ListBackendEnvironmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1138,7 @@ pub fn list_branches(req: ListBranchesRequest) -> ListBranchesResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListBranches", method: "Amplify/ListBranches", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => list_branches_match(f) }, { res, mode => distilled.json_body<ListBranchesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1213,7 @@ pub fn list_domain_associations(req: ListDomainAssociationsRequest) -> ListDomai
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListDomainAssociations", method: "Amplify/ListDomainAssociations", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_associations_match(f) }, { res, mode => distilled.json_body<ListDomainAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1292,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListJobs", method: "Amplify/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1361,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListTagsForResource", method: "Amplify/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1404,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.ListWebhooks", method: "Amplify/ListWebhooks", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1457,7 @@ pub fn start_deployment(req: StartDeploymentRequest) -> StartDeploymentResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.StartDeployment", method: "Amplify/StartDeployment", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/deployments/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_deployment_match(f) }, { res, mode => distilled.json_body<StartDeploymentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1511,7 @@ pub fn start_job(req: StartJobRequest) -> StartJobResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.StartJob", method: "Amplify/StartJob", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_job_match(f) }, { res, mode => distilled.json_body<StartJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1526,6 +1556,7 @@ pub fn stop_job(req: StopJobRequest) -> StopJobResult
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.StopJob", method: "Amplify/StopJob", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}/jobs/{jobId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_job_match(f) }, { res, mode => distilled.json_body<StopJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1598,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.TagResource", method: "Amplify/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1633,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.UntagResource", method: "Amplify/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1695,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.UpdateApp", method: "Amplify/UpdateApp", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], ["accessToken", "basicAuthCredentials", "buildSpec", "oauthToken"], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<UpdateAppResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1725,6 +1759,7 @@ pub fn update_branch(req: UpdateBranchRequest) -> UpdateBranchResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.UpdateBranch", method: "Amplify/UpdateBranch", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/branches/{branchName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("branchName", distilled.to_value(req.branch_name))], ["basicAuthCredentials", "buildSpec"], ["basicAuthCredentials", "buildSpec"], []) }
     match move distilled.execute(op, to, call, { f => update_branch_match(f) }, { res, mode => distilled.json_body<UpdateBranchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1811,7 @@ pub fn update_domain_association(req: UpdateDomainAssociationRequest) -> UpdateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.UpdateDomainAssociation", method: "Amplify/UpdateDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/apps/{appId}/domains/{domainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_association_match(f) }, { res, mode => distilled.json_body<UpdateDomainAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1858,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Amplify.UpdateWebhook", method: "Amplify/UpdateWebhook", system: "aws-api", attributes: [("url.template", .Str("/webhooks/{webhookId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

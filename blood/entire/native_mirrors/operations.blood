@@ -23,6 +23,7 @@ pub fn create_native_mirror(req: CreateNativeMirrorRequest) -> NativeMirrorPlace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateNativeMirror", method: "NativeMirrors/CreateNativeMirror", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repoId}/native-mirrors")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repoId", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<NativeMirrorPlacement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_native_mirror(req: DeleteNativeMirrorRequest) -> NativeMirrorPlace
     distilled.push_label(mut target, "clusterSlug", req.cluster_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteNativeMirror", method: "NativeMirrors/DeleteNativeMirror", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repoId}/native-mirrors/{clusterSlug}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.cluster_slug", .Str(req.cluster_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repoId", distilled.to_value(req.repo_id)), ("clusterSlug", distilled.to_value(req.cluster_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<NativeMirrorPlacement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn list_native_mirrors(req: ListNativeMirrorsRequest) -> ListNativeMirrorsOu
     target.push("/native-mirrors")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListNativeMirrors", method: "NativeMirrors/ListNativeMirrors", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repoId}/native-mirrors")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repoId", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListNativeMirrorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -72,6 +75,7 @@ pub fn list_project_available_placements(req: ListProjectAvailablePlacementsRequ
     target.push("/available-placements")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectAvailablePlacements", method: "NativeMirrors/ListProjectAvailablePlacements", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/available-placements")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectNativeMirrorTargetsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -92,6 +96,7 @@ pub fn list_repo_available_placements(req: ListRepoAvailablePlacementsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.ListRepoAvailablePlacements", method: "NativeMirrors/ListRepoAvailablePlacements", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repoId}/available-placements")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repoId", distilled.to_value(req.repo_id)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListNativeMirrorTargetsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

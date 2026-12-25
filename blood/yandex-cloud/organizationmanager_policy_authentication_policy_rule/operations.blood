@@ -17,6 +17,7 @@ pub fn activate_rule(req: ActivateRuleRequest) -> ActivateRuleResponse
     target.push(":activate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateRule", method: "AuthenticationPolicyRuleService/ActivateRule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules/{ruleId}:activate")), ("yandex_cloud.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateRule", method: "AuthenticationPolicyRuleService/CreateRule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn deactivate_rule(req: DeactivateRuleRequest) -> DeactivateRuleResponse
     target.push(":deactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeactivateRule", method: "AuthenticationPolicyRuleService/DeactivateRule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules/{ruleId}:deactivate")), ("yandex_cloud.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeactivateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> DeleteRuleResponse
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteRule", method: "AuthenticationPolicyRuleService/DeleteRule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules/{ruleId}")), ("yandex_cloud.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -94,6 +98,7 @@ pub fn get_rule(req: GetRuleRequest) -> GetRuleResponse
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRule", method: "AuthenticationPolicyRuleService/GetRule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules/{ruleId}")), ("yandex_cloud.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRules", method: "AuthenticationPolicyRuleService/ListRules", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.told(req.organization_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRule", method: "AuthenticationPolicyRuleService/UpdateRule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/policy/authenticationPolicyRules/{ruleId}")), ("yandex_cloud.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

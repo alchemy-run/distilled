@@ -36,6 +36,7 @@ pub fn adapter_projects_instances_databases_sessions(req: AdapterProjectsInstanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.AdapterProjectsInstancesDatabasesSessions", method: "spanner/AdapterProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/sessions:adapter")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adapter_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<AdapterSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn adapt_message_projects_instances_databases_sessions(req: AdaptMessageProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.AdaptMessageProjectsInstancesDatabasesSessions", method: "spanner/AdaptMessageProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:adaptMessage")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adapt_message_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<AdaptMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn add_split_points_projects_instances_databases(req: AddSplitPointsProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.AddSplitPointsProjectsInstancesDatabases", method: "spanner/AddSplitPointsProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}:addSplitPoints")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_split_points_projects_instances_databases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn batch_create_projects_instances_databases_sessions(req: BatchCreateProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.BatchCreateProjectsInstancesDatabasesSessions", method: "spanner/BatchCreateProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}/sessions:batchCreate")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<BatchCreateSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn batch_write_projects_instances_databases_sessions(req: BatchWriteProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.BatchWriteProjectsInstancesDatabasesSessions", method: "spanner/BatchWriteProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:batchWrite")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_write_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<BatchWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn begin_transaction_projects_instances_databases_sessions(req: BeginTransac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.BeginTransactionProjectsInstancesDatabasesSessions", method: "spanner/BeginTransactionProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:beginTransaction")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => begin_transaction_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<Transaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn cancel_projects_instance_configs_operations(req: CancelProjectsInstanceCo
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Spanner.CancelProjectsInstanceConfigsOperations", method: "spanner/CancelProjectsInstanceConfigsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_instance_configs_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +339,7 @@ pub fn cancel_projects_instance_configs_ssd_caches_operations(req: CancelProject
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Spanner.CancelProjectsInstanceConfigsSsdCachesOperations", method: "spanner/CancelProjectsInstanceConfigsSsdCachesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_instance_configs_ssd_caches_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +379,7 @@ pub fn cancel_projects_instances_backups_operations(req: CancelProjectsInstances
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Spanner.CancelProjectsInstancesBackupsOperations", method: "spanner/CancelProjectsInstancesBackupsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_instances_backups_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +419,7 @@ pub fn cancel_projects_instances_databases_operations(req: CancelProjectsInstanc
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Spanner.CancelProjectsInstancesDatabasesOperations", method: "spanner/CancelProjectsInstancesDatabasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_instances_databases_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +459,7 @@ pub fn cancel_projects_instances_instance_partitions_operations(req: CancelProje
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Spanner.CancelProjectsInstancesInstancePartitionsOperations", method: "spanner/CancelProjectsInstancesInstancePartitionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_instances_instance_partitions_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +499,7 @@ pub fn cancel_projects_instances_operations(req: CancelProjectsInstancesOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Spanner.CancelProjectsInstancesOperations", method: "spanner/CancelProjectsInstancesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_instances_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +545,7 @@ pub fn changequorum_projects_instances_databases(req: ChangequorumProjectsInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.ChangequorumProjectsInstancesDatabases", method: "spanner/ChangequorumProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:changequorum")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => changequorum_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +599,7 @@ pub fn commit_projects_instances_databases_sessions(req: CommitProjectsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CommitProjectsInstancesDatabasesSessions", method: "spanner/CommitProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:commit")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<CommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +648,7 @@ pub fn copy_projects_instances_backups(req: CopyProjectsInstancesBackupsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CopyProjectsInstancesBackups", method: "spanner/CopyProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/backups:copy")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +704,7 @@ pub fn create_projects_instance_configs(req: CreateProjectsInstanceConfigsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstanceConfigs", method: "spanner/CreateProjectsInstanceConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instanceConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instance_configs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +758,7 @@ pub fn create_projects_instances(req: CreateProjectsInstancesRequest) -> Operati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstances", method: "spanner/CreateProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +834,7 @@ pub fn create_projects_instances_backups(req: CreateProjectsInstancesBackupsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstancesBackups", method: "spanner/CreateProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("backupId", distilled.told(req.backup_id)), ("encryptionConfig.kmsKeyNames", distilled.told(req.encryption_config_kms_key_names)), ("encryptionConfig.kmsKeyName", distilled.told(req.encryption_config_kms_key_name)), ("encryptionConfig.encryptionType", distilled.told(req.encryption_config_encryption_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +881,7 @@ pub fn create_projects_instances_databases(req: CreateProjectsInstancesDatabases
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstancesDatabases", method: "spanner/CreateProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/databases")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +930,7 @@ pub fn create_projects_instances_databases_backup_schedules(req: CreateProjectsI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstancesDatabasesBackupSchedules", method: "spanner/CreateProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/backupSchedules")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("backupScheduleId", distilled.told(req.backup_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<BackupSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +979,7 @@ pub fn create_projects_instances_databases_sessions(req: CreateProjectsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstancesDatabasesSessions", method: "spanner/CreateProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}/sessions")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1034,7 @@ pub fn create_projects_instances_instance_partitions(req: CreateProjectsInstance
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.CreateProjectsInstancesInstancePartitions", method: "spanner/CreateProjectsInstancesInstancePartitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instancePartitions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_instance_partitions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1076,7 @@ pub fn delete_projects_instance_configs(req: DeleteProjectsInstanceConfigsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstanceConfigs", method: "spanner/DeleteProjectsInstanceConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instance_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1111,7 @@ pub fn delete_projects_instance_configs_operations(req: DeleteProjectsInstanceCo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstanceConfigsOperations", method: "spanner/DeleteProjectsInstanceConfigsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instance_configs_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1146,7 @@ pub fn delete_projects_instance_configs_ssd_caches_operations(req: DeleteProject
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstanceConfigsSsdCachesOperations", method: "spanner/DeleteProjectsInstanceConfigsSsdCachesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instance_configs_ssd_caches_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1182,7 @@ pub fn delete_projects_instances(req: DeleteProjectsInstancesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstances", method: "spanner/DeleteProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1215,7 @@ pub fn delete_projects_instances_backups(req: DeleteProjectsInstancesBackupsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesBackups", method: "spanner/DeleteProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_backups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1250,7 @@ pub fn delete_projects_instances_backups_operations(req: DeleteProjectsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesBackupsOperations", method: "spanner/DeleteProjectsInstancesBackupsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_backups_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1283,7 @@ pub fn delete_projects_instances_databases_backup_schedules(req: DeleteProjectsI
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesDatabasesBackupSchedules", method: "spanner/DeleteProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_databases_backup_schedules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1318,7 @@ pub fn delete_projects_instances_databases_operations(req: DeleteProjectsInstanc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesDatabasesOperations", method: "spanner/DeleteProjectsInstancesDatabasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_databases_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1353,7 @@ pub fn delete_projects_instances_databases_sessions(req: DeleteProjectsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesDatabasesSessions", method: "spanner/DeleteProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_databases_sessions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1392,7 @@ pub fn delete_projects_instances_instance_partitions(req: DeleteProjectsInstance
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesInstancePartitions", method: "spanner/DeleteProjectsInstancesInstancePartitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_instance_partitions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1395,6 +1427,7 @@ pub fn delete_projects_instances_instance_partitions_operations(req: DeleteProje
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesInstancePartitionsOperations", method: "spanner/DeleteProjectsInstancesInstancePartitionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_instance_partitions_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1462,7 @@ pub fn delete_projects_instances_operations(req: DeleteProjectsInstancesOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DeleteProjectsInstancesOperations", method: "spanner/DeleteProjectsInstancesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1497,7 @@ pub fn drop_database_projects_instances_databases(req: DropDatabaseProjectsInsta
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Spanner.DropDatabaseProjectsInstancesDatabases", method: "spanner/DropDatabaseProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => drop_database_projects_instances_databases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1512,6 +1547,7 @@ pub fn execute_batch_dml_projects_instances_databases_sessions(req: ExecuteBatch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.ExecuteBatchDmlProjectsInstancesDatabasesSessions", method: "spanner/ExecuteBatchDmlProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:executeBatchDml")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_batch_dml_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<ExecuteBatchDmlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1607,7 @@ pub fn execute_sql_projects_instances_databases_sessions(req: ExecuteSqlProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.ExecuteSqlProjectsInstancesDatabasesSessions", method: "spanner/ExecuteSqlProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:executeSql")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sql_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<ResultSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1627,6 +1664,7 @@ pub fn execute_streaming_sql_projects_instances_databases_sessions(req: ExecuteS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.ExecuteStreamingSqlProjectsInstancesDatabasesSessions", method: "spanner/ExecuteStreamingSqlProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:executeStreamingSql")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_streaming_sql_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<PartialResultSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1660,6 +1698,7 @@ pub fn get_ddl_projects_instances_databases(req: GetDdlProjectsInstancesDatabase
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetDdlProjectsInstancesDatabases", method: "spanner/GetDdlProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}/ddl")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ddl_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<GetDatabaseDdlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1738,7 @@ pub fn get_iam_policy_projects_instances(req: GetIamPolicyProjectsInstancesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.GetIamPolicyProjectsInstances", method: "spanner/GetIamPolicyProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1782,7 @@ pub fn get_iam_policy_projects_instances_backups(req: GetIamPolicyProjectsInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.GetIamPolicyProjectsInstancesBackups", method: "spanner/GetIamPolicyProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1785,6 +1826,7 @@ pub fn get_iam_policy_projects_instances_databases(req: GetIamPolicyProjectsInst
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.GetIamPolicyProjectsInstancesDatabases", method: "spanner/GetIamPolicyProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1828,6 +1870,7 @@ pub fn get_iam_policy_projects_instances_databases_backup_schedules(req: GetIamP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.GetIamPolicyProjectsInstancesDatabasesBackupSchedules", method: "spanner/GetIamPolicyProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1858,6 +1901,7 @@ pub fn get_projects_instance_configs(req: GetProjectsInstanceConfigsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstanceConfigs", method: "spanner/GetProjectsInstanceConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instance_configs_match(f) }, { res, mode => distilled.json_body<InstanceConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1887,6 +1931,7 @@ pub fn get_projects_instance_configs_operations(req: GetProjectsInstanceConfigsO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstanceConfigsOperations", method: "spanner/GetProjectsInstanceConfigsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instance_configs_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1916,6 +1961,7 @@ pub fn get_projects_instance_configs_ssd_caches_operations(req: GetProjectsInsta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstanceConfigsSsdCachesOperations", method: "spanner/GetProjectsInstanceConfigsSsdCachesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instance_configs_ssd_caches_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1947,6 +1993,7 @@ pub fn get_projects_instances(req: GetProjectsInstancesRequest) -> Instance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstances", method: "spanner/GetProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("fieldMask", distilled.told(req.field_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2022,7 @@ pub fn get_projects_instances_backups(req: GetProjectsInstancesBackupsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesBackups", method: "spanner/GetProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2052,7 @@ pub fn get_projects_instances_backups_operations(req: GetProjectsInstancesBackup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesBackupsOperations", method: "spanner/GetProjectsInstancesBackupsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_backups_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2032,6 +2081,7 @@ pub fn get_projects_instances_databases(req: GetProjectsInstancesDatabasesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesDatabases", method: "spanner/GetProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2060,6 +2110,7 @@ pub fn get_projects_instances_databases_backup_schedules(req: GetProjectsInstanc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesDatabasesBackupSchedules", method: "spanner/GetProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<BackupSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2089,6 +2140,7 @@ pub fn get_projects_instances_databases_operations(req: GetProjectsInstancesData
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesDatabasesOperations", method: "spanner/GetProjectsInstancesDatabasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_databases_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2171,7 @@ pub fn get_projects_instances_databases_sessions(req: GetProjectsInstancesDataba
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesDatabasesSessions", method: "spanner/GetProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2201,7 @@ pub fn get_projects_instances_instance_partitions(req: GetProjectsInstancesInsta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesInstancePartitions", method: "spanner/GetProjectsInstancesInstancePartitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_instance_partitions_match(f) }, { res, mode => distilled.json_body<InstancePartition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2177,6 +2231,7 @@ pub fn get_projects_instances_instance_partitions_operations(req: GetProjectsIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesInstancePartitionsOperations", method: "spanner/GetProjectsInstancesInstancePartitionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_instance_partitions_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2261,7 @@ pub fn get_projects_instances_operations(req: GetProjectsInstancesOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetProjectsInstancesOperations", method: "spanner/GetProjectsInstancesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2244,6 +2300,7 @@ pub fn get_scans_projects_instances_databases(req: GetScansProjectsInstancesData
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.GetScansProjectsInstancesDatabases", method: "spanner/GetScansProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}/scans")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("endTime", distilled.told(req.end_time)), ("startTime", distilled.told(req.start_time)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scans_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Scan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2345,7 @@ pub fn list_projects_instance_config_operations(req: ListProjectsInstanceConfigO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstanceConfigOperations", method: "spanner/ListProjectsInstanceConfigOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instanceConfigOperations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instance_config_operations_match(f) }, { res, mode => distilled.json_body<ListInstanceConfigOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2398,7 @@ pub fn list_projects_instance_configs(req: ListProjectsInstanceConfigsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstanceConfigs", method: "spanner/ListProjectsInstanceConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instanceConfigs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instance_configs_match(f) }, { res, mode => distilled.json_body<ListInstanceConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2397,6 +2456,7 @@ pub fn list_projects_instance_configs_operations(req: ListProjectsInstanceConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstanceConfigsOperations", method: "spanner/ListProjectsInstanceConfigsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instance_configs_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2454,6 +2514,7 @@ pub fn list_projects_instance_configs_ssd_caches_operations(req: ListProjectsIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstanceConfigsSsdCachesOperations", method: "spanner/ListProjectsInstanceConfigsSsdCachesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instance_configs_ssd_caches_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2511,6 +2572,7 @@ pub fn list_projects_instances(req: ListProjectsInstancesRequest) -> ListInstanc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstances", method: "spanner/ListProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("instanceDeadline", distilled.told(req.instance_deadline)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2570,6 +2632,7 @@ pub fn list_projects_instances_backup_operations(req: ListProjectsInstancesBacku
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesBackupOperations", method: "spanner/ListProjectsInstancesBackupOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/backupOperations")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_backup_operations_match(f) }, { res, mode => distilled.json_body<ListBackupOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2625,6 +2688,7 @@ pub fn list_projects_instances_backups(req: ListProjectsInstancesBackupsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesBackups", method: "spanner/ListProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2682,6 +2746,7 @@ pub fn list_projects_instances_backups_operations(req: ListProjectsInstancesBack
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesBackupsOperations", method: "spanner/ListProjectsInstancesBackupsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_backups_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2739,6 +2804,7 @@ pub fn list_projects_instances_database_operations(req: ListProjectsInstancesDat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesDatabaseOperations", method: "spanner/ListProjectsInstancesDatabaseOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/databaseOperations")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_database_operations_match(f) }, { res, mode => distilled.json_body<ListDatabaseOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2790,6 +2856,7 @@ pub fn list_projects_instances_databases(req: ListProjectsInstancesDatabasesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesDatabases", method: "spanner/ListProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/databases")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2841,6 +2908,7 @@ pub fn list_projects_instances_databases_backup_schedules(req: ListProjectsInsta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesDatabasesBackupSchedules", method: "spanner/ListProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/backupSchedules")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<ListBackupSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2892,6 +2960,7 @@ pub fn list_projects_instances_databases_database_roles(req: ListProjectsInstanc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesDatabasesDatabaseRoles", method: "spanner/ListProjectsInstancesDatabasesDatabaseRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/databaseRoles")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_databases_database_roles_match(f) }, { res, mode => distilled.json_body<ListDatabaseRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2949,6 +3018,7 @@ pub fn list_projects_instances_databases_operations(req: ListProjectsInstancesDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesDatabasesOperations", method: "spanner/ListProjectsInstancesDatabasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_databases_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3003,6 +3073,7 @@ pub fn list_projects_instances_databases_sessions(req: ListProjectsInstancesData
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesDatabasesSessions", method: "spanner/ListProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}/sessions")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("database", distilled.to_value(req.database)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3067,6 +3138,7 @@ pub fn list_projects_instances_instance_partition_operations(req: ListProjectsIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesInstancePartitionOperations", method: "spanner/ListProjectsInstancesInstancePartitionOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instancePartitionOperations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("instancePartitionDeadline", distilled.told(req.instance_partition_deadline)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_instance_partition_operations_match(f) }, { res, mode => distilled.json_body<ListInstancePartitionOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3121,6 +3193,7 @@ pub fn list_projects_instances_instance_partitions(req: ListProjectsInstancesIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesInstancePartitions", method: "spanner/ListProjectsInstancesInstancePartitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/instancePartitions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("instancePartitionDeadline", distilled.told(req.instance_partition_deadline))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_instance_partitions_match(f) }, { res, mode => distilled.json_body<ListInstancePartitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3178,6 +3251,7 @@ pub fn list_projects_instances_instance_partitions_operations(req: ListProjectsI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesInstancePartitionsOperations", method: "spanner/ListProjectsInstancesInstancePartitionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_instance_partitions_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3309,7 @@ pub fn list_projects_instances_operations(req: ListProjectsInstancesOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListProjectsInstancesOperations", method: "spanner/ListProjectsInstancesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3294,6 +3369,7 @@ pub fn list_scans(req: ListScansRequest) -> ListScansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Spanner.ListScans", method: "spanner/ListScans", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scans_match(f) }, { res, mode => distilled.json_body<ListScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3446,7 @@ pub fn move_projects_instances(req: MoveProjectsInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.MoveProjectsInstances", method: "spanner/MoveProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}:move")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3421,6 +3498,7 @@ pub fn partition_query_projects_instances_databases_sessions(req: PartitionQuery
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PartitionQueryProjectsInstancesDatabasesSessions", method: "spanner/PartitionQueryProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:partitionQuery")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partition_query_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<PartitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3553,7 @@ pub fn partition_read_projects_instances_databases_sessions(req: PartitionReadPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PartitionReadProjectsInstancesDatabasesSessions", method: "spanner/PartitionReadProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:partitionRead")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partition_read_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<PartitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3530,6 +3609,7 @@ pub fn patch_projects_instance_configs(req: PatchProjectsInstanceConfigsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PatchProjectsInstanceConfigs", method: "spanner/PatchProjectsInstanceConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instance_configs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3584,6 +3664,7 @@ pub fn patch_projects_instances(req: PatchProjectsInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PatchProjectsInstances", method: "spanner/PatchProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3643,6 +3724,7 @@ pub fn patch_projects_instances_backups(req: PatchProjectsInstancesBackupsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PatchProjectsInstancesBackups", method: "spanner/PatchProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3709,6 +3791,7 @@ pub fn patch_projects_instances_databases(req: PatchProjectsInstancesDatabasesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PatchProjectsInstancesDatabases", method: "spanner/PatchProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3755,6 +3838,7 @@ pub fn patch_projects_instances_databases_backup_schedules(req: PatchProjectsIns
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PatchProjectsInstancesDatabasesBackupSchedules", method: "spanner/PatchProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<BackupSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3811,6 +3895,7 @@ pub fn patch_projects_instances_instance_partitions(req: PatchProjectsInstancesI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.PatchProjectsInstancesInstancePartitions", method: "spanner/PatchProjectsInstancesInstancePartitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_instance_partitions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3868,6 +3953,7 @@ pub fn read_projects_instances_databases_sessions(req: ReadProjectsInstancesData
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.ReadProjectsInstancesDatabasesSessions", method: "spanner/ReadProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:read")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<ResultSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3918,6 +4004,7 @@ pub fn restore_projects_instances_databases(req: RestoreProjectsInstancesDatabas
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.RestoreProjectsInstancesDatabases", method: "spanner/RestoreProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+parent}/databases:restore")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3961,6 +4048,7 @@ pub fn rollback_projects_instances_databases_sessions(req: RollbackProjectsInsta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.RollbackProjectsInstancesDatabasesSessions", method: "spanner/RollbackProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:rollback")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_projects_instances_databases_sessions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4002,6 +4090,7 @@ pub fn set_iam_policy_projects_instances(req: SetIamPolicyProjectsInstancesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.SetIamPolicyProjectsInstances", method: "spanner/SetIamPolicyProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4044,6 +4133,7 @@ pub fn set_iam_policy_projects_instances_backups(req: SetIamPolicyProjectsInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.SetIamPolicyProjectsInstancesBackups", method: "spanner/SetIamPolicyProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4086,6 +4176,7 @@ pub fn set_iam_policy_projects_instances_databases(req: SetIamPolicyProjectsInst
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.SetIamPolicyProjectsInstancesDatabases", method: "spanner/SetIamPolicyProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4128,6 +4219,7 @@ pub fn set_iam_policy_projects_instances_databases_backup_schedules(req: SetIamP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.SetIamPolicyProjectsInstancesDatabasesBackupSchedules", method: "spanner/SetIamPolicyProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4182,6 +4274,7 @@ pub fn streaming_read_projects_instances_databases_sessions(req: StreamingReadPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.StreamingReadProjectsInstancesDatabasesSessions", method: "spanner/StreamingReadProjectsInstancesDatabasesSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+session}:streamingRead")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => streaming_read_projects_instances_databases_sessions_match(f) }, { res, mode => distilled.json_body<PartialResultSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4225,6 +4318,7 @@ pub fn test_iam_permissions_projects_instances(req: TestIamPermissionsProjectsIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.TestIamPermissionsProjectsInstances", method: "spanner/TestIamPermissionsProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4271,6 +4365,7 @@ pub fn test_iam_permissions_projects_instances_backups(req: TestIamPermissionsPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.TestIamPermissionsProjectsInstancesBackups", method: "spanner/TestIamPermissionsProjectsInstancesBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_backups_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4317,6 +4412,7 @@ pub fn test_iam_permissions_projects_instances_databases(req: TestIamPermissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.TestIamPermissionsProjectsInstancesDatabases", method: "spanner/TestIamPermissionsProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4363,6 +4459,7 @@ pub fn test_iam_permissions_projects_instances_databases_backup_schedules(req: T
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.TestIamPermissionsProjectsInstancesDatabasesBackupSchedules", method: "spanner/TestIamPermissionsProjectsInstancesDatabasesBackupSchedules", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_databases_backup_schedules_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4409,6 +4506,7 @@ pub fn test_iam_permissions_projects_instances_databases_database_roles(req: Tes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.TestIamPermissionsProjectsInstancesDatabasesDatabaseRoles", method: "spanner/TestIamPermissionsProjectsInstancesDatabasesDatabaseRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_databases_database_roles_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4454,6 +4552,7 @@ pub fn update_ddl_projects_instances_databases(req: UpdateDdlProjectsInstancesDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Spanner.UpdateDdlProjectsInstancesDatabases", method: "spanner/UpdateDdlProjectsInstancesDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("spanner")), ("url.template", .Str("v1/{+database}/ddl")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ddl_projects_instances_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

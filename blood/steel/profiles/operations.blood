@@ -43,6 +43,7 @@ pub fn create_profile(req: CreateProfileRequest) -> Profile
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Steel.CreateProfile", method: "Profiles/CreateProfile", system: "steel-api", attributes: [("url.template", .Str("/v1/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> Profile
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteProfile", method: "Profiles/DeleteProfile", system: "steel-api", attributes: [("url.template", .Str("/v1/profiles/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn get_profile(req: GetProfileRequest) -> Profile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetProfile", method: "Profiles/GetProfile", system: "steel-api", attributes: [("url.template", .Str("/v1/profiles/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ProfileListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListProfiles", method: "Profiles/ListProfiles", system: "steel-api", attributes: [("url.template", .Str("/v1/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ProfileListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> Profile
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Steel.UpdateProfile", method: "Profiles/UpdateProfile", system: "steel-api", attributes: [("url.template", .Str("/v1/profiles/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

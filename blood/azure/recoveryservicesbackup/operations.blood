@@ -40,6 +40,7 @@ pub fn bms_trigger_data_move(req: BMSTriggerDataMoveRequest) -> BMSTriggerDataMo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.BMSTriggerDataMove", method: "Recoveryservicesbackup/BMSTriggerDataMove", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig/triggerDataMove")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => bms_trigger_data_move_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.DeletePrivateEndpointConnection", method: "Recoveryservicesbackup/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn delete_protected_item(req: DeleteProtectedItemRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.DeleteProtectedItem", method: "Recoveryservicesbackup/DeleteProtectedItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn delete_protection_intent(req: DeleteProtectionIntentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.DeleteProtectionIntent", method: "Recoveryservicesbackup/DeleteProtectionIntent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/backupProtectionIntent/{intentObjectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.intent_object_name", .Str(req.intent_object_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("intentObjectName", distilled.to_value(req.intent_object_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +154,7 @@ pub fn delete_protection_policy(req: DeleteProtectionPolicyRequest) -> DeletePro
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.DeleteProtectionPolicy", method: "Recoveryservicesbackup/DeleteProtectionPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_protection_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn delete_resource_guard_proxy(req: DeleteResourceGuardProxyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.DeleteResourceGuardProxy", method: "Recoveryservicesbackup/DeleteResourceGuardProxy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupResourceGuardProxies/{resourceGuardProxyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.resource_guard_proxy_name", .Str(req.resource_guard_proxy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("resourceGuardProxyName", distilled.to_value(req.resource_guard_proxy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -215,6 +221,7 @@ pub fn execute_configure_source_scan(req: ExecuteConfigureSourceScanRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ExecuteConfigureSourceScan", method: "Recoveryservicesbackup/ExecuteConfigureSourceScan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/configureSourceScan")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name))], [], ["scriptContent"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => execute_configure_source_scan_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -239,6 +246,7 @@ pub fn export_job(req: ExportJobRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ExportJob", method: "Recoveryservicesbackup/ExportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobsExport")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -267,6 +275,7 @@ pub fn get_backup_engine(req: GetBackupEngineRequest) -> GetBackupEngineResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupEngine", method: "Recoveryservicesbackup/GetBackupEngine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupEngines/{backupEngineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.backup_engine_name", .Str(req.backup_engine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("backupEngineName", distilled.to_value(req.backup_engine_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBackupEngineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -293,6 +302,7 @@ pub fn get_backup_operation_result(req: GetBackupOperationResultRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupOperationResult", method: "Recoveryservicesbackup/GetBackupOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupOperationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -318,6 +328,7 @@ pub fn get_backup_operation_status(req: GetBackupOperationStatusRequest) -> Oper
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupOperationStatus", method: "Recoveryservicesbackup/GetBackupOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupOperations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +350,7 @@ pub fn get_backup_resource_encryption_config(req: GetBackupResourceEncryptionCon
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupResourceEncryptionConfig", method: "Recoveryservicesbackup/GetBackupResourceEncryptionConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupEncryptionConfigs/backupResourceEncryptionConfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBackupResourceEncryptionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +372,7 @@ pub fn get_backup_resource_storage_configs_non_crr(req: GetBackupResourceStorage
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupResourceStorageConfigsNonCRR", method: "Recoveryservicesbackup/GetBackupResourceStorageConfigsNonCRR", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBackupResourceStorageConfigsNonCRRResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -381,6 +394,7 @@ pub fn get_backup_resource_vault_config(req: GetBackupResourceVaultConfigRequest
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupResourceVaultConfig", method: "Recoveryservicesbackup/GetBackupResourceVaultConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupconfig/vaultconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBackupResourceVaultConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -408,6 +422,7 @@ pub fn get_backup_status(req: GetBackupStatusRequest) -> BackupStatusResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBackupStatus", method: "Recoveryservicesbackup/GetBackupStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{azureRegion}/backupStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.azure_region", .Str(req.azure_region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("azureRegion", distilled.to_value(req.azure_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BackupStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -430,6 +445,7 @@ pub fn get_bms_prepare_data_move_operation_result(req: GetBMSPrepareDataMoveOper
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetBMSPrepareDataMoveOperationResult", method: "Recoveryservicesbackup/GetBMSPrepareDataMoveOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrepareDataMoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -454,6 +470,7 @@ pub fn get_export_jobs_operation_result(req: GetExportJobsOperationResultRequest
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetExportJobsOperationResult", method: "Recoveryservicesbackup/GetExportJobsOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobs/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExportJobsOperationResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -476,6 +493,7 @@ pub fn get_get_tiering_cost_operation_result(req: GetGetTieringCostOperationResu
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetGetTieringCostOperationResult", method: "Recoveryservicesbackup/GetGetTieringCostOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTieringCost/default/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TieringCostInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -498,6 +516,7 @@ pub fn get_job_detail(req: GetJobDetailRequest) -> GetJobDetailResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetJobDetail", method: "Recoveryservicesbackup/GetJobDetail", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetJobDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -522,6 +541,7 @@ pub fn get_job_operation_result(req: GetJobOperationResultRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetJobOperationResult", method: "Recoveryservicesbackup/GetJobOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobs/{jobName}/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("jobName", distilled.to_value(req.job_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -544,6 +564,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> OperationStatus
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetOperationStatus", method: "Recoveryservicesbackup/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig/operationStatus/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -566,6 +587,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetPrivateEndpointConnection", method: "Recoveryservicesbackup/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -590,6 +612,7 @@ pub fn get_private_endpoint_operation_status(req: GetPrivateEndpointOperationSta
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetPrivateEndpointOperationStatus", method: "Recoveryservicesbackup/GetPrivateEndpointOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName}/operationsStatus/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -620,6 +643,7 @@ pub fn get_protected_item(req: GetProtectedItemRequest) -> GetProtectedItemRespo
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectedItem", method: "Recoveryservicesbackup/GetProtectedItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectedItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -648,6 +672,7 @@ pub fn get_protected_item_operation_result(req: GetProtectedItemOperationResultR
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectedItemOperationResult", method: "Recoveryservicesbackup/GetProtectedItemOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectedItemOperationResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -679,6 +704,7 @@ pub fn get_protected_item_operation_status(req: GetProtectedItemOperationStatusR
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectedItemOperationStatus", method: "Recoveryservicesbackup/GetProtectedItemOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/operationsStatus/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -703,6 +729,7 @@ pub fn get_protection_container(req: GetProtectionContainerRequest) -> GetProtec
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionContainer", method: "Recoveryservicesbackup/GetProtectionContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectionContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -729,6 +756,7 @@ pub fn get_protection_container_operation_result(req: GetProtectionContainerOper
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionContainerOperationResult", method: "Recoveryservicesbackup/GetProtectionContainerOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectionContainerOperationResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -753,6 +781,7 @@ pub fn get_protection_container_refresh_operation_result(req: GetProtectionConta
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionContainerRefreshOperationResult", method: "Recoveryservicesbackup/GetProtectionContainerRefreshOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -781,6 +810,7 @@ pub fn get_protection_container_refresh_operation_status(req: GetProtectionConta
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionContainerRefreshOperationStatus", method: "Recoveryservicesbackup/GetProtectionContainerRefreshOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/operationsStatus/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -806,6 +836,7 @@ pub fn get_protection_intent(req: GetProtectionIntentRequest) -> GetProtectionIn
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionIntent", method: "Recoveryservicesbackup/GetProtectionIntent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/backupProtectionIntent/{intentObjectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.intent_object_name", .Str(req.intent_object_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("intentObjectName", distilled.to_value(req.intent_object_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectionIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -830,6 +861,7 @@ pub fn get_protection_policy(req: GetProtectionPolicyRequest) -> GetProtectionPo
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionPolicy", method: "Recoveryservicesbackup/GetProtectionPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -854,6 +886,7 @@ pub fn get_protection_policy_operation_result(req: GetProtectionPolicyOperationR
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionPolicyOperationResult", method: "Recoveryservicesbackup/GetProtectionPolicyOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupPolicies/{policyName}/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("policyName", distilled.to_value(req.policy_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProtectionPolicyOperationResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -881,6 +914,7 @@ pub fn get_protection_policy_operation_status(req: GetProtectionPolicyOperationS
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetProtectionPolicyOperationStatus", method: "Recoveryservicesbackup/GetProtectionPolicyOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupPolicies/{policyName}/operations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("policyName", distilled.to_value(req.policy_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -911,6 +945,7 @@ pub fn get_recovery_point(req: GetRecoveryPointRequest) -> GetRecoveryPointRespo
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetRecoveryPoint", method: "Recoveryservicesbackup/GetRecoveryPoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints/{recoveryPointId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.recovery_point_id", .Str(req.recovery_point_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("recoveryPointId", distilled.to_value(req.recovery_point_id))], [], ["secretData"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecoveryPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -954,6 +989,7 @@ pub fn get_recovery_point_rp_extended_info(req: GetRecoveryPointRPExtendedInfoRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetRecoveryPointRPExtendedInfo", method: "Recoveryservicesbackup/GetRecoveryPointRPExtendedInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/getRPExtendedInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_recovery_point_rp_extended_info_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -988,6 +1024,7 @@ pub fn get_recovery_point_rp_extended_info_operation_result(req: GetRecoveryPoin
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetRecoveryPointRPExtendedInfoOperationResult", method: "Recoveryservicesbackup/GetRecoveryPointRPExtendedInfoOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/getRPExtendedInfoOperationResult/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_recovery_point_rp_extended_info_operation_result_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1010,6 +1047,7 @@ pub fn get_resource_guard_proxy(req: GetResourceGuardProxyRequest) -> GetResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetResourceGuardProxy", method: "Recoveryservicesbackup/GetResourceGuardProxy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupResourceGuardProxies")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetResourceGuardProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1066,6 +1104,7 @@ pub fn get_resource_guard_proxy2(req: GetResourceGuardProxyRequest2) -> GetResou
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetResourceGuardProxy2", method: "Recoveryservicesbackup/GetResourceGuardProxy2", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupResourceGuardProxies/{resourceGuardProxyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.resource_guard_proxy_name", .Str(req.resource_guard_proxy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("resourceGuardProxyName", distilled.to_value(req.resource_guard_proxy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetResourceGuardProxyResponse2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1093,6 +1132,7 @@ pub fn get_security_pin(req: GetSecurityPINRequest) -> TokenInformation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetSecurityPIN", method: "Recoveryservicesbackup/GetSecurityPIN", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupSecurityPIN")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TokenInformation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1115,6 +1155,7 @@ pub fn get_tiering_cost_operation_status(req: GetTieringCostOperationStatusReque
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetTieringCostOperationStatus", method: "Recoveryservicesbackup/GetTieringCostOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTieringCost/default/operationsStatus/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1137,6 +1178,7 @@ pub fn get_validate_operation_result(req: GetValidateOperationResultRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetValidateOperationResult", method: "Recoveryservicesbackup/GetValidateOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupValidateOperationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1162,6 +1204,7 @@ pub fn get_validate_operation_status(req: GetValidateOperationStatusRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.GetValidateOperationStatus", method: "Recoveryservicesbackup/GetValidateOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupValidateOperationsStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("operationId", distilled.to_value(req.operation_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1191,6 +1234,7 @@ pub fn list_backup_engines(req: ListBackupEnginesRequest) -> ListBackupEnginesRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupEngines", method: "Recoveryservicesbackup/ListBackupEngines", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupEngines")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupEnginesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1253,6 +1297,7 @@ pub fn list_backup_jobs(req: ListBackupJobsRequest) -> ListBackupJobsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupJobs", method: "Recoveryservicesbackup/ListBackupJobs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1313,6 +1358,7 @@ pub fn list_backup_policies(req: ListBackupPoliciesRequest) -> ListBackupPolicie
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupPolicies", method: "Recoveryservicesbackup/ListBackupPolicies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1376,6 +1422,7 @@ pub fn list_backup_protectable_items(req: ListBackupProtectableItemsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupProtectableItems", method: "Recoveryservicesbackup/ListBackupProtectableItems", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectableItems")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupProtectableItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1438,6 +1485,7 @@ pub fn list_backup_protected_items(req: ListBackupProtectedItemsRequest) -> List
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupProtectedItems", method: "Recoveryservicesbackup/ListBackupProtectedItems", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectedItems")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupProtectedItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1497,6 +1545,7 @@ pub fn list_backup_protection_containers(req: ListBackupProtectionContainersRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupProtectionContainers", method: "Recoveryservicesbackup/ListBackupProtectionContainers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectionContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupProtectionContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1559,6 +1608,7 @@ pub fn list_backup_protection_intent(req: ListBackupProtectionIntentRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupProtectionIntent", method: "Recoveryservicesbackup/ListBackupProtectionIntent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupProtectionIntents")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupProtectionIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1621,6 +1671,7 @@ pub fn list_backup_usage_summaries(req: ListBackupUsageSummariesRequest) -> List
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupUsageSummaries", method: "Recoveryservicesbackup/ListBackupUsageSummaries", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupUsageSummaries")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupUsageSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1688,6 +1739,7 @@ pub fn list_backup_workload_items(req: ListBackupWorkloadItemsRequest) -> ListBa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListBackupWorkloadItems", method: "Recoveryservicesbackup/ListBackupWorkloadItems", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/items")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListBackupWorkloadItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1747,6 +1799,7 @@ pub fn list_deleted_protection_containers(req: ListDeletedProtectionContainersRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListDeletedProtectionContainers", method: "Recoveryservicesbackup/ListDeletedProtectionContainers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupDeletedProtectionContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListDeletedProtectionContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1818,6 +1871,7 @@ pub fn list_item_level_recovery_connection_instant_item_recovery_operation_resul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListItemLevelRecoveryConnectionInstantItemRecoveryOperationResult", method: "Recoveryservicesbackup/ListItemLevelRecoveryConnectionInstantItemRecoveryOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints/{recoveryPointId}/listInstantItemRecoveryOperationResult")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.recovery_point_id", .Str(req.recovery_point_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("recoveryPointId", distilled.to_value(req.recovery_point_id))], [], ["scriptContent"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InstantItemRecoveryTarget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1834,6 +1888,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ClientDiscoveryResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListOperations", method: "Recoveryservicesbackup/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.RecoveryServices/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClientDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1895,6 +1950,7 @@ pub fn list_protectable_containers(req: ListProtectableContainersRequest) -> Lis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListProtectableContainers", method: "Recoveryservicesbackup/ListProtectableContainers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectableContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListProtectableContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1960,6 +2016,7 @@ pub fn list_recovery_points(req: ListRecoveryPointsRequest) -> ListRecoveryPoint
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListRecoveryPoints", method: "Recoveryservicesbackup/ListRecoveryPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], ["secretData"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListRecoveryPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2029,6 +2086,7 @@ pub fn list_recovery_points_recommended_for_move(req: ListRecoveryPointsRecommen
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ListRecoveryPointsRecommendedForMove", method: "Recoveryservicesbackup/ListRecoveryPointsRecommendedForMove", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPointsRecommendedForMove")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("nextLink", distilled.told(req.next_link))], [], ["secretData"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListRecoveryPointsRecommendedForMoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2101,6 +2159,7 @@ pub fn move_bms_prepare_data(req: MoveBMSPrepareDataRequest) -> MoveBMSPrepareDa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.MoveBMSPrepareData", method: "Recoveryservicesbackup/MoveBMSPrepareData", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig/prepareDataMove")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => move_bms_prepare_data_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2145,6 +2204,7 @@ pub fn move_recovery_point(req: MoveRecoveryPointRequest) -> MoveRecoveryPointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.MoveRecoveryPoint", method: "Recoveryservicesbackup/MoveRecoveryPoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints/{recoveryPointId}/move")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.recovery_point_id", .Str(req.recovery_point_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("recoveryPointId", distilled.to_value(req.recovery_point_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => move_recovery_point_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2175,6 +2235,7 @@ pub fn patch_backup_resource_storage_configs_non_crr(req: PatchBackupResourceSto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.PatchBackupResourceStorageConfigsNonCRR", method: "Recoveryservicesbackup/PatchBackupResourceStorageConfigsNonCRR", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2201,6 +2262,7 @@ pub fn post_fetch_tiering_cost(req: PostFetchTieringCostRequest) -> TieringCostI
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.PostFetchTieringCost", method: "Recoveryservicesbackup/PostFetchTieringCost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTieringCost/default/fetchTieringCost")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TieringCostInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2246,6 +2308,7 @@ pub fn protected_items_create_or_update(req: ProtectedItemsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ProtectedItemsCreateOrUpdate", method: "Recoveryservicesbackup/ProtectedItemsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => protected_items_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2275,6 +2338,7 @@ pub fn protection_containers_inquire(req: ProtectionContainersInquireRequest) ->
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ProtectionContainersInquire", method: "Recoveryservicesbackup/ProtectionContainersInquire", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/inquire")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2308,6 +2372,7 @@ pub fn protection_intent_create_or_update(req: ProtectionIntentCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ProtectionIntentCreateOrUpdate", method: "Recoveryservicesbackup/ProtectionIntentCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/backupProtectionIntent/{intentObjectName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.intent_object_name", .Str(req.intent_object_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("intentObjectName", distilled.to_value(req.intent_object_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProtectionIntentCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2340,6 +2405,7 @@ pub fn protection_policies_create_or_update(req: ProtectionPoliciesCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ProtectionPoliciesCreateOrUpdate", method: "Recoveryservicesbackup/ProtectionPoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProtectionPoliciesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2380,6 +2446,7 @@ pub fn provision_item_level_recovery_connection(req: ProvisionItemLevelRecoveryC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ProvisionItemLevelRecoveryConnection", method: "Recoveryservicesbackup/ProvisionItemLevelRecoveryConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints/{recoveryPointId}/provisionInstantItemRecovery")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.recovery_point_id", .Str(req.recovery_point_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("recoveryPointId", distilled.to_value(req.recovery_point_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2410,6 +2477,7 @@ pub fn put_backup_resource_vault_config(req: PutBackupResourceVaultConfigRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.PutBackupResourceVaultConfig", method: "Recoveryservicesbackup/PutBackupResourceVaultConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupconfig/vaultconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutBackupResourceVaultConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2449,6 +2517,7 @@ pub fn put_private_endpoint_connection(req: PutPrivateEndpointConnectionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.PutPrivateEndpointConnection", method: "Recoveryservicesbackup/PutPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => put_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2480,6 +2549,7 @@ pub fn put_resource_guard_proxy(req: PutResourceGuardProxyRequest) -> PutResourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.PutResourceGuardProxy", method: "Recoveryservicesbackup/PutResourceGuardProxy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupResourceGuardProxies/{resourceGuardProxyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.resource_guard_proxy_name", .Str(req.resource_guard_proxy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("resourceGuardProxyName", distilled.to_value(req.resource_guard_proxy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutResourceGuardProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2508,6 +2578,7 @@ pub fn refresh_protection_container(req: RefreshProtectionContainerRequest) -> (
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.RefreshProtectionContainer", method: "Recoveryservicesbackup/RefreshProtectionContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/refreshContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2550,6 +2621,7 @@ pub fn register_protection_container(req: RegisterProtectionContainerRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.RegisterProtectionContainer", method: "Recoveryservicesbackup/RegisterProtectionContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => register_protection_container_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2580,6 +2652,7 @@ pub fn resource_guard_proxy_unlock_delete(req: ResourceGuardProxyUnlockDeleteReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ResourceGuardProxyUnlockDelete", method: "Recoveryservicesbackup/ResourceGuardProxyUnlockDelete", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupResourceGuardProxies/{resourceGuardProxyName}/unlockDelete")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.resource_guard_proxy_name", .Str(req.resource_guard_proxy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("resourceGuardProxyName", distilled.to_value(req.resource_guard_proxy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UnlockDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2610,6 +2683,7 @@ pub fn revoke_item_level_recovery_connection(req: RevokeItemLevelRecoveryConnect
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.RevokeItemLevelRecoveryConnection", method: "Recoveryservicesbackup/RevokeItemLevelRecoveryConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints/{recoveryPointId}/revokeInstantItemRecovery")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.recovery_point_id", .Str(req.recovery_point_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("recoveryPointId", distilled.to_value(req.recovery_point_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2647,6 +2721,7 @@ pub fn trigger_backup(req: TriggerBackupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.TriggerBackup", method: "Recoveryservicesbackup/TriggerBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/backup")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2671,6 +2746,7 @@ pub fn trigger_job_cancellation(req: TriggerJobCancellationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.TriggerJobCancellation", method: "Recoveryservicesbackup/TriggerJobCancellation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupJobs/{jobName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2717,6 +2793,7 @@ pub fn trigger_restore(req: TriggerRestoreRequest) -> TriggerRestoreResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.TriggerRestore", method: "Recoveryservicesbackup/TriggerRestore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}/protectedItems/{protectedItemName}/recoveryPoints/{recoveryPointId}/restore")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone())), ("azure.protected_item_name", .Str(req.protected_item_name.clone())), ("azure.recovery_point_id", .Str(req.recovery_point_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name)), ("protectedItemName", distilled.to_value(req.protected_item_name)), ("recoveryPointId", distilled.to_value(req.recovery_point_id))], ["secretKeyUrl", "secretKeyVaultId"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_restore_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2753,6 +2830,7 @@ pub fn trigger_validate_operation(req: TriggerValidateOperationRequest) -> Trigg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.TriggerValidateOperation", method: "Recoveryservicesbackup/TriggerValidateOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupTriggerValidateOperation")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], ["secretKeyUrl", "secretKeyVaultId"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_validate_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2779,6 +2857,7 @@ pub fn unregister_protection_container(req: UnregisterProtectionContainerRequest
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.UnregisterProtectionContainer", method: "Recoveryservicesbackup/UnregisterProtectionContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupFabrics/{fabricName}/protectionContainers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone())), ("azure.fabric_name", .Str(req.fabric_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name)), ("fabricName", distilled.to_value(req.fabric_name)), ("containerName", distilled.to_value(req.container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2809,6 +2888,7 @@ pub fn update_backup_resource_encryption_config(req: UpdateBackupResourceEncrypt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.UpdateBackupResourceEncryptionConfig", method: "Recoveryservicesbackup/UpdateBackupResourceEncryptionConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupEncryptionConfigs/backupResourceEncryptionConfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2839,6 +2919,7 @@ pub fn update_backup_resource_storage_configs_non_crr(req: UpdateBackupResourceS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.UpdateBackupResourceStorageConfigsNonCRR", method: "Recoveryservicesbackup/UpdateBackupResourceStorageConfigsNonCRR", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupstorageconfig/vaultstorageconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateBackupResourceStorageConfigsNonCRRResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2869,6 +2950,7 @@ pub fn update_backup_resource_vault_config(req: UpdateBackupResourceVaultConfigR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.UpdateBackupResourceVaultConfig", method: "Recoveryservicesbackup/UpdateBackupResourceVaultConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupconfig/vaultconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateBackupResourceVaultConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2892,6 +2974,7 @@ pub fn validate_feature_support(req: ValidateFeatureSupportRequest) -> AzureVMRe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ValidateFeatureSupport", method: "Recoveryservicesbackup/ValidateFeatureSupport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{azureRegion}/backupValidateFeatures")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.azure_region", .Str(req.azure_region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("azureRegion", distilled.to_value(req.azure_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureVMResourceFeatureSupportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2920,6 +3003,7 @@ pub fn validate_operation(req: ValidateOperationRequest2) -> ValidateOperationsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ValidateOperation", method: "Recoveryservicesbackup/ValidateOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/backupValidateOperation")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vault_name", .Str(req.vault_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vaultName", distilled.to_value(req.vault_name))], ["secretKeyUrl", "secretKeyVaultId"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2950,6 +3034,7 @@ pub fn validate_protection_intent(req: ValidateProtectionIntentRequest) -> PreVa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recoveryservicesbackup.ValidateProtectionIntent", method: "Recoveryservicesbackup/ValidateProtectionIntent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{azureRegion}/backupPreValidateProtection")), ("azure.resource_provider.namespace", .Str("Microsoft.RecoveryServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.azure_region", .Str(req.azure_region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("azureRegion", distilled.to_value(req.azure_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PreValidateEnableBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -33,6 +33,7 @@ pub fn create_push_token_import(req: CreatePushTokenImportRequest) -> PushTokenI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePushTokenImport", method: "PushTokenImports/CreatePushTokenImport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/push_token_imports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_push_token_import_match(f) }, { res, mode => distilled.json_body<PushTokenImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn get_push_token_import(req: GetPushTokenImportRequest) -> PushTokenImport
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPushTokenImport", method: "PushTokenImports/GetPushTokenImport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/push_token_imports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PushTokenImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_push_token_imports_latest(req: GetPushTokenImportsLatestRequest) -> P
     distilled.push_query(mut target, "integration_id", "${req.integration_id}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPushTokenImportsLatest", method: "PushTokenImports/GetPushTokenImportsLatest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/push_token_imports/latest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PushTokenImportLatest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn push_token_imports_cancel_create(req: PushTokenImportsCancelCreateRequest
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.PushTokenImportsCancelCreate", method: "PushTokenImports/PushTokenImportsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/push_token_imports/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PushTokenImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn push_token_imports_import_unknown_persons_create(req: PushTokenImportsImp
     target.push("/import_unknown_persons/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.PushTokenImportsImportUnknownPersonsCreate", method: "PushTokenImports/PushTokenImportsImportUnknownPersonsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/push_token_imports/{id}/import_unknown_persons/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => push_token_imports_import_unknown_persons_create_match(f) }, { res, mode => distilled.json_body<PushTokenImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

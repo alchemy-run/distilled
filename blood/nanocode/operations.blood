@@ -23,6 +23,7 @@ pub fn ask_side_question(req: AskSideQuestionRequest) -> AskSideQuestionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Nanocode.AskSideQuestion", method: "Nanocode/AskSideQuestion", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/side_question")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<AskSideQuestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn ask_subagent_side_question(req: AskSubagentSideQuestionRequest) -> AskSub
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}/side_question")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.AskSubagentSideQuestion", method: "Nanocode/AskSubagentSideQuestion", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<AskSubagentSideQuestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn cancel_turn(req: CancelTurnRequest) -> CancelTurnResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Nanocode.CancelTurn", method: "Nanocode/CancelTurn", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/turns/{request_id}/cancel")), ("nanocode.session", .Str(req.session.clone())), ("nanocode.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<CancelTurnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn close_subagent(req: CloseSubagentRequest) -> CloseSubagentResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}/close")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.CloseSubagent", method: "Nanocode/CloseSubagent", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<CloseSubagentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn create_hand_token(req: CreateHandTokenRequest) -> CreateHandTokenResponse
     target.push("/hands")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Nanocode.CreateHandToken", method: "Nanocode/CreateHandToken", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/hands")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<CreateHandTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn create_turn(req: CreateTurnRequest) -> CreateTurnResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Nanocode.CreateTurn", method: "Nanocode/CreateTurn", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/turns")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_turn_match(f) }, { res, mode => distilled.json_body<CreateTurnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +179,7 @@ pub fn get_blob(req: GetBlobRequest, f: ([u8]) -> () fails E) -> http.ClientHead
     distilled.push_label(mut target, "digest", req.digest)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Nanocode.GetBlob", method: "Nanocode/GetBlob", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/blobs/{digest}")), ("nanocode.session", .Str(req.session.clone())), ("nanocode.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("digest", distilled.to_value(req.digest))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => nanocode.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -191,6 +198,7 @@ pub fn get_file(req: GetFileRequest, f: ([u8]) -> () fails E) -> http.ClientHead
     distilled.push_greedy_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Nanocode.GetFile", method: "Nanocode/GetFile", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/files/{path+}")), ("nanocode.session", .Str(req.session.clone())), ("nanocode.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("path", distilled.to_value(req.path))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => nanocode.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn get_session_metrics(req: GetSessionMetricsRequest) -> GetSessionMetricsRe
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Nanocode.GetSessionMetrics", method: "Nanocode/GetSessionMetrics", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/metrics")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<GetSessionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn get_subagent(req: GetSubagentRequest) -> GetSubagentResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.GetSubagent", method: "Nanocode/GetSubagent", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<GetSubagentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -244,6 +254,7 @@ pub fn get_turn(req: GetTurnRequest) -> GetTurnResponse
     distilled.push_label(mut target, "request_id", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Nanocode.GetTurn", method: "Nanocode/GetTurn", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/turns/{request_id}")), ("nanocode.session", .Str(req.session.clone())), ("nanocode.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<GetTurnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -264,6 +275,7 @@ pub fn interrupt_subagent(req: InterruptSubagentRequest) -> InterruptSubagentRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}/interrupt")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.InterruptSubagent", method: "Nanocode/InterruptSubagent", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<InterruptSubagentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -289,6 +301,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Nanocode.ListEvents", method: "Nanocode/ListEvents", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/events")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit)), ("max_bytes", distilled.told(req.max_bytes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -313,6 +326,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
         distilled.set_fact(mut facts, "nanocode.path", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Nanocode.ListFiles", method: "Nanocode/ListFiles", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("path", distilled.told(req.path)), ("list", distilled.to_value(req.list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -329,6 +343,7 @@ pub fn list_hands(req: ListHandsRequest) -> ListHandsResponse
     target.push("/hands")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Nanocode.ListHands", method: "Nanocode/ListHands", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/hands")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<ListHandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -358,6 +373,7 @@ pub fn list_subagent_events(req: ListSubagentEventsRequest) -> ListSubagentEvent
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}/events")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.ListSubagentEvents", method: "Nanocode/ListSubagentEvents", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit)), ("subtree", distilled.told(req.subtree))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<ListSubagentEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -380,6 +396,7 @@ pub fn list_subagents(req: ListSubagentsRequest) -> ListSubagentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Nanocode.ListSubagents", method: "Nanocode/ListSubagents", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/subagents")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<ListSubagentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -407,6 +424,7 @@ pub fn send_subagent_message(req: SendSubagentMessageRequest) -> SendSubagentMes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}/messages")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.SendSubagentMessage", method: "Nanocode/SendSubagentMessage", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<SendSubagentMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -433,6 +451,7 @@ pub fn set_subagent_budget(req: SetSubagentBudgetRequest) -> SetSubagentBudgetRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sessions/{session}/subagents/{agent_id}/budget")), ("nanocode.session", .Str(req.session.clone()))]
     distilled.set_fact(mut facts, "nanocode.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Nanocode.SetSubagentBudget", method: "Nanocode/SetSubagentBudget", system: "nanocode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<SetSubagentBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -457,6 +476,7 @@ pub fn stream_events(req: StreamEventsRequest, f: (move EventFrame) -> () fails 
     headers.push(("Accept", req.accept.to_str()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Nanocode.StreamEvents", method: "Nanocode/StreamEvents", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/events")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("Accept", distilled.to_value(req.accept)), ("live", distilled.to_value(req.live)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.stream<EventFrame>(op, to, call, { f => nanocode.api_match(f) }, .Sse(distilled.SseOptions { done: .Some("[DONE]"), error: ["error"], envelope: true }), { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -506,6 +526,7 @@ pub fn stream_turn(req: StreamTurnRequest, f: (move EventFrame) -> () fails E)
     headers.push(("Accept", req.accept.to_str()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Nanocode.StreamTurn", method: "Nanocode/StreamTurn", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/turns")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("Accept", distilled.to_value(req.accept))], [], [], []) }
     match move distilled.stream<EventFrame>(op, to, call, { f => stream_turn_match(f) }, .Sse(distilled.SseOptions { done: .Some("[DONE]"), error: ["error"], envelope: true }), { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => match found.id {
@@ -536,6 +557,7 @@ pub fn upload_file(req: UploadFileRequest) -> UploadFileResponse
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Nanocode.UploadFile", method: "Nanocode/UploadFile", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/files")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session)), ("name", distilled.to_value(req.name)), ("replace", distilled.told(req.replace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { res, mode => distilled.json_body<UploadFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)
@@ -562,6 +584,7 @@ pub fn warm_session(req: WarmSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Nanocode.WarmSession", method: "Nanocode/WarmSession", system: "nanocode-api", attributes: [("url.template", .Str("/sessions/{session}/warm")), ("nanocode.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nanocode.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail nanocode.api_error(found.id, failure)

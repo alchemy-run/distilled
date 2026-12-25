@@ -20,6 +20,7 @@ pub fn find_correlation(req: FindCorrelationRequest) -> FindCorrelationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.FindCorrelation", method: "OzoneSignature/FindCorrelation", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.signature.findCorrelation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dids", distilled.to_value(req.dids)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<FindCorrelationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn find_related_accounts(req: FindRelatedAccountsRequest) -> FindRelatedAcco
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.FindRelatedAccounts", method: "OzoneSignature/FindRelatedAccounts", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.signature.findRelatedAccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("did", distilled.to_value(req.did)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<FindRelatedAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -104,6 +106,7 @@ pub fn search_accounts(req: SearchAccountsRequest) -> SearchAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.SearchAccounts", method: "OzoneSignature/SearchAccounts", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.signature.searchAccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("values", distilled.to_value(req.values)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<SearchAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

@@ -36,6 +36,7 @@ pub fn create_file_ingest_source(req: CreateFileIngestSourceRequest) -> FileInge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateFileIngestSource", method: "FileIngestSourceService/CreateFileIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/fileIngestSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_file_ingest_source_match(f) }, { res, mode => distilled.json_body<FileIngestSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn delete_file_ingest_source(req: DeleteFileIngestSourceRequest) -> ()
     distilled.push_label(mut target, "fileIngestSourceId", req.file_ingest_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteFileIngestSource", method: "FileIngestSourceService/DeleteFileIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/fileIngestSource/{fileIngestSourceId}")), ("starburst_galaxy.file_ingest_source_id", .Str(req.file_ingest_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileIngestSourceId", distilled.to_value(req.file_ingest_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_ingest_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn get_file_ingest_source(req: GetFileIngestSourceRequest) -> FileIngestSour
     distilled.push_label(mut target, "fileIngestSourceId", req.file_ingest_source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetFileIngestSource", method: "FileIngestSourceService/GetFileIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/fileIngestSource/{fileIngestSourceId}")), ("starburst_galaxy.file_ingest_source_id", .Str(req.file_ingest_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileIngestSourceId", distilled.to_value(req.file_ingest_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_ingest_source_match(f) }, { res, mode => distilled.json_body<FileIngestSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn list_file_ingest_sources(req: ListFileIngestSourcesRequest) -> PaginatedF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListFileIngestSources", method: "FileIngestSourceService/ListFileIngestSources", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/fileIngestSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_ingest_sources_match(f) }, { res, mode => distilled.json_body<PaginatedFileIngestSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn update_file_ingest_source(req: UpdateFileIngestSourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateFileIngestSource", method: "FileIngestSourceService/UpdateFileIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/fileIngestSource/{fileIngestSourceId}")), ("starburst_galaxy.file_ingest_source_id", .Str(req.file_ingest_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileIngestSourceId", distilled.to_value(req.file_ingest_source_id))], ["secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_ingest_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

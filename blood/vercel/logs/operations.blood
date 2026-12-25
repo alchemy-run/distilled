@@ -39,6 +39,7 @@ pub fn get_runtime_logs(req: GetRuntimeLogsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetRuntimeLogs", method: "Logs/GetRuntimeLogs", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/deployments/{deploymentId}/runtime-logs")), ("vercel.project_id", .Str(req.project_id.clone())), ("vercel.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("deploymentId", distilled.to_value(req.deployment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runtime_logs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

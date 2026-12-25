@@ -22,6 +22,7 @@ pub fn create_template_tag(req: CreateTemplateTagRequest) -> AssignedTemplateTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateTemplateTag", method: "Tags/CreateTemplateTag", system: "e2b-api", attributes: [("url.template", .Str("/templates/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<AssignedTemplateTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_template_tags(req: DeleteTemplateTagsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "E2b.DeleteTemplateTags", method: "Tags/DeleteTemplateTags", system: "e2b-api", attributes: [("url.template", .Str("/templates/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_template_tag_count(req: GetTemplateTagCountRequest) -> TemplateTagsCo
     target.push("/tags/count")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplateTagCount", method: "Tags/GetTemplateTagCount", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/tags/count")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateTagsCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn get_template_tag_exists(req: GetTemplateTagExistsRequest) -> TemplateTagE
     distilled.push_query(mut target, "tag", req.tag)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplateTagExists", method: "Tags/GetTemplateTagExists", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/tags/exists")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("tag", distilled.to_value(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateTagExistsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn list_template_tag_assignments(req: ListTemplateTagAssignmentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTemplateTagAssignments", method: "Tags/ListTemplateTagAssignments", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/tags/{tag}/assignments")), ("e2b.template_id", .Str(req.template_id.clone())), ("e2b.tag", .Str(req.tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("tag", distilled.to_value(req.tag)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateTagAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn list_template_tag_groups(req: ListTemplateTagGroupsRequest) -> TemplateTa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTemplateTagGroups", method: "Tags/ListTemplateTagGroups", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/tags/groups")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("assignmentLimit", distilled.told(req.assignment_limit)), ("tagsLimit", distilled.told(req.tags_limit)), ("tagsCursor", distilled.told(req.tags_cursor)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateTagGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -153,6 +159,7 @@ pub fn list_template_tags(req: ListTemplateTagsRequest) -> Vec<TemplateTag>
     target.push("/tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTemplateTags", method: "Tags/ListTemplateTags", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/tags")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<TemplateTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

@@ -15,6 +15,7 @@ pub fn list_shared_regions(req: ListSharedRegionsRequest) -> Vec<Region>
     let target: str = "/shared-regions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListSharedRegions", method: "Regions/ListSharedRegions", system: "daytona-api", attributes: [("url.template", .Str("/shared-regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<Region>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

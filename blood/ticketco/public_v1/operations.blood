@@ -28,6 +28,7 @@ pub fn download_match_tickets(req: DownloadMatchTicketsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.DownloadMatchTickets", method: "PublicV1/DownloadMatchTickets", system: "ticketco-api", attributes: [("url.template", .Str("/couponization/v1/{account_id}/{order_uuid}/match_tickets/download")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.order_uuid", .Str(req.order_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_uuid", distilled.to_value(req.order_uuid)), ("items_uuids", distilled.to_value(req.items_uuids)), ("disposition", distilled.told(req.disposition))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_match_tickets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn download_season_tickets(req: DownloadSeasonTicketsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.DownloadSeasonTickets", method: "PublicV1/DownloadSeasonTickets", system: "ticketco-api", attributes: [("url.template", .Str("/couponization/v1/{account_id}/{order_uuid}/season_tickets/download")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.order_uuid", .Str(req.order_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_uuid", distilled.to_value(req.order_uuid)), ("items_uuids", distilled.to_value(req.items_uuids)), ("disposition", distilled.told(req.disposition))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_season_tickets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_couponization(req: GetCouponizationRequest) -> Couponization
     distilled.push_label(mut target, "order_uuid", req.order_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetCouponization", method: "PublicV1/GetCouponization", system: "ticketco-api", attributes: [("url.template", .Str("/couponization/v1/{account_id}/{order_uuid}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.order_uuid", .Str(req.order_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_uuid", distilled.to_value(req.order_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_couponization_match(f) }, { res, mode => distilled.json_body<Couponization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn list_match_tickets(req: ListMatchTicketsRequest) -> MatchTickets
     target.push("/match_tickets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListMatchTickets", method: "PublicV1/ListMatchTickets", system: "ticketco-api", attributes: [("url.template", .Str("/couponization/v1/{account_id}/{order_uuid}/match_tickets")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.order_uuid", .Str(req.order_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_uuid", distilled.to_value(req.order_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_match_tickets_match(f) }, { res, mode => distilled.json_body<MatchTickets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +139,7 @@ pub fn list_season_tickets(req: ListSeasonTicketsRequest) -> SeasonTickets
     target.push("/season_tickets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSeasonTickets", method: "PublicV1/ListSeasonTickets", system: "ticketco-api", attributes: [("url.template", .Str("/couponization/v1/{account_id}/{order_uuid}/season_tickets")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.order_uuid", .Str(req.order_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("order_uuid", distilled.to_value(req.order_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_season_tickets_match(f) }, { res, mode => distilled.json_body<SeasonTickets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

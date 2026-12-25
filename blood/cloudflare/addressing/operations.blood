@@ -25,6 +25,7 @@ pub fn bulk_create_address_map_ips(req: BulkCreateAddressMapIpsRequest) -> BulkC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateAddressMapIps", method: "Addressing/BulkCreateAddressMapIps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkCreateAddressMapIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn bulk_create_address_map_zones(req: BulkCreateAddressMapZonesRequest) -> B
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateAddressMapZones", method: "Addressing/BulkCreateAddressMapZones", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/zones")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkCreateAddressMapZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn bulk_delete_address_map_ips(req: BulkDeleteAddressMapIpsRequest) -> BulkD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAddressMapIps", method: "Addressing/BulkDeleteAddressMapIps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAddressMapIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn bulk_delete_address_map_zones(req: BulkDeleteAddressMapZonesRequest) -> B
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAddressMapZones", method: "Addressing/BulkDeleteAddressMapZones", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/zones")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAddressMapZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn create_address_map(req: CreateAddressMapRequest) -> CreateAddressMapRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAddressMap", method: "Addressing/CreateAddressMap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_address_map_match(f) }, { res, mode => distilled.json_body<CreateAddressMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +168,7 @@ pub fn create_address_map_account(req: CreateAddressMapAccountRequest) -> Create
     distilled.push_label(mut target, "member_account_id", req.member_account_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAddressMapAccount", method: "Addressing/CreateAddressMapAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/accounts/{member_account_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone())), ("cloudflare.member_account_id", .Str(req.member_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id)), ("member_account_id", distilled.to_value(req.member_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_address_map_account_match(f) }, { res, mode => distilled.json_body<CreateAddressMapAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +204,7 @@ pub fn create_address_map_ips(req: CreateAddressMapIpsRequest) -> CreateAddressM
     distilled.push_label(mut target, "ip_address", req.ip_address)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAddressMapIps", method: "Addressing/CreateAddressMapIps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips/{ip_address}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone())), ("cloudflare.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id)), ("ip_address", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_address_map_ips_match(f) }, { res, mode => distilled.json_body<CreateAddressMapIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +238,7 @@ pub fn create_address_map_zone(req: CreateAddressMapZoneRequest) -> CreateAddres
     distilled.push_label(mut target, "member_zone_id", req.member_zone_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAddressMapZone", method: "Addressing/CreateAddressMapZone", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/zones/{member_zone_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone())), ("cloudflare.member_zone_id", .Str(req.member_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id)), ("member_zone_id", distilled.to_value(req.member_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_address_map_zone_match(f) }, { res, mode => distilled.json_body<CreateAddressMapZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +273,7 @@ pub fn create_loa_document(req: CreateLoaDocumentRequest) -> CreateLoaDocumentRe
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLoaDocument", method: "Addressing/CreateLoaDocument", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/loa_documents")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_loa_document_match(f) }, { res, mode => distilled.json_body<CreateLoaDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +311,7 @@ pub fn create_prefix(req: CreatePrefixRequest) -> CreatePrefixResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePrefix", method: "Addressing/CreatePrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prefix_match(f) }, { res, mode => distilled.json_body<CreatePrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +350,7 @@ pub fn create_prefix_bgp_prefix(req: CreatePrefixBgpPrefixRequest) -> CreatePref
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePrefixBgpPrefix", method: "Addressing/CreatePrefixBgpPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prefix_bgp_prefix_match(f) }, { res, mode => distilled.json_body<CreatePrefixBgpPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +390,7 @@ pub fn create_prefix_delegation(req: CreatePrefixDelegationRequest) -> CreatePre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePrefixDelegation", method: "Addressing/CreatePrefixDelegation", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/delegations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prefix_delegation_match(f) }, { res, mode => distilled.json_body<CreatePrefixDelegationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +432,7 @@ pub fn create_prefix_service_binding(req: CreatePrefixServiceBindingRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePrefixServiceBinding", method: "Addressing/CreatePrefixServiceBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prefix_service_binding_match(f) }, { res, mode => distilled.json_body<CreatePrefixServiceBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +458,7 @@ pub fn create_prefix_validate(req: CreatePrefixValidateRequest) -> CreatePrefixV
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePrefixValidate", method: "Addressing/CreatePrefixValidate", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/validate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePrefixValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -479,6 +493,7 @@ pub fn create_regional_hostname(req: CreateRegionalHostnameRequest) -> CreateReg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRegionalHostname", method: "Addressing/CreateRegionalHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/addressing/regional_hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_regional_hostname_match(f) }, { res, mode => distilled.json_body<CreateRegionalHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +527,7 @@ pub fn delete_address_map(req: DeleteAddressMapRequest) -> DeleteAddressMapRespo
     distilled.push_label(mut target, "address_map_id", req.address_map_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAddressMap", method: "Addressing/DeleteAddressMap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_address_map_match(f) }, { res, mode => distilled.json_body<DeleteAddressMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +562,7 @@ pub fn delete_address_map_account(req: DeleteAddressMapAccountRequest) -> Delete
     distilled.push_label(mut target, "member_account_id", req.member_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAddressMapAccount", method: "Addressing/DeleteAddressMapAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/accounts/{member_account_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone())), ("cloudflare.member_account_id", .Str(req.member_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id)), ("member_account_id", distilled.to_value(req.member_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_address_map_account_match(f) }, { res, mode => distilled.json_body<DeleteAddressMapAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +597,7 @@ pub fn delete_address_map_ips(req: DeleteAddressMapIpsRequest) -> DeleteAddressM
     distilled.push_label(mut target, "ip_address", req.ip_address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAddressMapIps", method: "Addressing/DeleteAddressMapIps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/ips/{ip_address}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone())), ("cloudflare.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id)), ("ip_address", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_address_map_ips_match(f) }, { res, mode => distilled.json_body<DeleteAddressMapIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +632,7 @@ pub fn delete_address_map_zone(req: DeleteAddressMapZoneRequest) -> DeleteAddres
     distilled.push_label(mut target, "member_zone_id", req.member_zone_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAddressMapZone", method: "Addressing/DeleteAddressMapZone", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}/zones/{member_zone_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone())), ("cloudflare.member_zone_id", .Str(req.member_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id)), ("member_zone_id", distilled.to_value(req.member_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_address_map_zone_match(f) }, { res, mode => distilled.json_body<DeleteAddressMapZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +665,7 @@ pub fn delete_prefix(req: DeletePrefixRequest) -> DeletePrefixResponse
     distilled.push_label(mut target, "prefix_id", req.prefix_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePrefix", method: "Addressing/DeletePrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prefix_match(f) }, { res, mode => distilled.json_body<DeletePrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +691,7 @@ pub fn delete_prefix_bgp_prefix(req: DeletePrefixBgpPrefixRequest) -> DeletePref
     distilled.push_label(mut target, "bgp_prefix_id", req.bgp_prefix_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePrefixBgpPrefix", method: "Addressing/DeletePrefixBgpPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone())), ("cloudflare.bgp_prefix_id", .Str(req.bgp_prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id)), ("bgp_prefix_id", distilled.to_value(req.bgp_prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePrefixBgpPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -696,6 +717,7 @@ pub fn delete_prefix_delegation(req: DeletePrefixDelegationRequest) -> DeletePre
     distilled.push_label(mut target, "delegation_id", req.delegation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePrefixDelegation", method: "Addressing/DeletePrefixDelegation", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/delegations/{delegation_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone())), ("cloudflare.delegation_id", .Str(req.delegation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id)), ("delegation_id", distilled.to_value(req.delegation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prefix_delegation_match(f) }, { res, mode => distilled.json_body<DeletePrefixDelegationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +751,7 @@ pub fn delete_prefix_service_binding(req: DeletePrefixServiceBindingRequest) -> 
     distilled.push_label(mut target, "binding_id", req.binding_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePrefixServiceBinding", method: "Addressing/DeletePrefixServiceBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone())), ("cloudflare.binding_id", .Str(req.binding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id)), ("binding_id", distilled.to_value(req.binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prefix_service_binding_match(f) }, { res, mode => distilled.json_body<DeletePrefixBgpPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +783,7 @@ pub fn delete_regional_hostname(req: DeleteRegionalHostnameRequest) -> DeleteReg
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRegionalHostname", method: "Addressing/DeleteRegionalHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/addressing/regional_hostnames/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_regional_hostname_match(f) }, { res, mode => distilled.json_body<DeleteRegionalHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +823,7 @@ pub fn edit_address_map(req: EditAddressMapRequest) -> EditAddressMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditAddressMap", method: "Addressing/EditAddressMap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_address_map_match(f) }, { res, mode => distilled.json_body<EditAddressMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +862,7 @@ pub fn edit_prefix(req: EditPrefixRequest) -> EditPrefixResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPrefix", method: "Addressing/EditPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_prefix_match(f) }, { res, mode => distilled.json_body<EditPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +902,7 @@ pub fn edit_prefix_advertisement_status(req: EditPrefixAdvertisementStatusReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPrefixAdvertisementStatus", method: "Addressing/EditPrefixAdvertisementStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_prefix_advertisement_status_match(f) }, { res, mode => distilled.json_body<EditPrefixAdvertisementStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +944,7 @@ pub fn edit_prefix_bgp_prefix(req: EditPrefixBgpPrefixRequest) -> EditPrefixBgpP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPrefixBgpPrefix", method: "Addressing/EditPrefixBgpPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone())), ("cloudflare.bgp_prefix_id", .Str(req.bgp_prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id)), ("bgp_prefix_id", distilled.to_value(req.bgp_prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_prefix_bgp_prefix_match(f) }, { res, mode => distilled.json_body<EditPrefixBgpPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +981,7 @@ pub fn edit_regional_hostname(req: EditRegionalHostnameRequest) -> EditRegionalH
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRegionalHostname", method: "Addressing/EditRegionalHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/addressing/regional_hostnames/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_regional_hostname_match(f) }, { res, mode => distilled.json_body<EditRegionalHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1012,7 @@ pub fn get_address_map(req: GetAddressMapRequest) -> GetAddressMapResponse
     distilled.push_label(mut target, "address_map_id", req.address_map_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAddressMap", method: "Addressing/GetAddressMap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps/{address_map_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.address_map_id", .Str(req.address_map_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_map_id", distilled.to_value(req.address_map_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_address_map_match(f) }, { res, mode => distilled.json_body<GetAddressMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1043,7 @@ pub fn get_loa_document(req: GetLoaDocumentRequest, f: ([u8]) -> () fails E) -> 
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetLoaDocument", method: "Addressing/GetLoaDocument", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/loa_documents/{loa_document_id}/download")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.loa_document_id", .Str(req.loa_document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("loa_document_id", distilled.to_value(req.loa_document_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_loa_document_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1073,7 @@ pub fn get_prefix(req: GetPrefixRequest) -> GetPrefixResponse
     distilled.push_label(mut target, "prefix_id", req.prefix_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPrefix", method: "Addressing/GetPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prefix_match(f) }, { res, mode => distilled.json_body<GetPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1106,7 @@ pub fn get_prefix_advertisement_status(req: GetPrefixAdvertisementStatusRequest)
     target.push("/bgp/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPrefixAdvertisementStatus", method: "Addressing/GetPrefixAdvertisementStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prefix_advertisement_status_match(f) }, { res, mode => distilled.json_body<GetPrefixAdvertisementStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1106,6 +1139,7 @@ pub fn get_prefix_bgp_prefix(req: GetPrefixBgpPrefixRequest) -> GetPrefixBgpPref
     distilled.push_label(mut target, "bgp_prefix_id", req.bgp_prefix_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPrefixBgpPrefix", method: "Addressing/GetPrefixBgpPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes/{bgp_prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone())), ("cloudflare.bgp_prefix_id", .Str(req.bgp_prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id)), ("bgp_prefix_id", distilled.to_value(req.bgp_prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prefix_bgp_prefix_match(f) }, { res, mode => distilled.json_body<GetPrefixBgpPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1139,6 +1173,7 @@ pub fn get_prefix_service_binding(req: GetPrefixServiceBindingRequest) -> GetPre
     distilled.push_label(mut target, "binding_id", req.binding_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPrefixServiceBinding", method: "Addressing/GetPrefixServiceBinding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone())), ("cloudflare.binding_id", .Str(req.binding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id)), ("binding_id", distilled.to_value(req.binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prefix_service_binding_match(f) }, { res, mode => distilled.json_body<GetPrefixServiceBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1203,7 @@ pub fn get_regional_hostname(req: GetRegionalHostnameRequest) -> GetRegionalHost
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegionalHostname", method: "Addressing/GetRegionalHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/addressing/regional_hostnames/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_regional_hostname_match(f) }, { res, mode => distilled.json_body<GetRegionalHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1225,7 @@ pub fn list_address_maps(req: ListAddressMapsRequest) -> Option<Vec<AddressMaps>
     target.push("/addressing/address_maps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAddressMaps", method: "Addressing/ListAddressMaps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/address_maps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AddressMaps>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1205,6 +1242,7 @@ pub fn list_leases(req: ListLeasesRequest) -> Option<Vec<AddressingLease>>
     target.push("/addressing/leases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLeases", method: "Addressing/ListLeases", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/leases")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AddressingLease>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1221,6 +1259,7 @@ pub fn list_loa_documents(req: ListLoaDocumentsRequest) -> Option<Vec<LoaDocumen
     target.push("/addressing/loa_documents")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLoaDocuments", method: "Addressing/ListLoaDocuments", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/loa_documents")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LoaDocument>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1249,6 +1288,7 @@ pub fn list_prefix_bgp_prefixes(req: ListPrefixBgpPrefixesRequest) -> Option<Vec
     target.push("/bgp/prefixes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPrefixBgpPrefixes", method: "Addressing/ListPrefixBgpPrefixes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bgp/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prefix_bgp_prefixes_match(f) }, { res, mode => distilled.json_body<Option<Vec<IpamBgpPrefixes>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1319,7 @@ pub fn list_prefix_delegations(req: ListPrefixDelegationsRequest) -> Option<Vec<
     target.push("/delegations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPrefixDelegations", method: "Addressing/ListPrefixDelegations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/delegations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prefix_delegations_match(f) }, { res, mode => distilled.json_body<Option<Vec<IpamDelegations>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1299,6 +1340,7 @@ pub fn list_prefixes(req: ListPrefixesRequest) -> Option<Vec<IpamPrefixes>>
     target.push("/addressing/prefixes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPrefixes", method: "Addressing/ListPrefixes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<IpamPrefixes>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1329,6 +1371,7 @@ pub fn list_prefix_service_bindings(req: ListPrefixServiceBindingsRequest) -> Op
     target.push("/bindings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPrefixServiceBindings", method: "Addressing/ListPrefixServiceBindings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prefix_service_bindings_match(f) }, { res, mode => distilled.json_body<Option<Vec<ServiceBinding>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1392,7 @@ pub fn list_regional_hostname_regions(req: ListRegionalHostnameRegionsRequest) -
     target.push("/addressing/regional_hostnames/regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegionalHostnameRegions", method: "Addressing/ListRegionalHostnameRegions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/regional_hostnames/regions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListRegionalHostnameRegionsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1370,6 +1414,7 @@ pub fn list_regional_hostnames(req: ListRegionalHostnamesRequest) -> Option<Vec<
     target.push("/addressing/regional_hostnames")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegionalHostnames", method: "Addressing/ListRegionalHostnames", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/addressing/regional_hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regional_hostnames_match(f) }, { res, mode => distilled.json_body<Option<Vec<RegionalHostnameResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1437,7 @@ pub fn list_services(req: ListServicesRequest) -> Option<Vec<ListServicesRespons
     target.push("/addressing/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListServices", method: "Addressing/ListServices", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/addressing/services")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListServicesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

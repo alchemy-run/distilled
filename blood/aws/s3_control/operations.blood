@@ -42,6 +42,7 @@ pub fn associate_access_grants_identity_center(req: AssociateAccessGrantsIdentit
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.AssociateAccessGrantsIdentityCenter", method: "S3Control/AssociateAccessGrantsIdentityCenter", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/identitycenter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -90,6 +91,7 @@ pub fn create_access_grant(req: CreateAccessGrantRequest) -> CreateAccessGrantRe
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateAccessGrant", method: "S3Control/CreateAccessGrant", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/grant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CreateAccessGrantResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -128,6 +130,7 @@ pub fn create_access_grants_instance(req: CreateAccessGrantsInstanceRequest) -> 
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateAccessGrantsInstance", method: "S3Control/CreateAccessGrantsInstance", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CreateAccessGrantsInstanceResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -172,6 +175,7 @@ pub fn create_access_grants_location(req: CreateAccessGrantsLocationRequest) -> 
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateAccessGrantsLocation", method: "S3Control/CreateAccessGrantsLocation", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/location"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CreateAccessGrantsLocationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -246,6 +250,7 @@ pub fn create_access_point(req: CreateAccessPointRequest) -> CreateAccessPointRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateAccessPoint", method: "S3Control/CreateAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_point_match(f) }, { res, mode => aws.xml_body<CreateAccessPointResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn create_access_point_for_object_lambda(req: CreateAccessPointForObjectLamb
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateAccessPointForObjectLambda", method: "S3Control/CreateAccessPointForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_point_for_object_lambda_match(f) }, { res, mode => aws.xml_body<CreateAccessPointForObjectLambdaResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +409,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResult
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateBucket", method: "S3Control/CreateBucket", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-acl", distilled.told(req.acl)), ("Bucket", distilled.to_value(req.bucket)), ("x-amz-grant-full-control", distilled.told(req.grant_full_control)), ("x-amz-grant-read", distilled.told(req.grant_read)), ("x-amz-grant-read-acp", distilled.told(req.grant_read_acp)), ("x-amz-grant-write", distilled.told(req.grant_write)), ("x-amz-grant-write-acp", distilled.told(req.grant_write_acp)), ("x-amz-bucket-object-lock-enabled", distilled.told(req.object_lock_enabled_for_bucket)), ("x-amz-outpost-id", distilled.told(req.outpost_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => create_bucket_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +479,7 @@ pub fn create_job(req: CreateJobRequest) -> CreateJobResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateJob", method: "S3Control/CreateJob", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_job_match(f) }, { res, mode => aws.xml_body<CreateJobResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +544,7 @@ pub fn create_multi_region_access_point(req: CreateMultiRegionAccessPointRequest
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateMultiRegionAccessPoint", method: "S3Control/CreateMultiRegionAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/v20180820/async-requests/mrap/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multi_region_access_point_match(f) }, { res, mode => aws.xml_body<CreateMultiRegionAccessPointResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +593,7 @@ pub fn create_storage_lens_group(req: CreateStorageLensGroupRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.CreateStorageLensGroup", method: "S3Control/CreateStorageLensGroup", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelensgroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -612,6 +622,7 @@ pub fn delete_access_grant(req: DeleteAccessGrantRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessGrant", method: "S3Control/DeleteAccessGrant", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/grant/{AccessGrantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("AccessGrantId", distilled.to_value(req.access_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -648,6 +659,7 @@ pub fn delete_access_grants_instance(req: DeleteAccessGrantsInstanceRequest) -> 
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessGrantsInstance", method: "S3Control/DeleteAccessGrantsInstance", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -677,6 +689,7 @@ pub fn delete_access_grants_instance_resource_policy(req: DeleteAccessGrantsInst
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessGrantsInstanceResourcePolicy", method: "S3Control/DeleteAccessGrantsInstanceResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/resourcepolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -709,6 +722,7 @@ pub fn delete_access_grants_location(req: DeleteAccessGrantsLocationRequest) -> 
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessGrantsLocation", method: "S3Control/DeleteAccessGrantsLocation", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/location/{AccessGrantsLocationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("AccessGrantsLocationId", distilled.to_value(req.access_grants_location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -757,6 +771,7 @@ pub fn delete_access_point(req: DeleteAccessPointRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessPoint", method: "S3Control/DeleteAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_point_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +813,7 @@ pub fn delete_access_point_for_object_lambda(req: DeleteAccessPointForObjectLamb
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessPointForObjectLambda", method: "S3Control/DeleteAccessPointForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_point_for_object_lambda_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +865,7 @@ pub fn delete_access_point_policy(req: DeleteAccessPointPolicyRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessPointPolicy", method: "S3Control/DeleteAccessPointPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_point_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -891,6 +908,7 @@ pub fn delete_access_point_policy_for_object_lambda(req: DeleteAccessPointPolicy
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessPointPolicyForObjectLambda", method: "S3Control/DeleteAccessPointPolicyForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_point_policy_for_object_lambda_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +945,7 @@ pub fn delete_access_point_scope(req: DeleteAccessPointScopeRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteAccessPointScope", method: "S3Control/DeleteAccessPointScope", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/scope"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -975,6 +994,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteBucket", method: "S3Control/DeleteBucket", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1030,6 +1050,7 @@ pub fn delete_bucket_lifecycle_configuration(req: DeleteBucketLifecycleConfigura
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteBucketLifecycleConfiguration", method: "S3Control/DeleteBucketLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/lifecycleconfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1090,6 +1111,7 @@ pub fn delete_bucket_policy(req: DeleteBucketPolicyRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteBucketPolicy", method: "S3Control/DeleteBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1151,6 +1173,7 @@ pub fn delete_bucket_replication(req: DeleteBucketReplicationRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteBucketReplication", method: "S3Control/DeleteBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1201,6 +1224,7 @@ pub fn delete_bucket_tagging(req: DeleteBucketTaggingRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteBucketTagging", method: "S3Control/DeleteBucketTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1245,6 +1269,7 @@ pub fn delete_job_tagging(req: DeleteJobTaggingRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteJobTagging", method: "S3Control/DeleteJobTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs/{JobId}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_tagging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1331,7 @@ pub fn delete_multi_region_access_point(req: DeleteMultiRegionAccessPointRequest
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteMultiRegionAccessPoint", method: "S3Control/DeleteMultiRegionAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/v20180820/async-requests/mrap/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_multi_region_access_point_match(f) }, { res, mode => aws.xml_body<DeleteMultiRegionAccessPointResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1372,7 @@ pub fn delete_public_access_block(req: DeletePublicAccessBlockRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeletePublicAccessBlock", method: "S3Control/DeletePublicAccessBlock", system: "aws-api", attributes: [("url.template", .Str("/v20180820/configuration/publicAccessBlock"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1383,6 +1410,7 @@ pub fn delete_storage_lens_configuration(req: DeleteStorageLensConfigurationRequ
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteStorageLensConfiguration", method: "S3Control/DeleteStorageLensConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens/{ConfigId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigId", distilled.to_value(req.config_id)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_lens_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1452,7 @@ pub fn delete_storage_lens_configuration_tagging(req: DeleteStorageLensConfigura
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteStorageLensConfigurationTagging", method: "S3Control/DeleteStorageLensConfigurationTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens/{ConfigId}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigId", distilled.to_value(req.config_id)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_lens_configuration_tagging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1488,7 @@ pub fn delete_storage_lens_group(req: DeleteStorageLensGroupRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DeleteStorageLensGroup", method: "S3Control/DeleteStorageLensGroup", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelensgroup/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1506,6 +1536,7 @@ pub fn describe_job(req: DescribeJobRequest) -> DescribeJobResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DescribeJob", method: "S3Control/DescribeJob", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_match(f) }, { res, mode => aws.xml_body<DescribeJobResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1555,6 +1586,7 @@ pub fn describe_multi_region_access_point_operation(req: DescribeMultiRegionAcce
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DescribeMultiRegionAccessPointOperation", method: "S3Control/DescribeMultiRegionAccessPointOperation", system: "aws-api", attributes: [("url.template", .Str("/v20180820/async-requests/mrap/{RequestTokenARN+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("RequestTokenARN", distilled.to_value(req.request_token_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_multi_region_access_point_operation_match(f) }, { res, mode => aws.xml_body<DescribeMultiRegionAccessPointOperationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1622,7 @@ pub fn dissociate_access_grants_identity_center(req: DissociateAccessGrantsIdent
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.DissociateAccessGrantsIdentityCenter", method: "S3Control/DissociateAccessGrantsIdentityCenter", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/identitycenter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1617,6 +1650,7 @@ pub fn get_access_grant(req: GetAccessGrantRequest) -> GetAccessGrantResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessGrant", method: "S3Control/GetAccessGrant", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/grant/{AccessGrantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("AccessGrantId", distilled.to_value(req.access_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessGrantResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1645,6 +1679,7 @@ pub fn get_access_grants_instance(req: GetAccessGrantsInstanceRequest) -> GetAcc
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessGrantsInstance", method: "S3Control/GetAccessGrantsInstance", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessGrantsInstanceResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1675,6 +1710,7 @@ pub fn get_access_grants_instance_for_prefix(req: GetAccessGrantsInstanceForPref
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessGrantsInstanceForPrefix", method: "S3Control/GetAccessGrantsInstanceForPrefix", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/prefix"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("s3prefix", distilled.to_value(req.s3_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessGrantsInstanceForPrefixResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1701,6 +1737,7 @@ pub fn get_access_grants_instance_resource_policy(req: GetAccessGrantsInstanceRe
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessGrantsInstanceResourcePolicy", method: "S3Control/GetAccessGrantsInstanceResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/resourcepolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessGrantsInstanceResourcePolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1728,6 +1765,7 @@ pub fn get_access_grants_location(req: GetAccessGrantsLocationRequest) -> GetAcc
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessGrantsLocation", method: "S3Control/GetAccessGrantsLocation", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/location/{AccessGrantsLocationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("AccessGrantsLocationId", distilled.to_value(req.access_grants_location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessGrantsLocationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1776,6 +1814,7 @@ pub fn get_access_point(req: GetAccessPointRequest) -> GetAccessPointResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPoint", method: "S3Control/GetAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_match(f) }, { res, mode => aws.xml_body<GetAccessPointResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1814,6 +1853,7 @@ pub fn get_access_point_configuration_for_object_lambda(req: GetAccessPointConfi
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointConfigurationForObjectLambda", method: "S3Control/GetAccessPointConfigurationForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_configuration_for_object_lambda_match(f) }, { res, mode => aws.xml_body<GetAccessPointConfigurationForObjectLambdaResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1855,6 +1895,7 @@ pub fn get_access_point_for_object_lambda(req: GetAccessPointForObjectLambdaRequ
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointForObjectLambda", method: "S3Control/GetAccessPointForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_for_object_lambda_match(f) }, { res, mode => aws.xml_body<GetAccessPointForObjectLambdaResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1899,6 +1940,7 @@ pub fn get_access_point_policy(req: GetAccessPointPolicyRequest) -> GetAccessPoi
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointPolicy", method: "S3Control/GetAccessPointPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_policy_match(f) }, { res, mode => aws.xml_body<GetAccessPointPolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1941,6 +1983,7 @@ pub fn get_access_point_policy_for_object_lambda(req: GetAccessPointPolicyForObj
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointPolicyForObjectLambda", method: "S3Control/GetAccessPointPolicyForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_policy_for_object_lambda_match(f) }, { res, mode => aws.xml_body<GetAccessPointPolicyForObjectLambdaResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2028,7 @@ pub fn get_access_point_policy_status(req: GetAccessPointPolicyStatusRequest) ->
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointPolicyStatus", method: "S3Control/GetAccessPointPolicyStatus", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/policyStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_policy_status_match(f) }, { res, mode => aws.xml_body<GetAccessPointPolicyStatusResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2060,7 @@ pub fn get_access_point_policy_status_for_object_lambda(req: GetAccessPointPolic
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointPolicyStatusForObjectLambda", method: "S3Control/GetAccessPointPolicyStatusForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}/policyStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessPointPolicyStatusForObjectLambdaResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2046,6 +2091,7 @@ pub fn get_access_point_scope(req: GetAccessPointScopeRequest) -> GetAccessPoint
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetAccessPointScope", method: "S3Control/GetAccessPointScope", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/scope"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessPointScopeResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2098,6 +2144,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetBucket", method: "S3Control/GetBucket", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetBucketResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2159,6 +2206,7 @@ pub fn get_bucket_lifecycle_configuration(req: GetBucketLifecycleConfigurationRe
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetBucketLifecycleConfiguration", method: "S3Control/GetBucketLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/lifecycleconfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetBucketLifecycleConfigurationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2220,6 +2268,7 @@ pub fn get_bucket_policy(req: GetBucketPolicyRequest) -> GetBucketPolicyResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetBucketPolicy", method: "S3Control/GetBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetBucketPolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2288,6 +2337,7 @@ pub fn get_bucket_replication(req: GetBucketReplicationRequest) -> GetBucketRepl
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetBucketReplication", method: "S3Control/GetBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetBucketReplicationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2341,6 +2391,7 @@ pub fn get_bucket_tagging(req: GetBucketTaggingRequest) -> GetBucketTaggingResul
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetBucketTagging", method: "S3Control/GetBucketTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetBucketTaggingResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2395,6 +2446,7 @@ pub fn get_bucket_versioning(req: GetBucketVersioningRequest) -> GetBucketVersio
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetBucketVersioning", method: "S3Control/GetBucketVersioning", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/versioning"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetBucketVersioningResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2464,6 +2516,7 @@ pub fn get_data_access(req: GetDataAccessRequest) -> GetDataAccessResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetDataAccess", method: "S3Control/GetDataAccess", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/dataaccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("target", distilled.to_value(req.target)), ("permission", distilled.to_value(req.permission)), ("durationSeconds", distilled.told(req.duration_seconds)), ("privilege", distilled.told(req.privilege)), ("targetType", distilled.told(req.target_type)), ("auditContext", distilled.told(req.audit_context)), ("instanceScope", distilled.told(req.instance_scope))], [], ["Credentials"], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetDataAccessResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2508,6 +2561,7 @@ pub fn get_job_tagging(req: GetJobTaggingRequest) -> GetJobTaggingResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetJobTagging", method: "S3Control/GetJobTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs/{JobId}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_tagging_match(f) }, { res, mode => aws.xml_body<GetJobTaggingResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2557,6 +2611,7 @@ pub fn get_multi_region_access_point(req: GetMultiRegionAccessPointRequest) -> G
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetMultiRegionAccessPoint", method: "S3Control/GetMultiRegionAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/v20180820/mrap/instances/{Name+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_multi_region_access_point_match(f) }, { res, mode => aws.xml_body<GetMultiRegionAccessPointResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2602,6 +2657,7 @@ pub fn get_multi_region_access_point_policy(req: GetMultiRegionAccessPointPolicy
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetMultiRegionAccessPointPolicy", method: "S3Control/GetMultiRegionAccessPointPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/mrap/instances/{Name+}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_multi_region_access_point_policy_match(f) }, { res, mode => aws.xml_body<GetMultiRegionAccessPointPolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2698,7 @@ pub fn get_multi_region_access_point_policy_status(req: GetMultiRegionAccessPoin
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetMultiRegionAccessPointPolicyStatus", method: "S3Control/GetMultiRegionAccessPointPolicyStatus", system: "aws-api", attributes: [("url.template", .Str("/v20180820/mrap/instances/{Name+}/policystatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetMultiRegionAccessPointPolicyStatusResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2674,6 +2731,7 @@ pub fn get_multi_region_access_point_routes(req: GetMultiRegionAccessPointRoutes
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetMultiRegionAccessPointRoutes", method: "S3Control/GetMultiRegionAccessPointRoutes", system: "aws-api", attributes: [("url.template", .Str("/v20180820/mrap/instances/{Mrap+}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Mrap", distilled.to_value(req.mrap))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetMultiRegionAccessPointRoutesResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2712,6 +2770,7 @@ pub fn get_public_access_block(req: GetPublicAccessBlockRequest) -> Option<Publi
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetPublicAccessBlock", method: "S3Control/GetPublicAccessBlock", system: "aws-api", attributes: [("url.template", .Str("/v20180820/configuration/publicAccessBlock"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_access_block_match(f) }, { res, mode => aws.xml_body<Option<PublicAccessBlockConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2755,6 +2814,7 @@ pub fn get_storage_lens_configuration(req: GetStorageLensConfigurationRequest) -
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetStorageLensConfiguration", method: "S3Control/GetStorageLensConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens/{ConfigId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigId", distilled.to_value(req.config_id)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_lens_configuration_match(f) }, { res, mode => aws.xml_body<Option<StorageLensConfiguration>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2796,6 +2856,7 @@ pub fn get_storage_lens_configuration_tagging(req: GetStorageLensConfigurationTa
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetStorageLensConfigurationTagging", method: "S3Control/GetStorageLensConfigurationTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens/{ConfigId}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigId", distilled.to_value(req.config_id)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_lens_configuration_tagging_match(f) }, { res, mode => aws.xml_body<GetStorageLensConfigurationTaggingResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2831,6 +2892,7 @@ pub fn get_storage_lens_group(req: GetStorageLensGroupRequest) -> Option<Storage
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.GetStorageLensGroup", method: "S3Control/GetStorageLensGroup", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelensgroup/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<Option<StorageLensGroup>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2878,6 +2940,7 @@ pub fn list_access_grants(req: ListAccessGrantsRequest) -> ListAccessGrantsResul
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListAccessGrants", method: "S3Control/ListAccessGrants", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("granteetype", distilled.told(req.grantee_type)), ("granteeidentifier", distilled.told(req.grantee_identifier)), ("permission", distilled.told(req.permission)), ("grantscope", distilled.told(req.grant_scope)), ("application_arn", distilled.told(req.application_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAccessGrantsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2928,6 +2991,7 @@ pub fn list_access_grants_instances(req: ListAccessGrantsInstancesRequest) -> Li
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListAccessGrantsInstances", method: "S3Control/ListAccessGrantsInstances", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAccessGrantsInstancesResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2980,6 +3044,7 @@ pub fn list_access_grants_locations(req: ListAccessGrantsLocationsRequest) -> Li
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListAccessGrantsLocations", method: "S3Control/ListAccessGrantsLocations", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("locationscope", distilled.told(req.location_scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAccessGrantsLocationsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3058,6 +3123,7 @@ pub fn list_access_points(req: ListAccessPointsRequest) -> ListAccessPointsResul
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListAccessPoints", method: "S3Control/ListAccessPoints", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("bucket", distilled.told(req.bucket)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("dataSourceId", distilled.told(req.data_source_id)), ("dataSourceType", distilled.told(req.data_source_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAccessPointsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3112,6 +3178,7 @@ pub fn list_access_points_for_directory_buckets(req: ListAccessPointsForDirector
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListAccessPointsForDirectoryBuckets", method: "S3Control/ListAccessPointsForDirectoryBuckets", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointfordirectory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("directoryBucket", distilled.told(req.directory_bucket)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAccessPointsForDirectoryBucketsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3190,6 +3257,7 @@ pub fn list_access_points_for_object_lambda(req: ListAccessPointsForObjectLambda
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListAccessPointsForObjectLambda", method: "S3Control/ListAccessPointsForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAccessPointsForObjectLambdaResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3293,6 +3361,7 @@ pub fn list_caller_access_grants(req: ListCallerAccessGrantsRequest) -> ListCall
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListCallerAccessGrants", method: "S3Control/ListCallerAccessGrants", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/caller/grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("grantscope", distilled.told(req.grant_scope)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("allowedByApplication", distilled.told(req.allowed_by_application)), ("instanceScope", distilled.told(req.instance_scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListCallerAccessGrantsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3385,6 +3454,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListJobs", method: "S3Control/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("jobStatuses", distilled.told(req.job_statuses)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => aws.xml_body<ListJobsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3523,7 @@ pub fn list_multi_region_access_points(req: ListMultiRegionAccessPointsRequest) 
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListMultiRegionAccessPoints", method: "S3Control/ListMultiRegionAccessPoints", system: "aws-api", attributes: [("url.template", .Str("/v20180820/mrap/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListMultiRegionAccessPointsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3514,6 +3585,7 @@ pub fn list_regional_buckets(req: ListRegionalBucketsRequest) -> ListRegionalBuc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListRegionalBuckets", method: "S3Control/ListRegionalBuckets", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("x-amz-outpost-id", distilled.told(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListRegionalBucketsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3565,6 +3637,7 @@ pub fn list_storage_lens_configurations(req: ListStorageLensConfigurationsReques
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListStorageLensConfigurations", method: "S3Control/ListStorageLensConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStorageLensConfigurationsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3616,6 +3689,7 @@ pub fn list_storage_lens_groups(req: ListStorageLensGroupsRequest) -> ListStorag
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListStorageLensGroups", method: "S3Control/ListStorageLensGroups", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelensgroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStorageLensGroupsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3695,6 +3769,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.ListTagsForResource", method: "S3Control/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v20180820/tags/{ResourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<ListTagsForResourceResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3731,6 +3806,7 @@ pub fn put_access_grants_instance_resource_policy(req: PutAccessGrantsInstanceRe
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutAccessGrantsInstanceResourcePolicy", method: "S3Control/PutAccessGrantsInstanceResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/resourcepolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<PutAccessGrantsInstanceResourcePolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3772,6 +3848,7 @@ pub fn put_access_point_configuration_for_object_lambda(req: PutAccessPointConfi
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutAccessPointConfigurationForObjectLambda", method: "S3Control/PutAccessPointConfigurationForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_access_point_configuration_for_object_lambda_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3831,6 +3908,7 @@ pub fn put_access_point_policy(req: PutAccessPointPolicyRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutAccessPointPolicy", method: "S3Control/PutAccessPointPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_access_point_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3880,6 +3958,7 @@ pub fn put_access_point_policy_for_object_lambda(req: PutAccessPointPolicyForObj
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutAccessPointPolicyForObjectLambda", method: "S3Control/PutAccessPointPolicyForObjectLambda", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspointforobjectlambda/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_access_point_policy_for_object_lambda_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3922,6 +4001,7 @@ pub fn put_access_point_scope(req: PutAccessPointScopeRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutAccessPointScope", method: "S3Control/PutAccessPointScope", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accesspoint/{Name}/scope"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3979,6 +4059,7 @@ pub fn put_bucket_lifecycle_configuration(req: PutBucketLifecycleConfigurationRe
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutBucketLifecycleConfiguration", method: "S3Control/PutBucketLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/lifecycleconfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4047,6 +4128,7 @@ pub fn put_bucket_policy(req: PutBucketPolicyRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutBucketPolicy", method: "S3Control/PutBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket)), ("x-amz-confirm-remove-self-bucket-access", distilled.told(req.confirm_remove_self_bucket_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4144,6 +4226,7 @@ pub fn put_bucket_replication(req: PutBucketReplicationRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutBucketReplication", method: "S3Control/PutBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4230,6 +4313,7 @@ pub fn put_bucket_tagging(req: PutBucketTaggingRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutBucketTagging", method: "S3Control/PutBucketTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4308,6 +4392,7 @@ pub fn put_bucket_versioning(req: PutBucketVersioningRequest) -> ()
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutBucketVersioning", method: "S3Control/PutBucketVersioning", system: "aws-api", attributes: [("url.template", .Str("/v20180820/bucket/{Bucket}/versioning"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Bucket", distilled.to_value(req.bucket)), ("x-amz-mfa", distilled.told(req.mfa))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4379,6 +4464,7 @@ pub fn put_job_tagging(req: PutJobTaggingRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutJobTagging", method: "S3Control/PutJobTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs/{JobId}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_job_tagging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4435,6 +4521,7 @@ pub fn put_multi_region_access_point_policy(req: PutMultiRegionAccessPointPolicy
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutMultiRegionAccessPointPolicy", method: "S3Control/PutMultiRegionAccessPointPolicy", system: "aws-api", attributes: [("url.template", .Str("/v20180820/async-requests/mrap/put-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_multi_region_access_point_policy_match(f) }, { res, mode => aws.xml_body<PutMultiRegionAccessPointPolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4482,6 +4569,7 @@ pub fn put_public_access_block(req: PutPublicAccessBlockRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutPublicAccessBlock", method: "S3Control/PutPublicAccessBlock", system: "aws-api", attributes: [("url.template", .Str("/v20180820/configuration/publicAccessBlock"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4529,6 +4617,7 @@ pub fn put_storage_lens_configuration(req: PutStorageLensConfigurationRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutStorageLensConfiguration", method: "S3Control/PutStorageLensConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens/{ConfigId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigId", distilled.to_value(req.config_id)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_storage_lens_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4576,6 +4665,7 @@ pub fn put_storage_lens_configuration_tagging(req: PutStorageLensConfigurationTa
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.PutStorageLensConfigurationTagging", method: "S3Control/PutStorageLensConfigurationTagging", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelens/{ConfigId}/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigId", distilled.to_value(req.config_id)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_storage_lens_configuration_tagging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4626,6 +4716,7 @@ pub fn submit_multi_region_access_point_routes(req: SubmitMultiRegionAccessPoint
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.SubmitMultiRegionAccessPointRoutes", method: "S3Control/SubmitMultiRegionAccessPointRoutes", system: "aws-api", attributes: [("url.template", .Str("/v20180820/mrap/instances/{Mrap+}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("Mrap", distilled.to_value(req.mrap))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4694,6 +4785,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.TagResource", method: "S3Control/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v20180820/tags/{ResourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4759,6 +4851,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.UntagResource", method: "S3Control/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v20180820/tags/{ResourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4796,6 +4889,7 @@ pub fn update_access_grants_location(req: UpdateAccessGrantsLocationRequest) -> 
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.UpdateAccessGrantsLocation", method: "S3Control/UpdateAccessGrantsLocation", system: "aws-api", attributes: [("url.template", .Str("/v20180820/accessgrantsinstance/location/{AccessGrantsLocationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("AccessGrantsLocationId", distilled.to_value(req.access_grants_location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<UpdateAccessGrantsLocationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4846,6 +4940,7 @@ pub fn update_job_priority(req: UpdateJobPriorityRequest) -> UpdateJobPriorityRe
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.UpdateJobPriority", method: "S3Control/UpdateJobPriority", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs/{JobId}/priority"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("JobId", distilled.to_value(req.job_id)), ("priority", distilled.to_value(req.priority))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_job_priority_match(f) }, { res, mode => aws.xml_body<UpdateJobPriorityResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4909,6 +5004,7 @@ pub fn update_job_status(req: UpdateJobStatusRequest) -> UpdateJobStatusResult
     headers.push(("x-amz-account-id", req.account_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.UpdateJobStatus", method: "S3Control/UpdateJobStatus", system: "aws-api", attributes: [("url.template", .Str("/v20180820/jobs/{JobId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-account-id", distilled.to_value(req.account_id)), ("JobId", distilled.to_value(req.job_id)), ("requestedJobStatus", distilled.to_value(req.requested_job_status)), ("statusUpdateReason", distilled.told(req.status_update_reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_job_status_match(f) }, { res, mode => aws.xml_body<UpdateJobStatusResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4955,6 +5051,7 @@ pub fn update_storage_lens_group(req: UpdateStorageLensGroupRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Control.UpdateStorageLensGroup", method: "S3Control/UpdateStorageLensGroup", system: "aws-api", attributes: [("url.template", .Str("/v20180820/storagelensgroup/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("x-amz-account-id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)

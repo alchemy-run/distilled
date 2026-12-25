@@ -16,6 +16,7 @@ pub fn get_storage_type(req: GetStorageTypeRequest) -> GetStorageTypeResponse
     distilled.push_label(mut target, "storageTypeId", req.storage_type_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStorageType", method: "StorageTypeService/GetStorageType", system: "yandex-cloud-api", attributes: [("url.template", .Str("/ydb/v1/storageTypes/{storageTypeId}")), ("yandex_cloud.storage_type_id", .Str(req.storage_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageTypeId", distilled.to_value(req.storage_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStorageTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn list_storage_types(req: ListStorageTypesRequest) -> ListStorageTypesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStorageTypes", method: "StorageTypeService/ListStorageTypes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/ydb/v1/storageTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStorageTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

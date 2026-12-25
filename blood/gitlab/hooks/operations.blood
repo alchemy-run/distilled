@@ -59,6 +59,7 @@ pub fn create_group_hook(req: CreateGroupHookRequest) -> APIEntitiesGroupHook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupHook", method: "GitLabHooks/CreateGroupHook", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/hooks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["signing_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -85,6 +86,7 @@ pub fn create_group_hook_events_hook_log_resend(req: CreateGroupHookEventsHookLo
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     distilled.set_fact(mut facts, "gitlab.hook_log_id", .Int(req.hook_log_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupHookEventsHookLogResend", method: "GitLabHooks/CreateGroupHookEventsHookLogResend", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("hook_log_id", distilled.to_value(req.hook_log_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +125,7 @@ pub fn create_hook(req: CreateHookRequest) -> APIEntitiesSystemHook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateHook", method: "GitLabHooks/CreateHook", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/hooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["signing_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSystemHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -179,6 +182,7 @@ pub fn create_project_hook(req: CreateProjectHookRequest) -> APIEntitiesProjectH
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectHook", method: "GitLabHooks/CreateProjectHook", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/hooks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["signing_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -205,6 +209,7 @@ pub fn create_project_hook_events_hook_log_resend(req: CreateProjectHookEventsHo
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     distilled.set_fact(mut facts, "gitlab.hook_log_id", .Int(req.hook_log_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectHookEventsHookLogResend", method: "GitLabHooks/CreateProjectHookEventsHookLogResend", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("hook_log_id", distilled.to_value(req.hook_log_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -225,6 +230,7 @@ pub fn delete_group_hook(req: DeleteGroupHookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupHook", method: "GitLabHooks/DeleteGroupHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -247,6 +253,7 @@ pub fn delete_group_hook_custom_header(req: DeleteGroupHookCustomHeaderRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}/custom_headers/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupHookCustomHeader", method: "GitLabHooks/DeleteGroupHookCustomHeader", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -268,6 +275,7 @@ pub fn delete_group_hook_url_variable(req: DeleteGroupHookUrlVariableRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}/url_variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupHookUrlVariable", method: "GitLabHooks/DeleteGroupHookUrlVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -285,6 +293,7 @@ pub fn delete_hook(req: DeleteHookRequest) -> APIEntitiesSystemHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}"))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteHook", method: "GitLabHooks/DeleteHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSystemHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -305,6 +314,7 @@ pub fn delete_hook_custom_header(req: DeleteHookCustomHeaderRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}/custom_headers/{key}")), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteHookCustomHeader", method: "GitLabHooks/DeleteHookCustomHeader", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn delete_hook_url_variable(req: DeleteHookUrlVariableRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}/url_variables/{key}")), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteHookUrlVariable", method: "GitLabHooks/DeleteHookUrlVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -344,6 +355,7 @@ pub fn delete_project_hook(req: DeleteProjectHookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectHook", method: "GitLabHooks/DeleteProjectHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -366,6 +378,7 @@ pub fn delete_project_hook_custom_header(req: DeleteProjectHookCustomHeaderReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}/custom_headers/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectHookCustomHeader", method: "GitLabHooks/DeleteProjectHookCustomHeader", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -387,6 +400,7 @@ pub fn delete_project_hook_url_variable(req: DeleteProjectHookUrlVariableRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}/url_variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectHookUrlVariable", method: "GitLabHooks/DeleteProjectHookUrlVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -406,6 +420,7 @@ pub fn get_group_hook(req: GetGroupHookRequest) -> APIEntitiesGroupHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupHook", method: "GitLabHooks/GetGroupHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -441,6 +456,7 @@ priv fn get_group_hook_events_linked(req: GetGroupHookEventsRequest) -> (Vec<API
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}/events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupHookEvents", method: "GitLabHooks/GetGroupHookEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_hook_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -509,6 +525,7 @@ priv fn get_group_hooks_linked(req: GetGroupHooksRequest) -> (Vec<APIEntitiesGro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupHooks", method: "GitLabHooks/GetGroupHooks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/hooks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_hooks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -567,6 +584,7 @@ pub fn get_hook(req: GetHookRequest) -> APIEntitiesSystemHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}"))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.GetHook", method: "GitLabHooks/GetHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSystemHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -591,6 +609,7 @@ priv fn get_hooks_linked(req: GetHooksRequest) -> (Vec<APIEntitiesSystemHook>, O
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetHooks", method: "GitLabHooks/GetHooks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/hooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_hooks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -651,6 +670,7 @@ pub fn get_project_hook(req: GetProjectHookRequest) -> APIEntitiesProjectHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectHook", method: "GitLabHooks/GetProjectHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -686,6 +706,7 @@ priv fn get_project_hook_events_linked(req: GetProjectHookEventsRequest) -> (Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}/events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectHookEvents", method: "GitLabHooks/GetProjectHookEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_hook_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -754,6 +775,7 @@ priv fn get_project_hooks_linked(req: GetProjectHooksRequest) -> (Vec<APIEntitie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectHooks", method: "GitLabHooks/GetProjectHooks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/hooks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_hooks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -854,6 +876,7 @@ pub fn put_group_hook(req: PutGroupHookRequest) -> APIEntitiesGroupHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupHook", method: "GitLabHooks/PutGroupHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id))], ["signing_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -882,6 +905,7 @@ pub fn put_group_hook_custom_header(req: PutGroupHookCustomHeaderRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}/custom_headers/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupHookCustomHeader", method: "GitLabHooks/PutGroupHookCustomHeader", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -923,6 +947,7 @@ pub fn put_group_hook_url_variable(req: PutGroupHookUrlVariableRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/hooks/{hook_id}/url_variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupHookUrlVariable", method: "GitLabHooks/PutGroupHookUrlVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -962,6 +987,7 @@ pub fn put_hook(req: PutHookRequest) -> APIEntitiesSystemHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}"))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutHook", method: "GitLabHooks/PutHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id))], ["signing_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSystemHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -988,6 +1014,7 @@ pub fn put_hook_custom_header(req: PutHookCustomHeaderRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}/custom_headers/{key}")), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutHookCustomHeader", method: "GitLabHooks/PutHookCustomHeader", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1027,6 +1054,7 @@ pub fn put_hook_url_variable(req: PutHookUrlVariableRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}/url_variables/{key}")), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutHookUrlVariable", method: "GitLabHooks/PutHookUrlVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1084,6 +1112,7 @@ pub fn put_project_hook(req: PutProjectHookRequest) -> APIEntitiesProjectHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectHook", method: "GitLabHooks/PutProjectHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id))], ["signing_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1112,6 +1141,7 @@ pub fn put_project_hook_custom_header(req: PutProjectHookCustomHeaderRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}/custom_headers/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectHookCustomHeader", method: "GitLabHooks/PutProjectHookCustomHeader", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1153,6 +1183,7 @@ pub fn put_project_hook_url_variable(req: PutProjectHookUrlVariableRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/hooks/{hook_id}/url_variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectHookUrlVariable", method: "GitLabHooks/PutProjectHookUrlVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1178,6 +1209,7 @@ pub fn update_group_hook_test(req: UpdateGroupHookTestRequest) -> ()
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     distilled.set_fact(mut facts, "gitlab.trigger", .Str(req.trigger.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupHookTest", method: "GitLabHooks/UpdateGroupHookTest", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("trigger", distilled.to_value(req.trigger))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1195,6 +1227,7 @@ pub fn update_hook(req: UpdateHookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/hooks/{hook_id}"))]
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateHook", method: "GitLabHooks/UpdateHook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1220,6 +1253,7 @@ pub fn update_project_hook_test(req: UpdateProjectHookTestRequest) -> ()
     distilled.set_fact(mut facts, "gitlab.hook_id", .Int(req.hook_id))
     distilled.set_fact(mut facts, "gitlab.trigger", .Str(req.trigger.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectHookTest", method: "GitLabHooks/UpdateProjectHookTest", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("hook_id", distilled.to_value(req.hook_id)), ("trigger", distilled.to_value(req.trigger))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

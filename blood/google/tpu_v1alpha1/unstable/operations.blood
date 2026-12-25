@@ -34,6 +34,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tpu.CancelProjectsLocationsOperations", method: "tpu/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_projects_locations_nodes(req: CreateProjectsLocationsNodesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tpu.CreateProjectsLocationsNodes", method: "tpu/CreateProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+parent}/nodes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("nodeId", distilled.told(req.node_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn delete_projects_locations_nodes(req: DeleteProjectsLocationsNodesRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tpu.DeleteProjectsLocationsNodes", method: "tpu/DeleteProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tpu.DeleteProjectsLocationsOperations", method: "tpu/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.GetProjectsLocations", method: "tpu/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn get_projects_locations_accelerator_types(req: GetProjectsLocationsAcceler
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.GetProjectsLocationsAcceleratorTypes", method: "tpu/GetProjectsLocationsAcceleratorTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_accelerator_types_match(f) }, { res, mode => distilled.json_body<AcceleratorType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +258,7 @@ pub fn get_projects_locations_nodes(req: GetProjectsLocationsNodesRequest) -> No
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.GetProjectsLocationsNodes", method: "tpu/GetProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<Node>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +288,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.GetProjectsLocationsOperations", method: "tpu/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +317,7 @@ pub fn get_projects_locations_tensorflow_versions(req: GetProjectsLocationsTenso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.GetProjectsLocationsTensorflowVersions", method: "tpu/GetProjectsLocationsTensorflowVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_tensorflow_versions_match(f) }, { res, mode => distilled.json_body<TensorFlowVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +367,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.ListProjectsLocations", method: "tpu/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +425,7 @@ pub fn list_projects_locations_accelerator_types(req: ListProjectsLocationsAccel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.ListProjectsLocationsAcceleratorTypes", method: "tpu/ListProjectsLocationsAcceleratorTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+parent}/acceleratorTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_accelerator_types_match(f) }, { res, mode => distilled.json_body<ListAcceleratorTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +477,7 @@ pub fn list_projects_locations_nodes(req: ListProjectsLocationsNodesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.ListProjectsLocationsNodes", method: "tpu/ListProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+parent}/nodes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +536,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.ListProjectsLocationsOperations", method: "tpu/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +594,7 @@ pub fn list_projects_locations_tensorflow_versions(req: ListProjectsLocationsTen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tpu.ListProjectsLocationsTensorflowVersions", method: "tpu/ListProjectsLocationsTensorflowVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+parent}/tensorflowVersions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_tensorflow_versions_match(f) }, { res, mode => distilled.json_body<ListTensorFlowVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +648,7 @@ pub fn reimage_projects_locations_nodes(req: ReimageProjectsLocationsNodesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tpu.ReimageProjectsLocationsNodes", method: "tpu/ReimageProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}:reimage")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reimage_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +687,7 @@ pub fn start_projects_locations_nodes(req: StartProjectsLocationsNodesRequest) -
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tpu.StartProjectsLocationsNodes", method: "tpu/StartProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}:start")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +726,7 @@ pub fn stop_projects_locations_nodes(req: StopProjectsLocationsNodesRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tpu.StopProjectsLocationsNodes", method: "tpu/StopProjectsLocationsNodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("tpu")), ("url.template", .Str("v1alpha1/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_nodes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

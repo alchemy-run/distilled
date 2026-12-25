@@ -28,6 +28,7 @@ pub fn add_sandbox_nodes(req: AddSandboxNodesRequest) -> GangMembershipOperation
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.AddSandboxNodes", method: "Sandbox/AddSandboxNodes", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/nodes")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<GangMembershipOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn archive_sandbox(req: ArchiveSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ArchiveSandbox", method: "Sandbox/ArchiveSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/archive")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateSandbox", method: "Sandbox/CreateSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +167,7 @@ pub fn create_sandbox_snapshot(req: CreateSandboxSnapshotRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateSandboxSnapshot", method: "Sandbox/CreateSandboxSnapshot", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/snapshot")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_snapshot_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn create_ssh_access(req: CreateSshAccessRequest) -> SshAccessDto
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.CreateSshAccess", method: "Sandbox/CreateSshAccess", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/ssh-access")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("expiresInMinutes", distilled.told(req.expires_in_minutes)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_ssh_access_match(f) }, { res, mode => distilled.json_body<SshAccessDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn delete_sandbox(req: DeleteSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteSandbox", method: "Sandbox/DeleteSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +262,7 @@ pub fn expire_signed_port_preview_url(req: ExpireSignedPortPreviewUrlRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/ports/{port}/signed-preview-url/{token}/expire")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone())), ("daytona.token", .Str(req.token.clone()))]
     distilled.set_fact(mut facts, "daytona.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Daytona.ExpireSignedPortPreviewUrl", method: "Sandbox/ExpireSignedPortPreviewUrl", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("port", distilled.to_value(req.port)), ("token", distilled.to_value(req.token)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_signed_port_preview_url_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +298,7 @@ pub fn fork_sandbox(req: ForkSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.ForkSandbox", method: "Sandbox/ForkSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/fork")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +329,7 @@ pub fn get_build_logs_url(req: GetBuildLogsUrlRequest) -> Url
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetBuildLogsUrl", method: "Sandbox/GetBuildLogsUrl", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/build-logs-url")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_build_logs_url_match(f) }, { res, mode => distilled.json_body<Url>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +355,7 @@ pub fn get_gang_membership_operation(req: GetGangMembershipOperationRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetGangMembershipOperation", method: "Sandbox/GetGangMembershipOperation", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/membership-operations/{operationId}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone())), ("daytona.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("operationId", distilled.to_value(req.operation_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<GangMembershipOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -371,6 +381,7 @@ pub fn get_organization_by_sandbox_id(req: GetOrganizationBySandboxIdRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationBySandboxId", method: "Sandbox/GetOrganizationBySandboxId", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/organization")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_by_sandbox_id_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +414,7 @@ pub fn get_port_preview_url(req: GetPortPreviewUrlRequest) -> PortPreviewUrl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/ports/{port}/preview-url")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.push_fact(mut facts, "daytona.port", distilled.to_value(req.port), "", .Plain)
     let op = described(distilled.Operation { name: "Daytona.GetPortPreviewUrl", method: "Sandbox/GetPortPreviewUrl", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("port", distilled.to_value(req.port)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_port_preview_url_match(f) }, { res, mode => distilled.json_body<PortPreviewUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +444,7 @@ pub fn get_region_quota_by_sandbox_id(req: GetRegionQuotaBySandboxIdRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetRegionQuotaBySandboxId", method: "Sandbox/GetRegionQuotaBySandboxId", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/region-quota")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_region_quota_by_sandbox_id_match(f) }, { res, mode => distilled.json_body<RegionQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +478,7 @@ pub fn get_sandbox(req: GetSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandbox", method: "Sandbox/GetSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("verbose", distilled.told(req.verbose)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +507,7 @@ pub fn get_sandbox_ancestors(req: GetSandboxAncestorsRequest) -> Vec<Sandbox2>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxAncestors", method: "Sandbox/GetSandboxAncestors", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/ancestors")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_ancestors_match(f) }, { res, mode => distilled.json_body<Vec<Sandbox2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +535,7 @@ pub fn get_sandboxes_for_runner(req: GetSandboxesForRunnerRequest) -> Vec<Sandbo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxesForRunner", method: "Sandbox/GetSandboxesForRunner", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/for-runner"))] })
+    if distilled.Telemetry.verbose() { op.tell([("states", distilled.told(req.states)), ("skipReconcilingSandboxes", distilled.told(req.skip_reconciling_sandboxes)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<Sandbox2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -548,6 +564,7 @@ pub fn get_sandbox_forks(req: GetSandboxForksRequest) -> Vec<Sandbox2>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxForks", method: "Sandbox/GetSandboxForks", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/forks")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("includeDestroyed", distilled.told(req.include_destroyed)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_forks_match(f) }, { res, mode => distilled.json_body<Vec<Sandbox2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +608,7 @@ pub fn get_sandbox_logs(req: GetSandboxLogsRequest) -> PaginatedLogs
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxLogs", method: "Sandbox/GetSandboxLogs", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/telemetry/logs")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("severities", distilled.told(req.severities)), ("search", distilled.told(req.search)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_logs_match(f) }, { res, mode => distilled.json_body<PaginatedLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +678,7 @@ pub fn get_sandbox_metrics(req: GetSandboxMetricsRequest) -> MetricsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxMetrics", method: "Sandbox/GetSandboxMetrics", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/telemetry/metrics")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("metricNames", distilled.told(req.metric_names)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_metrics_match(f) }, { res, mode => distilled.json_body<MetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +708,7 @@ pub fn get_sandbox_parent(req: GetSandboxParentRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxParent", method: "Sandbox/GetSandboxParent", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/parent")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_parent_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +737,7 @@ pub fn get_sandbox_signing_key(req: GetSandboxSigningKeyRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxSigningKey", method: "Sandbox/GetSandboxSigningKey", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/signing-key")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_signing_key_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +775,7 @@ pub fn get_sandbox_traces(req: GetSandboxTracesRequest) -> PaginatedTraces
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxTraces", method: "Sandbox/GetSandboxTraces", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/telemetry/traces")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_traces_match(f) }, { res, mode => distilled.json_body<PaginatedTraces>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +841,7 @@ pub fn get_sandbox_trace_spans(req: GetSandboxTraceSpansRequest) -> Vec<TraceSpa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSandboxTraceSpans", method: "Sandbox/GetSandboxTraceSpans", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/telemetry/traces/{traceId}")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone())), ("daytona.trace_id", .Str(req.trace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("traceId", distilled.to_value(req.trace_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_trace_spans_match(f) }, { res, mode => distilled.json_body<Vec<TraceSpan>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +878,7 @@ pub fn get_signed_port_preview_url(req: GetSignedPortPreviewUrlRequest) -> Signe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/ports/{port}/signed-preview-url")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.set_fact(mut facts, "daytona.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Daytona.GetSignedPortPreviewUrl", method: "Sandbox/GetSignedPortPreviewUrl", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("port", distilled.to_value(req.port)), ("expiresInSeconds", distilled.told(req.expires_in_seconds)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_signed_port_preview_url_match(f) }, { res, mode => distilled.json_body<SignedPortPreviewUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +907,7 @@ pub fn get_toolbox_proxy_url(req: GetToolboxProxyUrlRequest) -> ToolboxProxyUrl
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetToolboxProxyUrl", method: "Sandbox/GetToolboxProxyUrl", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/toolbox-proxy-url")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_toolbox_proxy_url_match(f) }, { res, mode => distilled.json_body<ToolboxProxyUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1016,7 @@ pub fn list_sandboxes(req: ListSandboxesRequest) -> ListSandboxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ListSandboxes", method: "Sandbox/ListSandboxes", system: "daytona-api", attributes: [("url.template", .Str("/sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("id", distilled.told(req.id)), ("name", distilled.told(req.name)), ("labels", distilled.told(req.labels)), ("includeErroredDeleted", distilled.told(req.include_errored_deleted)), ("includeWarm", distilled.told(req.include_warm)), ("states", distilled.told(req.states)), ("snapshots", distilled.told(req.snapshots)), ("regionIds", distilled.told(req.region_ids)), ("sandboxClasses", distilled.told(req.sandbox_classes)), ("minCpu", distilled.told(req.min_cpu)), ("maxCpu", distilled.told(req.max_cpu)), ("minMemoryGiB", distilled.told(req.min_memory_gi_b)), ("maxMemoryGiB", distilled.told(req.max_memory_gi_b)), ("minDiskGiB", distilled.told(req.min_disk_gi_b)), ("maxDiskGiB", distilled.told(req.max_disk_gi_b)), ("minGpu", distilled.told(req.min_gpu)), ("maxGpu", distilled.told(req.max_gpu)), ("isPublic", distilled.told(req.is_public)), ("isRecoverable", distilled.told(req.is_recoverable)), ("createdAtAfter", distilled.told(req.created_at_after)), ("createdAtBefore", distilled.told(req.created_at_before)), ("lastEventAfter", distilled.told(req.last_event_after)), ("lastEventBefore", distilled.told(req.last_event_before)), ("autoDestroyAtAfter", distilled.told(req.auto_destroy_at_after)), ("autoDestroyAtBefore", distilled.told(req.auto_destroy_at_before)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<ListSandboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -1051,6 +1077,7 @@ pub fn pause_sandbox(req: PauseSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.PauseSandbox", method: "Sandbox/PauseSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/pause")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1110,7 @@ pub fn recover_sandbox(req: RecoverSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RecoverSandbox", method: "Sandbox/RecoverSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/recover")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("skipStart", distilled.told(req.skip_start)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recover_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1141,7 @@ pub fn remove_sandbox_nodes(req: RemoveSandboxNodesRequest) -> GangMembershipOpe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.RemoveSandboxNodes", method: "Sandbox/RemoveSandboxNodes", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/nodes/remove")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<GangMembershipOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -1144,6 +1173,7 @@ pub fn replace_labels(req: ReplaceLabelsRequest) -> SandboxLabels
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.ReplaceLabels", method: "Sandbox/ReplaceLabels", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/labels")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_labels_match(f) }, { res, mode => distilled.json_body<SandboxLabels>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1205,7 @@ pub fn replace_sandbox_node(req: ReplaceSandboxNodeRequest) -> GangMembershipOpe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.ReplaceSandboxNode", method: "Sandbox/ReplaceSandboxNode", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/nodes/{rank}/replace")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone())), ("daytona.rank", .Str(req.rank.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("rank", distilled.to_value(req.rank)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<GangMembershipOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -1209,6 +1240,7 @@ pub fn resize_sandbox(req: ResizeSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.ResizeSandbox", method: "Sandbox/ResizeSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/resize")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1238,6 +1270,7 @@ pub fn resolve_sandbox_secrets(req: ResolveSandboxSecretsRequest) -> Vec<Resolve
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ResolveSandboxSecrets", method: "Sandbox/ResolveSandboxSecrets", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/secrets")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_sandbox_secrets_match(f) }, { res, mode => distilled.json_body<Vec<ResolveSandboxSecrets200ResponseInner>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1269,6 +1302,7 @@ pub fn revoke_ssh_access(req: RevokeSshAccessRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RevokeSshAccess", method: "Sandbox/RevokeSshAccess", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/ssh-access")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("token", distilled.told_secret(req.token is .Some(_))), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_ssh_access_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1331,7 @@ pub fn rotate_signing_key(req: RotateSigningKeyRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Daytona.RotateSigningKey", method: "Sandbox/RotateSigningKey", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/signing-key/rotate")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_signing_key_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1363,7 @@ pub fn set_auto_archive_interval(req: SetAutoArchiveIntervalRequest) -> Sandbox2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/autoarchive/{interval}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.push_fact(mut facts, "daytona.interval", distilled.to_value(req.interval), "", .Plain)
     let op = described(distilled.Operation { name: "Daytona.SetAutoArchiveInterval", method: "Sandbox/SetAutoArchiveInterval", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("interval", distilled.to_value(req.interval)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_auto_archive_interval_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1359,6 +1395,7 @@ pub fn set_auto_delete_interval(req: SetAutoDeleteIntervalRequest) -> Sandbox2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/autodelete/{interval}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.push_fact(mut facts, "daytona.interval", distilled.to_value(req.interval), "", .Plain)
     let op = described(distilled.Operation { name: "Daytona.SetAutoDeleteInterval", method: "Sandbox/SetAutoDeleteInterval", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("interval", distilled.to_value(req.interval)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_auto_delete_interval_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1428,7 @@ pub fn set_auto_pause_interval(req: SetAutoPauseIntervalRequest) -> Sandbox2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/autopause/{interval}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.push_fact(mut facts, "daytona.interval", distilled.to_value(req.interval), "", .Plain)
     let op = described(distilled.Operation { name: "Daytona.SetAutoPauseInterval", method: "Sandbox/SetAutoPauseInterval", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("interval", distilled.to_value(req.interval)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_auto_pause_interval_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1461,7 @@ pub fn set_autostop_interval(req: SetAutostopIntervalRequest) -> Sandbox2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/autostop/{interval}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.push_fact(mut facts, "daytona.interval", distilled.to_value(req.interval), "", .Plain)
     let op = described(distilled.Operation { name: "Daytona.SetAutostopInterval", method: "Sandbox/SetAutostopInterval", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("interval", distilled.to_value(req.interval)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_autostop_interval_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1493,7 @@ pub fn set_ttl(req: SetTtlRequest) -> Sandbox2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/ttl/{ttlMinutes}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.push_fact(mut facts, "daytona.ttl_minutes", distilled.to_value(req.ttl_minutes), "", .Plain)
     let op = described(distilled.Operation { name: "Daytona.SetTtl", method: "Sandbox/SetTtl", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("ttlMinutes", distilled.to_value(req.ttl_minutes)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ttl_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1523,7 @@ pub fn start_sandbox(req: StartSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.StartSandbox", method: "Sandbox/StartSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/start")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1515,6 +1556,7 @@ pub fn stop_sandbox(req: StopSandboxRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.StopSandbox", method: "Sandbox/StopSandbox", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/stop")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("force", distilled.told(req.force)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_sandbox_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1591,7 @@ pub fn update_last_activity(req: UpdateLastActivityRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateLastActivity", method: "Sandbox/UpdateLastActivity", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/last-activity")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_last_activity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1591,6 +1634,7 @@ pub fn update_network_settings(req: UpdateNetworkSettingsRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateNetworkSettings", method: "Sandbox/UpdateNetworkSettings", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/network-settings")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_settings_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1667,7 @@ pub fn update_public_status(req: UpdatePublicStatusRequest) -> Sandbox2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandbox/{sandboxIdOrName}/public/{isPublic}")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))]
     distilled.set_fact(mut facts, "daytona.is_public", .Bool(req.is_public))
     let op = described(distilled.Operation { name: "Daytona.UpdatePublicStatus", method: "Sandbox/UpdatePublicStatus", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("isPublic", distilled.to_value(req.is_public)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_public_status_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1707,7 @@ pub fn update_sandbox_secrets(req: UpdateSandboxSecretsRequest) -> Sandbox2
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateSandboxSecrets", method: "Sandbox/UpdateSandboxSecrets", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxIdOrName}/secrets")), ("daytona.sandbox_id_or_name", .Str(req.sandbox_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxIdOrName", distilled.to_value(req.sandbox_id_or_name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sandbox_secrets_match(f) }, { res, mode => distilled.json_body<Sandbox2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1700,6 +1746,7 @@ pub fn update_sandbox_state(req: UpdateSandboxStateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateSandboxState", method: "Sandbox/UpdateSandboxState", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/{sandboxId}/state")), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sandbox_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1722,6 +1769,7 @@ pub fn validate_ssh_access(req: ValidateSshAccessRequest) -> SshAccessValidation
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ValidateSshAccess", method: "Sandbox/ValidateSshAccess", system: "daytona-api", attributes: [("url.template", .Str("/sandbox/ssh-access/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<SshAccessValidationDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

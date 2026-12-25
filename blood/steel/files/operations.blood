@@ -23,6 +23,7 @@ pub fn delete_all_files(req: DeleteAllFilesRequest) -> ()
     target.push("/files")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteAllFiles", method: "Files/DeleteAllFiles", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/files")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_all_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -50,6 +51,7 @@ pub fn delete_file(req: DeleteFileRequest) -> ()
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteFile", method: "Files/DeleteFile", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/files/{path}")), ("steel.session_id", .Str(req.session_id.clone())), ("steel.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +76,7 @@ pub fn delete_global_file(req: DeleteGlobalFileRequest) -> ()
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteGlobalFile", method: "Files/DeleteGlobalFile", system: "steel-api", attributes: [("url.template", .Str("/v1/files/{path}")), ("steel.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +104,7 @@ pub fn download_archive(req: DownloadArchiveRequest, f: ([u8]) -> () fails E) ->
     target.push("/files.zip")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Steel.DownloadArchive", method: "Files/DownloadArchive", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/files.zip")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_archive_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -130,6 +134,7 @@ pub fn download_file(req: DownloadFileRequest, f: ([u8]) -> () fails E) -> http.
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Steel.DownloadFile", method: "Files/DownloadFile", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/files/{path}")), ("steel.session_id", .Str(req.session_id.clone())), ("steel.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("path", distilled.to_value(req.path))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -155,6 +160,7 @@ pub fn download_global_file(req: DownloadGlobalFileRequest, f: ([u8]) -> () fail
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Steel.DownloadGlobalFile", method: "Files/DownloadGlobalFile", system: "steel-api", attributes: [("url.template", .Str("/v1/files/{path}")), ("steel.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_global_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -180,6 +186,7 @@ pub fn list_files(req: ListFilesRequest) -> MultipleFiles
     target.push("/files")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListFiles", method: "Files/ListFiles", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/files")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_files_match(f) }, { res, mode => distilled.json_body<MultipleFiles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +205,7 @@ pub fn list_global_files(req: ListGlobalFilesRequest) -> MultipleFiles
     let target: str = "/v1/files"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListGlobalFiles", method: "Files/ListGlobalFiles", system: "steel-api", attributes: [("url.template", .Str("/v1/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => steel.api_match(f) }, { res, mode => distilled.json_body<MultipleFiles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail steel.api_error(found.id, failure)
@@ -233,6 +241,7 @@ pub fn upload_file(req: UploadFileRequest) -> FileDetails
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Steel.UploadFile", method: "Files/UploadFile", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/files")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_file_match(f) }, { res, mode => distilled.json_body<FileDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +279,7 @@ pub fn upload_global_file(req: UploadGlobalFileRequest) -> FileDetails
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Steel.UploadGlobalFile", method: "Files/UploadGlobalFile", system: "steel-api", attributes: [("url.template", .Str("/v1/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_global_file_match(f) }, { res, mode => distilled.json_body<FileDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

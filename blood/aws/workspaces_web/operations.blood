@@ -36,6 +36,7 @@ pub fn associate_browser_settings(req: AssociateBrowserSettingsRequest) -> Assoc
     distilled.push_query(mut target, "browserSettingsArn", req.browser_settings_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateBrowserSettings", method: "WorkSpacesWeb/AssociateBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/browserSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("browserSettingsArn", distilled.to_value(req.browser_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_browser_settings_match(f) }, { res, mode => distilled.json_body<AssociateBrowserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn associate_data_protection_settings(req: AssociateDataProtectionSettingsRe
     distilled.push_query(mut target, "dataProtectionSettingsArn", req.data_protection_settings_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateDataProtectionSettings", method: "WorkSpacesWeb/AssociateDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/dataProtectionSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("dataProtectionSettingsArn", distilled.to_value(req.data_protection_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_data_protection_settings_match(f) }, { res, mode => distilled.json_body<AssociateDataProtectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn associate_ip_access_settings(req: AssociateIpAccessSettingsRequest) -> As
     distilled.push_query(mut target, "ipAccessSettingsArn", req.ip_access_settings_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateIpAccessSettings", method: "WorkSpacesWeb/AssociateIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/ipAccessSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("ipAccessSettingsArn", distilled.to_value(req.ip_access_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_ip_access_settings_match(f) }, { res, mode => distilled.json_body<AssociateIpAccessSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn associate_network_settings(req: AssociateNetworkSettingsRequest) -> Assoc
     distilled.push_query(mut target, "networkSettingsArn", req.network_settings_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateNetworkSettings", method: "WorkSpacesWeb/AssociateNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/networkSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("networkSettingsArn", distilled.to_value(req.network_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_network_settings_match(f) }, { res, mode => distilled.json_body<AssociateNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn associate_session_logger(req: AssociateSessionLoggerRequest) -> Associate
     distilled.push_query(mut target, "sessionLoggerArn", req.session_logger_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateSessionLogger", method: "WorkSpacesWeb/AssociateSessionLogger", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/sessionLogger"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("sessionLoggerArn", distilled.to_value(req.session_logger_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_session_logger_match(f) }, { res, mode => distilled.json_body<AssociateSessionLoggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn associate_trust_store(req: AssociateTrustStoreRequest) -> AssociateTrustS
     distilled.push_query(mut target, "trustStoreArn", req.trust_store_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateTrustStore", method: "WorkSpacesWeb/AssociateTrustStore", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/trustStores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("trustStoreArn", distilled.to_value(req.trust_store_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_trust_store_match(f) }, { res, mode => distilled.json_body<AssociateTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn associate_user_access_logging_settings(req: AssociateUserAccessLoggingSet
     distilled.push_query(mut target, "userAccessLoggingSettingsArn", req.user_access_logging_settings_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateUserAccessLoggingSettings", method: "WorkSpacesWeb/AssociateUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/userAccessLoggingSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("userAccessLoggingSettingsArn", distilled.to_value(req.user_access_logging_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_user_access_logging_settings_match(f) }, { res, mode => distilled.json_body<AssociateUserAccessLoggingSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn associate_user_settings(req: AssociateUserSettingsRequest) -> AssociateUs
     distilled.push_query(mut target, "userSettingsArn", req.user_settings_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.AssociateUserSettings", method: "WorkSpacesWeb/AssociateUserSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/userSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn)), ("userSettingsArn", distilled.to_value(req.user_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_user_settings_match(f) }, { res, mode => distilled.json_body<AssociateUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +393,7 @@ pub fn create_browser_settings(req: CreateBrowserSettingsRequest) -> CreateBrows
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateBrowserSettings", method: "WorkSpacesWeb/CreateBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/browserSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["allowedUrls", "blockedUrls", "browserPolicy", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_browser_settings_match(f) }, { res, mode => distilled.json_body<CreateBrowserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +449,7 @@ pub fn create_data_protection_settings(req: CreateDataProtectionSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateDataProtectionSettings", method: "WorkSpacesWeb/CreateDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/dataProtectionSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["builtInPatternId", "description", "displayName", "enforcedUrls", "exemptUrls", "globalEnforcedUrls", "globalExemptUrls", "keywordRegex", "patternDescription", "patternName", "patternRegex", "redactionPlaceHolderText", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_protection_settings_match(f) }, { res, mode => distilled.json_body<CreateDataProtectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +504,7 @@ pub fn create_identity_provider(req: CreateIdentityProviderRequest) -> CreateIde
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateIdentityProvider", method: "WorkSpacesWeb/CreateIdentityProvider", system: "aws-api", attributes: [("url.template", .Str("/identityProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["identityProviderDetails", "identityProviderName", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_identity_provider_match(f) }, { res, mode => distilled.json_body<CreateIdentityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +558,7 @@ pub fn create_ip_access_settings(req: CreateIpAccessSettingsRequest) -> CreateIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateIpAccessSettings", method: "WorkSpacesWeb/CreateIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/ipAccessSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "displayName", "ipRules", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ip_access_settings_match(f) }, { res, mode => distilled.json_body<CreateIpAccessSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +611,7 @@ pub fn create_network_settings(req: CreateNetworkSettingsRequest) -> CreateNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateNetworkSettings", method: "WorkSpacesWeb/CreateNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networkSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_settings_match(f) }, { res, mode => distilled.json_body<CreateNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +668,7 @@ pub fn create_portal(req: CreatePortalRequest) -> CreatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreatePortal", method: "WorkSpacesWeb/CreatePortal", system: "aws-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["displayName", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_match(f) }, { res, mode => distilled.json_body<CreatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +722,7 @@ pub fn create_session_logger(req: CreateSessionLoggerRequest) -> CreateSessionLo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateSessionLogger", method: "WorkSpacesWeb/CreateSessionLogger", system: "aws-api", attributes: [("url.template", .Str("/sessionLoggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["bucket", "displayName", "keyPrefix", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_logger_match(f) }, { res, mode => distilled.json_body<CreateSessionLoggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +775,7 @@ pub fn create_trust_store(req: CreateTrustStoreRequest) -> CreateTrustStoreRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateTrustStore", method: "WorkSpacesWeb/CreateTrustStore", system: "aws-api", attributes: [("url.template", .Str("/trustStores"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_trust_store_match(f) }, { res, mode => distilled.json_body<CreateTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +824,7 @@ pub fn create_user_access_logging_settings(req: CreateUserAccessLoggingSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateUserAccessLoggingSettings", method: "WorkSpacesWeb/CreateUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/userAccessLoggingSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_access_logging_settings_match(f) }, { res, mode => distilled.json_body<CreateUserAccessLoggingSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +890,7 @@ pub fn create_user_settings(req: CreateUserSettingsRequest) -> CreateUserSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.CreateUserSettings", method: "WorkSpacesWeb/CreateUserSettings", system: "aws-api", attributes: [("url.template", .Str("/userSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cookieSynchronizationConfiguration", "tags", "termsOfService"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_settings_match(f) }, { res, mode => distilled.json_body<CreateUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +930,7 @@ pub fn delete_browser_settings(req: DeleteBrowserSettingsRequest) -> ()
     distilled.push_greedy_label(mut target, "browserSettingsArn", req.browser_settings_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteBrowserSettings", method: "WorkSpacesWeb/DeleteBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/browserSettings/{browserSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("browserSettingsArn", distilled.to_value(req.browser_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_browser_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -949,6 +968,7 @@ pub fn delete_data_protection_settings(req: DeleteDataProtectionSettingsRequest)
     distilled.push_greedy_label(mut target, "dataProtectionSettingsArn", req.data_protection_settings_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteDataProtectionSettings", method: "WorkSpacesWeb/DeleteDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/dataProtectionSettings/{dataProtectionSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProtectionSettingsArn", distilled.to_value(req.data_protection_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_protection_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1006,7 @@ pub fn delete_identity_provider(req: DeleteIdentityProviderRequest) -> ()
     distilled.push_greedy_label(mut target, "identityProviderArn", req.identity_provider_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteIdentityProvider", method: "WorkSpacesWeb/DeleteIdentityProvider", system: "aws-api", attributes: [("url.template", .Str("/identityProviders/{identityProviderArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identityProviderArn", distilled.to_value(req.identity_provider_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1023,6 +1044,7 @@ pub fn delete_ip_access_settings(req: DeleteIpAccessSettingsRequest) -> ()
     distilled.push_greedy_label(mut target, "ipAccessSettingsArn", req.ip_access_settings_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteIpAccessSettings", method: "WorkSpacesWeb/DeleteIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/ipAccessSettings/{ipAccessSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ipAccessSettingsArn", distilled.to_value(req.ip_access_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_access_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1082,7 @@ pub fn delete_network_settings(req: DeleteNetworkSettingsRequest) -> ()
     distilled.push_greedy_label(mut target, "networkSettingsArn", req.network_settings_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteNetworkSettings", method: "WorkSpacesWeb/DeleteNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networkSettings/{networkSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkSettingsArn", distilled.to_value(req.network_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1120,7 @@ pub fn delete_portal(req: DeletePortalRequest) -> ()
     distilled.push_greedy_label(mut target, "portalArn", req.portal_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeletePortal", method: "WorkSpacesWeb/DeletePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1134,6 +1158,7 @@ pub fn delete_session_logger(req: DeleteSessionLoggerRequest) -> ()
     distilled.push_greedy_label(mut target, "sessionLoggerArn", req.session_logger_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteSessionLogger", method: "WorkSpacesWeb/DeleteSessionLogger", system: "aws-api", attributes: [("url.template", .Str("/sessionLoggers/{sessionLoggerArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionLoggerArn", distilled.to_value(req.session_logger_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_logger_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1196,7 @@ pub fn delete_trust_store(req: DeleteTrustStoreRequest) -> ()
     distilled.push_greedy_label(mut target, "trustStoreArn", req.trust_store_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteTrustStore", method: "WorkSpacesWeb/DeleteTrustStore", system: "aws-api", attributes: [("url.template", .Str("/trustStores/{trustStoreArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustStoreArn", distilled.to_value(req.trust_store_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1234,7 @@ pub fn delete_user_access_logging_settings(req: DeleteUserAccessLoggingSettingsR
     distilled.push_greedy_label(mut target, "userAccessLoggingSettingsArn", req.user_access_logging_settings_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteUserAccessLoggingSettings", method: "WorkSpacesWeb/DeleteUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/userAccessLoggingSettings/{userAccessLoggingSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userAccessLoggingSettingsArn", distilled.to_value(req.user_access_logging_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_access_logging_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1272,7 @@ pub fn delete_user_settings(req: DeleteUserSettingsRequest) -> ()
     distilled.push_greedy_label(mut target, "userSettingsArn", req.user_settings_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DeleteUserSettings", method: "WorkSpacesWeb/DeleteUserSettings", system: "aws-api", attributes: [("url.template", .Str("/userSettings/{userSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsArn", distilled.to_value(req.user_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1313,7 @@ pub fn disassociate_browser_settings(req: DisassociateBrowserSettingsRequest) ->
     target.push("/browserSettings")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateBrowserSettings", method: "WorkSpacesWeb/DisassociateBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/browserSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_browser_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1355,7 @@ pub fn disassociate_data_protection_settings(req: DisassociateDataProtectionSett
     target.push("/dataProtectionSettings")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateDataProtectionSettings", method: "WorkSpacesWeb/DisassociateDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/dataProtectionSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_data_protection_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1397,7 @@ pub fn disassociate_ip_access_settings(req: DisassociateIpAccessSettingsRequest)
     target.push("/ipAccessSettings")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateIpAccessSettings", method: "WorkSpacesWeb/DisassociateIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/ipAccessSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_ip_access_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1408,6 +1439,7 @@ pub fn disassociate_network_settings(req: DisassociateNetworkSettingsRequest) ->
     target.push("/networkSettings")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateNetworkSettings", method: "WorkSpacesWeb/DisassociateNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/networkSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_network_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1479,7 @@ pub fn disassociate_session_logger(req: DisassociateSessionLoggerRequest) -> ()
     target.push("/sessionLogger")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateSessionLogger", method: "WorkSpacesWeb/DisassociateSessionLogger", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/sessionLogger"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_session_logger_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1487,6 +1520,7 @@ pub fn disassociate_trust_store(req: DisassociateTrustStoreRequest) -> ()
     target.push("/trustStores")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateTrustStore", method: "WorkSpacesWeb/DisassociateTrustStore", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/trustStores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_trust_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1562,7 @@ pub fn disassociate_user_access_logging_settings(req: DisassociateUserAccessLogg
     target.push("/userAccessLoggingSettings")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateUserAccessLoggingSettings", method: "WorkSpacesWeb/DisassociateUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/userAccessLoggingSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_user_access_logging_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1604,7 @@ pub fn disassociate_user_settings(req: DisassociateUserSettingsRequest) -> ()
     target.push("/userSettings")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.DisassociateUserSettings", method: "WorkSpacesWeb/DisassociateUserSettings", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/userSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_user_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1645,7 @@ pub fn expire_session(req: ExpireSessionRequest) -> ()
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ExpireSession", method: "WorkSpacesWeb/ExpireSession", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1683,7 @@ pub fn get_browser_settings(req: GetBrowserSettingsRequest) -> GetBrowserSetting
     distilled.push_greedy_label(mut target, "browserSettingsArn", req.browser_settings_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetBrowserSettings", method: "WorkSpacesWeb/GetBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/browserSettings/{browserSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("browserSettingsArn", distilled.to_value(req.browser_settings_arn))], [], ["allowedUrls", "blockedUrls", "browserPolicy"], []) }
     match move distilled.execute(op, to, call, { f => get_browser_settings_match(f) }, { res, mode => distilled.json_body<GetBrowserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1721,7 @@ pub fn get_data_protection_settings(req: GetDataProtectionSettingsRequest) -> Ge
     distilled.push_greedy_label(mut target, "dataProtectionSettingsArn", req.data_protection_settings_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetDataProtectionSettings", method: "WorkSpacesWeb/GetDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/dataProtectionSettings/{dataProtectionSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProtectionSettingsArn", distilled.to_value(req.data_protection_settings_arn))], [], ["builtInPatternId", "description", "displayName", "enforcedUrls", "exemptUrls", "globalEnforcedUrls", "globalExemptUrls", "keywordRegex", "patternDescription", "patternName", "patternRegex", "redactionPlaceHolderText"], []) }
     match move distilled.execute(op, to, call, { f => get_data_protection_settings_match(f) }, { res, mode => distilled.json_body<GetDataProtectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1720,6 +1759,7 @@ pub fn get_identity_provider(req: GetIdentityProviderRequest) -> GetIdentityProv
     distilled.push_greedy_label(mut target, "identityProviderArn", req.identity_provider_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetIdentityProvider", method: "WorkSpacesWeb/GetIdentityProvider", system: "aws-api", attributes: [("url.template", .Str("/identityProviders/{identityProviderArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identityProviderArn", distilled.to_value(req.identity_provider_arn))], [], ["identityProviderDetails", "identityProviderName"], []) }
     match move distilled.execute(op, to, call, { f => get_identity_provider_match(f) }, { res, mode => distilled.json_body<GetIdentityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1797,7 @@ pub fn get_ip_access_settings(req: GetIpAccessSettingsRequest) -> GetIpAccessSet
     distilled.push_greedy_label(mut target, "ipAccessSettingsArn", req.ip_access_settings_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetIpAccessSettings", method: "WorkSpacesWeb/GetIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/ipAccessSettings/{ipAccessSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ipAccessSettingsArn", distilled.to_value(req.ip_access_settings_arn))], [], ["description", "displayName", "ipRules"], []) }
     match move distilled.execute(op, to, call, { f => get_ip_access_settings_match(f) }, { res, mode => distilled.json_body<GetIpAccessSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1835,7 @@ pub fn get_network_settings(req: GetNetworkSettingsRequest) -> GetNetworkSetting
     distilled.push_greedy_label(mut target, "networkSettingsArn", req.network_settings_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetNetworkSettings", method: "WorkSpacesWeb/GetNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networkSettings/{networkSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkSettingsArn", distilled.to_value(req.network_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_settings_match(f) }, { res, mode => distilled.json_body<GetNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1873,7 @@ pub fn get_portal(req: GetPortalRequest) -> GetPortalResponse
     distilled.push_greedy_label(mut target, "portalArn", req.portal_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetPortal", method: "WorkSpacesWeb/GetPortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], ["displayName"], []) }
     match move distilled.execute(op, to, call, { f => get_portal_match(f) }, { res, mode => distilled.json_body<GetPortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1911,7 @@ pub fn get_portal_service_provider_metadata(req: GetPortalServiceProviderMetadat
     distilled.push_greedy_label(mut target, "portalArn", req.portal_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetPortalServiceProviderMetadata", method: "WorkSpacesWeb/GetPortalServiceProviderMetadata", system: "aws-api", attributes: [("url.template", .Str("/portalIdp/{portalArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portal_service_provider_metadata_match(f) }, { res, mode => distilled.json_body<GetPortalServiceProviderMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1907,6 +1951,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetSession", method: "WorkSpacesWeb/GetSession", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id)), ("sessionId", distilled.to_value(req.session_id))], [], ["clientIpAddresses", "username"], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1989,7 @@ pub fn get_session_logger(req: GetSessionLoggerRequest) -> GetSessionLoggerRespo
     distilled.push_greedy_label(mut target, "sessionLoggerArn", req.session_logger_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetSessionLogger", method: "WorkSpacesWeb/GetSessionLogger", system: "aws-api", attributes: [("url.template", .Str("/sessionLoggers/{sessionLoggerArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionLoggerArn", distilled.to_value(req.session_logger_arn))], [], ["bucket", "displayName", "keyPrefix"], []) }
     match move distilled.execute(op, to, call, { f => get_session_logger_match(f) }, { res, mode => distilled.json_body<GetSessionLoggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1981,6 +2027,7 @@ pub fn get_trust_store(req: GetTrustStoreRequest) -> GetTrustStoreResponse
     distilled.push_greedy_label(mut target, "trustStoreArn", req.trust_store_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetTrustStore", method: "WorkSpacesWeb/GetTrustStore", system: "aws-api", attributes: [("url.template", .Str("/trustStores/{trustStoreArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustStoreArn", distilled.to_value(req.trust_store_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_store_match(f) }, { res, mode => distilled.json_body<GetTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2020,6 +2067,7 @@ pub fn get_trust_store_certificate(req: GetTrustStoreCertificateRequest) -> GetT
     distilled.push_query(mut target, "thumbprint", req.thumbprint)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetTrustStoreCertificate", method: "WorkSpacesWeb/GetTrustStoreCertificate", system: "aws-api", attributes: [("url.template", .Str("/trustStores/{trustStoreArn+}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustStoreArn", distilled.to_value(req.trust_store_arn)), ("thumbprint", distilled.to_value(req.thumbprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_store_certificate_match(f) }, { res, mode => distilled.json_body<GetTrustStoreCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2057,6 +2105,7 @@ pub fn get_user_access_logging_settings(req: GetUserAccessLoggingSettingsRequest
     distilled.push_greedy_label(mut target, "userAccessLoggingSettingsArn", req.user_access_logging_settings_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetUserAccessLoggingSettings", method: "WorkSpacesWeb/GetUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/userAccessLoggingSettings/{userAccessLoggingSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userAccessLoggingSettingsArn", distilled.to_value(req.user_access_logging_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_access_logging_settings_match(f) }, { res, mode => distilled.json_body<GetUserAccessLoggingSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2094,6 +2143,7 @@ pub fn get_user_settings(req: GetUserSettingsRequest) -> GetUserSettingsResponse
     distilled.push_greedy_label(mut target, "userSettingsArn", req.user_settings_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.GetUserSettings", method: "WorkSpacesWeb/GetUserSettings", system: "aws-api", attributes: [("url.template", .Str("/userSettings/{userSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsArn", distilled.to_value(req.user_settings_arn))], [], ["cookieSynchronizationConfiguration", "termsOfService"], []) }
     match move distilled.execute(op, to, call, { f => get_user_settings_match(f) }, { res, mode => distilled.json_body<GetUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2134,6 +2184,7 @@ pub fn list_browser_settings(req: ListBrowserSettingsRequest) -> ListBrowserSett
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListBrowserSettings", method: "WorkSpacesWeb/ListBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/browserSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_browser_settings_match(f) }, { res, mode => distilled.json_body<ListBrowserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2189,6 +2240,7 @@ pub fn list_data_protection_settings(req: ListDataProtectionSettingsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListDataProtectionSettings", method: "WorkSpacesWeb/ListDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/dataProtectionSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_data_protection_settings_match(f) }, { res, mode => distilled.json_body<ListDataProtectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2316,7 @@ pub fn list_identity_providers(req: ListIdentityProvidersRequest) -> ListIdentit
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListIdentityProviders", method: "WorkSpacesWeb/ListIdentityProviders", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}/identityProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("portalArn", distilled.to_value(req.portal_arn))], [], ["identityProviderName"], []) }
     match move distilled.execute(op, to, call, { f => list_identity_providers_match(f) }, { res, mode => distilled.json_body<ListIdentityProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2319,6 +2372,7 @@ pub fn list_ip_access_settings(req: ListIpAccessSettingsRequest) -> ListIpAccess
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListIpAccessSettings", method: "WorkSpacesWeb/ListIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/ipAccessSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_ip_access_settings_match(f) }, { res, mode => distilled.json_body<ListIpAccessSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2374,6 +2428,7 @@ pub fn list_network_settings(req: ListNetworkSettingsRequest) -> ListNetworkSett
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListNetworkSettings", method: "WorkSpacesWeb/ListNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networkSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_settings_match(f) }, { res, mode => distilled.json_body<ListNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2429,6 +2484,7 @@ pub fn list_portals(req: ListPortalsRequest) -> ListPortalsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListPortals", method: "WorkSpacesWeb/ListPortals", system: "aws-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_portals_match(f) }, { res, mode => distilled.json_body<ListPortalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2484,6 +2540,7 @@ pub fn list_session_loggers(req: ListSessionLoggersRequest) -> ListSessionLogger
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListSessionLoggers", method: "WorkSpacesWeb/ListSessionLoggers", system: "aws-api", attributes: [("url.template", .Str("/sessionLoggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["bucket", "displayName", "keyPrefix"], []) }
     match move distilled.execute(op, to, call, { f => list_session_loggers_match(f) }, { res, mode => distilled.json_body<ListSessionLoggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2573,6 +2630,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListSessions", method: "WorkSpacesWeb/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id)), ("username", distilled.told_secret(req.username is .Some(_))), ("sessionId", distilled.told(req.session_id)), ("sortBy", distilled.told(req.sort_by)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], ["username"], ["username"], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2644,6 +2702,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_greedy_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListTagsForResource", method: "WorkSpacesWeb/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2688,6 +2747,7 @@ pub fn list_trust_store_certificates(req: ListTrustStoreCertificatesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListTrustStoreCertificates", method: "WorkSpacesWeb/ListTrustStoreCertificates", system: "aws-api", attributes: [("url.template", .Str("/trustStores/{trustStoreArn+}/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustStoreArn", distilled.to_value(req.trust_store_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trust_store_certificates_match(f) }, { res, mode => distilled.json_body<ListTrustStoreCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2744,6 +2804,7 @@ pub fn list_trust_stores(req: ListTrustStoresRequest) -> ListTrustStoresResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListTrustStores", method: "WorkSpacesWeb/ListTrustStores", system: "aws-api", attributes: [("url.template", .Str("/trustStores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trust_stores_match(f) }, { res, mode => distilled.json_body<ListTrustStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2799,6 +2860,7 @@ pub fn list_user_access_logging_settings(req: ListUserAccessLoggingSettingsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListUserAccessLoggingSettings", method: "WorkSpacesWeb/ListUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/userAccessLoggingSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_access_logging_settings_match(f) }, { res, mode => distilled.json_body<ListUserAccessLoggingSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2854,6 +2916,7 @@ pub fn list_user_settings(req: ListUserSettingsRequest) -> ListUserSettingsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.ListUserSettings", method: "WorkSpacesWeb/ListUserSettings", system: "aws-api", attributes: [("url.template", .Str("/userSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["cookieSynchronizationConfiguration", "termsOfService"], []) }
     match move distilled.execute(op, to, call, { f => list_user_settings_match(f) }, { res, mode => distilled.json_body<ListUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2977,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.TagResource", method: "WorkSpacesWeb/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2953,6 +3017,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", "${item.expose()}") }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UntagResource", method: "WorkSpacesWeb/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2999,6 +3064,7 @@ pub fn update_browser_settings(req: UpdateBrowserSettingsRequest) -> UpdateBrows
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateBrowserSettings", method: "WorkSpacesWeb/UpdateBrowserSettings", system: "aws-api", attributes: [("url.template", .Str("/browserSettings/{browserSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("browserSettingsArn", distilled.to_value(req.browser_settings_arn))], ["allowedUrls", "blockedUrls", "browserPolicy"], ["allowedUrls", "blockedUrls", "browserPolicy"], []) }
     match move distilled.execute(op, to, call, { f => update_browser_settings_match(f) }, { res, mode => distilled.json_body<UpdateBrowserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3046,6 +3112,7 @@ pub fn update_data_protection_settings(req: UpdateDataProtectionSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateDataProtectionSettings", method: "WorkSpacesWeb/UpdateDataProtectionSettings", system: "aws-api", attributes: [("url.template", .Str("/dataProtectionSettings/{dataProtectionSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataProtectionSettingsArn", distilled.to_value(req.data_protection_settings_arn))], ["builtInPatternId", "description", "displayName", "enforcedUrls", "exemptUrls", "globalEnforcedUrls", "globalExemptUrls", "keywordRegex", "patternDescription", "patternName", "patternRegex", "redactionPlaceHolderText"], ["builtInPatternId", "description", "displayName", "enforcedUrls", "exemptUrls", "globalEnforcedUrls", "globalExemptUrls", "keywordRegex", "patternDescription", "patternName", "patternRegex", "redactionPlaceHolderText"], []) }
     match move distilled.execute(op, to, call, { f => update_data_protection_settings_match(f) }, { res, mode => distilled.json_body<UpdateDataProtectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3093,6 +3160,7 @@ pub fn update_identity_provider(req: UpdateIdentityProviderRequest) -> UpdateIde
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateIdentityProvider", method: "WorkSpacesWeb/UpdateIdentityProvider", system: "aws-api", attributes: [("url.template", .Str("/identityProviders/{identityProviderArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identityProviderArn", distilled.to_value(req.identity_provider_arn))], ["identityProviderDetails", "identityProviderName"], ["identityProviderDetails", "identityProviderName"], []) }
     match move distilled.execute(op, to, call, { f => update_identity_provider_match(f) }, { res, mode => distilled.json_body<UpdateIdentityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3140,6 +3208,7 @@ pub fn update_ip_access_settings(req: UpdateIpAccessSettingsRequest) -> UpdateIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateIpAccessSettings", method: "WorkSpacesWeb/UpdateIpAccessSettings", system: "aws-api", attributes: [("url.template", .Str("/ipAccessSettings/{ipAccessSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ipAccessSettingsArn", distilled.to_value(req.ip_access_settings_arn))], ["description", "displayName", "ipRules"], ["description", "displayName", "ipRules"], []) }
     match move distilled.execute(op, to, call, { f => update_ip_access_settings_match(f) }, { res, mode => distilled.json_body<UpdateIpAccessSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3187,6 +3256,7 @@ pub fn update_network_settings(req: UpdateNetworkSettingsRequest) -> UpdateNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateNetworkSettings", method: "WorkSpacesWeb/UpdateNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networkSettings/{networkSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkSettingsArn", distilled.to_value(req.network_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_settings_match(f) }, { res, mode => distilled.json_body<UpdateNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3238,6 +3308,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> UpdatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdatePortal", method: "WorkSpacesWeb/UpdatePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalArn", distilled.to_value(req.portal_arn))], ["displayName"], ["displayName"], []) }
     match move distilled.execute(op, to, call, { f => update_portal_match(f) }, { res, mode => distilled.json_body<UpdatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3285,6 +3356,7 @@ pub fn update_session_logger(req: UpdateSessionLoggerRequest) -> UpdateSessionLo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateSessionLogger", method: "WorkSpacesWeb/UpdateSessionLogger", system: "aws-api", attributes: [("url.template", .Str("/sessionLoggers/{sessionLoggerArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionLoggerArn", distilled.to_value(req.session_logger_arn))], ["bucket", "displayName", "keyPrefix"], ["bucket", "displayName", "keyPrefix"], []) }
     match move distilled.execute(op, to, call, { f => update_session_logger_match(f) }, { res, mode => distilled.json_body<UpdateSessionLoggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3405,7 @@ pub fn update_trust_store(req: UpdateTrustStoreRequest) -> UpdateTrustStoreRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateTrustStore", method: "WorkSpacesWeb/UpdateTrustStore", system: "aws-api", attributes: [("url.template", .Str("/trustStores/{trustStoreArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trustStoreArn", distilled.to_value(req.trust_store_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trust_store_match(f) }, { res, mode => distilled.json_body<UpdateTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3379,6 +3452,7 @@ pub fn update_user_access_logging_settings(req: UpdateUserAccessLoggingSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateUserAccessLoggingSettings", method: "WorkSpacesWeb/UpdateUserAccessLoggingSettings", system: "aws-api", attributes: [("url.template", .Str("/userAccessLoggingSettings/{userAccessLoggingSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userAccessLoggingSettingsArn", distilled.to_value(req.user_access_logging_settings_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_access_logging_settings_match(f) }, { res, mode => distilled.json_body<UpdateUserAccessLoggingSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3435,6 +3509,7 @@ pub fn update_user_settings(req: UpdateUserSettingsRequest) -> UpdateUserSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpacesWeb.UpdateUserSettings", method: "WorkSpacesWeb/UpdateUserSettings", system: "aws-api", attributes: [("url.template", .Str("/userSettings/{userSettingsArn+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsArn", distilled.to_value(req.user_settings_arn))], ["cookieSynchronizationConfiguration", "termsOfService"], ["cookieSynchronizationConfiguration", "termsOfService"], []) }
     match move distilled.execute(op, to, call, { f => update_user_settings_match(f) }, { res, mode => distilled.json_body<UpdateUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

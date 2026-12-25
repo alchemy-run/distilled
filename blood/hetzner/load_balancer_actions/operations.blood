@@ -30,6 +30,7 @@ pub fn add_load_balancer_service(req: AddLoadBalancerServiceRequest) -> AddLoadB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/add_service"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AddLoadBalancerService", method: "LoadBalancerActions/AddLoadBalancerService", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AddLoadBalancerServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn add_load_balancer_target(req: AddLoadBalancerTargetRequest) -> AddLoadBal
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/add_target"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AddLoadBalancerTarget", method: "LoadBalancerActions/AddLoadBalancerTarget", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AddLoadBalancerTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn attach_load_balancer_to_network(req: AttachLoadBalancerToNetworkRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/attach_to_network"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AttachLoadBalancerToNetwork", method: "LoadBalancerActions/AttachLoadBalancerToNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AttachLoadBalancerToNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn change_load_balancer_algorithm(req: ChangeLoadBalancerAlgorithmRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/change_algorithm"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeLoadBalancerAlgorithm", method: "LoadBalancerActions/ChangeLoadBalancerAlgorithm", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeLoadBalancerAlgorithmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn change_load_balancer_dns_ptr(req: ChangeLoadBalancerDnsPtrRequest) -> Cha
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/change_dns_ptr"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeLoadBalancerDnsPtr", method: "LoadBalancerActions/ChangeLoadBalancerDnsPtr", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeLoadBalancerDnsPtrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn change_load_balancer_protection(req: ChangeLoadBalancerProtectionRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/change_protection"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeLoadBalancerProtection", method: "LoadBalancerActions/ChangeLoadBalancerProtection", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeLoadBalancerProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn change_load_balancer_type(req: ChangeLoadBalancerTypeRequest) -> ChangeLo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/change_type"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeLoadBalancerType", method: "LoadBalancerActions/ChangeLoadBalancerType", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeLoadBalancerTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -209,6 +216,7 @@ pub fn delete_load_balancer_service(req: DeleteLoadBalancerServiceRequest) -> De
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/delete_service"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteLoadBalancerService", method: "LoadBalancerActions/DeleteLoadBalancerService", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DeleteLoadBalancerServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -233,6 +241,7 @@ pub fn detach_load_balancer_from_network(req: DetachLoadBalancerFromNetworkReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/detach_from_network"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DetachLoadBalancerFromNetwork", method: "LoadBalancerActions/DetachLoadBalancerFromNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DetachLoadBalancerFromNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -253,6 +262,7 @@ pub fn disable_load_balancer_public_interface(req: DisableLoadBalancerPublicInte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/disable_public_interface"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DisableLoadBalancerPublicInterface", method: "LoadBalancerActions/DisableLoadBalancerPublicInterface", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DisableLoadBalancerPublicInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -272,6 +282,7 @@ pub fn enable_load_balancer_public_interface(req: EnableLoadBalancerPublicInterf
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/enable_public_interface"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.EnableLoadBalancerPublicInterface", method: "LoadBalancerActions/EnableLoadBalancerPublicInterface", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<EnableLoadBalancerPublicInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -289,6 +300,7 @@ pub fn get_load_balancers_action(req: GetLoadBalancersActionRequest) -> GetLoadB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetLoadBalancersAction", method: "LoadBalancerActions/GetLoadBalancersAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetLoadBalancersActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -320,6 +332,7 @@ pub fn list_load_balancer_actions(req: ListLoadBalancerActionsRequest) -> ListLo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListLoadBalancerActions", method: "LoadBalancerActions/ListLoadBalancerActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListLoadBalancerActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -384,6 +397,7 @@ pub fn list_load_balancers_actions(req: ListLoadBalancersActionsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListLoadBalancersActions", method: "LoadBalancerActions/ListLoadBalancersActions", system: "hetzner-api", attributes: [("url.template", .Str("/load_balancers/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListLoadBalancersActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -445,6 +459,7 @@ pub fn remove_load_balancer_target(req: RemoveLoadBalancerTargetRequest) -> Remo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/remove_target"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RemoveLoadBalancerTarget", method: "LoadBalancerActions/RemoveLoadBalancerTarget", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RemoveLoadBalancerTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -474,6 +489,7 @@ pub fn update_load_balancer_service(req: UpdateLoadBalancerServiceRequest) -> Up
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/load_balancers/{id}/actions/update_service"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateLoadBalancerService", method: "LoadBalancerActions/UpdateLoadBalancerService", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateLoadBalancerServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

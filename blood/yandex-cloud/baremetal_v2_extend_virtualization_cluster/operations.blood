@@ -21,6 +21,7 @@ pub fn get_virtualization_cluster(req: GetVirtualizationClusterRequest) -> GetVi
     distilled.push_label(mut target, "virtualizationClusterId", req.virtualization_cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetVirtualizationCluster", method: "VirtualizationClusterService/GetVirtualizationCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/virtualizationClusters/{virtualizationClusterId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.virtualization_cluster_id", .Str(req.virtualization_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("virtualizationClusterId", distilled.to_value(req.virtualization_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetVirtualizationClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn list_virtualization_cluster_operations(req: ListVirtualizationClusterOper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVirtualizationClusterOperations", method: "VirtualizationClusterService/ListVirtualizationClusterOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/virtualizationClusters/{virtualizationClusterId}/operations")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.virtualization_cluster_id", .Str(req.virtualization_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("virtualizationClusterId", distilled.to_value(req.virtualization_cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVirtualizationClusterOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -113,6 +115,7 @@ pub fn list_virtualization_clusters(req: ListVirtualizationClustersRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVirtualizationClusters", method: "VirtualizationClusterService/ListVirtualizationClusters", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/virtualizationClusters")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVirtualizationClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

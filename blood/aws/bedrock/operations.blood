@@ -34,6 +34,7 @@ pub fn archive_project(req: ArchiveProjectRequest) -> ArchiveProjectResponse
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ArchiveProject", method: "Bedrock/ArchiveProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectIdentifier}/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.to_value(req.project_identifier))], [], ["name"], []) }
     match move distilled.execute(op, to, call, { f => archive_project_match(f) }, { res, mode => distilled.json_body<ArchiveProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn batch_delete_advanced_prompt_optimization_job(req: BatchDeleteAdvancedPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.BatchDeleteAdvancedPromptOptimizationJob", method: "Bedrock/BatchDeleteAdvancedPromptOptimizationJob", system: "aws-api", attributes: [("url.template", .Str("/advanced-prompt-optimization-job/batch-delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_advanced_prompt_optimization_job_match(f) }, { res, mode => distilled.json_body<BatchDeleteAdvancedPromptOptimizationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn batch_delete_evaluation_job(req: BatchDeleteEvaluationJobRequest) -> Batc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.BatchDeleteEvaluationJob", method: "Bedrock/BatchDeleteEvaluationJob", system: "aws-api", attributes: [("url.template", .Str("/evaluation-jobs/batch-delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["jobIdentifiers"], ["jobIdentifier"], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_evaluation_job_match(f) }, { res, mode => distilled.json_body<BatchDeleteEvaluationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn cancel_automated_reasoning_policy_build_workflow(req: CancelAutomatedReas
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CancelAutomatedReasoningPolicyBuildWorkflow", method: "Bedrock/CancelAutomatedReasoningPolicyBuildWorkflow", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_automated_reasoning_policy_build_workflow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn create_advanced_prompt_optimization_job(req: CreateAdvancedPromptOptimiza
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateAdvancedPromptOptimizationJob", method: "Bedrock/CreateAdvancedPromptOptimizationJob", system: "aws-api", attributes: [("url.template", .Str("/advanced-prompt-optimization-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advanced_prompt_optimization_job_match(f) }, { res, mode => distilled.json_body<CreateAdvancedPromptOptimizationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn create_automated_reasoning_policy(req: CreateAutomatedReasoningPolicyRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateAutomatedReasoningPolicy", method: "Bedrock/CreateAutomatedReasoningPolicy", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["alternateExpression", "description", "expression", "name", "type"], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_automated_reasoning_policy_match(f) }, { res, mode => distilled.json_body<CreateAutomatedReasoningPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +332,7 @@ pub fn create_automated_reasoning_policy_test_case(req: CreateAutomatedReasoning
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateAutomatedReasoningPolicyTestCase", method: "Bedrock/CreateAutomatedReasoningPolicyTestCase", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/test-cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn))], ["guardContent", "queryContent"], [], []) }
     match move distilled.execute(op, to, call, { f => create_automated_reasoning_policy_test_case_match(f) }, { res, mode => distilled.json_body<CreateAutomatedReasoningPolicyTestCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +386,7 @@ pub fn create_automated_reasoning_policy_version(req: CreateAutomatedReasoningPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateAutomatedReasoningPolicyVersion", method: "Bedrock/CreateAutomatedReasoningPolicyVersion", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => create_automated_reasoning_policy_version_match(f) }, { res, mode => distilled.json_body<CreateAutomatedReasoningPolicyVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +463,7 @@ pub fn create_custom_model(req: CreateCustomModelRequest) -> CreateCustomModelRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateCustomModel", method: "Bedrock/CreateCustomModel", system: "aws-api", attributes: [("url.template", .Str("/custom-models/create-custom-model"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_model_match(f) }, { res, mode => distilled.json_body<CreateCustomModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +527,7 @@ pub fn create_custom_model_deployment(req: CreateCustomModelDeploymentRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateCustomModelDeployment", method: "Bedrock/CreateCustomModelDeployment", system: "aws-api", attributes: [("url.template", .Str("/model-customization/custom-model-deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_model_deployment_match(f) }, { res, mode => distilled.json_body<CreateCustomModelDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +583,7 @@ pub fn create_evaluation_job(req: CreateEvaluationJobRequest) -> CreateEvaluatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateEvaluationJob", method: "Bedrock/CreateEvaluationJob", system: "aws-api", attributes: [("url.template", .Str("/evaluation-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["customMetricDefinition", "data", "description", "fieldsToExclude", "fieldsToInclude", "filter", "identifier", "inferenceParams", "instructions", "jobDescription", "metadataAttributes", "metricNames", "name", "textPromptTemplate"], [], []) }
     match move distilled.execute(op, to, call, { f => create_evaluation_job_match(f) }, { res, mode => distilled.json_body<CreateEvaluationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +629,7 @@ pub fn create_foundation_model_agreement(req: CreateFoundationModelAgreementRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateFoundationModelAgreement", method: "Bedrock/CreateFoundationModelAgreement", system: "aws-api", attributes: [("url.template", .Str("/create-foundation-model-agreement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_foundation_model_agreement_match(f) }, { res, mode => distilled.json_body<CreateFoundationModelAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +704,7 @@ pub fn create_guardrail(req: CreateGuardrailRequest) -> CreateGuardrailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateGuardrail", method: "Bedrock/CreateGuardrail", system: "aws-api", attributes: [("url.template", .Str("/guardrails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputAction", "inputModalities", "name", "outputAction", "outputModalities", "tierName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_guardrail_match(f) }, { res, mode => distilled.json_body<CreateGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +756,7 @@ pub fn create_guardrail_version(req: CreateGuardrailVersionRequest) -> CreateGua
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateGuardrailVersion", method: "Bedrock/CreateGuardrailVersion", system: "aws-api", attributes: [("url.template", .Str("/guardrails/{guardrailIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailIdentifier", distilled.to_value(req.guardrail_identifier))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_guardrail_version_match(f) }, { res, mode => distilled.json_body<CreateGuardrailVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +815,7 @@ pub fn create_inference_profile(req: CreateInferenceProfileRequest) -> CreateInf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateInferenceProfile", method: "Bedrock/CreateInferenceProfile", system: "aws-api", attributes: [("url.template", .Str("/inference-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_inference_profile_match(f) }, { res, mode => distilled.json_body<CreateInferenceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +869,7 @@ pub fn create_marketplace_model_endpoint(req: CreateMarketplaceModelEndpointRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateMarketplaceModelEndpoint", method: "Bedrock/CreateMarketplaceModelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_marketplace_model_endpoint_match(f) }, { res, mode => distilled.json_body<CreateMarketplaceModelEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -905,6 +921,7 @@ pub fn create_model_copy_job(req: CreateModelCopyJobRequest) -> CreateModelCopyJ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateModelCopyJob", method: "Bedrock/CreateModelCopyJob", system: "aws-api", attributes: [("url.template", .Str("/model-copy-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_copy_job_match(f) }, { res, mode => distilled.json_body<CreateModelCopyJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +993,7 @@ pub fn create_model_customization_job(req: CreateModelCustomizationJobRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateModelCustomizationJob", method: "Bedrock/CreateModelCustomizationJob", system: "aws-api", attributes: [("url.template", .Str("/model-customization-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["equals", "notEquals"], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_customization_job_match(f) }, { res, mode => distilled.json_body<CreateModelCustomizationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1052,7 @@ pub fn create_model_import_job(req: CreateModelImportJobRequest) -> CreateModelI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateModelImportJob", method: "Bedrock/CreateModelImportJob", system: "aws-api", attributes: [("url.template", .Str("/model-import-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_import_job_match(f) }, { res, mode => distilled.json_body<CreateModelImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1115,7 @@ pub fn create_model_invocation_job(req: CreateModelInvocationJobRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateModelInvocationJob", method: "Bedrock/CreateModelInvocationJob", system: "aws-api", attributes: [("url.template", .Str("/model-invocation-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_invocation_job_match(f) }, { res, mode => distilled.json_body<CreateModelInvocationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1163,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateProject", method: "Bedrock/CreateProject", system: "aws-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["name"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1218,7 @@ pub fn create_prompt_router(req: CreatePromptRouterRequest) -> CreatePromptRoute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreatePromptRouter", method: "Bedrock/CreatePromptRouter", system: "aws-api", attributes: [("url.template", .Str("/prompt-routers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_prompt_router_match(f) }, { res, mode => distilled.json_body<CreatePromptRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1278,7 @@ pub fn create_provisioned_model_throughput(req: CreateProvisionedModelThroughput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.CreateProvisionedModelThroughput", method: "Bedrock/CreateProvisionedModelThroughput", system: "aws-api", attributes: [("url.template", .Str("/provisioned-model-throughput"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_provisioned_model_throughput_match(f) }, { res, mode => distilled.json_body<CreateProvisionedModelThroughputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1319,7 @@ pub fn delete_account_data_retention_storage(req: DeleteAccountDataRetentionStor
     distilled.push_label(mut target, "modelProvider", req.model_provider.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteAccountDataRetentionStorage", method: "Bedrock/DeleteAccountDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/data_retention/storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_data_retention_storage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1362,7 @@ pub fn delete_automated_reasoning_policy(req: DeleteAutomatedReasoningPolicyRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteAutomatedReasoningPolicy", method: "Bedrock/DeleteAutomatedReasoningPolicy", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automated_reasoning_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1382,6 +1407,7 @@ pub fn delete_automated_reasoning_policy_build_workflow(req: DeleteAutomatedReas
     distilled.push_query(mut target, "updatedAt", req.last_updated_at)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteAutomatedReasoningPolicyBuildWorkflow", method: "Bedrock/DeleteAutomatedReasoningPolicyBuildWorkflow", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id)), ("updatedAt", distilled.to_value(req.last_updated_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automated_reasoning_policy_build_workflow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1452,7 @@ pub fn delete_automated_reasoning_policy_test_case(req: DeleteAutomatedReasoning
     distilled.push_query(mut target, "updatedAt", req.last_updated_at)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteAutomatedReasoningPolicyTestCase", method: "Bedrock/DeleteAutomatedReasoningPolicyTestCase", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("testCaseId", distilled.to_value(req.test_case_id)), ("updatedAt", distilled.to_value(req.last_updated_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automated_reasoning_policy_test_case_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1496,7 @@ pub fn delete_custom_model(req: DeleteCustomModelRequest) -> ()
     distilled.push_label(mut target, "modelIdentifier", req.model_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteCustomModel", method: "Bedrock/DeleteCustomModel", system: "aws-api", attributes: [("url.template", .Str("/custom-models/{modelIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelIdentifier", distilled.to_value(req.model_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1544,7 @@ pub fn delete_custom_model_deployment(req: DeleteCustomModelDeploymentRequest) -
     distilled.push_label(mut target, "customModelDeploymentIdentifier", req.custom_model_deployment_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteCustomModelDeployment", method: "Bedrock/DeleteCustomModelDeployment", system: "aws-api", attributes: [("url.template", .Str("/model-customization/custom-model-deployments/{customModelDeploymentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customModelDeploymentIdentifier", distilled.to_value(req.custom_model_deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_model_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1583,7 @@ pub fn delete_enforced_guardrail_configuration(req: DeleteEnforcedGuardrailConfi
     distilled.push_label(mut target, "configId", req.config_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteEnforcedGuardrailConfiguration", method: "Bedrock/DeleteEnforcedGuardrailConfiguration", system: "aws-api", attributes: [("url.template", .Str("/enforcedGuardrailsConfiguration/{configId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configId", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_enforced_guardrail_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1626,7 @@ pub fn delete_foundation_model_agreement(req: DeleteFoundationModelAgreementRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteFoundationModelAgreement", method: "Bedrock/DeleteFoundationModelAgreement", system: "aws-api", attributes: [("url.template", .Str("/delete-foundation-model-agreement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_foundation_model_agreement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1673,7 @@ pub fn delete_guardrail(req: DeleteGuardrailRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteGuardrail", method: "Bedrock/DeleteGuardrail", system: "aws-api", attributes: [("url.template", .Str("/guardrails/{guardrailIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailIdentifier", distilled.to_value(req.guardrail_identifier)), ("guardrailVersion", distilled.told(req.guardrail_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_guardrail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1685,6 +1717,7 @@ pub fn delete_imported_model(req: DeleteImportedModelRequest) -> ()
     distilled.push_label(mut target, "modelIdentifier", req.model_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteImportedModel", method: "Bedrock/DeleteImportedModel", system: "aws-api", attributes: [("url.template", .Str("/imported-models/{modelIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelIdentifier", distilled.to_value(req.model_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_imported_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1759,7 @@ pub fn delete_inference_profile(req: DeleteInferenceProfileRequest) -> ()
     distilled.push_label(mut target, "inferenceProfileIdentifier", req.inference_profile_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteInferenceProfile", method: "Bedrock/DeleteInferenceProfile", system: "aws-api", attributes: [("url.template", .Str("/inference-profiles/{inferenceProfileIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("inferenceProfileIdentifier", distilled.to_value(req.inference_profile_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inference_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1798,7 @@ pub fn delete_marketplace_model_endpoint(req: DeleteMarketplaceModelEndpointRequ
     distilled.push_label(mut target, "endpointArn", req.endpoint_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteMarketplaceModelEndpoint", method: "Bedrock/DeleteMarketplaceModelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints/{endpointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointArn", distilled.to_value(req.endpoint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_marketplace_model_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1796,6 +1831,7 @@ pub fn delete_model_invocation_logging_configuration(req: DeleteModelInvocationL
     let target: str = "/logging/modelinvocations"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteModelInvocationLoggingConfiguration", method: "Bedrock/DeleteModelInvocationLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/logging/modelinvocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_model_invocation_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1867,7 @@ pub fn delete_organization_data_retention_storage(req: DeleteOrganizationDataRet
     distilled.push_label(mut target, "modelProvider", req.model_provider.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteOrganizationDataRetentionStorage", method: "Bedrock/DeleteOrganizationDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/data_retention/organization-storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_data_retention_storage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1874,6 +1911,7 @@ pub fn delete_project_data_retention_storage(req: DeleteProjectDataRetentionStor
     distilled.push_label(mut target, "modelProvider", req.model_provider.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteProjectDataRetentionStorage", method: "Bedrock/DeleteProjectDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/projects/{projectIdentifier}/data_retention/storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.to_value(req.project_identifier)), ("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_data_retention_storage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1911,6 +1949,7 @@ pub fn delete_prompt_router(req: DeletePromptRouterRequest) -> ()
     distilled.push_label(mut target, "promptRouterArn", req.prompt_router_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeletePromptRouter", method: "Bedrock/DeletePromptRouter", system: "aws-api", attributes: [("url.template", .Str("/prompt-routers/{promptRouterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptRouterArn", distilled.to_value(req.prompt_router_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prompt_router_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1992,7 @@ pub fn delete_provisioned_model_throughput(req: DeleteProvisionedModelThroughput
     distilled.push_label(mut target, "provisionedModelId", req.provisioned_model_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteProvisionedModelThroughput", method: "Bedrock/DeleteProvisionedModelThroughput", system: "aws-api", attributes: [("url.template", .Str("/provisioned-model-throughput/{provisionedModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provisionedModelId", distilled.to_value(req.provisioned_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_provisioned_model_throughput_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1991,6 +2031,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeleteResourcePolicy", method: "Bedrock/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resource-policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2074,7 @@ pub fn deregister_marketplace_model_endpoint(req: DeregisterMarketplaceModelEndp
     target.push("/registration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.DeregisterMarketplaceModelEndpoint", method: "Bedrock/DeregisterMarketplaceModelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints/{endpointArn}/registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointArn", distilled.to_value(req.endpoint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_marketplace_model_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2116,7 @@ pub fn export_automated_reasoning_policy_version(req: ExportAutomatedReasoningPo
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ExportAutomatedReasoningPolicyVersion", method: "Bedrock/ExportAutomatedReasoningPolicyVersion", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn))], [], ["alternateExpression", "description", "expression", "name", "type"], []) }
     match move distilled.execute(op, to, call, { f => export_automated_reasoning_policy_version_match(f) }, { res, mode => distilled.json_body<AutomatedReasoningPolicyDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2151,7 @@ pub fn get_account_data_retention(req: GetAccountDataRetentionRequest) -> GetAcc
     let target: str = "/data-retention"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAccountDataRetention", method: "Bedrock/GetAccountDataRetention", system: "aws-api", attributes: [("url.template", .Str("/data-retention"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_data_retention_match(f) }, { res, mode => distilled.json_body<GetAccountDataRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2146,6 +2190,7 @@ pub fn get_account_data_retention_storage(req: GetAccountDataRetentionStorageReq
     distilled.push_label(mut target, "modelProvider", req.model_provider.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAccountDataRetentionStorage", method: "Bedrock/GetAccountDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/data_retention/storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_data_retention_storage_match(f) }, { res, mode => distilled.json_body<GetAccountDataRetentionStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2183,6 +2228,7 @@ pub fn get_advanced_prompt_optimization_job(req: GetAdvancedPromptOptimizationJo
     distilled.push_label(mut target, "jobIdentifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAdvancedPromptOptimizationJob", method: "Bedrock/GetAdvancedPromptOptimizationJob", system: "aws-api", attributes: [("url.template", .Str("/advanced-prompt-optimization-jobs/{jobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_prompt_optimization_job_match(f) }, { res, mode => distilled.json_body<GetAdvancedPromptOptimizationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2267,7 @@ pub fn get_automated_reasoning_policy(req: GetAutomatedReasoningPolicyRequest) -
     distilled.push_label(mut target, "policyArn", req.policy_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicy", method: "Bedrock/GetAutomatedReasoningPolicy", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2263,6 +2310,7 @@ pub fn get_automated_reasoning_policy_annotations(req: GetAutomatedReasoningPoli
     target.push("/annotations")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicyAnnotations", method: "Bedrock/GetAutomatedReasoningPolicyAnnotations", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id))], [], ["content", "description", "expression", "feedback", "name", "naturalLanguage", "newName", "scenarioExpression", "type"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_annotations_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyAnnotationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2303,6 +2351,7 @@ pub fn get_automated_reasoning_policy_build_workflow(req: GetAutomatedReasoningP
     distilled.push_label(mut target, "buildWorkflowId", req.build_workflow_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicyBuildWorkflow", method: "Bedrock/GetAutomatedReasoningPolicyBuildWorkflow", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id))], [], ["documentDescription", "documentName"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_build_workflow_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyBuildWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2348,6 +2397,7 @@ pub fn get_automated_reasoning_policy_build_workflow_result_assets(req: GetAutom
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicyBuildWorkflowResultAssets", method: "Bedrock/GetAutomatedReasoningPolicyBuildWorkflowResultAssets", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/result-assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id)), ("assetType", distilled.to_value(req.asset_type)), ("assetId", distilled.told(req.asset_id))], [], ["accuracyJustification", "alternateExpression", "assetName", "content", "description", "document", "documentDescription", "documentName", "expression", "feedback", "groundingJustifications", "guardContent", "lineText", "name", "naturalLanguage", "newName", "policyVariable", "queryContent", "scenarioExpression", "text", "type", "typeName", "unusedTypes", "unusedVariables", "variables"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_build_workflow_result_assets_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyBuildWorkflowResultAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2389,6 +2439,7 @@ pub fn get_automated_reasoning_policy_next_scenario(req: GetAutomatedReasoningPo
     target.push("/scenarios")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicyNextScenario", method: "Bedrock/GetAutomatedReasoningPolicyNextScenario", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/scenarios"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id))], [], ["alternateExpression", "expression"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_next_scenario_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyNextScenarioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2479,7 @@ pub fn get_automated_reasoning_policy_test_case(req: GetAutomatedReasoningPolicy
     distilled.push_label(mut target, "testCaseId", req.test_case_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicyTestCase", method: "Bedrock/GetAutomatedReasoningPolicyTestCase", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("testCaseId", distilled.to_value(req.test_case_id))], [], ["guardContent", "queryContent"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_test_case_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyTestCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2471,6 +2523,7 @@ pub fn get_automated_reasoning_policy_test_result(req: GetAutomatedReasoningPoli
     target.push("/test-results")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetAutomatedReasoningPolicyTestResult", method: "Bedrock/GetAutomatedReasoningPolicyTestResult", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-cases/{testCaseId}/test-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id)), ("testCaseId", distilled.to_value(req.test_case_id))], [], ["guardContent", "logic", "naturalLanguage", "queryContent", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_automated_reasoning_policy_test_result_match(f) }, { res, mode => distilled.json_body<GetAutomatedReasoningPolicyTestResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2513,6 +2566,7 @@ pub fn get_custom_model(req: GetCustomModelRequest) -> GetCustomModelResponse
     distilled.push_label(mut target, "modelIdentifier", req.model_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetCustomModel", method: "Bedrock/GetCustomModel", system: "aws-api", attributes: [("url.template", .Str("/custom-models/{modelIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelIdentifier", distilled.to_value(req.model_identifier))], [], ["equals", "notEquals"], []) }
     match move distilled.execute(op, to, call, { f => get_custom_model_match(f) }, { res, mode => distilled.json_body<GetCustomModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2559,6 +2613,7 @@ pub fn get_custom_model_deployment(req: GetCustomModelDeploymentRequest) -> GetC
     distilled.push_label(mut target, "customModelDeploymentIdentifier", req.custom_model_deployment_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetCustomModelDeployment", method: "Bedrock/GetCustomModelDeployment", system: "aws-api", attributes: [("url.template", .Str("/model-customization/custom-model-deployments/{customModelDeploymentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customModelDeploymentIdentifier", distilled.to_value(req.custom_model_deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_model_deployment_match(f) }, { res, mode => distilled.json_body<GetCustomModelDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2651,7 @@ pub fn get_evaluation_job(req: GetEvaluationJobRequest) -> GetEvaluationJobRespo
     distilled.push_label(mut target, "jobIdentifier", "${req.job_identifier.expose()}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetEvaluationJob", method: "Bedrock/GetEvaluationJob", system: "aws-api", attributes: [("url.template", .Str("/evaluation-jobs/{jobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.told_secret(true))], ["jobIdentifier"], ["customMetricDefinition", "data", "description", "fieldsToExclude", "fieldsToInclude", "filter", "identifier", "inferenceParams", "instructions", "jobDescription", "metadataAttributes", "metricNames", "name", "textPromptTemplate"], []) }
     match move distilled.execute(op, to, call, { f => get_evaluation_job_match(f) }, { res, mode => distilled.json_body<GetEvaluationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2636,6 +2692,7 @@ pub fn get_foundation_model(req: GetFoundationModelRequest) -> GetFoundationMode
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetFoundationModel", method: "Bedrock/GetFoundationModel", system: "aws-api", attributes: [("url.template", .Str("/foundation-models/{modelIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelIdentifier", distilled.to_value(req.model_identifier)), ("projectIdentifier", distilled.told(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_foundation_model_match(f) }, { res, mode => distilled.json_body<GetFoundationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2673,6 +2730,7 @@ pub fn get_foundation_model_availability(req: GetFoundationModelAvailabilityRequ
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetFoundationModelAvailability", method: "Bedrock/GetFoundationModelAvailability", system: "aws-api", attributes: [("url.template", .Str("/foundation-model-availability/{modelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_foundation_model_availability_match(f) }, { res, mode => distilled.json_body<GetFoundationModelAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2714,6 +2772,7 @@ pub fn get_guardrail(req: GetGuardrailRequest) -> GetGuardrailResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetGuardrail", method: "Bedrock/GetGuardrail", system: "aws-api", attributes: [("url.template", .Str("/guardrails/{guardrailIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailIdentifier", distilled.to_value(req.guardrail_identifier)), ("guardrailVersion", distilled.told(req.guardrail_version))], [], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "failureRecommendations", "inputAction", "inputModalities", "name", "outputAction", "outputModalities", "statusReasons", "tierName"], []) }
     match move distilled.execute(op, to, call, { f => get_guardrail_match(f) }, { res, mode => distilled.json_body<GetGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2810,7 @@ pub fn get_imported_model(req: GetImportedModelRequest) -> GetImportedModelRespo
     distilled.push_label(mut target, "modelIdentifier", req.model_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetImportedModel", method: "Bedrock/GetImportedModel", system: "aws-api", attributes: [("url.template", .Str("/imported-models/{modelIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelIdentifier", distilled.to_value(req.model_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_imported_model_match(f) }, { res, mode => distilled.json_body<GetImportedModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2794,6 +2854,7 @@ pub fn get_inference_profile(req: GetInferenceProfileRequest) -> GetInferencePro
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetInferenceProfile", method: "Bedrock/GetInferenceProfile", system: "aws-api", attributes: [("url.template", .Str("/inference-profiles/{inferenceProfileIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("inferenceProfileIdentifier", distilled.to_value(req.inference_profile_identifier)), ("projectIdentifier", distilled.told(req.project_identifier))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_inference_profile_match(f) }, { res, mode => distilled.json_body<GetInferenceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2831,6 +2892,7 @@ pub fn get_marketplace_model_endpoint(req: GetMarketplaceModelEndpointRequest) -
     distilled.push_label(mut target, "endpointArn", req.endpoint_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetMarketplaceModelEndpoint", method: "Bedrock/GetMarketplaceModelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints/{endpointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointArn", distilled.to_value(req.endpoint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_marketplace_model_endpoint_match(f) }, { res, mode => distilled.json_body<GetMarketplaceModelEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2934,7 @@ pub fn get_model_copy_job(req: GetModelCopyJobRequest) -> GetModelCopyJobRespons
     distilled.push_label(mut target, "jobArn", req.job_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetModelCopyJob", method: "Bedrock/GetModelCopyJob", system: "aws-api", attributes: [("url.template", .Str("/model-copy-jobs/{jobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobArn", distilled.to_value(req.job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_copy_job_match(f) }, { res, mode => distilled.json_body<GetModelCopyJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2977,7 @@ pub fn get_model_customization_job(req: GetModelCustomizationJobRequest) -> GetM
     distilled.push_label(mut target, "jobIdentifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetModelCustomizationJob", method: "Bedrock/GetModelCustomizationJob", system: "aws-api", attributes: [("url.template", .Str("/model-customization-jobs/{jobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], ["equals", "notEquals"], []) }
     match move distilled.execute(op, to, call, { f => get_model_customization_job_match(f) }, { res, mode => distilled.json_body<GetModelCustomizationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2956,6 +3020,7 @@ pub fn get_model_import_job(req: GetModelImportJobRequest) -> GetModelImportJobR
     distilled.push_label(mut target, "jobIdentifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetModelImportJob", method: "Bedrock/GetModelImportJob", system: "aws-api", attributes: [("url.template", .Str("/model-import-jobs/{jobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_import_job_match(f) }, { res, mode => distilled.json_body<GetModelImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2995,6 +3060,7 @@ pub fn get_model_invocation_job(req: GetModelInvocationJobRequest) -> GetModelIn
     distilled.push_label(mut target, "jobIdentifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetModelInvocationJob", method: "Bedrock/GetModelInvocationJob", system: "aws-api", attributes: [("url.template", .Str("/model-invocation-job/{jobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], ["message"], []) }
     match move distilled.execute(op, to, call, { f => get_model_invocation_job_match(f) }, { res, mode => distilled.json_body<GetModelInvocationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3027,6 +3093,7 @@ pub fn get_model_invocation_logging_configuration(req: GetModelInvocationLogging
     let target: str = "/logging/modelinvocations"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetModelInvocationLoggingConfiguration", method: "Bedrock/GetModelInvocationLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/logging/modelinvocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_invocation_logging_configuration_match(f) }, { res, mode => distilled.json_body<GetModelInvocationLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3064,6 +3131,7 @@ pub fn get_organization_data_retention_storage(req: GetOrganizationDataRetention
     distilled.push_label(mut target, "modelProvider", req.model_provider.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetOrganizationDataRetentionStorage", method: "Bedrock/GetOrganizationDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/data_retention/organization-storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_data_retention_storage_match(f) }, { res, mode => distilled.json_body<GetOrganizationDataRetentionStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3101,6 +3169,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_label(mut target, "projectIdentifier", req.project_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetProject", method: "Bedrock/GetProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.to_value(req.project_identifier))], [], ["name"], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3142,6 +3211,7 @@ pub fn get_project_data_retention_storage(req: GetProjectDataRetentionStorageReq
     distilled.push_label(mut target, "modelProvider", req.model_provider.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetProjectDataRetentionStorage", method: "Bedrock/GetProjectDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/projects/{projectIdentifier}/data_retention/storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.to_value(req.project_identifier)), ("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_data_retention_storage_match(f) }, { res, mode => distilled.json_body<GetProjectDataRetentionStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3179,6 +3249,7 @@ pub fn get_prompt_router(req: GetPromptRouterRequest) -> GetPromptRouterResponse
     distilled.push_label(mut target, "promptRouterArn", req.prompt_router_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetPromptRouter", method: "Bedrock/GetPromptRouter", system: "aws-api", attributes: [("url.template", .Str("/prompt-routers/{promptRouterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptRouterArn", distilled.to_value(req.prompt_router_arn))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_prompt_router_match(f) }, { res, mode => distilled.json_body<GetPromptRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3220,6 +3291,7 @@ pub fn get_provisioned_model_throughput(req: GetProvisionedModelThroughputReques
     distilled.push_label(mut target, "provisionedModelId", req.provisioned_model_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetProvisionedModelThroughput", method: "Bedrock/GetProvisionedModelThroughput", system: "aws-api", attributes: [("url.template", .Str("/provisioned-model-throughput/{provisionedModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provisionedModelId", distilled.to_value(req.provisioned_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_provisioned_model_throughput_match(f) }, { res, mode => distilled.json_body<GetProvisionedModelThroughputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3257,6 +3329,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetResourcePolicy", method: "Bedrock/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resource-policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3301,6 +3374,7 @@ pub fn get_trusted_access_program(req: GetTrustedAccessProgramRequest) -> GetTru
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetTrustedAccessProgram", method: "Bedrock/GetTrustedAccessProgram", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier)), ("projectIdentifier", distilled.told(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trusted_access_program_match(f) }, { res, mode => distilled.json_body<GetTrustedAccessProgramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3342,6 +3416,7 @@ pub fn get_trusted_access_program_account_enrollment(req: GetTrustedAccessProgra
     target.push("/account-enrollment")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetTrustedAccessProgramAccountEnrollment", method: "Bedrock/GetTrustedAccessProgramAccountEnrollment", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/account-enrollment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trusted_access_program_account_enrollment_match(f) }, { res, mode => distilled.json_body<GetTrustedAccessProgramAccountEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3384,6 +3459,7 @@ pub fn get_trusted_access_program_organization_enrollment(req: GetTrustedAccessP
     target.push("/organization-enrollment")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetTrustedAccessProgramOrganizationEnrollment", method: "Bedrock/GetTrustedAccessProgramOrganizationEnrollment", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/organization-enrollment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trusted_access_program_organization_enrollment_match(f) }, { res, mode => distilled.json_body<GetTrustedAccessProgramOrganizationEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3427,6 +3503,7 @@ pub fn get_trusted_access_program_project_enrollment(req: GetTrustedAccessProgra
     distilled.push_label(mut target, "projectIdentifier", req.project_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetTrustedAccessProgramProjectEnrollment", method: "Bedrock/GetTrustedAccessProgramProjectEnrollment", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/project-enrollment/{projectIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trusted_access_program_project_enrollment_match(f) }, { res, mode => distilled.json_body<GetTrustedAccessProgramProjectEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3461,6 +3538,7 @@ pub fn get_use_case_for_model_access(req: GetUseCaseForModelAccessRequest) -> Ge
     let target: str = "/use-case-for-model-access"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.GetUseCaseForModelAccess", method: "Bedrock/GetUseCaseForModelAccess", system: "aws-api", attributes: [("url.template", .Str("/use-case-for-model-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_use_case_for_model_access_match(f) }, { res, mode => distilled.json_body<GetUseCaseForModelAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3506,6 +3584,7 @@ pub fn list_advanced_prompt_optimization_jobs(req: ListAdvancedPromptOptimizatio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListAdvancedPromptOptimizationJobs", method: "Bedrock/ListAdvancedPromptOptimizationJobs", system: "aws-api", attributes: [("url.template", .Str("/advanced-prompt-optimization-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_prompt_optimization_jobs_match(f) }, { res, mode => distilled.json_body<ListAdvancedPromptOptimizationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3585,6 +3664,7 @@ pub fn list_automated_reasoning_policies(req: ListAutomatedReasoningPoliciesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListAutomatedReasoningPolicies", method: "Bedrock/ListAutomatedReasoningPolicies", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.told(req.policy_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_automated_reasoning_policies_match(f) }, { res, mode => distilled.json_body<ListAutomatedReasoningPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3664,6 +3744,7 @@ pub fn list_automated_reasoning_policy_build_workflows(req: ListAutomatedReasoni
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListAutomatedReasoningPolicyBuildWorkflows", method: "Bedrock/ListAutomatedReasoningPolicyBuildWorkflows", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automated_reasoning_policy_build_workflows_match(f) }, { res, mode => distilled.json_body<ListAutomatedReasoningPolicyBuildWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3743,6 +3824,7 @@ pub fn list_automated_reasoning_policy_test_cases(req: ListAutomatedReasoningPol
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListAutomatedReasoningPolicyTestCases", method: "Bedrock/ListAutomatedReasoningPolicyTestCases", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/test-cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["guardContent", "queryContent"], []) }
     match move distilled.execute(op, to, call, { f => list_automated_reasoning_policy_test_cases_match(f) }, { res, mode => distilled.json_body<ListAutomatedReasoningPolicyTestCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3824,6 +3906,7 @@ pub fn list_automated_reasoning_policy_test_results(req: ListAutomatedReasoningP
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListAutomatedReasoningPolicyTestResults", method: "Bedrock/ListAutomatedReasoningPolicyTestResults", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["guardContent", "logic", "naturalLanguage", "queryContent", "text"], []) }
     match move distilled.execute(op, to, call, { f => list_automated_reasoning_policy_test_results_match(f) }, { res, mode => distilled.json_body<ListAutomatedReasoningPolicyTestResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3930,6 +4013,7 @@ pub fn list_custom_model_deployments(req: ListCustomModelDeploymentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListCustomModelDeployments", method: "Bedrock/ListCustomModelDeployments", system: "aws-api", attributes: [("url.template", .Str("/model-customization/custom-model-deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("statusEquals", distilled.told(req.status_equals)), ("modelArnEquals", distilled.told(req.model_arn_equals))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_model_deployments_match(f) }, { res, mode => distilled.json_body<ListCustomModelDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4035,6 +4119,7 @@ pub fn list_custom_models(req: ListCustomModelsRequest) -> ListCustomModelsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListCustomModels", method: "Bedrock/ListCustomModels", system: "aws-api", attributes: [("url.template", .Str("/custom-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeBefore", distilled.told(req.creation_time_before)), ("creationTimeAfter", distilled.told(req.creation_time_after)), ("nameContains", distilled.told(req.name_contains)), ("baseModelArnEquals", distilled.told(req.base_model_arn_equals)), ("foundationModelArnEquals", distilled.told(req.foundation_model_arn_equals)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("isOwned", distilled.told(req.is_owned)), ("modelStatus", distilled.told(req.model_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_models_match(f) }, { res, mode => distilled.json_body<ListCustomModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4107,6 +4192,7 @@ pub fn list_enforced_guardrails_configuration(req: ListEnforcedGuardrailsConfigu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListEnforcedGuardrailsConfiguration", method: "Bedrock/ListEnforcedGuardrailsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/enforcedGuardrailsConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enforced_guardrails_configuration_match(f) }, { res, mode => distilled.json_body<ListEnforcedGuardrailsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4202,6 +4288,7 @@ pub fn list_evaluation_jobs(req: ListEvaluationJobsRequest) -> ListEvaluationJob
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListEvaluationJobs", method: "Bedrock/ListEvaluationJobs", system: "aws-api", attributes: [("url.template", .Str("/evaluation-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeAfter", distilled.told(req.creation_time_after)), ("creationTimeBefore", distilled.told(req.creation_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("applicationTypeEquals", distilled.told(req.application_type_equals)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_evaluation_jobs_match(f) }, { res, mode => distilled.json_body<ListEvaluationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4275,6 +4362,7 @@ pub fn list_foundation_model_agreement_offers(req: ListFoundationModelAgreementO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListFoundationModelAgreementOffers", method: "Bedrock/ListFoundationModelAgreementOffers", system: "aws-api", attributes: [("url.template", .Str("/list-foundation-model-agreement-offers/{modelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id)), ("offerType", distilled.told(req.offer_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_foundation_model_agreement_offers_match(f) }, { res, mode => distilled.json_body<ListFoundationModelAgreementOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4329,6 +4417,7 @@ pub fn list_foundation_models(req: ListFoundationModelsRequest) -> ListFoundatio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListFoundationModels", method: "Bedrock/ListFoundationModels", system: "aws-api", attributes: [("url.template", .Str("/foundation-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("byProvider", distilled.told(req.by_provider)), ("byCustomizationType", distilled.told(req.by_customization_type)), ("byOutputModality", distilled.told(req.by_output_modality)), ("byInferenceType", distilled.told(req.by_inference_type)), ("projectIdentifier", distilled.told(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_foundation_models_match(f) }, { res, mode => distilled.json_body<ListFoundationModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4379,6 +4468,7 @@ pub fn list_guardrails(req: ListGuardrailsRequest) -> ListGuardrailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListGuardrails", method: "Bedrock/ListGuardrails", system: "aws-api", attributes: [("url.template", .Str("/guardrails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailIdentifier", distilled.told(req.guardrail_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_guardrails_match(f) }, { res, mode => distilled.json_body<ListGuardrailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4473,6 +4563,7 @@ pub fn list_imported_models(req: ListImportedModelsRequest) -> ListImportedModel
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListImportedModels", method: "Bedrock/ListImportedModels", system: "aws-api", attributes: [("url.template", .Str("/imported-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeBefore", distilled.told(req.creation_time_before)), ("creationTimeAfter", distilled.told(req.creation_time_after)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_imported_models_match(f) }, { res, mode => distilled.json_body<ListImportedModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4555,6 +4646,7 @@ pub fn list_inference_profiles(req: ListInferenceProfilesRequest) -> ListInferen
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListInferenceProfiles", method: "Bedrock/ListInferenceProfiles", system: "aws-api", attributes: [("url.template", .Str("/inference-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("type", distilled.told(req.type_equals)), ("projectIdentifier", distilled.told(req.project_identifier))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_inference_profiles_match(f) }, { res, mode => distilled.json_body<ListInferenceProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4634,6 +4726,7 @@ pub fn list_marketplace_model_endpoints(req: ListMarketplaceModelEndpointsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListMarketplaceModelEndpoints", method: "Bedrock/ListMarketplaceModelEndpoints", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("modelSourceIdentifier", distilled.told(req.model_source_equals))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_marketplace_model_endpoints_match(f) }, { res, mode => distilled.json_body<ListMarketplaceModelEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4739,6 +4832,7 @@ pub fn list_model_copy_jobs(req: ListModelCopyJobsRequest) -> ListModelCopyJobsR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListModelCopyJobs", method: "Bedrock/ListModelCopyJobs", system: "aws-api", attributes: [("url.template", .Str("/model-copy-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeAfter", distilled.told(req.creation_time_after)), ("creationTimeBefore", distilled.told(req.creation_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("sourceAccountEquals", distilled.told(req.source_account_equals)), ("sourceModelArnEquals", distilled.told(req.source_model_arn_equals)), ("outputModelNameContains", distilled.told(req.target_model_name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_model_copy_jobs_match(f) }, { res, mode => distilled.json_body<ListModelCopyJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4836,6 +4930,7 @@ pub fn list_model_customization_jobs(req: ListModelCustomizationJobsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListModelCustomizationJobs", method: "Bedrock/ListModelCustomizationJobs", system: "aws-api", attributes: [("url.template", .Str("/model-customization-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeAfter", distilled.told(req.creation_time_after)), ("creationTimeBefore", distilled.told(req.creation_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_model_customization_jobs_match(f) }, { res, mode => distilled.json_body<ListModelCustomizationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4932,6 +5027,7 @@ pub fn list_model_import_jobs(req: ListModelImportJobsRequest) -> ListModelImpor
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListModelImportJobs", method: "Bedrock/ListModelImportJobs", system: "aws-api", attributes: [("url.template", .Str("/model-import-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeAfter", distilled.told(req.creation_time_after)), ("creationTimeBefore", distilled.told(req.creation_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_model_import_jobs_match(f) }, { res, mode => distilled.json_body<ListModelImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5025,6 +5121,7 @@ pub fn list_model_invocation_jobs(req: ListModelInvocationJobsRequest) -> ListMo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListModelInvocationJobs", method: "Bedrock/ListModelInvocationJobs", system: "aws-api", attributes: [("url.template", .Str("/model-invocation-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("submitTimeAfter", distilled.told(req.submit_time_after)), ("submitTimeBefore", distilled.told(req.submit_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], ["message"], []) }
     match move distilled.execute(op, to, call, { f => list_model_invocation_jobs_match(f) }, { res, mode => distilled.json_body<ListModelInvocationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5104,6 +5201,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListProjects", method: "Bedrock/ListProjects", system: "aws-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("statusFilter", distilled.told(req.status_filter))], [], ["name"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5180,6 +5278,7 @@ pub fn list_prompt_routers(req: ListPromptRoutersRequest) -> ListPromptRoutersRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListPromptRouters", method: "Bedrock/ListPromptRouters", system: "aws-api", attributes: [("url.template", .Str("/prompt-routers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("type", distilled.told(req.r#type))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_prompt_routers_match(f) }, { res, mode => distilled.json_body<ListPromptRoutersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5278,6 +5377,7 @@ pub fn list_provisioned_model_throughputs(req: ListProvisionedModelThroughputsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListProvisionedModelThroughputs", method: "Bedrock/ListProvisionedModelThroughputs", system: "aws-api", attributes: [("url.template", .Str("/provisioned-model-throughputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationTimeAfter", distilled.told(req.creation_time_after)), ("creationTimeBefore", distilled.told(req.creation_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("modelArnEquals", distilled.told(req.model_arn_equals)), ("nameContains", distilled.told(req.name_contains)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioned_model_throughputs_match(f) }, { res, mode => distilled.json_body<ListProvisionedModelThroughputsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5357,6 +5457,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListTagsForResource", method: "Bedrock/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/listTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5406,6 +5507,7 @@ pub fn list_trusted_access_programs(req: ListTrustedAccessProgramsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.ListTrustedAccessPrograms", method: "Bedrock/ListTrustedAccessPrograms", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.told(req.project_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trusted_access_programs_match(f) }, { res, mode => distilled.json_body<ListTrustedAccessProgramsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5480,6 +5582,7 @@ pub fn put_account_data_retention(req: PutAccountDataRetentionRequest) -> PutAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutAccountDataRetention", method: "Bedrock/PutAccountDataRetention", system: "aws-api", attributes: [("url.template", .Str("/data-retention"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_data_retention_match(f) }, { res, mode => distilled.json_body<PutAccountDataRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5527,6 +5630,7 @@ pub fn put_account_data_retention_storage(req: PutAccountDataRetentionStorageReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutAccountDataRetentionStorage", method: "Bedrock/PutAccountDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/data_retention/storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_data_retention_storage_match(f) }, { res, mode => distilled.json_body<PutAccountDataRetentionStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5570,6 +5674,7 @@ pub fn put_enforced_guardrail_configuration(req: PutEnforcedGuardrailConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutEnforcedGuardrailConfiguration", method: "Bedrock/PutEnforcedGuardrailConfiguration", system: "aws-api", attributes: [("url.template", .Str("/enforcedGuardrailsConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_enforced_guardrail_configuration_match(f) }, { res, mode => distilled.json_body<PutEnforcedGuardrailConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5611,6 +5716,7 @@ pub fn put_model_invocation_logging_configuration(req: PutModelInvocationLogging
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutModelInvocationLoggingConfiguration", method: "Bedrock/PutModelInvocationLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/logging/modelinvocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_model_invocation_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5660,6 +5766,7 @@ pub fn put_organization_data_retention_storage(req: PutOrganizationDataRetention
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutOrganizationDataRetentionStorage", method: "Bedrock/PutOrganizationDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/data_retention/organization-storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_data_retention_storage_match(f) }, { res, mode => distilled.json_body<PutOrganizationDataRetentionStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5716,6 +5823,7 @@ pub fn put_project_data_retention_storage(req: PutProjectDataRetentionStorageReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutProjectDataRetentionStorage", method: "Bedrock/PutProjectDataRetentionStorage", system: "aws-api", attributes: [("url.template", .Str("/v1/projects/{projectIdentifier}/data_retention/storage/{modelProvider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.to_value(req.project_identifier)), ("modelProvider", distilled.to_value(req.model_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_data_retention_storage_match(f) }, { res, mode => distilled.json_body<PutProjectDataRetentionStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5758,6 +5866,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutResourcePolicy", method: "Bedrock/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resource-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5807,6 +5916,7 @@ pub fn put_trusted_access_program_account_enrollment(req: PutTrustedAccessProgra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutTrustedAccessProgramAccountEnrollment", method: "Bedrock/PutTrustedAccessProgramAccountEnrollment", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/account-enrollment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_trusted_access_program_account_enrollment_match(f) }, { res, mode => distilled.json_body<PutTrustedAccessProgramAccountEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5859,6 +5969,7 @@ pub fn put_trusted_access_program_organization_enrollment(req: PutTrustedAccessP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutTrustedAccessProgramOrganizationEnrollment", method: "Bedrock/PutTrustedAccessProgramOrganizationEnrollment", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/organization-enrollment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_trusted_access_program_organization_enrollment_match(f) }, { res, mode => distilled.json_body<PutTrustedAccessProgramOrganizationEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5910,6 +6021,7 @@ pub fn put_trusted_access_program_project_enrollment(req: PutTrustedAccessProgra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutTrustedAccessProgramProjectEnrollment", method: "Bedrock/PutTrustedAccessProgramProjectEnrollment", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/project-enrollment/{projectIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_trusted_access_program_project_enrollment_match(f) }, { res, mode => distilled.json_body<PutTrustedAccessProgramProjectEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5951,6 +6063,7 @@ pub fn put_use_case_for_model_access(req: PutUseCaseForModelAccessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.PutUseCaseForModelAccess", method: "Bedrock/PutUseCaseForModelAccess", system: "aws-api", attributes: [("url.template", .Str("/use-case-for-model-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_use_case_for_model_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5997,6 +6110,7 @@ pub fn register_marketplace_model_endpoint(req: RegisterMarketplaceModelEndpoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.RegisterMarketplaceModelEndpoint", method: "Bedrock/RegisterMarketplaceModelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints/{endpointIdentifier}/registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointIdentifier", distilled.to_value(req.endpoint_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_marketplace_model_endpoint_match(f) }, { res, mode => distilled.json_body<RegisterMarketplaceModelEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6046,6 +6160,7 @@ pub fn start_automated_reasoning_policy_build_workflow(req: StartAutomatedReason
     headers.push(("x-amz-client-token", distilled.idempotency_key(req.client_request_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StartAutomatedReasoningPolicyBuildWorkflow", method: "Bedrock/StartAutomatedReasoningPolicyBuildWorkflow", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowType}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowType", distilled.to_value(req.build_workflow_type)), ("x-amz-client-token", distilled.told(req.client_request_token))], ["alternateExpression", "content", "description", "document", "documentDescription", "documentName", "expression", "feedback", "name", "naturalLanguage", "newName", "scenarioExpression", "type"], [], []) }
     match move distilled.execute(op, to, call, { f => start_automated_reasoning_policy_build_workflow_match(f) }, { res, mode => distilled.json_body<StartAutomatedReasoningPolicyBuildWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6098,6 +6213,7 @@ pub fn start_automated_reasoning_policy_test_workflow(req: StartAutomatedReasoni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StartAutomatedReasoningPolicyTestWorkflow", method: "Bedrock/StartAutomatedReasoningPolicyTestWorkflow", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/test-workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_automated_reasoning_policy_test_workflow_match(f) }, { res, mode => distilled.json_body<StartAutomatedReasoningPolicyTestWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6140,6 +6256,7 @@ pub fn start_trusted_access_program_account_application(req: StartTrustedAccessP
     target.push("/account-application")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StartTrustedAccessProgramAccountApplication", method: "Bedrock/StartTrustedAccessProgramAccountApplication", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/account-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier))], [], ["applicationToken"], []) }
     match move distilled.execute(op, to, call, { f => start_trusted_access_program_account_application_match(f) }, { res, mode => distilled.json_body<StartTrustedAccessProgramAccountApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6183,6 +6300,7 @@ pub fn start_trusted_access_program_organization_application(req: StartTrustedAc
     target.push("/organization-application")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StartTrustedAccessProgramOrganizationApplication", method: "Bedrock/StartTrustedAccessProgramOrganizationApplication", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/organization-application"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier))], [], ["applicationToken"], []) }
     match move distilled.execute(op, to, call, { f => start_trusted_access_program_organization_application_match(f) }, { res, mode => distilled.json_body<StartTrustedAccessProgramOrganizationApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6227,6 +6345,7 @@ pub fn start_trusted_access_program_project_application(req: StartTrustedAccessP
     distilled.push_label(mut target, "projectIdentifier", req.project_identifier)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StartTrustedAccessProgramProjectApplication", method: "Bedrock/StartTrustedAccessProgramProjectApplication", system: "aws-api", attributes: [("url.template", .Str("/trusted-access-programs/{programIdentifier}/project-application/{projectIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("programIdentifier", distilled.to_value(req.program_identifier)), ("projectIdentifier", distilled.to_value(req.project_identifier))], [], ["applicationToken"], []) }
     match move distilled.execute(op, to, call, { f => start_trusted_access_program_project_application_match(f) }, { res, mode => distilled.json_body<StartTrustedAccessProgramProjectApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6265,6 +6384,7 @@ pub fn stop_advanced_prompt_optimization_job(req: StopAdvancedPromptOptimization
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StopAdvancedPromptOptimizationJob", method: "Bedrock/StopAdvancedPromptOptimizationJob", system: "aws-api", attributes: [("url.template", .Str("/advanced-prompt-optimization-jobs/{jobIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_advanced_prompt_optimization_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6304,6 +6424,7 @@ pub fn stop_evaluation_job(req: StopEvaluationJobRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StopEvaluationJob", method: "Bedrock/StopEvaluationJob", system: "aws-api", attributes: [("url.template", .Str("/evaluation-job/{jobIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.told_secret(true))], ["jobIdentifier"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_evaluation_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6347,6 +6468,7 @@ pub fn stop_model_customization_job(req: StopModelCustomizationJobRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StopModelCustomizationJob", method: "Bedrock/StopModelCustomizationJob", system: "aws-api", attributes: [("url.template", .Str("/model-customization-jobs/{jobIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_model_customization_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6389,6 +6511,7 @@ pub fn stop_model_invocation_job(req: StopModelInvocationJobRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.StopModelInvocationJob", method: "Bedrock/StopModelInvocationJob", system: "aws-api", attributes: [("url.template", .Str("/model-invocation-job/{jobIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobIdentifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_model_invocation_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6437,6 +6560,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.TagResource", method: "Bedrock/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6485,6 +6609,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UntagResource", method: "Bedrock/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6532,6 +6657,7 @@ pub fn update_automated_reasoning_policy(req: UpdateAutomatedReasoningPolicyRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateAutomatedReasoningPolicy", method: "Bedrock/UpdateAutomatedReasoningPolicy", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn))], ["alternateExpression", "description", "expression", "name", "type"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => update_automated_reasoning_policy_match(f) }, { res, mode => distilled.json_body<UpdateAutomatedReasoningPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6582,6 +6708,7 @@ pub fn update_automated_reasoning_policy_annotations(req: UpdateAutomatedReasoni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateAutomatedReasoningPolicyAnnotations", method: "Bedrock/UpdateAutomatedReasoningPolicyAnnotations", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/build-workflows/{buildWorkflowId}/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("buildWorkflowId", distilled.to_value(req.build_workflow_id))], ["content", "description", "expression", "feedback", "name", "naturalLanguage", "newName", "scenarioExpression", "type"], [], []) }
     match move distilled.execute(op, to, call, { f => update_automated_reasoning_policy_annotations_match(f) }, { res, mode => distilled.json_body<UpdateAutomatedReasoningPolicyAnnotationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6636,6 +6763,7 @@ pub fn update_automated_reasoning_policy_test_case(req: UpdateAutomatedReasoning
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateAutomatedReasoningPolicyTestCase", method: "Bedrock/UpdateAutomatedReasoningPolicyTestCase", system: "aws-api", attributes: [("url.template", .Str("/automated-reasoning-policies/{policyArn}/test-cases/{testCaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("testCaseId", distilled.to_value(req.test_case_id))], ["guardContent", "queryContent"], [], []) }
     match move distilled.execute(op, to, call, { f => update_automated_reasoning_policy_test_case_match(f) }, { res, mode => distilled.json_body<UpdateAutomatedReasoningPolicyTestCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6682,6 +6810,7 @@ pub fn update_custom_model_deployment(req: UpdateCustomModelDeploymentRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateCustomModelDeployment", method: "Bedrock/UpdateCustomModelDeployment", system: "aws-api", attributes: [("url.template", .Str("/model-customization/custom-model-deployments/{customModelDeploymentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customModelDeploymentIdentifier", distilled.to_value(req.custom_model_deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_model_deployment_match(f) }, { res, mode => distilled.json_body<UpdateCustomModelDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6761,6 +6890,7 @@ pub fn update_guardrail(req: UpdateGuardrailRequest) -> UpdateGuardrailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateGuardrail", method: "Bedrock/UpdateGuardrail", system: "aws-api", attributes: [("url.template", .Str("/guardrails/{guardrailIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailIdentifier", distilled.to_value(req.guardrail_identifier))], ["action", "blockedInputMessaging", "blockedOutputsMessaging", "definition", "description", "examples", "inputAction", "inputModalities", "name", "outputAction", "outputModalities", "tierName"], [], []) }
     match move distilled.execute(op, to, call, { f => update_guardrail_match(f) }, { res, mode => distilled.json_body<UpdateGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6810,6 +6940,7 @@ pub fn update_marketplace_model_endpoint(req: UpdateMarketplaceModelEndpointRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateMarketplaceModelEndpoint", method: "Bedrock/UpdateMarketplaceModelEndpoint", system: "aws-api", attributes: [("url.template", .Str("/marketplace-model/endpoints/{endpointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointArn", distilled.to_value(req.endpoint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_marketplace_model_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateMarketplaceModelEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6858,6 +6989,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateProject", method: "Bedrock/UpdateProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdentifier", distilled.to_value(req.project_identifier))], ["name"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6907,6 +7039,7 @@ pub fn update_provisioned_model_throughput(req: UpdateProvisionedModelThroughput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Bedrock.UpdateProvisionedModelThroughput", method: "Bedrock/UpdateProvisionedModelThroughput", system: "aws-api", attributes: [("url.template", .Str("/provisioned-model-throughput/{provisionedModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provisionedModelId", distilled.to_value(req.provisioned_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_provisioned_model_throughput_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

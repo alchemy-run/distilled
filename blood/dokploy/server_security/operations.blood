@@ -27,6 +27,7 @@ pub fn ban_server_security_ip(req: BanServerSecurityIpRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.BanServerSecurityIp", method: "ServerSecurity/BanServerSecurityIp", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.banIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ban_server_security_ip_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn configure_server_security_fail2ban(req: ConfigureServerSecurityFail2banRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ConfigureServerSecurityFail2ban", method: "ServerSecurity/ConfigureServerSecurityFail2ban", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.configureFail2ban"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_server_security_fail2ban_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn disconnect_server_security_session(req: DisconnectServerSecuritySessionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DisconnectServerSecuritySession", method: "ServerSecurity/DisconnectServerSecuritySession", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.disconnectSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_server_security_session_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn get_server_security_activity(req: GetServerSecurityActivityRequest) -> st
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetServerSecurityActivity", method: "ServerSecurity/GetServerSecurityActivity", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_security_activity_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn get_server_security_exposed_ports(req: GetServerSecurityExposedPortsReque
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetServerSecurityExposedPorts", method: "ServerSecurity/GetServerSecurityExposedPorts", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.exposedPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_security_exposed_ports_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn get_server_security_fail2ban_status(req: GetServerSecurityFail2banStatusR
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetServerSecurityFail2banStatus", method: "ServerSecurity/GetServerSecurityFail2banStatus", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.fail2banStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_security_fail2ban_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +200,7 @@ pub fn get_server_security_pending_updates(req: GetServerSecurityPendingUpdatesR
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetServerSecurityPendingUpdates", method: "ServerSecurity/GetServerSecurityPendingUpdates", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.pendingUpdates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_security_pending_updates_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +227,7 @@ pub fn get_server_security_ssh_security(req: GetServerSecuritySshSecurityRequest
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetServerSecuritySshSecurity", method: "ServerSecurity/GetServerSecuritySshSecurity", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.sshSecurity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_security_ssh_security_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +259,7 @@ pub fn remove_server_security_authorized_key(req: RemoveServerSecurityAuthorized
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveServerSecurityAuthorizedKey", method: "ServerSecurity/RemoveServerSecurityAuthorizedKey", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.removeAuthorizedKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_server_security_authorized_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +290,7 @@ pub fn set_server_security_fail2ban_enabled(req: SetServerSecurityFail2banEnable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetServerSecurityFail2banEnabled", method: "ServerSecurity/SetServerSecurityFail2banEnabled", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.setFail2banEnabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_server_security_fail2ban_enabled_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +322,7 @@ pub fn unban_server_security_ip(req: UnbanServerSecurityIpRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UnbanServerSecurityIp", method: "ServerSecurity/UnbanServerSecurityIp", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.unbanIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unban_server_security_ip_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +355,7 @@ pub fn update_server_security_ssh_settings(req: UpdateServerSecuritySshSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateServerSecuritySshSettings", method: "ServerSecurity/UpdateServerSecuritySshSettings", system: "dokploy-api", attributes: [("url.template", .Str("/serverSecurity.updateSshSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_server_security_ssh_settings_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

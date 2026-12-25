@@ -28,6 +28,7 @@ pub fn delete_fleet(req: DeleteFleetRequest) -> DeleteFleetResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurefleet.DeleteFleet", method: "Azurefleet/DeleteFleet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.fleet_name", .Str(req.fleet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("fleetName", distilled.to_value(req.fleet_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_fleet_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn fleets_create_or_update(req: FleetsCreateOrUpdateRequest) -> FleetsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurefleet.FleetsCreateOrUpdate", method: "Azurefleet/FleetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.fleet_name", .Str(req.fleet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("fleetName", distilled.to_value(req.fleet_name))], ["adminPassword", "content", "customData"], ["adminPassword", "content", "customData"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => fleets_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn get_fleet(req: GetFleetRequest) -> GetFleetResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurefleet.GetFleet", method: "Azurefleet/GetFleet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.fleet_name", .Str(req.fleet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("fleetName", distilled.to_value(req.fleet_name))], [], ["adminPassword", "content", "customData"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn list_fleet_by_resource_group(req: ListFleetByResourceGroupRequest) -> Fle
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Azurefleet.ListFleetByResourceGroup", method: "Azurefleet/ListFleetByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "content", "customData"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FleetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn list_fleet_by_subscription(req: ListFleetBySubscriptionRequest) -> FleetL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Azurefleet.ListFleetBySubscription", method: "Azurefleet/ListFleetBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureFleet/fleets")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["adminPassword", "content", "customData"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FleetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -220,6 +225,7 @@ pub fn list_fleet_virtual_machines(req: ListFleetVirtualMachinesRequest) -> Virt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Azurefleet.ListFleetVirtualMachines", method: "Azurefleet/ListFleetVirtualMachines", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name)), ("$$filter", distilled.told(req.filter)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualMachineListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -276,6 +282,7 @@ pub fn list_fleet_virtual_machine_scale_sets(req: ListFleetVirtualMachineScaleSe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Azurefleet.ListFleetVirtualMachineScaleSets", method: "Azurefleet/ListFleetVirtualMachineScaleSets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{name}/virtualMachineScaleSets")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualMachineScaleSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -326,6 +333,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Azurefleet.ListOperations", method: "Azurefleet/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureFleet/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -397,6 +405,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> UpdateFleetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurefleet.UpdateFleet", method: "Azurefleet/UpdateFleet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureFleet/fleets/{fleetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureFleet")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.fleet_name", .Str(req.fleet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("fleetName", distilled.to_value(req.fleet_name))], ["adminPassword", "content", "customData"], ["adminPassword", "content", "customData"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_fleet_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -35,6 +35,7 @@ pub fn associate_configuration_items_to_application(req: AssociateConfigurationI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.AssociateConfigurationItemsToApplication", method: "ApplicationDiscoveryService/AssociateConfigurationItemsToApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_configuration_items_to_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn batch_delete_agents(req: BatchDeleteAgentsRequest) -> BatchDeleteAgentsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.BatchDeleteAgents", method: "ApplicationDiscoveryService/BatchDeleteAgents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_agents_match(f) }, { res, mode => distilled.json_body<BatchDeleteAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn batch_delete_import_data(req: BatchDeleteImportDataRequest) -> BatchDelet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.BatchDeleteImportData", method: "ApplicationDiscoveryService/BatchDeleteImportData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_import_data_match(f) }, { res, mode => distilled.json_body<BatchDeleteImportDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.CreateApplication", method: "ApplicationDiscoveryService/CreateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn create_tags(req: CreateTagsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.CreateTags", method: "ApplicationDiscoveryService/CreateTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn delete_applications(req: DeleteApplicationsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DeleteApplications", method: "ApplicationDiscoveryService/DeleteApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn delete_tags(req: DeleteTagsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DeleteTags", method: "ApplicationDiscoveryService/DeleteTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn describe_agents(req: DescribeAgentsRequest) -> DescribeAgentsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeAgents", method: "ApplicationDiscoveryService/DescribeAgents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["agentNetworkInfoList"], []) }
     match move distilled.execute(op, to, call, { f => describe_agents_match(f) }, { res, mode => distilled.json_body<DescribeAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +412,7 @@ pub fn describe_batch_delete_configuration_task(req: DescribeBatchDeleteConfigur
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeBatchDeleteConfigurationTask", method: "ApplicationDiscoveryService/DescribeBatchDeleteConfigurationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_batch_delete_configuration_task_match(f) }, { res, mode => distilled.json_body<DescribeBatchDeleteConfigurationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +460,7 @@ pub fn describe_configurations(req: DescribeConfigurationsRequest) -> DescribeCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeConfigurations", method: "ApplicationDiscoveryService/DescribeConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configurations_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +506,7 @@ pub fn describe_continuous_exports(req: DescribeContinuousExportsRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeContinuousExports", method: "ApplicationDiscoveryService/DescribeContinuousExports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_continuous_exports_match(f) }, { res, mode => distilled.json_body<DescribeContinuousExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +587,7 @@ pub fn describe_export_configurations(req: DescribeExportConfigurationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeExportConfigurations", method: "ApplicationDiscoveryService/DescribeExportConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_export_configurations_match(f) }, { res, mode => distilled.json_body<DescribeExportConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +666,7 @@ pub fn describe_export_tasks(req: DescribeExportTasksRequest) -> DescribeExportT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeExportTasks", method: "ApplicationDiscoveryService/DescribeExportTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_export_tasks_match(f) }, { res, mode => distilled.json_body<DescribeExportTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +743,7 @@ pub fn describe_import_tasks(req: DescribeImportTasksRequest) -> DescribeImportT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeImportTasks", method: "ApplicationDiscoveryService/DescribeImportTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_import_tasks_match(f) }, { res, mode => distilled.json_body<DescribeImportTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +825,7 @@ pub fn describe_tags(req: DescribeTagsRequest) -> DescribeTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DescribeTags", method: "ApplicationDiscoveryService/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => distilled.json_body<DescribeTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +901,7 @@ pub fn disassociate_configuration_items_from_application(req: DisassociateConfig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.DisassociateConfigurationItemsFromApplication", method: "ApplicationDiscoveryService/DisassociateConfigurationItemsFromApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_configuration_items_from_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +942,7 @@ pub fn export_configurations(req: ExportConfigurationsRequest) -> ExportConfigur
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.ExportConfigurations", method: "ApplicationDiscoveryService/ExportConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_configurations_match(f) }, { res, mode => distilled.json_body<ExportConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +979,7 @@ pub fn get_discovery_summary(req: GetDiscoverySummaryRequest) -> GetDiscoverySum
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.GetDiscoverySummary", method: "ApplicationDiscoveryService/GetDiscoverySummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discovery_summary_match(f) }, { res, mode => distilled.json_body<GetDiscoverySummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1026,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> ListConfigurations
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.ListConfigurations", method: "ApplicationDiscoveryService/ListConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configurations_match(f) }, { res, mode => distilled.json_body<ListConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1105,7 @@ pub fn list_server_neighbors(req: ListServerNeighborsRequest) -> ListServerNeigh
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.ListServerNeighbors", method: "ApplicationDiscoveryService/ListServerNeighbors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_neighbors_match(f) }, { res, mode => distilled.json_body<ListServerNeighborsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1149,7 @@ pub fn start_batch_delete_configuration_task(req: StartBatchDeleteConfigurationT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StartBatchDeleteConfigurationTask", method: "ApplicationDiscoveryService/StartBatchDeleteConfigurationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_batch_delete_configuration_task_match(f) }, { res, mode => distilled.json_body<StartBatchDeleteConfigurationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1189,7 @@ pub fn start_continuous_export(req: StartContinuousExportRequest) -> StartContin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StartContinuousExport", method: "ApplicationDiscoveryService/StartContinuousExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_continuous_export_match(f) }, { res, mode => distilled.json_body<StartContinuousExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1232,7 @@ pub fn start_data_collection_by_agent_ids(req: StartDataCollectionByAgentIdsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StartDataCollectionByAgentIds", method: "ApplicationDiscoveryService/StartDataCollectionByAgentIds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_collection_by_agent_ids_match(f) }, { res, mode => distilled.json_body<StartDataCollectionByAgentIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1270,6 +1293,7 @@ pub fn start_export_task(req: StartExportTaskRequest) -> StartExportTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StartExportTask", method: "ApplicationDiscoveryService/StartExportTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_export_task_match(f) }, { res, mode => distilled.json_body<StartExportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1359,7 @@ pub fn start_import_task(req: StartImportTaskRequest) -> StartImportTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StartImportTask", method: "ApplicationDiscoveryService/StartImportTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_import_task_match(f) }, { res, mode => distilled.json_body<StartImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1403,7 @@ pub fn stop_continuous_export(req: StopContinuousExportRequest) -> StopContinuou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StopContinuousExport", method: "ApplicationDiscoveryService/StopContinuousExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_continuous_export_match(f) }, { res, mode => distilled.json_body<StopContinuousExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1446,7 @@ pub fn stop_data_collection_by_agent_ids(req: StopDataCollectionByAgentIdsReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.StopDataCollectionByAgentIds", method: "ApplicationDiscoveryService/StopDataCollectionByAgentIds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_data_collection_by_agent_ids_match(f) }, { res, mode => distilled.json_body<StopDataCollectionByAgentIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1462,6 +1489,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApplicationDiscoveryService.UpdateApplication", method: "ApplicationDiscoveryService/UpdateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

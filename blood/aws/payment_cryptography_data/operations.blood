@@ -84,6 +84,7 @@ pub fn decrypt_data(req: DecryptDataInput) -> DecryptDataOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.DecryptData", method: "PaymentCryptographyData/DecryptData", system: "aws-api", attributes: [("url.template", .Str("/keys/{KeyIdentifier}/decrypt"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KeyIdentifier", distilled.to_value(req.key_identifier))], ["CipherText", "InitializationVector", "PrimaryAccountNumber", "RandomValue", "SessionDerivationData", "Tr31KeyBlock"], ["PlainText"], []) }
     match move distilled.execute(op, to, call, { f => decrypt_data_match(f) }, { res, mode => distilled.json_body<DecryptDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +179,7 @@ pub fn encrypt_data(req: EncryptDataInput) -> EncryptDataOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.EncryptData", method: "PaymentCryptographyData/EncryptData", system: "aws-api", attributes: [("url.template", .Str("/keys/{KeyIdentifier}/encrypt"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KeyIdentifier", distilled.to_value(req.key_identifier))], ["InitializationVector", "PlainText", "PrimaryAccountNumber", "RandomValue", "SessionDerivationData", "Tr31KeyBlock"], ["CipherText", "RandomValue"], []) }
     match move distilled.execute(op, to, call, { f => encrypt_data_match(f) }, { res, mode => distilled.json_body<EncryptDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +255,7 @@ pub fn generate_as2805_kek_validation(req: GenerateAs2805KekValidationInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.GenerateAs2805KekValidation", method: "PaymentCryptographyData/GenerateAs2805KekValidation", system: "aws-api", attributes: [("url.template", .Str("/as2805kekvalidation/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RandomKeySend"], ["RandomKeyReceive", "RandomKeySend"], []) }
     match move distilled.execute(op, to, call, { f => generate_as2805_kek_validation_match(f) }, { res, mode => distilled.json_body<GenerateAs2805KekValidationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +324,7 @@ pub fn generate_auth_request_cryptogram(req: GenerateAuthRequestCryptogramInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.GenerateAuthRequestCryptogram", method: "PaymentCryptographyData/GenerateAuthRequestCryptogram", system: "aws-api", attributes: [("url.template", .Str("/cryptogram/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PrimaryAccountNumber", "TransactionData"], ["AuthRequestCryptogram"], []) }
     match move distilled.execute(op, to, call, { f => generate_auth_request_cryptogram_match(f) }, { res, mode => distilled.json_body<GenerateAuthRequestCryptogramOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +393,7 @@ pub fn generate_card_validation_data(req: GenerateCardValidationDataInput) -> Ge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.GenerateCardValidationData", method: "PaymentCryptographyData/GenerateCardValidationData", system: "aws-api", attributes: [("url.template", .Str("/cardvalidationdata/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CardExpiryDate", "PrimaryAccountNumber", "ServiceCode", "TrackData"], ["ValidationData"], []) }
     match move distilled.execute(op, to, call, { f => generate_card_validation_data_match(f) }, { res, mode => distilled.json_body<GenerateCardValidationDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +460,7 @@ pub fn generate_mac(req: GenerateMacInput) -> GenerateMacOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.GenerateMac", method: "PaymentCryptographyData/GenerateMac", system: "aws-api", attributes: [("url.template", .Str("/mac/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ApplicationCryptogram", "MessageData", "PrimaryAccountNumber", "RandomValue"], ["Mac", "RandomValue"], []) }
     match move distilled.execute(op, to, call, { f => generate_mac_match(f) }, { res, mode => distilled.json_body<GenerateMacOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +530,7 @@ pub fn generate_mac_emv_pin_change(req: GenerateMacEmvPinChangeInput) -> Generat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.GenerateMacEmvPinChange", method: "PaymentCryptographyData/GenerateMacEmvPinChange", system: "aws-api", attributes: [("url.template", .Str("/macemvpinchange/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ApplicationCryptogram", "CurrentEncryptedPinBlock", "MessageData", "NewEncryptedPinBlock", "PrimaryAccountNumber"], ["EncryptedPinBlock", "Mac"], []) }
     match move distilled.execute(op, to, call, { f => generate_mac_emv_pin_change_match(f) }, { res, mode => distilled.json_body<GenerateMacEmvPinChangeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +603,7 @@ pub fn generate_pin_data(req: GeneratePinDataInput) -> GeneratePinDataOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.GeneratePinData", method: "PaymentCryptographyData/GeneratePinData", system: "aws-api", attributes: [("url.template", .Str("/pindata/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["DecimalizationTable", "EncryptedPinBlock", "PinOffset", "PinValidationData", "PrimaryAccountNumber", "Tr31KeyBlock"], ["EncryptedPinBlock", "PinOffset", "VerificationValue"], []) }
     match move distilled.execute(op, to, call, { f => generate_pin_data_match(f) }, { res, mode => distilled.json_body<GeneratePinDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +689,7 @@ pub fn re_encrypt_data(req: ReEncryptDataInput) -> ReEncryptDataOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.ReEncryptData", method: "PaymentCryptographyData/ReEncryptData", system: "aws-api", attributes: [("url.template", .Str("/keys/{IncomingKeyIdentifier}/reencrypt"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IncomingKeyIdentifier", distilled.to_value(req.incoming_key_identifier))], ["CipherText", "InitializationVector", "Tr31KeyBlock"], ["CipherText"], []) }
     match move distilled.execute(op, to, call, { f => re_encrypt_data_match(f) }, { res, mode => distilled.json_body<ReEncryptDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +763,7 @@ pub fn translate_key_material(req: TranslateKeyMaterialInput) -> TranslateKeyMat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.TranslateKeyMaterial", method: "PaymentCryptographyData/TranslateKeyMaterial", system: "aws-api", attributes: [("url.template", .Str("/keymaterial/translate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["WrappedKeyBlock"], ["WrappedKeyMaterial"], []) }
     match move distilled.execute(op, to, call, { f => translate_key_material_match(f) }, { res, mode => distilled.json_body<TranslateKeyMaterialOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +864,7 @@ pub fn translate_pin_data(req: TranslatePinDataInput) -> TranslatePinDataOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.TranslatePinData", method: "PaymentCryptographyData/TranslatePinData", system: "aws-api", attributes: [("url.template", .Str("/pindata/translate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EncryptedPinBlock", "PrimaryAccountNumber", "RandomValue", "Tr31KeyBlock"], ["PinBlock", "RandomValue"], []) }
     match move distilled.execute(op, to, call, { f => translate_pin_data_match(f) }, { res, mode => distilled.json_body<TranslatePinDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +937,7 @@ pub fn verify_auth_request_cryptogram(req: VerifyAuthRequestCryptogramInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.VerifyAuthRequestCryptogram", method: "PaymentCryptographyData/VerifyAuthRequestCryptogram", system: "aws-api", attributes: [("url.template", .Str("/cryptogram/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthRequestCryptogram", "PrimaryAccountNumber", "ProprietaryAuthenticationData", "TransactionData"], ["AuthResponseValue"], []) }
     match move distilled.execute(op, to, call, { f => verify_auth_request_cryptogram_match(f) }, { res, mode => distilled.json_body<VerifyAuthRequestCryptogramOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1007,7 @@ pub fn verify_card_validation_data(req: VerifyCardValidationDataInput) -> Verify
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.VerifyCardValidationData", method: "PaymentCryptographyData/VerifyCardValidationData", system: "aws-api", attributes: [("url.template", .Str("/cardvalidationdata/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CardExpiryDate", "PrimaryAccountNumber", "ServiceCode", "TrackData", "ValidationData"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_card_validation_data_match(f) }, { res, mode => distilled.json_body<VerifyCardValidationDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1073,7 @@ pub fn verify_mac(req: VerifyMacInput) -> VerifyMacOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.VerifyMac", method: "PaymentCryptographyData/VerifyMac", system: "aws-api", attributes: [("url.template", .Str("/mac/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ApplicationCryptogram", "Mac", "MessageData", "PrimaryAccountNumber", "RandomValue"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_mac_match(f) }, { res, mode => distilled.json_body<VerifyMacOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1145,7 @@ pub fn verify_pin_data(req: VerifyPinDataInput) -> VerifyPinDataOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PaymentCryptographyData.VerifyPinData", method: "PaymentCryptographyData/VerifyPinData", system: "aws-api", attributes: [("url.template", .Str("/pindata/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["DecimalizationTable", "EncryptedPinBlock", "PinOffset", "PinValidationData", "PrimaryAccountNumber", "Tr31KeyBlock", "VerificationValue"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_pin_data_match(f) }, { res, mode => distilled.json_body<VerifyPinDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

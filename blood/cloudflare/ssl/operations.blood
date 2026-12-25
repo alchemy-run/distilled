@@ -25,6 +25,7 @@ pub fn create_analyze(req: CreateAnalyzeRequest) -> Option<std.json.Value>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAnalyze", method: "Ssl/CreateAnalyze", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/analyze")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_certificate_pack(req: CreateCertificatePackRequest) -> CreateCerti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCertificatePack", method: "Ssl/CreateCertificatePack", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/certificate_packs/order")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_pack_match(f) }, { res, mode => distilled.json_body<CreateCertificatePackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn create_client_certificate(req: CreateClientCertificateRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateClientCertificate", method: "Ssl/CreateClientCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/client_certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_client_certificate_match(f) }, { res, mode => distilled.json_body<CreateClientCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn create_custom_certificate(req: CreateCustomCertificateRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomCertificate", method: "Ssl/CreateCustomCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_certificate_match(f) }, { res, mode => distilled.json_body<CreateCustomCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn create_keyless_certificate(req: CreateKeylessCertificateRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKeylessCertificate", method: "Ssl/CreateKeylessCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/keyless_certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_keyless_certificate_match(f) }, { res, mode => distilled.json_body<CreateKeylessCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +211,7 @@ pub fn create_mtls_certificate(req: CreateMtlsCertificateRequest) -> CreateMtlsC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMtlsCertificate", method: "Ssl/CreateMtlsCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mtls_certificates")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_mtls_certificate_match(f) }, { res, mode => distilled.json_body<CreateMtlsCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +248,7 @@ pub fn create_origin_ca_certificate(req: CreateOriginCaCertificateRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOriginCaCertificate", method: "Ssl/CreateOriginCaCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_origin_ca_certificate_match(f) }, { res, mode => distilled.json_body<CreateOriginCaCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +285,7 @@ pub fn create_origin_tls_client_auth_hostname_certificate(req: CreateOriginTlsCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOriginTlsClientAuthHostnameCertificate", method: "Ssl/CreateOriginTlsClientAuthHostnameCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames/certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_origin_tls_client_auth_hostname_certificate_match(f) }, { res, mode => distilled.json_body<CreateOriginTlsClientAuthHostnameCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +326,7 @@ pub fn create_origin_tls_client_auth_zone_certificate(req: CreateOriginTlsClient
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOriginTlsClientAuthZoneCertificate", method: "Ssl/CreateOriginTlsClientAuthZoneCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["private_key"], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => create_origin_tls_client_auth_zone_certificate_match(f) }, { res, mode => distilled.json_body<CreateOriginTlsClientAuthZoneCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +359,7 @@ pub fn delete_certificate_pack(req: DeleteCertificatePackRequest) -> DeleteCerti
     distilled.push_label(mut target, "certificate_pack_id", req.certificate_pack_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCertificatePack", method: "Ssl/DeleteCertificatePack", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/certificate_packs/{certificate_pack_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_pack_id", .Str(req.certificate_pack_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_pack_id", distilled.to_value(req.certificate_pack_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_pack_match(f) }, { res, mode => distilled.json_body<DeleteCertificatePackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +391,7 @@ pub fn delete_client_certificate(req: DeleteClientCertificateRequest) -> DeleteC
     distilled.push_label(mut target, "client_certificate_id", req.client_certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteClientCertificate", method: "Ssl/DeleteClientCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/client_certificates/{client_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.client_certificate_id", .Str(req.client_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("client_certificate_id", distilled.to_value(req.client_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_client_certificate_match(f) }, { res, mode => distilled.json_body<DeleteClientCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +422,7 @@ pub fn delete_custom_certificate(req: DeleteCustomCertificateRequest) -> DeleteC
     distilled.push_label(mut target, "custom_certificate_id", req.custom_certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomCertificate", method: "Ssl/DeleteCustomCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_certificates/{custom_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_certificate_id", .Str(req.custom_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_certificate_id", distilled.to_value(req.custom_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_certificate_match(f) }, { res, mode => distilled.json_body<DeleteCustomCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +452,7 @@ pub fn delete_keyless_certificate(req: DeleteKeylessCertificateRequest) -> Delet
     distilled.push_label(mut target, "keyless_certificate_id", req.keyless_certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKeylessCertificate", method: "Ssl/DeleteKeylessCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/keyless_certificates/{keyless_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.keyless_certificate_id", .Str(req.keyless_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("keyless_certificate_id", distilled.to_value(req.keyless_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_keyless_certificate_match(f) }, { res, mode => distilled.json_body<DeleteKeylessCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +485,7 @@ pub fn delete_mtls_certificate(req: DeleteMtlsCertificateRequest) -> DeleteMtlsC
     distilled.push_label(mut target, "mtls_certificate_id", req.mtls_certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteMtlsCertificate", method: "Ssl/DeleteMtlsCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mtls_certificates/{mtls_certificate_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.mtls_certificate_id", .Str(req.mtls_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("mtls_certificate_id", distilled.to_value(req.mtls_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mtls_certificate_match(f) }, { res, mode => distilled.json_body<DeleteMtlsCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +519,7 @@ pub fn delete_origin_ca_certificate(req: DeleteOriginCaCertificateRequest) -> De
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOriginCaCertificate", method: "Ssl/DeleteOriginCaCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/certificates/{certificate_id}")), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_ca_certificate_match(f) }, { res, mode => distilled.json_body<DeleteOriginCaCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +558,7 @@ pub fn delete_origin_tls_client_auth_hostname_certificate(req: DeleteOriginTlsCl
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOriginTlsClientAuthHostnameCertificate", method: "Ssl/DeleteOriginTlsClientAuthHostnameCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_tls_client_auth_hostname_certificate_match(f) }, { res, mode => distilled.json_body<DeleteOriginTlsClientAuthHostnameCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +596,7 @@ pub fn delete_origin_tls_client_auth_zone_certificate(req: DeleteOriginTlsClient
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOriginTlsClientAuthZoneCertificate", method: "Ssl/DeleteOriginTlsClientAuthZoneCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/{certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_id", distilled.to_value(req.certificate_id))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_tls_client_auth_zone_certificate_match(f) }, { res, mode => distilled.json_body<DeleteOriginTlsClientAuthZoneCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +630,7 @@ pub fn edit_auto_origin_tls_kex(req: EditAutoOriginTlsKexRequest) -> EditAutoOri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditAutoOriginTlsKex", method: "Ssl/EditAutoOriginTlsKex", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/auto_origin_tls_kex")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditAutoOriginTlsKexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -645,6 +663,7 @@ pub fn edit_certificate_pack(req: EditCertificatePackRequest) -> EditCertificate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditCertificatePack", method: "Ssl/EditCertificatePack", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/certificate_packs/{certificate_pack_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_pack_id", .Str(req.certificate_pack_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_pack_id", distilled.to_value(req.certificate_pack_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_certificate_pack_match(f) }, { res, mode => distilled.json_body<EditCertificatePackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +699,7 @@ pub fn edit_client_certificate(req: EditClientCertificateRequest) -> EditClientC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditClientCertificate", method: "Ssl/EditClientCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/client_certificates/{client_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.client_certificate_id", .Str(req.client_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("client_certificate_id", distilled.to_value(req.client_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_client_certificate_match(f) }, { res, mode => distilled.json_body<EditClientCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +743,7 @@ pub fn edit_custom_certificate(req: EditCustomCertificateRequest) -> EditCustomC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditCustomCertificate", method: "Ssl/EditCustomCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_certificates/{custom_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_certificate_id", .Str(req.custom_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_certificate_id", distilled.to_value(req.custom_certificate_id))], ["private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => edit_custom_certificate_match(f) }, { res, mode => distilled.json_body<EditCustomCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +783,7 @@ pub fn edit_keyless_certificate(req: EditKeylessCertificateRequest) -> EditKeyle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditKeylessCertificate", method: "Ssl/EditKeylessCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/keyless_certificates/{keyless_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.keyless_certificate_id", .Str(req.keyless_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("keyless_certificate_id", distilled.to_value(req.keyless_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_keyless_certificate_match(f) }, { res, mode => distilled.json_body<EditKeylessCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +815,7 @@ pub fn edit_universal_settings(req: EditUniversalSettingsRequest) -> EditUnivers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditUniversalSettings", method: "Ssl/EditUniversalSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/universal/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_universal_settings_match(f) }, { res, mode => distilled.json_body<EditUniversalSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +856,7 @@ pub fn edit_verification(req: EditVerificationRequest) -> EditVerificationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVerification", method: "Ssl/EditVerification", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/verification/{certificate_pack_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_pack_id", .Str(req.certificate_pack_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_pack_id", distilled.to_value(req.certificate_pack_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -852,6 +876,7 @@ pub fn get_automatic_upgrader(req: GetAutomaticUpgraderRequest) -> GetAutomaticU
     target.push("/settings/ssl_automatic_mode")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAutomaticUpgrader", method: "Ssl/GetAutomaticUpgrader", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/ssl_automatic_mode")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAutomaticUpgraderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -871,6 +896,7 @@ pub fn get_auto_origin_tls_kex(req: GetAutoOriginTlsKexRequest) -> GetAutoOrigin
     target.push("/settings/auto_origin_tls_kex")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAutoOriginTlsKex", method: "Ssl/GetAutoOriginTlsKex", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/auto_origin_tls_kex")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAutoOriginTlsKexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -895,6 +921,7 @@ pub fn get_certificate_authority_hostname_association(req: GetCertificateAuthori
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCertificateAuthorityHostnameAssociation", method: "Ssl/GetCertificateAuthorityHostnameAssociation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/certificate_authorities/hostname_associations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("mtls_certificate_id", distilled.told(req.mtls_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_authority_hostname_association_match(f) }, { res, mode => distilled.json_body<GetCertificateAuthorityHostnameAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +949,7 @@ pub fn get_certificate_pack(req: GetCertificatePackRequest) -> GetCertificatePac
     distilled.push_label(mut target, "certificate_pack_id", req.certificate_pack_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCertificatePack", method: "Ssl/GetCertificatePack", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/certificate_packs/{certificate_pack_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_pack_id", .Str(req.certificate_pack_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_pack_id", distilled.to_value(req.certificate_pack_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_pack_match(f) }, { res, mode => distilled.json_body<GetCertificatePackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +970,7 @@ pub fn get_certificate_pack_quota(req: GetCertificatePackQuotaRequest) -> GetCer
     target.push("/ssl/certificate_packs/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCertificatePackQuota", method: "Ssl/GetCertificatePackQuota", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/certificate_packs/quota")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCertificatePackQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -966,6 +995,7 @@ pub fn get_client_certificate(req: GetClientCertificateRequest) -> GetClientCert
     distilled.push_label(mut target, "client_certificate_id", req.client_certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetClientCertificate", method: "Ssl/GetClientCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/client_certificates/{client_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.client_certificate_id", .Str(req.client_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("client_certificate_id", distilled.to_value(req.client_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_certificate_match(f) }, { res, mode => distilled.json_body<GetClientCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1018,7 @@ pub fn get_ct_alerting(req: GetCtAlertingRequest) -> GetCtAlertingResponse
     target.push("/ct/alerting")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCtAlerting", method: "Ssl/GetCtAlerting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ct/alerting")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCtAlertingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1015,6 +1046,7 @@ pub fn get_custom_certificate(req: GetCustomCertificateRequest) -> GetCustomCert
     distilled.push_label(mut target, "custom_certificate_id", req.custom_certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomCertificate", method: "Ssl/GetCustomCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_certificates/{custom_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_certificate_id", .Str(req.custom_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_certificate_id", distilled.to_value(req.custom_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_certificate_match(f) }, { res, mode => distilled.json_body<GetCustomCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1069,7 @@ pub fn get_dcv_delegation(req: GetDcvDelegationRequest) -> GetDcvDelegationRespo
     target.push("/dcv_delegation/uuid")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDcvDelegation", method: "Ssl/GetDcvDelegation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dcv_delegation/uuid")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDcvDelegationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1060,6 +1093,7 @@ pub fn get_keyless_certificate(req: GetKeylessCertificateRequest) -> GetKeylessC
     distilled.push_label(mut target, "keyless_certificate_id", req.keyless_certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKeylessCertificate", method: "Ssl/GetKeylessCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/keyless_certificates/{keyless_certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.keyless_certificate_id", .Str(req.keyless_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("keyless_certificate_id", distilled.to_value(req.keyless_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_keyless_certificate_match(f) }, { res, mode => distilled.json_body<GetKeylessCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1125,7 @@ pub fn get_mtls_certificate(req: GetMtlsCertificateRequest) -> GetMtlsCertificat
     distilled.push_label(mut target, "mtls_certificate_id", req.mtls_certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMtlsCertificate", method: "Ssl/GetMtlsCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mtls_certificates/{mtls_certificate_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.mtls_certificate_id", .Str(req.mtls_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("mtls_certificate_id", distilled.to_value(req.mtls_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mtls_certificate_match(f) }, { res, mode => distilled.json_body<GetMtlsCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1155,7 @@ pub fn get_origin_ca_certificate(req: GetOriginCaCertificateRequest) -> GetOrigi
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginCaCertificate", method: "Ssl/GetOriginCaCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/certificates/{certificate_id}")), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_origin_ca_certificate_match(f) }, { res, mode => distilled.json_body<GetOriginCaCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1186,7 @@ pub fn get_origin_tls_client_auth_hostname(req: GetOriginTlsClientAuthHostnameRe
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginTlsClientAuthHostname", method: "Ssl/GetOriginTlsClientAuthHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_origin_tls_client_auth_hostname_match(f) }, { res, mode => distilled.json_body<GetOriginTlsClientAuthHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1217,7 @@ pub fn get_origin_tls_client_auth_hostname_certificate(req: GetOriginTlsClientAu
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginTlsClientAuthHostnameCertificate", method: "Ssl/GetOriginTlsClientAuthHostnameCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames/certificates/{certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_origin_tls_client_auth_hostname_certificate_match(f) }, { res, mode => distilled.json_body<GetOriginTlsClientAuthHostnameCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1244,7 @@ pub fn get_origin_tls_client_auth_settings(req: GetOriginTlsClientAuthSettingsRe
     target.push("/origin_tls_client_auth/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginTlsClientAuthSettings", method: "Ssl/GetOriginTlsClientAuthSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_origin_tls_client_auth_settings_match(f) }, { res, mode => distilled.json_body<GetOriginTlsClientAuthSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1275,7 @@ pub fn get_origin_tls_client_auth_zone_certificate(req: GetOriginTlsClientAuthZo
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginTlsClientAuthZoneCertificate", method: "Ssl/GetOriginTlsClientAuthZoneCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/{certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("certificate_id", distilled.to_value(req.certificate_id))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => get_origin_tls_client_auth_zone_certificate_match(f) }, { res, mode => distilled.json_body<GetOriginTlsClientAuthZoneCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1296,7 @@ pub fn get_recommendation(req: GetRecommendationRequest) -> GetRecommendationRes
     target.push("/ssl/recommendation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecommendation", method: "Ssl/GetRecommendation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/recommendation")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1277,6 +1318,7 @@ pub fn get_universal_settings(req: GetUniversalSettingsRequest) -> GetUniversalS
     target.push("/ssl/universal/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUniversalSettings", method: "Ssl/GetUniversalSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/universal/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_universal_settings_match(f) }, { res, mode => distilled.json_body<GetUniversalSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1299,6 +1341,7 @@ pub fn get_verification(req: GetVerificationRequest) -> Option<Vec<TlsCertificat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVerification", method: "Ssl/GetVerification", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/verification")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("retry", distilled.told(req.retry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TlsCertificatesAndHostnamesVerification>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1336,6 +1379,7 @@ priv fn list_certificate_packs_linked(req: ListCertificatePacksRequest) -> (Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCertificatePacks", method: "Ssl/ListCertificatePacks", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ssl/certificate_packs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("status", distilled.told(req.status)), ("deploy", distilled.told(req.deploy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_packs_match(f) }, { res, mode => list_certificate_packs_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1464,7 @@ priv fn list_client_certificates_linked(req: ListClientCertificatesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListClientCertificates", method: "Ssl/ListClientCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/client_certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_client_certificates_match(f) }, { res, mode => list_client_certificates_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1504,6 +1549,7 @@ priv fn list_custom_certificates_linked(req: ListCustomCertificatesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomCertificates", method: "Ssl/ListCustomCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("match", distilled.told(req.r#match)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_certificates_match(f) }, { res, mode => list_custom_certificates_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1579,6 +1625,7 @@ pub fn list_keyless_certificates(req: ListKeylessCertificatesRequest) -> Option<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKeylessCertificates", method: "Ssl/ListKeylessCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/keyless_certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_keyless_certificates_match(f) }, { res, mode => distilled.json_body<Option<Vec<TlsCertificatesAndHostnamesBase>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1648,7 @@ pub fn list_mtls_certificate_associations(req: ListMtlsCertificateAssociationsRe
     target.push("/associations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMtlsCertificateAssociations", method: "Ssl/ListMtlsCertificateAssociations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mtls_certificates/{mtls_certificate_id}/associations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.mtls_certificate_id", .Str(req.mtls_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("mtls_certificate_id", distilled.to_value(req.mtls_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AssociationObject>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1636,6 +1684,7 @@ pub fn list_mtls_certificates(req: ListMtlsCertificatesRequest) -> Option<Vec<Ce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMtlsCertificates", method: "Ssl/ListMtlsCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mtls_certificates")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CertificateObject>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1666,6 +1715,7 @@ priv fn list_origin_ca_certificates_linked(req: ListOriginCaCertificatesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginCaCertificates", method: "Ssl/ListOriginCaCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_ca_certificates_match(f) }, { res, mode => list_origin_ca_certificates_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1791,7 @@ priv fn list_origin_tls_client_auth_hostname_associations_linked(req: ListOrigin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginTlsClientAuthHostnameAssociations", method: "Ssl/ListOriginTlsClientAuthHostnameAssociations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_origin_tls_client_auth_hostname_associations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1817,6 +1868,7 @@ pub fn list_origin_tls_client_auth_hostname_certificates(req: ListOriginTlsClien
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginTlsClientAuthHostnameCertificates", method: "Ssl/ListOriginTlsClientAuthHostnameCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames/certificates")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_tls_client_auth_hostname_certificates_match(f) }, { res, mode => distilled.json_body<Option<Vec<TlsCertificatesAndHostnamesCertificateObject>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1906,7 @@ pub fn list_origin_tls_client_auth_zone_certificates(req: ListOriginTlsClientAut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginTlsClientAuthZoneCertificates", method: "Ssl/ListOriginTlsClientAuthZoneCertificates", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => list_origin_tls_client_auth_zone_certificates_match(f) }, { res, mode => distilled.json_body<Option<Vec<ZoneAuthenticatedOriginPull>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1934,7 @@ pub fn patch_automatic_upgrader(req: PatchAutomaticUpgraderRequest) -> PatchAuto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PatchAutomaticUpgrader", method: "Ssl/PatchAutomaticUpgrader", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/ssl_automatic_mode")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PatchAutomaticUpgraderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1909,6 +1963,7 @@ pub fn update_certificate_authority_hostname_association(req: UpdateCertificateA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCertificateAuthorityHostnameAssociation", method: "Ssl/UpdateCertificateAuthorityHostnameAssociation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/certificate_authorities/hostname_associations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_authority_hostname_association_match(f) }, { res, mode => distilled.json_body<UpdateCertificateAuthorityHostnameAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1943,6 +1998,7 @@ pub fn update_ct_alerting(req: UpdateCtAlertingRequest) -> UpdateCtAlertingRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCtAlerting", method: "Ssl/UpdateCtAlerting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/ct/alerting")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCtAlertingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1973,6 +2029,7 @@ pub fn update_custom_certificate_prioritize(req: UpdateCustomCertificatePrioriti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomCertificatePrioritize", method: "Ssl/UpdateCustomCertificatePrioritize", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_certificates/prioritize")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_certificate_prioritize_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomCertificate>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2010,6 +2067,7 @@ pub fn update_origin_tls_client_auth_hostname(req: UpdateOriginTlsClientAuthHost
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOriginTlsClientAuthHostname", method: "Ssl/UpdateOriginTlsClientAuthHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => update_origin_tls_client_auth_hostname_match(f) }, { res, mode => distilled.json_body<Option<Vec<HostnameAuthenticatedOriginPull>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2102,7 @@ pub fn update_origin_tls_client_auth_settings(req: UpdateOriginTlsClientAuthSett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOriginTlsClientAuthSettings", method: "Ssl/UpdateOriginTlsClientAuthSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin_tls_client_auth/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_origin_tls_client_auth_settings_match(f) }, { res, mode => distilled.json_body<UpdateOriginTlsClientAuthSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

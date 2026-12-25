@@ -26,6 +26,7 @@ pub fn get_creator_goals(req: GetCreatorGoalsRequest) -> GetCreatorGoalsResponse
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetCreatorGoals", method: "Goals/GetCreatorGoals", system: "twitch-api", attributes: [("url.template", .Str("/goals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetCreatorGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

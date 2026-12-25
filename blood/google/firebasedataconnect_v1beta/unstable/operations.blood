@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.CancelProjectsLocationsOperations", method: "firebasedataconnect/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn create_projects_locations_services(req: CreateProjectsLocationsServicesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.CreateProjectsLocationsServices", method: "firebasedataconnect/CreateProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serviceId", distilled.told(req.service_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +162,7 @@ pub fn create_projects_locations_services_connectors(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.CreateProjectsLocationsServicesConnectors", method: "firebasedataconnect/CreateProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+parent}/connectors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("connectorId", distilled.told(req.connector_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +222,7 @@ pub fn create_projects_locations_services_schemas(req: CreateProjectsLocationsSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.CreateProjectsLocationsServicesSchemas", method: "firebasedataconnect/CreateProjectsLocationsServicesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+parent}/schemas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("schemaId", distilled.told(req.schema_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_services_schemas_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +257,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.DeleteProjectsLocationsOperations", method: "firebasedataconnect/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +305,7 @@ pub fn delete_projects_locations_services(req: DeleteProjectsLocationsServicesRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.DeleteProjectsLocationsServices", method: "firebasedataconnect/DeleteProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("force", distilled.told(req.force)), ("etag", distilled.told(req.etag)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +353,7 @@ pub fn delete_projects_locations_services_connectors(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.DeleteProjectsLocationsServicesConnectors", method: "firebasedataconnect/DeleteProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("force", distilled.told(req.force)), ("requestId", distilled.told(req.request_id)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +402,7 @@ pub fn delete_projects_locations_services_schemas(req: DeleteProjectsLocationsSe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.DeleteProjectsLocationsServicesSchemas", method: "firebasedataconnect/DeleteProjectsLocationsServicesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("etag", distilled.told(req.etag)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_services_schemas_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +447,7 @@ pub fn execute_graphql_projects_locations_services(req: ExecuteGraphqlProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ExecuteGraphqlProjectsLocationsServices", method: "firebasedataconnect/ExecuteGraphqlProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:executeGraphql")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_graphql_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GraphqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +492,7 @@ pub fn execute_graphql_read_projects_locations_services(req: ExecuteGraphqlReadP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ExecuteGraphqlReadProjectsLocationsServices", method: "firebasedataconnect/ExecuteGraphqlReadProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:executeGraphqlRead")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_graphql_read_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GraphqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +533,7 @@ pub fn execute_mutation_projects_locations_services_connectors(req: ExecuteMutat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ExecuteMutationProjectsLocationsServicesConnectors", method: "firebasedataconnect/ExecuteMutationProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:executeMutation")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_mutation_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<ExecuteMutationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +574,7 @@ pub fn execute_query_projects_locations_services_connectors(req: ExecuteQueryPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ExecuteQueryProjectsLocationsServicesConnectors", method: "firebasedataconnect/ExecuteQueryProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:executeQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_query_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<ExecuteQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +617,7 @@ pub fn generate_query_projects_locations_services(req: GenerateQueryProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GenerateQueryProjectsLocationsServices", method: "firebasedataconnect/GenerateQueryProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:generateQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_query_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GenerateQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +659,7 @@ pub fn generate_schema_projects_locations_services(req: GenerateSchemaProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GenerateSchemaProjectsLocationsServices", method: "firebasedataconnect/GenerateSchemaProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:generateSchema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_schema_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GenerateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +690,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GetProjectsLocations", method: "firebasedataconnect/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +720,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GetProjectsLocationsOperations", method: "firebasedataconnect/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +749,7 @@ pub fn get_projects_locations_services(req: GetProjectsLocationsServicesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GetProjectsLocationsServices", method: "firebasedataconnect/GetProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_services_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +778,7 @@ pub fn get_projects_locations_services_connectors(req: GetProjectsLocationsServi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GetProjectsLocationsServicesConnectors", method: "firebasedataconnect/GetProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<Connector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +807,7 @@ pub fn get_projects_locations_services_schemas(req: GetProjectsLocationsServices
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.GetProjectsLocationsServicesSchemas", method: "firebasedataconnect/GetProjectsLocationsServicesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_services_schemas_match(f) }, { res, mode => distilled.json_body<FirebasedataconnectSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +849,7 @@ pub fn impersonate_mutation_projects_locations_services_connectors(req: Imperson
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ImpersonateMutationProjectsLocationsServicesConnectors", method: "firebasedataconnect/ImpersonateMutationProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:impersonateMutation")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => impersonate_mutation_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<GraphqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +893,7 @@ pub fn impersonate_query_projects_locations_services_connectors(req: Impersonate
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ImpersonateQueryProjectsLocationsServicesConnectors", method: "firebasedataconnect/ImpersonateQueryProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:impersonateQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => impersonate_query_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<GraphqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +940,7 @@ pub fn introspect_graphql_projects_locations_services(req: IntrospectGraphqlProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.IntrospectGraphqlProjectsLocationsServices", method: "firebasedataconnect/IntrospectGraphqlProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:introspectGraphql")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => introspect_graphql_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GraphqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -970,6 +992,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ListProjectsLocations", method: "firebasedataconnect/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1051,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ListProjectsLocationsOperations", method: "firebasedataconnect/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1109,7 @@ pub fn list_projects_locations_services(req: ListProjectsLocationsServicesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ListProjectsLocationsServices", method: "firebasedataconnect/ListProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1167,7 @@ pub fn list_projects_locations_services_connectors(req: ListProjectsLocationsSer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ListProjectsLocationsServicesConnectors", method: "firebasedataconnect/ListProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+parent}/connectors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1225,7 @@ pub fn list_projects_locations_services_schemas(req: ListProjectsLocationsServic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.ListProjectsLocationsServicesSchemas", method: "firebasedataconnect/ListProjectsLocationsServicesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+parent}/schemas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_services_schemas_match(f) }, { res, mode => distilled.json_body<ListSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1257,6 +1284,7 @@ pub fn migrate_projects_locations_services_schemas(req: MigrateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.MigrateProjectsLocationsServicesSchemas", method: "firebasedataconnect/MigrateProjectsLocationsServicesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}:migrate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => migrate_projects_locations_services_schemas_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1347,7 @@ pub fn patch_projects_locations_services(req: PatchProjectsLocationsServicesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PatchProjectsLocationsServices", method: "firebasedataconnect/PatchProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1410,7 @@ pub fn patch_projects_locations_services_connectors(req: PatchProjectsLocationsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PatchProjectsLocationsServicesConnectors", method: "firebasedataconnect/PatchProjectsLocationsServicesConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_services_connectors_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1471,7 @@ pub fn patch_projects_locations_services_schemas(req: PatchProjectsLocationsServ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PatchProjectsLocationsServicesSchemas", method: "firebasedataconnect/PatchProjectsLocationsServicesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing)), ("validateOnly", distilled.told(req.validate_only)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_services_schemas_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1514,7 @@ pub fn postgrest_call_function_projects_locations_services_postgrest_rpc(req: Po
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestCallFunctionProjectsLocationsServicesPostgrestRpc", method: "firebasedataconnect/PostgrestCallFunctionProjectsLocationsServicesPostgrestRpc", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/rpc/{+firebasedataconnectFunction}")), ("gcp.firebasedataconnect_function", .Str(req.firebasedataconnect_function.clone())), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectFunction", distilled.to_value(req.firebasedataconnect_function)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_call_function_projects_locations_services_postgrest_rpc_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1517,6 +1549,7 @@ pub fn postgrest_delete_projects_locations_services_postgrest(req: PostgrestDele
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestDeleteProjectsLocationsServicesPostgrest", method: "firebasedataconnect/PostgrestDeleteProjectsLocationsServicesPostgrest", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}")), ("gcp.firebasedataconnect_table", .Str(req.firebasedataconnect_table.clone())), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectTable", distilled.to_value(req.firebasedataconnect_table)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_delete_projects_locations_services_postgrest_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1592,7 @@ pub fn postgrest_insert_projects_locations_services_postgrest(req: PostgrestInse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestInsertProjectsLocationsServicesPostgrest", method: "firebasedataconnect/PostgrestInsertProjectsLocationsServicesPostgrest", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}")), ("gcp.firebasedataconnect_table", .Str(req.firebasedataconnect_table.clone())), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectTable", distilled.to_value(req.firebasedataconnect_table)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_insert_projects_locations_services_postgrest_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1591,6 +1625,7 @@ pub fn postgrest_query_function_projects_locations_services_postgrest_rpc(req: P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestQueryFunctionProjectsLocationsServicesPostgrestRpc", method: "firebasedataconnect/PostgrestQueryFunctionProjectsLocationsServicesPostgrestRpc", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/rpc/{+firebasedataconnectFunction}")), ("gcp.firebasedataconnect_function", .Str(req.firebasedataconnect_function.clone())), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectFunction", distilled.to_value(req.firebasedataconnect_function)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_query_function_projects_locations_services_postgrest_rpc_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1622,6 +1657,7 @@ pub fn postgrest_select_projects_locations_services_postgrest(req: PostgrestSele
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestSelectProjectsLocationsServicesPostgrest", method: "firebasedataconnect/PostgrestSelectProjectsLocationsServicesPostgrest", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}")), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone())), ("gcp.firebasedataconnect_table", .Str(req.firebasedataconnect_table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service)), ("firebasedataconnectTable", distilled.to_value(req.firebasedataconnect_table))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_select_projects_locations_services_postgrest_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1698,7 @@ pub fn postgrest_update_projects_locations_services_postgrest(req: PostgrestUpda
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestUpdateProjectsLocationsServicesPostgrest", method: "firebasedataconnect/PostgrestUpdateProjectsLocationsServicesPostgrest", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}")), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone())), ("gcp.firebasedataconnect_table", .Str(req.firebasedataconnect_table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service)), ("firebasedataconnectTable", distilled.to_value(req.firebasedataconnect_table))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_update_projects_locations_services_postgrest_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1742,7 @@ pub fn postgrest_upsert_projects_locations_services_postgrest(req: PostgrestUpse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedataconnect.PostgrestUpsertProjectsLocationsServicesPostgrest", method: "firebasedataconnect/PostgrestUpsertProjectsLocationsServicesPostgrest", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedataconnect")), ("url.template", .Str("v1beta/{+firebasedataconnectService}/postgrest/{+firebasedataconnectTable}")), ("gcp.firebasedataconnect_table", .Str(req.firebasedataconnect_table.clone())), ("gcp.firebasedataconnect_service", .Str(req.firebasedataconnect_service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("firebasedataconnectTable", distilled.to_value(req.firebasedataconnect_table)), ("firebasedataconnectService", distilled.to_value(req.firebasedataconnect_service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => postgrest_upsert_projects_locations_services_postgrest_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

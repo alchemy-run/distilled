@@ -33,6 +33,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateInstance", method: "Edge/CreateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> ()
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstance", method: "Edge/DeleteInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn delete_instance_by_name(req: DeleteInstanceByNameRequest) -> ()
     distilled.push_label(mut target, "displayName", req.display_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstanceByName", method: "Edge/DeleteInstanceByName", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instancesbyname/{displayName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.display_name", .Str(req.display_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("displayName", distilled.to_value(req.display_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_by_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn get_instance(req: GetInstanceRequest) -> Instance
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetInstance", method: "Edge/GetInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn get_instance_by_name(req: GetInstanceByNameRequest) -> Instance
     distilled.push_label(mut target, "displayName", req.display_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetInstanceByName", method: "Edge/GetInstanceByName", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instancesbyname/{displayName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.display_name", .Str(req.display_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("displayName", distilled.to_value(req.display_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_by_name_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +191,7 @@ pub fn get_kubeconfig_by_instance_id(req: GetKubeconfigByInstanceIdRequest) -> K
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetKubeconfigByInstanceId", method: "Edge/GetKubeconfigByInstanceId", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/kubeconfig")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("expirationSeconds", distilled.told(req.expiration_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kubeconfig_by_instance_id_match(f) }, { res, mode => distilled.json_body<Kubeconfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +225,7 @@ pub fn get_kubeconfig_by_instance_name(req: GetKubeconfigByInstanceNameRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetKubeconfigByInstanceName", method: "Edge/GetKubeconfigByInstanceName", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instancesbyname/{displayName}/kubeconfig")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.display_name", .Str(req.display_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("displayName", distilled.to_value(req.display_name)), ("expirationSeconds", distilled.told(req.expiration_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kubeconfig_by_instance_name_match(f) }, { res, mode => distilled.json_body<Kubeconfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +259,7 @@ pub fn get_token_by_instance_id(req: GetTokenByInstanceIdRequest) -> Token
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetTokenByInstanceId", method: "Edge/GetTokenByInstanceId", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/token")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("expirationSeconds", distilled.told(req.expiration_seconds))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_token_by_instance_id_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +293,7 @@ pub fn get_token_by_instance_name(req: GetTokenByInstanceNameRequest) -> Token
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetTokenByInstanceName", method: "Edge/GetTokenByInstanceName", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instancesbyname/{displayName}/token")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.display_name", .Str(req.display_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("displayName", distilled.to_value(req.display_name)), ("expirationSeconds", distilled.told(req.expiration_seconds))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_token_by_instance_name_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +318,7 @@ pub fn list_compatible_kubernetes_releases(req: ListCompatibleKubernetesReleases
     distilled.push_query(mut target, "talosVersion", req.talos_version)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCompatibleKubernetesReleases", method: "Edge/ListCompatibleKubernetesReleases", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/listcompatiblekubernetesreleases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("talosVersion", distilled.to_value(req.talos_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_compatible_kubernetes_releases_match(f) }, { res, mode => distilled.json_body<KubernetesReleaseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +346,7 @@ pub fn list_instances(req: ListInstancesRequest) -> InstanceList
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListInstances", method: "Edge/ListInstances", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<InstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +371,7 @@ pub fn list_plans_project(req: ListPlansProjectRequest) -> PlanList
     target.push("/plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPlansProject", method: "Edge/ListPlansProject", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/plans")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_project_match(f) }, { res, mode => distilled.json_body<PlanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +408,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstance", method: "Edge/UpdateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +447,7 @@ pub fn update_instance_by_name(req: UpdateInstanceByNameRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstanceByName", method: "Edge/UpdateInstanceByName", system: "stackit-api", attributes: [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/instancesbyname/{displayName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.display_name", .Str(req.display_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("displayName", distilled.to_value(req.display_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_by_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

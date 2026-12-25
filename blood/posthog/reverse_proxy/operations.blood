@@ -32,6 +32,7 @@ pub fn create_proxy_record(req: CreateProxyRecordRequest) -> ProxyRecord
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateProxyRecord", method: "ReverseProxy/CreateProxyRecord", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_proxy_record_match(f) }, { res, mode => distilled.json_body<ProxyRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn create_proxy_records_diagnose(req: CreateProxyRecordsDiagnoseRequest) -> 
     target.push("/diagnose/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateProxyRecordsDiagnose", method: "ReverseProxy/CreateProxyRecordsDiagnose", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/{id}/diagnose/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DiagnosticReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn get_proxy_record(req: GetProxyRecordRequest) -> ProxyRecord
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetProxyRecord", method: "ReverseProxy/GetProxyRecord", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/{id}/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_proxy_record_match(f) }, { res, mode => distilled.json_body<ProxyRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn list_proxy_records(req: ListProxyRecordsRequest) -> ProxyRecordListRespon
     target.push("/proxy_records/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListProxyRecords", method: "ReverseProxy/ListProxyRecords", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/")), ("posthog.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_proxy_records_match(f) }, { res, mode => distilled.json_body<ProxyRecordListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +145,7 @@ pub fn proxy_records_destroy(req: ProxyRecordsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ProxyRecordsDestroy", method: "ReverseProxy/ProxyRecordsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/{id}/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_records_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +175,7 @@ pub fn proxy_records_retry_create(req: ProxyRecordsRetryCreateRequest) -> ProxyR
     target.push("/retry/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ProxyRecordsRetryCreate", method: "ReverseProxy/ProxyRecordsRetryCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/{id}/retry/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_records_retry_create_match(f) }, { res, mode => distilled.json_body<ProxyRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +204,7 @@ pub fn update_proxy_records_partial(req: UpdateProxyRecordsPartialRequest) -> Pr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateProxyRecordsPartial", method: "ReverseProxy/UpdateProxyRecordsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/organizations/{organization_id}/proxy_records/{id}/")), ("posthog.organization_id", .Str(req.organization_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ProxyRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

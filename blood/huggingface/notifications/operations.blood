@@ -53,6 +53,7 @@ pub fn change_read_status(req: ChangeReadStatusRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ChangeReadStatus", method: "Notifications/ChangeReadStatus", system: "huggingface-api", attributes: [("url.template", .Str("/api/notifications/mark-as-read"))] })
+    if distilled.Telemetry.verbose() { op.tell([("p", distilled.told(req.p)), ("readStatus", distilled.told(req.read_status)), ("repoType", distilled.told(req.repo_type)), ("repoName", distilled.told(req.repo_name)), ("postAuthor", distilled.told(req.post_author)), ("paperId", distilled.told(req.paper_id)), ("articleId", distilled.told(req.article_id)), ("mention", distilled.told(req.mention)), ("lastUpdate", distilled.told(req.last_update)), ("applyToAll", distilled.told(req.apply_to_all))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -104,6 +105,7 @@ pub fn delete_notifications(req: DeleteNotificationsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteNotifications", method: "Notifications/DeleteNotifications", system: "huggingface-api", attributes: [("url.template", .Str("/api/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("p", distilled.told(req.p)), ("readStatus", distilled.told(req.read_status)), ("repoType", distilled.told(req.repo_type)), ("repoName", distilled.told(req.repo_name)), ("postAuthor", distilled.told(req.post_author)), ("paperId", distilled.told(req.paper_id)), ("articleId", distilled.told(req.article_id)), ("mention", distilled.told(req.mention)), ("lastUpdate", distilled.told(req.last_update)), ("applyToAll", distilled.told(req.apply_to_all))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -145,6 +147,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> ListNotificationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListNotifications", method: "Notifications/ListNotifications", system: "huggingface-api", attributes: [("url.template", .Str("/api/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("p", distilled.told(req.p)), ("readStatus", distilled.told(req.read_status)), ("repoType", distilled.told(req.repo_type)), ("repoName", distilled.told(req.repo_name)), ("postAuthor", distilled.told(req.post_author)), ("paperId", distilled.told(req.paper_id)), ("articleId", distilled.told(req.article_id)), ("mention", distilled.told(req.mention)), ("lastUpdate", distilled.told(req.last_update))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -166,6 +169,7 @@ pub fn update_notification_settings(req: UpdateNotificationSettingsRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateNotificationSettings", method: "Notifications/UpdateNotificationSettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn update_watch_settings(req: UpdateWatchSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateWatchSettings", method: "Notifications/UpdateWatchSettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

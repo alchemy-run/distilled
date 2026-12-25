@@ -41,6 +41,7 @@ pub fn create_healthcheck(req: CreateHealthcheckRequest) -> CreateHealthcheckRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHealthcheck", method: "Healthchecks/CreateHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_healthcheck_match(f) }, { res, mode => distilled.json_body<CreateHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_preview(req: CreatePreviewRequest) -> CreatePreviewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePreview", method: "Healthchecks/CreatePreview", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/preview")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -102,6 +104,7 @@ pub fn delete_healthcheck(req: DeleteHealthcheckRequest) -> DeleteHealthcheckRes
     distilled.push_label(mut target, "healthcheck_id", req.healthcheck_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHealthcheck", method: "Healthchecks/DeleteHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_healthcheck_match(f) }, { res, mode => distilled.json_body<DeleteHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn delete_preview(req: DeletePreviewRequest) -> DeletePreviewResponse
     distilled.push_label(mut target, "healthcheck_id", req.healthcheck_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePreview", method: "Healthchecks/DeletePreview", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/preview/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn edit_healthcheck(req: EditHealthcheckRequest) -> EditHealthcheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditHealthcheck", method: "Healthchecks/EditHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -181,6 +186,7 @@ pub fn get_healthcheck(req: GetHealthcheckRequest) -> GetHealthcheckResponse
     distilled.push_label(mut target, "healthcheck_id", req.healthcheck_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHealthcheck", method: "Healthchecks/GetHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_healthcheck_match(f) }, { res, mode => distilled.json_body<GetHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +208,7 @@ pub fn get_preview(req: GetPreviewRequest) -> GetPreviewResponse
     distilled.push_label(mut target, "healthcheck_id", req.healthcheck_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPreview", method: "Healthchecks/GetPreview", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/preview/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -233,6 +240,7 @@ priv fn list_healthchecks_linked(req: ListHealthchecksRequest) -> (Option<Vec<He
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHealthchecks", method: "Healthchecks/ListHealthchecks", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_healthchecks_match(f) }, { res, mode => list_healthchecks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +326,7 @@ pub fn update_healthcheck(req: UpdateHealthcheckRequest) -> UpdateHealthcheckRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateHealthcheck", method: "Healthchecks/UpdateHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_healthcheck_match(f) }, { res, mode => distilled.json_body<UpdateHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

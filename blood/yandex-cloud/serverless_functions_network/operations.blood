@@ -16,6 +16,7 @@ pub fn get_used(req: GetUsedRequest) -> GetUsedResponse
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUsed", method: "NetworkService/GetUsed", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/networks/used/{networkId}")), ("yandex_cloud.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUsedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn list_connected_resources(req: ListConnectedResourcesRequest) -> ListConne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConnectedResources", method: "NetworkService/ListConnectedResources", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/networks/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("networkId", distilled.told(req.network_id)), ("cloudId", distilled.told(req.cloud_id)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConnectedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -105,6 +107,7 @@ pub fn list_used(req: ListUsedRequest) -> ListUsedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListUsed", method: "NetworkService/ListUsed", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/networks/used"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("cloudId", distilled.told(req.cloud_id)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUsedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -157,6 +160,7 @@ pub fn trigger_used_cleanup(req: TriggerUsedCleanupRequest) -> TriggerUsedCleanu
     target.push(":triggerCleanup")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.TriggerUsedCleanup", method: "NetworkService/TriggerUsedCleanup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/functions/v1/networks/used/{networkId}:triggerCleanup")), ("yandex_cloud.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<TriggerUsedCleanupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

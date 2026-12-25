@@ -26,6 +26,7 @@ pub fn get_billing_accounts_locations_insight_types_insights(req: GetBillingAcco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetBillingAccountsLocationsInsightTypesInsights", method: "recommender/GetBillingAccountsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn get_billing_accounts_locations_recommenders_recommendations(req: GetBilli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetBillingAccountsLocationsRecommendersRecommendations", method: "recommender/GetBillingAccountsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn get_config_billing_accounts_locations_insight_types(req: GetConfigBilling
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetConfigBillingAccountsLocationsInsightTypes", method: "recommender/GetConfigBillingAccountsLocationsInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_billing_accounts_locations_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1InsightTypeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn get_config_billing_accounts_locations_recommenders(req: GetConfigBillingA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetConfigBillingAccountsLocationsRecommenders", method: "recommender/GetConfigBillingAccountsLocationsRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_billing_accounts_locations_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1RecommenderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn get_config_organizations_locations_insight_types(req: GetConfigOrganizati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetConfigOrganizationsLocationsInsightTypes", method: "recommender/GetConfigOrganizationsLocationsInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_organizations_locations_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1InsightTypeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +176,7 @@ pub fn get_config_organizations_locations_recommenders(req: GetConfigOrganizatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetConfigOrganizationsLocationsRecommenders", method: "recommender/GetConfigOrganizationsLocationsRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_organizations_locations_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1RecommenderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +206,7 @@ pub fn get_config_projects_locations_insight_types(req: GetConfigProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetConfigProjectsLocationsInsightTypes", method: "recommender/GetConfigProjectsLocationsInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_projects_locations_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1InsightTypeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +236,7 @@ pub fn get_config_projects_locations_recommenders(req: GetConfigProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetConfigProjectsLocationsRecommenders", method: "recommender/GetConfigProjectsLocationsRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_projects_locations_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1RecommenderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn get_folders_locations_insight_types_insights(req: GetFoldersLocationsInsi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetFoldersLocationsInsightTypesInsights", method: "recommender/GetFoldersLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +296,7 @@ pub fn get_folders_locations_recommenders_recommendations(req: GetFoldersLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetFoldersLocationsRecommendersRecommendations", method: "recommender/GetFoldersLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +326,7 @@ pub fn get_organizations_locations_insight_types_insights(req: GetOrganizationsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetOrganizationsLocationsInsightTypesInsights", method: "recommender/GetOrganizationsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +356,7 @@ pub fn get_organizations_locations_recommenders_recommendations(req: GetOrganiza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetOrganizationsLocationsRecommendersRecommendations", method: "recommender/GetOrganizationsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +386,7 @@ pub fn get_projects_locations_insight_types_insights(req: GetProjectsLocationsIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetProjectsLocationsInsightTypesInsights", method: "recommender/GetProjectsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +416,7 @@ pub fn get_projects_locations_recommenders_recommendations(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.GetProjectsLocationsRecommendersRecommendations", method: "recommender/GetProjectsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +458,7 @@ pub fn list_billing_accounts_locations(req: ListBillingAccountsLocationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListBillingAccountsLocations", method: "recommender/ListBillingAccountsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +514,7 @@ pub fn list_billing_accounts_locations_insight_types_insights(req: ListBillingAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListBillingAccountsLocationsInsightTypesInsights", method: "recommender/ListBillingAccountsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/insights")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +570,7 @@ pub fn list_billing_accounts_locations_recommenders_recommendations(req: ListBil
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListBillingAccountsLocationsRecommendersRecommendations", method: "recommender/ListBillingAccountsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/recommendations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +628,7 @@ pub fn list_folders_locations(req: ListFoldersLocationsRequest) -> GoogleCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListFoldersLocations", method: "recommender/ListFoldersLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +684,7 @@ pub fn list_folders_locations_insight_types_insights(req: ListFoldersLocationsIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListFoldersLocationsInsightTypesInsights", method: "recommender/ListFoldersLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/insights")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +740,7 @@ pub fn list_folders_locations_recommenders_recommendations(req: ListFoldersLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListFoldersLocationsRecommendersRecommendations", method: "recommender/ListFoldersLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/recommendations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +790,7 @@ pub fn list_insight_types(req: ListInsightTypesRequest) -> GoogleCloudRecommende
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListInsightTypes", method: "recommender/ListInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/insightTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListInsightTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +848,7 @@ pub fn list_organizations_locations(req: ListOrganizationsLocationsRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListOrganizationsLocations", method: "recommender/ListOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +904,7 @@ pub fn list_organizations_locations_insight_types_insights(req: ListOrganization
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListOrganizationsLocationsInsightTypesInsights", method: "recommender/ListOrganizationsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/insights")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +960,7 @@ pub fn list_organizations_locations_recommenders_recommendations(req: ListOrgani
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListOrganizationsLocationsRecommendersRecommendations", method: "recommender/ListOrganizationsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/recommendations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1018,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> GoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListProjectsLocations", method: "recommender/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1074,7 @@ pub fn list_projects_locations_insight_types_insights(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListProjectsLocationsInsightTypesInsights", method: "recommender/ListProjectsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/insights")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1130,7 @@ pub fn list_projects_locations_recommenders_recommendations(req: ListProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListProjectsLocationsRecommendersRecommendations", method: "recommender/ListProjectsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+parent}/recommendations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1180,7 @@ pub fn list_recommenders(req: ListRecommendersRequest) -> GoogleCloudRecommender
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommender.ListRecommenders", method: "recommender/ListRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/recommenders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1ListRecommendersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1238,7 @@ pub fn mark_accepted_billing_accounts_locations_insight_types_insights(req: Mark
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkAcceptedBillingAccountsLocationsInsightTypesInsights", method: "recommender/MarkAcceptedBillingAccountsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markAccepted")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_accepted_billing_accounts_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1282,7 @@ pub fn mark_accepted_folders_locations_insight_types_insights(req: MarkAcceptedF
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkAcceptedFoldersLocationsInsightTypesInsights", method: "recommender/MarkAcceptedFoldersLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markAccepted")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_accepted_folders_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1326,7 @@ pub fn mark_accepted_organizations_locations_insight_types_insights(req: MarkAcc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkAcceptedOrganizationsLocationsInsightTypesInsights", method: "recommender/MarkAcceptedOrganizationsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markAccepted")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_accepted_organizations_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1370,7 @@ pub fn mark_accepted_projects_locations_insight_types_insights(req: MarkAccepted
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkAcceptedProjectsLocationsInsightTypesInsights", method: "recommender/MarkAcceptedProjectsLocationsInsightTypesInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markAccepted")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_accepted_projects_locations_insight_types_insights_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Insight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1415,7 @@ pub fn mark_claimed_billing_accounts_locations_recommenders_recommendations(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkClaimedBillingAccountsLocationsRecommendersRecommendations", method: "recommender/MarkClaimedBillingAccountsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markClaimed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_claimed_billing_accounts_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1460,7 @@ pub fn mark_claimed_folders_locations_recommenders_recommendations(req: MarkClai
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkClaimedFoldersLocationsRecommendersRecommendations", method: "recommender/MarkClaimedFoldersLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markClaimed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_claimed_folders_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1505,7 @@ pub fn mark_claimed_organizations_locations_recommenders_recommendations(req: Ma
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkClaimedOrganizationsLocationsRecommendersRecommendations", method: "recommender/MarkClaimedOrganizationsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markClaimed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_claimed_organizations_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1515,6 +1550,7 @@ pub fn mark_claimed_projects_locations_recommenders_recommendations(req: MarkCla
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkClaimedProjectsLocationsRecommendersRecommendations", method: "recommender/MarkClaimedProjectsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markClaimed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_claimed_projects_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1593,7 @@ pub fn mark_dismissed_billing_accounts_locations_recommenders_recommendations(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkDismissedBillingAccountsLocationsRecommendersRecommendations", method: "recommender/MarkDismissedBillingAccountsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markDismissed")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_dismissed_billing_accounts_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1636,7 @@ pub fn mark_dismissed_folders_locations_recommenders_recommendations(req: MarkDi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkDismissedFoldersLocationsRecommendersRecommendations", method: "recommender/MarkDismissedFoldersLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markDismissed")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_dismissed_folders_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1641,6 +1679,7 @@ pub fn mark_dismissed_organizations_locations_recommenders_recommendations(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkDismissedOrganizationsLocationsRecommendersRecommendations", method: "recommender/MarkDismissedOrganizationsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markDismissed")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_dismissed_organizations_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1722,7 @@ pub fn mark_dismissed_projects_locations_recommenders_recommendations(req: MarkD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkDismissedProjectsLocationsRecommendersRecommendations", method: "recommender/MarkDismissedProjectsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markDismissed")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_dismissed_projects_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1768,7 @@ pub fn mark_failed_billing_accounts_locations_recommenders_recommendations(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkFailedBillingAccountsLocationsRecommendersRecommendations", method: "recommender/MarkFailedBillingAccountsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markFailed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_failed_billing_accounts_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1773,6 +1814,7 @@ pub fn mark_failed_folders_locations_recommenders_recommendations(req: MarkFaile
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkFailedFoldersLocationsRecommendersRecommendations", method: "recommender/MarkFailedFoldersLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markFailed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_failed_folders_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1818,6 +1860,7 @@ pub fn mark_failed_organizations_locations_recommenders_recommendations(req: Mar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkFailedOrganizationsLocationsRecommendersRecommendations", method: "recommender/MarkFailedOrganizationsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markFailed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_failed_organizations_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1906,7 @@ pub fn mark_failed_projects_locations_recommenders_recommendations(req: MarkFail
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkFailedProjectsLocationsRecommendersRecommendations", method: "recommender/MarkFailedProjectsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markFailed")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_failed_projects_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1908,6 +1952,7 @@ pub fn mark_succeeded_billing_accounts_locations_recommenders_recommendations(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkSucceededBillingAccountsLocationsRecommendersRecommendations", method: "recommender/MarkSucceededBillingAccountsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markSucceeded")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_succeeded_billing_accounts_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1998,7 @@ pub fn mark_succeeded_folders_locations_recommenders_recommendations(req: MarkSu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkSucceededFoldersLocationsRecommendersRecommendations", method: "recommender/MarkSucceededFoldersLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markSucceeded")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_succeeded_folders_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1998,6 +2044,7 @@ pub fn mark_succeeded_organizations_locations_recommenders_recommendations(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkSucceededOrganizationsLocationsRecommendersRecommendations", method: "recommender/MarkSucceededOrganizationsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markSucceeded")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_succeeded_organizations_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2043,6 +2090,7 @@ pub fn mark_succeeded_projects_locations_recommenders_recommendations(req: MarkS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.MarkSucceededProjectsLocationsRecommendersRecommendations", method: "recommender/MarkSucceededProjectsLocationsRecommendersRecommendations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}:markSucceeded")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_succeeded_projects_locations_recommenders_recommendations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1Recommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2092,6 +2140,7 @@ pub fn update_config_billing_accounts_locations_insight_types(req: UpdateConfigB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.UpdateConfigBillingAccountsLocationsInsightTypes", method: "recommender/UpdateConfigBillingAccountsLocationsInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_billing_accounts_locations_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1InsightTypeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2190,7 @@ pub fn update_config_billing_accounts_locations_recommenders(req: UpdateConfigBi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.UpdateConfigBillingAccountsLocationsRecommenders", method: "recommender/UpdateConfigBillingAccountsLocationsRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_billing_accounts_locations_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1RecommenderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2240,7 @@ pub fn update_config_organizations_locations_insight_types(req: UpdateConfigOrga
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.UpdateConfigOrganizationsLocationsInsightTypes", method: "recommender/UpdateConfigOrganizationsLocationsInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_organizations_locations_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1InsightTypeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2239,6 +2290,7 @@ pub fn update_config_organizations_locations_recommenders(req: UpdateConfigOrgan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.UpdateConfigOrganizationsLocationsRecommenders", method: "recommender/UpdateConfigOrganizationsLocationsRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_organizations_locations_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1RecommenderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2340,7 @@ pub fn update_config_projects_locations_insight_types(req: UpdateConfigProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.UpdateConfigProjectsLocationsInsightTypes", method: "recommender/UpdateConfigProjectsLocationsInsightTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_projects_locations_insight_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1InsightTypeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2337,6 +2390,7 @@ pub fn update_config_projects_locations_recommenders(req: UpdateConfigProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommender.UpdateConfigProjectsLocationsRecommenders", method: "recommender/UpdateConfigProjectsLocationsRecommenders", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommender")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_projects_locations_recommenders_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommenderV1beta1RecommenderConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

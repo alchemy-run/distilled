@@ -44,6 +44,7 @@ pub fn add_group_member(req: AddGroupMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.AddGroupMember", method: "DirectoryServiceData/AddGroupMember", system: "aws-api", attributes: [("url.template", .Str("/GroupMemberships/AddGroupMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_group_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.CreateGroup", method: "DirectoryServiceData/CreateGroup", system: "aws-api", attributes: [("url.template", .Str("/Groups/CreateGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["BOOL", "N", "S", "SS"], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.CreateUser", method: "DirectoryServiceData/CreateUser", system: "aws-api", attributes: [("url.template", .Str("/Users/CreateUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["BOOL", "EmailAddress", "GivenName", "N", "S", "SS", "Surname"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.DeleteGroup", method: "DirectoryServiceData/DeleteGroup", system: "aws-api", attributes: [("url.template", .Str("/Groups/DeleteGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +245,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.DeleteUser", method: "DirectoryServiceData/DeleteUser", system: "aws-api", attributes: [("url.template", .Str("/Users/DeleteUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +293,7 @@ pub fn describe_group(req: DescribeGroupRequest) -> DescribeGroupResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.DescribeGroup", method: "DirectoryServiceData/DescribeGroup", system: "aws-api", attributes: [("url.template", .Str("/Groups/DescribeGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], ["BOOL", "DistinguishedName", "N", "S", "SS"], []) }
     match move distilled.execute(op, to, call, { f => describe_group_match(f) }, { res, mode => distilled.json_body<DescribeGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +340,7 @@ pub fn describe_user(req: DescribeUserRequest) -> DescribeUserResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.DescribeUser", method: "DirectoryServiceData/DescribeUser", system: "aws-api", attributes: [("url.template", .Str("/Users/DescribeUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], ["BOOL", "DistinguishedName", "EmailAddress", "GivenName", "N", "S", "SS", "Surname", "UserPrincipalName"], []) }
     match move distilled.execute(op, to, call, { f => describe_user_match(f) }, { res, mode => distilled.json_body<DescribeUserResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +392,7 @@ pub fn disable_user(req: DisableUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.DisableUser", method: "DirectoryServiceData/DisableUser", system: "aws-api", attributes: [("url.template", .Str("/Users/DisableUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +447,7 @@ pub fn list_group_members(req: ListGroupMembersRequest) -> ListGroupMembersResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.ListGroupMembers", method: "DirectoryServiceData/ListGroupMembers", system: "aws-api", attributes: [("url.template", .Str("/GroupMemberships/ListGroupMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_group_members_match(f) }, { res, mode => distilled.json_body<ListGroupMembersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +531,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.ListGroups", method: "DirectoryServiceData/ListGroups", system: "aws-api", attributes: [("url.template", .Str("/Groups/ListGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +618,7 @@ pub fn list_groups_for_member(req: ListGroupsForMemberRequest) -> ListGroupsForM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.ListGroupsForMember", method: "DirectoryServiceData/ListGroupsForMember", system: "aws-api", attributes: [("url.template", .Str("/GroupMemberships/ListGroupsForMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_groups_for_member_match(f) }, { res, mode => distilled.json_body<ListGroupsForMemberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +702,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.ListUsers", method: "DirectoryServiceData/ListUsers", system: "aws-api", attributes: [("url.template", .Str("/Users/ListUsers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["NextToken"], ["GivenName", "NextToken", "Surname"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +786,7 @@ pub fn remove_group_member(req: RemoveGroupMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.RemoveGroupMember", method: "DirectoryServiceData/RemoveGroupMember", system: "aws-api", attributes: [("url.template", .Str("/GroupMemberships/RemoveGroupMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_group_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +840,7 @@ pub fn search_groups(req: SearchGroupsRequest) -> SearchGroupsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.SearchGroups", method: "DirectoryServiceData/SearchGroups", system: "aws-api", attributes: [("url.template", .Str("/Groups/SearchGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["NextToken", "SearchString"], ["BOOL", "DistinguishedName", "N", "NextToken", "S", "SS"], []) }
     match move distilled.execute(op, to, call, { f => search_groups_match(f) }, { res, mode => distilled.json_body<SearchGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +926,7 @@ pub fn search_users(req: SearchUsersRequest) -> SearchUsersResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.SearchUsers", method: "DirectoryServiceData/SearchUsers", system: "aws-api", attributes: [("url.template", .Str("/Users/SearchUsers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["NextToken", "SearchString"], ["BOOL", "DistinguishedName", "EmailAddress", "GivenName", "N", "NextToken", "S", "SS", "Surname", "UserPrincipalName"], []) }
     match move distilled.execute(op, to, call, { f => search_users_match(f) }, { res, mode => distilled.json_body<SearchUsersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1012,7 @@ pub fn update_group(req: UpdateGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.UpdateGroup", method: "DirectoryServiceData/UpdateGroup", system: "aws-api", attributes: [("url.template", .Str("/Groups/UpdateGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["BOOL", "N", "S", "SS"], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1067,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectoryServiceData.UpdateUser", method: "DirectoryServiceData/UpdateUser", system: "aws-api", attributes: [("url.template", .Str("/Users/UpdateUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DirectoryId", distilled.to_value(req.directory_id))], ["BOOL", "EmailAddress", "GivenName", "N", "S", "SS", "Surname"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

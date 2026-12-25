@@ -29,6 +29,7 @@ pub fn create_watcher(req: CreateWatcherRequest) -> CreateWatcherResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateWatcher", method: "FilesystemService/CreateWatcher", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/CreateWatcher"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_watcher_match(f) }, { res, mode => distilled.json_body<CreateWatcherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_watcher_events(req: GetWatcherEventsRequest) -> GetWatcherEventsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.GetWatcherEvents", method: "FilesystemService/GetWatcherEvents", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/GetWatcherEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_watcher_events_match(f) }, { res, mode => distilled.json_body<GetWatcherEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn list_dir(req: ListDirRequest) -> ListDirResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.ListDir", method: "FilesystemService/ListDir", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/ListDir"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authorization", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dir_match(f) }, { res, mode => distilled.json_body<ListDirResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn make_dir(req: MakeDirRequest) -> MakeDirResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.MakeDir", method: "FilesystemService/MakeDir", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/MakeDir"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authorization", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => make_dir_match(f) }, { res, mode => distilled.json_body<MakeDirResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +155,7 @@ pub fn move_path(req: MoveRequest) -> MoveResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.MovePath", method: "FilesystemService/MovePath", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/Move"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authorization", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_path_match(f) }, { res, mode => distilled.json_body<MoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +187,7 @@ pub fn remove_path(req: RemoveRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.RemovePath", method: "FilesystemService/RemovePath", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/Remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authorization", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_path_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +215,7 @@ pub fn remove_watcher(req: RemoveWatcherRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.RemoveWatcher", method: "FilesystemService/RemoveWatcher", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/RemoveWatcher"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_watcher_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +247,7 @@ pub fn stat_path(req: StatRequest) -> StatResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.StatPath", method: "FilesystemService/StatPath", system: "e2b-api", attributes: [("url.template", .Str("/filesystem.Filesystem/Stat"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Authorization", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stat_path_match(f) }, { res, mode => distilled.json_body<StatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

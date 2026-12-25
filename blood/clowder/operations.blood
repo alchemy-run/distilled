@@ -33,6 +33,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.CreateBucket", method: "Clowder/CreateBucket", system: "clowder-api", attributes: [("url.template", .Str("/projects/{projectId}/buckets")), ("clowder.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => distilled.json_body<CreateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.CreateProject", method: "Clowder/CreateProject", system: "clowder-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn create_resource(req: CreateResourceRequest) -> CreateResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.CreateResource", method: "Clowder/CreateResource", system: "clowder-api", attributes: [("url.template", .Str("/projects/{projectId}/resources")), ("clowder.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], ["variables"], ["builtins", "variables"], []) }
     match move distilled.execute(op, to, call, { f => create_resource_match(f) }, { res, mode => distilled.json_body<CreateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn create_s3_connection(req: CreateS3ConnectionRequest) -> CreateS3Connectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.CreateS3Connection", method: "Clowder/CreateS3Connection", system: "clowder-api", attributes: [("url.template", .Str("/s3-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken", "secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_s3_connection_match(f) }, { res, mode => distilled.json_body<CreateS3ConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> DeleteBucketResponse
     distilled.push_label(mut target, "bucketId", req.bucket_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clowder.DeleteBucket", method: "Clowder/DeleteBucket", system: "clowder-api", attributes: [("url.template", .Str("/buckets/{bucketId}")), ("clowder.bucket_id", .Str(req.bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucketId", distilled.to_value(req.bucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_match(f) }, { res, mode => distilled.json_body<DeleteBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> DeleteProjectResponse
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clowder.DeleteProject", method: "Clowder/DeleteProject", system: "clowder-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("clowder.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<DeleteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +228,7 @@ pub fn delete_resource(req: DeleteResourceRequest) -> DeleteResourceResponse
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clowder.DeleteResource", method: "Clowder/DeleteResource", system: "clowder-api", attributes: [("url.template", .Str("/resources/{resourceId}")), ("clowder.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_match(f) }, { res, mode => distilled.json_body<DeleteResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +256,7 @@ pub fn delete_s3_connection(req: DeleteS3ConnectionRequest) -> DeleteS3Connectio
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Clowder.DeleteS3Connection", method: "Clowder/DeleteS3Connection", system: "clowder-api", attributes: [("url.template", .Str("/s3-connections/{connectionId}")), ("clowder.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_s3_connection_match(f) }, { res, mode => distilled.json_body<DeleteS3ConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +292,7 @@ pub fn deploy_resource(req: DeployResourceRequest) -> DeployResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.DeployResource", method: "Clowder/DeployResource", system: "clowder-api", attributes: [("url.template", .Str("/resources/{resourceId}/deployments")), ("clowder.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_resource_match(f) }, { res, mode => distilled.json_body<DeployResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +320,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResponse
     distilled.push_label(mut target, "bucketId", req.bucket_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetBucket", method: "Clowder/GetBucket", system: "clowder-api", attributes: [("url.template", .Str("/buckets/{bucketId}")), ("clowder.bucket_id", .Str(req.bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucketId", distilled.to_value(req.bucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_match(f) }, { res, mode => distilled.json_body<GetBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +347,7 @@ pub fn get_bucket_credentials(req: GetBucketCredentialsRequest) -> GetBucketCred
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetBucketCredentials", method: "Clowder/GetBucketCredentials", system: "clowder-api", attributes: [("url.template", .Str("/buckets/{bucketId}/credentials")), ("clowder.bucket_id", .Str(req.bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucketId", distilled.to_value(req.bucket_id))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_credentials_match(f) }, { res, mode => distilled.json_body<GetBucketCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +373,7 @@ pub fn get_cluster(req: GetClusterRequest) -> GetClusterResponse
     distilled.push_label(mut target, "clusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetCluster", method: "Clowder/GetCluster", system: "clowder-api", attributes: [("url.template", .Str("/clusters/{clusterId}")), ("clowder.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_match(f) }, { res, mode => distilled.json_body<GetClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +399,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetDeployment", method: "Clowder/GetDeployment", system: "clowder-api", attributes: [("url.template", .Str("/deployments/{deploymentId}")), ("clowder.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +425,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetProject", method: "Clowder/GetProject", system: "clowder-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("clowder.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +451,7 @@ pub fn get_resource(req: GetResourceRequest) -> GetResourceResponse
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetResource", method: "Clowder/GetResource", system: "clowder-api", attributes: [("url.template", .Str("/resources/{resourceId}")), ("clowder.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], ["builtins", "variables"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_match(f) }, { res, mode => distilled.json_body<GetResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +477,7 @@ pub fn get_s3_connection(req: GetS3ConnectionRequest) -> GetS3ConnectionResponse
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.GetS3Connection", method: "Clowder/GetS3Connection", system: "clowder-api", attributes: [("url.template", .Str("/s3-connections/{connectionId}")), ("clowder.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_s3_connection_match(f) }, { res, mode => distilled.json_body<GetS3ConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +496,7 @@ pub fn list_clusters(req: ListClustersRequest) -> Vec<ListClustersResponseBodyIt
     let target: str = "/clusters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.ListClusters", method: "Clowder/ListClusters", system: "clowder-api", attributes: [("url.template", .Str("/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clowder.api_match(f) }, { res, mode => distilled.json_body<Vec<ListClustersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clowder.api_error(found.id, failure)
@@ -494,6 +511,7 @@ pub fn list_git_connections(req: ListGitConnectionsRequest) -> Vec<ListGitConnec
     let target: str = "/git-connections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.ListGitConnections", method: "Clowder/ListGitConnections", system: "clowder-api", attributes: [("url.template", .Str("/git-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clowder.api_match(f) }, { res, mode => distilled.json_body<Vec<ListGitConnectionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clowder.api_error(found.id, failure)
@@ -508,6 +526,7 @@ pub fn list_projects(req: ListProjectsRequest) -> Vec<ListProjectsResponseBodyIt
     let target: str = "/projects"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.ListProjects", method: "Clowder/ListProjects", system: "clowder-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clowder.api_match(f) }, { res, mode => distilled.json_body<Vec<ListProjectsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clowder.api_error(found.id, failure)
@@ -530,6 +549,7 @@ pub fn list_resources(req: ListResourcesRequest) -> Vec<ListResourcesResponseBod
     target.push("/resources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.ListResources", method: "Clowder/ListResources", system: "clowder-api", attributes: [("url.template", .Str("/projects/{projectId}/resources")), ("clowder.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], ["builtins", "variables"], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<Vec<ListResourcesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +568,7 @@ pub fn list_s3_connections(req: ListS3ConnectionsRequest) -> Vec<ListS3Connectio
     let target: str = "/s3-connections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Clowder.ListS3Connections", method: "Clowder/ListS3Connections", system: "clowder-api", attributes: [("url.template", .Str("/s3-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clowder.api_match(f) }, { res, mode => distilled.json_body<Vec<ListS3ConnectionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clowder.api_error(found.id, failure)
@@ -577,6 +598,7 @@ pub fn replace_s3_connection(req: ReplaceS3ConnectionRequest) -> ReplaceS3Connec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.ReplaceS3Connection", method: "Clowder/ReplaceS3Connection", system: "clowder-api", attributes: [("url.template", .Str("/s3-connections/{connectionId}")), ("clowder.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], ["apiToken", "secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => replace_s3_connection_match(f) }, { res, mode => distilled.json_body<ReplaceS3ConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +631,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> UpdateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.UpdateBucket", method: "Clowder/UpdateBucket", system: "clowder-api", attributes: [("url.template", .Str("/buckets/{bucketId}")), ("clowder.bucket_id", .Str(req.bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucketId", distilled.to_value(req.bucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_match(f) }, { res, mode => distilled.json_body<UpdateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +664,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.UpdateProject", method: "Clowder/UpdateProject", system: "clowder-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("clowder.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +706,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> UpdateResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clowder.UpdateResource", method: "Clowder/UpdateResource", system: "clowder-api", attributes: [("url.template", .Str("/resources/{resourceId}")), ("clowder.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], ["variables"], ["builtins", "variables"], []) }
     match move distilled.execute(op, to, call, { f => update_resource_match(f) }, { res, mode => distilled.json_body<UpdateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

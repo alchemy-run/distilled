@@ -40,6 +40,7 @@ pub fn accept_network_firewall_transit_gateway_attachment(req: AcceptNetworkFire
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.AcceptNetworkFirewallTransitGatewayAttachment", method: "NetworkFirewall/AcceptNetworkFirewallTransitGatewayAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_network_firewall_transit_gateway_attachment_match(f) }, { res, mode => distilled.json_body<AcceptNetworkFirewallTransitGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn associate_availability_zones(req: AssociateAvailabilityZonesRequest) -> A
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.AssociateAvailabilityZones", method: "NetworkFirewall/AssociateAvailabilityZones", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_availability_zones_match(f) }, { res, mode => distilled.json_body<AssociateAvailabilityZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn associate_firewall_policy(req: AssociateFirewallPolicyRequest) -> Associa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.AssociateFirewallPolicy", method: "NetworkFirewall/AssociateFirewallPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_firewall_policy_match(f) }, { res, mode => distilled.json_body<AssociateFirewallPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +199,7 @@ pub fn associate_subnets(req: AssociateSubnetsRequest) -> AssociateSubnetsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.AssociateSubnets", method: "NetworkFirewall/AssociateSubnets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_subnets_match(f) }, { res, mode => distilled.json_body<AssociateSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +247,7 @@ pub fn create_container_association(req: CreateContainerAssociationRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateContainerAssociation", method: "NetworkFirewall/CreateContainerAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_container_association_match(f) }, { res, mode => distilled.json_body<CreateContainerAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +326,7 @@ pub fn create_firewall(req: CreateFirewallRequest) -> CreateFirewallResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateFirewall", method: "NetworkFirewall/CreateFirewall", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_firewall_match(f) }, { res, mode => distilled.json_body<CreateFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +376,7 @@ pub fn create_firewall_policy(req: CreateFirewallPolicyRequest) -> CreateFirewal
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateFirewallPolicy", method: "NetworkFirewall/CreateFirewallPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_firewall_policy_match(f) }, { res, mode => distilled.json_body<CreateFirewallPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +428,7 @@ pub fn create_firewall_policy_v2(req: CreateFirewallPolicyV2Request) -> CreateFi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateFirewallPolicyV2", method: "NetworkFirewall/CreateFirewallPolicyV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_firewall_policy_v2_match(f) }, { res, mode => distilled.json_body<CreateFirewallPolicyV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +484,7 @@ pub fn create_rule_group(req: CreateRuleGroupRequest) -> CreateRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateRuleGroup", method: "NetworkFirewall/CreateRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_group_match(f) }, { res, mode => distilled.json_body<CreateRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +544,7 @@ pub fn create_tls_inspection_configuration(req: CreateTLSInspectionConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateTLSInspectionConfiguration", method: "NetworkFirewall/CreateTLSInspectionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tls_inspection_configuration_match(f) }, { res, mode => distilled.json_body<CreateTLSInspectionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +594,7 @@ pub fn create_vpc_endpoint_association(req: CreateVpcEndpointAssociationRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.CreateVpcEndpointAssociation", method: "NetworkFirewall/CreateVpcEndpointAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_endpoint_association_match(f) }, { res, mode => distilled.json_body<CreateVpcEndpointAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +639,7 @@ pub fn delete_container_association(req: DeleteContainerAssociationRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteContainerAssociation", method: "NetworkFirewall/DeleteContainerAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_association_match(f) }, { res, mode => distilled.json_body<DeleteContainerAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +694,7 @@ pub fn delete_firewall(req: DeleteFirewallRequest) -> DeleteFirewallResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteFirewall", method: "NetworkFirewall/DeleteFirewall", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_firewall_match(f) }, { res, mode => distilled.json_body<DeleteFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +737,7 @@ pub fn delete_firewall_policy(req: DeleteFirewallPolicyRequest) -> DeleteFirewal
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteFirewallPolicy", method: "NetworkFirewall/DeleteFirewallPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_firewall_policy_match(f) }, { res, mode => distilled.json_body<DeleteFirewallPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +780,7 @@ pub fn delete_firewall_policy_v2(req: DeleteFirewallPolicyV2Request) -> DeleteFi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteFirewallPolicyV2", method: "NetworkFirewall/DeleteFirewallPolicyV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_firewall_policy_v2_match(f) }, { res, mode => distilled.json_body<DeleteFirewallPolicyV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +824,7 @@ pub fn delete_network_firewall_transit_gateway_attachment(req: DeleteNetworkFire
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteNetworkFirewallTransitGatewayAttachment", method: "NetworkFirewall/DeleteNetworkFirewallTransitGatewayAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_firewall_transit_gateway_attachment_match(f) }, { res, mode => distilled.json_body<DeleteNetworkFirewallTransitGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +865,7 @@ pub fn delete_proxy(req: DeleteProxyRequest) -> DeleteProxyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteProxy", method: "NetworkFirewall/DeleteProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_proxy_match(f) }, { res, mode => distilled.json_body<DeleteProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +905,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteResourcePolicy", method: "NetworkFirewall/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +948,7 @@ pub fn delete_rule_group(req: DeleteRuleGroupRequest) -> DeleteRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteRuleGroup", method: "NetworkFirewall/DeleteRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_group_match(f) }, { res, mode => distilled.json_body<DeleteRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +990,7 @@ pub fn delete_tls_inspection_configuration(req: DeleteTLSInspectionConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteTLSInspectionConfiguration", method: "NetworkFirewall/DeleteTLSInspectionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tls_inspection_configuration_match(f) }, { res, mode => distilled.json_body<DeleteTLSInspectionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1036,7 @@ pub fn delete_vpc_endpoint_association(req: DeleteVpcEndpointAssociationRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DeleteVpcEndpointAssociation", method: "NetworkFirewall/DeleteVpcEndpointAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_endpoint_association_match(f) }, { res, mode => distilled.json_body<DeleteVpcEndpointAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1076,7 @@ pub fn describe_container_association(req: DescribeContainerAssociationRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeContainerAssociation", method: "NetworkFirewall/DescribeContainerAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_container_association_match(f) }, { res, mode => distilled.json_body<DescribeContainerAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1116,7 @@ pub fn describe_firewall(req: DescribeFirewallRequest) -> DescribeFirewallRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeFirewall", method: "NetworkFirewall/DescribeFirewall", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_firewall_match(f) }, { res, mode => distilled.json_body<DescribeFirewallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1155,7 @@ pub fn describe_firewall_metadata(req: DescribeFirewallMetadataRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeFirewallMetadata", method: "NetworkFirewall/DescribeFirewallMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_firewall_metadata_match(f) }, { res, mode => distilled.json_body<DescribeFirewallMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1194,7 @@ pub fn describe_firewall_policy(req: DescribeFirewallPolicyRequest) -> DescribeF
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeFirewallPolicy", method: "NetworkFirewall/DescribeFirewallPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_firewall_policy_match(f) }, { res, mode => distilled.json_body<DescribeFirewallPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1234,7 @@ pub fn describe_firewall_policy_v2(req: DescribeFirewallPolicyV2Request) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeFirewallPolicyV2", method: "NetworkFirewall/DescribeFirewallPolicyV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_firewall_policy_v2_match(f) }, { res, mode => distilled.json_body<DescribeFirewallPolicyV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1277,7 @@ pub fn describe_flow_operation(req: DescribeFlowOperationRequest) -> DescribeFlo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeFlowOperation", method: "NetworkFirewall/DescribeFlowOperation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flow_operation_match(f) }, { res, mode => distilled.json_body<DescribeFlowOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1317,7 @@ pub fn describe_logging_configuration(req: DescribeLoggingConfigurationRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeLoggingConfiguration", method: "NetworkFirewall/DescribeLoggingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_logging_configuration_match(f) }, { res, mode => distilled.json_body<DescribeLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1356,7 @@ pub fn describe_proxy(req: DescribeProxyRequest) -> DescribeProxyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeProxy", method: "NetworkFirewall/DescribeProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_proxy_match(f) }, { res, mode => distilled.json_body<DescribeProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1394,7 @@ pub fn describe_resource_policy(req: DescribeResourcePolicyRequest) -> DescribeR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeResourcePolicy", method: "NetworkFirewall/DescribeResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_policy_match(f) }, { res, mode => distilled.json_body<DescribeResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1436,7 @@ pub fn describe_rule_group(req: DescribeRuleGroupRequest) -> DescribeRuleGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeRuleGroup", method: "NetworkFirewall/DescribeRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rule_group_match(f) }, { res, mode => distilled.json_body<DescribeRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1478,7 @@ pub fn describe_rule_group_metadata(req: DescribeRuleGroupMetadataRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeRuleGroupMetadata", method: "NetworkFirewall/DescribeRuleGroupMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rule_group_metadata_match(f) }, { res, mode => distilled.json_body<DescribeRuleGroupMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1523,7 @@ pub fn describe_rule_group_summary(req: DescribeRuleGroupSummaryRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeRuleGroupSummary", method: "NetworkFirewall/DescribeRuleGroupSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rule_group_summary_match(f) }, { res, mode => distilled.json_body<DescribeRuleGroupSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1562,7 @@ pub fn describe_tls_inspection_configuration(req: DescribeTLSInspectionConfigura
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeTLSInspectionConfiguration", method: "NetworkFirewall/DescribeTLSInspectionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tls_inspection_configuration_match(f) }, { res, mode => distilled.json_body<DescribeTLSInspectionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1566,6 +1600,7 @@ pub fn describe_vpc_endpoint_association(req: DescribeVpcEndpointAssociationRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DescribeVpcEndpointAssociation", method: "NetworkFirewall/DescribeVpcEndpointAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_endpoint_association_match(f) }, { res, mode => distilled.json_body<DescribeVpcEndpointAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1615,6 +1650,7 @@ pub fn disassociate_availability_zones(req: DisassociateAvailabilityZonesRequest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DisassociateAvailabilityZones", method: "NetworkFirewall/DisassociateAvailabilityZones", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_availability_zones_match(f) }, { res, mode => distilled.json_body<DisassociateAvailabilityZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1701,7 @@ pub fn disassociate_subnets(req: DisassociateSubnetsRequest) -> DisassociateSubn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.DisassociateSubnets", method: "NetworkFirewall/DisassociateSubnets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_subnets_match(f) }, { res, mode => distilled.json_body<DisassociateSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1747,7 @@ pub fn get_analysis_report_results(req: GetAnalysisReportResultsRequest) -> GetA
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.GetAnalysisReportResults", method: "NetworkFirewall/GetAnalysisReportResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analysis_report_results_match(f) }, { res, mode => distilled.json_body<GetAnalysisReportResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1784,6 +1822,7 @@ pub fn list_analysis_reports(req: ListAnalysisReportsRequest) -> ListAnalysisRep
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListAnalysisReports", method: "NetworkFirewall/ListAnalysisReports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_analysis_reports_match(f) }, { res, mode => distilled.json_body<ListAnalysisReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1895,7 @@ pub fn list_container_associations(req: ListContainerAssociationsRequest) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListContainerAssociations", method: "NetworkFirewall/ListContainerAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_associations_match(f) }, { res, mode => distilled.json_body<ListContainerAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1972,7 @@ pub fn list_context_stores(req: ListContextStoresRequest) -> ListContextStoresRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListContextStores", method: "NetworkFirewall/ListContextStores", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_context_stores_match(f) }, { res, mode => distilled.json_body<ListContextStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2045,7 @@ pub fn list_firewall_policies(req: ListFirewallPoliciesRequest) -> ListFirewallP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListFirewallPolicies", method: "NetworkFirewall/ListFirewallPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_policies_match(f) }, { res, mode => distilled.json_body<ListFirewallPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2076,6 +2118,7 @@ pub fn list_firewall_policies_v2(req: ListFirewallPoliciesV2Request) -> ListFire
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListFirewallPoliciesV2", method: "NetworkFirewall/ListFirewallPoliciesV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_policies_v2_match(f) }, { res, mode => distilled.json_body<ListFirewallPoliciesV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2151,6 +2194,7 @@ pub fn list_firewalls(req: ListFirewallsRequest) -> ListFirewallsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListFirewalls", method: "NetworkFirewall/ListFirewalls", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewalls_match(f) }, { res, mode => distilled.json_body<ListFirewallsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2232,6 +2276,7 @@ pub fn list_flow_operation_results(req: ListFlowOperationResultsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListFlowOperationResults", method: "NetworkFirewall/ListFlowOperationResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flow_operation_results_match(f) }, { res, mode => distilled.json_body<ListFlowOperationResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2315,6 +2360,7 @@ pub fn list_flow_operations(req: ListFlowOperationsRequest) -> ListFlowOperation
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListFlowOperations", method: "NetworkFirewall/ListFlowOperations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flow_operations_match(f) }, { res, mode => distilled.json_body<ListFlowOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2394,6 +2440,7 @@ pub fn list_resources_in_context_store(req: ListResourcesInContextStoreRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListResourcesInContextStore", method: "NetworkFirewall/ListResourcesInContextStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_in_context_store_match(f) }, { res, mode => distilled.json_body<ListResourcesInContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2471,6 +2518,7 @@ pub fn list_rule_groups(req: ListRuleGroupsRequest) -> ListRuleGroupsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListRuleGroups", method: "NetworkFirewall/ListRuleGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_groups_match(f) }, { res, mode => distilled.json_body<ListRuleGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2548,6 +2596,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListTagsForResource", method: "NetworkFirewall/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2621,6 +2670,7 @@ pub fn list_tls_inspection_configurations(req: ListTLSInspectionConfigurationsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListTLSInspectionConfigurations", method: "NetworkFirewall/ListTLSInspectionConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tls_inspection_configurations_match(f) }, { res, mode => distilled.json_body<ListTLSInspectionConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2695,6 +2745,7 @@ pub fn list_vpc_endpoint_associations(req: ListVpcEndpointAssociationsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.ListVpcEndpointAssociations", method: "NetworkFirewall/ListVpcEndpointAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoint_associations_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2786,6 +2837,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.PutResourcePolicy", method: "NetworkFirewall/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2832,6 +2884,7 @@ pub fn reject_network_firewall_transit_gateway_attachment(req: RejectNetworkFire
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.RejectNetworkFirewallTransitGatewayAttachment", method: "NetworkFirewall/RejectNetworkFirewallTransitGatewayAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_network_firewall_transit_gateway_attachment_match(f) }, { res, mode => distilled.json_body<RejectNetworkFirewallTransitGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2925,7 @@ pub fn start_analysis_report(req: StartAnalysisReportRequest) -> StartAnalysisRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.StartAnalysisReport", method: "NetworkFirewall/StartAnalysisReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_analysis_report_match(f) }, { res, mode => distilled.json_body<StartAnalysisReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2923,6 +2977,7 @@ pub fn start_flow_capture(req: StartFlowCaptureRequest) -> StartFlowCaptureRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.StartFlowCapture", method: "NetworkFirewall/StartFlowCapture", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_flow_capture_match(f) }, { res, mode => distilled.json_body<StartFlowCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2971,6 +3026,7 @@ pub fn start_flow_flush(req: StartFlowFlushRequest) -> StartFlowFlushResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.StartFlowFlush", method: "NetworkFirewall/StartFlowFlush", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_flow_flush_match(f) }, { res, mode => distilled.json_body<StartFlowFlushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3014,6 +3070,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.TagResource", method: "NetworkFirewall/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3057,6 +3114,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UntagResource", method: "NetworkFirewall/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3104,6 +3162,7 @@ pub fn update_availability_zone_change_protection(req: UpdateAvailabilityZoneCha
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateAvailabilityZoneChangeProtection", method: "NetworkFirewall/UpdateAvailabilityZoneChangeProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_availability_zone_change_protection_match(f) }, { res, mode => distilled.json_body<UpdateAvailabilityZoneChangeProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3153,6 +3212,7 @@ pub fn update_container_association(req: UpdateContainerAssociationRequest) -> U
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateContainerAssociation", method: "NetworkFirewall/UpdateContainerAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_association_match(f) }, { res, mode => distilled.json_body<UpdateContainerAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3197,6 +3257,7 @@ pub fn update_firewall_analysis_settings(req: UpdateFirewallAnalysisSettingsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallAnalysisSettings", method: "NetworkFirewall/UpdateFirewallAnalysisSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_analysis_settings_match(f) }, { res, mode => distilled.json_body<UpdateFirewallAnalysisSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3244,6 +3305,7 @@ pub fn update_firewall_delete_protection(req: UpdateFirewallDeleteProtectionRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallDeleteProtection", method: "NetworkFirewall/UpdateFirewallDeleteProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_delete_protection_match(f) }, { res, mode => distilled.json_body<UpdateFirewallDeleteProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3289,6 +3351,7 @@ pub fn update_firewall_description(req: UpdateFirewallDescriptionRequest) -> Upd
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallDescription", method: "NetworkFirewall/UpdateFirewallDescription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_description_match(f) }, { res, mode => distilled.json_body<UpdateFirewallDescriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3396,7 @@ pub fn update_firewall_encryption_configuration(req: UpdateFirewallEncryptionCon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallEncryptionConfiguration", method: "NetworkFirewall/UpdateFirewallEncryptionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_encryption_configuration_match(f) }, { res, mode => distilled.json_body<UpdateFirewallEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3380,6 +3444,7 @@ pub fn update_firewall_policy(req: UpdateFirewallPolicyRequest) -> UpdateFirewal
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallPolicy", method: "NetworkFirewall/UpdateFirewallPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_policy_match(f) }, { res, mode => distilled.json_body<UpdateFirewallPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3427,6 +3492,7 @@ pub fn update_firewall_policy_change_protection(req: UpdateFirewallPolicyChangeP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallPolicyChangeProtection", method: "NetworkFirewall/UpdateFirewallPolicyChangeProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_policy_change_protection_match(f) }, { res, mode => distilled.json_body<UpdateFirewallPolicyChangeProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3474,6 +3540,7 @@ pub fn update_firewall_policy_v2(req: UpdateFirewallPolicyV2Request) -> UpdateFi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateFirewallPolicyV2", method: "NetworkFirewall/UpdateFirewallPolicyV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_policy_v2_match(f) }, { res, mode => distilled.json_body<UpdateFirewallPolicyV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3533,6 +3600,7 @@ pub fn update_logging_configuration(req: UpdateLoggingConfigurationRequest) -> U
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateLoggingConfiguration", method: "NetworkFirewall/UpdateLoggingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logging_configuration_match(f) }, { res, mode => distilled.json_body<UpdateLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3583,6 +3651,7 @@ pub fn update_proxy_settings(req: UpdateProxySettingsRequest) -> UpdateProxySett
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateProxySettings", method: "NetworkFirewall/UpdateProxySettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_proxy_settings_match(f) }, { res, mode => distilled.json_body<UpdateProxySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3641,6 +3710,7 @@ pub fn update_rule_group(req: UpdateRuleGroupRequest) -> UpdateRuleGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateRuleGroup", method: "NetworkFirewall/UpdateRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_group_match(f) }, { res, mode => distilled.json_body<UpdateRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3684,6 +3754,7 @@ pub fn update_subnet_change_protection(req: UpdateSubnetChangeProtectionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateSubnetChangeProtection", method: "NetworkFirewall/UpdateSubnetChangeProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subnet_change_protection_match(f) }, { res, mode => distilled.json_body<UpdateSubnetChangeProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3735,6 +3806,7 @@ pub fn update_tls_inspection_configuration(req: UpdateTLSInspectionConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFirewall.UpdateTLSInspectionConfiguration", method: "NetworkFirewall/UpdateTLSInspectionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tls_inspection_configuration_match(f) }, { res, mode => distilled.json_body<UpdateTLSInspectionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

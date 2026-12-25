@@ -25,6 +25,7 @@ pub fn delete_package_for_authenticated_user(req: DeletePackageForAuthenticatedU
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/packages/{package_type}/{package_name}")), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.DeletePackageForAuthenticatedUser", method: "Packages/DeletePackageForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn delete_package_for_org(req: DeletePackageForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/packages/{package_type}/{package_name}")), ("github.org", .Str(req.org.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.DeletePackageForOrg", method: "Packages/DeletePackageForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn delete_package_for_user(req: DeletePackageForUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/packages/{package_type}/{package_name}")), ("github.username", .Str(req.username.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.DeletePackageForUser", method: "Packages/DeletePackageForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn delete_package_version_for_authenticated_user(req: DeletePackageVersionFo
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.DeletePackageVersionForAuthenticatedUser", method: "Packages/DeletePackageVersionForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn delete_package_version_for_org(req: DeletePackageVersionForOrgRequest) ->
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.DeletePackageVersionForOrg", method: "Packages/DeletePackageVersionForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -185,6 +190,7 @@ pub fn delete_package_version_for_user(req: DeletePackageVersionForUserRequest) 
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.DeletePackageVersionForUser", method: "Packages/DeletePackageVersionForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -218,6 +224,7 @@ priv fn get_all_package_versions_for_package_owned_by_authenticated_user_linked(
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/packages/{package_type}/{package_name}/versions")), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.GetAllPackageVersionsForPackageOwnedByAuthenticatedUser", method: "Packages/GetAllPackageVersionsForPackageOwnedByAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_all_package_versions_for_package_owned_by_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -298,6 +305,7 @@ priv fn get_all_package_versions_for_package_owned_by_org_linked(req: GetAllPack
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/packages/{package_type}/{package_name}/versions")), ("github.org", .Str(req.org.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.GetAllPackageVersionsForPackageOwnedByOrg", method: "Packages/GetAllPackageVersionsForPackageOwnedByOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_all_package_versions_for_package_owned_by_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -369,6 +377,7 @@ pub fn get_all_package_versions_for_package_owned_by_user(req: GetAllPackageVers
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/packages/{package_type}/{package_name}/versions")), ("github.username", .Str(req.username.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.GetAllPackageVersionsForPackageOwnedByUser", method: "Packages/GetAllPackageVersionsForPackageOwnedByUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<PackageVersion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -392,6 +401,7 @@ pub fn get_package_for_authenticated_user(req: GetPackageForAuthenticatedUserReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/packages/{package_type}/{package_name}")), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.GetPackageForAuthenticatedUser", method: "Packages/GetPackageForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -416,6 +426,7 @@ pub fn get_package_for_organization(req: GetPackageForOrganizationRequest) -> Pa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/packages/{package_type}/{package_name}")), ("github.org", .Str(req.org.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.GetPackageForOrganization", method: "Packages/GetPackageForOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -440,6 +451,7 @@ pub fn get_package_for_user(req: GetPackageForUserRequest) -> Package
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/packages/{package_type}/{package_name}")), ("github.username", .Str(req.username.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.GetPackageForUser", method: "Packages/GetPackageForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -466,6 +478,7 @@ pub fn get_package_version_for_authenticated_user(req: GetPackageVersionForAuthe
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.GetPackageVersionForAuthenticatedUser", method: "Packages/GetPackageVersionForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<PackageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -493,6 +506,7 @@ pub fn get_package_version_for_organization(req: GetPackageVersionForOrganizatio
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.GetPackageVersionForOrganization", method: "Packages/GetPackageVersionForOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<PackageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -520,6 +534,7 @@ pub fn get_package_version_for_user(req: GetPackageVersionForUserRequest) -> Pac
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.GetPackageVersionForUser", method: "Packages/GetPackageVersionForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<PackageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -537,6 +552,7 @@ pub fn list_docker_migration_conflicting_packages_for_authenticated_user(req: Li
     let target: str = "/user/docker/conflicts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListDockerMigrationConflictingPackagesForAuthenticatedUser", method: "Packages/ListDockerMigrationConflictingPackagesForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/docker/conflicts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Package>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -556,6 +572,7 @@ pub fn list_docker_migration_conflicting_packages_for_organization(req: ListDock
     target.push("/docker/conflicts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListDockerMigrationConflictingPackagesForOrganization", method: "Packages/ListDockerMigrationConflictingPackagesForOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/docker/conflicts")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Package>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -575,6 +592,7 @@ pub fn list_docker_migration_conflicting_packages_for_user(req: ListDockerMigrat
     target.push("/docker/conflicts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListDockerMigrationConflictingPackagesForUser", method: "Packages/ListDockerMigrationConflictingPackagesForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/docker/conflicts")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Package>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -603,6 +621,7 @@ priv fn list_packages_for_authenticated_user_linked(req: ListPackagesForAuthenti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPackagesForAuthenticatedUser", method: "Packages/ListPackagesForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("visibility", distilled.told(req.visibility)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_packages_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -678,6 +697,7 @@ priv fn list_packages_for_organization_linked(req: ListPackagesForOrganizationRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPackagesForOrganization", method: "Packages/ListPackagesForOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/packages")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("visibility", distilled.told(req.visibility)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_packages_for_organization_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -752,6 +772,7 @@ priv fn list_packages_for_user_linked(req: ListPackagesForUserRequest) -> (Vec<P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPackagesForUser", method: "Packages/ListPackagesForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/packages")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("visibility", distilled.told(req.visibility)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_packages_for_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -827,6 +848,7 @@ pub fn restore_package_for_authenticated_user(req: RestorePackageForAuthenticate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/packages/{package_type}/{package_name}/restore")), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.RestorePackageForAuthenticatedUser", method: "Packages/RestorePackageForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -866,6 +888,7 @@ pub fn restore_package_for_org(req: RestorePackageForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/packages/{package_type}/{package_name}/restore")), ("github.org", .Str(req.org.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.RestorePackageForOrg", method: "Packages/RestorePackageForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -903,6 +926,7 @@ pub fn restore_package_for_user(req: RestorePackageForUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/packages/{package_type}/{package_name}/restore")), ("github.username", .Str(req.username.clone())), ("github.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.RestorePackageForUser", method: "Packages/RestorePackageForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -935,6 +959,7 @@ pub fn restore_package_version_for_authenticated_user(req: RestorePackageVersion
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.RestorePackageVersionForAuthenticatedUser", method: "Packages/RestorePackageVersionForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -974,6 +999,7 @@ pub fn restore_package_version_for_org(req: RestorePackageVersionForOrgRequest) 
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.RestorePackageVersionForOrg", method: "Packages/RestorePackageVersionForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1011,6 +1037,7 @@ pub fn restore_package_version_for_user(req: RestorePackageVersionForUserRequest
     distilled.set_fact(mut facts, "github.package_type", .Str(req.package_type.to_str()))
     distilled.set_fact(mut facts, "github.package_version_id", .Int(req.package_version_id))
     let op = described(distilled.Operation { name: "GitHub.RestorePackageVersionForUser", method: "Packages/RestorePackageVersionForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("package_type", distilled.to_value(req.package_type)), ("package_name", distilled.to_value(req.package_name)), ("package_version_id", distilled.to_value(req.package_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

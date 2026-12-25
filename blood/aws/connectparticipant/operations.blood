@@ -43,6 +43,7 @@ pub fn cancel_participant_authentication(req: CancelParticipantAuthenticationReq
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.CancelParticipantAuthentication", method: "ConnectParticipant/CancelParticipantAuthentication", system: "aws-api", attributes: [("url.template", .Str("/participant/cancel-authentication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_participant_authentication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn complete_attachment_upload(req: CompleteAttachmentUploadRequest) -> ()
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.CompleteAttachmentUpload", method: "ConnectParticipant/CompleteAttachmentUpload", system: "aws-api", attributes: [("url.template", .Str("/participant/complete-attachment-upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_attachment_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +188,7 @@ pub fn create_participant_connection(req: CreateParticipantConnectionRequest) ->
     headers.push(("X-Amz-Bearer", req.participant_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.CreateParticipantConnection", method: "ConnectParticipant/CreateParticipantConnection", system: "aws-api", attributes: [("url.template", .Str("/participant/connection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.participant_token))], [], ["JoinToken"], []) }
     match move distilled.execute(op, to, call, { f => create_participant_connection_match(f) }, { res, mode => distilled.json_body<CreateParticipantConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +229,7 @@ pub fn describe_view(req: DescribeViewRequest) -> DescribeViewResponse
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.DescribeView", method: "ConnectParticipant/DescribeView", system: "aws-api", attributes: [("url.template", .Str("/participant/views/{ViewToken}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ViewToken", distilled.to_value(req.view_token)), ("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], ["Actions", "InputSchema", "Name", "Template"], []) }
     match move distilled.execute(op, to, call, { f => describe_view_match(f) }, { res, mode => distilled.json_body<DescribeViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +279,7 @@ pub fn disconnect_participant(req: DisconnectParticipantRequest) -> ()
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.DisconnectParticipant", method: "ConnectParticipant/DisconnectParticipant", system: "aws-api", attributes: [("url.template", .Str("/participant/disconnect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_participant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +333,7 @@ pub fn get_attachment(req: GetAttachmentRequest) -> GetAttachmentResponse
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.GetAttachment", method: "ConnectParticipant/GetAttachment", system: "aws-api", attributes: [("url.template", .Str("/participant/attachment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attachment_match(f) }, { res, mode => distilled.json_body<GetAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +386,7 @@ pub fn get_authentication_url(req: GetAuthenticationUrlRequest) -> GetAuthentica
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.GetAuthenticationUrl", method: "ConnectParticipant/GetAuthenticationUrl", system: "aws-api", attributes: [("url.template", .Str("/participant/authentication-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authentication_url_match(f) }, { res, mode => distilled.json_body<GetAuthenticationUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +450,7 @@ pub fn get_transcript(req: GetTranscriptRequest) -> GetTranscriptResponse
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.GetTranscript", method: "ConnectParticipant/GetTranscript", system: "aws-api", attributes: [("url.template", .Str("/participant/transcript"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transcript_match(f) }, { res, mode => distilled.json_body<GetTranscriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +526,7 @@ pub fn send_event(req: SendEventRequest) -> SendEventResponse
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.SendEvent", method: "ConnectParticipant/SendEvent", system: "aws-api", attributes: [("url.template", .Str("/participant/event"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_event_match(f) }, { res, mode => distilled.json_body<SendEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +578,7 @@ pub fn send_message(req: SendMessageRequest) -> SendMessageResponse
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.SendMessage", method: "ConnectParticipant/SendMessage", system: "aws-api", attributes: [("url.template", .Str("/participant/message"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_match(f) }, { res, mode => distilled.json_body<SendMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +632,7 @@ pub fn start_attachment_upload(req: StartAttachmentUploadRequest) -> StartAttach
     headers.push(("X-Amz-Bearer", req.connection_token.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectParticipant.StartAttachmentUpload", method: "ConnectParticipant/StartAttachmentUpload", system: "aws-api", attributes: [("url.template", .Str("/participant/start-attachment-upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Bearer", distilled.to_value(req.connection_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_attachment_upload_match(f) }, { res, mode => distilled.json_body<StartAttachmentUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

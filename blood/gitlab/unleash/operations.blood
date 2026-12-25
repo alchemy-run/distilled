@@ -24,6 +24,7 @@ pub fn create_feature_flags_unleash_client_metrics(req: CreateFeatureFlagsUnleas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateFeatureFlagsUnleashClientMetrics", method: "GitLabUnleash/CreateFeatureFlagsUnleashClientMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/feature_flags/unleash/{project_id}/client/metrics")), ("gitlab.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_feature_flags_unleash_client_register(req: CreateFeatureFlagsUnlea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateFeatureFlagsUnleashClientRegister", method: "GitLabUnleash/CreateFeatureFlagsUnleashClientRegister", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/feature_flags/unleash/{project_id}/client/register")), ("gitlab.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn get_feature_flags_unleash(req: GetFeatureFlagsUnleashRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetFeatureFlagsUnleash", method: "GitLabUnleash/GetFeatureFlagsUnleash", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/feature_flags/unleash/{project_id}")), ("gitlab.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("instance_id", distilled.told(req.instance_id)), ("app_name", distilled.told(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn get_feature_flags_unleash_client_features(req: GetFeatureFlagsUnleashClie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetFeatureFlagsUnleashClientFeatures", method: "GitLabUnleash/GetFeatureFlagsUnleashClientFeatures", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/feature_flags/unleash/{project_id}/client/features")), ("gitlab.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("instance_id", distilled.told(req.instance_id)), ("app_name", distilled.told(req.app_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesUnleashClientFeatureFlags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

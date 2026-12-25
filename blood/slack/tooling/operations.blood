@@ -27,6 +27,7 @@ pub fn rotate_token(req: RotateTokenRequest) -> RotateTokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.RotateToken", method: "Tooling/RotateToken", system: "slack-api", attributes: [("url.template", .Str("/tooling.tokens.rotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refresh_token"], ["refresh_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RotateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

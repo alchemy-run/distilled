@@ -17,6 +17,7 @@ pub fn cancel_job(req: CancelJobRequest) -> Job
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.CancelJob", method: "QaasV1alpha1/CancelJob", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs/{job_id}/cancel")), ("scaleway.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn cancel_process(req: CancelProcessRequest) -> Process
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.CancelProcess", method: "QaasV1alpha1/CancelProcess", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes/{process_id}/cancel")), ("scaleway.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("process_id", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Process>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn create_job(req: CreateJobRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateJob", method: "QaasV1alpha1/CreateJob", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn create_model(req: CreateModelRequest) -> Model
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateModel", method: "QaasV1alpha1/CreateModel", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn create_process(req: CreateProcessRequest) -> Process
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateProcess", method: "QaasV1alpha1/CreateProcess", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Process>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn create_session(req: CreateSessionRequest) -> Session
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateSession", method: "QaasV1alpha1/CreateSession", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -152,6 +158,7 @@ pub fn delete_job(req: DeleteJobRequest) -> ()
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteJob", method: "QaasV1alpha1/DeleteJob", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs/{job_id}")), ("scaleway.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn delete_process(req: DeleteProcessRequest) -> ()
     distilled.push_label(mut target, "process_id", req.process_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteProcess", method: "QaasV1alpha1/DeleteProcess", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes/{process_id}")), ("scaleway.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("process_id", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -183,6 +191,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> ()
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSession", method: "QaasV1alpha1/DeleteSession", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions/{session_id}")), ("scaleway.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -199,6 +208,7 @@ pub fn get_application(req: GetApplicationRequest) -> Application
     distilled.push_label(mut target, "application_id", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetApplication", method: "QaasV1alpha1/GetApplication", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/applications/{application_id}")), ("scaleway.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -215,6 +225,7 @@ pub fn get_booking(req: GetBookingRequest) -> Booking
     distilled.push_label(mut target, "booking_id", req.booking_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetBooking", method: "QaasV1alpha1/GetBooking", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/bookings/{booking_id}")), ("scaleway.booking_id", .Str(req.booking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("booking_id", distilled.to_value(req.booking_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Booking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -231,6 +242,7 @@ pub fn get_job(req: GetJobRequest) -> Job
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetJob", method: "QaasV1alpha1/GetJob", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs/{job_id}")), ("scaleway.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -247,6 +259,7 @@ pub fn get_job_circuit(req: GetJobCircuitRequest) -> JobCircuit
     target.push("/circuit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetJobCircuit", method: "QaasV1alpha1/GetJobCircuit", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs/{job_id}/circuit")), ("scaleway.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JobCircuit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -262,6 +275,7 @@ pub fn get_model(req: GetModelRequest) -> Model
     distilled.push_label(mut target, "model_id", req.model_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetModel", method: "QaasV1alpha1/GetModel", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/models/{model_id}")), ("scaleway.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_id", distilled.to_value(req.model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -278,6 +292,7 @@ pub fn get_platform(req: GetPlatformRequest) -> Platform
     distilled.push_label(mut target, "platform_id", req.platform_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetPlatform", method: "QaasV1alpha1/GetPlatform", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/platforms/{platform_id}")), ("scaleway.platform_id", .Str(req.platform_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("platform_id", distilled.to_value(req.platform_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Platform>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -294,6 +309,7 @@ pub fn get_process(req: GetProcessRequest) -> Process
     distilled.push_label(mut target, "process_id", req.process_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetProcess", method: "QaasV1alpha1/GetProcess", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes/{process_id}")), ("scaleway.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("process_id", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Process>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -310,6 +326,7 @@ pub fn get_session(req: GetSessionRequest) -> Session
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetSession", method: "QaasV1alpha1/GetSession", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions/{session_id}")), ("scaleway.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -339,6 +356,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListApplications", method: "QaasV1alpha1/ListApplications", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("application_type", distilled.told(req.application_type)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -403,6 +421,7 @@ pub fn list_bookings(req: ListBookingsRequest) -> ListBookingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListBookings", method: "QaasV1alpha1/ListBookings", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/bookings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id)), ("platform_id", distilled.told(req.platform_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListBookingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -462,6 +481,7 @@ pub fn list_job_results(req: ListJobResultsRequest) -> ListJobResultsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListJobResults", method: "QaasV1alpha1/ListJobResults", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs/{job_id}/results")), ("scaleway.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListJobResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -529,6 +549,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListJobs", method: "QaasV1alpha1/ListJobs", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tags", distilled.told(req.tags)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("session_id", distilled.told(req.session_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -588,6 +609,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListModels", method: "QaasV1alpha1/ListModels", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -660,6 +682,7 @@ pub fn list_platforms(req: ListPlatformsRequest) -> ListPlatformsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListPlatforms", method: "QaasV1alpha1/ListPlatforms", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/platforms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider_name", distilled.told(req.provider_name)), ("backend_name", distilled.told(req.backend_name)), ("name", distilled.told(req.name)), ("platform_type", distilled.told(req.platform_type)), ("platform_technology", distilled.told(req.platform_technology)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPlatformsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -724,6 +747,7 @@ pub fn list_processes(req: ListProcessesRequest) -> ListProcessesResponse
     distilled.push_query(mut target, "project_id", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListProcesses", method: "QaasV1alpha1/ListProcesses", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.told(req.application_id)), ("tags", distilled.told(req.tags)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -783,6 +807,7 @@ pub fn list_process_results(req: ListProcessResultsRequest) -> ListProcessResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListProcessResults", method: "QaasV1alpha1/ListProcessResults", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes/{process_id}/results")), ("scaleway.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("process_id", distilled.to_value(req.process_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListProcessResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -841,6 +866,7 @@ pub fn list_session_ac_ls(req: ListSessionACLsRequest) -> ListSessionACLsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSessionACLs", method: "QaasV1alpha1/ListSessionACLs", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions/{session_id}/acls")), ("scaleway.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSessionACLsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -905,6 +931,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     distilled.push_query(mut target, "project_id", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSessions", method: "QaasV1alpha1/ListSessions", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("platform_id", distilled.told(req.platform_id)), ("tags", distilled.told(req.tags)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -956,6 +983,7 @@ pub fn terminate_session(req: TerminateSessionRequest) -> Session
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.TerminateSession", method: "QaasV1alpha1/TerminateSession", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions/{session_id}/terminate")), ("scaleway.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -977,6 +1005,7 @@ pub fn update_booking(req: UpdateBookingRequest) -> Booking
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateBooking", method: "QaasV1alpha1/UpdateBooking", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/bookings/{booking_id}")), ("scaleway.booking_id", .Str(req.booking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("booking_id", distilled.to_value(req.booking_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Booking>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -999,6 +1028,7 @@ pub fn update_job(req: UpdateJobRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateJob", method: "QaasV1alpha1/UpdateJob", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/jobs/{job_id}")), ("scaleway.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1021,6 +1051,7 @@ pub fn update_process(req: UpdateProcessRequest) -> Process
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateProcess", method: "QaasV1alpha1/UpdateProcess", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/processes/{process_id}")), ("scaleway.process_id", .Str(req.process_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("process_id", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Process>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1045,6 +1076,7 @@ pub fn update_session(req: UpdateSessionRequest) -> Session
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSession", method: "QaasV1alpha1/UpdateSession", system: "scaleway-api", attributes: [("url.template", .Str("/qaas/v1alpha1/sessions/{session_id}")), ("scaleway.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

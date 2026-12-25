@@ -25,6 +25,7 @@ pub fn create_advanced_rate_limiter_profile(req: CreateAdvancedRateLimiterProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateAdvancedRateLimiterProfile", method: "AdvancedRateLimiterProfileService/CreateAdvancedRateLimiterProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/advancedRateLimiterProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateAdvancedRateLimiterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_advanced_rate_limiter_profile(req: DeleteAdvancedRateLimiterProfil
     distilled.push_label(mut target, "advancedRateLimiterProfileId", req.advanced_rate_limiter_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteAdvancedRateLimiterProfile", method: "AdvancedRateLimiterProfileService/DeleteAdvancedRateLimiterProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/advancedRateLimiterProfiles/{advancedRateLimiterProfileId}")), ("yandex_cloud.advanced_rate_limiter_profile_id", .Str(req.advanced_rate_limiter_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("advancedRateLimiterProfileId", distilled.to_value(req.advanced_rate_limiter_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteAdvancedRateLimiterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_advanced_rate_limiter_profile(req: GetAdvancedRateLimiterProfileReque
     distilled.push_label(mut target, "advancedRateLimiterProfileId", req.advanced_rate_limiter_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetAdvancedRateLimiterProfile", method: "AdvancedRateLimiterProfileService/GetAdvancedRateLimiterProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/advancedRateLimiterProfiles/{advancedRateLimiterProfileId}")), ("yandex_cloud.advanced_rate_limiter_profile_id", .Str(req.advanced_rate_limiter_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("advancedRateLimiterProfileId", distilled.to_value(req.advanced_rate_limiter_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetAdvancedRateLimiterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -72,6 +75,7 @@ pub fn list_advanced_rate_limiter_profiles(req: ListAdvancedRateLimiterProfilesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAdvancedRateLimiterProfiles", method: "AdvancedRateLimiterProfileService/ListAdvancedRateLimiterProfiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/advancedRateLimiterProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAdvancedRateLimiterProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn update_advanced_rate_limiter_profile(req: UpdateAdvancedRateLimiterProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAdvancedRateLimiterProfile", method: "AdvancedRateLimiterProfileService/UpdateAdvancedRateLimiterProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/advancedRateLimiterProfiles/{advancedRateLimiterProfileId}")), ("yandex_cloud.advanced_rate_limiter_profile_id", .Str(req.advanced_rate_limiter_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("advancedRateLimiterProfileId", distilled.to_value(req.advanced_rate_limiter_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedRateLimiterProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

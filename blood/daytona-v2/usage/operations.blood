@@ -24,6 +24,7 @@ pub fn get_usage_budget(req: GetUsageBudgetRequest) -> ProjectBudget
     let target: str = "/usage/budget"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetUsageBudget", method: "Usage/GetUsageBudget", system: "daytona-v2-api", attributes: [("url.template", .Str("/usage/budget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_budget_match(f) }, { res, mode => distilled.json_body<ProjectBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

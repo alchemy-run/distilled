@@ -43,6 +43,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceRequest) -> AddTagsToResourceR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.AddTagsToResource", method: "CloudHSM/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { res, mode => distilled.json_body<AddTagsToResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_hapg(req: CreateHapgRequest) -> CreateHapgResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.CreateHapg", method: "CloudHSM/CreateHapg", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hapg_match(f) }, { res, mode => distilled.json_body<CreateHapgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn create_hsm(req: CreateHsmRequest) -> CreateHsmResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.CreateHsm", method: "CloudHSM/CreateHsm", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hsm_match(f) }, { res, mode => distilled.json_body<CreateHsmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn create_luna_client(req: CreateLunaClientRequest) -> CreateLunaClientRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.CreateLunaClient", method: "CloudHSM/CreateLunaClient", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_luna_client_match(f) }, { res, mode => distilled.json_body<CreateLunaClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn delete_hapg(req: DeleteHapgRequest) -> DeleteHapgResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.DeleteHapg", method: "CloudHSM/DeleteHapg", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hapg_match(f) }, { res, mode => distilled.json_body<DeleteHapgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +280,7 @@ pub fn delete_hsm(req: DeleteHsmRequest) -> DeleteHsmResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.DeleteHsm", method: "CloudHSM/DeleteHsm", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hsm_match(f) }, { res, mode => distilled.json_body<DeleteHsmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +324,7 @@ pub fn delete_luna_client(req: DeleteLunaClientRequest) -> DeleteLunaClientRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.DeleteLunaClient", method: "CloudHSM/DeleteLunaClient", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_luna_client_match(f) }, { res, mode => distilled.json_body<DeleteLunaClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +368,7 @@ pub fn describe_hapg(req: DescribeHapgRequest) -> DescribeHapgResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.DescribeHapg", method: "CloudHSM/DescribeHapg", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_hapg_match(f) }, { res, mode => distilled.json_body<DescribeHapgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +414,7 @@ pub fn describe_hsm(req: DescribeHsmRequest) -> DescribeHsmResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.DescribeHsm", method: "CloudHSM/DescribeHsm", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_hsm_match(f) }, { res, mode => distilled.json_body<DescribeHsmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +459,7 @@ pub fn describe_luna_client(req: DescribeLunaClientRequest) -> DescribeLunaClien
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.DescribeLunaClient", method: "CloudHSM/DescribeLunaClient", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_luna_client_match(f) }, { res, mode => distilled.json_body<DescribeLunaClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +506,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.GetConfig", method: "CloudHSM/GetConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +546,7 @@ pub fn list_available_zones(req: ListAvailableZonesRequest) -> ListAvailableZone
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ListAvailableZones", method: "CloudHSM/ListAvailableZones", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_zones_match(f) }, { res, mode => distilled.json_body<ListAvailableZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +593,7 @@ pub fn list_hapgs(req: ListHapgsRequest) -> ListHapgsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ListHapgs", method: "CloudHSM/ListHapgs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hapgs_match(f) }, { res, mode => distilled.json_body<ListHapgsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +641,7 @@ pub fn list_hsms(req: ListHsmsRequest) -> ListHsmsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ListHsms", method: "CloudHSM/ListHsms", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hsms_match(f) }, { res, mode => distilled.json_body<ListHsmsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +688,7 @@ pub fn list_luna_clients(req: ListLunaClientsRequest) -> ListLunaClientsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ListLunaClients", method: "CloudHSM/ListLunaClients", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_luna_clients_match(f) }, { res, mode => distilled.json_body<ListLunaClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +732,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ListTagsForResource", method: "CloudHSM/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +778,7 @@ pub fn modify_hapg(req: ModifyHapgRequest) -> ModifyHapgResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ModifyHapg", method: "CloudHSM/ModifyHapg", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_hapg_match(f) }, { res, mode => distilled.json_body<ModifyHapgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +831,7 @@ pub fn modify_hsm(req: ModifyHsmRequest) -> ModifyHsmResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ModifyHsm", method: "CloudHSM/ModifyHsm", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_hsm_match(f) }, { res, mode => distilled.json_body<ModifyHsmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +875,7 @@ pub fn modify_luna_client(req: ModifyLunaClientRequest) -> ModifyLunaClientRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.ModifyLunaClient", method: "CloudHSM/ModifyLunaClient", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_luna_client_match(f) }, { res, mode => distilled.json_body<ModifyLunaClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +920,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceRequest) -> RemoveTa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudHSM.RemoveTagsFromResource", method: "CloudHSM/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { res, mode => distilled.json_body<RemoveTagsFromResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

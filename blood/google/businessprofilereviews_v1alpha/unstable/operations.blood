@@ -28,6 +28,7 @@ pub fn delete_reply_locations_reviews(req: DeleteReplyLocationsReviewsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Businessprofilereviews.DeleteReplyLocationsReviews", method: "businessprofilereviews/DeleteReplyLocationsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("businessprofilereviews")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reply_locations_reviews_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_locations_reviews(req: GetLocationsReviewsRequest) -> Review
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Businessprofilereviews.GetLocationsReviews", method: "businessprofilereviews/GetLocationsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("businessprofilereviews")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_locations_reviews_match(f) }, { res, mode => distilled.json_body<Review>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn get_review_summary_locations(req: GetReviewSummaryLocationsRequest) -> Re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Businessprofilereviews.GetReviewSummaryLocations", method: "businessprofilereviews/GetReviewSummaryLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("businessprofilereviews")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_review_summary_locations_match(f) }, { res, mode => distilled.json_body<ReviewSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn list_locations_reviews(req: ListLocationsReviewsRequest) -> ListReviewsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Businessprofilereviews.ListLocationsReviews", method: "businessprofilereviews/ListLocationsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("businessprofilereviews")), ("url.template", .Str("v1alpha/{+parent}/reviews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_locations_reviews_match(f) }, { res, mode => distilled.json_body<ListReviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +189,7 @@ pub fn search_reviews_locations(req: SearchReviewsLocationsRequest) -> SearchRev
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Businessprofilereviews.SearchReviewsLocations", method: "businessprofilereviews/SearchReviewsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("businessprofilereviews")), ("url.template", .Str("v1alpha/locations:searchReviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationNames", distilled.told(req.location_names)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_reviews_locations_match(f) }, { res, mode => distilled.json_body<SearchReviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn update_reply_locations_reviews(req: UpdateReplyLocationsReviewsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Businessprofilereviews.UpdateReplyLocationsReviews", method: "businessprofilereviews/UpdateReplyLocationsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("businessprofilereviews")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reply_locations_reviews_match(f) }, { res, mode => distilled.json_body<ReviewReply>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

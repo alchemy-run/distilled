@@ -23,6 +23,7 @@ pub fn get_captcha_status(req: GetCaptchaStatusRequest) -> Vec<CaptchaStateRespo
     target.push("/captchas/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetCaptchaStatus", method: "Captchas/GetCaptchaStatus", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/captchas/status")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_captcha_status_match(f) }, { res, mode => distilled.json_body<Vec<CaptchaStateResponseItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn solve_captcha(req: SolveCaptchaRequest) -> CaptchaActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.SolveCaptcha", method: "Captchas/SolveCaptcha", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/captchas/solve")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => solve_captcha_match(f) }, { res, mode => distilled.json_body<CaptchaActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn solve_image_captcha(req: SolveImageCaptchaRequest) -> CaptchaActionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.SolveImageCaptcha", method: "Captchas/SolveImageCaptcha", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/captchas/solve-image")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => solve_image_captcha_match(f) }, { res, mode => distilled.json_body<CaptchaActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

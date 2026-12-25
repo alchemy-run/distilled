@@ -20,6 +20,7 @@ pub fn get_group_epic_resource_label_event(req: GetGroupEpicResourceLabelEventRe
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicResourceLabelEvent", method: "GitLabResourceEvents/GetGroupEpicResourceLabelEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/epics/{eventable_id}/resource_label_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceLabelEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -48,6 +49,7 @@ priv fn get_group_epic_resource_label_events_linked(req: GetGroupEpicResourceLab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicResourceLabelEvents", method: "GitLabResourceEvents/GetGroupEpicResourceLabelEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/epics/{eventable_id}/resource_label_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_resource_label_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +113,7 @@ pub fn get_group_epic_resource_state_event(req: GetGroupEpicResourceStateEventRe
     distilled.set_fact(mut facts, "gitlab.eventable_id", .Int(req.eventable_id))
     distilled.set_fact(mut facts, "gitlab.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicResourceStateEvent", method: "GitLabResourceEvents/GetGroupEpicResourceStateEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceStateEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -141,6 +144,7 @@ priv fn get_group_epic_resource_state_events_linked(req: GetGroupEpicResourceSta
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{eventable_id}/resource_state_events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.eventable_id", .Int(req.eventable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicResourceStateEvents", method: "GitLabResourceEvents/GetGroupEpicResourceStateEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_resource_state_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -201,6 +205,7 @@ pub fn get_project_issue_resource_iteration_event(req: GetProjectIssueResourceIt
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceIterationEvent", method: "GitLabResourceEvents/GetProjectIssueResourceIterationEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_iteration_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceIterationEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -229,6 +234,7 @@ priv fn get_project_issue_resource_iteration_events_linked(req: GetProjectIssueR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceIterationEvents", method: "GitLabResourceEvents/GetProjectIssueResourceIterationEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_iteration_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_resource_iteration_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -289,6 +295,7 @@ pub fn get_project_issue_resource_label_event(req: GetProjectIssueResourceLabelE
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceLabelEvent", method: "GitLabResourceEvents/GetProjectIssueResourceLabelEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_label_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceLabelEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -317,6 +324,7 @@ priv fn get_project_issue_resource_label_events_linked(req: GetProjectIssueResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceLabelEvents", method: "GitLabResourceEvents/GetProjectIssueResourceLabelEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_label_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_resource_label_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -377,6 +385,7 @@ pub fn get_project_issue_resource_milestone_event(req: GetProjectIssueResourceMi
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceMilestoneEvent", method: "GitLabResourceEvents/GetProjectIssueResourceMilestoneEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_milestone_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceMilestoneEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -405,6 +414,7 @@ priv fn get_project_issue_resource_milestone_events_linked(req: GetProjectIssueR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceMilestoneEvents", method: "GitLabResourceEvents/GetProjectIssueResourceMilestoneEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_milestone_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_resource_milestone_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -468,6 +478,7 @@ pub fn get_project_issue_resource_state_event(req: GetProjectIssueResourceStateE
     distilled.set_fact(mut facts, "gitlab.eventable_id", .Int(req.eventable_id))
     distilled.set_fact(mut facts, "gitlab.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceStateEvent", method: "GitLabResourceEvents/GetProjectIssueResourceStateEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceStateEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -498,6 +509,7 @@ priv fn get_project_issue_resource_state_events_linked(req: GetProjectIssueResou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_state_events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.eventable_id", .Int(req.eventable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceStateEvents", method: "GitLabResourceEvents/GetProjectIssueResourceStateEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_resource_state_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -559,6 +571,7 @@ pub fn get_project_issue_resource_weight_event(req: GetProjectIssueResourceWeigh
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceWeightEvent", method: "GitLabResourceEvents/GetProjectIssueResourceWeightEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_weight_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceWeightEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -587,6 +600,7 @@ priv fn get_project_issue_resource_weight_events_linked(req: GetProjectIssueReso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueResourceWeightEvents", method: "GitLabResourceEvents/GetProjectIssueResourceWeightEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{eventable_id}/resource_weight_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issue_resource_weight_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -648,6 +662,7 @@ pub fn get_project_merge_request_resource_label_event(req: GetProjectMergeReques
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestResourceLabelEvent", method: "GitLabResourceEvents/GetProjectMergeRequestResourceLabelEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_label_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceLabelEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -676,6 +691,7 @@ priv fn get_project_merge_request_resource_label_events_linked(req: GetProjectMe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestResourceLabelEvents", method: "GitLabResourceEvents/GetProjectMergeRequestResourceLabelEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_label_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_resource_label_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -738,6 +754,7 @@ pub fn get_project_merge_request_resource_milestone_event(req: GetProjectMergeRe
     distilled.push_label(mut target, "event_id", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestResourceMilestoneEvent", method: "GitLabResourceEvents/GetProjectMergeRequestResourceMilestoneEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_milestone_events/{event_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone())), ("gitlab.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceMilestoneEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -766,6 +783,7 @@ priv fn get_project_merge_request_resource_milestone_events_linked(req: GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestResourceMilestoneEvents", method: "GitLabResourceEvents/GetProjectMergeRequestResourceMilestoneEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_milestone_events")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.eventable_id", .Str(req.eventable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_resource_milestone_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -831,6 +849,7 @@ pub fn get_project_merge_request_resource_state_event(req: GetProjectMergeReques
     distilled.set_fact(mut facts, "gitlab.eventable_id", .Int(req.eventable_id))
     distilled.set_fact(mut facts, "gitlab.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestResourceStateEvent", method: "GitLabResourceEvents/GetProjectMergeRequestResourceStateEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesResourceStateEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -861,6 +880,7 @@ priv fn get_project_merge_request_resource_state_events_linked(req: GetProjectMe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_state_events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.eventable_id", .Int(req.eventable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestResourceStateEvents", method: "GitLabResourceEvents/GetProjectMergeRequestResourceStateEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("eventable_id", distilled.to_value(req.eventable_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_resource_state_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

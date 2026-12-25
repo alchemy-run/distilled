@@ -31,6 +31,7 @@ pub fn create_stream_marker(req: CreateStreamMarkerRequest) -> CreateStreamMarke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.CreateStreamMarker", method: "Streams/CreateStreamMarker", system: "twitch-api", attributes: [("url.template", .Str("/streams/markers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateStreamMarkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn get_followed_streams(req: GetFollowedStreamsRequest) -> GetFollowedStream
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetFollowedStreams", method: "Streams/GetFollowedStreams", system: "twitch-api", attributes: [("url.template", .Str("/streams/followed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetFollowedStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn get_stream_key(req: GetStreamKeyRequest) -> GetStreamKeyResponse
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetStreamKey", method: "Streams/GetStreamKey", system: "twitch-api", attributes: [("url.template", .Str("/streams/key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetStreamKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -143,6 +146,7 @@ pub fn get_stream_markers(req: GetStreamMarkersRequest) -> GetStreamMarkersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetStreamMarkers", method: "Streams/GetStreamMarkers", system: "twitch-api", attributes: [("url.template", .Str("/streams/markers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.told(req.user_id)), ("video_id", distilled.told(req.video_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetStreamMarkersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -221,6 +225,7 @@ pub fn get_streams(req: GetStreamsRequest) -> GetStreamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetStreams", method: "Streams/GetStreams", system: "twitch-api", attributes: [("url.template", .Str("/streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.told(req.user_id)), ("user_login", distilled.told(req.user_login)), ("game_id", distilled.told(req.game_id)), ("type", distilled.told(req.r#type)), ("language", distilled.told(req.language)), ("first", distilled.told(req.first)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

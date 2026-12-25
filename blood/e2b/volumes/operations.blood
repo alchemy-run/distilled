@@ -26,6 +26,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> VolumeAndToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateVolume", method: "Volumes/CreateVolume", system: "e2b-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_volume_match(f) }, { res, mode => distilled.json_body<VolumeAndToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -44,6 +45,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> ()
     distilled.push_label(mut target, "volumeID", req.volume_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "E2b.DeleteVolume", method: "Volumes/DeleteVolume", system: "e2b-api", attributes: [("url.template", .Str("/volumes/{volumeID}")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_volume(req: GetVolumeRequest) -> VolumeAndToken
     distilled.push_label(mut target, "volumeID", req.volume_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetVolume", method: "Volumes/GetVolume", system: "e2b-api", attributes: [("url.template", .Str("/volumes/{volumeID}")), ("e2b.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeID", distilled.to_value(req.volume_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<VolumeAndToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -73,6 +76,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> Vec<Volume>
     let target: str = "/volumes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListVolumes", method: "Volumes/ListVolumes", system: "e2b-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<Volume>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

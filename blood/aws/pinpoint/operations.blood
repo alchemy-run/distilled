@@ -38,6 +38,7 @@ pub fn create_app(req: CreateAppRequest) -> ApplicationResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateApp", method: "Pinpoint/CreateApp", system: "aws-api", attributes: [("url.template", .Str("/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<ApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CampaignResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateCampaign", method: "Pinpoint/CreateCampaign", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_campaign_match(f) }, { res, mode => distilled.json_body<CampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn create_email_template(req: CreateEmailTemplateRequest) -> CreateTemplateM
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateEmailTemplate", method: "Pinpoint/CreateEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateMessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +177,7 @@ pub fn create_export_job(req: CreateExportJobRequest) -> ExportJobResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateExportJob", method: "Pinpoint/CreateExportJob", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/jobs/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_export_job_match(f) }, { res, mode => distilled.json_body<ExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn create_import_job(req: CreateImportJobRequest) -> ImportJobResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateImportJob", method: "Pinpoint/CreateImportJob", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/jobs/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_import_job_match(f) }, { res, mode => distilled.json_body<ImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +269,7 @@ pub fn create_in_app_template(req: CreateInAppTemplateRequest) -> TemplateCreate
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateInAppTemplate", method: "Pinpoint/CreateInAppTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/inapp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_in_app_template_match(f) }, { res, mode => distilled.json_body<TemplateCreateMessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +315,7 @@ pub fn create_journey(req: CreateJourneyRequest) -> JourneyResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateJourney", method: "Pinpoint/CreateJourney", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_journey_match(f) }, { res, mode => distilled.json_body<JourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn create_push_template(req: CreatePushTemplateRequest) -> CreateTemplateMes
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreatePushTemplate", method: "Pinpoint/CreatePushTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_push_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateMessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +404,7 @@ pub fn create_recommender_configuration(req: CreateRecommenderConfigurationReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateRecommenderConfiguration", method: "Pinpoint/CreateRecommenderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/recommenders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recommender_configuration_match(f) }, { res, mode => distilled.json_body<RecommenderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +453,7 @@ pub fn create_segment(req: CreateSegmentRequest) -> SegmentResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateSegment", method: "Pinpoint/CreateSegment", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_segment_match(f) }, { res, mode => distilled.json_body<SegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +497,7 @@ pub fn create_sms_template(req: CreateSmsTemplateRequest) -> CreateTemplateMessa
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateSmsTemplate", method: "Pinpoint/CreateSmsTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sms_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateMessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +539,7 @@ pub fn create_voice_template(req: CreateVoiceTemplateRequest) -> CreateTemplateM
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.CreateVoiceTemplate", method: "Pinpoint/CreateVoiceTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_voice_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateMessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +583,7 @@ pub fn delete_adm_channel(req: DeleteAdmChannelRequest) -> ADMChannelResponse
     target.push("/channels/adm")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteAdmChannel", method: "Pinpoint/DeleteAdmChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/adm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_adm_channel_match(f) }, { res, mode => distilled.json_body<ADMChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -616,6 +629,7 @@ pub fn delete_apns_channel(req: DeleteApnsChannelRequest) -> APNSChannelResponse
     target.push("/channels/apns")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteApnsChannel", method: "Pinpoint/DeleteApnsChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apns_channel_match(f) }, { res, mode => distilled.json_body<APNSChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +675,7 @@ pub fn delete_apns_sandbox_channel(req: DeleteApnsSandboxChannelRequest) -> APNS
     target.push("/channels/apns_sandbox")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteApnsSandboxChannel", method: "Pinpoint/DeleteApnsSandboxChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apns_sandbox_channel_match(f) }, { res, mode => distilled.json_body<APNSSandboxChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +721,7 @@ pub fn delete_apns_voip_channel(req: DeleteApnsVoipChannelRequest) -> APNSVoipCh
     target.push("/channels/apns_voip")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteApnsVoipChannel", method: "Pinpoint/DeleteApnsVoipChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_voip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apns_voip_channel_match(f) }, { res, mode => distilled.json_body<APNSVoipChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +767,7 @@ pub fn delete_apns_voip_sandbox_channel(req: DeleteApnsVoipSandboxChannelRequest
     target.push("/channels/apns_voip_sandbox")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteApnsVoipSandboxChannel", method: "Pinpoint/DeleteApnsVoipSandboxChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_voip_sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apns_voip_sandbox_channel_match(f) }, { res, mode => distilled.json_body<APNSVoipSandboxChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -794,6 +811,7 @@ pub fn delete_app(req: DeleteAppRequest) -> ApplicationResponse
     distilled.push_label(mut target, "ApplicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteApp", method: "Pinpoint/DeleteApp", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<ApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +857,7 @@ pub fn delete_baidu_channel(req: DeleteBaiduChannelRequest) -> BaiduChannelRespo
     target.push("/channels/baidu")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteBaiduChannel", method: "Pinpoint/DeleteBaiduChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/baidu"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_baidu_channel_match(f) }, { res, mode => distilled.json_body<BaiduChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +903,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> CampaignResponse
     distilled.push_label(mut target, "CampaignId", req.campaign_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteCampaign", method: "Pinpoint/DeleteCampaign", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_campaign_match(f) }, { res, mode => distilled.json_body<CampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +949,7 @@ pub fn delete_email_channel(req: DeleteEmailChannelRequest) -> EmailChannelRespo
     target.push("/channels/email")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteEmailChannel", method: "Pinpoint/DeleteEmailChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_channel_match(f) }, { res, mode => distilled.json_body<EmailChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +997,7 @@ pub fn delete_email_template(req: DeleteEmailTemplateRequest) -> MessageBody
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteEmailTemplate", method: "Pinpoint/DeleteEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1043,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> EndpointResponse
     distilled.push_label(mut target, "EndpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteEndpoint", method: "Pinpoint/DeleteEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/endpoints/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("EndpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_match(f) }, { res, mode => distilled.json_body<EndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1088,7 @@ pub fn delete_event_stream(req: DeleteEventStreamRequest) -> EventStream
     target.push("/eventstream")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteEventStream", method: "Pinpoint/DeleteEventStream", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/eventstream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_stream_match(f) }, { res, mode => distilled.json_body<EventStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1134,7 @@ pub fn delete_gcm_channel(req: DeleteGcmChannelRequest) -> GCMChannelResponse
     target.push("/channels/gcm")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteGcmChannel", method: "Pinpoint/DeleteGcmChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/gcm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gcm_channel_match(f) }, { res, mode => distilled.json_body<GCMChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1182,7 @@ pub fn delete_in_app_template(req: DeleteInAppTemplateRequest) -> MessageBody
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteInAppTemplate", method: "Pinpoint/DeleteInAppTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/inapp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_in_app_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1228,7 @@ pub fn delete_journey(req: DeleteJourneyRequest) -> JourneyResponse
     distilled.push_label(mut target, "JourneyId", req.journey_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteJourney", method: "Pinpoint/DeleteJourney", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_journey_match(f) }, { res, mode => distilled.json_body<JourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1277,7 @@ pub fn delete_push_template(req: DeletePushTemplateRequest) -> MessageBody
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeletePushTemplate", method: "Pinpoint/DeletePushTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_push_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1321,7 @@ pub fn delete_recommender_configuration(req: DeleteRecommenderConfigurationReque
     distilled.push_label(mut target, "RecommenderId", req.recommender_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteRecommenderConfiguration", method: "Pinpoint/DeleteRecommenderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/recommenders/{RecommenderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecommenderId", distilled.to_value(req.recommender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommender_configuration_match(f) }, { res, mode => distilled.json_body<RecommenderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1367,7 @@ pub fn delete_segment(req: DeleteSegmentRequest) -> SegmentResponse
     distilled.push_label(mut target, "SegmentId", req.segment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteSegment", method: "Pinpoint/DeleteSegment", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("SegmentId", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_match(f) }, { res, mode => distilled.json_body<SegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1413,7 @@ pub fn delete_sms_channel(req: DeleteSmsChannelRequest) -> SMSChannelResponse
     target.push("/channels/sms")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteSmsChannel", method: "Pinpoint/DeleteSmsChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sms_channel_match(f) }, { res, mode => distilled.json_body<SMSChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1461,7 @@ pub fn delete_sms_template(req: DeleteSmsTemplateRequest) -> MessageBody
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteSmsTemplate", method: "Pinpoint/DeleteSmsTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sms_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1507,7 @@ pub fn delete_user_endpoints(req: DeleteUserEndpointsRequest) -> EndpointsRespon
     distilled.push_label(mut target, "UserId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteUserEndpoints", method: "Pinpoint/DeleteUserEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("UserId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_endpoints_match(f) }, { res, mode => distilled.json_body<EndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1553,7 @@ pub fn delete_voice_channel(req: DeleteVoiceChannelRequest) -> VoiceChannelRespo
     target.push("/channels/voice")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteVoiceChannel", method: "Pinpoint/DeleteVoiceChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_channel_match(f) }, { res, mode => distilled.json_body<VoiceChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1601,7 @@ pub fn delete_voice_template(req: DeleteVoiceTemplateRequest) -> MessageBody
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.DeleteVoiceTemplate", method: "Pinpoint/DeleteVoiceTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1612,6 +1647,7 @@ pub fn get_adm_channel(req: GetAdmChannelRequest) -> ADMChannelResponse
     target.push("/channels/adm")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetAdmChannel", method: "Pinpoint/GetAdmChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/adm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_adm_channel_match(f) }, { res, mode => distilled.json_body<ADMChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1657,6 +1693,7 @@ pub fn get_apns_channel(req: GetApnsChannelRequest) -> APNSChannelResponse
     target.push("/channels/apns")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApnsChannel", method: "Pinpoint/GetApnsChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apns_channel_match(f) }, { res, mode => distilled.json_body<APNSChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1702,6 +1739,7 @@ pub fn get_apns_sandbox_channel(req: GetApnsSandboxChannelRequest) -> APNSSandbo
     target.push("/channels/apns_sandbox")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApnsSandboxChannel", method: "Pinpoint/GetApnsSandboxChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apns_sandbox_channel_match(f) }, { res, mode => distilled.json_body<APNSSandboxChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1785,7 @@ pub fn get_apns_voip_channel(req: GetApnsVoipChannelRequest) -> APNSVoipChannelR
     target.push("/channels/apns_voip")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApnsVoipChannel", method: "Pinpoint/GetApnsVoipChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_voip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apns_voip_channel_match(f) }, { res, mode => distilled.json_body<APNSVoipChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1831,7 @@ pub fn get_apns_voip_sandbox_channel(req: GetApnsVoipSandboxChannelRequest) -> A
     target.push("/channels/apns_voip_sandbox")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApnsVoipSandboxChannel", method: "Pinpoint/GetApnsVoipSandboxChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_voip_sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apns_voip_sandbox_channel_match(f) }, { res, mode => distilled.json_body<APNSVoipSandboxChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1875,7 @@ pub fn get_app(req: GetAppRequest) -> ApplicationResponse
     distilled.push_label(mut target, "ApplicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApp", method: "Pinpoint/GetApp", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<ApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1934,7 @@ pub fn get_application_date_range_kpi(req: GetApplicationDateRangeKpiRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApplicationDateRangeKpi", method: "Pinpoint/GetApplicationDateRangeKpi", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/kpis/daterange/{KpiName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("end-time", distilled.told(req.end_time)), ("KpiName", distilled.to_value(req.kpi_name)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("start-time", distilled.told(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_date_range_kpi_match(f) }, { res, mode => distilled.json_body<ApplicationDateRangeKpiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1979,7 @@ pub fn get_application_settings(req: GetApplicationSettingsRequest) -> Applicati
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApplicationSettings", method: "Pinpoint/GetApplicationSettings", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_settings_match(f) }, { res, mode => distilled.json_body<ApplicationSettingsResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2029,7 @@ pub fn get_apps(req: GetAppsRequest) -> ApplicationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetApps", method: "Pinpoint/GetApps", system: "aws-api", attributes: [("url.template", .Str("/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apps_match(f) }, { res, mode => distilled.json_body<ApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2031,6 +2075,7 @@ pub fn get_baidu_channel(req: GetBaiduChannelRequest) -> BaiduChannelResponse
     target.push("/channels/baidu")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetBaiduChannel", method: "Pinpoint/GetBaiduChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/baidu"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_baidu_channel_match(f) }, { res, mode => distilled.json_body<BaiduChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2076,6 +2121,7 @@ pub fn get_campaign(req: GetCampaignRequest) -> CampaignResponse
     distilled.push_label(mut target, "CampaignId", req.campaign_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetCampaign", method: "Pinpoint/GetCampaign", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_match(f) }, { res, mode => distilled.json_body<CampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2174,7 @@ pub fn get_campaign_activities(req: GetCampaignActivitiesRequest) -> ActivitiesR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetCampaignActivities", method: "Pinpoint/GetCampaignActivities", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_activities_match(f) }, { res, mode => distilled.json_body<ActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2234,7 @@ pub fn get_campaign_date_range_kpi(req: GetCampaignDateRangeKpiRequest) -> Campa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetCampaignDateRangeKpi", method: "Pinpoint/GetCampaignDateRangeKpi", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}/kpis/daterange/{KpiName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id)), ("end-time", distilled.told(req.end_time)), ("KpiName", distilled.to_value(req.kpi_name)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("start-time", distilled.told(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_date_range_kpi_match(f) }, { res, mode => distilled.json_body<CampaignDateRangeKpiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2238,6 +2286,7 @@ pub fn get_campaigns(req: GetCampaignsRequest) -> CampaignsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetCampaigns", method: "Pinpoint/GetCampaigns", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaigns_match(f) }, { res, mode => distilled.json_body<CampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2286,6 +2335,7 @@ pub fn get_campaign_version(req: GetCampaignVersionRequest) -> CampaignResponse
     distilled.push_label(mut target, "Version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetCampaignVersion", method: "Pinpoint/GetCampaignVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}/versions/{Version}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id)), ("Version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_version_match(f) }, { res, mode => distilled.json_body<CampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2339,6 +2389,7 @@ pub fn get_campaign_versions(req: GetCampaignVersionsRequest) -> CampaignsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetCampaignVersions", method: "Pinpoint/GetCampaignVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_versions_match(f) }, { res, mode => distilled.json_body<CampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2383,6 +2434,7 @@ pub fn get_channels(req: GetChannelsRequest) -> ChannelsResponse
     target.push("/channels")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetChannels", method: "Pinpoint/GetChannels", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_channels_match(f) }, { res, mode => distilled.json_body<ChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2480,7 @@ pub fn get_email_channel(req: GetEmailChannelRequest) -> EmailChannelResponse
     target.push("/channels/email")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetEmailChannel", method: "Pinpoint/GetEmailChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_channel_match(f) }, { res, mode => distilled.json_body<EmailChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2476,6 +2529,7 @@ pub fn get_email_template(req: GetEmailTemplateRequest) -> EmailTemplateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetEmailTemplate", method: "Pinpoint/GetEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_template_match(f) }, { res, mode => distilled.json_body<EmailTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2576,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> EndpointResponse
     distilled.push_label(mut target, "EndpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetEndpoint", method: "Pinpoint/GetEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/endpoints/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("EndpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_endpoint_match(f) }, { res, mode => distilled.json_body<EndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2621,7 @@ pub fn get_event_stream(req: GetEventStreamRequest) -> EventStream
     target.push("/eventstream")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetEventStream", method: "Pinpoint/GetEventStream", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/eventstream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_stream_match(f) }, { res, mode => distilled.json_body<EventStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2612,6 +2668,7 @@ pub fn get_export_job(req: GetExportJobRequest) -> ExportJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetExportJob", method: "Pinpoint/GetExportJob", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/jobs/export/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_job_match(f) }, { res, mode => distilled.json_body<ExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2663,6 +2720,7 @@ pub fn get_export_jobs(req: GetExportJobsRequest) -> ExportJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetExportJobs", method: "Pinpoint/GetExportJobs", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/jobs/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_jobs_match(f) }, { res, mode => distilled.json_body<ExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2708,6 +2766,7 @@ pub fn get_gcm_channel(req: GetGcmChannelRequest) -> GCMChannelResponse
     target.push("/channels/gcm")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetGcmChannel", method: "Pinpoint/GetGcmChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/gcm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gcm_channel_match(f) }, { res, mode => distilled.json_body<GCMChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2754,6 +2813,7 @@ pub fn get_import_job(req: GetImportJobRequest) -> ImportJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetImportJob", method: "Pinpoint/GetImportJob", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/jobs/import/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_job_match(f) }, { res, mode => distilled.json_body<ImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2805,6 +2865,7 @@ pub fn get_import_jobs(req: GetImportJobsRequest) -> ImportJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetImportJobs", method: "Pinpoint/GetImportJobs", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/jobs/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_jobs_match(f) }, { res, mode => distilled.json_body<ImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2851,6 +2912,7 @@ pub fn get_in_app_messages(req: GetInAppMessagesRequest) -> InAppMessagesRespons
     target.push("/inappmessages")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetInAppMessages", method: "Pinpoint/GetInAppMessages", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/endpoints/{EndpointId}/inappmessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("EndpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_in_app_messages_match(f) }, { res, mode => distilled.json_body<InAppMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2899,6 +2961,7 @@ pub fn get_in_app_template(req: GetInAppTemplateRequest) -> InAppTemplateRespons
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetInAppTemplate", method: "Pinpoint/GetInAppTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/inapp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_in_app_template_match(f) }, { res, mode => distilled.json_body<InAppTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2944,6 +3007,7 @@ pub fn get_journey(req: GetJourneyRequest) -> JourneyResponse
     distilled.push_label(mut target, "JourneyId", req.journey_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourney", method: "Pinpoint/GetJourney", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_match(f) }, { res, mode => distilled.json_body<JourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3004,6 +3068,7 @@ pub fn get_journey_date_range_kpi(req: GetJourneyDateRangeKpiRequest) -> Journey
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourneyDateRangeKpi", method: "Pinpoint/GetJourneyDateRangeKpi", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/kpis/daterange/{KpiName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("end-time", distilled.told(req.end_time)), ("JourneyId", distilled.to_value(req.journey_id)), ("KpiName", distilled.to_value(req.kpi_name)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("start-time", distilled.told(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_date_range_kpi_match(f) }, { res, mode => distilled.json_body<JourneyDateRangeKpiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3059,6 +3124,7 @@ pub fn get_journey_execution_activity_metrics(req: GetJourneyExecutionActivityMe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourneyExecutionActivityMetrics", method: "Pinpoint/GetJourneyExecutionActivityMetrics", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/activities/{JourneyActivityId}/execution-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyActivityId", distilled.to_value(req.journey_activity_id)), ("JourneyId", distilled.to_value(req.journey_id)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_execution_activity_metrics_match(f) }, { res, mode => distilled.json_body<JourneyExecutionActivityMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3112,6 +3178,7 @@ pub fn get_journey_execution_metrics(req: GetJourneyExecutionMetricsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourneyExecutionMetrics", method: "Pinpoint/GetJourneyExecutionMetrics", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/execution-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_execution_metrics_match(f) }, { res, mode => distilled.json_body<JourneyExecutionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3169,6 +3236,7 @@ pub fn get_journey_run_execution_activity_metrics(req: GetJourneyRunExecutionAct
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourneyRunExecutionActivityMetrics", method: "Pinpoint/GetJourneyRunExecutionActivityMetrics", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/runs/{RunId}/activities/{JourneyActivityId}/execution-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyActivityId", distilled.to_value(req.journey_activity_id)), ("JourneyId", distilled.to_value(req.journey_id)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("RunId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_run_execution_activity_metrics_match(f) }, { res, mode => distilled.json_body<JourneyRunExecutionActivityMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3224,6 +3292,7 @@ pub fn get_journey_run_execution_metrics(req: GetJourneyRunExecutionMetricsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourneyRunExecutionMetrics", method: "Pinpoint/GetJourneyRunExecutionMetrics", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/runs/{RunId}/execution-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id)), ("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("RunId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_run_execution_metrics_match(f) }, { res, mode => distilled.json_body<JourneyRunExecutionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3276,6 +3345,7 @@ pub fn get_journey_runs(req: GetJourneyRunsRequest) -> JourneyRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetJourneyRuns", method: "Pinpoint/GetJourneyRuns", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_journey_runs_match(f) }, { res, mode => distilled.json_body<JourneyRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3324,6 +3394,7 @@ pub fn get_push_template(req: GetPushTemplateRequest) -> PushNotificationTemplat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetPushTemplate", method: "Pinpoint/GetPushTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_push_template_match(f) }, { res, mode => distilled.json_body<PushNotificationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3367,6 +3438,7 @@ pub fn get_recommender_configuration(req: GetRecommenderConfigurationRequest) ->
     distilled.push_label(mut target, "RecommenderId", req.recommender_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetRecommenderConfiguration", method: "Pinpoint/GetRecommenderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/recommenders/{RecommenderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecommenderId", distilled.to_value(req.recommender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommender_configuration_match(f) }, { res, mode => distilled.json_body<RecommenderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3416,6 +3488,7 @@ pub fn get_recommender_configurations(req: GetRecommenderConfigurationsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetRecommenderConfigurations", method: "Pinpoint/GetRecommenderConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v1/recommenders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommender_configurations_match(f) }, { res, mode => distilled.json_body<ListRecommenderConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3462,6 +3535,7 @@ pub fn get_segment(req: GetSegmentRequest) -> SegmentResponse
     distilled.push_label(mut target, "SegmentId", req.segment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSegment", method: "Pinpoint/GetSegment", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("SegmentId", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_match(f) }, { res, mode => distilled.json_body<SegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3514,6 +3588,7 @@ pub fn get_segment_export_jobs(req: GetSegmentExportJobsRequest) -> ExportJobsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSegmentExportJobs", method: "Pinpoint/GetSegmentExportJobs", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}/jobs/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("SegmentId", distilled.to_value(req.segment_id)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_export_jobs_match(f) }, { res, mode => distilled.json_body<ExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3566,6 +3641,7 @@ pub fn get_segment_import_jobs(req: GetSegmentImportJobsRequest) -> ImportJobsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSegmentImportJobs", method: "Pinpoint/GetSegmentImportJobs", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}/jobs/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("SegmentId", distilled.to_value(req.segment_id)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_import_jobs_match(f) }, { res, mode => distilled.json_body<ImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3693,7 @@ pub fn get_segments(req: GetSegmentsRequest) -> SegmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSegments", method: "Pinpoint/GetSegments", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segments_match(f) }, { res, mode => distilled.json_body<SegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3665,6 +3742,7 @@ pub fn get_segment_version(req: GetSegmentVersionRequest) -> SegmentResponse
     distilled.push_label(mut target, "Version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSegmentVersion", method: "Pinpoint/GetSegmentVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}/versions/{Version}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("SegmentId", distilled.to_value(req.segment_id)), ("Version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_version_match(f) }, { res, mode => distilled.json_body<SegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3718,6 +3796,7 @@ pub fn get_segment_versions(req: GetSegmentVersionsRequest) -> SegmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSegmentVersions", method: "Pinpoint/GetSegmentVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("SegmentId", distilled.to_value(req.segment_id)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_versions_match(f) }, { res, mode => distilled.json_body<SegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3763,6 +3842,7 @@ pub fn get_sms_channel(req: GetSmsChannelRequest) -> SMSChannelResponse
     target.push("/channels/sms")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSmsChannel", method: "Pinpoint/GetSmsChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sms_channel_match(f) }, { res, mode => distilled.json_body<SMSChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3811,6 +3891,7 @@ pub fn get_sms_template(req: GetSmsTemplateRequest) -> SMSTemplateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetSmsTemplate", method: "Pinpoint/GetSmsTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sms_template_match(f) }, { res, mode => distilled.json_body<SMSTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3857,6 +3938,7 @@ pub fn get_user_endpoints(req: GetUserEndpointsRequest) -> EndpointsResponse
     distilled.push_label(mut target, "UserId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetUserEndpoints", method: "Pinpoint/GetUserEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("UserId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_endpoints_match(f) }, { res, mode => distilled.json_body<EndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3902,6 +3984,7 @@ pub fn get_voice_channel(req: GetVoiceChannelRequest) -> VoiceChannelResponse
     target.push("/channels/voice")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetVoiceChannel", method: "Pinpoint/GetVoiceChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_channel_match(f) }, { res, mode => distilled.json_body<VoiceChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3950,6 +4033,7 @@ pub fn get_voice_template(req: GetVoiceTemplateRequest) -> VoiceTemplateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.GetVoiceTemplate", method: "Pinpoint/GetVoiceTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_template_match(f) }, { res, mode => distilled.json_body<VoiceTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4001,6 +4085,7 @@ pub fn list_journeys(req: ListJourneysRequest) -> JourneysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.ListJourneys", method: "Pinpoint/ListJourneys", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("page-size", distilled.told(req.page_size)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_journeys_match(f) }, { res, mode => distilled.json_body<JourneysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4026,6 +4111,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> TagsModel
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.ListTagsForResource", method: "Pinpoint/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<TagsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4068,6 +4154,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> TemplatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.ListTemplates", method: "Pinpoint/ListTemplates", system: "aws-api", attributes: [("url.template", .Str("/v1/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("prefix", distilled.told(req.prefix)), ("template-type", distilled.told(req.template_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<TemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4118,6 +4205,7 @@ pub fn list_template_versions(req: ListTemplateVersionsRequest) -> TemplateVersi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.ListTemplateVersions", method: "Pinpoint/ListTemplateVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/{TemplateType}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("page-size", distilled.told(req.page_size)), ("TemplateName", distilled.to_value(req.template_name)), ("TemplateType", distilled.to_value(req.template_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_versions_match(f) }, { res, mode => distilled.json_body<TemplateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4163,6 +4251,7 @@ pub fn phone_number_validate(req: PhoneNumberValidateRequest) -> NumberValidateR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.PhoneNumberValidate", method: "Pinpoint/PhoneNumberValidate", system: "aws-api", attributes: [("url.template", .Str("/v1/phone/number/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => phone_number_validate_match(f) }, { res, mode => distilled.json_body<NumberValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4211,6 +4300,7 @@ pub fn put_events(req: PutEventsRequest) -> EventsResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.PutEvents", method: "Pinpoint/PutEvents", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_events_match(f) }, { res, mode => distilled.json_body<EventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4259,6 +4349,7 @@ pub fn put_event_stream(req: PutEventStreamRequest) -> EventStream
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.PutEventStream", method: "Pinpoint/PutEventStream", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/eventstream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_event_stream_match(f) }, { res, mode => distilled.json_body<EventStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4309,6 +4400,7 @@ pub fn remove_attributes(req: RemoveAttributesRequest) -> AttributesResource
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.RemoveAttributes", method: "Pinpoint/RemoveAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/attributes/{AttributeType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("AttributeType", distilled.to_value(req.attribute_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_attributes_match(f) }, { res, mode => distilled.json_body<AttributesResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4356,6 +4448,7 @@ pub fn send_messages(req: SendMessagesRequest) -> MessageResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.SendMessages", method: "Pinpoint/SendMessages", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_messages_match(f) }, { res, mode => distilled.json_body<MessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4403,6 +4496,7 @@ pub fn send_otp_message(req: SendOTPMessageRequest) -> MessageResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.SendOTPMessage", method: "Pinpoint/SendOTPMessage", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/otp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_otp_message_match(f) }, { res, mode => distilled.json_body<MessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4450,6 +4544,7 @@ pub fn send_users_messages(req: SendUsersMessagesRequest) -> SendUsersMessageRes
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.SendUsersMessages", method: "Pinpoint/SendUsersMessages", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/users-messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_users_messages_match(f) }, { res, mode => distilled.json_body<SendUsersMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4478,6 +4573,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.TagResource", method: "Pinpoint/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4495,6 +4591,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UntagResource", method: "Pinpoint/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4534,6 +4631,7 @@ pub fn update_adm_channel(req: UpdateAdmChannelRequest) -> ADMChannelResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateAdmChannel", method: "Pinpoint/UpdateAdmChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/adm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_adm_channel_match(f) }, { res, mode => distilled.json_body<ADMChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4582,6 +4680,7 @@ pub fn update_apns_channel(req: UpdateApnsChannelRequest) -> APNSChannelResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateApnsChannel", method: "Pinpoint/UpdateApnsChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_apns_channel_match(f) }, { res, mode => distilled.json_body<APNSChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4630,6 +4729,7 @@ pub fn update_apns_sandbox_channel(req: UpdateApnsSandboxChannelRequest) -> APNS
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateApnsSandboxChannel", method: "Pinpoint/UpdateApnsSandboxChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_apns_sandbox_channel_match(f) }, { res, mode => distilled.json_body<APNSSandboxChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4678,6 +4778,7 @@ pub fn update_apns_voip_channel(req: UpdateApnsVoipChannelRequest) -> APNSVoipCh
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateApnsVoipChannel", method: "Pinpoint/UpdateApnsVoipChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_voip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_apns_voip_channel_match(f) }, { res, mode => distilled.json_body<APNSVoipChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4726,6 +4827,7 @@ pub fn update_apns_voip_sandbox_channel(req: UpdateApnsVoipSandboxChannelRequest
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateApnsVoipSandboxChannel", method: "Pinpoint/UpdateApnsVoipSandboxChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/apns_voip_sandbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_apns_voip_sandbox_channel_match(f) }, { res, mode => distilled.json_body<APNSVoipSandboxChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4773,6 +4875,7 @@ pub fn update_application_settings(req: UpdateApplicationSettingsRequest) -> App
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateApplicationSettings", method: "Pinpoint/UpdateApplicationSettings", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_settings_match(f) }, { res, mode => distilled.json_body<ApplicationSettingsResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4821,6 +4924,7 @@ pub fn update_baidu_channel(req: UpdateBaiduChannelRequest) -> BaiduChannelRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateBaiduChannel", method: "Pinpoint/UpdateBaiduChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/baidu"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_baidu_channel_match(f) }, { res, mode => distilled.json_body<BaiduChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4869,6 +4973,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> CampaignResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateCampaign", method: "Pinpoint/UpdateCampaign", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/campaigns/{CampaignId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("CampaignId", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_match(f) }, { res, mode => distilled.json_body<CampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4917,6 +5022,7 @@ pub fn update_email_channel(req: UpdateEmailChannelRequest) -> EmailChannelRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateEmailChannel", method: "Pinpoint/UpdateEmailChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_channel_match(f) }, { res, mode => distilled.json_body<EmailChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4971,6 +5077,7 @@ pub fn update_email_template(req: UpdateEmailTemplateRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateEmailTemplate", method: "Pinpoint/UpdateEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([("create-new-version", distilled.told(req.create_new_version)), ("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5022,6 +5129,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateEndpoint", method: "Pinpoint/UpdateEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/endpoints/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("EndpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_endpoint_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5073,6 +5181,7 @@ pub fn update_endpoints_batch(req: UpdateEndpointsBatchRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateEndpointsBatch", method: "Pinpoint/UpdateEndpointsBatch", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_endpoints_batch_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5121,6 +5230,7 @@ pub fn update_gcm_channel(req: UpdateGcmChannelRequest) -> GCMChannelResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateGcmChannel", method: "Pinpoint/UpdateGcmChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/gcm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gcm_channel_match(f) }, { res, mode => distilled.json_body<GCMChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5175,6 +5285,7 @@ pub fn update_in_app_template(req: UpdateInAppTemplateRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateInAppTemplate", method: "Pinpoint/UpdateInAppTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/inapp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("create-new-version", distilled.told(req.create_new_version)), ("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_in_app_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5225,6 +5336,7 @@ pub fn update_journey(req: UpdateJourneyRequest) -> JourneyResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateJourney", method: "Pinpoint/UpdateJourney", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_journey_match(f) }, { res, mode => distilled.json_body<JourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5275,6 +5387,7 @@ pub fn update_journey_state(req: UpdateJourneyStateRequest) -> JourneyResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateJourneyState", method: "Pinpoint/UpdateJourneyState", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/journeys/{JourneyId}/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("JourneyId", distilled.to_value(req.journey_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_journey_state_match(f) }, { res, mode => distilled.json_body<JourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5329,6 +5442,7 @@ pub fn update_push_template(req: UpdatePushTemplateRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdatePushTemplate", method: "Pinpoint/UpdatePushTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([("create-new-version", distilled.told(req.create_new_version)), ("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_push_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5375,6 +5489,7 @@ pub fn update_recommender_configuration(req: UpdateRecommenderConfigurationReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateRecommenderConfiguration", method: "Pinpoint/UpdateRecommenderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/recommenders/{RecommenderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecommenderId", distilled.to_value(req.recommender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recommender_configuration_match(f) }, { res, mode => distilled.json_body<RecommenderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5424,6 +5539,7 @@ pub fn update_segment(req: UpdateSegmentRequest) -> SegmentResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateSegment", method: "Pinpoint/UpdateSegment", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/segments/{SegmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("SegmentId", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_segment_match(f) }, { res, mode => distilled.json_body<SegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5472,6 +5588,7 @@ pub fn update_sms_channel(req: UpdateSmsChannelRequest) -> SMSChannelResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateSmsChannel", method: "Pinpoint/UpdateSmsChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sms_channel_match(f) }, { res, mode => distilled.json_body<SMSChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5525,6 +5642,7 @@ pub fn update_sms_template(req: UpdateSmsTemplateRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateSmsTemplate", method: "Pinpoint/UpdateSmsTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("create-new-version", distilled.told(req.create_new_version)), ("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sms_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5574,6 +5692,7 @@ pub fn update_template_active_version(req: UpdateTemplateActiveVersionRequest) -
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateTemplateActiveVersion", method: "Pinpoint/UpdateTemplateActiveVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/{TemplateType}/active-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name)), ("TemplateType", distilled.to_value(req.template_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_active_version_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5622,6 +5741,7 @@ pub fn update_voice_channel(req: UpdateVoiceChannelRequest) -> VoiceChannelRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateVoiceChannel", method: "Pinpoint/UpdateVoiceChannel", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/channels/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_voice_channel_match(f) }, { res, mode => distilled.json_body<VoiceChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5676,6 +5796,7 @@ pub fn update_voice_template(req: UpdateVoiceTemplateRequest) -> MessageBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.UpdateVoiceTemplate", method: "Pinpoint/UpdateVoiceTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/templates/{TemplateName}/voice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("create-new-version", distilled.told(req.create_new_version)), ("TemplateName", distilled.to_value(req.template_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_voice_template_match(f) }, { res, mode => distilled.json_body<MessageBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5723,6 +5844,7 @@ pub fn verify_otp_message(req: VerifyOTPMessageRequest) -> VerificationResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pinpoint.VerifyOTPMessage", method: "Pinpoint/VerifyOTPMessage", system: "aws-api", attributes: [("url.template", .Str("/v1/apps/{ApplicationId}/verify-otp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_otp_message_match(f) }, { res, mode => distilled.json_body<VerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

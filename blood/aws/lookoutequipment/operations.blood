@@ -42,6 +42,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.CreateDataset", method: "LookoutEquipment/CreateDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_inference_scheduler(req: CreateInferenceSchedulerRequest) -> Creat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.CreateInferenceScheduler", method: "LookoutEquipment/CreateInferenceScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inference_scheduler_match(f) }, { res, mode => distilled.json_body<CreateInferenceSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_label(req: CreateLabelRequest) -> CreateLabelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.CreateLabel", method: "LookoutEquipment/CreateLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_label_match(f) }, { res, mode => distilled.json_body<CreateLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn create_label_group(req: CreateLabelGroupRequest) -> CreateLabelGroupRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.CreateLabelGroup", method: "LookoutEquipment/CreateLabelGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_label_group_match(f) }, { res, mode => distilled.json_body<CreateLabelGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +259,7 @@ pub fn create_model(req: CreateModelRequest) -> CreateModelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.CreateModel", method: "LookoutEquipment/CreateModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_match(f) }, { res, mode => distilled.json_body<CreateModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +307,7 @@ pub fn create_retraining_scheduler(req: CreateRetrainingSchedulerRequest) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.CreateRetrainingScheduler", method: "LookoutEquipment/CreateRetrainingScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_retraining_scheduler_match(f) }, { res, mode => distilled.json_body<CreateRetrainingSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +353,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteDataset", method: "LookoutEquipment/DeleteDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +396,7 @@ pub fn delete_inference_scheduler(req: DeleteInferenceSchedulerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteInferenceScheduler", method: "LookoutEquipment/DeleteInferenceScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inference_scheduler_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +439,7 @@ pub fn delete_label(req: DeleteLabelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteLabel", method: "LookoutEquipment/DeleteLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +481,7 @@ pub fn delete_label_group(req: DeleteLabelGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteLabelGroup", method: "LookoutEquipment/DeleteLabelGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_label_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +525,7 @@ pub fn delete_model(req: DeleteModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteModel", method: "LookoutEquipment/DeleteModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +567,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteResourcePolicy", method: "LookoutEquipment/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +610,7 @@ pub fn delete_retraining_scheduler(req: DeleteRetrainingSchedulerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DeleteRetrainingScheduler", method: "LookoutEquipment/DeleteRetrainingScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_retraining_scheduler_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +652,7 @@ pub fn describe_data_ingestion_job(req: DescribeDataIngestionJobRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeDataIngestionJob", method: "LookoutEquipment/DescribeDataIngestionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_ingestion_job_match(f) }, { res, mode => distilled.json_body<DescribeDataIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +693,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeDataset", method: "LookoutEquipment/DescribeDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -719,6 +734,7 @@ pub fn describe_inference_scheduler(req: DescribeInferenceSchedulerRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeInferenceScheduler", method: "LookoutEquipment/DescribeInferenceScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_inference_scheduler_match(f) }, { res, mode => distilled.json_body<DescribeInferenceSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +775,7 @@ pub fn describe_label(req: DescribeLabelRequest) -> DescribeLabelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeLabel", method: "LookoutEquipment/DescribeLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_label_match(f) }, { res, mode => distilled.json_body<DescribeLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +815,7 @@ pub fn describe_label_group(req: DescribeLabelGroupRequest) -> DescribeLabelGrou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeLabelGroup", method: "LookoutEquipment/DescribeLabelGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_label_group_match(f) }, { res, mode => distilled.json_body<DescribeLabelGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +857,7 @@ pub fn describe_model(req: DescribeModelRequest) -> DescribeModelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeModel", method: "LookoutEquipment/DescribeModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_model_match(f) }, { res, mode => distilled.json_body<DescribeModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +898,7 @@ pub fn describe_model_version(req: DescribeModelVersionRequest) -> DescribeModel
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeModelVersion", method: "LookoutEquipment/DescribeModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_model_version_match(f) }, { res, mode => distilled.json_body<DescribeModelVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +938,7 @@ pub fn describe_resource_policy(req: DescribeResourcePolicyRequest) -> DescribeR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeResourcePolicy", method: "LookoutEquipment/DescribeResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_policy_match(f) }, { res, mode => distilled.json_body<DescribeResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +979,7 @@ pub fn describe_retraining_scheduler(req: DescribeRetrainingSchedulerRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.DescribeRetrainingScheduler", method: "LookoutEquipment/DescribeRetrainingScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_retraining_scheduler_match(f) }, { res, mode => distilled.json_body<DescribeRetrainingSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1025,7 @@ pub fn import_dataset(req: ImportDatasetRequest) -> ImportDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ImportDataset", method: "LookoutEquipment/ImportDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_dataset_match(f) }, { res, mode => distilled.json_body<ImportDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1077,7 @@ pub fn import_model_version(req: ImportModelVersionRequest) -> ImportModelVersio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ImportModelVersion", method: "LookoutEquipment/ImportModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_model_version_match(f) }, { res, mode => distilled.json_body<ImportModelVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1122,7 @@ pub fn list_data_ingestion_jobs(req: ListDataIngestionJobsRequest) -> ListDataIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListDataIngestionJobs", method: "LookoutEquipment/ListDataIngestionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_ingestion_jobs_match(f) }, { res, mode => distilled.json_body<ListDataIngestionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1178,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListDatasets", method: "LookoutEquipment/ListDatasets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1237,7 @@ pub fn list_inference_events(req: ListInferenceEventsRequest) -> ListInferenceEv
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListInferenceEvents", method: "LookoutEquipment/ListInferenceEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inference_events_match(f) }, { res, mode => distilled.json_body<ListInferenceEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1299,7 @@ pub fn list_inference_executions(req: ListInferenceExecutionsRequest) -> ListInf
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListInferenceExecutions", method: "LookoutEquipment/ListInferenceExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inference_executions_match(f) }, { res, mode => distilled.json_body<ListInferenceExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1358,7 @@ pub fn list_inference_schedulers(req: ListInferenceSchedulersRequest) -> ListInf
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListInferenceSchedulers", method: "LookoutEquipment/ListInferenceSchedulers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inference_schedulers_match(f) }, { res, mode => distilled.json_body<ListInferenceSchedulersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1385,6 +1414,7 @@ pub fn list_label_groups(req: ListLabelGroupsRequest) -> ListLabelGroupsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListLabelGroups", method: "LookoutEquipment/ListLabelGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_label_groups_match(f) }, { res, mode => distilled.json_body<ListLabelGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1474,7 @@ pub fn list_labels(req: ListLabelsRequest) -> ListLabelsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListLabels", method: "LookoutEquipment/ListLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_match(f) }, { res, mode => distilled.json_body<ListLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1533,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListModels", method: "LookoutEquipment/ListModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_models_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1566,6 +1598,7 @@ pub fn list_model_versions(req: ListModelVersionsRequest) -> ListModelVersionsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListModelVersions", method: "LookoutEquipment/ListModelVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_model_versions_match(f) }, { res, mode => distilled.json_body<ListModelVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1657,7 @@ pub fn list_retraining_schedulers(req: ListRetrainingSchedulersRequest) -> ListR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListRetrainingSchedulers", method: "LookoutEquipment/ListRetrainingSchedulers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_retraining_schedulers_match(f) }, { res, mode => distilled.json_body<ListRetrainingSchedulersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1717,7 @@ pub fn list_sensor_statistics(req: ListSensorStatisticsRequest) -> ListSensorSta
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListSensorStatistics", method: "LookoutEquipment/ListSensorStatistics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sensor_statistics_match(f) }, { res, mode => distilled.json_body<ListSensorStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1773,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.ListTagsForResource", method: "LookoutEquipment/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1782,6 +1818,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.PutResourcePolicy", method: "LookoutEquipment/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1828,6 +1865,7 @@ pub fn start_data_ingestion_job(req: StartDataIngestionJobRequest) -> StartDataI
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.StartDataIngestionJob", method: "LookoutEquipment/StartDataIngestionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_ingestion_job_match(f) }, { res, mode => distilled.json_body<StartDataIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1870,6 +1908,7 @@ pub fn start_inference_scheduler(req: StartInferenceSchedulerRequest) -> StartIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.StartInferenceScheduler", method: "LookoutEquipment/StartInferenceScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_inference_scheduler_match(f) }, { res, mode => distilled.json_body<StartInferenceSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1911,6 +1950,7 @@ pub fn start_retraining_scheduler(req: StartRetrainingSchedulerRequest) -> Start
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.StartRetrainingScheduler", method: "LookoutEquipment/StartRetrainingScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_retraining_scheduler_match(f) }, { res, mode => distilled.json_body<StartRetrainingSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +1992,7 @@ pub fn stop_inference_scheduler(req: StopInferenceSchedulerRequest) -> StopInfer
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.StopInferenceScheduler", method: "LookoutEquipment/StopInferenceScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_inference_scheduler_match(f) }, { res, mode => distilled.json_body<StopInferenceSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1993,6 +2034,7 @@ pub fn stop_retraining_scheduler(req: StopRetrainingSchedulerRequest) -> StopRet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.StopRetrainingScheduler", method: "LookoutEquipment/StopRetrainingScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_retraining_scheduler_match(f) }, { res, mode => distilled.json_body<StopRetrainingSchedulerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2039,6 +2081,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.TagResource", method: "LookoutEquipment/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2080,6 +2123,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.UntagResource", method: "LookoutEquipment/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2121,6 +2165,7 @@ pub fn update_active_model_version(req: UpdateActiveModelVersionRequest) -> Upda
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.UpdateActiveModelVersion", method: "LookoutEquipment/UpdateActiveModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_active_model_version_match(f) }, { res, mode => distilled.json_body<UpdateActiveModelVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2167,6 +2212,7 @@ pub fn update_inference_scheduler(req: UpdateInferenceSchedulerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.UpdateInferenceScheduler", method: "LookoutEquipment/UpdateInferenceScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inference_scheduler_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2209,6 +2255,7 @@ pub fn update_label_group(req: UpdateLabelGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.UpdateLabelGroup", method: "LookoutEquipment/UpdateLabelGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_label_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2253,6 +2300,7 @@ pub fn update_model(req: UpdateModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.UpdateModel", method: "LookoutEquipment/UpdateModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2346,7 @@ pub fn update_retraining_scheduler(req: UpdateRetrainingSchedulerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LookoutEquipment.UpdateRetrainingScheduler", method: "LookoutEquipment/UpdateRetrainingScheduler", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_retraining_scheduler_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

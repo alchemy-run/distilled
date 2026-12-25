@@ -20,6 +20,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetConfiguration", method: "ConfigurationService/GetConfiguration", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/configurations/{configurationId}")), ("yandex_cloud.configuration_id", .Str(req.configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configurationId", distilled.to_value(req.configuration_id)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn list_configuration_network_interface(req: ListConfigurationNetworkInterfa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConfigurationNetworkInterface", method: "ConfigurationService/ListConfigurationNetworkInterface", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/configurationNetworkInterfaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConfigurationNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -113,6 +115,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> ListConfigurations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConfigurations", method: "ConfigurationService/ListConfigurations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

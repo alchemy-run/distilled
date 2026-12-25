@@ -37,6 +37,7 @@ pub fn azure_traffic_collectors_create_or_update(req: AzureTrafficCollectorsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Networkfunction.AzureTrafficCollectorsCreateOrUpdate", method: "Networkfunction/AzureTrafficCollectorsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => azure_traffic_collectors_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn collector_policies_create_or_update(req: CollectorPoliciesCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Networkfunction.CollectorPoliciesCreateOrUpdate", method: "Networkfunction/CollectorPoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}/collectorPolicies/{collectorPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone())), ("azure.collector_policy_name", .Str(req.collector_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name)), ("collectorPolicyName", distilled.to_value(req.collector_policy_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => collector_policies_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -102,6 +104,7 @@ pub fn delete_azure_traffic_collector(req: DeleteAzureTrafficCollectorRequest) -
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Networkfunction.DeleteAzureTrafficCollector", method: "Networkfunction/DeleteAzureTrafficCollector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_azure_traffic_collector_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -131,6 +134,7 @@ pub fn delete_collector_policy(req: DeleteCollectorPolicyRequest) -> DeleteColle
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Networkfunction.DeleteCollectorPolicy", method: "Networkfunction/DeleteCollectorPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}/collectorPolicies/{collectorPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone())), ("azure.collector_policy_name", .Str(req.collector_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name)), ("collectorPolicyName", distilled.to_value(req.collector_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_collector_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn get_azure_traffic_collector(req: GetAzureTrafficCollectorRequest) -> GetA
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Networkfunction.GetAzureTrafficCollector", method: "Networkfunction/GetAzureTrafficCollector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureTrafficCollectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn get_collector_policy(req: GetCollectorPolicyRequest) -> GetCollectorPolic
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Networkfunction.GetCollectorPolicy", method: "Networkfunction/GetCollectorPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}/collectorPolicies/{collectorPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone())), ("azure.collector_policy_name", .Str(req.collector_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name)), ("collectorPolicyName", distilled.to_value(req.collector_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCollectorPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn list_azure_traffic_collectors_by_resource_group(req: ListAzureTrafficColl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Networkfunction.ListAzureTrafficCollectorsByResourceGroup", method: "Networkfunction/ListAzureTrafficCollectorsByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureTrafficCollectorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn list_azure_traffic_collectors_by_subscription(req: ListAzureTrafficCollec
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Networkfunction.ListAzureTrafficCollectorsBySubscription", method: "Networkfunction/ListAzureTrafficCollectorsBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.NetworkFunction/azureTrafficCollectors")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureTrafficCollectorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +309,7 @@ pub fn list_collector_policies(req: ListCollectorPoliciesRequest) -> CollectorPo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Networkfunction.ListCollectorPolicies", method: "Networkfunction/ListCollectorPolicies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}/collectorPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CollectorPolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -351,6 +360,7 @@ pub fn list_network_function_operations(req: ListNetworkFunctionOperationsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Networkfunction.ListNetworkFunctionOperations", method: "Networkfunction/ListNetworkFunctionOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.NetworkFunction/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +421,7 @@ pub fn update_azure_traffic_collector_tags(req: UpdateAzureTrafficCollectorTagsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Networkfunction.UpdateAzureTrafficCollectorTags", method: "Networkfunction/UpdateAzureTrafficCollectorTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAzureTrafficCollectorTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -439,6 +450,7 @@ pub fn update_collector_policy_tags(req: UpdateCollectorPolicyTagsRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Networkfunction.UpdateCollectorPolicyTags", method: "Networkfunction/UpdateCollectorPolicyTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetworkFunction/azureTrafficCollectors/{azureTrafficCollectorName}/collectorPolicies/{collectorPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.NetworkFunction")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_traffic_collector_name", .Str(req.azure_traffic_collector_name.clone())), ("azure.collector_policy_name", .Str(req.collector_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureTrafficCollectorName", distilled.to_value(req.azure_traffic_collector_name)), ("collectorPolicyName", distilled.to_value(req.collector_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCollectorPolicyTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

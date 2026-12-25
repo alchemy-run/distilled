@@ -37,6 +37,7 @@ pub fn batch_add_projects_testers(req: BatchAddProjectsTestersRequest) -> Google
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.BatchAddProjectsTesters", method: "firebaseappdistribution/BatchAddProjectsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+project}/testers:batchAdd")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_add_projects_testers_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1BatchAddTestersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn batch_delete_projects_apps_releases(req: BatchDeleteProjectsAppsReleasesR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.BatchDeleteProjectsAppsReleases", method: "firebaseappdistribution/BatchDeleteProjectsAppsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+parent}/releases:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_projects_apps_releases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn batch_join_projects_groups(req: BatchJoinProjectsGroupsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.BatchJoinProjectsGroups", method: "firebaseappdistribution/BatchJoinProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+group}:batchJoin")), ("gcp.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_join_projects_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn batch_leave_projects_groups(req: BatchLeaveProjectsGroupsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.BatchLeaveProjectsGroups", method: "firebaseappdistribution/BatchLeaveProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+group}:batchLeave")), ("gcp.group", .Str(req.group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("group", distilled.to_value(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_leave_projects_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn batch_remove_projects_testers(req: BatchRemoveProjectsTestersRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.BatchRemoveProjectsTesters", method: "firebaseappdistribution/BatchRemoveProjectsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+project}/testers:batchRemove")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_remove_projects_testers_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1BatchRemoveTestersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +256,7 @@ pub fn cancel_projects_apps_releases_operations(req: CancelProjectsAppsReleasesO
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.CancelProjectsAppsReleasesOperations", method: "firebaseappdistribution/CancelProjectsAppsReleasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_apps_releases_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn create_projects_groups(req: CreateProjectsGroupsRequest) -> GoogleFirebas
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.CreateProjectsGroups", method: "firebaseappdistribution/CreateProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+parent}/groups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupId", distilled.told(req.group_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_groups_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +340,7 @@ pub fn delete_projects_apps_releases_feedback_reports(req: DeleteProjectsAppsRel
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.DeleteProjectsAppsReleasesFeedbackReports", method: "firebaseappdistribution/DeleteProjectsAppsReleasesFeedbackReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_apps_releases_feedback_reports_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn delete_projects_apps_releases_operations(req: DeleteProjectsAppsReleasesO
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.DeleteProjectsAppsReleasesOperations", method: "firebaseappdistribution/DeleteProjectsAppsReleasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_apps_releases_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +412,7 @@ pub fn delete_projects_groups(req: DeleteProjectsGroupsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.DeleteProjectsGroups", method: "firebaseappdistribution/DeleteProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +458,7 @@ pub fn distribute_projects_apps_releases(req: DistributeProjectsAppsReleasesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.DistributeProjectsAppsReleases", method: "firebaseappdistribution/DistributeProjectsAppsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}:distribute")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => distribute_projects_apps_releases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +491,7 @@ pub fn get_aab_info_projects_apps(req: GetAabInfoProjectsAppsRequest) -> GoogleF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.GetAabInfoProjectsApps", method: "firebaseappdistribution/GetAabInfoProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aab_info_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1AabInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +522,7 @@ pub fn get_projects_apps_releases(req: GetProjectsAppsReleasesRequest) -> Google
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.GetProjectsAppsReleases", method: "firebaseappdistribution/GetProjectsAppsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_releases_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +553,7 @@ pub fn get_projects_apps_releases_feedback_reports(req: GetProjectsAppsReleasesF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.GetProjectsAppsReleasesFeedbackReports", method: "firebaseappdistribution/GetProjectsAppsReleasesFeedbackReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_releases_feedback_reports_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1FeedbackReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +585,7 @@ pub fn get_projects_apps_releases_operations(req: GetProjectsAppsReleasesOperati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.GetProjectsAppsReleasesOperations", method: "firebaseappdistribution/GetProjectsAppsReleasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_releases_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +616,7 @@ pub fn get_projects_groups(req: GetProjectsGroupsRequest) -> GoogleFirebaseAppdi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.GetProjectsGroups", method: "firebaseappdistribution/GetProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_groups_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +660,7 @@ pub fn list_projects_apps_releases(req: ListProjectsAppsReleasesRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.ListProjectsAppsReleases", method: "firebaseappdistribution/ListProjectsAppsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_releases_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +714,7 @@ pub fn list_projects_apps_releases_feedback_reports(req: ListProjectsAppsRelease
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.ListProjectsAppsReleasesFeedbackReports", method: "firebaseappdistribution/ListProjectsAppsReleasesFeedbackReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+parent}/feedbackReports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_releases_feedback_reports_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1ListFeedbackReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +775,7 @@ pub fn list_projects_apps_releases_operations(req: ListProjectsAppsReleasesOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.ListProjectsAppsReleasesOperations", method: "firebaseappdistribution/ListProjectsAppsReleasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_releases_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +829,7 @@ pub fn list_projects_groups(req: ListProjectsGroupsRequest) -> GoogleFirebaseApp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.ListProjectsGroups", method: "firebaseappdistribution/ListProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+parent}/groups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_groups_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +886,7 @@ pub fn list_projects_testers(req: ListProjectsTestersRequest) -> GoogleFirebaseA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.ListProjectsTesters", method: "firebaseappdistribution/ListProjectsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+parent}/testers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_testers_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1ListTestersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +959,7 @@ pub fn patch_projects_apps_releases(req: PatchProjectsAppsReleasesRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.PatchProjectsAppsReleases", method: "firebaseappdistribution/PatchProjectsAppsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_releases_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1006,7 @@ pub fn patch_projects_groups(req: PatchProjectsGroupsRequest) -> GoogleFirebaseA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.PatchProjectsGroups", method: "firebaseappdistribution/PatchProjectsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_groups_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1053,7 @@ pub fn patch_projects_testers(req: PatchProjectsTestersRequest) -> GoogleFirebas
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.PatchProjectsTesters", method: "firebaseappdistribution/PatchProjectsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_testers_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppdistroV1Tester>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1102,7 @@ pub fn upload_media(req: UploadMediaRequest) -> GoogleLongrunningOperation
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://firebaseappdistribution.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.UploadMedia", method: "firebaseappdistribution/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+app}/releases:upload")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["downloadExternalReadToken", "readToken"], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1150,7 @@ pub fn wait_projects_apps_releases_operations(req: WaitProjectsAppsReleasesOpera
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappdistribution.WaitProjectsAppsReleasesOperations", method: "firebaseappdistribution/WaitProjectsAppsReleasesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappdistribution")), ("url.template", .Str("v1/{+name}:wait")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_projects_apps_releases_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

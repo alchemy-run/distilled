@@ -23,6 +23,7 @@ pub fn delete_api_v4_groups_id_dash_work_items_work_item_iid(req: DeleteApiV4Gro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/DeleteApiV4GroupsIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_api_v4_groups_id_dash_work_items_work_item_iid_children_child_id(r
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/DeleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn delete_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discuss
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/DeleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn delete_api_v4_groups_id_dash_work_items_work_item_iid_notes_note_id(req: 
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/DeleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn delete_api_v4_namespaces_id_dash_work_items_work_item_iid(req: DeleteApiV
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4NamespacesIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/DeleteApiV4NamespacesIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn delete_api_v4_namespaces_id_dash_work_items_work_item_iid_children_child_
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn delete_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_dis
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -194,6 +201,7 @@ pub fn delete_api_v4_namespaces_id_dash_work_items_work_item_iid_notes_note_id(r
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/DeleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -216,6 +224,7 @@ pub fn delete_api_v4_projects_id_dash_work_items_work_item_iid(req: DeleteApiV4P
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4ProjectsIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/DeleteApiV4ProjectsIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn delete_api_v4_projects_id_dash_work_items_work_item_iid_children_child_id
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -267,6 +277,7 @@ pub fn delete_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discu
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -290,6 +301,7 @@ pub fn delete_api_v4_projects_id_dash_work_items_work_item_iid_notes_note_id(req
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/DeleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -639,6 +651,7 @@ pub fn get_api_v4_groups_id_dash_work_items(req: GetApiV4GroupsIdDashWorkItemsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItems", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItems", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/work_items")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("ids", distilled.told(req.ids)), ("iids", distilled.told(req.iids)), ("state", distilled.told(req.state)), ("work_item_type_ids", distilled.told(req.work_item_type_ids)), ("work_item_type_names", distilled.told(req.work_item_type_names)), ("author_username", distilled.told(req.author_username)), ("assignee_usernames", distilled.told(req.assignee_usernames)), ("assignee_wildcard_id", distilled.told(req.assignee_wildcard_id)), ("label_name", distilled.told(req.label_name)), ("milestone_title", distilled.told(req.milestone_title)), ("milestone_wildcard_id", distilled.told(req.milestone_wildcard_id)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("closed_before", distilled.told(req.closed_before)), ("closed_after", distilled.told(req.closed_after)), ("due_before", distilled.told(req.due_before)), ("due_after", distilled.told(req.due_after)), ("relative_date_filters", distilled.told(req.relative_date_filters)), ("relative_date_filters[created_after]", distilled.told(req.relative_date_filters_created_after_)), ("relative_date_filters[created_after][amount]", distilled.to_value(req.relative_date_filters_created_after_amount_)), ("relative_date_filters[created_after][unit]", distilled.to_value(req.relative_date_filters_created_after_unit_)), ("relative_date_filters[created_before]", distilled.told(req.relative_date_filters_created_before_)), ("relative_date_filters[created_before][amount]", distilled.to_value(req.relative_date_filters_created_before_amount_)), ("relative_date_filters[created_before][unit]", distilled.to_value(req.relative_date_filters_created_before_unit_)), ("relative_date_filters[updated_after]", distilled.told(req.relative_date_filters_updated_after_)), ("relative_date_filters[updated_after][amount]", distilled.to_value(req.relative_date_filters_updated_after_amount_)), ("relative_date_filters[updated_after][unit]", distilled.to_value(req.relative_date_filters_updated_after_unit_)), ("relative_date_filters[updated_before]", distilled.told(req.relative_date_filters_updated_before_)), ("relative_date_filters[updated_before][amount]", distilled.to_value(req.relative_date_filters_updated_before_amount_)), ("relative_date_filters[updated_before][unit]", distilled.to_value(req.relative_date_filters_updated_before_unit_)), ("relative_date_filters[closed_after]", distilled.told(req.relative_date_filters_closed_after_)), ("relative_date_filters[closed_after][amount]", distilled.to_value(req.relative_date_filters_closed_after_amount_)), ("relative_date_filters[closed_after][unit]", distilled.to_value(req.relative_date_filters_closed_after_unit_)), ("relative_date_filters[closed_before]", distilled.told(req.relative_date_filters_closed_before_)), ("relative_date_filters[closed_before][amount]", distilled.to_value(req.relative_date_filters_closed_before_amount_)), ("relative_date_filters[closed_before][unit]", distilled.to_value(req.relative_date_filters_closed_before_unit_)), ("relative_date_filters[due_after]", distilled.told(req.relative_date_filters_due_after_)), ("relative_date_filters[due_after][amount]", distilled.to_value(req.relative_date_filters_due_after_amount_)), ("relative_date_filters[due_after][unit]", distilled.to_value(req.relative_date_filters_due_after_unit_)), ("relative_date_filters[due_before]", distilled.told(req.relative_date_filters_due_before_)), ("relative_date_filters[due_before][amount]", distilled.to_value(req.relative_date_filters_due_before_amount_)), ("relative_date_filters[due_before][unit]", distilled.to_value(req.relative_date_filters_due_before_unit_)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("timeframe", distilled.told(req.timeframe)), ("timeframe[start]", distilled.told(req.timeframe_start_)), ("timeframe[end]", distilled.told(req.timeframe_end_)), ("confidential", distilled.told(req.confidential)), ("subscribed", distilled.told(req.subscribed)), ("parent_ids", distilled.told(req.parent_ids)), ("parent_wildcard_id", distilled.told(req.parent_wildcard_id)), ("include_descendant_work_items", distilled.told(req.include_descendant_work_items)), ("release_tag", distilled.told(req.release_tag)), ("release_tag_wildcard_id", distilled.told(req.release_tag_wildcard_id)), ("crm_contact_id", distilled.told(req.crm_contact_id)), ("crm_organization_id", distilled.told(req.crm_organization_id)), ("not", distilled.told(req.not)), ("not[assignee_usernames]", distilled.told(req.not_assignee_usernames_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[label_name]", distilled.told(req.not_label_name_)), ("not[milestone_title]", distilled.told(req.not_milestone_title_)), ("not[milestone_wildcard_id]", distilled.told(req.not_milestone_wildcard_id_)), ("not[my_reaction_emoji]", distilled.told(req.not_my_reaction_emoji_)), ("not[parent_ids]", distilled.told(req.not_parent_ids_)), ("not[release_tag]", distilled.told(req.not_release_tag_)), ("not[work_item_type_ids]", distilled.told(req.not_work_item_type_ids_)), ("not[work_item_type_names]", distilled.told(req.not_work_item_type_names_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_wildcard_id]", distilled.told(req.not_iteration_wildcard_id_)), ("not[health_status_filter]", distilled.told(req.not_health_status_filter_)), ("not[weight]", distilled.told(req.not_weight_)), ("or", distilled.told(req.or)), ("or[assignee_usernames]", distilled.told(req.or_assignee_usernames_)), ("or[author_usernames]", distilled.told(req.or_author_usernames_)), ("or[label_names]", distilled.told(req.or_label_names_)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_wildcard_id", distilled.told(req.iteration_wildcard_id)), ("iteration_cadence_id", distilled.told(req.iteration_cadence_id)), ("health_status_filter", distilled.told(req.health_status_filter)), ("weight", distilled.told(req.weight)), ("weight_wildcard_id", distilled.told(req.weight_wildcard_id)), ("custom_field", distilled.told(req.custom_field)), ("custom_field[custom_field_id]", distilled.told(req.custom_field_custom_field_id_)), ("custom_field[custom_field_name]", distilled.told(req.custom_field_custom_field_name_)), ("custom_field[selected_option_ids]", distilled.told(req.custom_field_selected_option_ids_)), ("custom_field[selected_option_values]", distilled.told(req.custom_field_selected_option_values_)), ("status", distilled.told(req.status)), ("status[id]", distilled.told(req.status_id_)), ("status[name]", distilled.told(req.status_name_)), ("verification_status_widget", distilled.told(req.verification_status_widget)), ("verification_status_widget[verification_status]", distilled.told(req.verification_status_widget_verification_status_)), ("progress_widget", distilled.told(req.progress_widget)), ("progress_widget[greater_than_or_equal_to]", distilled.told(req.progress_widget_greater_than_or_equal_to_)), ("progress_widget[less_than_or_equal_to]", distilled.told(req.progress_widget_less_than_or_equal_to_)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("include_ancestors", distilled.told(req.include_ancestors)), ("include_descendants", distilled.told(req.include_descendants)), ("include_archived", distilled.told(req.include_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -665,6 +678,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid(req: GetApiV4GroupsIdD
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -692,6 +706,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_award_emoji(req: GetAp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAwardEmoji>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -729,6 +744,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_children(req: GetApiV4
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/children")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidChildren", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidChildren", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("state", distilled.told(req.state)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -756,6 +772,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_closing_merge_requests
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesClosingMergeRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -786,6 +803,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_current_user_todos(req
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("state", distilled.told(req.state)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesTodo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -819,6 +837,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_discussions(req: GetAp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesDiscussion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -841,6 +860,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discussion
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -870,6 +890,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discussion
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesNote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -895,6 +916,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discussion
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -925,6 +947,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_email_participants(req
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsEmailParticipant>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -952,6 +975,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_feature_flags(req: Get
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesFeatureFlag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -991,6 +1015,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_linked_items(req: GetA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("state", distilled.told(req.state)), ("link_type", distilled.told(req.link_type)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsLinkedWorkItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1018,6 +1043,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_linked_resources(req: 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsLinkedResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1054,6 +1080,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_notes(req: GetApiV4Gro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidNotes", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesNote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1077,6 +1104,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_notes_note_id(req: Get
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1104,6 +1132,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_related_branches(req: 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesRelatedBranch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1131,6 +1160,7 @@ pub fn get_api_v4_groups_id_dash_work_items_work_item_iid_related_merge_requests
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests", method: "GitLabWorkItems/GetApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeRequestBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1480,6 +1510,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items(req: GetApiV4NamespacesIdDashWor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItems", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItems", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("ids", distilled.told(req.ids)), ("iids", distilled.told(req.iids)), ("state", distilled.told(req.state)), ("work_item_type_ids", distilled.told(req.work_item_type_ids)), ("work_item_type_names", distilled.told(req.work_item_type_names)), ("author_username", distilled.told(req.author_username)), ("assignee_usernames", distilled.told(req.assignee_usernames)), ("assignee_wildcard_id", distilled.told(req.assignee_wildcard_id)), ("label_name", distilled.told(req.label_name)), ("milestone_title", distilled.told(req.milestone_title)), ("milestone_wildcard_id", distilled.told(req.milestone_wildcard_id)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("closed_before", distilled.told(req.closed_before)), ("closed_after", distilled.told(req.closed_after)), ("due_before", distilled.told(req.due_before)), ("due_after", distilled.told(req.due_after)), ("relative_date_filters", distilled.told(req.relative_date_filters)), ("relative_date_filters[created_after]", distilled.told(req.relative_date_filters_created_after_)), ("relative_date_filters[created_after][amount]", distilled.to_value(req.relative_date_filters_created_after_amount_)), ("relative_date_filters[created_after][unit]", distilled.to_value(req.relative_date_filters_created_after_unit_)), ("relative_date_filters[created_before]", distilled.told(req.relative_date_filters_created_before_)), ("relative_date_filters[created_before][amount]", distilled.to_value(req.relative_date_filters_created_before_amount_)), ("relative_date_filters[created_before][unit]", distilled.to_value(req.relative_date_filters_created_before_unit_)), ("relative_date_filters[updated_after]", distilled.told(req.relative_date_filters_updated_after_)), ("relative_date_filters[updated_after][amount]", distilled.to_value(req.relative_date_filters_updated_after_amount_)), ("relative_date_filters[updated_after][unit]", distilled.to_value(req.relative_date_filters_updated_after_unit_)), ("relative_date_filters[updated_before]", distilled.told(req.relative_date_filters_updated_before_)), ("relative_date_filters[updated_before][amount]", distilled.to_value(req.relative_date_filters_updated_before_amount_)), ("relative_date_filters[updated_before][unit]", distilled.to_value(req.relative_date_filters_updated_before_unit_)), ("relative_date_filters[closed_after]", distilled.told(req.relative_date_filters_closed_after_)), ("relative_date_filters[closed_after][amount]", distilled.to_value(req.relative_date_filters_closed_after_amount_)), ("relative_date_filters[closed_after][unit]", distilled.to_value(req.relative_date_filters_closed_after_unit_)), ("relative_date_filters[closed_before]", distilled.told(req.relative_date_filters_closed_before_)), ("relative_date_filters[closed_before][amount]", distilled.to_value(req.relative_date_filters_closed_before_amount_)), ("relative_date_filters[closed_before][unit]", distilled.to_value(req.relative_date_filters_closed_before_unit_)), ("relative_date_filters[due_after]", distilled.told(req.relative_date_filters_due_after_)), ("relative_date_filters[due_after][amount]", distilled.to_value(req.relative_date_filters_due_after_amount_)), ("relative_date_filters[due_after][unit]", distilled.to_value(req.relative_date_filters_due_after_unit_)), ("relative_date_filters[due_before]", distilled.told(req.relative_date_filters_due_before_)), ("relative_date_filters[due_before][amount]", distilled.to_value(req.relative_date_filters_due_before_amount_)), ("relative_date_filters[due_before][unit]", distilled.to_value(req.relative_date_filters_due_before_unit_)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("timeframe", distilled.told(req.timeframe)), ("timeframe[start]", distilled.told(req.timeframe_start_)), ("timeframe[end]", distilled.told(req.timeframe_end_)), ("confidential", distilled.told(req.confidential)), ("subscribed", distilled.told(req.subscribed)), ("parent_ids", distilled.told(req.parent_ids)), ("parent_wildcard_id", distilled.told(req.parent_wildcard_id)), ("include_descendant_work_items", distilled.told(req.include_descendant_work_items)), ("release_tag", distilled.told(req.release_tag)), ("release_tag_wildcard_id", distilled.told(req.release_tag_wildcard_id)), ("crm_contact_id", distilled.told(req.crm_contact_id)), ("crm_organization_id", distilled.told(req.crm_organization_id)), ("not", distilled.told(req.not)), ("not[assignee_usernames]", distilled.told(req.not_assignee_usernames_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[label_name]", distilled.told(req.not_label_name_)), ("not[milestone_title]", distilled.told(req.not_milestone_title_)), ("not[milestone_wildcard_id]", distilled.told(req.not_milestone_wildcard_id_)), ("not[my_reaction_emoji]", distilled.told(req.not_my_reaction_emoji_)), ("not[parent_ids]", distilled.told(req.not_parent_ids_)), ("not[release_tag]", distilled.told(req.not_release_tag_)), ("not[work_item_type_ids]", distilled.told(req.not_work_item_type_ids_)), ("not[work_item_type_names]", distilled.told(req.not_work_item_type_names_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_wildcard_id]", distilled.told(req.not_iteration_wildcard_id_)), ("not[health_status_filter]", distilled.told(req.not_health_status_filter_)), ("not[weight]", distilled.told(req.not_weight_)), ("or", distilled.told(req.or)), ("or[assignee_usernames]", distilled.told(req.or_assignee_usernames_)), ("or[author_usernames]", distilled.told(req.or_author_usernames_)), ("or[label_names]", distilled.told(req.or_label_names_)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_wildcard_id", distilled.told(req.iteration_wildcard_id)), ("iteration_cadence_id", distilled.told(req.iteration_cadence_id)), ("health_status_filter", distilled.told(req.health_status_filter)), ("weight", distilled.told(req.weight)), ("weight_wildcard_id", distilled.told(req.weight_wildcard_id)), ("custom_field", distilled.told(req.custom_field)), ("custom_field[custom_field_id]", distilled.told(req.custom_field_custom_field_id_)), ("custom_field[custom_field_name]", distilled.told(req.custom_field_custom_field_name_)), ("custom_field[selected_option_ids]", distilled.told(req.custom_field_selected_option_ids_)), ("custom_field[selected_option_values]", distilled.told(req.custom_field_selected_option_values_)), ("status", distilled.told(req.status)), ("status[id]", distilled.told(req.status_id_)), ("status[name]", distilled.told(req.status_name_)), ("verification_status_widget", distilled.told(req.verification_status_widget)), ("verification_status_widget[verification_status]", distilled.told(req.verification_status_widget_verification_status_)), ("progress_widget", distilled.told(req.progress_widget)), ("progress_widget[greater_than_or_equal_to]", distilled.told(req.progress_widget_greater_than_or_equal_to_)), ("progress_widget[less_than_or_equal_to]", distilled.told(req.progress_widget_less_than_or_equal_to_)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("include_ancestors", distilled.told(req.include_ancestors)), ("include_descendants", distilled.told(req.include_descendants)), ("include_archived", distilled.told(req.include_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1506,6 +1537,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid(req: GetApiV4Names
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1534,6 +1566,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_award_emoji(req: G
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAwardEmoji>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1572,6 +1605,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_children(req: GetA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidChildren", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidChildren", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("state", distilled.told(req.state)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1600,6 +1634,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_closing_merge_requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesClosingMergeRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1631,6 +1666,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_current_user_todos
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("state", distilled.told(req.state)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesTodo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1664,6 +1700,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions(req: G
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesDiscussion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1687,6 +1724,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_discus
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1717,6 +1755,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_discus
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesNote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1743,6 +1782,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_discus
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1774,6 +1814,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_email_participants
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsEmailParticipant>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1802,6 +1843,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_feature_flags(req:
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesFeatureFlag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1841,6 +1883,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_linked_items(req: 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("state", distilled.told(req.state)), ("link_type", distilled.told(req.link_type)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsLinkedWorkItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1869,6 +1912,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_linked_resources(r
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsLinkedResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1905,6 +1949,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_notes(req: GetApiV
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotes", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesNote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1928,6 +1973,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_notes_note_id(req:
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1957,6 +2003,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_related_branches(r
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesRelatedBranch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1985,6 +2032,7 @@ pub fn get_api_v4_namespaces_id_dash_work_items_work_item_iid_related_merge_requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests", method: "GitLabWorkItems/GetApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeRequestBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2325,6 +2373,7 @@ pub fn get_api_v4_projects_id_dash_work_items(req: GetApiV4ProjectsIdDashWorkIte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItems", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItems", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/-/work_items")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("ids", distilled.told(req.ids)), ("iids", distilled.told(req.iids)), ("state", distilled.told(req.state)), ("work_item_type_ids", distilled.told(req.work_item_type_ids)), ("work_item_type_names", distilled.told(req.work_item_type_names)), ("author_username", distilled.told(req.author_username)), ("assignee_usernames", distilled.told(req.assignee_usernames)), ("assignee_wildcard_id", distilled.told(req.assignee_wildcard_id)), ("label_name", distilled.told(req.label_name)), ("milestone_title", distilled.told(req.milestone_title)), ("milestone_wildcard_id", distilled.told(req.milestone_wildcard_id)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("closed_before", distilled.told(req.closed_before)), ("closed_after", distilled.told(req.closed_after)), ("due_before", distilled.told(req.due_before)), ("due_after", distilled.told(req.due_after)), ("relative_date_filters", distilled.told(req.relative_date_filters)), ("relative_date_filters[created_after]", distilled.told(req.relative_date_filters_created_after_)), ("relative_date_filters[created_after][amount]", distilled.to_value(req.relative_date_filters_created_after_amount_)), ("relative_date_filters[created_after][unit]", distilled.to_value(req.relative_date_filters_created_after_unit_)), ("relative_date_filters[created_before]", distilled.told(req.relative_date_filters_created_before_)), ("relative_date_filters[created_before][amount]", distilled.to_value(req.relative_date_filters_created_before_amount_)), ("relative_date_filters[created_before][unit]", distilled.to_value(req.relative_date_filters_created_before_unit_)), ("relative_date_filters[updated_after]", distilled.told(req.relative_date_filters_updated_after_)), ("relative_date_filters[updated_after][amount]", distilled.to_value(req.relative_date_filters_updated_after_amount_)), ("relative_date_filters[updated_after][unit]", distilled.to_value(req.relative_date_filters_updated_after_unit_)), ("relative_date_filters[updated_before]", distilled.told(req.relative_date_filters_updated_before_)), ("relative_date_filters[updated_before][amount]", distilled.to_value(req.relative_date_filters_updated_before_amount_)), ("relative_date_filters[updated_before][unit]", distilled.to_value(req.relative_date_filters_updated_before_unit_)), ("relative_date_filters[closed_after]", distilled.told(req.relative_date_filters_closed_after_)), ("relative_date_filters[closed_after][amount]", distilled.to_value(req.relative_date_filters_closed_after_amount_)), ("relative_date_filters[closed_after][unit]", distilled.to_value(req.relative_date_filters_closed_after_unit_)), ("relative_date_filters[closed_before]", distilled.told(req.relative_date_filters_closed_before_)), ("relative_date_filters[closed_before][amount]", distilled.to_value(req.relative_date_filters_closed_before_amount_)), ("relative_date_filters[closed_before][unit]", distilled.to_value(req.relative_date_filters_closed_before_unit_)), ("relative_date_filters[due_after]", distilled.told(req.relative_date_filters_due_after_)), ("relative_date_filters[due_after][amount]", distilled.to_value(req.relative_date_filters_due_after_amount_)), ("relative_date_filters[due_after][unit]", distilled.to_value(req.relative_date_filters_due_after_unit_)), ("relative_date_filters[due_before]", distilled.told(req.relative_date_filters_due_before_)), ("relative_date_filters[due_before][amount]", distilled.to_value(req.relative_date_filters_due_before_amount_)), ("relative_date_filters[due_before][unit]", distilled.to_value(req.relative_date_filters_due_before_unit_)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("timeframe", distilled.told(req.timeframe)), ("timeframe[start]", distilled.told(req.timeframe_start_)), ("timeframe[end]", distilled.told(req.timeframe_end_)), ("confidential", distilled.told(req.confidential)), ("subscribed", distilled.told(req.subscribed)), ("parent_ids", distilled.told(req.parent_ids)), ("parent_wildcard_id", distilled.told(req.parent_wildcard_id)), ("include_descendant_work_items", distilled.told(req.include_descendant_work_items)), ("release_tag", distilled.told(req.release_tag)), ("release_tag_wildcard_id", distilled.told(req.release_tag_wildcard_id)), ("crm_contact_id", distilled.told(req.crm_contact_id)), ("crm_organization_id", distilled.told(req.crm_organization_id)), ("not", distilled.told(req.not)), ("not[assignee_usernames]", distilled.told(req.not_assignee_usernames_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[label_name]", distilled.told(req.not_label_name_)), ("not[milestone_title]", distilled.told(req.not_milestone_title_)), ("not[milestone_wildcard_id]", distilled.told(req.not_milestone_wildcard_id_)), ("not[my_reaction_emoji]", distilled.told(req.not_my_reaction_emoji_)), ("not[parent_ids]", distilled.told(req.not_parent_ids_)), ("not[release_tag]", distilled.told(req.not_release_tag_)), ("not[work_item_type_ids]", distilled.told(req.not_work_item_type_ids_)), ("not[work_item_type_names]", distilled.told(req.not_work_item_type_names_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_wildcard_id]", distilled.told(req.not_iteration_wildcard_id_)), ("not[health_status_filter]", distilled.told(req.not_health_status_filter_)), ("not[weight]", distilled.told(req.not_weight_)), ("or", distilled.told(req.or)), ("or[assignee_usernames]", distilled.told(req.or_assignee_usernames_)), ("or[author_usernames]", distilled.told(req.or_author_usernames_)), ("or[label_names]", distilled.told(req.or_label_names_)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_wildcard_id", distilled.told(req.iteration_wildcard_id)), ("iteration_cadence_id", distilled.told(req.iteration_cadence_id)), ("health_status_filter", distilled.told(req.health_status_filter)), ("weight", distilled.told(req.weight)), ("weight_wildcard_id", distilled.told(req.weight_wildcard_id)), ("custom_field", distilled.told(req.custom_field)), ("custom_field[custom_field_id]", distilled.told(req.custom_field_custom_field_id_)), ("custom_field[custom_field_name]", distilled.told(req.custom_field_custom_field_name_)), ("custom_field[selected_option_ids]", distilled.told(req.custom_field_selected_option_ids_)), ("custom_field[selected_option_values]", distilled.told(req.custom_field_selected_option_values_)), ("status", distilled.told(req.status)), ("status[id]", distilled.told(req.status_id_)), ("status[name]", distilled.told(req.status_name_)), ("verification_status_widget", distilled.told(req.verification_status_widget)), ("verification_status_widget[verification_status]", distilled.told(req.verification_status_widget_verification_status_)), ("progress_widget", distilled.told(req.progress_widget)), ("progress_widget[greater_than_or_equal_to]", distilled.told(req.progress_widget_greater_than_or_equal_to_)), ("progress_widget[less_than_or_equal_to]", distilled.told(req.progress_widget_less_than_or_equal_to_)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2351,6 +2400,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid(req: GetApiV4Project
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2378,6 +2428,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_award_emoji(req: Get
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAwardEmoji>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2415,6 +2466,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_children(req: GetApi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/children")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidChildren", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidChildren", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("state", distilled.told(req.state)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2442,6 +2494,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_closing_merge_reques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesClosingMergeRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2472,6 +2525,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_current_user_todos(r
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("state", distilled.told(req.state)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesTodo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2505,6 +2559,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_discussions(req: Get
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesDiscussion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2527,6 +2582,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discussi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2556,6 +2612,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discussi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesNote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2581,6 +2638,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discussi
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2611,6 +2669,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_email_participants(r
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsEmailParticipant>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2638,6 +2697,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_feature_flags(req: G
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesFeatureFlag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2677,6 +2737,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_linked_items(req: Ge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("fields", distilled.told(req.fields)), ("features", distilled.told(req.features)), ("state", distilled.told(req.state)), ("link_type", distilled.told(req.link_type)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsLinkedWorkItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2704,6 +2765,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_linked_resources(req
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsLinkedResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2740,6 +2802,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_notes(req: GetApiV4P
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotes", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("activity_filter", distilled.told(req.activity_filter)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesNote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2763,6 +2826,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_notes_note_id(req: G
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2790,6 +2854,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_related_branches(req
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWorkItemsFeaturesRelatedBranch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2817,6 +2882,7 @@ pub fn get_api_v4_projects_id_dash_work_items_work_item_iid_related_merge_reques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests", method: "GitLabWorkItems/GetApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeRequestBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2850,6 +2916,7 @@ pub fn patch_api_v4_groups_id_dash_work_items_work_item_iid(req: PatchApiV4Group
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PatchApiV4GroupsIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/PatchApiV4GroupsIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2883,6 +2950,7 @@ pub fn patch_api_v4_namespaces_id_dash_work_items_work_item_iid(req: PatchApiV4N
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PatchApiV4NamespacesIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/PatchApiV4NamespacesIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2916,6 +2984,7 @@ pub fn patch_api_v4_projects_id_dash_work_items_work_item_iid(req: PatchApiV4Pro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PatchApiV4ProjectsIdDashWorkItemsWorkItemIid", method: "GitLabWorkItems/PatchApiV4ProjectsIdDashWorkItemsWorkItemIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2945,6 +3014,7 @@ pub fn post_api_v4_groups_id_dash_work_items(req: PostApiV4GroupsIdDashWorkItems
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashWorkItems", method: "GitLabWorkItems/PostApiV4GroupsIdDashWorkItems", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/work_items")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2973,6 +3043,7 @@ pub fn post_api_v4_groups_id_dash_work_items_work_item_iid_children_child_id(req
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/PostApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3002,6 +3073,7 @@ pub fn post_api_v4_groups_id_dash_work_items_work_item_iid_discussions(req: Post
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions", method: "GitLabWorkItems/PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3032,6 +3104,7 @@ pub fn post_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discussio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", method: "GitLabWorkItems/PostApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3061,6 +3134,7 @@ pub fn post_api_v4_groups_id_dash_work_items_work_item_iid_notes(req: PostApiV4G
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashWorkItemsWorkItemIidNotes", method: "GitLabWorkItems/PostApiV4GroupsIdDashWorkItemsWorkItemIidNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3090,6 +3164,7 @@ pub fn post_api_v4_namespaces_id_dash_work_items(req: PostApiV4NamespacesIdDashW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4NamespacesIdDashWorkItems", method: "GitLabWorkItems/PostApiV4NamespacesIdDashWorkItems", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3118,6 +3193,7 @@ pub fn post_api_v4_namespaces_id_dash_work_items_work_item_iid_children_child_id
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/PostApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3147,6 +3223,7 @@ pub fn post_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions(req: 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions", method: "GitLabWorkItems/PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3178,6 +3255,7 @@ pub fn post_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_discu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", method: "GitLabWorkItems/PostApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3207,6 +3285,7 @@ pub fn post_api_v4_namespaces_id_dash_work_items_work_item_iid_notes(req: PostAp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotes", method: "GitLabWorkItems/PostApiV4NamespacesIdDashWorkItemsWorkItemIidNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3236,6 +3315,7 @@ pub fn post_api_v4_projects_id_dash_work_items(req: PostApiV4ProjectsIdDashWorkI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdDashWorkItems", method: "GitLabWorkItems/PostApiV4ProjectsIdDashWorkItems", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/-/work_items")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3264,6 +3344,7 @@ pub fn post_api_v4_projects_id_dash_work_items_work_item_iid_children_child_id(r
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/PostApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3293,6 +3374,7 @@ pub fn post_api_v4_projects_id_dash_work_items_work_item_iid_discussions(req: Po
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions", method: "GitLabWorkItems/PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3323,6 +3405,7 @@ pub fn post_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discuss
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", method: "GitLabWorkItems/PostApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3352,6 +3435,7 @@ pub fn post_api_v4_projects_id_dash_work_items_work_item_iid_notes(req: PostApiV
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotes", method: "GitLabWorkItems/PostApiV4ProjectsIdDashWorkItemsWorkItemIidNotes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3386,6 +3470,7 @@ pub fn put_api_v4_groups_id_dash_work_items_work_item_iid_children_child_id(req:
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/PutApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3415,6 +3500,7 @@ pub fn put_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discussion
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", method: "GitLabWorkItems/PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3448,6 +3534,7 @@ pub fn put_api_v4_groups_id_dash_work_items_work_item_iid_discussions_discussion
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/PutApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3477,6 +3564,7 @@ pub fn put_api_v4_groups_id_dash_work_items_work_item_iid_notes_note_id(req: Put
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/PutApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3511,6 +3599,7 @@ pub fn put_api_v4_namespaces_id_dash_work_items_work_item_iid_children_child_id(
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/PutApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3540,6 +3629,7 @@ pub fn put_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_discus
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", method: "GitLabWorkItems/PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3573,6 +3663,7 @@ pub fn put_api_v4_namespaces_id_dash_work_items_work_item_iid_discussions_discus
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/PutApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3602,6 +3693,7 @@ pub fn put_api_v4_namespaces_id_dash_work_items_work_item_iid_notes_note_id(req:
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/PutApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3636,6 +3728,7 @@ pub fn put_api_v4_projects_id_dash_work_items_work_item_iid_children_child_id(re
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.child_id", .Int(req.child_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId", method: "GitLabWorkItems/PutApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("child_id", distilled.to_value(req.child_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWorkItemBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3665,6 +3758,7 @@ pub fn put_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discussi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.discussion_id", .Str(req.discussion_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", method: "GitLabWorkItems/PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDiscussion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3698,6 +3792,7 @@ pub fn put_api_v4_projects_id_dash_work_items_work_item_iid_discussions_discussi
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", method: "GitLabWorkItems/PutApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("discussion_id", distilled.to_value(req.discussion_id)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3727,6 +3822,7 @@ pub fn put_api_v4_projects_id_dash_work_items_work_item_iid_notes_note_id(req: P
     distilled.set_fact(mut facts, "gitlab.work_item_iid", .Int(req.work_item_iid))
     distilled.set_fact(mut facts, "gitlab.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId", method: "GitLabWorkItems/PutApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("work_item_iid", distilled.to_value(req.work_item_iid)), ("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

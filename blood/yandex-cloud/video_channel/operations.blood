@@ -25,6 +25,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateChannel", method: "ChannelService/CreateChannel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> DeleteBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBatch", method: "ChannelService/DeleteBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels:batchDelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> DeleteChannelResponse
     distilled.push_label(mut target, "channelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteChannel", method: "ChannelService/DeleteChannel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels/{channelId}")), ("yandex_cloud.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn get_channel(req: GetChannelRequest) -> GetChannelResponse
     distilled.push_label(mut target, "channelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetChannel", method: "ChannelService/GetChannel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels/{channelId}")), ("yandex_cloud.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "ChannelService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListChannels", method: "ChannelService/ListChannels", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.told(req.organization_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "ChannelService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "ChannelService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -272,6 +280,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateChannel", method: "ChannelService/UpdateChannel", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/channels/{channelId}")), ("yandex_cloud.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

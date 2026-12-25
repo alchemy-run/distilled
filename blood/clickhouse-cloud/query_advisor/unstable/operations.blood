@@ -22,6 +22,7 @@ pub fn query_advisor_get_recommendation(req: QueryAdvisorGetRecommendationReques
     distilled.push_label(mut target, "recommendationId", req.recommendation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.QueryAdvisorGetRecommendation", method: "QueryAdvisor/QueryAdvisorGetRecommendation", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/queryAdvisor/recommendations/{recommendationId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<QueryAdvisorRecommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn query_advisor_list_recommendations(req: QueryAdvisorListRecommendationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.QueryAdvisorListRecommendations", method: "QueryAdvisor/QueryAdvisorListRecommendations", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/queryAdvisor/recommendations")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("normalizedQueryHash", distilled.told(req.normalized_query_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<QueryAdvisorListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -115,6 +117,7 @@ pub fn update_query_advisor_recommendation_status(req: UpdateQueryAdvisorRecomme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateQueryAdvisorRecommendationStatus", method: "QueryAdvisor/UpdateQueryAdvisorRecommendationStatus", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/queryAdvisor/recommendations/{recommendationId}/status")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<QueryAdvisorRecommendation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn create_namespace_storage_limit_exclusion(req: CreateNamespaceStorageLimit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateNamespaceStorageLimitExclusion", method: "GitLabNamespaces/CreateNamespaceStorageLimitExclusion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}/storage/limit_exclusion")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNamespacesStorageLimitExclusion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn delete_namespace_storage_limit_exclusion(req: DeleteNamespaceStorageLimit
     target.push("/storage/limit_exclusion")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteNamespaceStorageLimitExclusion", method: "GitLabNamespaces/DeleteNamespaceStorageLimitExclusion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}/storage/limit_exclusion")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> APIEntitiesNamespace
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetNamespace", method: "GitLabNamespaces/GetNamespace", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNamespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +77,7 @@ pub fn get_namespace_exists(req: GetNamespaceExistsRequest) -> APIEntitiesNamesp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetNamespaceExists", method: "GitLabNamespaces/GetNamespaceExists", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}/exists")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("parent_id", distilled.told(req.parent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNamespaceExistence>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -90,6 +94,7 @@ pub fn get_namespace_gitlab_subscription(req: GetNamespaceGitlabSubscriptionRequ
     target.push("/gitlab_subscription")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetNamespaceGitlabSubscription", method: "GitLabNamespaces/GetNamespaceGitlabSubscription", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}/gitlab_subscription")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGitlabSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -129,6 +134,7 @@ priv fn get_namespaces_linked(req: GetNamespacesRequest) -> (Vec<APIEntitiesName
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetNamespaces", method: "GitLabNamespaces/GetNamespaces", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("owned_only", distilled.told(req.owned_only)), ("top_level_only", distilled.told(req.top_level_only)), ("full_path_search", distilled.told(req.full_path_search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("requested_hosted_plan", distilled.told(req.requested_hosted_plan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_namespaces_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -199,6 +205,7 @@ priv fn get_namespaces_storage_limit_exclusions_linked(req: GetNamespacesStorage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetNamespacesStorageLimitExclusions", method: "GitLabNamespaces/GetNamespacesStorageLimitExclusions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/storage/limit_exclusions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_namespaces_storage_limit_exclusions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -265,6 +272,7 @@ pub fn put_namespace(req: PutNamespaceRequest) -> APIEntitiesNamespace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutNamespace", method: "GitLabNamespaces/PutNamespace", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/namespaces/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesNamespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

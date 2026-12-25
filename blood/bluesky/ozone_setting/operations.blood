@@ -34,6 +34,7 @@ pub fn list_options(req: ListOptionsRequest) -> ListOptionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListOptions", method: "OzoneSetting/ListOptions", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.setting.listOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("scope", distilled.told(req.r#scope)), ("prefix", distilled.told(req.prefix)), ("keys", distilled.told(req.keys)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -93,6 +94,7 @@ pub fn remove_options(req: RemoveOptionsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RemoveOptions", method: "OzoneSetting/RemoveOptions", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.setting.removeOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -121,6 +123,7 @@ pub fn upsert_option(req: UpsertOptionRequest) -> UpsertOptionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpsertOption", method: "OzoneSetting/UpsertOption", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.setting.upsertOption"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<UpsertOptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

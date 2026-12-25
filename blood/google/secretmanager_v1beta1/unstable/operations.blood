@@ -27,6 +27,7 @@ pub fn access_projects_secrets_versions(req: AccessProjectsSecretsVersionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.AccessProjectsSecretsVersions", method: "secretmanager/AccessProjectsSecretsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}:access")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["data"], []) }
     match move distilled.execute(op, to, call, { f => access_projects_secrets_versions_match(f) }, { res, mode => distilled.json_body<AccessSecretVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn add_version_projects_secrets(req: AddVersionProjectsSecretsRequest) -> Se
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.AddVersionProjectsSecrets", method: "secretmanager/AddVersionProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+parent}:addVersion")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => add_version_projects_secrets_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn create_projects_secrets(req: CreateProjectsSecretsRequest) -> Secret
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.CreateProjectsSecrets", method: "secretmanager/CreateProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+parent}/secrets")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("secretId", distilled.told(req.secret_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_secrets_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn delete_projects_secrets(req: DeleteProjectsSecretsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Secretmanager.DeleteProjectsSecrets", method: "secretmanager/DeleteProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_secrets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn destroy_projects_secrets_versions(req: DestroyProjectsSecretsVersionsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.DestroyProjectsSecretsVersions", method: "secretmanager/DestroyProjectsSecretsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}:destroy")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => destroy_projects_secrets_versions_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn disable_projects_secrets_versions(req: DisableProjectsSecretsVersionsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.DisableProjectsSecretsVersions", method: "secretmanager/DisableProjectsSecretsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_projects_secrets_versions_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +263,7 @@ pub fn enable_projects_secrets_versions(req: EnableProjectsSecretsVersionsReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.EnableProjectsSecretsVersions", method: "secretmanager/EnableProjectsSecretsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}:enable")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_projects_secrets_versions_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +299,7 @@ pub fn get_iam_policy_projects_secrets(req: GetIamPolicyProjectsSecretsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.GetIamPolicyProjectsSecrets", method: "secretmanager/GetIamPolicyProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_secrets_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +328,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.GetProjectsLocations", method: "secretmanager/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +357,7 @@ pub fn get_projects_secrets(req: GetProjectsSecretsRequest) -> Secret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.GetProjectsSecrets", method: "secretmanager/GetProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_secrets_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +387,7 @@ pub fn get_projects_secrets_versions(req: GetProjectsSecretsVersionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.GetProjectsSecretsVersions", method: "secretmanager/GetProjectsSecretsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_secrets_versions_match(f) }, { res, mode => distilled.json_body<SecretVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +437,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.ListProjectsLocations", method: "secretmanager/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +489,7 @@ pub fn list_projects_secrets(req: ListProjectsSecretsRequest) -> ListSecretsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.ListProjectsSecrets", method: "secretmanager/ListProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+parent}/secrets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_secrets_match(f) }, { res, mode => distilled.json_body<ListSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +541,7 @@ pub fn list_projects_secrets_versions(req: ListProjectsSecretsVersionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Secretmanager.ListProjectsSecretsVersions", method: "secretmanager/ListProjectsSecretsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_secrets_versions_match(f) }, { res, mode => distilled.json_body<ListSecretVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +600,7 @@ pub fn patch_projects_secrets(req: PatchProjectsSecretsRequest) -> Secret
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.PatchProjectsSecrets", method: "secretmanager/PatchProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_secrets_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +642,7 @@ pub fn set_iam_policy_projects_secrets(req: SetIamPolicyProjectsSecretsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.SetIamPolicyProjectsSecrets", method: "secretmanager/SetIamPolicyProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_secrets_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +685,7 @@ pub fn test_iam_permissions_projects_secrets(req: TestIamPermissionsProjectsSecr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Secretmanager.TestIamPermissionsProjectsSecrets", method: "secretmanager/TestIamPermissionsProjectsSecrets", system: "gcp-api", attributes: [("gcp.client.service", .Str("secretmanager")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_secrets_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

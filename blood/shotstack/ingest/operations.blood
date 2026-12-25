@@ -32,6 +32,7 @@ pub fn create_source(req: CreateSourceRequest) -> QueuedSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.CreateSource", method: "ShotstackIngest/CreateSource", system: "shotstack-api", attributes: [("url.template", .Str("/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_source_match(f) }, { res, mode => distilled.json_body<QueuedSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -51,6 +52,7 @@ pub fn delete_source(req: DeleteSourceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Shotstack.DeleteSource", method: "ShotstackIngest/DeleteSource", system: "shotstack-api", attributes: [("url.template", .Str("/sources/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_source(req: GetSourceRequest) -> SourceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetSource", method: "ShotstackIngest/GetSource", system: "shotstack-api", attributes: [("url.template", .Str("/sources/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<SourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn get_sources(req: GetSourcesRequest) -> SourceListResponse
     let target: str = "/sources"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetSources", method: "ShotstackIngest/GetSources", system: "shotstack-api", attributes: [("url.template", .Str("/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<SourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn get_upload_signed_url(req: GetUploadSignedUrlRequest) -> UploadResponse
     let target: str = "/upload"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Shotstack.GetUploadSignedUrl", method: "ShotstackIngest/GetUploadSignedUrl", system: "shotstack-api", attributes: [("url.template", .Str("/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<UploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)

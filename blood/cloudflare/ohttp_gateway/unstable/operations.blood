@@ -18,6 +18,7 @@ pub fn create_enablement(req: CreateEnablementRequest) -> Option<CreateEnablemen
     target.push("/settings/ohttp-gateway")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEnablement", method: "OhttpGateway/CreateEnablement", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/ohttp-gateway")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<CreateEnablementResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn delete_enablement(req: DeleteEnablementRequest) -> Option<DeleteEnablemen
     target.push("/settings/ohttp-gateway")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteEnablement", method: "OhttpGateway/DeleteEnablement", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/ohttp-gateway")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<DeleteEnablementResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_enablement(req: GetEnablementRequest) -> Option<GetEnablementResponse
     target.push("/settings/ohttp-gateway")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEnablement", method: "OhttpGateway/GetEnablement", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/ohttp-gateway")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<GetEnablementResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

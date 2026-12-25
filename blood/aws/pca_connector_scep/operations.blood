@@ -51,6 +51,7 @@ pub fn create_challenge(req: CreateChallengeRequest) -> CreateChallengeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.CreateChallenge", method: "PcaConnectorScep/CreateChallenge", system: "aws-api", attributes: [("url.template", .Str("/challenges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Password"], []) }
     match move distilled.execute(op, to, call, { f => create_challenge_match(f) }, { res, mode => distilled.json_body<CreateChallengeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.CreateConnector", method: "PcaConnectorScep/CreateConnector", system: "aws-api", attributes: [("url.template", .Str("/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +154,7 @@ pub fn delete_challenge(req: DeleteChallengeRequest) -> ()
     distilled.push_label(mut target, "ChallengeArn", req.challenge_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.DeleteChallenge", method: "PcaConnectorScep/DeleteChallenge", system: "aws-api", attributes: [("url.template", .Str("/challenges/{ChallengeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChallengeArn", distilled.to_value(req.challenge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_challenge_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +197,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     distilled.push_label(mut target, "ConnectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.DeleteConnector", method: "PcaConnectorScep/DeleteConnector", system: "aws-api", attributes: [("url.template", .Str("/connectors/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +237,7 @@ pub fn get_challenge_metadata(req: GetChallengeMetadataRequest) -> GetChallengeM
     distilled.push_label(mut target, "ChallengeArn", req.challenge_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.GetChallengeMetadata", method: "PcaConnectorScep/GetChallengeMetadata", system: "aws-api", attributes: [("url.template", .Str("/challengeMetadata/{ChallengeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChallengeArn", distilled.to_value(req.challenge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_challenge_metadata_match(f) }, { res, mode => distilled.json_body<GetChallengeMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn get_challenge_password(req: GetChallengePasswordRequest) -> GetChallengeP
     distilled.push_label(mut target, "ChallengeArn", req.challenge_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.GetChallengePassword", method: "PcaConnectorScep/GetChallengePassword", system: "aws-api", attributes: [("url.template", .Str("/challengePasswords/{ChallengeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChallengeArn", distilled.to_value(req.challenge_arn))], [], ["Password"], []) }
     match move distilled.execute(op, to, call, { f => get_challenge_password_match(f) }, { res, mode => distilled.json_body<GetChallengePasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +317,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     distilled.push_label(mut target, "ConnectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.GetConnector", method: "PcaConnectorScep/GetConnector", system: "aws-api", attributes: [("url.template", .Str("/connectors/{ConnectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +361,7 @@ pub fn list_challenge_metadata(req: ListChallengeMetadataRequest) -> ListChallen
     distilled.push_query(mut target, "ConnectorArn", req.connector_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.ListChallengeMetadata", method: "PcaConnectorScep/ListChallengeMetadata", system: "aws-api", attributes: [("url.template", .Str("/challengeMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("ConnectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_challenge_metadata_match(f) }, { res, mode => distilled.json_body<ListChallengeMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +436,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.ListConnectors", method: "PcaConnectorScep/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +510,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.ListTagsForResource", method: "PcaConnectorScep/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +554,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.TagResource", method: "PcaConnectorScep/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +593,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "PcaConnectorScep.UntagResource", method: "PcaConnectorScep/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

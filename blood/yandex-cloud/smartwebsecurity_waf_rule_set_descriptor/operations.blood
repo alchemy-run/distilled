@@ -18,6 +18,7 @@ pub fn get_rule_set_descriptor(req: GetRuleSetDescriptorRequest) -> GetRuleSetDe
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRuleSetDescriptor", method: "RuleSetDescriptorService/GetRuleSetDescriptor", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/wafRuleSetDescriptors/{name}/{version}")), ("yandex_cloud.name", .Str(req.name.clone())), ("yandex_cloud.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRuleSetDescriptorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

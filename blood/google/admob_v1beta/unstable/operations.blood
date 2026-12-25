@@ -36,6 +36,7 @@ pub fn batch_create_accounts_ad_unit_mappings(req: BatchCreateAccountsAdUnitMapp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.BatchCreateAccountsAdUnitMappings", method: "admob/BatchCreateAccountsAdUnitMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adUnitMappings:batchCreate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_accounts_ad_unit_mappings_match(f) }, { res, mode => distilled.json_body<BatchCreateAdUnitMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_accounts_ad_units(req: CreateAccountsAdUnitsRequest) -> AdUnit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.CreateAccountsAdUnits", method: "admob/CreateAccountsAdUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adUnits")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_ad_units_match(f) }, { res, mode => distilled.json_body<AdUnit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn create_accounts_ad_units_ad_unit_mappings(req: CreateAccountsAdUnitsAdUni
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.CreateAccountsAdUnitsAdUnitMappings", method: "admob/CreateAccountsAdUnitsAdUnitMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adUnitMappings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_ad_units_ad_unit_mappings_match(f) }, { res, mode => distilled.json_body<AdUnitMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn create_accounts_apps(req: CreateAccountsAppsRequest) -> App
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.CreateAccountsApps", method: "admob/CreateAccountsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/apps")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_apps_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn create_accounts_mediation_groups(req: CreateAccountsMediationGroupsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.CreateAccountsMediationGroups", method: "admob/CreateAccountsMediationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/mediationGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_mediation_groups_match(f) }, { res, mode => distilled.json_body<MediationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn create_accounts_mediation_groups_mediation_ab_experiments(req: CreateAcco
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.CreateAccountsMediationGroupsMediationAbExperiments", method: "admob/CreateAccountsMediationGroupsMediationAbExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/mediationAbExperiments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_mediation_groups_mediation_ab_experiments_match(f) }, { res, mode => distilled.json_body<MediationAbExperiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn generate_accounts_campaign_report(req: GenerateAccountsCampaignReportRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.GenerateAccountsCampaignReport", method: "admob/GenerateAccountsCampaignReport", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/campaignReport:generate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_accounts_campaign_report_match(f) }, { res, mode => distilled.json_body<GenerateCampaignReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +355,7 @@ pub fn generate_accounts_mediation_report(req: GenerateAccountsMediationReportRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.GenerateAccountsMediationReport", method: "admob/GenerateAccountsMediationReport", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/mediationReport:generate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_accounts_mediation_report_match(f) }, { res, mode => distilled.json_body<GenerateMediationReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +396,7 @@ pub fn generate_accounts_network_report(req: GenerateAccountsNetworkReportReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.GenerateAccountsNetworkReport", method: "admob/GenerateAccountsNetworkReport", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/networkReport:generate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_accounts_network_report_match(f) }, { res, mode => distilled.json_body<GenerateNetworkReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +427,7 @@ pub fn get_accounts(req: GetAccountsRequest) -> PublisherAccount
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.GetAccounts", method: "admob/GetAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_match(f) }, { res, mode => distilled.json_body<PublisherAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +462,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListPublisherAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccounts", method: "admob/ListAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<ListPublisherAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +514,7 @@ pub fn list_accounts_ad_sources(req: ListAccountsAdSourcesRequest) -> ListAdSour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccountsAdSources", method: "admob/ListAccountsAdSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adSources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_ad_sources_match(f) }, { res, mode => distilled.json_body<ListAdSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn list_accounts_ad_sources_adapters(req: ListAccountsAdSourcesAdaptersReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccountsAdSourcesAdapters", method: "admob/ListAccountsAdSourcesAdapters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adapters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_ad_sources_adapters_match(f) }, { res, mode => distilled.json_body<ListAdaptersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +618,7 @@ pub fn list_accounts_ad_units(req: ListAccountsAdUnitsRequest) -> ListAdUnitsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccountsAdUnits", method: "admob/ListAccountsAdUnits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adUnits")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_ad_units_match(f) }, { res, mode => distilled.json_body<ListAdUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +675,7 @@ pub fn list_accounts_ad_units_ad_unit_mappings(req: ListAccountsAdUnitsAdUnitMap
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccountsAdUnitsAdUnitMappings", method: "admob/ListAccountsAdUnitsAdUnitMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/adUnitMappings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_ad_units_ad_unit_mappings_match(f) }, { res, mode => distilled.json_body<ListAdUnitMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +727,7 @@ pub fn list_accounts_apps(req: ListAccountsAppsRequest) -> ListAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccountsApps", method: "admob/ListAccountsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/apps")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +783,7 @@ pub fn list_accounts_mediation_groups(req: ListAccountsMediationGroupsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admob.ListAccountsMediationGroups", method: "admob/ListAccountsMediationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+parent}/mediationGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_mediation_groups_match(f) }, { res, mode => distilled.json_body<ListMediationGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +846,7 @@ pub fn patch_accounts_mediation_groups(req: PatchAccountsMediationGroupsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admob.PatchAccountsMediationGroups", method: "admob/PatchAccountsMediationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_mediation_groups_match(f) }, { res, mode => distilled.json_body<MediationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +887,7 @@ pub fn stop_accounts_mediation_groups_mediation_ab_experiments(req: StopAccounts
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admob.StopAccountsMediationGroupsMediationAbExperiments", method: "admob/StopAccountsMediationGroupsMediationAbExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("admob")), ("url.template", .Str("v1beta/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_accounts_mediation_groups_mediation_ab_experiments_match(f) }, { res, mode => distilled.json_body<MediationAbExperiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

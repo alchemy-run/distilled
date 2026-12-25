@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_os_policy_assignments_operations(req: CancelPro
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CancelProjectsLocationsOsPolicyAssignmentsOperations", method: "osconfig/CancelProjectsLocationsOsPolicyAssignmentsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_os_policy_assignments_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn create_projects_locations_os_policy_assignments(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.CreateProjectsLocationsOsPolicyAssignments", method: "osconfig/CreateProjectsLocationsOsPolicyAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+parent}/osPolicyAssignments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("osPolicyAssignmentId", distilled.told(req.os_policy_assignment_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_os_policy_assignments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn delete_projects_locations_os_policy_assignments(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Osconfig.DeleteProjectsLocationsOsPolicyAssignments", method: "osconfig/DeleteProjectsLocationsOsPolicyAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_os_policy_assignments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn get_projects_locations_instance_os_policies_compliances(req: GetProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsInstanceOSPoliciesCompliances", method: "osconfig/GetProjectsLocationsInstanceOSPoliciesCompliances", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instance_os_policies_compliances_match(f) }, { res, mode => distilled.json_body<InstanceOSPoliciesCompliance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn get_projects_locations_instances_inventories(req: GetProjectsLocationsIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsInstancesInventories", method: "osconfig/GetProjectsLocationsInstancesInventories", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_inventories_match(f) }, { res, mode => distilled.json_body<Inventory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +235,7 @@ pub fn get_projects_locations_instances_os_policy_assignments_reports(req: GetPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsInstancesOsPolicyAssignmentsReports", method: "osconfig/GetProjectsLocationsInstancesOsPolicyAssignmentsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_os_policy_assignments_reports_match(f) }, { res, mode => distilled.json_body<OSPolicyAssignmentReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn get_projects_locations_instances_vulnerability_reports(req: GetProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsInstancesVulnerabilityReports", method: "osconfig/GetProjectsLocationsInstancesVulnerabilityReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_vulnerability_reports_match(f) }, { res, mode => distilled.json_body<VulnerabilityReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +296,7 @@ pub fn get_projects_locations_os_policy_assignments(req: GetProjectsLocationsOsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsOsPolicyAssignments", method: "osconfig/GetProjectsLocationsOsPolicyAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_os_policy_assignments_match(f) }, { res, mode => distilled.json_body<OSPolicyAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +326,7 @@ pub fn get_projects_locations_os_policy_assignments_operations(req: GetProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.GetProjectsLocationsOsPolicyAssignmentsOperations", method: "osconfig/GetProjectsLocationsOsPolicyAssignmentsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_os_policy_assignments_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +366,7 @@ pub fn list_projects_locations_instance_os_policies_compliances(req: ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsInstanceOSPoliciesCompliances", method: "osconfig/ListProjectsLocationsInstanceOSPoliciesCompliances", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+parent}/instanceOSPoliciesCompliances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instance_os_policies_compliances_match(f) }, { res, mode => distilled.json_body<ListInstanceOSPoliciesCompliancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +424,7 @@ pub fn list_projects_locations_instances_inventories(req: ListProjectsLocationsI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsInstancesInventories", method: "osconfig/ListProjectsLocationsInstancesInventories", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+parent}/inventories")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_inventories_match(f) }, { res, mode => distilled.json_body<ListInventoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +479,7 @@ pub fn list_projects_locations_instances_os_policy_assignments_reports(req: List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsInstancesOsPolicyAssignmentsReports", method: "osconfig/ListProjectsLocationsInstancesOsPolicyAssignmentsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_os_policy_assignments_reports_match(f) }, { res, mode => distilled.json_body<ListOSPolicyAssignmentReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +534,7 @@ pub fn list_projects_locations_instances_vulnerability_reports(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsInstancesVulnerabilityReports", method: "osconfig/ListProjectsLocationsInstancesVulnerabilityReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+parent}/vulnerabilityReports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_vulnerability_reports_match(f) }, { res, mode => distilled.json_body<ListVulnerabilityReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +587,7 @@ pub fn list_projects_locations_os_policy_assignments(req: ListProjectsLocationsO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListProjectsLocationsOsPolicyAssignments", method: "osconfig/ListProjectsLocationsOsPolicyAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+parent}/osPolicyAssignments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_os_policy_assignments_match(f) }, { res, mode => distilled.json_body<ListOSPolicyAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +639,7 @@ pub fn list_revisions_projects_locations_os_policy_assignments(req: ListRevision
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Osconfig.ListRevisionsProjectsLocationsOsPolicyAssignments", method: "osconfig/ListRevisionsProjectsLocationsOsPolicyAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}:listRevisions")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revisions_projects_locations_os_policy_assignments_match(f) }, { res, mode => distilled.json_body<ListOSPolicyAssignmentRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +715,7 @@ pub fn patch_projects_locations_os_policy_assignments(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Osconfig.PatchProjectsLocationsOsPolicyAssignments", method: "osconfig/PatchProjectsLocationsOsPolicyAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("osconfig")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_os_policy_assignments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

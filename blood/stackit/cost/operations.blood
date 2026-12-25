@@ -36,6 +36,7 @@ pub fn get_costs_for_project(req: GetCostsForProjectRequest) -> ProjectCost
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCostsForProject", method: "Cost/GetCostsForProject", system: "stackit-api", attributes: [("url.template", .Str("/v3/costs/{customerAccountId}/projects/{projectId}")), ("stackit.customer_account_id", .Str(req.customer_account_id.clone())), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerAccountId", distilled.to_value(req.customer_account_id)), ("projectId", distilled.to_value(req.project_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("depth", distilled.told(req.depth)), ("granularity", distilled.told(req.granularity)), ("includeZeroCosts", distilled.told(req.include_zero_costs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_costs_for_project_match(f) }, { res, mode => distilled.json_body<ProjectCost>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn list_costs_for_customer(req: ListCostsForCustomerRequest) -> Vec<ProjectC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCostsForCustomer", method: "Cost/ListCostsForCustomer", system: "stackit-api", attributes: [("url.template", .Str("/v3/costs/{customerAccountId}")), ("stackit.customer_account_id", .Str(req.customer_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerAccountId", distilled.to_value(req.customer_account_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("depth", distilled.told(req.depth)), ("granularity", distilled.told(req.granularity)), ("includeZeroCosts", distilled.told(req.include_zero_costs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_costs_for_customer_match(f) }, { res, mode => distilled.json_body<Vec<ProjectCost>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn list_costs_for_reseller(req: ListCostsForResellerRequest) -> Vec<ProjectC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCostsForReseller", method: "Cost/ListCostsForReseller", system: "stackit-api", attributes: [("url.template", .Str("/v3/costs/{customerAccountId}/customers")), ("stackit.customer_account_id", .Str(req.customer_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerAccountId", distilled.to_value(req.customer_account_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("depth", distilled.told(req.depth)), ("granularity", distilled.told(req.granularity)), ("includeZeroCosts", distilled.told(req.include_zero_costs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_costs_for_reseller_match(f) }, { res, mode => distilled.json_body<Vec<ProjectCost>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

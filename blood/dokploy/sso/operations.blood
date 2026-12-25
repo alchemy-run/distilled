@@ -26,6 +26,7 @@ pub fn add_sso_trusted_origin(req: AddSsoTrustedOriginRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.AddSsoTrustedOrigin", method: "Sso/AddSsoTrustedOrigin", system: "dokploy-api", attributes: [("url.template", .Str("/sso.addTrustedOrigin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_sso_trusted_origin_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn delete_sso_provider(req: DeleteSsoProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteSsoProvider", method: "Sso/DeleteSsoProvider", system: "dokploy-api", attributes: [("url.template", .Str("/sso.deleteProvider"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sso_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +81,7 @@ pub fn enforce_sso(req: EnforceSSORequest) -> std.json.Value
     let target: str = "/sso.enforceSSO"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.EnforceSSO", method: "Sso/EnforceSSO", system: "dokploy-api", attributes: [("url.template", .Str("/sso.enforceSSO"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enforce_sso_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +108,7 @@ pub fn get_sso(req: GetSsoRequest) -> std.json.Value
     distilled.push_query(mut target, "providerId", req.provider_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSso", method: "Sso/GetSso", system: "dokploy-api", attributes: [("url.template", .Str("/sso.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("providerId", distilled.to_value(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sso_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +134,7 @@ pub fn get_sso_trusted_origins(req: GetSsoTrustedOriginsRequest) -> std.json.Val
     let target: str = "/sso.getTrustedOrigins"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSsoTrustedOrigins", method: "Sso/GetSsoTrustedOrigins", system: "dokploy-api", attributes: [("url.template", .Str("/sso.getTrustedOrigins"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sso_trusted_origins_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +160,7 @@ pub fn list_sso_providers(req: ListSsoProvidersRequest) -> std.json.Value
     let target: str = "/sso.listProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListSsoProviders", method: "Sso/ListSsoProviders", system: "dokploy-api", attributes: [("url.template", .Str("/sso.listProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sso_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +197,7 @@ pub fn register_sso(req: RegisterSsoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RegisterSso", method: "Sso/RegisterSso", system: "dokploy-api", attributes: [("url.template", .Str("/sso.register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret", "encPrivateKey", "privateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => register_sso_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +227,7 @@ pub fn remove_sso_trusted_origin(req: RemoveSsoTrustedOriginRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveSsoTrustedOrigin", method: "Sso/RemoveSsoTrustedOrigin", system: "dokploy-api", attributes: [("url.template", .Str("/sso.removeTrustedOrigin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_sso_trusted_origin_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +252,7 @@ pub fn show_sign_in_with_sso(req: ShowSignInWithSSORequest) -> std.json.Value
     let target: str = "/sso.showSignInWithSSO"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ShowSignInWithSSO", method: "Sso/ShowSignInWithSSO", system: "dokploy-api", attributes: [("url.template", .Str("/sso.showSignInWithSSO"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => show_sign_in_with_sso_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +289,7 @@ pub fn update_sso(req: UpdateSsoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSso", method: "Sso/UpdateSso", system: "dokploy-api", attributes: [("url.template", .Str("/sso.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret", "encPrivateKey", "privateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_sso_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +320,7 @@ pub fn update_sso_trusted_origin(req: UpdateSsoTrustedOriginRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSsoTrustedOrigin", method: "Sso/UpdateSsoTrustedOrigin", system: "dokploy-api", attributes: [("url.template", .Str("/sso.updateTrustedOrigin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sso_trusted_origin_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

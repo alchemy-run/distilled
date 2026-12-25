@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CancelProjectsLocationsOperations", method: "gkebackup/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_projects_locations_backup_channels(req: CreateProjectsLocationsBac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CreateProjectsLocationsBackupChannels", method: "gkebackup/CreateProjectsLocationsBackupChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backupChannels")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("backupChannelId", distilled.told(req.backup_channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_backup_channels_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn create_projects_locations_backup_plans(req: CreateProjectsLocationsBackup
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CreateProjectsLocationsBackupPlans", method: "gkebackup/CreateProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backupPlans")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("backupPlanId", distilled.told(req.backup_plan_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +227,7 @@ pub fn create_projects_locations_backup_plans_backups(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CreateProjectsLocationsBackupPlansBackups", method: "gkebackup/CreateProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("backupId", distilled.told(req.backup_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +278,7 @@ pub fn create_projects_locations_restore_channels(req: CreateProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CreateProjectsLocationsRestoreChannels", method: "gkebackup/CreateProjectsLocationsRestoreChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restoreChannels")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("restoreChannelId", distilled.told(req.restore_channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_restore_channels_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +333,7 @@ pub fn create_projects_locations_restore_plans(req: CreateProjectsLocationsResto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CreateProjectsLocationsRestorePlans", method: "gkebackup/CreateProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restorePlans")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("restorePlanId", distilled.told(req.restore_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +395,7 @@ pub fn create_projects_locations_restore_plans_restores(req: CreateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.CreateProjectsLocationsRestorePlansRestores", method: "gkebackup/CreateProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restores")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("restoreId", distilled.told(req.restore_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +434,7 @@ pub fn delete_projects_locations_backup_channels(req: DeleteProjectsLocationsBac
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsBackupChannels", method: "gkebackup/DeleteProjectsLocationsBackupChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_backup_channels_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +470,7 @@ pub fn delete_projects_locations_backup_plans(req: DeleteProjectsLocationsBackup
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsBackupPlans", method: "gkebackup/DeleteProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +509,7 @@ pub fn delete_projects_locations_backup_plans_backups(req: DeleteProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsBackupPlansBackups", method: "gkebackup/DeleteProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +544,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsOperations", method: "gkebackup/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +580,7 @@ pub fn delete_projects_locations_restore_channels(req: DeleteProjectsLocationsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsRestoreChannels", method: "gkebackup/DeleteProjectsLocationsRestoreChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_restore_channels_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +619,7 @@ pub fn delete_projects_locations_restore_plans(req: DeleteProjectsLocationsResto
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsRestorePlans", method: "gkebackup/DeleteProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +658,7 @@ pub fn delete_projects_locations_restore_plans_restores(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gkebackup.DeleteProjectsLocationsRestorePlansRestores", method: "gkebackup/DeleteProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +690,7 @@ pub fn get_backup_index_download_url_projects_locations_backup_plans_backups(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetBackupIndexDownloadUrlProjectsLocationsBackupPlansBackups", method: "gkebackup/GetBackupIndexDownloadUrlProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+backup}:getBackupIndexDownloadUrl")), ("gcp.backup", .Str(req.backup.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("backup", distilled.to_value(req.backup))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_index_download_url_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<GetBackupIndexDownloadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +724,7 @@ pub fn get_iam_policy_projects_locations_backup_plans(req: GetIamPolicyProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetIamPolicyProjectsLocationsBackupPlans", method: "gkebackup/GetIamPolicyProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +758,7 @@ pub fn get_iam_policy_projects_locations_backup_plans_backups(req: GetIamPolicyP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetIamPolicyProjectsLocationsBackupPlansBackups", method: "gkebackup/GetIamPolicyProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +792,7 @@ pub fn get_iam_policy_projects_locations_backup_plans_backups_volume_backups(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetIamPolicyProjectsLocationsBackupPlansBackupsVolumeBackups", method: "gkebackup/GetIamPolicyProjectsLocationsBackupPlansBackupsVolumeBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_backup_plans_backups_volume_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +826,7 @@ pub fn get_iam_policy_projects_locations_restore_plans(req: GetIamPolicyProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetIamPolicyProjectsLocationsRestorePlans", method: "gkebackup/GetIamPolicyProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +860,7 @@ pub fn get_iam_policy_projects_locations_restore_plans_restores(req: GetIamPolic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetIamPolicyProjectsLocationsRestorePlansRestores", method: "gkebackup/GetIamPolicyProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +894,7 @@ pub fn get_iam_policy_projects_locations_restore_plans_restores_volume_restores(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetIamPolicyProjectsLocationsRestorePlansRestoresVolumeRestores", method: "gkebackup/GetIamPolicyProjectsLocationsRestorePlansRestoresVolumeRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_restore_plans_restores_volume_restores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +923,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocations", method: "gkebackup/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +952,7 @@ pub fn get_projects_locations_backup_channels(req: GetProjectsLocationsBackupCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsBackupChannels", method: "gkebackup/GetProjectsLocationsBackupChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_channels_match(f) }, { res, mode => distilled.json_body<BackupChannel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +981,7 @@ pub fn get_projects_locations_backup_channels_backup_plan_bindings(req: GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsBackupChannelsBackupPlanBindings", method: "gkebackup/GetProjectsLocationsBackupChannelsBackupPlanBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_channels_backup_plan_bindings_match(f) }, { res, mode => distilled.json_body<BackupPlanBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1010,7 @@ pub fn get_projects_locations_backup_plans(req: GetProjectsLocationsBackupPlansR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsBackupPlans", method: "gkebackup/GetProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<BackupPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1014,6 +1039,7 @@ pub fn get_projects_locations_backup_plans_backups(req: GetProjectsLocationsBack
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsBackupPlansBackups", method: "gkebackup/GetProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1068,7 @@ pub fn get_projects_locations_backup_plans_backups_volume_backups(req: GetProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsBackupPlansBackupsVolumeBackups", method: "gkebackup/GetProjectsLocationsBackupPlansBackupsVolumeBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_plans_backups_volume_backups_match(f) }, { res, mode => distilled.json_body<VolumeBackup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1098,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsOperations", method: "gkebackup/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1127,7 @@ pub fn get_projects_locations_restore_channels(req: GetProjectsLocationsRestoreC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsRestoreChannels", method: "gkebackup/GetProjectsLocationsRestoreChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_restore_channels_match(f) }, { res, mode => distilled.json_body<RestoreChannel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1156,7 @@ pub fn get_projects_locations_restore_channels_restore_plan_bindings(req: GetPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsRestoreChannelsRestorePlanBindings", method: "gkebackup/GetProjectsLocationsRestoreChannelsRestorePlanBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_restore_channels_restore_plan_bindings_match(f) }, { res, mode => distilled.json_body<RestorePlanBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1185,7 @@ pub fn get_projects_locations_restore_plans(req: GetProjectsLocationsRestorePlan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsRestorePlans", method: "gkebackup/GetProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<RestorePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1214,7 @@ pub fn get_projects_locations_restore_plans_restores(req: GetProjectsLocationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsRestorePlansRestores", method: "gkebackup/GetProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<Restore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1243,7 @@ pub fn get_projects_locations_restore_plans_restores_volume_restores(req: GetPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetProjectsLocationsRestorePlansRestoresVolumeRestores", method: "gkebackup/GetProjectsLocationsRestorePlansRestoresVolumeRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_restore_plans_restores_volume_restores_match(f) }, { res, mode => distilled.json_body<VolumeRestore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1273,7 @@ pub fn get_tags_projects_locations_backup_plans(req: GetTagsProjectsLocationsBac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetTagsProjectsLocationsBackupPlans", method: "gkebackup/GetTagsProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}:getTags")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<GetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1269,6 +1303,7 @@ pub fn get_tags_projects_locations_restore_plans(req: GetTagsProjectsLocationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.GetTagsProjectsLocationsRestorePlans", method: "gkebackup/GetTagsProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}:getTags")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<GetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1353,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocations", method: "gkebackup/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1411,7 @@ pub fn list_projects_locations_backup_channels(req: ListProjectsLocationsBackupC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsBackupChannels", method: "gkebackup/ListProjectsLocationsBackupChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backupChannels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_channels_match(f) }, { res, mode => distilled.json_body<ListBackupChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1469,7 @@ pub fn list_projects_locations_backup_channels_backup_plan_bindings(req: ListPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsBackupChannelsBackupPlanBindings", method: "gkebackup/ListProjectsLocationsBackupChannelsBackupPlanBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backupPlanBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_channels_backup_plan_bindings_match(f) }, { res, mode => distilled.json_body<ListBackupPlanBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1489,6 +1527,7 @@ pub fn list_projects_locations_backup_plans(req: ListProjectsLocationsBackupPlan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsBackupPlans", method: "gkebackup/ListProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backupPlans")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<ListBackupPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1588,7 @@ pub fn list_projects_locations_backup_plans_backups(req: ListProjectsLocationsBa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsBackupPlansBackups", method: "gkebackup/ListProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1606,6 +1646,7 @@ pub fn list_projects_locations_backup_plans_backups_volume_backups(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsBackupPlansBackupsVolumeBackups", method: "gkebackup/ListProjectsLocationsBackupPlansBackupsVolumeBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/volumeBackups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_plans_backups_volume_backups_match(f) }, { res, mode => distilled.json_body<ListVolumeBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1664,6 +1705,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsOperations", method: "gkebackup/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1721,6 +1763,7 @@ pub fn list_projects_locations_restore_channels(req: ListProjectsLocationsRestor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsRestoreChannels", method: "gkebackup/ListProjectsLocationsRestoreChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restoreChannels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_restore_channels_match(f) }, { res, mode => distilled.json_body<ListRestoreChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1821,7 @@ pub fn list_projects_locations_restore_channels_restore_plan_bindings(req: ListP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsRestoreChannelsRestorePlanBindings", method: "gkebackup/ListProjectsLocationsRestoreChannelsRestorePlanBindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restorePlanBindings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_restore_channels_restore_plan_bindings_match(f) }, { res, mode => distilled.json_body<ListRestorePlanBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1879,7 @@ pub fn list_projects_locations_restore_plans(req: ListProjectsLocationsRestorePl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsRestorePlans", method: "gkebackup/ListProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restorePlans")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<ListRestorePlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1937,7 @@ pub fn list_projects_locations_restore_plans_restores(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsRestorePlansRestores", method: "gkebackup/ListProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/restores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<ListRestoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1949,6 +1995,7 @@ pub fn list_projects_locations_restore_plans_restores_volume_restores(req: ListP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gkebackup.ListProjectsLocationsRestorePlansRestoresVolumeRestores", method: "gkebackup/ListProjectsLocationsRestorePlansRestoresVolumeRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+parent}/volumeRestores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_restore_plans_restores_volume_restores_match(f) }, { res, mode => distilled.json_body<ListVolumeRestoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2011,6 +2058,7 @@ pub fn patch_projects_locations_backup_channels(req: PatchProjectsLocationsBacku
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.PatchProjectsLocationsBackupChannels", method: "gkebackup/PatchProjectsLocationsBackupChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_backup_channels_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2070,6 +2118,7 @@ pub fn patch_projects_locations_backup_plans(req: PatchProjectsLocationsBackupPl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.PatchProjectsLocationsBackupPlans", method: "gkebackup/PatchProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2142,6 +2191,7 @@ pub fn patch_projects_locations_backup_plans_backups(req: PatchProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.PatchProjectsLocationsBackupPlansBackups", method: "gkebackup/PatchProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2240,7 @@ pub fn patch_projects_locations_restore_channels(req: PatchProjectsLocationsRest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.PatchProjectsLocationsRestoreChannels", method: "gkebackup/PatchProjectsLocationsRestoreChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_restore_channels_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2242,6 +2293,7 @@ pub fn patch_projects_locations_restore_plans(req: PatchProjectsLocationsRestore
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.PatchProjectsLocationsRestorePlans", method: "gkebackup/PatchProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2301,6 +2353,7 @@ pub fn patch_projects_locations_restore_plans_restores(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.PatchProjectsLocationsRestorePlansRestores", method: "gkebackup/PatchProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2342,6 +2395,7 @@ pub fn set_iam_policy_projects_locations_backup_plans(req: SetIamPolicyProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetIamPolicyProjectsLocationsBackupPlans", method: "gkebackup/SetIamPolicyProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2383,6 +2437,7 @@ pub fn set_iam_policy_projects_locations_backup_plans_backups(req: SetIamPolicyP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetIamPolicyProjectsLocationsBackupPlansBackups", method: "gkebackup/SetIamPolicyProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2424,6 +2479,7 @@ pub fn set_iam_policy_projects_locations_backup_plans_backups_volume_backups(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetIamPolicyProjectsLocationsBackupPlansBackupsVolumeBackups", method: "gkebackup/SetIamPolicyProjectsLocationsBackupPlansBackupsVolumeBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_backup_plans_backups_volume_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2465,6 +2521,7 @@ pub fn set_iam_policy_projects_locations_restore_plans(req: SetIamPolicyProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetIamPolicyProjectsLocationsRestorePlans", method: "gkebackup/SetIamPolicyProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2506,6 +2563,7 @@ pub fn set_iam_policy_projects_locations_restore_plans_restores(req: SetIamPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetIamPolicyProjectsLocationsRestorePlansRestores", method: "gkebackup/SetIamPolicyProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2605,7 @@ pub fn set_iam_policy_projects_locations_restore_plans_restores_volume_restores(
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetIamPolicyProjectsLocationsRestorePlansRestoresVolumeRestores", method: "gkebackup/SetIamPolicyProjectsLocationsRestorePlansRestoresVolumeRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_restore_plans_restores_volume_restores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2647,7 @@ pub fn set_tags_projects_locations_backup_plans(req: SetTagsProjectsLocationsBac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetTagsProjectsLocationsBackupPlans", method: "gkebackup/SetTagsProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}:setTags")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_tags_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<SetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2629,6 +2689,7 @@ pub fn set_tags_projects_locations_restore_plans(req: SetTagsProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.SetTagsProjectsLocationsRestorePlans", method: "gkebackup/SetTagsProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+name}:setTags")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_tags_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<SetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2671,6 +2732,7 @@ pub fn test_iam_permissions_projects_locations_backup_plans(req: TestIamPermissi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.TestIamPermissionsProjectsLocationsBackupPlans", method: "gkebackup/TestIamPermissionsProjectsLocationsBackupPlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_backup_plans_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2713,6 +2775,7 @@ pub fn test_iam_permissions_projects_locations_backup_plans_backups(req: TestIam
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.TestIamPermissionsProjectsLocationsBackupPlansBackups", method: "gkebackup/TestIamPermissionsProjectsLocationsBackupPlansBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_backup_plans_backups_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2755,6 +2818,7 @@ pub fn test_iam_permissions_projects_locations_backup_plans_backups_volume_backu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.TestIamPermissionsProjectsLocationsBackupPlansBackupsVolumeBackups", method: "gkebackup/TestIamPermissionsProjectsLocationsBackupPlansBackupsVolumeBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_backup_plans_backups_volume_backups_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2797,6 +2861,7 @@ pub fn test_iam_permissions_projects_locations_restore_plans(req: TestIamPermiss
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.TestIamPermissionsProjectsLocationsRestorePlans", method: "gkebackup/TestIamPermissionsProjectsLocationsRestorePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_restore_plans_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2839,6 +2904,7 @@ pub fn test_iam_permissions_projects_locations_restore_plans_restores(req: TestI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.TestIamPermissionsProjectsLocationsRestorePlansRestores", method: "gkebackup/TestIamPermissionsProjectsLocationsRestorePlansRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_restore_plans_restores_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2881,6 +2947,7 @@ pub fn test_iam_permissions_projects_locations_restore_plans_restores_volume_res
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gkebackup.TestIamPermissionsProjectsLocationsRestorePlansRestoresVolumeRestores", method: "gkebackup/TestIamPermissionsProjectsLocationsRestorePlansRestoresVolumeRestores", system: "gcp-api", attributes: [("gcp.client.service", .Str("gkebackup")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_restore_plans_restores_volume_restores_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

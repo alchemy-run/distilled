@@ -42,6 +42,7 @@ pub fn bulk_publish(req: BulkPublishRequest) -> BulkPublishResponse
     target.push("/bulkpublish")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.BulkPublish", method: "CognitoSync/BulkPublish", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/bulkpublish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_publish_match(f) }, { res, mode => distilled.json_body<BulkPublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> DeleteDatasetResponse
     distilled.push_label(mut target, "DatasetName", req.dataset_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.DeleteDataset", method: "CognitoSync/DeleteDataset", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("DatasetName", distilled.to_value(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { res, mode => distilled.json_body<DeleteDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     distilled.push_label(mut target, "DatasetName", req.dataset_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.DescribeDataset", method: "CognitoSync/DescribeDataset", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("DatasetName", distilled.to_value(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn describe_identity_pool_usage(req: DescribeIdentityPoolUsageRequest) -> De
     distilled.push_label(mut target, "IdentityPoolId", req.identity_pool_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.DescribeIdentityPoolUsage", method: "CognitoSync/DescribeIdentityPoolUsage", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_pool_usage_match(f) }, { res, mode => distilled.json_body<DescribeIdentityPoolUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +272,7 @@ pub fn describe_identity_usage(req: DescribeIdentityUsageRequest) -> DescribeIde
     distilled.push_label(mut target, "IdentityId", req.identity_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.DescribeIdentityUsage", method: "CognitoSync/DescribeIdentityUsage", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_usage_match(f) }, { res, mode => distilled.json_body<DescribeIdentityUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +315,7 @@ pub fn get_bulk_publish_details(req: GetBulkPublishDetailsRequest) -> GetBulkPub
     target.push("/getBulkPublishDetails")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.GetBulkPublishDetails", method: "CognitoSync/GetBulkPublishDetails", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/getBulkPublishDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bulk_publish_details_match(f) }, { res, mode => distilled.json_body<GetBulkPublishDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +360,7 @@ pub fn get_cognito_events(req: GetCognitoEventsRequest) -> GetCognitoEventsRespo
     target.push("/events")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.GetCognitoEvents", method: "CognitoSync/GetCognitoEvents", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cognito_events_match(f) }, { res, mode => distilled.json_body<GetCognitoEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +421,7 @@ pub fn get_identity_pool_configuration(req: GetIdentityPoolConfigurationRequest)
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.GetIdentityPoolConfiguration", method: "CognitoSync/GetIdentityPoolConfiguration", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_pool_configuration_match(f) }, { res, mode => distilled.json_body<GetIdentityPoolConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +490,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.ListDatasets", method: "CognitoSync/ListDatasets", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +554,7 @@ pub fn list_identity_pool_usage(req: ListIdentityPoolUsageRequest) -> ListIdenti
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.ListIdentityPoolUsage", method: "CognitoSync/ListIdentityPoolUsage", system: "aws-api", attributes: [("url.template", .Str("/identitypools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_pool_usage_match(f) }, { res, mode => distilled.json_body<ListIdentityPoolUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +631,7 @@ pub fn list_records(req: ListRecordsRequest) -> ListRecordsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.ListRecords", method: "CognitoSync/ListRecords", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/records"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("DatasetName", distilled.to_value(req.dataset_name)), ("lastSyncCount", distilled.told(req.last_sync_count)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("syncSessionToken", distilled.told(req.sync_session_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_records_match(f) }, { res, mode => distilled.json_body<ListRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +699,7 @@ pub fn register_device(req: RegisterDeviceRequest) -> RegisterDeviceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.RegisterDevice", method: "CognitoSync/RegisterDevice", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identity/{IdentityId}/device"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_device_match(f) }, { res, mode => distilled.json_body<RegisterDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +754,7 @@ pub fn set_cognito_events(req: SetCognitoEventsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.SetCognitoEvents", method: "CognitoSync/SetCognitoEvents", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_cognito_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +824,7 @@ pub fn set_identity_pool_configuration(req: SetIdentityPoolConfigurationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.SetIdentityPoolConfiguration", method: "CognitoSync/SetIdentityPoolConfiguration", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_identity_pool_configuration_match(f) }, { res, mode => distilled.json_body<SetIdentityPoolConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +892,7 @@ pub fn subscribe_to_dataset(req: SubscribeToDatasetRequest) -> ()
     distilled.push_label(mut target, "DeviceId", req.device_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.SubscribeToDataset", method: "CognitoSync/SubscribeToDataset", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("DatasetName", distilled.to_value(req.dataset_name)), ("DeviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_to_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +960,7 @@ pub fn unsubscribe_from_dataset(req: UnsubscribeFromDatasetRequest) -> ()
     distilled.push_label(mut target, "DeviceId", req.device_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.UnsubscribeFromDataset", method: "CognitoSync/UnsubscribeFromDataset", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}/subscriptions/{DeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("DatasetName", distilled.to_value(req.dataset_name)), ("DeviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unsubscribe_from_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1036,7 @@ pub fn update_records(req: UpdateRecordsRequest) -> UpdateRecordsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CognitoSync.UpdateRecords", method: "CognitoSync/UpdateRecords", system: "aws-api", attributes: [("url.template", .Str("/identitypools/{IdentityPoolId}/identities/{IdentityId}/datasets/{DatasetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentityPoolId", distilled.to_value(req.identity_pool_id)), ("IdentityId", distilled.to_value(req.identity_id)), ("DatasetName", distilled.to_value(req.dataset_name)), ("x-amz-Client-Context", distilled.told(req.client_context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_records_match(f) }, { res, mode => distilled.json_body<UpdateRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

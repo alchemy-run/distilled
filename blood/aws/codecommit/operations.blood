@@ -47,6 +47,7 @@ pub fn associate_approval_rule_template_with_repository(req: AssociateApprovalRu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.AssociateApprovalRuleTemplateWithRepository", method: "CodeCommit/AssociateApprovalRuleTemplateWithRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_approval_rule_template_with_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn batch_associate_approval_rule_template_with_repositories(req: BatchAssoci
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.BatchAssociateApprovalRuleTemplateWithRepositories", method: "CodeCommit/BatchAssociateApprovalRuleTemplateWithRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_approval_rule_template_with_repositories_match(f) }, { res, mode => distilled.json_body<BatchAssociateApprovalRuleTemplateWithRepositoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +172,7 @@ pub fn batch_describe_merge_conflicts(req: BatchDescribeMergeConflictsInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.BatchDescribeMergeConflicts", method: "CodeCommit/BatchDescribeMergeConflicts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_describe_merge_conflicts_match(f) }, { res, mode => distilled.json_body<BatchDescribeMergeConflictsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +235,7 @@ pub fn batch_disassociate_approval_rule_template_from_repositories(req: BatchDis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.BatchDisassociateApprovalRuleTemplateFromRepositories", method: "CodeCommit/BatchDisassociateApprovalRuleTemplateFromRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_approval_rule_template_from_repositories_match(f) }, { res, mode => distilled.json_body<BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +286,7 @@ pub fn batch_get_commits(req: BatchGetCommitsInput) -> BatchGetCommitsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.BatchGetCommits", method: "CodeCommit/BatchGetCommits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_commits_match(f) }, { res, mode => distilled.json_body<BatchGetCommitsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +338,7 @@ pub fn batch_get_repositories(req: BatchGetRepositoriesInput) -> BatchGetReposit
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.BatchGetRepositories", method: "CodeCommit/BatchGetRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_repositories_match(f) }, { res, mode => distilled.json_body<BatchGetRepositoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +389,7 @@ pub fn create_approval_rule_template(req: CreateApprovalRuleTemplateInput) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreateApprovalRuleTemplate", method: "CodeCommit/CreateApprovalRuleTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_approval_rule_template_match(f) }, { res, mode => distilled.json_body<CreateApprovalRuleTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +444,7 @@ pub fn create_branch(req: CreateBranchInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreateBranch", method: "CodeCommit/CreateBranch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +535,7 @@ pub fn create_commit(req: CreateCommitInput) -> CreateCommitOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreateCommit", method: "CodeCommit/CreateCommit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_commit_match(f) }, { res, mode => distilled.json_body<CreateCommitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +632,7 @@ pub fn create_pull_request(req: CreatePullRequestInput) -> CreatePullRequestOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreatePullRequest", method: "CodeCommit/CreatePullRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pull_request_match(f) }, { res, mode => distilled.json_body<CreatePullRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +704,7 @@ pub fn create_pull_request_approval_rule(req: CreatePullRequestApprovalRuleInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreatePullRequestApprovalRule", method: "CodeCommit/CreatePullRequestApprovalRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pull_request_approval_rule_match(f) }, { res, mode => distilled.json_body<CreatePullRequestApprovalRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +769,7 @@ pub fn create_repository(req: CreateRepositoryInput) -> CreateRepositoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreateRepository", method: "CodeCommit/CreateRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_match(f) }, { res, mode => distilled.json_body<CreateRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +867,7 @@ pub fn create_unreferenced_merge_commit(req: CreateUnreferencedMergeCommitInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.CreateUnreferencedMergeCommit", method: "CodeCommit/CreateUnreferencedMergeCommit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_unreferenced_merge_commit_match(f) }, { res, mode => distilled.json_body<CreateUnreferencedMergeCommitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +937,7 @@ pub fn delete_approval_rule_template(req: DeleteApprovalRuleTemplateInput) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DeleteApprovalRuleTemplate", method: "CodeCommit/DeleteApprovalRuleTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_approval_rule_template_match(f) }, { res, mode => distilled.json_body<DeleteApprovalRuleTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +983,7 @@ pub fn delete_branch(req: DeleteBranchInput) -> DeleteBranchOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DeleteBranch", method: "CodeCommit/DeleteBranch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { res, mode => distilled.json_body<DeleteBranchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1028,7 @@ pub fn delete_comment_content(req: DeleteCommentContentInput) -> DeleteCommentCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DeleteCommentContent", method: "CodeCommit/DeleteCommentContent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_comment_content_match(f) }, { res, mode => distilled.json_body<DeleteCommentContentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1093,7 @@ pub fn delete_file(req: DeleteFileInput) -> DeleteFileOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DeleteFile", method: "CodeCommit/DeleteFile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { res, mode => distilled.json_body<DeleteFileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1162,7 @@ pub fn delete_pull_request_approval_rule(req: DeletePullRequestApprovalRuleInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DeletePullRequestApprovalRule", method: "CodeCommit/DeletePullRequestApprovalRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pull_request_approval_rule_match(f) }, { res, mode => distilled.json_body<DeletePullRequestApprovalRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1214,7 @@ pub fn delete_repository(req: DeleteRepositoryInput) -> DeleteRepositoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DeleteRepository", method: "CodeCommit/DeleteRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_match(f) }, { res, mode => distilled.json_body<DeleteRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1284,7 @@ pub fn describe_merge_conflicts(req: DescribeMergeConflictsInput) -> DescribeMer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DescribeMergeConflicts", method: "CodeCommit/DescribeMergeConflicts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_merge_conflicts_match(f) }, { res, mode => distilled.json_body<DescribeMergeConflictsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1370,7 @@ pub fn describe_pull_request_events(req: DescribePullRequestEventsInput) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DescribePullRequestEvents", method: "CodeCommit/DescribePullRequestEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pull_request_events_match(f) }, { res, mode => distilled.json_body<DescribePullRequestEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1444,7 @@ pub fn disassociate_approval_rule_template_from_repository(req: DisassociateAppr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.DisassociateApprovalRuleTemplateFromRepository", method: "CodeCommit/DisassociateApprovalRuleTemplateFromRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_approval_rule_template_from_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1476,6 +1498,7 @@ pub fn evaluate_pull_request_approval_rules(req: EvaluatePullRequestApprovalRule
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.EvaluatePullRequestApprovalRules", method: "CodeCommit/EvaluatePullRequestApprovalRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => evaluate_pull_request_approval_rules_match(f) }, { res, mode => distilled.json_body<EvaluatePullRequestApprovalRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1542,7 @@ pub fn get_approval_rule_template(req: GetApprovalRuleTemplateInput) -> GetAppro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetApprovalRuleTemplate", method: "CodeCommit/GetApprovalRuleTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approval_rule_template_match(f) }, { res, mode => distilled.json_body<GetApprovalRuleTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1588,7 @@ pub fn get_blob(req: GetBlobInput) -> GetBlobOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetBlob", method: "CodeCommit/GetBlob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blob_match(f) }, { res, mode => distilled.json_body<GetBlobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1630,6 +1655,7 @@ pub fn get_blob_differences(req: GetBlobDifferencesInput) -> GetBlobDifferencesO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetBlobDifferences", method: "CodeCommit/GetBlobDifferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blob_differences_match(f) }, { res, mode => distilled.json_body<GetBlobDifferencesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1720,6 +1746,7 @@ pub fn get_branch(req: GetBranchInput) -> GetBranchOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetBranch", method: "CodeCommit/GetBranch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_branch_match(f) }, { res, mode => distilled.json_body<GetBranchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1772,6 +1799,7 @@ pub fn get_comment(req: GetCommentInput) -> GetCommentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetComment", method: "CodeCommit/GetComment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comment_match(f) }, { res, mode => distilled.json_body<GetCommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1849,7 @@ pub fn get_comment_reactions(req: GetCommentReactionsInput) -> GetCommentReactio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetCommentReactions", method: "CodeCommit/GetCommentReactions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comment_reactions_match(f) }, { res, mode => distilled.json_body<GetCommentReactionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1922,7 @@ pub fn get_comments_for_compared_commit(req: GetCommentsForComparedCommitInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetCommentsForComparedCommit", method: "CodeCommit/GetCommentsForComparedCommit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_for_compared_commit_match(f) }, { res, mode => distilled.json_body<GetCommentsForComparedCommitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2005,7 @@ pub fn get_comments_for_pull_request(req: GetCommentsForPullRequestInput) -> Get
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetCommentsForPullRequest", method: "CodeCommit/GetCommentsForPullRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_for_pull_request_match(f) }, { res, mode => distilled.json_body<GetCommentsForPullRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2080,7 @@ pub fn get_commit(req: GetCommitInput) -> GetCommitOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetCommit", method: "CodeCommit/GetCommit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_commit_match(f) }, { res, mode => distilled.json_body<GetCommitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2147,7 @@ pub fn get_differences(req: GetDifferencesInput) -> GetDifferencesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetDifferences", method: "CodeCommit/GetDifferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_differences_match(f) }, { res, mode => distilled.json_body<GetDifferencesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2192,6 +2225,7 @@ pub fn get_file(req: GetFileInput) -> GetFileOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetFile", method: "CodeCommit/GetFile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_match(f) }, { res, mode => distilled.json_body<GetFileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2250,6 +2284,7 @@ pub fn get_folder(req: GetFolderInput) -> GetFolderOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetFolder", method: "CodeCommit/GetFolder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folder_match(f) }, { res, mode => distilled.json_body<GetFolderOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2309,6 +2344,7 @@ pub fn get_merge_commit(req: GetMergeCommitInput) -> GetMergeCommitOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetMergeCommit", method: "CodeCommit/GetMergeCommit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_merge_commit_match(f) }, { res, mode => distilled.json_body<GetMergeCommitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2381,6 +2417,7 @@ pub fn get_merge_conflicts(req: GetMergeConflictsInput) -> GetMergeConflictsOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetMergeConflicts", method: "CodeCommit/GetMergeConflicts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_merge_conflicts_match(f) }, { res, mode => distilled.json_body<GetMergeConflictsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2470,6 +2507,7 @@ pub fn get_merge_options(req: GetMergeOptionsInput) -> GetMergeOptionsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetMergeOptions", method: "CodeCommit/GetMergeOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_merge_options_match(f) }, { res, mode => distilled.json_body<GetMergeOptionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2523,6 +2561,7 @@ pub fn get_pull_request(req: GetPullRequestInput) -> GetPullRequestOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetPullRequest", method: "CodeCommit/GetPullRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_request_match(f) }, { res, mode => distilled.json_body<GetPullRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2572,6 +2611,7 @@ pub fn get_pull_request_approval_states(req: GetPullRequestApprovalStatesInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetPullRequestApprovalStates", method: "CodeCommit/GetPullRequestApprovalStates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_request_approval_states_match(f) }, { res, mode => distilled.json_body<GetPullRequestApprovalStatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2624,6 +2664,7 @@ pub fn get_pull_request_override_state(req: GetPullRequestOverrideStateInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetPullRequestOverrideState", method: "CodeCommit/GetPullRequestOverrideState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_request_override_state_match(f) }, { res, mode => distilled.json_body<GetPullRequestOverrideStateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2675,6 +2716,7 @@ pub fn get_repository(req: GetRepositoryInput) -> GetRepositoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetRepository", method: "CodeCommit/GetRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_match(f) }, { res, mode => distilled.json_body<GetRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2762,7 @@ pub fn get_repository_triggers(req: GetRepositoryTriggersInput) -> GetRepository
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.GetRepositoryTriggers", method: "CodeCommit/GetRepositoryTriggers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_triggers_match(f) }, { res, mode => distilled.json_body<GetRepositoryTriggersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2762,6 +2805,7 @@ pub fn list_approval_rule_templates(req: ListApprovalRuleTemplatesInput) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListApprovalRuleTemplates", method: "CodeCommit/ListApprovalRuleTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_approval_rule_templates_match(f) }, { res, mode => distilled.json_body<ListApprovalRuleTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2821,6 +2865,7 @@ pub fn list_associated_approval_rule_templates_for_repository(req: ListAssociate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListAssociatedApprovalRuleTemplatesForRepository", method: "CodeCommit/ListAssociatedApprovalRuleTemplatesForRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_approval_rule_templates_for_repository_match(f) }, { res, mode => distilled.json_body<ListAssociatedApprovalRuleTemplatesForRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2886,6 +2931,7 @@ pub fn list_branches(req: ListBranchesInput) -> ListBranchesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListBranches", method: "CodeCommit/ListBranches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_branches_match(f) }, { res, mode => distilled.json_body<ListBranchesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2976,6 +3022,7 @@ pub fn list_file_commit_history(req: ListFileCommitHistoryRequest) -> ListFileCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListFileCommitHistory", method: "CodeCommit/ListFileCommitHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_commit_history_match(f) }, { res, mode => distilled.json_body<ListFileCommitHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3053,6 +3100,7 @@ pub fn list_pull_requests(req: ListPullRequestsInput) -> ListPullRequestsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListPullRequests", method: "CodeCommit/ListPullRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pull_requests_match(f) }, { res, mode => distilled.json_body<ListPullRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3164,7 @@ pub fn list_repositories(req: ListRepositoriesInput) -> ListRepositoriesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListRepositories", method: "CodeCommit/ListRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_match(f) }, { res, mode => distilled.json_body<ListRepositoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3194,6 +3243,7 @@ pub fn list_repositories_for_approval_rule_template(req: ListRepositoriesForAppr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListRepositoriesForApprovalRuleTemplate", method: "CodeCommit/ListRepositoriesForApprovalRuleTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_for_approval_rule_template_match(f) }, { res, mode => distilled.json_body<ListRepositoriesForApprovalRuleTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3257,6 +3307,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.ListTagsForResource", method: "CodeCommit/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3312,6 +3363,7 @@ pub fn merge_branches_by_fast_forward(req: MergeBranchesByFastForwardInput) -> M
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.MergeBranchesByFastForward", method: "CodeCommit/MergeBranchesByFastForward", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_branches_by_fast_forward_match(f) }, { res, mode => distilled.json_body<MergeBranchesByFastForwardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3409,6 +3461,7 @@ pub fn merge_branches_by_squash(req: MergeBranchesBySquashInput) -> MergeBranche
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.MergeBranchesBySquash", method: "CodeCommit/MergeBranchesBySquash", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_branches_by_squash_match(f) }, { res, mode => distilled.json_body<MergeBranchesBySquashOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3526,6 +3579,7 @@ pub fn merge_branches_by_three_way(req: MergeBranchesByThreeWayInput) -> MergeBr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.MergeBranchesByThreeWay", method: "CodeCommit/MergeBranchesByThreeWay", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_branches_by_three_way_match(f) }, { res, mode => distilled.json_body<MergeBranchesByThreeWayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3671,7 @@ pub fn merge_pull_request_by_fast_forward(req: MergePullRequestByFastForwardInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.MergePullRequestByFastForward", method: "CodeCommit/MergePullRequestByFastForward", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_pull_request_by_fast_forward_match(f) }, { res, mode => distilled.json_body<MergePullRequestByFastForwardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3714,6 +3769,7 @@ pub fn merge_pull_request_by_squash(req: MergePullRequestBySquashInput) -> Merge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.MergePullRequestBySquash", method: "CodeCommit/MergePullRequestBySquash", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_pull_request_by_squash_match(f) }, { res, mode => distilled.json_body<MergePullRequestBySquashOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3830,6 +3886,7 @@ pub fn merge_pull_request_by_three_way(req: MergePullRequestByThreeWayInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.MergePullRequestByThreeWay", method: "CodeCommit/MergePullRequestByThreeWay", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_pull_request_by_three_way_match(f) }, { res, mode => distilled.json_body<MergePullRequestByThreeWayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3914,6 +3971,7 @@ pub fn override_pull_request_approval_rules(req: OverridePullRequestApprovalRule
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.OverridePullRequestApprovalRules", method: "CodeCommit/OverridePullRequestApprovalRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => override_pull_request_approval_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3987,6 +4045,7 @@ pub fn post_comment_for_compared_commit(req: PostCommentForComparedCommitInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.PostCommentForComparedCommit", method: "CodeCommit/PostCommentForComparedCommit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_comment_for_compared_commit_match(f) }, { res, mode => distilled.json_body<PostCommentForComparedCommitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4073,6 +4132,7 @@ pub fn post_comment_for_pull_request(req: PostCommentForPullRequestInput) -> Pos
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.PostCommentForPullRequest", method: "CodeCommit/PostCommentForPullRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_comment_for_pull_request_match(f) }, { res, mode => distilled.json_body<PostCommentForPullRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4141,6 +4201,7 @@ pub fn post_comment_reply(req: PostCommentReplyInput) -> PostCommentReplyOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.PostCommentReply", method: "CodeCommit/PostCommentReply", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_comment_reply_match(f) }, { res, mode => distilled.json_body<PostCommentReplyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4188,6 +4249,7 @@ pub fn put_comment_reaction(req: PutCommentReactionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.PutCommentReaction", method: "CodeCommit/PutCommentReaction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_comment_reaction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4263,6 +4325,7 @@ pub fn put_file(req: PutFileInput) -> PutFileOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.PutFile", method: "CodeCommit/PutFile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_file_match(f) }, { res, mode => distilled.json_body<PutFileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4344,6 +4407,7 @@ pub fn put_repository_triggers(req: PutRepositoryTriggersInput) -> PutRepository
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.PutRepositoryTriggers", method: "CodeCommit/PutRepositoryTriggers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_repository_triggers_match(f) }, { res, mode => distilled.json_body<PutRepositoryTriggersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4407,6 +4471,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.TagResource", method: "CodeCommit/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4469,6 +4534,7 @@ pub fn test_repository_triggers(req: TestRepositoryTriggersInput) -> TestReposit
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.TestRepositoryTriggers", method: "CodeCommit/TestRepositoryTriggers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_repository_triggers_match(f) }, { res, mode => distilled.json_body<TestRepositoryTriggersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4532,6 +4598,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UntagResource", method: "CodeCommit/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4579,6 +4646,7 @@ pub fn update_approval_rule_template_content(req: UpdateApprovalRuleTemplateCont
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateApprovalRuleTemplateContent", method: "CodeCommit/UpdateApprovalRuleTemplateContent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approval_rule_template_content_match(f) }, { res, mode => distilled.json_body<UpdateApprovalRuleTemplateContentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4619,6 +4687,7 @@ pub fn update_approval_rule_template_description(req: UpdateApprovalRuleTemplate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateApprovalRuleTemplateDescription", method: "CodeCommit/UpdateApprovalRuleTemplateDescription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approval_rule_template_description_match(f) }, { res, mode => distilled.json_body<UpdateApprovalRuleTemplateDescriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4657,6 +4726,7 @@ pub fn update_approval_rule_template_name(req: UpdateApprovalRuleTemplateNameInp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateApprovalRuleTemplateName", method: "CodeCommit/UpdateApprovalRuleTemplateName", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approval_rule_template_name_match(f) }, { res, mode => distilled.json_body<UpdateApprovalRuleTemplateNameOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4698,6 +4768,7 @@ pub fn update_comment(req: UpdateCommentInput) -> UpdateCommentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateComment", method: "CodeCommit/UpdateComment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_comment_match(f) }, { res, mode => distilled.json_body<UpdateCommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4748,6 +4819,7 @@ pub fn update_default_branch(req: UpdateDefaultBranchInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateDefaultBranch", method: "CodeCommit/UpdateDefaultBranch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4809,6 +4881,7 @@ pub fn update_pull_request_approval_rule_content(req: UpdatePullRequestApprovalR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdatePullRequestApprovalRuleContent", method: "CodeCommit/UpdatePullRequestApprovalRuleContent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pull_request_approval_rule_content_match(f) }, { res, mode => distilled.json_body<UpdatePullRequestApprovalRuleContentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4873,6 +4946,7 @@ pub fn update_pull_request_approval_state(req: UpdatePullRequestApprovalStateInp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdatePullRequestApprovalState", method: "CodeCommit/UpdatePullRequestApprovalState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pull_request_approval_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4924,6 +4998,7 @@ pub fn update_pull_request_description(req: UpdatePullRequestDescriptionInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdatePullRequestDescription", method: "CodeCommit/UpdatePullRequestDescription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pull_request_description_match(f) }, { res, mode => distilled.json_body<UpdatePullRequestDescriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4970,6 +5045,7 @@ pub fn update_pull_request_status(req: UpdatePullRequestStatusInput) -> UpdatePu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdatePullRequestStatus", method: "CodeCommit/UpdatePullRequestStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pull_request_status_match(f) }, { res, mode => distilled.json_body<UpdatePullRequestStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5017,6 +5093,7 @@ pub fn update_pull_request_title(req: UpdatePullRequestTitleInput) -> UpdatePull
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdatePullRequestTitle", method: "CodeCommit/UpdatePullRequestTitle", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pull_request_title_match(f) }, { res, mode => distilled.json_body<UpdatePullRequestTitleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5066,6 +5143,7 @@ pub fn update_repository_description(req: UpdateRepositoryDescriptionInput) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateRepositoryDescription", method: "CodeCommit/UpdateRepositoryDescription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repository_description_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5117,6 +5195,7 @@ pub fn update_repository_encryption_key(req: UpdateRepositoryEncryptionKeyInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateRepositoryEncryptionKey", method: "CodeCommit/UpdateRepositoryEncryptionKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repository_encryption_key_match(f) }, { res, mode => distilled.json_body<UpdateRepositoryEncryptionKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5167,6 +5246,7 @@ pub fn update_repository_name(req: UpdateRepositoryNameInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCommit.UpdateRepositoryName", method: "CodeCommit/UpdateRepositoryName", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repository_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

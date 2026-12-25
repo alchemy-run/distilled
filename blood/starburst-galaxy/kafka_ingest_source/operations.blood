@@ -34,6 +34,7 @@ pub fn create_kafka_ingest_source(req: CreateKafkaIngestSourceRequest) -> KafkaI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateKafkaIngestSource", method: "KafkaIngestSourceService/CreateKafkaIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/kafkaIngestSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_kafka_ingest_source_match(f) }, { res, mode => distilled.json_body<KafkaIngestSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_kafka_ingest_source(req: DeleteKafkaIngestSourceRequest) -> ()
     distilled.push_label(mut target, "kafkaIngestSourceId", req.kafka_ingest_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteKafkaIngestSource", method: "KafkaIngestSourceService/DeleteKafkaIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/kafkaIngestSource/{kafkaIngestSourceId}")), ("starburst_galaxy.kafka_ingest_source_id", .Str(req.kafka_ingest_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("kafkaIngestSourceId", distilled.to_value(req.kafka_ingest_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_kafka_ingest_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_kafka_ingest_source(req: GetKafkaIngestSourceRequest) -> KafkaIngestS
     distilled.push_label(mut target, "kafkaIngestSourceId", req.kafka_ingest_source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetKafkaIngestSource", method: "KafkaIngestSourceService/GetKafkaIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/kafkaIngestSource/{kafkaIngestSourceId}")), ("starburst_galaxy.kafka_ingest_source_id", .Str(req.kafka_ingest_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("kafkaIngestSourceId", distilled.to_value(req.kafka_ingest_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kafka_ingest_source_match(f) }, { res, mode => distilled.json_body<KafkaIngestSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn list_kafka_ingest_sources(req: ListKafkaIngestSourcesRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListKafkaIngestSources", method: "KafkaIngestSourceService/ListKafkaIngestSources", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/kafkaIngestSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kafka_ingest_sources_match(f) }, { res, mode => distilled.json_body<PaginatedKafkaIngestSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn update_kafka_ingest_source(req: UpdateKafkaIngestSourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateKafkaIngestSource", method: "KafkaIngestSourceService/UpdateKafkaIngestSource", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/kafkaIngestSource/{kafkaIngestSourceId}")), ("starburst_galaxy.kafka_ingest_source_id", .Str(req.kafka_ingest_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("kafkaIngestSourceId", distilled.to_value(req.kafka_ingest_source_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_kafka_ingest_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

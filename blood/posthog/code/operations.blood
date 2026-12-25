@@ -16,6 +16,7 @@ pub fn list_code_sandbox_pricing(req: ListCodeSandboxPricingRequest) -> SandboxC
     let target: str = "/api/code/sandbox-pricing/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCodeSandboxPricing", method: "Code/ListCodeSandboxPricing", system: "posthog-api", attributes: [("url.template", .Str("/api/code/sandbox-pricing/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SandboxComputePricing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

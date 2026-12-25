@@ -41,6 +41,7 @@ pub fn create_agreement_acceptance(req: CreateAgreementAcceptanceInput) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.CreateAgreementAcceptance", method: "EndUserMessaging/CreateAgreementAcceptance", system: "aws-api", attributes: [("url.template", .Str("/v1/agreement-acceptances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["agreementUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_agreement_acceptance_match(f) }, { res, mode => distilled.json_body<CreateAgreementAcceptanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_brand_profile(req: CreateBrandProfileInput) -> CreateBrandProfileO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.CreateBrandProfile", method: "EndUserMessaging/CreateBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_brand_profile_match(f) }, { res, mode => distilled.json_body<CreateBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn create_brand_profile_attributes(req: CreateBrandProfileAttributesInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.CreateBrandProfileAttributes", method: "EndUserMessaging/CreateBrandProfileAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], ["attachmentBody", "attributeName", "attributeValue", "clientToken", "description"], ["attributeName", "mediaDownloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_brand_profile_attributes_match(f) }, { res, mode => distilled.json_body<CreateBrandProfileAttributesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn create_brand_profile_from_registration(req: CreateBrandProfileFromRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.CreateBrandProfileFromRegistration", method: "EndUserMessaging/CreateBrandProfileFromRegistration", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/create-from-registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_brand_profile_from_registration_match(f) }, { res, mode => distilled.json_body<CreateBrandProfileFromRegistrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +251,7 @@ pub fn create_notify_code_configuration(req: CreateNotifyCodeConfigurationInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.CreateNotifyCodeConfiguration", method: "EndUserMessaging/CreateNotifyCodeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientToken", "destinationCountryParameters", "inlineTemplateBody"], ["destinationCountryParameters", "inlineTemplateBody"], []) }
     match move distilled.execute(op, to, call, { f => create_notify_code_configuration_match(f) }, { res, mode => distilled.json_body<CreateNotifyCodeConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +302,7 @@ pub fn create_registrations_from_brand_profile(req: CreateRegistrationsFromBrand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.CreateRegistrationsFromBrandProfile", method: "EndUserMessaging/CreateRegistrationsFromBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/create-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], ["clientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_registrations_from_brand_profile_match(f) }, { res, mode => distilled.json_body<CreateRegistrationsFromBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +343,7 @@ pub fn delete_agreement_acceptance(req: DeleteAgreementAcceptanceInput) -> ()
     distilled.push_greedy_label(mut target, "acceptanceId", req.acceptance_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.DeleteAgreementAcceptance", method: "EndUserMessaging/DeleteAgreementAcceptance", system: "aws-api", attributes: [("url.template", .Str("/v1/agreement-acceptances/{acceptanceId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("acceptanceId", distilled.to_value(req.acceptance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agreement_acceptance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +383,7 @@ pub fn delete_brand_profile(req: DeleteBrandProfileInput) -> DeleteBrandProfileO
     distilled.push_greedy_label(mut target, "brandProfileId", req.brand_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.DeleteBrandProfile", method: "EndUserMessaging/DeleteBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_brand_profile_match(f) }, { res, mode => distilled.json_body<DeleteBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +426,7 @@ pub fn delete_brand_profile_attribute(req: DeleteBrandProfileAttributeInput) -> 
     distilled.push_label(mut target, "attributeName", "${req.attribute_name.expose()}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.DeleteBrandProfileAttribute", method: "EndUserMessaging/DeleteBrandProfileAttribute", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id)), ("attributeName", distilled.told_secret(true))], ["attributeName"], ["attributeName"], []) }
     match move distilled.execute(op, to, call, { f => delete_brand_profile_attribute_match(f) }, { res, mode => distilled.json_body<DeleteBrandProfileAttributeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +467,7 @@ pub fn delete_notify_code_configuration(req: DeleteNotifyCodeConfigurationInput)
     distilled.push_greedy_label(mut target, "notifyCodeConfigurationId", req.notify_code_configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.DeleteNotifyCodeConfiguration", method: "EndUserMessaging/DeleteNotifyCodeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-configurations/{notifyCodeConfigurationId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notifyCodeConfigurationId", distilled.to_value(req.notify_code_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notify_code_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +508,7 @@ pub fn get_agreement(req: GetAgreementInput) -> GetAgreementOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.GetAgreement", method: "EndUserMessaging/GetAgreement", system: "aws-api", attributes: [("url.template", .Str("/v1/agreements/{agreementName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementName", distilled.to_value(req.agreement_name)), ("agreementVersion", distilled.told(req.agreement_version))], [], ["agreementUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_match(f) }, { res, mode => distilled.json_body<GetAgreementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +547,7 @@ pub fn get_agreement_acceptance(req: GetAgreementAcceptanceInput) -> GetAgreemen
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.GetAgreementAcceptance", method: "EndUserMessaging/GetAgreementAcceptance", system: "aws-api", attributes: [("url.template", .Str("/v1/agreement-acceptances/{acceptanceId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("acceptanceId", distilled.to_value(req.acceptance_id)), ("includeAgreement", distilled.told(req.include_agreement))], [], ["agreementUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_agreement_acceptance_match(f) }, { res, mode => distilled.json_body<GetAgreementAcceptanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +586,7 @@ pub fn get_brand_profile(req: GetBrandProfileInput) -> GetBrandProfileOutput
     distilled.push_greedy_label(mut target, "brandProfileId", req.brand_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.GetBrandProfile", method: "EndUserMessaging/GetBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_brand_profile_match(f) }, { res, mode => distilled.json_body<GetBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +625,7 @@ pub fn get_brand_profile_attribute(req: GetBrandProfileAttributeInput) -> GetBra
     distilled.push_label(mut target, "attributeName", "${req.attribute_name.expose()}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.GetBrandProfileAttribute", method: "EndUserMessaging/GetBrandProfileAttribute", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id)), ("attributeName", distilled.told_secret(true))], ["attributeName"], ["attributeName", "attributeValue", "description", "mediaDownloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_brand_profile_attribute_match(f) }, { res, mode => distilled.json_body<GetBrandProfileAttributeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -649,6 +663,7 @@ pub fn get_job(req: GetJobInput) -> Job
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.GetJob", method: "EndUserMessaging/GetJob", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +700,7 @@ pub fn get_notify_code_configuration(req: GetNotifyCodeConfigurationInput) -> Ge
     distilled.push_greedy_label(mut target, "notifyCodeConfigurationId", req.notify_code_configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.GetNotifyCodeConfiguration", method: "EndUserMessaging/GetNotifyCodeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-configurations/{notifyCodeConfigurationId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notifyCodeConfigurationId", distilled.to_value(req.notify_code_configuration_id))], [], ["destinationCountryParameters", "inlineTemplateBody"], []) }
     match move distilled.execute(op, to, call, { f => get_notify_code_configuration_match(f) }, { res, mode => distilled.json_body<GetNotifyCodeConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +744,7 @@ pub fn list_agreement_acceptances(req: ListAgreementAcceptancesInput) -> ListAgr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListAgreementAcceptances", method: "EndUserMessaging/ListAgreementAcceptances", system: "aws-api", attributes: [("url.template", .Str("/v1/agreement-acceptances/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["agreementUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_agreement_acceptances_match(f) }, { res, mode => distilled.json_body<ListAgreementAcceptancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +821,7 @@ pub fn list_agreements(req: ListAgreementsInput) -> ListAgreementsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListAgreements", method: "EndUserMessaging/ListAgreements", system: "aws-api", attributes: [("url.template", .Str("/v1/agreements/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["agreementUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_agreements_match(f) }, { res, mode => distilled.json_body<ListAgreementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +898,7 @@ pub fn list_brand_profile_attributes(req: ListBrandProfileAttributesInput) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListBrandProfileAttributes", method: "EndUserMessaging/ListBrandProfileAttributes", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["attributeName", "description"], []) }
     match move distilled.execute(op, to, call, { f => list_brand_profile_attributes_match(f) }, { res, mode => distilled.json_body<ListBrandProfileAttributesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +973,7 @@ pub fn list_brand_profiles(req: ListBrandProfilesInput) -> ListBrandProfilesOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListBrandProfiles", method: "EndUserMessaging/ListBrandProfiles", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_brand_profiles_match(f) }, { res, mode => distilled.json_body<ListBrandProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1056,7 @@ pub fn list_jobs(req: ListJobsInput) -> ListJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListJobs", method: "EndUserMessaging/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status)), ("brandProfileId", distilled.told(req.brand_profile_id)), ("operationType", distilled.told(req.operation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1129,7 @@ pub fn list_notify_code_configurations(req: ListNotifyCodeConfigurationsInput) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListNotifyCodeConfigurations", method: "EndUserMessaging/ListNotifyCodeConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["destinationCountryParameters", "inlineTemplateBody"], []) }
     match move distilled.execute(op, to, call, { f => list_notify_code_configurations_match(f) }, { res, mode => distilled.json_body<ListNotifyCodeConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1207,7 @@ pub fn list_registrations_from_brand_profile(req: ListRegistrationsFromBrandProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListRegistrationsFromBrandProfile", method: "EndUserMessaging/ListRegistrationsFromBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_registrations_from_brand_profile_match(f) }, { res, mode => distilled.json_body<ListRegistrationsFromBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1278,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ListTagsForResource", method: "EndUserMessaging/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1311,6 +1335,7 @@ pub fn send_notify_code_verification(req: SendNotifyCodeVerificationInput) -> Se
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.SendNotifyCodeVerification", method: "EndUserMessaging/SendNotifyCodeVerification", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-verifications/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["context", "destinationCountryParameters", "destinationIdentity", "inlineTemplateBody"], [], []) }
     match move distilled.execute(op, to, call, { f => send_notify_code_verification_match(f) }, { res, mode => distilled.json_body<SendNotifyCodeVerificationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1357,6 +1382,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.TagResource", method: "EndUserMessaging/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1395,6 +1421,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UntagResource", method: "EndUserMessaging/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1442,6 +1469,7 @@ pub fn update_agreement_acceptance(req: UpdateAgreementAcceptanceInput) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UpdateAgreementAcceptance", method: "EndUserMessaging/UpdateAgreementAcceptance", system: "aws-api", attributes: [("url.template", .Str("/v1/agreement-acceptances/{acceptanceId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("acceptanceId", distilled.to_value(req.acceptance_id))], [], ["agreementUrl"], []) }
     match move distilled.execute(op, to, call, { f => update_agreement_acceptance_match(f) }, { res, mode => distilled.json_body<UpdateAgreementAcceptanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1489,6 +1517,7 @@ pub fn update_brand_profile(req: UpdateBrandProfileInput) -> UpdateBrandProfileO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UpdateBrandProfile", method: "EndUserMessaging/UpdateBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_brand_profile_match(f) }, { res, mode => distilled.json_body<UpdateBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1539,6 +1568,7 @@ pub fn update_brand_profile_attribute(req: UpdateBrandProfileAttributeInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UpdateBrandProfileAttribute", method: "EndUserMessaging/UpdateBrandProfileAttribute", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/attributes/{attributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id)), ("attributeName", distilled.told_secret(true))], ["attributeName", "attributeValue", "description"], ["attributeName", "attributeValue", "description"], []) }
     match move distilled.execute(op, to, call, { f => update_brand_profile_attribute_match(f) }, { res, mode => distilled.json_body<UpdateBrandProfileAttributeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1620,7 @@ pub fn update_brand_profile_from_registration(req: UpdateBrandProfileFromRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UpdateBrandProfileFromRegistration", method: "EndUserMessaging/UpdateBrandProfileFromRegistration", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/update-from-registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], ["clientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_brand_profile_from_registration_match(f) }, { res, mode => distilled.json_body<UpdateBrandProfileFromRegistrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1640,6 +1671,7 @@ pub fn update_notify_code_configuration(req: UpdateNotifyCodeConfigurationInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UpdateNotifyCodeConfiguration", method: "EndUserMessaging/UpdateNotifyCodeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-configurations/{notifyCodeConfigurationId+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notifyCodeConfigurationId", distilled.to_value(req.notify_code_configuration_id))], ["destinationCountryParameters", "inlineTemplateBody"], ["destinationCountryParameters", "inlineTemplateBody"], []) }
     match move distilled.execute(op, to, call, { f => update_notify_code_configuration_match(f) }, { res, mode => distilled.json_body<UpdateNotifyCodeConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1722,7 @@ pub fn update_registrations_from_brand_profile(req: UpdateRegistrationsFromBrand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.UpdateRegistrationsFromBrandProfile", method: "EndUserMessaging/UpdateRegistrationsFromBrandProfile", system: "aws-api", attributes: [("url.template", .Str("/v1/brand-profiles/{brandProfileId}/update-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("brandProfileId", distilled.to_value(req.brand_profile_id))], ["clientToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_registrations_from_brand_profile_match(f) }, { res, mode => distilled.json_body<UpdateRegistrationsFromBrandProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1767,7 @@ pub fn validate_notify_code_verification(req: ValidateNotifyCodeVerificationInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EndUserMessaging.ValidateNotifyCodeVerification", method: "EndUserMessaging/ValidateNotifyCodeVerification", system: "aws-api", attributes: [("url.template", .Str("/v1/notify-code-verifications/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["code", "destinationIdentity"], [], []) }
     match move distilled.execute(op, to, call, { f => validate_notify_code_verification_match(f) }, { res, mode => distilled.json_body<ValidateNotifyCodeVerificationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

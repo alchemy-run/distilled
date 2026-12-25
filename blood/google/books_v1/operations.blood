@@ -50,6 +50,7 @@ pub fn accept_promooffer(req: AcceptPromoofferRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.AcceptPromooffer", method: "books/AcceptPromooffer", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/promooffer/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.told(req.volume_id)), ("offerId", distilled.told(req.offer_id)), ("androidId", distilled.told(req.android_id)), ("manufacturer", distilled.told(req.manufacturer)), ("model", distilled.told(req.model)), ("serial", distilled.told(req.serial)), ("product", distilled.told(req.product)), ("device", distilled.told(req.device))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_promooffer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn add_book_cloudloading(req: AddBookCloudloadingRequest) -> BooksCloudloadi
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.AddBookCloudloading", method: "books/AddBookCloudloading", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/cloudloading/addBook"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("upload_client_token", distilled.told(req.upload_client_token)), ("drive_document_id", distilled.told(req.drive_document_id)), ("name", distilled.told(req.name)), ("mime_type", distilled.told(req.mime_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_book_cloudloading_match(f) }, { res, mode => distilled.json_body<BooksCloudloadingResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn add_volume_mylibrary_bookshelves(req: AddVolumeMylibraryBookshelvesReques
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.AddVolumeMylibraryBookshelves", method: "books/AddVolumeMylibraryBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves/{shelf}/addVolume")), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.to_value(req.volume_id)), ("reason", distilled.told(req.reason)), ("shelf", distilled.to_value(req.shelf)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_volume_mylibrary_bookshelves_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn clear_volumes_mylibrary_bookshelves(req: ClearVolumesMylibraryBookshelves
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.ClearVolumesMylibraryBookshelves", method: "books/ClearVolumesMylibraryBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves/{shelf}/clearVolumes")), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("shelf", distilled.to_value(req.shelf)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_volumes_mylibrary_bookshelves_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +205,7 @@ pub fn delete_book_cloudloading(req: DeleteBookCloudloadingRequest) -> ()
     distilled.push_query(mut target, "volumeId", req.volume_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.DeleteBookCloudloading", method: "books/DeleteBookCloudloading", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/cloudloading/deleteBook"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_book_cloudloading_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +241,7 @@ pub fn delete_mylibrary_annotations(req: DeleteMylibraryAnnotationsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Books.DeleteMylibraryAnnotations", method: "books/DeleteMylibraryAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/annotations/{annotationId}")), ("gcp.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("annotationId", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mylibrary_annotations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn dismiss_promooffer(req: DismissPromoofferRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.DismissPromooffer", method: "books/DismissPromooffer", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/promooffer/dismiss"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("serial", distilled.told(req.serial)), ("offerId", distilled.told(req.offer_id)), ("model", distilled.told(req.model)), ("manufacturer", distilled.told(req.manufacturer)), ("device", distilled.told(req.device)), ("androidId", distilled.told(req.android_id)), ("product", distilled.told(req.product))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dismiss_promooffer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +330,7 @@ pub fn get_bookshelves(req: GetBookshelvesRequest) -> Bookshelf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetBookshelves", method: "books/GetBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/users/{userId}/bookshelves/{shelf}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("userId", distilled.to_value(req.user_id)), ("shelf", distilled.to_value(req.shelf))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bookshelves_match(f) }, { res, mode => distilled.json_body<Bookshelf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +361,7 @@ pub fn get_family_info_familysharing(req: GetFamilyInfoFamilysharingRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetFamilyInfoFamilysharing", method: "books/GetFamilyInfoFamilysharing", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/familysharing/getFamilyInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_family_info_familysharing_match(f) }, { res, mode => distilled.json_body<FamilyInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +398,7 @@ pub fn get_layers(req: GetLayersRequest) -> Layersummary
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetLayers", method: "books/GetLayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/layersummary/{summaryId}")), ("gcp.volume_id", .Str(req.volume_id.clone())), ("gcp.summary_id", .Str(req.summary_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("volumeId", distilled.to_value(req.volume_id)), ("summaryId", distilled.to_value(req.summary_id)), ("contentVersion", distilled.told(req.content_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layers_match(f) }, { res, mode => distilled.json_body<Layersummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +450,7 @@ pub fn get_layers_annotation_data(req: GetLayersAnnotationDataRequest) -> Dictio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetLayersAnnotationData", method: "books/GetLayersAnnotationData", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/layers/{layerId}/data/{annotationDataId}")), ("gcp.layer_id", .Str(req.layer_id.clone())), ("gcp.volume_id", .Str(req.volume_id.clone())), ("gcp.annotation_data_id", .Str(req.annotation_data_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("layerId", distilled.to_value(req.layer_id)), ("source", distilled.told(req.source)), ("volumeId", distilled.to_value(req.volume_id)), ("annotationDataId", distilled.to_value(req.annotation_data_id)), ("contentVersion", distilled.to_value(req.content_version)), ("locale", distilled.told(req.locale)), ("h", distilled.told(req.h)), ("w", distilled.told(req.w)), ("scale", distilled.told(req.scale)), ("allowWebDefinitions", distilled.told(req.allow_web_definitions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layers_annotation_data_match(f) }, { res, mode => distilled.json_body<DictionaryAnnotationdata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +489,7 @@ pub fn get_layers_volume_annotations(req: GetLayersVolumeAnnotationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetLayersVolumeAnnotations", method: "books/GetLayersVolumeAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/layers/{layerId}/annotations/{annotationId}")), ("gcp.volume_id", .Str(req.volume_id.clone())), ("gcp.layer_id", .Str(req.layer_id.clone())), ("gcp.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("volumeId", distilled.to_value(req.volume_id)), ("layerId", distilled.to_value(req.layer_id)), ("locale", distilled.told(req.locale)), ("annotationId", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layers_volume_annotations_match(f) }, { res, mode => distilled.json_body<Volumeannotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +521,7 @@ pub fn get_mylibrary_bookshelves(req: GetMylibraryBookshelvesRequest) -> Bookshe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetMylibraryBookshelves", method: "books/GetMylibraryBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves/{shelf}")), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("shelf", distilled.to_value(req.shelf)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mylibrary_bookshelves_match(f) }, { res, mode => distilled.json_body<Bookshelf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +556,7 @@ pub fn get_mylibrary_readingpositions(req: GetMylibraryReadingpositionsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetMylibraryReadingpositions", method: "books/GetMylibraryReadingpositions", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/readingpositions/{volumeId}")), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.to_value(req.volume_id)), ("contentVersion", distilled.told(req.content_version)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mylibrary_readingpositions_match(f) }, { res, mode => distilled.json_body<ReadingPosition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +591,7 @@ pub fn get_notification(req: GetNotificationRequest) -> Notification
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetNotification", method: "books/GetNotification", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/notification/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("notification_id", distilled.to_value(req.notification_id)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_match(f) }, { res, mode => distilled.json_body<Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +628,7 @@ pub fn get_personalizedstream(req: GetPersonalizedstreamRequest) -> Discoveryclu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetPersonalizedstream", method: "books/GetPersonalizedstream", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/personalizedstream/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxAllowedMaturityRating", distilled.told(req.max_allowed_maturity_rating)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_personalizedstream_match(f) }, { res, mode => distilled.json_body<Discoveryclusters>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +674,7 @@ pub fn get_promooffer(req: GetPromoofferRequest) -> Offers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetPromooffer", method: "books/GetPromooffer", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/promooffer/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("product", distilled.told(req.product)), ("model", distilled.told(req.model)), ("device", distilled.told(req.device)), ("androidId", distilled.told(req.android_id)), ("manufacturer", distilled.told(req.manufacturer)), ("serial", distilled.told(req.serial))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promooffer_match(f) }, { res, mode => distilled.json_body<Offers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +703,7 @@ pub fn get_series(req: GetSeriesRequest) -> Series
     for item in req.series_id { distilled.push_query(mut target, "series_id", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetSeries", method: "books/GetSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/series/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("series_id", distilled.to_value(req.series_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_series_match(f) }, { res, mode => distilled.json_body<Series>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +738,7 @@ pub fn get_series_membership(req: GetSeriesMembershipRequest) -> Seriesmembershi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetSeriesMembership", method: "books/GetSeriesMembership", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/series/membership/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("series_id", distilled.to_value(req.series_id)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_series_membership_match(f) }, { res, mode => distilled.json_body<Seriesmembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +769,7 @@ pub fn get_user_settings_myconfig(req: GetUserSettingsMyconfigRequest) -> Userse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetUserSettingsMyconfig", method: "books/GetUserSettingsMyconfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/myconfig/getUserSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("country", distilled.told(req.country))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_settings_myconfig_match(f) }, { res, mode => distilled.json_body<Usersettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +816,7 @@ pub fn get_volumes(req: GetVolumesRequest) -> Volume
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.GetVolumes", method: "books/GetVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}")), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeNonComicsSeries", distilled.told(req.include_non_comics_series)), ("country", distilled.told(req.country)), ("user_library_consistent_read", distilled.told(req.user_library_consistent_read)), ("volumeId", distilled.to_value(req.volume_id)), ("projection", distilled.told(req.projection)), ("partner", distilled.told(req.partner)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volumes_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +880,7 @@ pub fn insert_mylibrary_annotations(req: InsertMylibraryAnnotationsRequest) -> A
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Books.InsertMylibraryAnnotations", method: "books/InsertMylibraryAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showOnlySummaryInResponse", distilled.told(req.show_only_summary_in_response)), ("country", distilled.told(req.country)), ("source", distilled.told(req.source)), ("annotationId", distilled.told(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_mylibrary_annotations_match(f) }, { res, mode => distilled.json_body<Annotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +915,7 @@ pub fn list_bookshelves(req: ListBookshelvesRequest) -> Bookshelves
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListBookshelves", method: "books/ListBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/users/{userId}/bookshelves")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bookshelves_match(f) }, { res, mode => distilled.json_body<Bookshelves>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +959,7 @@ pub fn list_bookshelves_volumes(req: ListBookshelvesVolumesRequest) -> Volumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListBookshelvesVolumes", method: "books/ListBookshelvesVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/users/{userId}/bookshelves/{shelf}/volumes")), ("gcp.shelf", .Str(req.shelf.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("shelf", distilled.to_value(req.shelf)), ("source", distilled.told(req.source)), ("userId", distilled.to_value(req.user_id)), ("showPreorders", distilled.told(req.show_preorders)), ("startIndex", distilled.told(req.start_index)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bookshelves_volumes_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +990,7 @@ pub fn list_categories_onboarding(req: ListCategoriesOnboardingRequest) -> Categ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListCategoriesOnboarding", method: "books/ListCategoriesOnboarding", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/onboarding/listCategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_onboarding_match(f) }, { res, mode => distilled.json_body<Category>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1033,7 @@ pub fn list_category_volumes_onboarding(req: ListCategoryVolumesOnboardingReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListCategoryVolumesOnboarding", method: "books/ListCategoryVolumesOnboarding", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/onboarding/listCategoryVolumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxAllowedMaturityRating", distilled.told(req.max_allowed_maturity_rating)), ("locale", distilled.told(req.locale)), ("categoryId", distilled.told(req.category_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_category_volumes_onboarding_match(f) }, { res, mode => distilled.json_body<Volume2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1109,7 @@ pub fn list_layers(req: ListLayersRequest) -> Layersummaries
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListLayers", method: "books/ListLayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/layersummary")), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("contentVersion", distilled.told(req.content_version)), ("maxResults", distilled.told(req.max_results)), ("volumeId", distilled.to_value(req.volume_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_layers_match(f) }, { res, mode => distilled.json_body<Layersummaries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1172,7 @@ pub fn list_layers_annotation_data(req: ListLayersAnnotationDataRequest) -> Anno
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListLayersAnnotationData", method: "books/ListLayersAnnotationData", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/layers/{layerId}/data")), ("gcp.layer_id", .Str(req.layer_id.clone())), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("h", distilled.told(req.h)), ("w", distilled.told(req.w)), ("updatedMax", distilled.told(req.updated_max)), ("locale", distilled.told(req.locale)), ("layerId", distilled.to_value(req.layer_id)), ("scale", distilled.told(req.scale)), ("contentVersion", distilled.to_value(req.content_version)), ("maxResults", distilled.told(req.max_results)), ("source", distilled.told(req.source)), ("annotationDataId", distilled.told(req.annotation_data_id)), ("volumeId", distilled.to_value(req.volume_id)), ("updatedMin", distilled.told(req.updated_min)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_layers_annotation_data_match(f) }, { res, mode => distilled.json_body<Annotationsdata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1274,7 @@ pub fn list_layers_volume_annotations(req: ListLayersVolumeAnnotationsRequest) -
     distilled.push_query(mut target, "contentVersion", req.content_version)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListLayersVolumeAnnotations", method: "books/ListLayersVolumeAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/layers/{layerId}")), ("gcp.layer_id", .Str(req.layer_id.clone())), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("startPosition", distilled.told(req.start_position)), ("showDeleted", distilled.told(req.show_deleted)), ("source", distilled.told(req.source)), ("updatedMax", distilled.told(req.updated_max)), ("endPosition", distilled.told(req.end_position)), ("volumeAnnotationsVersion", distilled.told(req.volume_annotations_version)), ("layerId", distilled.to_value(req.layer_id)), ("locale", distilled.told(req.locale)), ("updatedMin", distilled.told(req.updated_min)), ("volumeId", distilled.to_value(req.volume_id)), ("endOffset", distilled.told(req.end_offset)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("startOffset", distilled.told(req.start_offset)), ("contentVersion", distilled.to_value(req.content_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_layers_volume_annotations_match(f) }, { res, mode => distilled.json_body<Volumeannotations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1337,6 +1366,7 @@ pub fn list_mylibrary_annotations(req: ListMylibraryAnnotationsRequest) -> Annot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListMylibraryAnnotations", method: "books/ListMylibraryAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("contentVersion", distilled.told(req.content_version)), ("updatedMax", distilled.told(req.updated_max)), ("layerIds", distilled.told(req.layer_ids)), ("layerId", distilled.told(req.layer_id)), ("source", distilled.told(req.source)), ("volumeId", distilled.told(req.volume_id)), ("showDeleted", distilled.told(req.show_deleted)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("updatedMin", distilled.told(req.updated_min))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mylibrary_annotations_match(f) }, { res, mode => distilled.json_body<Annotations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1431,7 @@ pub fn list_mylibrary_bookshelves(req: ListMylibraryBookshelvesRequest) -> Books
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListMylibraryBookshelves", method: "books/ListMylibraryBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mylibrary_bookshelves_match(f) }, { res, mode => distilled.json_body<Bookshelves>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1482,7 @@ pub fn list_mylibrary_bookshelves_volumes(req: ListMylibraryBookshelvesVolumesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListMylibraryBookshelvesVolumes", method: "books/ListMylibraryBookshelvesVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves/{shelf}/volumes")), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showPreorders", distilled.told(req.show_preorders)), ("shelf", distilled.to_value(req.shelf)), ("startIndex", distilled.told(req.start_index)), ("country", distilled.told(req.country)), ("maxResults", distilled.told(req.max_results)), ("projection", distilled.told(req.projection)), ("q", distilled.told(req.q)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mylibrary_bookshelves_volumes_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1511,7 @@ pub fn list_offline_metadata_dictionary(req: ListOfflineMetadataDictionaryReques
     distilled.push_query(mut target, "cpksver", req.cpksver)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListOfflineMetadataDictionary", method: "books/ListOfflineMetadataDictionary", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/dictionary/listOfflineMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("cpksver", distilled.to_value(req.cpksver))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offline_metadata_dictionary_match(f) }, { res, mode => distilled.json_body<Metadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1579,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> Volumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListVolumes", method: "books/ListVolumes", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("q", distilled.to_value(req.q)), ("projection", distilled.told(req.projection)), ("filter", distilled.told(req.filter)), ("showPreorders", distilled.told(req.show_preorders)), ("printType", distilled.told(req.print_type)), ("langRestrict", distilled.told(req.lang_restrict)), ("source", distilled.told(req.source)), ("libraryRestrict", distilled.told(req.library_restrict)), ("partner", distilled.told(req.partner)), ("maxAllowedMaturityRating", distilled.told(req.max_allowed_maturity_rating)), ("maxResults", distilled.told(req.max_results)), ("startIndex", distilled.told(req.start_index)), ("orderBy", distilled.told(req.order_by)), ("download", distilled.told(req.download))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1621,7 @@ pub fn list_volumes_associated(req: ListVolumesAssociatedRequest) -> Volumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListVolumesAssociated", method: "books/ListVolumesAssociated", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/{volumeId}/associated")), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxAllowedMaturityRating", distilled.told(req.max_allowed_maturity_rating)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source)), ("volumeId", distilled.to_value(req.volume_id)), ("association", distilled.told(req.association))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_associated_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1670,7 @@ pub fn list_volumes_mybooks(req: ListVolumesMybooksRequest) -> Volumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListVolumesMybooks", method: "books/ListVolumesMybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/mybooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("processingState", distilled.told(req.processing_state)), ("maxResults", distilled.told(req.max_results)), ("country", distilled.told(req.country)), ("acquireMethod", distilled.told(req.acquire_method)), ("startIndex", distilled.told(req.start_index)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_mybooks_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1707,7 @@ pub fn list_volumes_recommended(req: ListVolumesRecommendedRequest) -> Volumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListVolumesRecommended", method: "books/ListVolumesRecommended", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/recommended"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source)), ("maxAllowedMaturityRating", distilled.told(req.max_allowed_maturity_rating))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_recommended_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1753,7 @@ pub fn list_volumes_useruploaded(req: ListVolumesUseruploadedRequest) -> Volumes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Books.ListVolumesUseruploaded", method: "books/ListVolumesUseruploaded", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/useruploaded"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("processingState", distilled.told(req.processing_state)), ("volumeId", distilled.told(req.volume_id)), ("locale", distilled.told(req.locale)), ("startIndex", distilled.told(req.start_index)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_useruploaded_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1752,6 +1790,7 @@ pub fn move_volume_mylibrary_bookshelves(req: MoveVolumeMylibraryBookshelvesRequ
     distilled.push_query(mut target, "volumeId", req.volume_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.MoveVolumeMylibraryBookshelves", method: "books/MoveVolumeMylibraryBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves/{shelf}/moveVolume")), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("volumePosition", distilled.to_value(req.volume_position)), ("volumeId", distilled.to_value(req.volume_id)), ("shelf", distilled.to_value(req.shelf))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_volume_mylibrary_bookshelves_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1830,7 @@ pub fn rate_volumes_recommended(req: RateVolumesRecommendedRequest) -> BooksVolu
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.RateVolumesRecommended", method: "books/RateVolumesRecommended", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/volumes/recommended/rate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.to_value(req.volume_id)), ("locale", distilled.told(req.locale)), ("rating", distilled.to_value(req.rating)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rate_volumes_recommended_match(f) }, { res, mode => distilled.json_body<BooksVolumesRecommendedRateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1870,7 @@ pub fn release_download_access_myconfig(req: ReleaseDownloadAccessMyconfigReques
     for item in req.volume_ids { distilled.push_query(mut target, "volumeIds", item) }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.ReleaseDownloadAccessMyconfig", method: "books/ReleaseDownloadAccessMyconfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/myconfig/releaseDownloadAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source)), ("cpksver", distilled.to_value(req.cpksver)), ("volumeIds", distilled.to_value(req.volume_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_download_access_myconfig_match(f) }, { res, mode => distilled.json_body<DownloadAccesses>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1870,6 +1911,7 @@ pub fn remove_volume_mylibrary_bookshelves(req: RemoveVolumeMylibraryBookshelves
     distilled.push_query(mut target, "volumeId", req.volume_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.RemoveVolumeMylibraryBookshelves", method: "books/RemoveVolumeMylibraryBookshelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/bookshelves/{shelf}/removeVolume")), ("gcp.shelf", .Str(req.shelf.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("shelf", distilled.to_value(req.shelf)), ("reason", distilled.told(req.reason)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_volume_mylibrary_bookshelves_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1911,6 +1953,7 @@ pub fn request_access_myconfig(req: RequestAccessMyconfigRequest) -> RequestAcce
     distilled.push_query(mut target, "nonce", req.nonce)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.RequestAccessMyconfig", method: "books/RequestAccessMyconfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/myconfig/requestAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locale", distilled.told(req.locale)), ("licenseTypes", distilled.told(req.license_types)), ("source", distilled.to_value(req.source)), ("cpksver", distilled.to_value(req.cpksver)), ("volumeId", distilled.to_value(req.volume_id)), ("nonce", distilled.to_value(req.nonce))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_access_myconfig_match(f) }, { res, mode => distilled.json_body<RequestAccessData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1958,6 +2001,7 @@ pub fn set_position_mylibrary_readingpositions(req: SetPositionMylibraryReadingp
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.SetPositionMylibraryReadingpositions", method: "books/SetPositionMylibraryReadingpositions", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/readingpositions/{volumeId}/setPosition")), ("gcp.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.to_value(req.volume_id)), ("source", distilled.told(req.source)), ("position", distilled.to_value(req.position)), ("action", distilled.told(req.action)), ("deviceCookie", distilled.told(req.device_cookie)), ("timestamp", distilled.to_value(req.timestamp)), ("contentVersion", distilled.told(req.content_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_position_mylibrary_readingpositions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1998,6 +2042,7 @@ pub fn share_familysharing(req: ShareFamilysharingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.ShareFamilysharing", method: "books/ShareFamilysharing", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/familysharing/share"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("docId", distilled.told(req.doc_id)), ("source", distilled.told(req.source)), ("volumeId", distilled.told(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => share_familysharing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2034,6 +2079,7 @@ pub fn summary_mylibrary_annotations(req: SummaryMylibraryAnnotationsRequest) ->
     for item in req.layer_ids { distilled.push_query(mut target, "layerIds", item) }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.SummaryMylibraryAnnotations", method: "books/SummaryMylibraryAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/annotations/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.to_value(req.volume_id)), ("source", distilled.told(req.source)), ("layerIds", distilled.to_value(req.layer_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summary_mylibrary_annotations_match(f) }, { res, mode => distilled.json_body<AnnotationsSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2083,6 +2129,7 @@ pub fn sync_volume_licenses_myconfig(req: SyncVolumeLicensesMyconfigRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.SyncVolumeLicensesMyconfig", method: "books/SyncVolumeLicensesMyconfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/myconfig/syncVolumeLicenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("cpksver", distilled.to_value(req.cpksver)), ("source", distilled.to_value(req.source)), ("features", distilled.told(req.features)), ("includeNonComicsSeries", distilled.told(req.include_non_comics_series)), ("volumeIds", distilled.told(req.volume_ids)), ("nonce", distilled.to_value(req.nonce)), ("locale", distilled.told(req.locale)), ("showPreorders", distilled.told(req.show_preorders))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_volume_licenses_myconfig_match(f) }, { res, mode => distilled.json_body<Volumes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2124,6 +2171,7 @@ pub fn unshare_familysharing(req: UnshareFamilysharingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Books.UnshareFamilysharing", method: "books/UnshareFamilysharing", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/familysharing/unshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("volumeId", distilled.told(req.volume_id)), ("source", distilled.told(req.source)), ("docId", distilled.told(req.doc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_familysharing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2164,6 +2212,7 @@ pub fn update_book_cloudloading(req: UpdateBookCloudloadingRequest) -> BooksClou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Books.UpdateBookCloudloading", method: "books/UpdateBookCloudloading", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/cloudloading/updateBook"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_book_cloudloading_match(f) }, { res, mode => distilled.json_body<BooksCloudloadingResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2270,7 @@ pub fn update_mylibrary_annotations(req: UpdateMylibraryAnnotationsRequest) -> A
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Books.UpdateMylibraryAnnotations", method: "books/UpdateMylibraryAnnotations", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/mylibrary/annotations/{annotationId}")), ("gcp.annotation_id", .Str(req.annotation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("source", distilled.told(req.source)), ("annotationId", distilled.to_value(req.annotation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mylibrary_annotations_match(f) }, { res, mode => distilled.json_body<Annotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2311,7 @@ pub fn update_user_settings_myconfig(req: UpdateUserSettingsMyconfigRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Books.UpdateUserSettingsMyconfig", method: "books/UpdateUserSettingsMyconfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("books")), ("url.template", .Str("books/v1/myconfig/updateUserSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_settings_myconfig_match(f) }, { res, mode => distilled.json_body<Usersettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

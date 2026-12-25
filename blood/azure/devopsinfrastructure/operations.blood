@@ -25,6 +25,7 @@ pub fn check_pool_name_availability(req: CheckPoolNameAvailabilityRequest) -> Ch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.CheckPoolNameAvailability", method: "Devopsinfrastructure/CheckPoolNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevOpsInfrastructure/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn delete_pool(req: DeletePoolRequest) -> DeletePoolResponse
     distilled.push_query(mut target, "api-version", "2026-06-02")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.DeletePool", method: "Devopsinfrastructure/DeletePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("poolName", distilled.to_value(req.pool_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn delete_pool_resources(req: DeletePoolResourcesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.DeletePoolResources", method: "Devopsinfrastructure/DeletePoolResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}/resources")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("poolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn get_pool(req: GetPoolRequest) -> GetPoolResponse
     distilled.push_query(mut target, "api-version", "2026-06-02")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.GetPool", method: "Devopsinfrastructure/GetPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("poolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn list_image_version_by_image(req: ListImageVersionByImageRequest) -> Image
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.ListImageVersionByImage", method: "Devopsinfrastructure/ListImageVersionByImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/images/{imageName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("imageName", distilled.to_value(req.image_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +176,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.ListOperations", method: "Devopsinfrastructure/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DevOpsInfrastructure/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +231,7 @@ pub fn list_pool_by_resource_group(req: ListPoolByResourceGroupRequest) -> PoolL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.ListPoolByResourceGroup", method: "Devopsinfrastructure/ListPoolByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PoolListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -277,6 +284,7 @@ pub fn list_pool_by_subscription(req: ListPoolBySubscriptionRequest) -> PoolList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.ListPoolBySubscription", method: "Devopsinfrastructure/ListPoolBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevOpsInfrastructure/pools")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PoolListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -333,6 +341,7 @@ pub fn list_resource_detail_by_pool(req: ListResourceDetailByPoolRequest) -> Res
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.ListResourceDetailByPool", method: "Devopsinfrastructure/ListResourceDetailByPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}/resources")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("poolName", distilled.to_value(req.pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceDetailsObjectListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -387,6 +396,7 @@ pub fn list_sku_by_location(req: ListSkuByLocationRequest) -> ResourceSkuListRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.ListSkuByLocation", method: "Devopsinfrastructure/ListSkuByLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevOpsInfrastructure/locations/{locationName}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceSkuListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -457,6 +467,7 @@ pub fn pools_create_or_update(req: PoolsCreateOrUpdateRequest) -> PoolsCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.PoolsCreateOrUpdate", method: "Devopsinfrastructure/PoolsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("poolName", distilled.to_value(req.pool_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pools_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -477,6 +488,7 @@ pub fn subscription_usages_usages(req: SubscriptionUsagesUsagesRequest) -> Paged
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-02")? }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.SubscriptionUsagesUsages", method: "Devopsinfrastructure/SubscriptionUsagesUsages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevOpsInfrastructure/locations/{location}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -547,6 +559,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Devopsinfrastructure.UpdatePool", method: "Devopsinfrastructure/UpdatePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevOpsInfrastructure/pools/{poolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevOpsInfrastructure")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("poolName", distilled.to_value(req.pool_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

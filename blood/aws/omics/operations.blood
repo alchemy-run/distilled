@@ -46,6 +46,7 @@ pub fn abort_multipart_read_set_upload(req: AbortMultipartReadSetUploadRequest) 
     target.push("/abort")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.AbortMultipartReadSetUpload", method: "Omics/AbortMultipartReadSetUpload", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/upload/{uploadId}/abort"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("uploadId", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_multipart_read_set_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn accept_share(req: AcceptShareRequest) -> AcceptShareResponse
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.AcceptShare", method: "Omics/AcceptShare", system: "aws-api", attributes: [("url.template", .Str("/share/{shareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_share_match(f) }, { res, mode => distilled.json_body<AcceptShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn batch_delete_read_set(req: BatchDeleteReadSetRequest) -> BatchDeleteReadS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.BatchDeleteReadSet", method: "Omics/BatchDeleteReadSet", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/readset/batch/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_read_set_match(f) }, { res, mode => distilled.json_body<BatchDeleteReadSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +194,7 @@ pub fn cancel_annotation_import_job(req: CancelAnnotationImportRequest) -> ()
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CancelAnnotationImportJob", method: "Omics/CancelAnnotationImportJob", system: "aws-api", attributes: [("url.template", .Str("/import/annotation/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_annotation_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +243,7 @@ pub fn cancel_run(req: CancelRunRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CancelRun", method: "Omics/CancelRun", system: "aws-api", attributes: [("url.template", .Str("/run/{id}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn cancel_run_batch(req: CancelRunBatchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CancelRunBatch", method: "Omics/CancelRunBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_run_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +352,7 @@ pub fn cancel_variant_import_job(req: CancelVariantImportRequest) -> ()
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CancelVariantImportJob", method: "Omics/CancelVariantImportJob", system: "aws-api", attributes: [("url.template", .Str("/import/variant/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_variant_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +413,7 @@ pub fn complete_multipart_read_set_upload(req: CompleteMultipartReadSetUploadReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CompleteMultipartReadSetUpload", method: "Omics/CompleteMultipartReadSetUpload", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/upload/{uploadId}/complete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("uploadId", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_multipart_read_set_upload_match(f) }, { res, mode => distilled.json_body<CompleteMultipartReadSetUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +477,7 @@ pub fn create_annotation_store(req: CreateAnnotationStoreRequest) -> CreateAnnot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateAnnotationStore", method: "Omics/CreateAnnotationStore", system: "aws-api", attributes: [("url.template", .Str("/annotationStore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_annotation_store_match(f) }, { res, mode => distilled.json_body<CreateAnnotationStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +533,7 @@ pub fn create_annotation_store_version(req: CreateAnnotationStoreVersionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateAnnotationStoreVersion", method: "Omics/CreateAnnotationStoreVersion", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_annotation_store_version_match(f) }, { res, mode => distilled.json_body<CreateAnnotationStoreVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +590,7 @@ pub fn create_configuration(req: CreateConfigurationRequest) -> CreateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateConfiguration", method: "Omics/CreateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_match(f) }, { res, mode => distilled.json_body<CreateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +669,7 @@ pub fn create_multipart_read_set_upload(req: CreateMultipartReadSetUploadRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateMultipartReadSetUpload", method: "Omics/CreateMultipartReadSetUpload", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multipart_read_set_upload_match(f) }, { res, mode => distilled.json_body<CreateMultipartReadSetUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -716,6 +728,7 @@ pub fn create_reference_store(req: CreateReferenceStoreRequest) -> CreateReferen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateReferenceStore", method: "Omics/CreateReferenceStore", system: "aws-api", attributes: [("url.template", .Str("/referencestore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reference_store_match(f) }, { res, mode => distilled.json_body<CreateReferenceStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +793,7 @@ pub fn create_run_cache(req: CreateRunCacheRequest) -> CreateRunCacheResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateRunCache", method: "Omics/CreateRunCache", system: "aws-api", attributes: [("url.template", .Str("/runCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_run_cache_match(f) }, { res, mode => distilled.json_body<CreateRunCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +854,7 @@ pub fn create_run_group(req: CreateRunGroupRequest) -> CreateRunGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateRunGroup", method: "Omics/CreateRunGroup", system: "aws-api", attributes: [("url.template", .Str("/runGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_run_group_match(f) }, { res, mode => distilled.json_body<CreateRunGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +926,7 @@ pub fn create_sequence_store(req: CreateSequenceStoreRequest) -> CreateSequenceS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateSequenceStore", method: "Omics/CreateSequenceStore", system: "aws-api", attributes: [("url.template", .Str("/sequencestore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sequence_store_match(f) }, { res, mode => distilled.json_body<CreateSequenceStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +982,7 @@ pub fn create_share(req: CreateShareRequest) -> CreateShareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateShare", method: "Omics/CreateShare", system: "aws-api", attributes: [("url.template", .Str("/share"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_share_match(f) }, { res, mode => distilled.json_body<CreateShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1042,7 @@ pub fn create_variant_store(req: CreateVariantStoreRequest) -> CreateVariantStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateVariantStore", method: "Omics/CreateVariantStore", system: "aws-api", attributes: [("url.template", .Str("/variantStore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_variant_store_match(f) }, { res, mode => distilled.json_body<CreateVariantStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1139,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateWorkflow", method: "Omics/CreateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_match(f) }, { res, mode => distilled.json_body<CreateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1223,7 @@ pub fn create_workflow_version(req: CreateWorkflowVersionRequest) -> CreateWorkf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.CreateWorkflowVersion", method: "Omics/CreateWorkflowVersion", system: "aws-api", attributes: [("url.template", .Str("/workflow/{workflowId}/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_version_match(f) }, { res, mode => distilled.json_body<CreateWorkflowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1276,7 @@ pub fn delete_annotation_store(req: DeleteAnnotationStoreRequest) -> DeleteAnnot
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteAnnotationStore", method: "Omics/DeleteAnnotationStore", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_annotation_store_match(f) }, { res, mode => distilled.json_body<DeleteAnnotationStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1329,7 @@ pub fn delete_annotation_store_versions(req: DeleteAnnotationStoreVersionsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteAnnotationStoreVersions", method: "Omics/DeleteAnnotationStoreVersions", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}/versions/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_annotation_store_versions_match(f) }, { res, mode => distilled.json_body<DeleteAnnotationStoreVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1383,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> ()
     distilled.push_label(mut target, "batchId", req.batch_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteBatch", method: "Omics/DeleteBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch/{batchId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1432,7 @@ pub fn delete_configuration(req: DeleteConfigurationRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteConfiguration", method: "Omics/DeleteConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1488,7 @@ pub fn delete_reference(req: DeleteReferenceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteReference", method: "Omics/DeleteReference", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/reference/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("referenceStoreId", distilled.to_value(req.reference_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reference_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1515,6 +1540,7 @@ pub fn delete_reference_store(req: DeleteReferenceStoreRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteReferenceStore", method: "Omics/DeleteReferenceStore", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reference_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1595,7 @@ pub fn delete_run(req: DeleteRunRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteRun", method: "Omics/DeleteRun", system: "aws-api", attributes: [("url.template", .Str("/run/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1655,7 @@ pub fn delete_run_batch(req: DeleteRunBatchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteRunBatch", method: "Omics/DeleteRunBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_run_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1682,6 +1710,7 @@ pub fn delete_run_cache(req: DeleteRunCacheRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteRunCache", method: "Omics/DeleteRunCache", system: "aws-api", attributes: [("url.template", .Str("/runCache/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_run_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1762,7 @@ pub fn delete_run_group(req: DeleteRunGroupRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteRunGroup", method: "Omics/DeleteRunGroup", system: "aws-api", attributes: [("url.template", .Str("/runGroup/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_run_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1809,7 @@ pub fn delete_s3_access_policy(req: DeleteS3AccessPolicyRequest) -> ()
     distilled.push_label(mut target, "s3AccessPointArn", req.s3_access_point_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteS3AccessPolicy", method: "Omics/DeleteS3AccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/s3accesspolicy/{s3AccessPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("s3AccessPointArn", distilled.to_value(req.s3_access_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_s3_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1862,7 @@ pub fn delete_sequence_store(req: DeleteSequenceStoreRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteSequenceStore", method: "Omics/DeleteSequenceStore", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sequence_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1878,6 +1910,7 @@ pub fn delete_share(req: DeleteShareRequest) -> DeleteShareResponse
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteShare", method: "Omics/DeleteShare", system: "aws-api", attributes: [("url.template", .Str("/share/{shareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_share_match(f) }, { res, mode => distilled.json_body<DeleteShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1929,6 +1962,7 @@ pub fn delete_variant_store(req: DeleteVariantStoreRequest) -> DeleteVariantStor
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteVariantStore", method: "Omics/DeleteVariantStore", system: "aws-api", attributes: [("url.template", .Str("/variantStore/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_variant_store_match(f) }, { res, mode => distilled.json_body<DeleteVariantStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2012,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteWorkflow", method: "Omics/DeleteWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflow/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2032,6 +2067,7 @@ pub fn delete_workflow_version(req: DeleteWorkflowVersionRequest) -> ()
     distilled.push_label(mut target, "versionName", req.version_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.DeleteWorkflowVersion", method: "Omics/DeleteWorkflowVersion", system: "aws-api", attributes: [("url.template", .Str("/workflow/{workflowId}/version/{versionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2079,6 +2115,7 @@ pub fn get_annotation_import_job(req: GetAnnotationImportRequest) -> GetAnnotati
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetAnnotationImportJob", method: "Omics/GetAnnotationImportJob", system: "aws-api", attributes: [("url.template", .Str("/import/annotation/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_annotation_import_job_match(f) }, { res, mode => distilled.json_body<GetAnnotationImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2160,7 @@ pub fn get_annotation_store(req: GetAnnotationStoreRequest) -> GetAnnotationStor
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetAnnotationStore", method: "Omics/GetAnnotationStore", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_annotation_store_match(f) }, { res, mode => distilled.json_body<GetAnnotationStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2164,6 +2202,7 @@ pub fn get_annotation_store_version(req: GetAnnotationStoreVersionRequest) -> Ge
     distilled.push_label(mut target, "versionName", req.version_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetAnnotationStoreVersion", method: "Omics/GetAnnotationStoreVersion", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}/version/{versionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_annotation_store_version_match(f) }, { res, mode => distilled.json_body<GetAnnotationStoreVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2245,7 @@ pub fn get_batch(req: GetBatchRequest) -> GetBatchResponse
     distilled.push_label(mut target, "batchId", req.batch_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetBatch", method: "Omics/GetBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch/{batchId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_match(f) }, { res, mode => distilled.json_body<GetBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2252,6 +2292,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetConfiguration", method: "Omics/GetConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2309,6 +2350,7 @@ pub fn get_read_set(req: GetReadSetRequest, f: ([u8]) -> () fails E) -> http.Cli
     distilled.push_query(mut target, "partNumber", "${req.part_number}")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReadSet", method: "Omics/GetReadSet", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/readset/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("file", distilled.told(req.file)), ("partNumber", distilled.to_value(req.part_number))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_read_set_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2356,6 +2398,7 @@ pub fn get_read_set_activation_job(req: GetReadSetActivationJobRequest) -> GetRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReadSetActivationJob", method: "Omics/GetReadSetActivationJob", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/activationjob/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_read_set_activation_job_match(f) }, { res, mode => distilled.json_body<GetReadSetActivationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2401,6 +2444,7 @@ pub fn get_read_set_export_job(req: GetReadSetExportJobRequest) -> GetReadSetExp
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReadSetExportJob", method: "Omics/GetReadSetExportJob", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/exportjob/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_read_set_export_job_match(f) }, { res, mode => distilled.json_body<GetReadSetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2446,6 +2490,7 @@ pub fn get_read_set_import_job(req: GetReadSetImportJobRequest) -> GetReadSetImp
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReadSetImportJob", method: "Omics/GetReadSetImportJob", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/importjob/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_read_set_import_job_match(f) }, { res, mode => distilled.json_body<GetReadSetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2493,6 +2538,7 @@ pub fn get_read_set_metadata(req: GetReadSetMetadataRequest) -> GetReadSetMetada
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReadSetMetadata", method: "Omics/GetReadSetMetadata", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/readset/{id}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_read_set_metadata_match(f) }, { res, mode => distilled.json_body<GetReadSetMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2551,6 +2597,7 @@ pub fn get_reference(req: GetReferenceRequest, f: ([u8]) -> () fails E) -> http.
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReference", method: "Omics/GetReference", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/reference/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("referenceStoreId", distilled.to_value(req.reference_store_id)), ("Range", distilled.told(req.range)), ("partNumber", distilled.to_value(req.part_number)), ("file", distilled.told(req.file))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_reference_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2597,6 +2644,7 @@ pub fn get_reference_import_job(req: GetReferenceImportJobRequest) -> GetReferen
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReferenceImportJob", method: "Omics/GetReferenceImportJob", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/importjob/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("referenceStoreId", distilled.to_value(req.reference_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reference_import_job_match(f) }, { res, mode => distilled.json_body<GetReferenceImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2644,6 +2692,7 @@ pub fn get_reference_metadata(req: GetReferenceMetadataRequest) -> GetReferenceM
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReferenceMetadata", method: "Omics/GetReferenceMetadata", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/reference/{id}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("referenceStoreId", distilled.to_value(req.reference_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reference_metadata_match(f) }, { res, mode => distilled.json_body<GetReferenceMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2686,6 +2735,7 @@ pub fn get_reference_store(req: GetReferenceStoreRequest) -> GetReferenceStoreRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetReferenceStore", method: "Omics/GetReferenceStore", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reference_store_match(f) }, { res, mode => distilled.json_body<GetReferenceStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2741,6 +2791,7 @@ pub fn get_run(req: GetRunRequest) -> GetRunResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetRun", method: "Omics/GetRun", system: "aws-api", attributes: [("url.template", .Str("/run/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("export", distilled.told(req.export))], [], ["resourceDigestsUri"], []) }
     match move distilled.execute(op, to, call, { f => get_run_match(f) }, { res, mode => distilled.json_body<GetRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2793,6 +2844,7 @@ pub fn get_run_cache(req: GetRunCacheRequest) -> GetRunCacheResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetRunCache", method: "Omics/GetRunCache", system: "aws-api", attributes: [("url.template", .Str("/runCache/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_cache_match(f) }, { res, mode => distilled.json_body<GetRunCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2841,6 +2893,7 @@ pub fn get_run_group(req: GetRunGroupRequest) -> GetRunGroupResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetRunGroup", method: "Omics/GetRunGroup", system: "aws-api", attributes: [("url.template", .Str("/runGroup/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_group_match(f) }, { res, mode => distilled.json_body<GetRunGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2944,7 @@ pub fn get_run_task(req: GetRunTaskRequest) -> GetRunTaskResponse
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetRunTask", method: "Omics/GetRunTask", system: "aws-api", attributes: [("url.template", .Str("/run/{id}/task/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_task_match(f) }, { res, mode => distilled.json_body<GetRunTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2939,6 +2993,7 @@ pub fn get_s3_access_policy(req: GetS3AccessPolicyRequest) -> GetS3AccessPolicyR
     distilled.push_label(mut target, "s3AccessPointArn", req.s3_access_point_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetS3AccessPolicy", method: "Omics/GetS3AccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/s3accesspolicy/{s3AccessPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("s3AccessPointArn", distilled.to_value(req.s3_access_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_s3_access_policy_match(f) }, { res, mode => distilled.json_body<GetS3AccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2983,6 +3038,7 @@ pub fn get_sequence_store(req: GetSequenceStoreRequest) -> GetSequenceStoreRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetSequenceStore", method: "Omics/GetSequenceStore", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sequence_store_match(f) }, { res, mode => distilled.json_body<GetSequenceStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3027,6 +3083,7 @@ pub fn get_share(req: GetShareRequest) -> GetShareResponse
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetShare", method: "Omics/GetShare", system: "aws-api", attributes: [("url.template", .Str("/share/{shareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_share_match(f) }, { res, mode => distilled.json_body<GetShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3073,6 +3130,7 @@ pub fn get_variant_import_job(req: GetVariantImportRequest) -> GetVariantImportR
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetVariantImportJob", method: "Omics/GetVariantImportJob", system: "aws-api", attributes: [("url.template", .Str("/import/variant/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variant_import_job_match(f) }, { res, mode => distilled.json_body<GetVariantImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3118,6 +3176,7 @@ pub fn get_variant_store(req: GetVariantStoreRequest) -> GetVariantStoreResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetVariantStore", method: "Omics/GetVariantStore", system: "aws-api", attributes: [("url.template", .Str("/variantStore/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variant_store_match(f) }, { res, mode => distilled.json_body<GetVariantStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3176,6 +3235,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetWorkflow", method: "Omics/GetWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflow/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.told(req.r#type)), ("export", distilled.told(req.export)), ("workflowOwnerId", distilled.told(req.workflow_owner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3238,6 +3298,7 @@ pub fn get_workflow_version(req: GetWorkflowVersionRequest) -> GetWorkflowVersio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.GetWorkflowVersion", method: "Omics/GetWorkflowVersion", system: "aws-api", attributes: [("url.template", .Str("/workflow/{workflowId}/version/{versionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("versionName", distilled.to_value(req.version_name)), ("type", distilled.told(req.r#type)), ("export", distilled.told(req.export)), ("workflowOwnerId", distilled.told(req.workflow_owner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_version_match(f) }, { res, mode => distilled.json_body<GetWorkflowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3297,6 +3358,7 @@ pub fn list_annotation_import_jobs(req: ListAnnotationImportJobsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListAnnotationImportJobs", method: "Omics/ListAnnotationImportJobs", system: "aws-api", attributes: [("url.template", .Str("/import/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_annotation_import_jobs_match(f) }, { res, mode => distilled.json_body<ListAnnotationImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3387,6 +3449,7 @@ pub fn list_annotation_stores(req: ListAnnotationStoresRequest) -> ListAnnotatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListAnnotationStores", method: "Omics/ListAnnotationStores", system: "aws-api", attributes: [("url.template", .Str("/annotationStores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_annotation_stores_match(f) }, { res, mode => distilled.json_body<ListAnnotationStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3473,6 +3536,7 @@ pub fn list_annotation_store_versions(req: ListAnnotationStoreVersionsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListAnnotationStoreVersions", method: "Omics/ListAnnotationStoreVersions", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_annotation_store_versions_match(f) }, { res, mode => distilled.json_body<ListAnnotationStoreVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3561,6 +3625,7 @@ pub fn list_batch(req: ListBatchRequest) -> ListBatchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListBatch", method: "Omics/ListBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxItems", distilled.told(req.max_items)), ("startingToken", distilled.told(req.starting_token)), ("status", distilled.told(req.status)), ("name", distilled.told(req.name)), ("runGroupId", distilled.told(req.run_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_match(f) }, { res, mode => distilled.json_body<ListBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3645,6 +3710,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> ListConfigurations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListConfigurations", method: "Omics/ListConfigurations", system: "aws-api", attributes: [("url.template", .Str("/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("startingToken", distilled.told(req.starting_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configurations_match(f) }, { res, mode => distilled.json_body<ListConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3737,6 +3803,7 @@ pub fn list_multipart_read_set_uploads(req: ListMultipartReadSetUploadsRequest) 
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListMultipartReadSetUploads", method: "Omics/ListMultipartReadSetUploads", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multipart_read_set_uploads_match(f) }, { res, mode => distilled.json_body<ListMultipartReadSetUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3830,6 +3897,7 @@ pub fn list_read_set_activation_jobs(req: ListReadSetActivationJobsRequest) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReadSetActivationJobs", method: "Omics/ListReadSetActivationJobs", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/activationjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_read_set_activation_jobs_match(f) }, { res, mode => distilled.json_body<ListReadSetActivationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3921,6 +3989,7 @@ pub fn list_read_set_export_jobs(req: ListReadSetExportJobsRequest) -> ListReadS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReadSetExportJobs", method: "Omics/ListReadSetExportJobs", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/exportjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_read_set_export_jobs_match(f) }, { res, mode => distilled.json_body<ListReadSetExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4010,6 +4079,7 @@ pub fn list_read_set_import_jobs(req: ListReadSetImportJobsRequest) -> ListReadS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReadSetImportJobs", method: "Omics/ListReadSetImportJobs", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/importjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_read_set_import_jobs_match(f) }, { res, mode => distilled.json_body<ListReadSetImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4100,6 +4170,7 @@ pub fn list_read_sets(req: ListReadSetsRequest) -> ListReadSetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReadSets", method: "Omics/ListReadSets", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/readsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_read_sets_match(f) }, { res, mode => distilled.json_body<ListReadSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4197,6 +4268,7 @@ pub fn list_read_set_upload_parts(req: ListReadSetUploadPartsRequest) -> ListRea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReadSetUploadParts", method: "Omics/ListReadSetUploadParts", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/upload/{uploadId}/parts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("uploadId", distilled.to_value(req.upload_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_read_set_upload_parts_match(f) }, { res, mode => distilled.json_body<ListReadSetUploadPartsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4288,6 +4360,7 @@ pub fn list_reference_import_jobs(req: ListReferenceImportJobsRequest) -> ListRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReferenceImportJobs", method: "Omics/ListReferenceImportJobs", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/importjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("referenceStoreId", distilled.to_value(req.reference_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reference_import_jobs_match(f) }, { res, mode => distilled.json_body<ListReferenceImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4380,6 +4453,7 @@ pub fn list_references(req: ListReferencesRequest) -> ListReferencesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReferences", method: "Omics/ListReferences", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/references"))] })
+    if distilled.Telemetry.verbose() { op.tell([("referenceStoreId", distilled.to_value(req.reference_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_references_match(f) }, { res, mode => distilled.json_body<ListReferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4468,6 +4542,7 @@ pub fn list_reference_stores(req: ListReferenceStoresRequest) -> ListReferenceSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListReferenceStores", method: "Omics/ListReferenceStores", system: "aws-api", attributes: [("url.template", .Str("/referencestores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reference_stores_match(f) }, { res, mode => distilled.json_body<ListReferenceStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4552,6 +4627,7 @@ pub fn list_run_caches(req: ListRunCachesRequest) -> ListRunCachesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListRunCaches", method: "Omics/ListRunCaches", system: "aws-api", attributes: [("url.template", .Str("/runCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("startingToken", distilled.told(req.starting_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_run_caches_match(f) }, { res, mode => distilled.json_body<ListRunCachesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4642,6 +4718,7 @@ pub fn list_run_groups(req: ListRunGroupsRequest) -> ListRunGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListRunGroups", method: "Omics/ListRunGroups", system: "aws-api", attributes: [("url.template", .Str("/runGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("startingToken", distilled.told(req.starting_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_run_groups_match(f) }, { res, mode => distilled.json_body<ListRunGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4747,6 +4824,7 @@ pub fn list_runs(req: ListRunsRequest) -> ListRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListRuns", method: "Omics/ListRuns", system: "aws-api", attributes: [("url.template", .Str("/run"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("runGroupId", distilled.told(req.run_group_id)), ("batchId", distilled.told(req.batch_id)), ("startingToken", distilled.told(req.starting_token)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runs_match(f) }, { res, mode => distilled.json_body<ListRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4847,6 +4925,7 @@ pub fn list_runs_in_batch(req: ListRunsInBatchRequest) -> ListRunsInBatchRespons
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListRunsInBatch", method: "Omics/ListRunsInBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch/{batchId}/run"))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchId", distilled.to_value(req.batch_id)), ("maxItems", distilled.told(req.max_items)), ("startingToken", distilled.told(req.starting_token)), ("submissionStatus", distilled.told(req.submission_status)), ("runSettingId", distilled.told(req.run_setting_id)), ("runId", distilled.told(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runs_in_batch_match(f) }, { res, mode => distilled.json_body<ListRunsInBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4940,6 +5019,7 @@ pub fn list_run_tasks(req: ListRunTasksRequest) -> ListRunTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListRunTasks", method: "Omics/ListRunTasks", system: "aws-api", attributes: [("url.template", .Str("/run/{id}/task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("status", distilled.told(req.status)), ("startingToken", distilled.told(req.starting_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_run_tasks_match(f) }, { res, mode => distilled.json_body<ListRunTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5030,6 +5110,7 @@ pub fn list_sequence_stores(req: ListSequenceStoresRequest) -> ListSequenceStore
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListSequenceStores", method: "Omics/ListSequenceStores", system: "aws-api", attributes: [("url.template", .Str("/sequencestores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sequence_stores_match(f) }, { res, mode => distilled.json_body<ListSequenceStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5120,6 +5201,7 @@ pub fn list_shares(req: ListSharesRequest) -> ListSharesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListShares", method: "Omics/ListShares", system: "aws-api", attributes: [("url.template", .Str("/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shares_match(f) }, { res, mode => distilled.json_body<ListSharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5201,6 +5283,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListTagsForResource", method: "Omics/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5260,6 +5343,7 @@ pub fn list_variant_import_jobs(req: ListVariantImportJobsRequest) -> ListVarian
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListVariantImportJobs", method: "Omics/ListVariantImportJobs", system: "aws-api", attributes: [("url.template", .Str("/import/variants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_variant_import_jobs_match(f) }, { res, mode => distilled.json_body<ListVariantImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5350,6 +5434,7 @@ pub fn list_variant_stores(req: ListVariantStoresRequest) -> ListVariantStoresRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListVariantStores", method: "Omics/ListVariantStores", system: "aws-api", attributes: [("url.template", .Str("/variantStores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_variant_stores_match(f) }, { res, mode => distilled.json_body<ListVariantStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5443,6 +5528,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListWorkflows", method: "Omics/ListWorkflows", system: "aws-api", attributes: [("url.template", .Str("/workflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.told(req.r#type)), ("name", distilled.told(req.name)), ("startingToken", distilled.told(req.starting_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5541,6 +5627,7 @@ pub fn list_workflow_versions(req: ListWorkflowVersionsRequest) -> ListWorkflowV
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.ListWorkflowVersions", method: "Omics/ListWorkflowVersions", system: "aws-api", attributes: [("url.template", .Str("/workflow/{workflowId}/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("type", distilled.told(req.r#type)), ("workflowOwnerId", distilled.told(req.workflow_owner_id)), ("startingToken", distilled.told(req.starting_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_versions_match(f) }, { res, mode => distilled.json_body<ListWorkflowVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5627,6 +5714,7 @@ pub fn put_s3_access_policy(req: PutS3AccessPolicyRequest) -> PutS3AccessPolicyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.PutS3AccessPolicy", method: "Omics/PutS3AccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/s3accesspolicy/{s3AccessPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("s3AccessPointArn", distilled.to_value(req.s3_access_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_s3_access_policy_match(f) }, { res, mode => distilled.json_body<PutS3AccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5686,6 +5774,7 @@ pub fn start_annotation_import_job(req: StartAnnotationImportRequest) -> StartAn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartAnnotationImportJob", method: "Omics/StartAnnotationImportJob", system: "aws-api", attributes: [("url.template", .Str("/import/annotation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_annotation_import_job_match(f) }, { res, mode => distilled.json_body<StartAnnotationImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5743,6 +5832,7 @@ pub fn start_read_set_activation_job(req: StartReadSetActivationJobRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartReadSetActivationJob", method: "Omics/StartReadSetActivationJob", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/activationjob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_read_set_activation_job_match(f) }, { res, mode => distilled.json_body<StartReadSetActivationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5801,6 +5891,7 @@ pub fn start_read_set_export_job(req: StartReadSetExportJobRequest) -> StartRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartReadSetExportJob", method: "Omics/StartReadSetExportJob", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/exportjob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_read_set_export_job_match(f) }, { res, mode => distilled.json_body<StartReadSetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5857,6 +5948,7 @@ pub fn start_read_set_import_job(req: StartReadSetImportJobRequest) -> StartRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartReadSetImportJob", method: "Omics/StartReadSetImportJob", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/importjob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_read_set_import_job_match(f) }, { res, mode => distilled.json_body<StartReadSetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5914,6 +6006,7 @@ pub fn start_reference_import_job(req: StartReferenceImportJobRequest) -> StartR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartReferenceImportJob", method: "Omics/StartReferenceImportJob", system: "aws-api", attributes: [("url.template", .Str("/referencestore/{referenceStoreId}/importjob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("referenceStoreId", distilled.to_value(req.reference_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_reference_import_job_match(f) }, { res, mode => distilled.json_body<StartReferenceImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6026,6 +6119,7 @@ pub fn start_run(req: StartRunRequest) -> StartRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartRun", method: "Omics/StartRun", system: "aws-api", attributes: [("url.template", .Str("/run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_run_match(f) }, { res, mode => distilled.json_body<StartRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6090,6 +6184,7 @@ pub fn start_run_batch(req: StartRunBatchRequest) -> StartRunBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartRunBatch", method: "Omics/StartRunBatch", system: "aws-api", attributes: [("url.template", .Str("/runBatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_run_batch_match(f) }, { res, mode => distilled.json_body<StartRunBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6148,6 +6243,7 @@ pub fn start_variant_import_job(req: StartVariantImportRequest) -> StartVariantI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.StartVariantImportJob", method: "Omics/StartVariantImportJob", system: "aws-api", attributes: [("url.template", .Str("/import/variant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_variant_import_job_match(f) }, { res, mode => distilled.json_body<StartVariantImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6200,6 +6296,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.TagResource", method: "Omics/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6249,6 +6346,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UntagResource", method: "Omics/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6302,6 +6400,7 @@ pub fn update_annotation_store(req: UpdateAnnotationStoreRequest) -> UpdateAnnot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateAnnotationStore", method: "Omics/UpdateAnnotationStore", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_annotation_store_match(f) }, { res, mode => distilled.json_body<UpdateAnnotationStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6349,6 +6448,7 @@ pub fn update_annotation_store_version(req: UpdateAnnotationStoreVersionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateAnnotationStoreVersion", method: "Omics/UpdateAnnotationStoreVersion", system: "aws-api", attributes: [("url.template", .Str("/annotationStore/{name}/version/{versionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_annotation_store_version_match(f) }, { res, mode => distilled.json_body<UpdateAnnotationStoreVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6408,6 +6508,7 @@ pub fn update_run_cache(req: UpdateRunCacheRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateRunCache", method: "Omics/UpdateRunCache", system: "aws-api", attributes: [("url.template", .Str("/runCache/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_run_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6472,6 +6573,7 @@ pub fn update_run_group(req: UpdateRunGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateRunGroup", method: "Omics/UpdateRunGroup", system: "aws-api", attributes: [("url.template", .Str("/runGroup/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_run_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6530,6 +6632,7 @@ pub fn update_sequence_store(req: UpdateSequenceStoreRequest) -> UpdateSequenceS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateSequenceStore", method: "Omics/UpdateSequenceStore", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sequence_store_match(f) }, { res, mode => distilled.json_body<UpdateSequenceStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6582,6 +6685,7 @@ pub fn update_variant_store(req: UpdateVariantStoreRequest) -> UpdateVariantStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateVariantStore", method: "Omics/UpdateVariantStore", system: "aws-api", attributes: [("url.template", .Str("/variantStore/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_variant_store_match(f) }, { res, mode => distilled.json_body<UpdateVariantStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6644,6 +6748,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateWorkflow", method: "Omics/UpdateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflow/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6706,6 +6811,7 @@ pub fn update_workflow_version(req: UpdateWorkflowVersionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UpdateWorkflowVersion", method: "Omics/UpdateWorkflowVersion", system: "aws-api", attributes: [("url.template", .Str("/workflow/{workflowId}/version/{versionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6768,6 +6874,7 @@ pub fn upload_read_set_part(req: UploadReadSetPartRequest) -> UploadReadSetPartR
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Omics.UploadReadSetPart", method: "Omics/UploadReadSetPart", system: "aws-api", attributes: [("url.template", .Str("/sequencestore/{sequenceStoreId}/upload/{uploadId}/part"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sequenceStoreId", distilled.to_value(req.sequence_store_id)), ("uploadId", distilled.to_value(req.upload_id)), ("partSource", distilled.to_value(req.part_source)), ("partNumber", distilled.to_value(req.part_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_read_set_part_match(f) }, { res, mode => distilled.json_body<UploadReadSetPartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

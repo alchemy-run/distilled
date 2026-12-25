@@ -50,6 +50,7 @@ pub fn create_runtimes(req: CreateRuntimesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Colaboratory.CreateRuntimes", method: "colaboratory/CreateRuntimes", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/runtimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("runtimeId", distilled.told(req.runtime_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_runtimes_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn delete_runtimes(req: DeleteRuntimesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Colaboratory.DeleteRuntimes", method: "colaboratory/DeleteRuntimes", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_runtimes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.GetOperations", method: "colaboratory/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn get_runtimes(req: GetRuntimesRequest) -> Runtime
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.GetRuntimes", method: "colaboratory/GetRuntimes", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_runtimes_match(f) }, { res, mode => distilled.json_body<Runtime>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn get_subscription_v1beta(req: GetSubscriptionV1betaRequest) -> Subscriptio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.GetSubscriptionV1beta", method: "colaboratory/GetSubscriptionV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_v1beta_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.ListOperations", method: "colaboratory/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +257,7 @@ pub fn list_runtimes(req: ListRuntimesRequest) -> ListRuntimesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.ListRuntimes", method: "colaboratory/ListRuntimes", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/runtimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_runtimes_match(f) }, { res, mode => distilled.json_body<ListRuntimesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +285,7 @@ pub fn list_runtimespecs(req: ListRuntimespecsRequest) -> ListRuntimeSpecsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.ListRuntimespecs", method: "colaboratory/ListRuntimespecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/runtimespecs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runtimespecs_match(f) }, { res, mode => distilled.json_body<ListRuntimeSpecsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +324,7 @@ pub fn wait_operations(req: WaitOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Colaboratory.WaitOperations", method: "colaboratory/WaitOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("colaboratory")), ("url.template", .Str("v1beta/{+name}:wait")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("timeout", distilled.told(req.timeout)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

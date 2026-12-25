@@ -49,6 +49,7 @@ pub fn associate_created_artifact(req: AssociateCreatedArtifactRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.AssociateCreatedArtifact", method: "MigrationHub/AssociateCreatedArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_created_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn associate_discovered_resource(req: AssociateDiscoveredResourceRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.AssociateDiscoveredResource", method: "MigrationHub/AssociateDiscoveredResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_discovered_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +154,7 @@ pub fn associate_source_resource(req: AssociateSourceResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.AssociateSourceResource", method: "MigrationHub/AssociateSourceResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_source_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn create_progress_update_stream(req: CreateProgressUpdateStreamRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.CreateProgressUpdateStream", method: "MigrationHub/CreateProgressUpdateStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_progress_update_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +265,7 @@ pub fn delete_progress_update_stream(req: DeleteProgressUpdateStreamRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.DeleteProgressUpdateStream", method: "MigrationHub/DeleteProgressUpdateStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_progress_update_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +312,7 @@ pub fn describe_application_state(req: DescribeApplicationStateRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.DescribeApplicationState", method: "MigrationHub/DescribeApplicationState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_state_match(f) }, { res, mode => distilled.json_body<DescribeApplicationStateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn describe_migration_task(req: DescribeMigrationTaskRequest) -> DescribeMig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.DescribeMigrationTask", method: "MigrationHub/DescribeMigrationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_migration_task_match(f) }, { res, mode => distilled.json_body<DescribeMigrationTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +415,7 @@ pub fn disassociate_created_artifact(req: DisassociateCreatedArtifactRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.DisassociateCreatedArtifact", method: "MigrationHub/DisassociateCreatedArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_created_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +466,7 @@ pub fn disassociate_discovered_resource(req: DisassociateDiscoveredResourceReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.DisassociateDiscoveredResource", method: "MigrationHub/DisassociateDiscoveredResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_discovered_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +516,7 @@ pub fn disassociate_source_resource(req: DisassociateSourceResourceRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.DisassociateSourceResource", method: "MigrationHub/DisassociateSourceResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_source_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +568,7 @@ pub fn import_migration_task(req: ImportMigrationTaskRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ImportMigrationTask", method: "MigrationHub/ImportMigrationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_migration_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +617,7 @@ pub fn list_application_states(req: ListApplicationStatesRequest) -> ListApplica
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListApplicationStates", method: "MigrationHub/ListApplicationStates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_states_match(f) }, { res, mode => distilled.json_body<ListApplicationStatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +701,7 @@ pub fn list_created_artifacts(req: ListCreatedArtifactsRequest) -> ListCreatedAr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListCreatedArtifacts", method: "MigrationHub/ListCreatedArtifacts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_created_artifacts_match(f) }, { res, mode => distilled.json_body<ListCreatedArtifactsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +782,7 @@ pub fn list_discovered_resources(req: ListDiscoveredResourcesRequest) -> ListDis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListDiscoveredResources", method: "MigrationHub/ListDiscoveredResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discovered_resources_match(f) }, { res, mode => distilled.json_body<ListDiscoveredResourcesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +867,7 @@ pub fn list_migration_tasks(req: ListMigrationTasksRequest) -> ListMigrationTask
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListMigrationTasks", method: "MigrationHub/ListMigrationTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_migration_tasks_match(f) }, { res, mode => distilled.json_body<ListMigrationTasksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +949,7 @@ pub fn list_migration_task_updates(req: ListMigrationTaskUpdatesRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListMigrationTaskUpdates", method: "MigrationHub/ListMigrationTaskUpdates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_migration_task_updates_match(f) }, { res, mode => distilled.json_body<ListMigrationTaskUpdatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1010,6 +1026,7 @@ pub fn list_progress_update_streams(req: ListProgressUpdateStreamsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListProgressUpdateStreams", method: "MigrationHub/ListProgressUpdateStreams", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_progress_update_streams_match(f) }, { res, mode => distilled.json_body<ListProgressUpdateStreamsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1106,7 @@ pub fn list_source_resources(req: ListSourceResourcesRequest) -> ListSourceResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.ListSourceResources", method: "MigrationHub/ListSourceResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_resources_match(f) }, { res, mode => distilled.json_body<ListSourceResourcesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1191,7 @@ pub fn notify_application_state(req: NotifyApplicationStateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.NotifyApplicationState", method: "MigrationHub/NotifyApplicationState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_application_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1250,7 @@ pub fn notify_migration_task_state(req: NotifyMigrationTaskStateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.NotifyMigrationTaskState", method: "MigrationHub/NotifyMigrationTaskState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_migration_task_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1313,7 @@ pub fn put_resource_attributes(req: PutResourceAttributesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHub.PutResourceAttributes", method: "MigrationHub/PutResourceAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

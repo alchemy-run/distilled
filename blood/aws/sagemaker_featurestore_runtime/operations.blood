@@ -36,6 +36,7 @@ pub fn batch_get_record(req: BatchGetRecordRequest) -> BatchGetRecordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.BatchGetRecord", method: "SageMakerFeatureStoreRuntime/BatchGetRecord", system: "aws-api", attributes: [("url.template", .Str("/BatchGetRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_record_match(f) }, { res, mode => distilled.json_body<BatchGetRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn batch_write_record(req: BatchWriteRecordRequest) -> BatchWriteRecordRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.BatchWriteRecord", method: "SageMakerFeatureStoreRuntime/BatchWriteRecord", system: "aws-api", attributes: [("url.template", .Str("/BatchWriteRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_write_record_match(f) }, { res, mode => distilled.json_body<BatchWriteRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn delete_record(req: DeleteRecordRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.DeleteRecord", method: "SageMakerFeatureStoreRuntime/DeleteRecord", system: "aws-api", attributes: [("url.template", .Str("/FeatureGroup/{FeatureGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FeatureGroupName", distilled.to_value(req.feature_group_name)), ("RecordIdentifierValueAsString", distilled.to_value(req.record_identifier_value_as_string)), ("EventTime", distilled.to_value(req.event_time)), ("TargetStores", distilled.told(req.target_stores)), ("DeletionMode", distilled.told(req.deletion_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +200,7 @@ pub fn get_record(req: GetRecordRequest) -> GetRecordResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.GetRecord", method: "SageMakerFeatureStoreRuntime/GetRecord", system: "aws-api", attributes: [("url.template", .Str("/FeatureGroup/{FeatureGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FeatureGroupName", distilled.to_value(req.feature_group_name)), ("RecordIdentifierValueAsString", distilled.to_value(req.record_identifier_value_as_string)), ("FeatureName", distilled.told(req.feature_names)), ("ExpirationTimeResponse", distilled.told(req.expiration_time_response))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_record_match(f) }, { res, mode => distilled.json_body<GetRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +250,7 @@ pub fn list_records(req: ListRecordsRequest) -> ListRecordsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.ListRecords", method: "SageMakerFeatureStoreRuntime/ListRecords", system: "aws-api", attributes: [("url.template", .Str("/FeatureGroup/{FeatureGroupName}/ListRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FeatureGroupName", distilled.to_value(req.feature_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_records_match(f) }, { res, mode => distilled.json_body<ListRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +342,7 @@ pub fn put_record(req: PutRecordRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.PutRecord", method: "SageMakerFeatureStoreRuntime/PutRecord", system: "aws-api", attributes: [("url.template", .Str("/FeatureGroup/{FeatureGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FeatureGroupName", distilled.to_value(req.feature_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +404,7 @@ pub fn update_record(req: UpdateRecordRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerFeatureStoreRuntime.UpdateRecord", method: "SageMakerFeatureStoreRuntime/UpdateRecord", system: "aws-api", attributes: [("url.template", .Str("/FeatureGroup/{FeatureGroupName}/Record"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FeatureGroupName", distilled.to_value(req.feature_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

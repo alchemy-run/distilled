@@ -54,6 +54,7 @@ pub fn count_closed_workflow_executions(req: CountClosedWorkflowExecutionsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.CountClosedWorkflowExecutions", method: "SWF/CountClosedWorkflowExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_closed_workflow_executions_match(f) }, { res, mode => distilled.json_body<WorkflowExecutionCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn count_open_workflow_executions(req: CountOpenWorkflowExecutionsInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.CountOpenWorkflowExecutions", method: "SWF/CountOpenWorkflowExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_open_workflow_executions_match(f) }, { res, mode => distilled.json_body<WorkflowExecutionCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn count_pending_activity_tasks(req: CountPendingActivityTasksInput) -> Pend
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.CountPendingActivityTasks", method: "SWF/CountPendingActivityTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_pending_activity_tasks_match(f) }, { res, mode => distilled.json_body<PendingTaskCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn count_pending_decision_tasks(req: CountPendingDecisionTasksInput) -> Pend
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.CountPendingDecisionTasks", method: "SWF/CountPendingDecisionTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_pending_decision_tasks_match(f) }, { res, mode => distilled.json_body<PendingTaskCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +259,7 @@ pub fn delete_activity_type(req: DeleteActivityTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DeleteActivityType", method: "SWF/DeleteActivityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_activity_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +312,7 @@ pub fn delete_workflow_type(req: DeleteWorkflowTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DeleteWorkflowType", method: "SWF/DeleteWorkflowType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +365,7 @@ pub fn deprecate_activity_type(req: DeprecateActivityTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DeprecateActivityType", method: "SWF/DeprecateActivityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprecate_activity_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +416,7 @@ pub fn deprecate_domain(req: DeprecateDomainInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DeprecateDomain", method: "SWF/DeprecateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprecate_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +471,7 @@ pub fn deprecate_workflow_type(req: DeprecateWorkflowTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DeprecateWorkflowType", method: "SWF/DeprecateWorkflowType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprecate_workflow_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +522,7 @@ pub fn describe_activity_type(req: DescribeActivityTypeInput) -> ActivityTypeDet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DescribeActivityType", method: "SWF/DescribeActivityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_activity_type_match(f) }, { res, mode => distilled.json_body<ActivityTypeDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +566,7 @@ pub fn describe_domain(req: DescribeDomainInput) -> DomainDetail
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DescribeDomain", method: "SWF/DescribeDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_match(f) }, { res, mode => distilled.json_body<DomainDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +613,7 @@ pub fn describe_workflow_execution(req: DescribeWorkflowExecutionInput) -> Workf
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DescribeWorkflowExecution", method: "SWF/DescribeWorkflowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workflow_execution_match(f) }, { res, mode => distilled.json_body<WorkflowExecutionDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +664,7 @@ pub fn describe_workflow_type(req: DescribeWorkflowTypeInput) -> WorkflowTypeDet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.DescribeWorkflowType", method: "SWF/DescribeWorkflowType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workflow_type_match(f) }, { res, mode => distilled.json_body<WorkflowTypeDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +716,7 @@ pub fn get_workflow_execution_history(req: GetWorkflowExecutionHistoryInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.GetWorkflowExecutionHistory", method: "SWF/GetWorkflowExecutionHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_execution_history_match(f) }, { res, mode => distilled.json_body<History>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +803,7 @@ pub fn list_activity_types(req: ListActivityTypesInput) -> ActivityTypeInfos
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.ListActivityTypes", method: "SWF/ListActivityTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activity_types_match(f) }, { res, mode => distilled.json_body<ActivityTypeInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +899,7 @@ pub fn list_closed_workflow_executions(req: ListClosedWorkflowExecutionsInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.ListClosedWorkflowExecutions", method: "SWF/ListClosedWorkflowExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_closed_workflow_executions_match(f) }, { res, mode => distilled.json_body<WorkflowExecutionInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +984,7 @@ pub fn list_domains(req: ListDomainsInput) -> DomainInfos
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.ListDomains", method: "SWF/ListDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<DomainInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1077,7 @@ pub fn list_open_workflow_executions(req: ListOpenWorkflowExecutionsInput) -> Wo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.ListOpenWorkflowExecutions", method: "SWF/ListOpenWorkflowExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_open_workflow_executions_match(f) }, { res, mode => distilled.json_body<WorkflowExecutionInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1146,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.ListTagsForResource", method: "SWF/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1197,7 @@ pub fn list_workflow_types(req: ListWorkflowTypesInput) -> WorkflowTypeInfos
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.ListWorkflowTypes", method: "SWF/ListWorkflowTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_types_match(f) }, { res, mode => distilled.json_body<WorkflowTypeInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1287,7 @@ pub fn poll_for_activity_task(req: PollForActivityTaskInput) -> ActivityTask
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.PollForActivityTask", method: "SWF/PollForActivityTask", system: "aws-api", attributes: [], retry: distilled.RetryOverride { long_poll: .Some(true) } })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_for_activity_task_match(f) }, { res, mode => distilled.json_body<ActivityTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1355,7 @@ pub fn poll_for_decision_task(req: PollForDecisionTaskInput) -> DecisionTask
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.PollForDecisionTask", method: "SWF/PollForDecisionTask", system: "aws-api", attributes: [], retry: distilled.RetryOverride { long_poll: .Some(true) } })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_for_decision_task_match(f) }, { res, mode => distilled.json_body<DecisionTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1454,7 @@ pub fn record_activity_task_heartbeat(req: RecordActivityTaskHeartbeatInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RecordActivityTaskHeartbeat", method: "SWF/RecordActivityTaskHeartbeat", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => record_activity_task_heartbeat_match(f) }, { res, mode => distilled.json_body<ActivityTaskStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1516,7 @@ pub fn register_activity_type(req: RegisterActivityTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RegisterActivityType", method: "SWF/RegisterActivityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_activity_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1543,6 +1567,7 @@ pub fn register_domain(req: RegisterDomainInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RegisterDomain", method: "SWF/RegisterDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1607,6 +1632,7 @@ pub fn register_workflow_type(req: RegisterWorkflowTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RegisterWorkflowType", method: "SWF/RegisterWorkflowType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_workflow_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1688,7 @@ pub fn request_cancel_workflow_execution(req: RequestCancelWorkflowExecutionInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RequestCancelWorkflowExecution", method: "SWF/RequestCancelWorkflowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_cancel_workflow_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1745,7 @@ pub fn respond_activity_task_canceled(req: RespondActivityTaskCanceledInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RespondActivityTaskCanceled", method: "SWF/RespondActivityTaskCanceled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => respond_activity_task_canceled_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1774,6 +1802,7 @@ pub fn respond_activity_task_completed(req: RespondActivityTaskCompletedInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RespondActivityTaskCompleted", method: "SWF/RespondActivityTaskCompleted", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => respond_activity_task_completed_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1828,6 +1857,7 @@ pub fn respond_activity_task_failed(req: RespondActivityTaskFailedInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RespondActivityTaskFailed", method: "SWF/RespondActivityTaskFailed", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => respond_activity_task_failed_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1907,7 @@ pub fn respond_decision_task_completed(req: RespondDecisionTaskCompletedInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.RespondDecisionTaskCompleted", method: "SWF/RespondDecisionTaskCompleted", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => respond_decision_task_completed_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1962,7 @@ pub fn signal_workflow_execution(req: SignalWorkflowExecutionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.SignalWorkflowExecution", method: "SWF/SignalWorkflowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => signal_workflow_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1999,6 +2031,7 @@ pub fn start_workflow_execution(req: StartWorkflowExecutionInput) -> Run
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.StartWorkflowExecution", method: "SWF/StartWorkflowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_workflow_execution_match(f) }, { res, mode => distilled.json_body<Run>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2040,6 +2073,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.TagResource", method: "SWF/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2099,6 +2133,7 @@ pub fn terminate_workflow_execution(req: TerminateWorkflowExecutionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.TerminateWorkflowExecution", method: "SWF/TerminateWorkflowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_workflow_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2151,6 +2186,7 @@ pub fn undeprecate_activity_type(req: UndeprecateActivityTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.UndeprecateActivityType", method: "SWF/UndeprecateActivityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => undeprecate_activity_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2235,7 @@ pub fn undeprecate_domain(req: UndeprecateDomainInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.UndeprecateDomain", method: "SWF/UndeprecateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => undeprecate_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2252,6 +2289,7 @@ pub fn undeprecate_workflow_type(req: UndeprecateWorkflowTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.UndeprecateWorkflowType", method: "SWF/UndeprecateWorkflowType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => undeprecate_workflow_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2326,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SWF.UntagResource", method: "SWF/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

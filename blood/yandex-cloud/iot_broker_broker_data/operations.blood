@@ -24,6 +24,7 @@ pub fn publish_broker_data(req: PublishBrokerDataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.PublishBrokerData", method: "BrokerDataService/PublishBrokerData", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/publish")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

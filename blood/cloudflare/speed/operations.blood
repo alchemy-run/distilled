@@ -25,6 +25,7 @@ pub fn create_page_test(req: CreatePageTestRequest) -> CreatePageTestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePageTest", method: "Speed/CreatePageTest", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/pages/{url}/tests")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePageTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_schedule(req: CreateScheduleRequest) -> CreateScheduleResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSchedule", method: "Speed/CreateSchedule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/schedule/{url}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("region", distilled.told(req.r#region)), ("frequency", distilled.told(req.frequency))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_match(f) }, { res, mode => distilled.json_body<CreateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn delete_page_test(req: DeletePageTestRequest) -> DeletePageTestResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePageTest", method: "Speed/DeletePageTest", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/pages/{url}/tests")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePageTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn delete_schedule(req: DeleteScheduleRequest) -> DeleteScheduleResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSchedule", method: "Speed/DeleteSchedule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/schedule/{url}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_match(f) }, { res, mode => distilled.json_body<DeleteScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +136,7 @@ pub fn get_page_test(req: GetPageTestRequest) -> GetPageTestResponse
     distilled.push_label(mut target, "test_id", req.test_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPageTest", method: "Speed/GetPageTest", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/pages/{url}/tests/{test_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone())), ("cloudflare.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("test_id", distilled.to_value(req.test_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPageTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn get_page_trend(req: GetPageTrendRequest) -> GetPageTrendResponse
     distilled.push_query(mut target, "metrics", req.metrics)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPageTrend", method: "Speed/GetPageTrend", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/pages/{url}/trend")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("region", distilled.to_value(req.r#region)), ("deviceType", distilled.to_value(req.device_type)), ("start", distilled.to_value(req.start)), ("end", distilled.told(req.end)), ("tz", distilled.to_value(req.tz)), ("metrics", distilled.to_value(req.metrics))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPageTrendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn get_schedule(req: GetScheduleRequest) -> GetScheduleResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchedule", method: "Speed/GetSchedule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/schedule/{url}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schedule_match(f) }, { res, mode => distilled.json_body<GetScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +213,7 @@ pub fn list_availabilities(req: ListAvailabilitiesRequest) -> ListAvailabilities
     target.push("/speed_api/availabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAvailabilities", method: "Speed/ListAvailabilities", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/availabilities")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListAvailabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -222,6 +230,7 @@ pub fn list_pages(req: ListPagesRequest) -> Option<Vec<ListPagesResponseResultIt
     target.push("/speed_api/pages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPages", method: "Speed/ListPages", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/pages")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListPagesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -253,6 +262,7 @@ priv fn list_page_tests_linked(req: ListPageTestsRequest) -> (Option<Vec<PageTes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPageTests", method: "Speed/ListPageTests", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/speed_api/pages/{url}/tests")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("url", distilled.to_value(req.url)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_page_tests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

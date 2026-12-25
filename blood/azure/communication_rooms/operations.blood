@@ -34,6 +34,7 @@ pub fn create_room(req: CreateRoomRequest) -> RoomModel
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationRooms.CreateRoom", method: "CommunicationRooms/CreateRoom", system: "azure-api", attributes: [("url.template", .Str("/rooms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoomModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn delete_room(req: DeleteRoomRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-03-13")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationRooms.DeleteRoom", method: "CommunicationRooms/DeleteRoom", system: "azure-api", attributes: [("url.template", .Str("/rooms/{roomId}")), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_room_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_room(req: GetRoomRequest) -> RoomModel
     distilled.push_query(mut target, "api-version", "2025-03-13")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationRooms.GetRoom", method: "CommunicationRooms/GetRoom", system: "azure-api", attributes: [("url.template", .Str("/rooms/{roomId}")), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_room_match(f) }, { res, mode => distilled.json_body<RoomModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn list_participants(req: ListParticipantsRequest) -> ParticipantsCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-13")? }
     let op = described(distilled.Operation { name: "CommunicationRooms.ListParticipants", method: "CommunicationRooms/ListParticipants", system: "azure-api", attributes: [("url.template", .Str("/rooms/{roomId}/participants")), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roomId", distilled.to_value(req.room_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_participants_match(f) }, { res, mode => distilled.json_body<ParticipantsCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn list_rooms(req: ListRoomsRequest) -> RoomsCollection
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-13")? }
     let op = described(distilled.Operation { name: "CommunicationRooms.ListRooms", method: "CommunicationRooms/ListRooms", system: "azure-api", attributes: [("url.template", .Str("/rooms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoomsCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -232,6 +237,7 @@ pub fn update_participant(req: UpdateParticipantRequest) -> std.json.Value
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationRooms.UpdateParticipant", method: "CommunicationRooms/UpdateParticipant", system: "azure-api", attributes: [("url.template", .Str("/rooms/{roomId}/participants")), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_participant_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn update_room(req: UpdateRoomRequest) -> RoomModel
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationRooms.UpdateRoom", method: "CommunicationRooms/UpdateRoom", system: "azure-api", attributes: [("url.template", .Str("/rooms/{roomId}")), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_room_match(f) }, { res, mode => distilled.json_body<RoomModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

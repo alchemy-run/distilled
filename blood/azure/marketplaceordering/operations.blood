@@ -24,6 +24,7 @@ pub fn cancel_marketplace_agreement(req: CancelMarketplaceAgreementRequest) -> C
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplaceordering.CancelMarketplaceAgreement", method: "Marketplaceordering/CancelMarketplaceAgreement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.MarketplaceOrdering/agreements/{publisherId}/offers/{offerId}/plans/{planId}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.publisher_id", .Str(req.publisher_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("publisherId", distilled.to_value(req.publisher_id)), ("offerId", distilled.to_value(req.offer_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelMarketplaceAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_marketplace_agreement(req: CreateMarketplaceAgreementRequest) -> C
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.MarketplaceOrdering/offerTypes/{offerType}/publishers/{publisherId}/offers/{offerId}/plans/{planId}/agreements/current")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.publisher_id", .Str(req.publisher_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))]
     distilled.set_fact(mut facts, "azure.offer_type", .Str(req.offer_type.to_str()))
     let op = described(distilled.Operation { name: "Marketplaceordering.CreateMarketplaceAgreement", method: "Marketplaceordering/CreateMarketplaceAgreement", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("offerType", distilled.to_value(req.offer_type)), ("publisherId", distilled.to_value(req.publisher_id)), ("offerId", distilled.to_value(req.offer_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateMarketplaceAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn get_marketplace_agreement(req: GetMarketplaceAgreementRequest) -> GetMark
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.MarketplaceOrdering/offerTypes/{offerType}/publishers/{publisherId}/offers/{offerId}/plans/{planId}/agreements/current")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.publisher_id", .Str(req.publisher_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))]
     distilled.set_fact(mut facts, "azure.offer_type", .Str(req.offer_type.to_str()))
     let op = described(distilled.Operation { name: "Marketplaceordering.GetMarketplaceAgreement", method: "Marketplaceordering/GetMarketplaceAgreement", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("offerType", distilled.to_value(req.offer_type)), ("publisherId", distilled.to_value(req.publisher_id)), ("offerId", distilled.to_value(req.offer_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMarketplaceAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn get_marketplace_agreement_agreement(req: GetMarketplaceAgreementAgreement
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplaceordering.GetMarketplaceAgreementAgreement", method: "Marketplaceordering/GetMarketplaceAgreementAgreement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.MarketplaceOrdering/agreements/{publisherId}/offers/{offerId}/plans/{planId}")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.publisher_id", .Str(req.publisher_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("publisherId", distilled.to_value(req.publisher_id)), ("offerId", distilled.to_value(req.offer_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMarketplaceAgreementAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn list_marketplace_agreements(req: ListMarketplaceAgreementsRequest) -> Old
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplaceordering.ListMarketplaceAgreements", method: "Marketplaceordering/ListMarketplaceAgreements", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.MarketplaceOrdering/agreements")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OldAgreementTermsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-01-01")? }
     let op = described(distilled.Operation { name: "Marketplaceordering.ListOperations", method: "Marketplaceordering/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.MarketplaceOrdering/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn sign_marketplace_agreement(req: SignMarketplaceAgreementRequest) -> SignM
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplaceordering.SignMarketplaceAgreement", method: "Marketplaceordering/SignMarketplaceAgreement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.MarketplaceOrdering/agreements/{publisherId}/offers/{offerId}/plans/{planId}/sign")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceOrdering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.publisher_id", .Str(req.publisher_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("publisherId", distilled.to_value(req.publisher_id)), ("offerId", distilled.to_value(req.offer_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SignMarketplaceAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateProject", method: "ProjectService/CreateProject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> DeleteProjectResponse
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteProject", method: "ProjectService/DeleteProject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn execute_project(req: ExecuteProjectRequest) -> ExecuteProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ExecuteProject", method: "ProjectService/ExecuteProject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}:execute")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ExecuteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetProject", method: "ProjectService/GetProject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -96,6 +100,7 @@ pub fn get_unit_balance(req: GetUnitBalanceRequest) -> GetUnitBalanceResponse
     target.push(":unitBalance")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUnitBalance", method: "ProjectService/GetUnitBalance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}:unitBalance")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUnitBalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -119,6 +124,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListProjects", method: "ProjectService/ListProjects", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -169,6 +175,7 @@ pub fn open_project(req: OpenProjectRequest) -> OpenProjectResponse
     target.push(":open")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.OpenProject", method: "ProjectService/OpenProject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}:open")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<OpenProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -191,6 +198,7 @@ pub fn set_unit_balance(req: SetUnitBalanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetUnitBalance", method: "ProjectService/SetUnitBalance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}:unitBalance")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -216,6 +224,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateProject", method: "ProjectService/UpdateProject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/projects/{projectId}")), ("yandex_cloud.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn get_sites(req: GetSitesRequest) -> SiteSummaryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexperiencereport.GetSites", method: "adexperiencereport/GetSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexperiencereport")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sites_match(f) }, { res, mode => distilled.json_body<SiteSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn list_violating_sites(req: ListViolatingSitesRequest) -> ViolatingSitesRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexperiencereport.ListViolatingSites", method: "adexperiencereport/ListViolatingSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexperiencereport")), ("url.template", .Str("v1/violatingSites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_violating_sites_match(f) }, { res, mode => distilled.json_body<ViolatingSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

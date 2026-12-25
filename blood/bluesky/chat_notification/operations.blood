@@ -20,6 +20,7 @@ pub fn get_preferences(req: GetPreferencesRequest) -> GetPreferencesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetPreferences", method: "ChatNotification/GetPreferences", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.notification.getPreferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn put_preferences(req: PutPreferencesRequest) -> PutPreferencesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.PutPreferences", method: "ChatNotification/PutPreferences", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.notification.putPreferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<PutPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

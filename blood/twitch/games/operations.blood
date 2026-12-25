@@ -31,6 +31,7 @@ pub fn get_games(req: GetGamesRequest) -> GetGamesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetGames", method: "Games/GetGames", system: "twitch-api", attributes: [("url.template", .Str("/games"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("name", distilled.told(req.name)), ("igdb_id", distilled.told(req.igdb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetGamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn get_top_games(req: GetTopGamesRequest) -> GetTopGamesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetTopGames", method: "Games/GetTopGames", system: "twitch-api", attributes: [("url.template", .Str("/games/top"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetTopGamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

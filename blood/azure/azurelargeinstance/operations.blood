@@ -30,6 +30,7 @@ pub fn azure_large_instance_shutdown(req: AzureLargeInstanceShutdownRequest) -> 
     distilled.push_query(mut target, "api-version", "2024-04-10")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurelargeinstance.AzureLargeInstanceShutdown", method: "Azurelargeinstance/AzureLargeInstanceShutdown", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeInstances/{azureLargeInstanceName}/shutdown")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_instance_name", .Str(req.azure_large_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeInstanceName", distilled.to_value(req.azure_large_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => azure_large_instance_shutdown_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn get_azure_large_instance(req: GetAzureLargeInstanceRequest) -> GetAzureLa
     distilled.push_query(mut target, "api-version", "2024-04-10")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurelargeinstance.GetAzureLargeInstance", method: "Azurelargeinstance/GetAzureLargeInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeInstances/{azureLargeInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_instance_name", .Str(req.azure_large_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeInstanceName", distilled.to_value(req.azure_large_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureLargeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_azure_large_storage_instance(req: GetAzureLargeStorageInstanceRequest
     distilled.push_query(mut target, "api-version", "2024-04-10")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurelargeinstance.GetAzureLargeStorageInstance", method: "Azurelargeinstance/GetAzureLargeStorageInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeStorageInstances/{azureLargeStorageInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_storage_instance_name", .Str(req.azure_large_storage_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeStorageInstanceName", distilled.to_value(req.azure_large_storage_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureLargeStorageInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn list_azure_large_instance_by_resource_group(req: ListAzureLargeInstanceBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-10")? }
     let op = described(distilled.Operation { name: "Azurelargeinstance.ListAzureLargeInstanceByResourceGroup", method: "Azurelargeinstance/ListAzureLargeInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureLargeInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +149,7 @@ pub fn list_azure_large_instance_by_subscription(req: ListAzureLargeInstanceBySu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-10")? }
     let op = described(distilled.Operation { name: "Azurelargeinstance.ListAzureLargeInstanceBySubscription", method: "Azurelargeinstance/ListAzureLargeInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureLargeInstance/azureLargeInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureLargeInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -200,6 +205,7 @@ pub fn list_azure_large_storage_instance_by_resource_group(req: ListAzureLargeSt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-10")? }
     let op = described(distilled.Operation { name: "Azurelargeinstance.ListAzureLargeStorageInstanceByResourceGroup", method: "Azurelargeinstance/ListAzureLargeStorageInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeStorageInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureLargeStorageInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +259,7 @@ pub fn list_azure_large_storage_instance_by_subscription(req: ListAzureLargeStor
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-10")? }
     let op = described(distilled.Operation { name: "Azurelargeinstance.ListAzureLargeStorageInstanceBySubscription", method: "Azurelargeinstance/ListAzureLargeStorageInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureLargeInstance/azureLargeStorageInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AzureLargeStorageInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +310,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-10")? }
     let op = described(distilled.Operation { name: "Azurelargeinstance.ListOperations", method: "Azurelargeinstance/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureLargeInstance/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -372,6 +380,7 @@ pub fn restart_azure_large_instance(req: RestartAzureLargeInstanceRequest) -> Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurelargeinstance.RestartAzureLargeInstance", method: "Azurelargeinstance/RestartAzureLargeInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeInstances/{azureLargeInstanceName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_instance_name", .Str(req.azure_large_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeInstanceName", distilled.to_value(req.azure_large_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_azure_large_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -401,6 +410,7 @@ pub fn start_azure_large_instance(req: StartAzureLargeInstanceRequest) -> StartA
     distilled.push_query(mut target, "api-version", "2024-04-10")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurelargeinstance.StartAzureLargeInstance", method: "Azurelargeinstance/StartAzureLargeInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeInstances/{azureLargeInstanceName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_instance_name", .Str(req.azure_large_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeInstanceName", distilled.to_value(req.azure_large_instance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_azure_large_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -428,6 +438,7 @@ pub fn update_azure_large_instance(req: UpdateAzureLargeInstanceRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurelargeinstance.UpdateAzureLargeInstance", method: "Azurelargeinstance/UpdateAzureLargeInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeInstances/{azureLargeInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_instance_name", .Str(req.azure_large_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeInstanceName", distilled.to_value(req.azure_large_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAzureLargeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -455,6 +466,7 @@ pub fn update_azure_large_storage_instance(req: UpdateAzureLargeStorageInstanceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurelargeinstance.UpdateAzureLargeStorageInstance", method: "Azurelargeinstance/UpdateAzureLargeStorageInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureLargeInstance/azureLargeStorageInstances/{azureLargeStorageInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureLargeInstance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_large_storage_instance_name", .Str(req.azure_large_storage_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureLargeStorageInstanceName", distilled.to_value(req.azure_large_storage_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAzureLargeStorageInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

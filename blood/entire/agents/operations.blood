@@ -31,6 +31,7 @@ pub fn archive_project_agent(req: ArchiveProjectAgentRequest) -> Agent
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.ArchiveProjectAgent", method: "Agents/ArchiveProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/archive")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn claim_self_hosted_runner(req: ClaimSelfHostedRunnerRequest) -> SelfHosted
     target.push("/claim")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.ClaimSelfHostedRunner", method: "Agents/ClaimSelfHostedRunner", system: "entire-api", attributes: [("url.template", .Str("/api/v1/self-hosted-runner/jobs/{run_id}/claim")), ("entire.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SelfHostedRunClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn complete_self_hosted_runner(req: CompleteSelfHostedRunnerRequest) -> Self
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CompleteSelfHostedRunner", method: "Agents/CompleteSelfHostedRunner", system: "entire-api", attributes: [("url.template", .Str("/api/v1/self-hosted-runner/runs/{run_id}/complete")), ("entire.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SelfHostedRunCompleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -150,6 +153,7 @@ pub fn create_project_agent(req: CreateProjectAgentRequest) -> Agent
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectAgent", method: "Agents/CreateProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -175,6 +179,7 @@ pub fn fail_self_hosted_runner(req: FailSelfHostedRunnerRequest) -> SelfHostedRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.FailSelfHostedRunner", method: "Agents/FailSelfHostedRunner", system: "entire-api", attributes: [("url.template", .Str("/api/v1/self-hosted-runner/runs/{run_id}/fail")), ("entire.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SelfHostedRunFailed>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn get_agent_preset(req: GetAgentPresetRequest) -> AgentPreset
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAgentPreset", method: "Agents/GetAgentPreset", system: "entire-api", attributes: [("url.template", .Str("/api/v1/agents/presets/{id}")), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AgentPreset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -212,6 +218,7 @@ pub fn get_project_agent(req: GetProjectAgentRequest) -> Agent
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectAgent", method: "Agents/GetProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -237,6 +244,7 @@ pub fn get_project_agent_version(req: GetProjectAgentVersionRequest) -> AgentVer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/versions/{version}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "entire.version", .Int(req.version))
     let op = described(distilled.Operation { name: "Entire.GetProjectAgentVersion", method: "Agents/GetProjectAgentVersion", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AgentVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -257,6 +265,7 @@ pub fn list_agent_model_prices(req: ListAgentModelPricesRequest) -> AgentModelPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListAgentModelPrices", method: "Agents/ListAgentModelPrices", system: "entire-api", attributes: [("url.template", .Str("/api/v1/agents/models/prices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AgentModelPrices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -277,6 +286,7 @@ pub fn list_agent_models(req: ListAgentModelsRequest) -> AgentModels
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListAgentModels", method: "Agents/ListAgentModels", system: "entire-api", attributes: [("url.template", .Str("/api/v1/agents/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AgentModels>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -293,6 +303,7 @@ pub fn list_agent_presets(req: ListAgentPresetsRequest) -> ConfigPageAgentPreset
     let target: str = "/api/v1/agents/presets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListAgentPresets", method: "Agents/ListAgentPresets", system: "entire-api", attributes: [("url.template", .Str("/api/v1/agents/presets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageAgentPreset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -322,6 +333,7 @@ pub fn list_project_agent_events(req: ListProjectAgentEventsRequest) -> ConfigPa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectAgentEvents", method: "Agents/ListProjectAgentEvents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/events")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageAgentEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -381,6 +393,7 @@ pub fn list_project_agent_presets(req: ListProjectAgentPresetsRequest) -> Projec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectAgentPresets", method: "Agents/ListProjectAgentPresets", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/presets")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectAgentPresets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -415,6 +428,7 @@ pub fn list_project_agents(req: ListProjectAgentsRequest) -> ConfigPageAgentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectAgents", method: "Agents/ListProjectAgents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("include_archived", distilled.told(req.include_archived)), ("repository_id", distilled.told(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageAgentListItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -477,6 +491,7 @@ pub fn list_project_agent_versions(req: ListProjectAgentVersionsRequest) -> Conf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectAgentVersions", method: "Agents/ListProjectAgentVersions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/versions")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageAgentVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -533,6 +548,7 @@ pub fn list_repo_agents(req: ListRepoAgentsRequest) -> RepositoryAgentsOutputBod
     target.push("/agents")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoAgents", method: "Agents/ListRepoAgents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/agents")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepositoryAgentsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -560,6 +576,7 @@ pub fn list_self_hosted_runner_jobs(req: ListSelfHostedRunnerJobsRequest) -> Con
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListSelfHostedRunnerJobs", method: "Agents/ListSelfHostedRunnerJobs", system: "entire-api", attributes: [("url.template", .Str("/api/v1/self-hosted-runner/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageSelfHostedJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -623,6 +640,7 @@ pub fn pause_project_agent(req: PauseProjectAgentRequest) -> Agent
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.PauseProjectAgent", method: "Agents/PauseProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/pause")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -685,6 +703,7 @@ pub fn replace_project_agent(req: ReplaceProjectAgentRequest) -> Agent
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.ReplaceProjectAgent", method: "Agents/ReplaceProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -703,6 +722,7 @@ pub fn repo_agent_eligibility(req: RepoAgentEligibilityRequest) -> RepositoryAge
     target.push("/eligibility")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.RepoAgentEligibility", method: "Agents/RepoAgentEligibility", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/agents/{agent_id}/eligibility")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepositoryAgentEligibilityOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -732,6 +752,7 @@ pub fn restore_project_agent(req: RestoreProjectAgentRequest) -> Agent
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.RestoreProjectAgent", method: "Agents/RestoreProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/restore")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -761,6 +782,7 @@ pub fn resume_project_agent(req: ResumeProjectAgentRequest) -> Agent
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.ResumeProjectAgent", method: "Agents/ResumeProjectAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/agents/{id}/resume")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

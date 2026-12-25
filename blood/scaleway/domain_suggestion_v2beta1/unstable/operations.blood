@@ -16,6 +16,7 @@ pub fn list_suggestions(req: ListSuggestionsRequest) -> ListSuggestionsResponse
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSuggestions", method: "DomainSuggestionV2beta1/ListSuggestions", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

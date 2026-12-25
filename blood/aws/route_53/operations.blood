@@ -31,6 +31,7 @@ pub fn activate_key_signing_key(req: ActivateKeySigningKeyRequest) -> ActivateKe
     target.push("/activate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ActivateKeySigningKey", method: "Route53/ActivateKeySigningKey", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/keysigningkey/{HostedZoneId}/{Name}/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_key_signing_key_match(f) }, { res, mode => aws.xml_body<ActivateKeySigningKeyResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn associate_vpc_with_hosted_zone(req: AssociateVPCWithHostedZoneRequest) ->
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.AssociateVPCWithHostedZone", method: "Route53/AssociateVPCWithHostedZone", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/associatevpc"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_vpc_with_hosted_zone_match(f) }, { res, mode => aws.xml_body<AssociateVPCWithHostedZoneResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn change_cidr_collection(req: ChangeCidrCollectionRequest) -> ChangeCidrCol
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ChangeCidrCollection", method: "Route53/ChangeCidrCollection", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/cidrcollection/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_cidr_collection_match(f) }, { res, mode => aws.xml_body<ChangeCidrCollectionResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +239,7 @@ pub fn change_resource_record_sets(req: ChangeResourceRecordSetsRequest) -> Chan
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ChangeResourceRecordSets", method: "Route53/ChangeResourceRecordSets", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/rrset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_resource_record_sets_match(f) }, { res, mode => aws.xml_body<ChangeResourceRecordSetsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +284,7 @@ pub fn change_tags_for_resource(req: ChangeTagsForResourceRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ChangeTagsForResource", method: "Route53/ChangeTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/tags/{ResourceType}/{ResourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceType", distilled.to_value(req.resource_type)), ("ResourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_tags_for_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +329,7 @@ pub fn create_cidr_collection(req: CreateCidrCollectionRequest) -> CreateCidrCol
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateCidrCollection", method: "Route53/CreateCidrCollection", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/cidrcollection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_cidr_collection_match(f) }, { res, mode => create_cidr_collection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +395,7 @@ pub fn create_health_check(req: CreateHealthCheckRequest) -> CreateHealthCheckRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateHealthCheck", method: "Route53/CreateHealthCheck", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_health_check_match(f) }, { res, mode => create_health_check_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +450,7 @@ pub fn create_health_check_source(req: CreateHealthCheckSourceRequest) -> Create
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateHealthCheckSource", method: "Route53/CreateHealthCheckSource", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthchecksource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_health_check_source_match(f) }, { res, mode => create_health_check_source_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +537,7 @@ pub fn create_hosted_zone(req: CreateHostedZoneRequest) -> CreateHostedZoneRespo
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateHostedZone", method: "Route53/CreateHostedZone", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_hosted_zone_match(f) }, { res, mode => create_hosted_zone_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +595,7 @@ pub fn create_key_signing_key(req: CreateKeySigningKeyRequest) -> CreateKeySigni
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateKeySigningKey", method: "Route53/CreateKeySigningKey", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/keysigningkey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_key_signing_key_match(f) }, { res, mode => create_key_signing_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +716,7 @@ pub fn create_query_logging_config(req: CreateQueryLoggingConfigRequest) -> Crea
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateQueryLoggingConfig", method: "Route53/CreateQueryLoggingConfig", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/queryloggingconfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_query_logging_config_match(f) }, { res, mode => create_query_logging_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +777,7 @@ pub fn create_resource_record_set_protections(req: CreateResourceRecordSetProtec
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateResourceRecordSetProtections", method: "Route53/CreateResourceRecordSetProtections", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_record_set_protections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +850,7 @@ pub fn create_reusable_delegation_set(req: CreateReusableDelegationSetRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateReusableDelegationSet", method: "Route53/CreateReusableDelegationSet", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/delegationset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_reusable_delegation_set_match(f) }, { res, mode => create_reusable_delegation_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +898,7 @@ pub fn create_traffic_policy(req: CreateTrafficPolicyRequest) -> CreateTrafficPo
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateTrafficPolicy", method: "Route53/CreateTrafficPolicy", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_traffic_policy_match(f) }, { res, mode => create_traffic_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +954,7 @@ pub fn create_traffic_policy_instance(req: CreateTrafficPolicyInstanceRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateTrafficPolicyInstance", method: "Route53/CreateTrafficPolicyInstance", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_traffic_policy_instance_match(f) }, { res, mode => create_traffic_policy_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1006,7 @@ pub fn create_traffic_policy_version(req: CreateTrafficPolicyVersionRequest) -> 
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateTrafficPolicyVersion", method: "Route53/CreateTrafficPolicyVersion", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_traffic_policy_version_match(f) }, { res, mode => create_traffic_policy_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1053,7 @@ pub fn create_vpc_association_authorization(req: CreateVPCAssociationAuthorizati
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.CreateVPCAssociationAuthorization", method: "Route53/CreateVPCAssociationAuthorization", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/authorizevpcassociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_association_authorization_match(f) }, { res, mode => aws.xml_body<CreateVPCAssociationAuthorizationResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1091,7 @@ pub fn deactivate_key_signing_key(req: DeactivateKeySigningKeyRequest) -> Deacti
     target.push("/deactivate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeactivateKeySigningKey", method: "Route53/DeactivateKeySigningKey", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/keysigningkey/{HostedZoneId}/{Name}/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_key_signing_key_match(f) }, { res, mode => aws.xml_body<DeactivateKeySigningKeyResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1125,7 @@ pub fn delete_cidr_collection(req: DeleteCidrCollectionRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteCidrCollection", method: "Route53/DeleteCidrCollection", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/cidrcollection/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cidr_collection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1165,7 @@ pub fn delete_health_check(req: DeleteHealthCheckRequest) -> ()
     distilled.push_label(mut target, "HealthCheckId", req.health_check_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteHealthCheck", method: "Route53/DeleteHealthCheck", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck/{HealthCheckId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckId", distilled.to_value(req.health_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_health_check_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1206,7 @@ pub fn delete_health_check_source(req: DeleteHealthCheckSourceRequest) -> Delete
     distilled.push_label(mut target, "HealthCheckSourceId", req.health_check_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteHealthCheckSource", method: "Route53/DeleteHealthCheckSource", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthchecksource/{HealthCheckSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckSourceId", distilled.to_value(req.health_check_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_health_check_source_match(f) }, { res, mode => aws.xml_body<DeleteHealthCheckSourceResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1270,7 @@ pub fn delete_hosted_zone(req: DeleteHostedZoneRequest) -> DeleteHostedZoneRespo
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteHostedZone", method: "Route53/DeleteHostedZone", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hosted_zone_match(f) }, { res, mode => aws.xml_body<DeleteHostedZoneResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1311,7 @@ pub fn delete_key_signing_key(req: DeleteKeySigningKeyRequest) -> DeleteKeySigni
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteKeySigningKey", method: "Route53/DeleteKeySigningKey", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/keysigningkey/{HostedZoneId}/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_signing_key_match(f) }, { res, mode => aws.xml_body<DeleteKeySigningKeyResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1345,7 @@ pub fn delete_query_logging_config(req: DeleteQueryLoggingConfigRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteQueryLoggingConfig", method: "Route53/DeleteQueryLoggingConfig", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/queryloggingconfig/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_query_logging_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1364,6 +1388,7 @@ pub fn delete_resource_record_set_protections(req: DeleteResourceRecordSetProtec
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteResourceRecordSetProtections", method: "Route53/DeleteResourceRecordSetProtections", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_record_set_protections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1422,7 @@ pub fn delete_reusable_delegation_set(req: DeleteReusableDelegationSetRequest) -
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteReusableDelegationSet", method: "Route53/DeleteReusableDelegationSet", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/delegationset/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reusable_delegation_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1463,7 @@ pub fn delete_traffic_policy(req: DeleteTrafficPolicyRequest) -> ()
     distilled.push_label(mut target, "Version", "${req.version}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteTrafficPolicy", method: "Route53/DeleteTrafficPolicy", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicy/{Id}/{Version}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("Version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_traffic_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1467,6 +1494,7 @@ pub fn delete_traffic_policy_instance(req: DeleteTrafficPolicyInstanceRequest) -
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteTrafficPolicyInstance", method: "Route53/DeleteTrafficPolicyInstance", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstance/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_traffic_policy_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1539,7 @@ pub fn delete_vpc_association_authorization(req: DeleteVPCAssociationAuthorizati
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DeleteVPCAssociationAuthorization", method: "Route53/DeleteVPCAssociationAuthorization", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/deauthorizevpcassociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_association_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1547,6 +1576,7 @@ pub fn disable_hosted_zone_dnssec(req: DisableHostedZoneDNSSECRequest) -> Disabl
     target.push("/disable-dnssec")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DisableHostedZoneDNSSEC", method: "Route53/DisableHostedZoneDNSSEC", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/disable-dnssec"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_hosted_zone_dnssec_match(f) }, { res, mode => aws.xml_body<DisableHostedZoneDNSSECResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1610,6 +1640,7 @@ pub fn disassociate_vpc_from_hosted_zone(req: DisassociateVPCFromHostedZoneReque
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.DisassociateVPCFromHostedZone", method: "Route53/DisassociateVPCFromHostedZone", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/disassociatevpc"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_vpc_from_hosted_zone_match(f) }, { res, mode => aws.xml_body<DisassociateVPCFromHostedZoneResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1677,7 @@ pub fn enable_hosted_zone_dnssec(req: EnableHostedZoneDNSSECRequest) -> EnableHo
     target.push("/enable-dnssec")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.EnableHostedZoneDNSSEC", method: "Route53/EnableHostedZoneDNSSEC", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/enable-dnssec"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_hosted_zone_dnssec_match(f) }, { res, mode => aws.xml_body<EnableHostedZoneDNSSECResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1718,7 @@ pub fn get_account_limit(req: GetAccountLimitRequest) -> GetAccountLimitResponse
     distilled.push_label(mut target, "Type", req.r#type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetAccountLimit", method: "Route53/GetAccountLimit", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/accountlimit/{Type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_limit_match(f) }, { res, mode => aws.xml_body<GetAccountLimitResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1747,7 @@ pub fn get_change(req: GetChangeRequest) -> GetChangeResponse
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetChange", method: "Route53/GetChange", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/change/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_change_match(f) }, { res, mode => aws.xml_body<GetChangeResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1772,7 @@ pub fn get_checker_ip_ranges(req: GetCheckerIpRangesRequest) -> GetCheckerIpRang
     let target: str = "/2013-04-01/checkeripranges"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetCheckerIpRanges", method: "Route53/GetCheckerIpRanges", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/checkeripranges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetCheckerIpRangesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1762,6 +1797,7 @@ pub fn get_dnssec(req: GetDNSSECRequest) -> GetDNSSECResponse
     target.push("/dnssec")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetDNSSEC", method: "Route53/GetDNSSEC", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/dnssec"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dnssec_match(f) }, { res, mode => aws.xml_body<GetDNSSECResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1806,6 +1842,7 @@ pub fn get_geo_location(req: GetGeoLocationRequest) -> GetGeoLocationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetGeoLocation", method: "Route53/GetGeoLocation", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/geolocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("continentcode", distilled.told(req.continent_code)), ("countrycode", distilled.told(req.country_code)), ("subdivisioncode", distilled.told(req.subdivision_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_geo_location_match(f) }, { res, mode => aws.xml_body<GetGeoLocationResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1869,7 @@ pub fn get_health_check(req: GetHealthCheckRequest) -> GetHealthCheckResponse
     distilled.push_label(mut target, "HealthCheckId", req.health_check_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHealthCheck", method: "Route53/GetHealthCheck", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck/{HealthCheckId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckId", distilled.to_value(req.health_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_health_check_match(f) }, { res, mode => aws.xml_body<GetHealthCheckResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1852,6 +1890,7 @@ pub fn get_health_check_count(req: GetHealthCheckCountRequest) -> GetHealthCheck
     let target: str = "/2013-04-01/healthcheckcount"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHealthCheckCount", method: "Route53/GetHealthCheckCount", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheckcount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetHealthCheckCountResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1874,6 +1913,7 @@ pub fn get_health_check_last_failure_reason(req: GetHealthCheckLastFailureReason
     target.push("/lastfailurereason")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHealthCheckLastFailureReason", method: "Route53/GetHealthCheckLastFailureReason", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck/{HealthCheckId}/lastfailurereason"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckId", distilled.to_value(req.health_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_health_check_last_failure_reason_match(f) }, { res, mode => aws.xml_body<GetHealthCheckLastFailureReasonResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1900,6 +1940,7 @@ pub fn get_health_check_source(req: GetHealthCheckSourceRequest) -> GetHealthChe
     distilled.push_label(mut target, "HealthCheckSourceId", req.health_check_source_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHealthCheckSource", method: "Route53/GetHealthCheckSource", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthchecksource/{HealthCheckSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckSourceId", distilled.to_value(req.health_check_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_health_check_source_match(f) }, { res, mode => aws.xml_body<GetHealthCheckSourceResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1969,7 @@ pub fn get_health_check_status(req: GetHealthCheckStatusRequest) -> GetHealthChe
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHealthCheckStatus", method: "Route53/GetHealthCheckStatus", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck/{HealthCheckId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckId", distilled.to_value(req.health_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_health_check_status_match(f) }, { res, mode => aws.xml_body<GetHealthCheckStatusResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1958,6 +2000,7 @@ pub fn get_hosted_zone(req: GetHostedZoneRequest) -> GetHostedZoneResponse
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHostedZone", method: "Route53/GetHostedZone", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hosted_zone_match(f) }, { res, mode => aws.xml_body<GetHostedZoneResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1995,6 +2038,7 @@ pub fn get_hosted_zone_change_batch(req: GetHostedZoneChangeBatchRequest) -> Get
     distilled.push_label(mut target, "ChangeId", req.change_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHostedZoneChangeBatch", method: "Route53/GetHostedZoneChangeBatch", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/changebatches/{ChangeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("ChangeId", distilled.to_value(req.change_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hosted_zone_change_batch_match(f) }, { res, mode => aws.xml_body<GetHostedZoneChangeBatchResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2021,6 +2065,7 @@ pub fn get_hosted_zone_count(req: GetHostedZoneCountRequest) -> GetHostedZoneCou
     let target: str = "/2013-04-01/hostedzonecount"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHostedZoneCount", method: "Route53/GetHostedZoneCount", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzonecount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hosted_zone_count_match(f) }, { res, mode => aws.xml_body<GetHostedZoneCountResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2098,7 @@ pub fn get_hosted_zone_limit(req: GetHostedZoneLimitRequest) -> GetHostedZoneLim
     distilled.push_label(mut target, "Type", req.r#type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetHostedZoneLimit", method: "Route53/GetHostedZoneLimit", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzonelimit/{HostedZoneId}/{Type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.to_value(req.r#type)), ("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hosted_zone_limit_match(f) }, { res, mode => aws.xml_body<GetHostedZoneLimitResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2083,6 +2129,7 @@ pub fn get_query_logging_config(req: GetQueryLoggingConfigRequest) -> GetQueryLo
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetQueryLoggingConfig", method: "Route53/GetQueryLoggingConfig", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/queryloggingconfig/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_logging_config_match(f) }, { res, mode => aws.xml_body<GetQueryLoggingConfigResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2157,7 @@ pub fn get_reusable_delegation_set(req: GetReusableDelegationSetRequest) -> GetR
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetReusableDelegationSet", method: "Route53/GetReusableDelegationSet", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/delegationset/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reusable_delegation_set_match(f) }, { res, mode => aws.xml_body<GetReusableDelegationSetResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2143,6 +2191,7 @@ pub fn get_reusable_delegation_set_limit(req: GetReusableDelegationSetLimitReque
     distilled.push_label(mut target, "Type", req.r#type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetReusableDelegationSetLimit", method: "Route53/GetReusableDelegationSetLimit", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/reusabledelegationsetlimit/{DelegationSetId}/{Type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.to_value(req.r#type)), ("DelegationSetId", distilled.to_value(req.delegation_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reusable_delegation_set_limit_match(f) }, { res, mode => aws.xml_body<GetReusableDelegationSetLimitResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2222,7 @@ pub fn get_traffic_policy(req: GetTrafficPolicyRequest) -> GetTrafficPolicyRespo
     distilled.push_label(mut target, "Version", "${req.version}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetTrafficPolicy", method: "Route53/GetTrafficPolicy", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicy/{Id}/{Version}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("Version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_traffic_policy_match(f) }, { res, mode => aws.xml_body<GetTrafficPolicyResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2203,6 +2253,7 @@ pub fn get_traffic_policy_instance(req: GetTrafficPolicyInstanceRequest) -> GetT
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetTrafficPolicyInstance", method: "Route53/GetTrafficPolicyInstance", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstance/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_traffic_policy_instance_match(f) }, { res, mode => aws.xml_body<GetTrafficPolicyInstanceResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2222,6 +2273,7 @@ pub fn get_traffic_policy_instance_count(req: GetTrafficPolicyInstanceCountReque
     let target: str = "/2013-04-01/trafficpolicyinstancecount"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.GetTrafficPolicyInstanceCount", method: "Route53/GetTrafficPolicyInstanceCount", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstancecount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetTrafficPolicyInstanceCountResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2254,6 +2306,7 @@ pub fn list_cidr_blocks(req: ListCidrBlocksRequest) -> ListCidrBlocksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListCidrBlocks", method: "Route53/ListCidrBlocks", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/cidrcollection/{CollectionId}/cidrblocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionId", distilled.to_value(req.collection_id)), ("location", distilled.told(req.location_name)), ("nexttoken", distilled.told(req.next_token)), ("maxresults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cidr_blocks_match(f) }, { res, mode => aws.xml_body<ListCidrBlocksResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2323,6 +2376,7 @@ pub fn list_cidr_collections(req: ListCidrCollectionsRequest) -> ListCidrCollect
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListCidrCollections", method: "Route53/ListCidrCollections", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/cidrcollection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nexttoken", distilled.told(req.next_token)), ("maxresults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cidr_collections_match(f) }, { res, mode => aws.xml_body<ListCidrCollectionsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2392,6 +2446,7 @@ pub fn list_cidr_locations(req: ListCidrLocationsRequest) -> ListCidrLocationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListCidrLocations", method: "Route53/ListCidrLocations", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/cidrcollection/{CollectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionId", distilled.to_value(req.collection_id)), ("nexttoken", distilled.told(req.next_token)), ("maxresults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cidr_locations_match(f) }, { res, mode => aws.xml_body<ListCidrLocationsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2472,6 +2527,7 @@ pub fn list_geo_locations(req: ListGeoLocationsRequest) -> ListGeoLocationsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListGeoLocations", method: "Route53/ListGeoLocations", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/geolocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startcontinentcode", distilled.told(req.start_continent_code)), ("startcountrycode", distilled.told(req.start_country_code)), ("startsubdivisioncode", distilled.told(req.start_subdivision_code)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_geo_locations_match(f) }, { res, mode => aws.xml_body<ListGeoLocationsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2558,7 @@ pub fn list_health_checks(req: ListHealthChecksRequest) -> ListHealthChecksRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHealthChecks", method: "Route53/ListHealthChecks", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck"))] })
+    if distilled.Telemetry.verbose() { op.tell([("marker", distilled.told(req.marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_health_checks_match(f) }, { res, mode => aws.xml_body<ListHealthChecksResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2573,6 +2630,7 @@ pub fn list_health_checks_by_source(req: ListHealthChecksBySourceRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHealthChecksBySource", method: "Route53/ListHealthChecksBySource", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthchecks/source/{HealthCheckSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckSourceId", distilled.to_value(req.health_check_source_id)), ("marker", distilled.told(req.marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_health_checks_by_source_match(f) }, { res, mode => aws.xml_body<ListHealthChecksBySourceResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2640,6 +2698,7 @@ pub fn list_health_check_sources(req: ListHealthCheckSourcesRequest) -> ListHeal
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHealthCheckSources", method: "Route53/ListHealthCheckSources", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthchecksource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nexttoken", distilled.told(req.next_token)), ("maxresults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_health_check_sources_match(f) }, { res, mode => aws.xml_body<ListHealthCheckSourcesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2732,6 +2791,7 @@ pub fn list_hosted_zone_change_batches(req: ListHostedZoneChangeBatchesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHostedZoneChangeBatches", method: "Route53/ListHostedZoneChangeBatches", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/changebatches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("submittedafter", distilled.told(req.submitted_after)), ("submittedbefore", distilled.told(req.submitted_before)), ("startafterchangeid", distilled.told(req.start_after_change_id)), ("sortorder", distilled.told(req.sort_order)), ("maxresults", distilled.told(req.max_results)), ("nexttoken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hosted_zone_change_batches_match(f) }, { res, mode => aws.xml_body<ListHostedZoneChangeBatchesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2811,6 +2871,7 @@ pub fn list_hosted_zones(req: ListHostedZonesRequest) -> ListHostedZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHostedZones", method: "Route53/ListHostedZones", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("marker", distilled.told(req.marker)), ("maxitems", distilled.told(req.max_items)), ("delegationsetid", distilled.told(req.delegation_set_id)), ("hostedzonetype", distilled.told(req.hosted_zone_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hosted_zones_match(f) }, { res, mode => aws.xml_body<ListHostedZonesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2975,7 @@ pub fn list_hosted_zones_by_name(req: ListHostedZonesByNameRequest) -> ListHoste
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHostedZonesByName", method: "Route53/ListHostedZonesByName", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzonesbyname"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsname", distilled.told(req.dns_name)), ("hostedzoneid", distilled.told(req.hosted_zone_id)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hosted_zones_by_name_match(f) }, { res, mode => aws.xml_body<ListHostedZonesByNameResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2967,6 +3029,7 @@ pub fn list_hosted_zones_by_vpc(req: ListHostedZonesByVPCRequest) -> ListHostedZ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListHostedZonesByVPC", method: "Route53/ListHostedZonesByVPC", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzonesbyvpc"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpcid", distilled.to_value(req.vpc_id)), ("vpcregion", distilled.to_value(req.vpc_region)), ("maxitems", distilled.told(req.max_items)), ("nexttoken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hosted_zones_by_vpc_match(f) }, { res, mode => aws.xml_body<ListHostedZonesByVPCResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3043,6 +3106,7 @@ pub fn list_query_logging_configs(req: ListQueryLoggingConfigsRequest) -> ListQu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListQueryLoggingConfigs", method: "Route53/ListQueryLoggingConfigs", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/queryloggingconfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostedzoneid", distilled.told(req.hosted_zone_id)), ("nexttoken", distilled.told(req.next_token)), ("maxresults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_query_logging_configs_match(f) }, { res, mode => aws.xml_body<ListQueryLoggingConfigsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3141,6 +3205,7 @@ pub fn list_resource_record_set_changes(req: ListResourceRecordSetChangesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListResourceRecordSetChanges", method: "Route53/ListResourceRecordSetChanges", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/rrsetchanges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("recordname", distilled.told(req.record_name)), ("recordtype", distilled.told(req.record_type)), ("submittedafter", distilled.told(req.submitted_after)), ("submittedbefore", distilled.told(req.submitted_before)), ("sortorder", distilled.told(req.sort_order)), ("maxresults", distilled.told(req.max_results)), ("nexttoken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_record_set_changes_match(f) }, { res, mode => aws.xml_body<ListResourceRecordSetChangesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3222,6 +3287,7 @@ pub fn list_resource_record_set_protections(req: ListResourceRecordSetProtection
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListResourceRecordSetProtections", method: "Route53/ListResourceRecordSetProtections", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("name", distilled.told(req.start_record_name)), ("type", distilled.told(req.start_record_type)), ("maxresults", distilled.told(req.max_results)), ("nexttoken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_record_set_protections_match(f) }, { res, mode => aws.xml_body<ListResourceRecordSetProtectionsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3330,6 +3396,7 @@ pub fn list_resource_record_sets(req: ListResourceRecordSetsRequest) -> ListReso
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListResourceRecordSets", method: "Route53/ListResourceRecordSets", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/rrset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("name", distilled.told(req.start_record_name)), ("type", distilled.told(req.start_record_type)), ("identifier", distilled.told(req.start_record_identifier)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_record_sets_match(f) }, { res, mode => aws.xml_body<ListResourceRecordSetsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3360,6 +3427,7 @@ pub fn list_reusable_delegation_sets(req: ListReusableDelegationSetsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListReusableDelegationSets", method: "Route53/ListReusableDelegationSets", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/delegationset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("marker", distilled.told(req.marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reusable_delegation_sets_match(f) }, { res, mode => aws.xml_body<ListReusableDelegationSetsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3393,6 +3461,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTagsForResource", method: "Route53/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/tags/{ResourceType}/{ResourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceType", distilled.to_value(req.resource_type)), ("ResourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<ListTagsForResourceResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3435,6 +3504,7 @@ pub fn list_tags_for_resources(req: ListTagsForResourcesRequest) -> ListTagsForR
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTagsForResources", method: "Route53/ListTagsForResources", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/tags/{ResourceType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resources_match(f) }, { res, mode => aws.xml_body<ListTagsForResourcesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3473,6 +3543,7 @@ pub fn list_traffic_policies(req: ListTrafficPoliciesRequest) -> ListTrafficPoli
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTrafficPolicies", method: "Route53/ListTrafficPolicies", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trafficpolicyid", distilled.told(req.traffic_policy_id_marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_traffic_policies_match(f) }, { res, mode => aws.xml_body<ListTrafficPoliciesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3514,6 +3585,7 @@ pub fn list_traffic_policy_instances(req: ListTrafficPolicyInstancesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTrafficPolicyInstances", method: "Route53/ListTrafficPolicyInstances", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostedzoneid", distilled.told(req.hosted_zone_id_marker)), ("trafficpolicyinstancename", distilled.told(req.traffic_policy_instance_name_marker)), ("trafficpolicyinstancetype", distilled.told(req.traffic_policy_instance_type_marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_traffic_policy_instances_match(f) }, { res, mode => aws.xml_body<ListTrafficPolicyInstancesResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3555,6 +3627,7 @@ pub fn list_traffic_policy_instances_by_hosted_zone(req: ListTrafficPolicyInstan
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTrafficPolicyInstancesByHostedZone", method: "Route53/ListTrafficPolicyInstancesByHostedZone", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstances/hostedzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.hosted_zone_id)), ("trafficpolicyinstancename", distilled.told(req.traffic_policy_instance_name_marker)), ("trafficpolicyinstancetype", distilled.told(req.traffic_policy_instance_type_marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_traffic_policy_instances_by_hosted_zone_match(f) }, { res, mode => aws.xml_body<ListTrafficPolicyInstancesByHostedZoneResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3602,6 +3675,7 @@ pub fn list_traffic_policy_instances_by_policy(req: ListTrafficPolicyInstancesBy
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTrafficPolicyInstancesByPolicy", method: "Route53/ListTrafficPolicyInstancesByPolicy", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstances/trafficpolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.traffic_policy_id)), ("version", distilled.to_value(req.traffic_policy_version)), ("hostedzoneid", distilled.told(req.hosted_zone_id_marker)), ("trafficpolicyinstancename", distilled.told(req.traffic_policy_instance_name_marker)), ("trafficpolicyinstancetype", distilled.told(req.traffic_policy_instance_type_marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_traffic_policy_instances_by_policy_match(f) }, { res, mode => aws.xml_body<ListTrafficPolicyInstancesByPolicyResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3636,6 +3710,7 @@ pub fn list_traffic_policy_versions(req: ListTrafficPolicyVersionsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListTrafficPolicyVersions", method: "Route53/ListTrafficPolicyVersions", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicies/{Id}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("trafficpolicyversion", distilled.told(req.traffic_policy_version_marker)), ("maxitems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_traffic_policy_versions_match(f) }, { res, mode => aws.xml_body<ListTrafficPolicyVersionsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3673,6 +3748,7 @@ pub fn list_vpc_association_authorizations(req: ListVPCAssociationAuthorizations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.ListVPCAssociationAuthorizations", method: "Route53/ListVPCAssociationAuthorizations", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/authorizevpcassociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id)), ("nexttoken", distilled.told(req.next_token)), ("maxresults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_association_authorizations_match(f) }, { res, mode => aws.xml_body<ListVPCAssociationAuthorizationsResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3716,6 +3792,7 @@ pub fn test_dns_answer(req: TestDNSAnswerRequest) -> TestDNSAnswerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Route53.TestDNSAnswer", method: "Route53/TestDNSAnswer", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/testdnsanswer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostedzoneid", distilled.to_value(req.hosted_zone_id)), ("recordname", distilled.to_value(req.record_name)), ("recordtype", distilled.to_value(req.record_type)), ("resolverip", distilled.told(req.resolver_ip)), ("edns0clientsubnetip", distilled.told(req.edns0_client_subnet_ip)), ("edns0clientsubnetmask", distilled.told(req.edns0_client_subnet_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_dns_answer_match(f) }, { res, mode => aws.xml_body<TestDNSAnswerResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3767,6 +3844,7 @@ pub fn update_health_check(req: UpdateHealthCheckRequest) -> UpdateHealthCheckRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.UpdateHealthCheck", method: "Route53/UpdateHealthCheck", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/healthcheck/{HealthCheckId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HealthCheckId", distilled.to_value(req.health_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_health_check_match(f) }, { res, mode => aws.xml_body<UpdateHealthCheckResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3800,6 +3878,7 @@ pub fn update_hosted_zone_comment(req: UpdateHostedZoneCommentRequest) -> Update
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.UpdateHostedZoneComment", method: "Route53/UpdateHostedZoneComment", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hosted_zone_comment_match(f) }, { res, mode => aws.xml_body<UpdateHostedZoneCommentResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3845,6 +3924,7 @@ pub fn update_hosted_zone_features(req: UpdateHostedZoneFeaturesRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.UpdateHostedZoneFeatures", method: "Route53/UpdateHostedZoneFeatures", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/features"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hosted_zone_features_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3888,6 +3968,7 @@ pub fn update_hosted_zone_tier(req: UpdateHostedZoneTierRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.UpdateHostedZoneTier", method: "Route53/UpdateHostedZoneTier", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/hostedzone/{HostedZoneId}/tier"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HostedZoneId", distilled.to_value(req.hosted_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hosted_zone_tier_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3923,6 +4004,7 @@ pub fn update_traffic_policy_comment(req: UpdateTrafficPolicyCommentRequest) -> 
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.UpdateTrafficPolicyComment", method: "Route53/UpdateTrafficPolicyComment", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicy/{Id}/{Version}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("Version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_traffic_policy_comment_match(f) }, { res, mode => aws.xml_body<UpdateTrafficPolicyCommentResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3976,6 +4058,7 @@ pub fn update_traffic_policy_instance(req: UpdateTrafficPolicyInstanceRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53.UpdateTrafficPolicyInstance", method: "Route53/UpdateTrafficPolicyInstance", system: "aws-api", attributes: [("url.template", .Str("/2013-04-01/trafficpolicyinstance/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_traffic_policy_instance_match(f) }, { res, mode => aws.xml_body<UpdateTrafficPolicyInstanceResponse>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

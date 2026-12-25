@@ -56,6 +56,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.CreateConnector", method: "KafkaConnect/CreateConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["connectorConfiguration"], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn create_custom_plugin(req: CreateCustomPluginRequest) -> CreateCustomPlugi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.CreateCustomPlugin", method: "KafkaConnect/CreateCustomPlugin", system: "aws-api", attributes: [("url.template", .Str("/v1/custom-plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_plugin_match(f) }, { res, mode => distilled.json_body<CreateCustomPluginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn create_worker_configuration(req: CreateWorkerConfigurationRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.CreateWorkerConfiguration", method: "KafkaConnect/CreateWorkerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/worker-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["propertiesFileContent"], [], []) }
     match move distilled.execute(op, to, call, { f => create_worker_configuration_match(f) }, { res, mode => distilled.json_body<CreateWorkerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +215,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> DeleteConnectorResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DeleteConnector", method: "KafkaConnect/DeleteConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn)), ("currentVersion", distilled.told(req.current_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { res, mode => distilled.json_body<DeleteConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +259,7 @@ pub fn delete_custom_plugin(req: DeleteCustomPluginRequest) -> DeleteCustomPlugi
     distilled.push_label(mut target, "customPluginArn", req.custom_plugin_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DeleteCustomPlugin", method: "KafkaConnect/DeleteCustomPlugin", system: "aws-api", attributes: [("url.template", .Str("/v1/custom-plugins/{customPluginArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customPluginArn", distilled.to_value(req.custom_plugin_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_plugin_match(f) }, { res, mode => distilled.json_body<DeleteCustomPluginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +303,7 @@ pub fn delete_worker_configuration(req: DeleteWorkerConfigurationRequest) -> Del
     distilled.push_label(mut target, "workerConfigurationArn", req.worker_configuration_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DeleteWorkerConfiguration", method: "KafkaConnect/DeleteWorkerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/worker-configurations/{workerConfigurationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workerConfigurationArn", distilled.to_value(req.worker_configuration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_worker_configuration_match(f) }, { res, mode => distilled.json_body<DeleteWorkerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +347,7 @@ pub fn describe_connector(req: DescribeConnectorRequest) -> DescribeConnectorRes
     distilled.push_label(mut target, "connectorArn", req.connector_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DescribeConnector", method: "KafkaConnect/DescribeConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn))], [], ["connectorConfiguration"], []) }
     match move distilled.execute(op, to, call, { f => describe_connector_match(f) }, { res, mode => distilled.json_body<DescribeConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +391,7 @@ pub fn describe_connector_operation(req: DescribeConnectorOperationRequest) -> D
     distilled.push_label(mut target, "connectorOperationArn", req.connector_operation_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DescribeConnectorOperation", method: "KafkaConnect/DescribeConnectorOperation", system: "aws-api", attributes: [("url.template", .Str("/v1/connectorOperations/{connectorOperationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorOperationArn", distilled.to_value(req.connector_operation_arn))], [], ["originConnectorConfiguration", "targetConnectorConfiguration"], []) }
     match move distilled.execute(op, to, call, { f => describe_connector_operation_match(f) }, { res, mode => distilled.json_body<DescribeConnectorOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +435,7 @@ pub fn describe_custom_plugin(req: DescribeCustomPluginRequest) -> DescribeCusto
     distilled.push_label(mut target, "customPluginArn", req.custom_plugin_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DescribeCustomPlugin", method: "KafkaConnect/DescribeCustomPlugin", system: "aws-api", attributes: [("url.template", .Str("/v1/custom-plugins/{customPluginArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customPluginArn", distilled.to_value(req.custom_plugin_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_plugin_match(f) }, { res, mode => distilled.json_body<DescribeCustomPluginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +479,7 @@ pub fn describe_worker_configuration(req: DescribeWorkerConfigurationRequest) ->
     distilled.push_label(mut target, "workerConfigurationArn", req.worker_configuration_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.DescribeWorkerConfiguration", method: "KafkaConnect/DescribeWorkerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/worker-configurations/{workerConfigurationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workerConfigurationArn", distilled.to_value(req.worker_configuration_arn))], [], ["propertiesFileContent"], []) }
     match move distilled.execute(op, to, call, { f => describe_worker_configuration_match(f) }, { res, mode => distilled.json_body<DescribeWorkerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +530,7 @@ pub fn list_connector_operations(req: ListConnectorOperationsRequest) -> ListCon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.ListConnectorOperations", method: "KafkaConnect/ListConnectorOperations", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connector_operations_match(f) }, { res, mode => distilled.json_body<ListConnectorOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +618,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.ListConnectors", method: "KafkaConnect/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorNamePrefix", distilled.told(req.connector_name_prefix)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +704,7 @@ pub fn list_custom_plugins(req: ListCustomPluginsRequest) -> ListCustomPluginsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.ListCustomPlugins", method: "KafkaConnect/ListCustomPlugins", system: "aws-api", attributes: [("url.template", .Str("/v1/custom-plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("namePrefix", distilled.told(req.name_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_plugins_match(f) }, { res, mode => distilled.json_body<ListCustomPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +782,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.ListTagsForResource", method: "KafkaConnect/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +834,7 @@ pub fn list_worker_configurations(req: ListWorkerConfigurationsRequest) -> ListW
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.ListWorkerConfigurations", method: "KafkaConnect/ListWorkerConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v1/worker-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("namePrefix", distilled.told(req.name_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_worker_configurations_match(f) }, { res, mode => distilled.json_body<ListWorkerConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +916,7 @@ pub fn pause_connector(req: PauseConnectorRequest) -> PauseConnectorResponse
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.PauseConnector", method: "KafkaConnect/PauseConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}/pause"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_connector_match(f) }, { res, mode => distilled.json_body<PauseConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +967,7 @@ pub fn restart_connector(req: RestartConnectorRequest) -> RestartConnectorRespon
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.RestartConnector", method: "KafkaConnect/RestartConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}/restart"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn)), ("onlyFailedTasks", distilled.told(req.only_failed_tasks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_connector_match(f) }, { res, mode => distilled.json_body<RestartConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1016,7 @@ pub fn resume_connector(req: ResumeConnectorRequest) -> ResumeConnectorResponse
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.ResumeConnector", method: "KafkaConnect/ResumeConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_connector_match(f) }, { res, mode => distilled.json_body<ResumeConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1069,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.TagResource", method: "KafkaConnect/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1115,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.UntagResource", method: "KafkaConnect/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1175,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KafkaConnect.UpdateConnector", method: "KafkaConnect/UpdateConnector", system: "aws-api", attributes: [("url.template", .Str("/v1/connectors/{connectorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorArn", distilled.to_value(req.connector_arn)), ("currentVersion", distilled.to_value(req.current_version))], ["connectorConfiguration"], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_match(f) }, { res, mode => distilled.json_body<UpdateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

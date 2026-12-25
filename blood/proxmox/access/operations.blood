@@ -16,6 +16,7 @@ pub fn delete_access_domains_by_realm(req: DeleteAccessDomainsByRealmRequest) ->
     distilled.push_label(mut target, "realm", req.realm)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteAccessDomainsByRealm", method: "Access/DeleteAccessDomainsByRealm", system: "proxmox-api", attributes: [("url.template", .Str("/access/domains/{realm}")), ("proxmox.realm", .Str(req.realm.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("realm", distilled.to_value(req.realm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn delete_access_groups_by_groupid(req: DeleteAccessGroupsByGroupidRequest) 
     distilled.push_label(mut target, "groupid", req.groupid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteAccessGroupsByGroupid", method: "Access/DeleteAccessGroupsByGroupid", system: "proxmox-api", attributes: [("url.template", .Str("/access/groups/{groupid}")), ("proxmox.groupid", .Str(req.groupid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupid", distilled.to_value(req.groupid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -46,6 +48,7 @@ pub fn delete_access_roles_by_roleid(req: DeleteAccessRolesByRoleidRequest) -> s
     distilled.push_label(mut target, "roleid", req.roleid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteAccessRolesByRoleid", method: "Access/DeleteAccessRolesByRoleid", system: "proxmox-api", attributes: [("url.template", .Str("/access/roles/{roleid}")), ("proxmox.roleid", .Str(req.roleid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleid", distilled.to_value(req.roleid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -66,6 +69,7 @@ pub fn delete_access_tfa_by_userid_by_id(req: DeleteAccessTfaByUseridByIdRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteAccessTfaByUseridById", method: "Access/DeleteAccessTfaByUseridById", system: "proxmox-api", attributes: [("url.template", .Str("/access/tfa/{userid}/{id}")), ("proxmox.id", .Str(req.id.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("password", distilled.told_secret(req.password is .Some(_))), ("userid", distilled.to_value(req.userid))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -81,6 +85,7 @@ pub fn delete_access_users_by_userid(req: DeleteAccessUsersByUseridRequest) -> s
     distilled.push_label(mut target, "userid", req.userid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteAccessUsersByUserid", method: "Access/DeleteAccessUsersByUserid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -98,6 +103,7 @@ pub fn delete_access_users_by_userid_token_by_tokenid(req: DeleteAccessUsersByUs
     distilled.push_label(mut target, "tokenid", req.tokenid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteAccessUsersByUseridTokenByTokenid", method: "Access/DeleteAccessUsersByUseridTokenByTokenid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/token/{tokenid}")), ("proxmox.tokenid", .Str(req.tokenid.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenid", distilled.to_value(req.tokenid)), ("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -112,6 +118,7 @@ pub fn get_access(req: GetAccessRequest) -> Vec<GetAccessResultItem>
     let target: str = "/access"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccess", method: "Access/GetAccess", system: "proxmox-api", attributes: [("url.template", .Str("/access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -126,6 +133,7 @@ pub fn get_access_acl(req: GetAccessAclRequest) -> Vec<GetAccessAclResultItem>
     let target: str = "/access/acl"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessAcl", method: "Access/GetAccessAcl", system: "proxmox-api", attributes: [("url.template", .Str("/access/acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessAclResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -140,6 +148,7 @@ pub fn get_access_domains(req: GetAccessDomainsRequest) -> Vec<GetAccessDomainsR
     let target: str = "/access/domains"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessDomains", method: "Access/GetAccessDomains", system: "proxmox-api", attributes: [("url.template", .Str("/access/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessDomainsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -155,6 +164,7 @@ pub fn get_access_domains_by_realm(req: GetAccessDomainsByRealmRequest) -> std.j
     distilled.push_label(mut target, "realm", req.realm)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessDomainsByRealm", method: "Access/GetAccessDomainsByRealm", system: "proxmox-api", attributes: [("url.template", .Str("/access/domains/{realm}")), ("proxmox.realm", .Str(req.realm.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("realm", distilled.to_value(req.realm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -169,6 +179,7 @@ pub fn get_access_groups(req: GetAccessGroupsRequest) -> Vec<GetAccessGroupsResu
     let target: str = "/access/groups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessGroups", method: "Access/GetAccessGroups", system: "proxmox-api", attributes: [("url.template", .Str("/access/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessGroupsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -184,6 +195,7 @@ pub fn get_access_groups_by_groupid(req: GetAccessGroupsByGroupidRequest) -> Get
     distilled.push_label(mut target, "groupid", req.groupid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessGroupsByGroupid", method: "Access/GetAccessGroupsByGroupid", system: "proxmox-api", attributes: [("url.template", .Str("/access/groups/{groupid}")), ("proxmox.groupid", .Str(req.groupid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupid", distilled.to_value(req.groupid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetAccessGroupsByGroupidResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -198,6 +210,7 @@ pub fn get_access_openid(req: GetAccessOpenidRequest) -> Vec<GetAccessOpenidResu
     let target: str = "/access/openid"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessOpenid", method: "Access/GetAccessOpenid", system: "proxmox-api", attributes: [("url.template", .Str("/access/openid"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessOpenidResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -218,6 +231,7 @@ pub fn get_access_permissions(req: GetAccessPermissionsRequest) -> Map<str, std.
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessPermissions", method: "Access/GetAccessPermissions", system: "proxmox-api", attributes: [("url.template", .Str("/access/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("userid", distilled.told(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -232,6 +246,7 @@ pub fn get_access_roles(req: GetAccessRolesRequest) -> Vec<GetAccessRolesResultI
     let target: str = "/access/roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessRoles", method: "Access/GetAccessRoles", system: "proxmox-api", attributes: [("url.template", .Str("/access/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessRolesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -247,6 +262,7 @@ pub fn get_access_roles_by_roleid(req: GetAccessRolesByRoleidRequest) -> GetAcce
     distilled.push_label(mut target, "roleid", req.roleid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessRolesByRoleid", method: "Access/GetAccessRolesByRoleid", system: "proxmox-api", attributes: [("url.template", .Str("/access/roles/{roleid}")), ("proxmox.roleid", .Str(req.roleid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleid", distilled.to_value(req.roleid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetAccessRolesByRoleidResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -261,6 +277,7 @@ pub fn get_access_tfa(req: GetAccessTfaRequest) -> Vec<GetAccessTfaResultItem>
     let target: str = "/access/tfa"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessTfa", method: "Access/GetAccessTfa", system: "proxmox-api", attributes: [("url.template", .Str("/access/tfa"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessTfaResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -276,6 +293,7 @@ pub fn get_access_tfa_by_userid(req: GetAccessTfaByUseridRequest) -> Vec<GetAcce
     distilled.push_label(mut target, "userid", req.userid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessTfaByUserid", method: "Access/GetAccessTfaByUserid", system: "proxmox-api", attributes: [("url.template", .Str("/access/tfa/{userid}")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessTfaByUseridResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -293,6 +311,7 @@ pub fn get_access_tfa_by_userid_by_id(req: GetAccessTfaByUseridByIdRequest) -> G
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessTfaByUseridById", method: "Access/GetAccessTfaByUseridById", system: "proxmox-api", attributes: [("url.template", .Str("/access/tfa/{userid}/{id}")), ("proxmox.id", .Str(req.id.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetAccessTfaByUseridByIdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -307,6 +326,7 @@ pub fn get_access_ticket(req: GetAccessTicketRequest) -> std.json.Value
     let target: str = "/access/ticket"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessTicket", method: "Access/GetAccessTicket", system: "proxmox-api", attributes: [("url.template", .Str("/access/ticket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -327,6 +347,7 @@ pub fn get_access_users(req: GetAccessUsersRequest) -> Vec<GetAccessUsersResultI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessUsers", method: "Access/GetAccessUsers", system: "proxmox-api", attributes: [("url.template", .Str("/access/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("enabled", distilled.told(req.enabled)), ("full", distilled.told(req.full))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessUsersResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -342,6 +363,7 @@ pub fn get_access_users_by_userid(req: GetAccessUsersByUseridRequest) -> GetAcce
     distilled.push_label(mut target, "userid", req.userid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessUsersByUserid", method: "Access/GetAccessUsersByUserid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetAccessUsersByUseridResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -361,6 +383,7 @@ pub fn get_access_users_by_userid_tfa(req: GetAccessUsersByUseridTfaRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessUsersByUseridTfa", method: "Access/GetAccessUsersByUseridTfa", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/tfa")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("multiple", distilled.told(req.multiple)), ("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetAccessUsersByUseridTfaResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -377,6 +400,7 @@ pub fn get_access_users_by_userid_token(req: GetAccessUsersByUseridTokenRequest)
     target.push("/token")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessUsersByUseridToken", method: "Access/GetAccessUsersByUseridToken", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/token")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAccessUsersByUseridTokenResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -394,6 +418,7 @@ pub fn get_access_users_by_userid_token_by_tokenid(req: GetAccessUsersByUseridTo
     distilled.push_label(mut target, "tokenid", req.tokenid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetAccessUsersByUseridTokenByTokenid", method: "Access/GetAccessUsersByUseridTokenByTokenid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/token/{tokenid}")), ("proxmox.tokenid", .Str(req.tokenid.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenid", distilled.to_value(req.tokenid)), ("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetAccessUsersByUseridTokenByTokenidResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -474,6 +499,7 @@ pub fn post_access_domains(req: PostAccessDomainsRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessDomains", method: "Access/PostAccessDomains", system: "proxmox-api", attributes: [("url.template", .Str("/access/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -509,6 +535,7 @@ pub fn post_access_domains_by_realm_sync(req: PostAccessDomainsByRealmSyncReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessDomainsByRealmSync", method: "Access/PostAccessDomainsByRealmSync", system: "proxmox-api", attributes: [("url.template", .Str("/access/domains/{realm}/sync")), ("proxmox.realm", .Str(req.realm.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("realm", distilled.to_value(req.realm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -530,6 +557,7 @@ pub fn post_access_groups(req: PostAccessGroupsRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessGroups", method: "Access/PostAccessGroups", system: "proxmox-api", attributes: [("url.template", .Str("/access/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -551,6 +579,7 @@ pub fn post_access_openid_auth_url(req: PostAccessOpenidAuthUrlRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessOpenidAuthUrl", method: "Access/PostAccessOpenidAuthUrl", system: "proxmox-api", attributes: [("url.template", .Str("/access/openid/auth-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -573,6 +602,7 @@ pub fn post_access_openid_login(req: PostAccessOpenidLoginRequest) -> PostAccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessOpenidLogin", method: "Access/PostAccessOpenidLogin", system: "proxmox-api", attributes: [("url.template", .Str("/access/openid/login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CSRFPreventionToken", "ticket"], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostAccessOpenidLoginResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -594,6 +624,7 @@ pub fn post_access_roles(req: PostAccessRolesRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessRoles", method: "Access/PostAccessRoles", system: "proxmox-api", attributes: [("url.template", .Str("/access/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -620,6 +651,7 @@ pub fn post_access_tfa_by_userid(req: PostAccessTfaByUseridRequest) -> PostAcces
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessTfaByUserid", method: "Access/PostAccessTfaByUserid", system: "proxmox-api", attributes: [("url.template", .Str("/access/tfa/{userid}")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostAccessTfaByUseridResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -649,6 +681,7 @@ pub fn post_access_ticket(req: PostAccessTicketRequest) -> PostAccessTicketResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessTicket", method: "Access/PostAccessTicket", system: "proxmox-api", attributes: [("url.template", .Str("/access/ticket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["otp", "password"], ["CSRFPreventionToken", "ticket"], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostAccessTicketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -680,6 +713,7 @@ pub fn post_access_users(req: PostAccessUsersRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessUsers", method: "Access/PostAccessUsers", system: "proxmox-api", attributes: [("url.template", .Str("/access/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -707,6 +741,7 @@ pub fn post_access_users_by_userid_token_by_tokenid(req: PostAccessUsersByUserid
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessUsersByUseridTokenByTokenid", method: "Access/PostAccessUsersByUseridTokenByTokenid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/token/{tokenid}")), ("proxmox.tokenid", .Str(req.tokenid.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenid", distilled.to_value(req.tokenid)), ("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PostAccessUsersByUseridTokenByTokenidResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -731,6 +766,7 @@ pub fn post_access_vncticket(req: PostAccessVncticketRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostAccessVncticket", method: "Access/PostAccessVncticket", system: "proxmox-api", attributes: [("url.template", .Str("/access/vncticket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["vncticket"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -761,6 +797,7 @@ pub fn put_access_acl(req: PutAccessAclRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessAcl", method: "Access/PutAccessAcl", system: "proxmox-api", attributes: [("url.template", .Str("/access/acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -841,6 +878,7 @@ pub fn put_access_domains_by_realm(req: PutAccessDomainsByRealmRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessDomainsByRealm", method: "Access/PutAccessDomainsByRealm", system: "proxmox-api", attributes: [("url.template", .Str("/access/domains/{realm}")), ("proxmox.realm", .Str(req.realm.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("realm", distilled.to_value(req.realm))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -862,6 +900,7 @@ pub fn put_access_groups_by_groupid(req: PutAccessGroupsByGroupidRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessGroupsByGroupid", method: "Access/PutAccessGroupsByGroupid", system: "proxmox-api", attributes: [("url.template", .Str("/access/groups/{groupid}")), ("proxmox.groupid", .Str(req.groupid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupid", distilled.to_value(req.groupid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -884,6 +923,7 @@ pub fn put_access_password(req: PutAccessPasswordRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessPassword", method: "Access/PutAccessPassword", system: "proxmox-api", attributes: [("url.template", .Str("/access/password"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["confirmation-password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -908,6 +948,7 @@ pub fn put_access_roles_by_roleid(req: PutAccessRolesByRoleidRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessRolesByRoleid", method: "Access/PutAccessRolesByRoleid", system: "proxmox-api", attributes: [("url.template", .Str("/access/roles/{roleid}")), ("proxmox.roleid", .Str(req.roleid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleid", distilled.to_value(req.roleid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -935,6 +976,7 @@ pub fn put_access_tfa_by_userid_by_id(req: PutAccessTfaByUseridByIdRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessTfaByUseridById", method: "Access/PutAccessTfaByUseridById", system: "proxmox-api", attributes: [("url.template", .Str("/access/tfa/{userid}/{id}")), ("proxmox.id", .Str(req.id.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("userid", distilled.to_value(req.userid))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -968,6 +1010,7 @@ pub fn put_access_users_by_userid(req: PutAccessUsersByUseridRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessUsersByUserid", method: "Access/PutAccessUsersByUserid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -999,6 +1042,7 @@ pub fn put_access_users_by_userid_token_by_tokenid(req: PutAccessUsersByUseridTo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessUsersByUseridTokenByTokenid", method: "Access/PutAccessUsersByUseridTokenByTokenid", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/token/{tokenid}")), ("proxmox.tokenid", .Str(req.tokenid.clone())), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenid", distilled.to_value(req.tokenid)), ("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<PutAccessUsersByUseridTokenByTokenidResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -1015,6 +1059,7 @@ pub fn put_access_users_by_userid_unlock_tfa(req: PutAccessUsersByUseridUnlockTf
     target.push("/unlock-tfa")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Proxmox.PutAccessUsersByUseridUnlockTfa", method: "Access/PutAccessUsersByUseridUnlockTfa", system: "proxmox-api", attributes: [("url.template", .Str("/access/users/{userid}/unlock-tfa")), ("proxmox.userid", .Str(req.userid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userid", distilled.to_value(req.userid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

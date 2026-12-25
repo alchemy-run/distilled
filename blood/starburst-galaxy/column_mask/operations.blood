@@ -34,6 +34,7 @@ pub fn create_column_mask(req: CreateColumnMaskRequest) -> ColumnMask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateColumnMask", method: "ColumnMaskService/CreateColumnMask", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/columnMask"))] })
+    if distilled.Telemetry.verbose() { op.tell([("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_column_mask_match(f) }, { res, mode => distilled.json_body<ColumnMask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn delete_column_mask(req: DeleteColumnMaskRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteColumnMask", method: "ColumnMaskService/DeleteColumnMask", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/columnMask/{columnMaskId}")), ("starburst_galaxy.column_mask_id", .Str(req.column_mask_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("columnMaskId", distilled.to_value(req.column_mask_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_column_mask_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_column_mask(req: GetColumnMaskRequest) -> ColumnMask
     distilled.push_label(mut target, "columnMaskId", req.column_mask_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetColumnMask", method: "ColumnMaskService/GetColumnMask", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/columnMask/{columnMaskId}")), ("starburst_galaxy.column_mask_id", .Str(req.column_mask_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("columnMaskId", distilled.to_value(req.column_mask_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_column_mask_match(f) }, { res, mode => distilled.json_body<ColumnMask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn list_column_masks(req: ListColumnMasksRequest) -> PaginatedColumnMask
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListColumnMasks", method: "ColumnMaskService/ListColumnMasks", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/columnMask"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_column_masks_match(f) }, { res, mode => distilled.json_body<PaginatedColumnMask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn update_column_mask(req: UpdateColumnMaskRequest) -> ColumnMask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateColumnMask", method: "ColumnMaskService/UpdateColumnMask", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/columnMask/{columnMaskId}")), ("starburst_galaxy.column_mask_id", .Str(req.column_mask_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("columnMaskId", distilled.to_value(req.column_mask_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_column_mask_match(f) }, { res, mode => distilled.json_body<ColumnMask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

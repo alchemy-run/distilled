@@ -48,6 +48,7 @@ pub fn accept_domain_transfer_from_another_aws_account(req: AcceptDomainTransfer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.AcceptDomainTransferFromAnotherAwsAccount", method: "Route53Domains/AcceptDomainTransferFromAnotherAwsAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_domain_transfer_from_another_aws_account_match(f) }, { res, mode => distilled.json_body<AcceptDomainTransferFromAnotherAwsAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn associate_delegation_signer_to_domain(req: AssociateDelegationSignerToDom
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.AssociateDelegationSignerToDomain", method: "Route53Domains/AssociateDelegationSignerToDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_delegation_signer_to_domain_match(f) }, { res, mode => distilled.json_body<AssociateDelegationSignerToDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn cancel_domain_transfer_to_another_aws_account(req: CancelDomainTransferTo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.CancelDomainTransferToAnotherAwsAccount", method: "Route53Domains/CancelDomainTransferToAnotherAwsAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_domain_transfer_to_another_aws_account_match(f) }, { res, mode => distilled.json_body<CancelDomainTransferToAnotherAwsAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn check_domain_availability(req: CheckDomainAvailabilityRequest) -> CheckDo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.CheckDomainAvailability", method: "Route53Domains/CheckDomainAvailability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_domain_availability_match(f) }, { res, mode => distilled.json_body<CheckDomainAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn check_domain_transferability(req: CheckDomainTransferabilityRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.CheckDomainTransferability", method: "Route53Domains/CheckDomainTransferability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthCode"], [], []) }
     match move distilled.execute(op, to, call, { f => check_domain_transferability_match(f) }, { res, mode => distilled.json_body<CheckDomainTransferabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.DeleteDomain", method: "Route53Domains/DeleteDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +311,7 @@ pub fn delete_tags_for_domain(req: DeleteTagsForDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.DeleteTagsForDomain", method: "Route53Domains/DeleteTagsForDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_for_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +347,7 @@ pub fn disable_domain_auto_renew(req: DisableDomainAutoRenewRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.DisableDomainAutoRenew", method: "Route53Domains/DisableDomainAutoRenew", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_domain_auto_renew_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +389,7 @@ pub fn disable_domain_transfer_lock(req: DisableDomainTransferLockRequest) -> Di
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.DisableDomainTransferLock", method: "Route53Domains/DisableDomainTransferLock", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_domain_transfer_lock_match(f) }, { res, mode => distilled.json_body<DisableDomainTransferLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +430,7 @@ pub fn disassociate_delegation_signer_from_domain(req: DisassociateDelegationSig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.DisassociateDelegationSignerFromDomain", method: "Route53Domains/DisassociateDelegationSignerFromDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_delegation_signer_from_domain_match(f) }, { res, mode => distilled.json_body<DisassociateDelegationSignerFromDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +475,7 @@ pub fn enable_domain_auto_renew(req: EnableDomainAutoRenewRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.EnableDomainAutoRenew", method: "Route53Domains/EnableDomainAutoRenew", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_domain_auto_renew_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn enable_domain_transfer_lock(req: EnableDomainTransferLockRequest) -> Enab
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.EnableDomainTransferLock", method: "Route53Domains/EnableDomainTransferLock", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_domain_transfer_lock_match(f) }, { res, mode => distilled.json_body<EnableDomainTransferLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +557,7 @@ pub fn get_contact_reachability_status(req: GetContactReachabilityStatusRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.GetContactReachabilityStatus", method: "Route53Domains/GetContactReachabilityStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_reachability_status_match(f) }, { res, mode => distilled.json_body<GetContactReachabilityStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +595,7 @@ pub fn get_domain_detail(req: GetDomainDetailRequest) -> GetDomainDetailResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.GetDomainDetail", method: "Route53Domains/GetDomainDetail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AbuseContactEmail", "AbuseContactPhone", "AdminContact", "BillingContact", "RegistrantContact", "TechContact"], []) }
     match move distilled.execute(op, to, call, { f => get_domain_detail_match(f) }, { res, mode => distilled.json_body<GetDomainDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +637,7 @@ pub fn get_domain_prices(req: GetDomainPricesRequest) -> GetDomainPricesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.GetDomainPrices", method: "Route53Domains/GetDomainPrices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_prices_match(f) }, { res, mode => distilled.json_body<GetDomainPricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +676,7 @@ pub fn get_domain_suggestions(req: GetDomainSuggestionsRequest) -> GetDomainSugg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.GetDomainSuggestions", method: "Route53Domains/GetDomainSuggestions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_suggestions_match(f) }, { res, mode => distilled.json_body<GetDomainSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +710,7 @@ pub fn get_operation_detail(req: GetOperationDetailRequest) -> GetOperationDetai
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.GetOperationDetail", method: "Route53Domains/GetOperationDetail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operation_detail_match(f) }, { res, mode => distilled.json_body<GetOperationDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +746,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ListDomains", method: "Route53Domains/ListDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +820,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ListOperations", method: "Route53Domains/ListOperations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +895,7 @@ pub fn list_prices(req: ListPricesRequest) -> ListPricesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ListPrices", method: "Route53Domains/ListPrices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prices_match(f) }, { res, mode => distilled.json_body<ListPricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +966,7 @@ pub fn list_tags_for_domain(req: ListTagsForDomainRequest) -> ListTagsForDomainR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ListTagsForDomain", method: "Route53Domains/ListTagsForDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_domain_match(f) }, { res, mode => distilled.json_body<ListTagsForDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1006,7 @@ pub fn push_domain(req: PushDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.PushDomain", method: "Route53Domains/PushDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => push_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1074,7 @@ pub fn register_domain(req: RegisterDomainRequest) -> RegisterDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.RegisterDomain", method: "Route53Domains/RegisterDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminContact", "BillingContact", "RegistrantContact", "TechContact"], [], []) }
     match move distilled.execute(op, to, call, { f => register_domain_match(f) }, { res, mode => distilled.json_body<RegisterDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1124,7 @@ pub fn reject_domain_transfer_from_another_aws_account(req: RejectDomainTransfer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.RejectDomainTransferFromAnotherAwsAccount", method: "Route53Domains/RejectDomainTransferFromAnotherAwsAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_domain_transfer_from_another_aws_account_match(f) }, { res, mode => distilled.json_body<RejectDomainTransferFromAnotherAwsAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1148,6 +1172,7 @@ pub fn renew_domain(req: RenewDomainRequest) -> RenewDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.RenewDomain", method: "Route53Domains/RenewDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_domain_match(f) }, { res, mode => distilled.json_body<RenewDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1214,7 @@ pub fn resend_contact_reachability_email(req: ResendContactReachabilityEmailRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ResendContactReachabilityEmail", method: "Route53Domains/ResendContactReachabilityEmail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["emailAddress"], []) }
     match move distilled.execute(op, to, call, { f => resend_contact_reachability_email_match(f) }, { res, mode => distilled.json_body<ResendContactReachabilityEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1224,6 +1250,7 @@ pub fn resend_operation_authorization(req: ResendOperationAuthorizationRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ResendOperationAuthorization", method: "Route53Domains/ResendOperationAuthorization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_operation_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1306,7 @@ pub fn restore_domain(req: RestoreDomainRequest) -> RestoreDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.RestoreDomain", method: "Route53Domains/RestoreDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_domain_match(f) }, { res, mode => distilled.json_body<RestoreDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1345,7 @@ pub fn retrieve_domain_auth_code(req: RetrieveDomainAuthCodeRequest) -> Retrieve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.RetrieveDomainAuthCode", method: "Route53Domains/RetrieveDomainAuthCode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AuthCode"], []) }
     match move distilled.execute(op, to, call, { f => retrieve_domain_auth_code_match(f) }, { res, mode => distilled.json_body<RetrieveDomainAuthCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1398,6 +1427,7 @@ pub fn transfer_domain(req: TransferDomainRequest) -> TransferDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.TransferDomain", method: "Route53Domains/TransferDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminContact", "AuthCode", "BillingContact", "RegistrantContact", "TechContact"], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_domain_match(f) }, { res, mode => distilled.json_body<TransferDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1491,7 @@ pub fn transfer_domain_to_another_aws_account(req: TransferDomainToAnotherAwsAcc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.TransferDomainToAnotherAwsAccount", method: "Route53Domains/TransferDomainToAnotherAwsAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Password"], []) }
     match move distilled.execute(op, to, call, { f => transfer_domain_to_another_aws_account_match(f) }, { res, mode => distilled.json_body<TransferDomainToAnotherAwsAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1539,7 @@ pub fn update_domain_contact(req: UpdateDomainContactRequest) -> UpdateDomainCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.UpdateDomainContact", method: "Route53Domains/UpdateDomainContact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminContact", "BillingContact", "RegistrantContact", "TechContact"], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_contact_match(f) }, { res, mode => distilled.json_body<UpdateDomainContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1568,6 +1600,7 @@ pub fn update_domain_contact_privacy(req: UpdateDomainContactPrivacyRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.UpdateDomainContactPrivacy", method: "Route53Domains/UpdateDomainContactPrivacy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_contact_privacy_match(f) }, { res, mode => distilled.json_body<UpdateDomainContactPrivacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1647,7 @@ pub fn update_domain_nameservers(req: UpdateDomainNameserversRequest) -> UpdateD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.UpdateDomainNameservers", method: "Route53Domains/UpdateDomainNameservers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FIAuthKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_nameservers_match(f) }, { res, mode => distilled.json_body<UpdateDomainNameserversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1689,7 @@ pub fn update_tags_for_domain(req: UpdateTagsForDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.UpdateTagsForDomain", method: "Route53Domains/UpdateTagsForDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tags_for_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1727,7 @@ pub fn view_billing(req: ViewBillingRequest) -> ViewBillingResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Domains.ViewBilling", method: "Route53Domains/ViewBilling", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => view_billing_match(f) }, { res, mode => distilled.json_body<ViewBillingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

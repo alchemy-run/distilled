@@ -37,6 +37,7 @@ pub fn batch_revoke_revokable_token(req: BatchRevokeRevokableTokenRequest) -> Ba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.BatchRevokeRevokableToken", method: "TokenService/BatchRevokeRevokableToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/BatchRevokeRevokableToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_revoke_revokable_token_match(f) }, { res, mode => distilled.json_body<BatchRevokeRevokableTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_revokable_token(req: CreateRevokableTokenRequest) -> CreateRevokab
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateRevokableToken", method: "TokenService/CreateRevokableToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/CreateRevokableToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["bearerToken"], []) }
     match move distilled.execute(op, to, call, { f => create_revokable_token_match(f) }, { res, mode => distilled.json_body<CreateRevokableTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn issue_id_token(req: IssueIdTokenRequest) -> IssueIdTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.IssueIdToken", method: "TokenService/IssueIdToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/IssueIdToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["idToken"], []) }
     match move distilled.execute(op, to, call, { f => issue_id_token_match(f) }, { res, mode => distilled.json_body<IssueIdTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn issue_tenant_token(req: IssueTenantTokenRequest) -> IssueTenantTokenRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.IssueTenantToken", method: "TokenService/IssueTenantToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/IssueTenantToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["bearerToken"], []) }
     match move distilled.execute(op, to, call, { f => issue_tenant_token_match(f) }, { res, mode => distilled.json_body<IssueTenantTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +226,7 @@ pub fn issue_tenant_token_with_oidc(req: IssueTenantTokenWithOIDCRequest) -> Iss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.IssueTenantTokenWithOIDC", method: "TokenService/IssueTenantTokenWithOIDC", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/IssueTenantTokenWithOIDC"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["oidcToken"], ["bearerToken"], []) }
     match move distilled.execute(op, to, call, { f => issue_tenant_token_with_oidc_match(f) }, { res, mode => distilled.json_body<IssueTenantTokenWithOIDCResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn list_revokable_tokens(req: ListRevokableTokensRequest) -> ListRevokableTo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListRevokableTokens", method: "TokenService/ListRevokableTokens", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/ListRevokableTokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revokable_tokens_match(f) }, { res, mode => distilled.json_body<ListRevokableTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn refresh_revokable_token(req: RefreshRevokableTokenRequest) -> RefreshRevo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RefreshRevokableToken", method: "TokenService/RefreshRevokableToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/RefreshRevokableToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_revokable_token_match(f) }, { res, mode => distilled.json_body<RefreshRevokableTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +395,7 @@ pub fn revoke_revokable_token(req: RevokeRevokableTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RevokeRevokableToken", method: "TokenService/RevokeRevokableToken", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TokenService/RevokeRevokableToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_revokable_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

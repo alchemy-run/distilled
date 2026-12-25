@@ -28,6 +28,7 @@ pub fn get_origin_post_quantum_encryption(req: GetOriginPostQuantumEncryptionReq
     target.push("/cache/origin_post_quantum_encryption")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginPostQuantumEncryption", method: "OriginPostQuantumEncryption/GetOriginPostQuantumEncryption", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_post_quantum_encryption")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_origin_post_quantum_encryption_match(f) }, { res, mode => distilled.json_body<GetOriginPostQuantumEncryptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn update_origin_post_quantum_encryption(req: UpdateOriginPostQuantumEncrypt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOriginPostQuantumEncryption", method: "OriginPostQuantumEncryption/UpdateOriginPostQuantumEncryption", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_post_quantum_encryption")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_origin_post_quantum_encryption_match(f) }, { res, mode => distilled.json_body<UpdateOriginPostQuantumEncryptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

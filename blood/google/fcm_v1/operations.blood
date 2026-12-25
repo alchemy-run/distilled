@@ -40,6 +40,7 @@ pub fn create_projects_registrations_topic_subscriptions(req: CreateProjectsRegi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fcm.CreateProjectsRegistrationsTopicSubscriptions", method: "fcm/CreateProjectsRegistrationsTopicSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcm")), ("url.template", .Str("v1/{+parent}/topicSubscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("topicName", distilled.told(req.topic_name)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_registrations_topic_subscriptions_match(f) }, { res, mode => distilled.json_body<TopicSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn delete_projects_registrations_topic_subscriptions(req: DeleteProjectsRegi
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fcm.DeleteProjectsRegistrationsTopicSubscriptions", method: "fcm/DeleteProjectsRegistrationsTopicSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcm")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_registrations_topic_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn get_projects_registrations_topic_subscriptions(req: GetProjectsRegistrati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fcm.GetProjectsRegistrationsTopicSubscriptions", method: "fcm/GetProjectsRegistrationsTopicSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcm")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_registrations_topic_subscriptions_match(f) }, { res, mode => distilled.json_body<TopicSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn list_projects_registrations_topic_subscriptions(req: ListProjectsRegistra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fcm.ListProjectsRegistrationsTopicSubscriptions", method: "fcm/ListProjectsRegistrationsTopicSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcm")), ("url.template", .Str("v1/{+parent}/topicSubscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_registrations_topic_subscriptions_match(f) }, { res, mode => distilled.json_body<ListTopicSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn patch_projects_registrations_topic_subscriptions(req: PatchProjectsRegist
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fcm.PatchProjectsRegistrationsTopicSubscriptions", method: "fcm/PatchProjectsRegistrationsTopicSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcm")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_registrations_topic_subscriptions_match(f) }, { res, mode => distilled.json_body<TopicSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +247,7 @@ pub fn send_projects_messages(req: SendProjectsMessagesRequest) -> Message
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fcm.SendProjectsMessages", method: "fcm/SendProjectsMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("fcm")), ("url.template", .Str("v1/{+parent}/messages:send")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["liveActivityToken", "token"], ["liveActivityToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => send_projects_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn create_custom_alert_rule(req: CreateCustomAlertRuleRequest) -> CustomAler
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateCustomAlertRule", method: "AuditTrailV1alpha1/CreateCustomAlertRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CustomAlertRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn create_export_job(req: CreateExportJobRequest) -> ExportJob
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateExportJob", method: "AuditTrailV1alpha1/CreateExportJob", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ExportJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn delete_custom_alert_rule(req: DeleteCustomAlertRuleRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteCustomAlertRule", method: "AuditTrailV1alpha1/DeleteCustomAlertRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("custom_alert_rule_id", distilled.to_value(req.custom_alert_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn delete_export_job(req: DeleteExportJobRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteExportJob", method: "AuditTrailV1alpha1/DeleteExportJob", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("export_job_id", distilled.to_value(req.export_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn disable_alert_rules(req: DisableAlertRulesRequest) -> DisableAlertRulesRe
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DisableAlertRules", method: "AuditTrailV1alpha1/DisableAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DisableAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -170,6 +175,7 @@ pub fn disable_custom_alert_rules(req: DisableCustomAlertRulesRequest) -> Disabl
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DisableCustomAlertRules", method: "AuditTrailV1alpha1/DisableCustomAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DisableCustomAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -199,6 +205,7 @@ pub fn enable_alert_rules(req: EnableAlertRulesRequest) -> EnableAlertRulesRespo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableAlertRules", method: "AuditTrailV1alpha1/EnableAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<EnableAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn enable_custom_alert_rules(req: EnableCustomAlertRulesRequest) -> EnableCu
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableCustomAlertRules", method: "AuditTrailV1alpha1/EnableCustomAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<EnableCustomAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -251,6 +259,7 @@ pub fn get_available_fields_for_custom_alert_rules(req: GetAvailableFieldsForCus
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetAvailableFieldsForCustomAlertRules", method: "AuditTrailV1alpha1/GetAvailableFieldsForCustomAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RetrieveAvailableFieldsForCustomAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -274,6 +283,7 @@ pub fn get_custom_alert_rule(req: GetCustomAlertRuleRequest) -> CustomAlertRule
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetCustomAlertRule", method: "AuditTrailV1alpha1/GetCustomAlertRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("custom_alert_rule_id", distilled.to_value(req.custom_alert_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CustomAlertRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn get_last_events_overview(req: GetLastEventsOverviewRequest) -> EventsOver
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetLastEventsOverview", method: "AuditTrailV1alpha1/GetLastEventsOverview", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<EventsOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -321,6 +332,7 @@ pub fn get_trail(req: GetTrailRequest) -> Trail
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetTrail", method: "AuditTrailV1alpha1/GetTrail", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Trail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -352,6 +364,7 @@ pub fn list_alert_rules(req: ListAlertRulesRequest) -> ListAlertRulesResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListAlertRules", method: "AuditTrailV1alpha1/ListAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -424,6 +437,7 @@ pub fn list_authentication_events(req: ListAuthenticationEventsRequest) -> ListA
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListAuthenticationEvents", method: "AuditTrailV1alpha1/ListAuthenticationEvents", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("recorded_after", distilled.told(req.recorded_after)), ("recorded_before", distilled.told(req.recorded_before)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListAuthenticationEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -500,6 +514,7 @@ pub fn list_combined_events(req: ListCombinedEventsRequest) -> ListCombinedEvent
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListCombinedEvents", method: "AuditTrailV1alpha1/ListCombinedEvents", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("resource_type", distilled.told(req.resource_type)), ("recorded_after", distilled.told(req.recorded_after)), ("recorded_before", distilled.told(req.recorded_before)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListCombinedEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -566,6 +581,7 @@ pub fn list_custom_alert_rules(req: ListCustomAlertRulesRequest) -> ListCustomAl
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListCustomAlertRules", method: "AuditTrailV1alpha1/ListCustomAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListCustomAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -665,6 +681,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListEvents", method: "AuditTrailV1alpha1/ListEvents", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.to_value(req.organization_id)), ("resource_type", distilled.told(req.resource_type)), ("method_name", distilled.told(req.method_name)), ("status", distilled.told(req.status)), ("recorded_after", distilled.told(req.recorded_after)), ("recorded_before", distilled.told(req.recorded_before)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token)), ("product_name", distilled.told(req.product_name)), ("service_name", distilled.told(req.service_name)), ("resource_id", distilled.told(req.resource_id)), ("principal_id", distilled.told(req.principal_id)), ("source_ip", distilled.told(req.source_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -735,6 +752,7 @@ pub fn list_export_jobs(req: ListExportJobsRequest) -> ListExportJobsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListExportJobs", method: "AuditTrailV1alpha1/ListExportJobs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -791,6 +809,7 @@ pub fn list_products(req: ListProductsRequest) -> ListProductsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListProducts", method: "AuditTrailV1alpha1/ListProducts", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -829,6 +848,7 @@ pub fn list_system_events(req: ListSystemEventsRequest) -> ListSystemEventsRespo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSystemEvents", method: "AuditTrailV1alpha1/ListSystemEvents", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id)), ("recorded_after", distilled.told(req.recorded_after)), ("recorded_before", distilled.told(req.recorded_before)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSystemEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -894,6 +914,7 @@ pub fn set_enabled_alert_rules(req: SetEnabledAlertRulesRequest) -> SetEnabledAl
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetEnabledAlertRules", method: "AuditTrailV1alpha1/SetEnabledAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetEnabledAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -925,6 +946,7 @@ pub fn set_enabled_custom_alert_rules(req: SetEnabledCustomAlertRulesRequest) ->
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetEnabledCustomAlertRules", method: "AuditTrailV1alpha1/SetEnabledCustomAlertRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetEnabledCustomAlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -956,6 +978,7 @@ pub fn test_custom_alert_rule(req: TestCustomAlertRuleRequest) -> TestCustomAler
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.TestCustomAlertRule", method: "AuditTrailV1alpha1/TestCustomAlertRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<TestCustomAlertRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -986,6 +1009,7 @@ pub fn update_custom_alert_rule(req: UpdateCustomAlertRuleRequest) -> CustomAler
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateCustomAlertRule", method: "AuditTrailV1alpha1/UpdateCustomAlertRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("custom_alert_rule_id", distilled.to_value(req.custom_alert_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CustomAlertRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1016,6 +1040,7 @@ pub fn update_trail(req: UpdateTrailRequest) -> Trail
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateTrail", method: "AuditTrailV1alpha1/UpdateTrail", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Trail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

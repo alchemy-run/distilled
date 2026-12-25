@@ -27,6 +27,7 @@ pub fn get_cpu_catalog(req: GetCpuCatalogRequest) -> CpuCatalog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetCpuCatalog", method: "Catalog/GetCpuCatalog", system: "daytona-v2-api", attributes: [("url.template", .Str("/cpu-catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region_ids", distilled.told(req.region_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cpu_catalog_match(f) }, { res, mode => distilled.json_body<CpuCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_mac_catalog(req: GetMacCatalogRequest) -> MacCatalog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetMacCatalog", method: "Catalog/GetMacCatalog", system: "daytona-v2-api", attributes: [("url.template", .Str("/mac-catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region_ids", distilled.told(req.region_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mac_catalog_match(f) }, { res, mode => distilled.json_body<MacCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn list_mac_models(req: ListMacModelsRequest) -> MacModelList
     let target: str = "/mac-models"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListMacModels", method: "Catalog/ListMacModels", system: "daytona-v2-api", attributes: [("url.template", .Str("/mac-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mac_models_match(f) }, { res, mode => distilled.json_body<MacModelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

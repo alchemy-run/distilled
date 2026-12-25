@@ -23,6 +23,7 @@ pub fn check_login_mfaotp(req: CheckLoginMFAOTPRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CheckLoginMFAOTP", method: "IamUnauthenticatedV1alpha1/CheckLoginMFAOTP", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/login/{login_id}/check-mfa-otp")), ("scaleway.login_id", .Str(req.login_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("login_id", distilled.to_value(req.login_id))], ["one_time_password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn commit_login(req: CommitLoginRequest) -> CommitLoginResponse
     target.push("/commit")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.CommitLogin", method: "IamUnauthenticatedV1alpha1/CommitLogin", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/login/{login_id}/commit")), ("scaleway.login_id", .Str(req.login_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("login_id", distilled.to_value(req.login_id))], [], ["renew_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CommitLoginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn create_magic_code_login(req: CreateMagicCodeLoginRequest) -> Login
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateMagicCodeLogin", method: "IamUnauthenticatedV1alpha1/CreateMagicCodeLogin", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/magic-code-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Login>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn create_o_auth2_login(req: CreateOAuth2LoginRequest) -> Login
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateOAuth2Login", method: "IamUnauthenticatedV1alpha1/CreateOAuth2Login", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/oauth2-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Login>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn create_password_login(req: CreatePasswordLoginRequest) -> Login
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreatePasswordLogin", method: "IamUnauthenticatedV1alpha1/CreatePasswordLogin", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/password-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Login>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn create_saml_login(req: CreateSamlLoginRequest) -> ScalewayStdHTTPResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateSamlLogin", method: "IamUnauthenticatedV1alpha1/CreateSamlLogin", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml/*/login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdHTTPResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn finish_login_mfa_web_authn(req: FinishLoginMFAWebAuthnRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.FinishLoginMFAWebAuthn", method: "IamUnauthenticatedV1alpha1/FinishLoginMFAWebAuthn", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/login/{login_id}/finish-mfa-webauthn")), ("scaleway.login_id", .Str(req.login_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("login_id", distilled.to_value(req.login_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -172,6 +179,7 @@ pub fn get_saml_metadata(req: GetSamlMetadataRequest) -> ScalewayStdFile
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetSamlMetadata", method: "IamUnauthenticatedV1alpha1/GetSamlMetadata", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml/{saml_id}/metadata")), ("scaleway.saml_id", .Str(req.saml_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saml_id", distilled.to_value(req.saml_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -193,6 +201,7 @@ pub fn login_initiate_magic_code(req: LoginInitiateMagicCodeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LoginInitiateMagicCode", method: "IamUnauthenticatedV1alpha1/LoginInitiateMagicCode", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/initiate-magic-code-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -215,6 +224,7 @@ pub fn login_initiate_o_auth2(req: LoginInitiateOAuth2Request) -> InitiateOAuth2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LoginInitiateOAuth2", method: "IamUnauthenticatedV1alpha1/LoginInitiateOAuth2", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/initiate-oauth2-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["security_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<InitiateOAuth2LoginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -236,6 +246,7 @@ pub fn login_initiate_saml(req: LoginInitiateSamlRequest) -> InitiateSamlLoginRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.LoginInitiateSaml", method: "IamUnauthenticatedV1alpha1/LoginInitiateSaml", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/initiate-saml-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<InitiateSamlLoginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -258,6 +269,7 @@ pub fn renew_jwt(req: RenewJWTRequest) -> EncodedJWT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RenewJWT", method: "IamUnauthenticatedV1alpha1/RenewJWT", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/jwts/{jti}/renew")), ("scaleway.jti", .Str(req.jti.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jti", distilled.to_value(req.jti))], ["renew_token"], ["renew_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<EncodedJWT>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -278,6 +290,7 @@ pub fn search_organization(req: SearchOrganizationRequest) -> OrganizationSummar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.SearchOrganization", method: "IamUnauthenticatedV1alpha1/SearchOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/search-organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("organization_alias", distilled.told(req.organization_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrganizationSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -300,6 +313,7 @@ pub fn start_login_mfa_web_authn(req: StartLoginMFAWebAuthnRequest) -> StartLogi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.StartLoginMFAWebAuthn", method: "IamUnauthenticatedV1alpha1/StartLoginMFAWebAuthn", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/login/{login_id}/start-mfa-webauthn")), ("scaleway.login_id", .Str(req.login_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("login_id", distilled.to_value(req.login_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<StartLoginMFAWebAuthnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

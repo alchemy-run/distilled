@@ -21,6 +21,7 @@ pub fn create_deposit(req: CreateDepositRequest) -> DepositResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CreateDeposit", method: "Bridge/CreateDeposit", system: "polymarket-api", attributes: [("url.template", .Str("/deposit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<DepositResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_quote(req: CreateQuoteRequest) -> QuoteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CreateQuote", method: "Bridge/CreateQuote", system: "polymarket-api", attributes: [("url.template", .Str("/quote"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<QuoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn create_withdraw(req: CreateWithdrawRequest) -> DepositResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CreateWithdraw", method: "Bridge/CreateWithdraw", system: "polymarket-api", attributes: [("url.template", .Str("/withdraw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<DepositResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn get_status(req: GetStatusRequest) -> TransactionStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetStatus", method: "Bridge/GetStatus", system: "polymarket-api", attributes: [("url.template", .Str("/status/{address}")), ("polymarket.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("paginate", distilled.told(req.paginate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<TransactionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn list_supported_assets(req: ListSupportedAssetsRequest) -> SupportedAssets
     let target: str = "/supported-assets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.ListSupportedAssets", method: "Bridge/ListSupportedAssets", system: "polymarket-api", attributes: [("url.template", .Str("/supported-assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<SupportedAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)

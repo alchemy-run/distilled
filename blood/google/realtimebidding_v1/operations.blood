@@ -34,6 +34,7 @@ pub fn activate_bidders_pretargeting_configs(req: ActivateBiddersPretargetingCon
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.ActivateBiddersPretargetingConfigs", method: "realtimebidding/ActivateBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn add_deals_buyers_creatives(req: AddDealsBuyersCreativesRequest) -> Creati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.AddDealsBuyersCreatives", method: "realtimebidding/AddDealsBuyersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:addDeals")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_deals_buyers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn add_targeted_apps_bidders_pretargeting_configs(req: AddTargetedAppsBidder
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.AddTargetedAppsBiddersPretargetingConfigs", method: "realtimebidding/AddTargetedAppsBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+pretargetingConfig}:addTargetedApps")), ("gcp.pretargeting_config", .Str(req.pretargeting_config.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pretargetingConfig", distilled.to_value(req.pretargeting_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_targeted_apps_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn add_targeted_publishers_bidders_pretargeting_configs(req: AddTargetedPubl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.AddTargetedPublishersBiddersPretargetingConfigs", method: "realtimebidding/AddTargetedPublishersBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+pretargetingConfig}:addTargetedPublishers")), ("gcp.pretargeting_config", .Str(req.pretargeting_config.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pretargetingConfig", distilled.to_value(req.pretargeting_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_targeted_publishers_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn add_targeted_sites_bidders_pretargeting_configs(req: AddTargetedSitesBidd
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.AddTargetedSitesBiddersPretargetingConfigs", method: "realtimebidding/AddTargetedSitesBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+pretargetingConfig}:addTargetedSites")), ("gcp.pretargeting_config", .Str(req.pretargeting_config.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pretargetingConfig", distilled.to_value(req.pretargeting_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_targeted_sites_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +246,7 @@ pub fn batch_approve_bidders_publisher_connections(req: BatchApproveBiddersPubli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.BatchApproveBiddersPublisherConnections", method: "realtimebidding/BatchApproveBiddersPublisherConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/publisherConnections:batchApprove")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_approve_bidders_publisher_connections_match(f) }, { res, mode => distilled.json_body<BatchApprovePublisherConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +288,7 @@ pub fn batch_reject_bidders_publisher_connections(req: BatchRejectBiddersPublish
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.BatchRejectBiddersPublisherConnections", method: "realtimebidding/BatchRejectBiddersPublisherConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/publisherConnections:batchReject")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_reject_bidders_publisher_connections_match(f) }, { res, mode => distilled.json_body<BatchRejectPublisherConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +330,7 @@ pub fn close_buyers_user_lists(req: CloseBuyersUserListsRequest) -> UserList
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.CloseBuyersUserLists", method: "realtimebidding/CloseBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:close")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +397,7 @@ pub fn create_bidders_pretargeting_configs(req: CreateBiddersPretargetingConfigs
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.CreateBiddersPretargetingConfigs", method: "realtimebidding/CreateBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/pretargetingConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +459,7 @@ pub fn create_buyers_creatives(req: CreateBuyersCreativesRequest) -> Creative
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.CreateBuyersCreatives", method: "realtimebidding/CreateBuyersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/creatives")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_buyers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +506,7 @@ pub fn create_buyers_user_lists(req: CreateBuyersUserListsRequest) -> UserList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.CreateBuyersUserLists", method: "realtimebidding/CreateBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/userLists")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +541,7 @@ pub fn delete_bidders_pretargeting_configs(req: DeleteBiddersPretargetingConfigs
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Realtimebidding.DeleteBiddersPretargetingConfigs", method: "realtimebidding/DeleteBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bidders_pretargeting_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +574,7 @@ pub fn get_bidders(req: GetBiddersRequest) -> Bidder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBidders", method: "realtimebidding/GetBidders", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bidders_match(f) }, { res, mode => distilled.json_body<Bidder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +605,7 @@ pub fn get_bidders_endpoints(req: GetBiddersEndpointsRequest) -> Endpoint
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBiddersEndpoints", method: "realtimebidding/GetBiddersEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bidders_endpoints_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +636,7 @@ pub fn get_bidders_pretargeting_configs(req: GetBiddersPretargetingConfigsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBiddersPretargetingConfigs", method: "realtimebidding/GetBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +667,7 @@ pub fn get_bidders_publisher_connections(req: GetBiddersPublisherConnectionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBiddersPublisherConnections", method: "realtimebidding/GetBiddersPublisherConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bidders_publisher_connections_match(f) }, { res, mode => distilled.json_body<PublisherConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +698,7 @@ pub fn get_buyers(req: GetBuyersRequest) -> Buyer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBuyers", method: "realtimebidding/GetBuyers", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_match(f) }, { res, mode => distilled.json_body<Buyer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +735,7 @@ pub fn get_buyers_creatives(req: GetBuyersCreativesRequest) -> Creative
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBuyersCreatives", method: "realtimebidding/GetBuyersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("adCategoryTaxonomyOverride", distilled.told(req.ad_category_taxonomy_override)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +766,7 @@ pub fn get_buyers_user_lists(req: GetBuyersUserListsRequest) -> UserList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetBuyersUserLists", method: "realtimebidding/GetBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +803,7 @@ pub fn get_remarketing_tag_buyers(req: GetRemarketingTagBuyersRequest) -> GetRem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetRemarketingTagBuyers", method: "realtimebidding/GetRemarketingTagBuyers", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:getRemarketingTag")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_remarketing_tag_buyers_match(f) }, { res, mode => distilled.json_body<GetRemarketingTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +840,7 @@ pub fn get_remarketing_tag_buyers_user_lists(req: GetRemarketingTagBuyersUserLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.GetRemarketingTagBuyersUserLists", method: "realtimebidding/GetRemarketingTagBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:getRemarketingTag")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_remarketing_tag_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<GetRemarketingTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +876,7 @@ pub fn list_bidders(req: ListBiddersRequest) -> ListBiddersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBidders", method: "realtimebidding/ListBidders", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/bidders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_match(f) }, { res, mode => distilled.json_body<ListBiddersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +943,7 @@ pub fn list_bidders_creatives(req: ListBiddersCreativesRequest) -> ListCreatives
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBiddersCreatives", method: "realtimebidding/ListBiddersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/creatives")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size)), ("adCategoryTaxonomyOverride", distilled.told(req.ad_category_taxonomy_override)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +997,7 @@ pub fn list_bidders_endpoints(req: ListBiddersEndpointsRequest) -> ListEndpoints
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBiddersEndpoints", method: "realtimebidding/ListBiddersEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/endpoints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_endpoints_match(f) }, { res, mode => distilled.json_body<ListEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1051,7 @@ pub fn list_bidders_pretargeting_configs(req: ListBiddersPretargetingConfigsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBiddersPretargetingConfigs", method: "realtimebidding/ListBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/pretargetingConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<ListPretargetingConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1111,7 @@ pub fn list_bidders_publisher_connections(req: ListBiddersPublisherConnectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBiddersPublisherConnections", method: "realtimebidding/ListBiddersPublisherConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/publisherConnections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_publisher_connections_match(f) }, { res, mode => distilled.json_body<ListPublisherConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1164,7 @@ pub fn list_buyers(req: ListBuyersRequest) -> ListBuyersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBuyers", method: "realtimebidding/ListBuyers", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/buyers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_match(f) }, { res, mode => distilled.json_body<ListBuyersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1231,7 @@ pub fn list_buyers_creatives(req: ListBuyersCreativesRequest) -> ListCreativesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBuyersCreatives", method: "realtimebidding/ListBuyersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/creatives")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("adCategoryTaxonomyOverride", distilled.told(req.ad_category_taxonomy_override)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1257,6 +1285,7 @@ pub fn list_buyers_user_lists(req: ListBuyersUserListsRequest) -> ListUserListsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Realtimebidding.ListBuyersUserLists", method: "realtimebidding/ListBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/userLists")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<ListUserListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1311,6 +1340,7 @@ pub fn open_buyers_user_lists(req: OpenBuyersUserListsRequest) -> UserList
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.OpenBuyersUserLists", method: "realtimebidding/OpenBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:open")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => open_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1357,6 +1387,7 @@ pub fn patch_bidders_endpoints(req: PatchBiddersEndpointsRequest) -> Endpoint
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.PatchBiddersEndpoints", method: "realtimebidding/PatchBiddersEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_bidders_endpoints_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1421,6 +1452,7 @@ pub fn patch_bidders_pretargeting_configs(req: PatchBiddersPretargetingConfigsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.PatchBiddersPretargetingConfigs", method: "realtimebidding/PatchBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1515,7 @@ pub fn patch_buyers_creatives(req: PatchBuyersCreativesRequest) -> Creative
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.PatchBuyersCreatives", method: "realtimebidding/PatchBuyersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_buyers_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1557,7 @@ pub fn remove_targeted_apps_bidders_pretargeting_configs(req: RemoveTargetedApps
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.RemoveTargetedAppsBiddersPretargetingConfigs", method: "realtimebidding/RemoveTargetedAppsBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+pretargetingConfig}:removeTargetedApps")), ("gcp.pretargeting_config", .Str(req.pretargeting_config.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pretargetingConfig", distilled.to_value(req.pretargeting_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_targeted_apps_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1565,6 +1599,7 @@ pub fn remove_targeted_publishers_bidders_pretargeting_configs(req: RemoveTarget
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.RemoveTargetedPublishersBiddersPretargetingConfigs", method: "realtimebidding/RemoveTargetedPublishersBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+pretargetingConfig}:removeTargetedPublishers")), ("gcp.pretargeting_config", .Str(req.pretargeting_config.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pretargetingConfig", distilled.to_value(req.pretargeting_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_targeted_publishers_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1606,6 +1641,7 @@ pub fn remove_targeted_sites_bidders_pretargeting_configs(req: RemoveTargetedSit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.RemoveTargetedSitesBiddersPretargetingConfigs", method: "realtimebidding/RemoveTargetedSitesBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+pretargetingConfig}:removeTargetedSites")), ("gcp.pretargeting_config", .Str(req.pretargeting_config.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pretargetingConfig", distilled.to_value(req.pretargeting_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_targeted_sites_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1682,7 @@ pub fn suspend_bidders_pretargeting_configs(req: SuspendBiddersPretargetingConfi
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.SuspendBiddersPretargetingConfigs", method: "realtimebidding/SuspendBiddersPretargetingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}:suspend")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_bidders_pretargeting_configs_match(f) }, { res, mode => distilled.json_body<PretargetingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1727,7 @@ pub fn update_buyers_user_lists(req: UpdateBuyersUserListsRequest) -> UserList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.UpdateBuyersUserLists", method: "realtimebidding/UpdateBuyersUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_buyers_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1772,7 @@ pub fn watch_bidders_creatives(req: WatchBiddersCreativesRequest) -> WatchCreati
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Realtimebidding.WatchBiddersCreatives", method: "realtimebidding/WatchBiddersCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("realtimebidding")), ("url.template", .Str("v1/{+parent}/creatives:watch")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => watch_bidders_creatives_match(f) }, { res, mode => distilled.json_body<WatchCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

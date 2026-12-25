@@ -17,6 +17,7 @@ pub fn get_public_key(req: GetPublicKeyRequest) -> GetPublicKeyResponse
     target.push("/publicKey")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPublicKey", method: "AsymmetricSignatureCryptoService/GetPublicKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricSignatureKeys/{keyId}/publicKey")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn sign_asymmetric_signature_crypto(req: SignAsymmetricSignatureCryptoReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SignAsymmetricSignatureCrypto", method: "AsymmetricSignatureCryptoService/SignAsymmetricSignatureCrypto", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricSignatureKeys/{keyId}:sign")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SignAsymmetricSignatureCryptoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn sign_hash(req: SignHashRequest) -> SignHashResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SignHash", method: "AsymmetricSignatureCryptoService/SignHash", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricSignatureKeys/{keyId}:signHash")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SignHashResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

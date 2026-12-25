@@ -32,6 +32,7 @@ pub fn check_free_access_publications(req: CheckFreeAccessPublicationsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.CheckFreeAccessPublications", method: "webcontentpublisher/CheckFreeAccessPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}:checkFreeAccess")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("httpReferrer", distilled.told(req.http_referrer)), ("uri", distilled.told(req.uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_free_access_publications_match(f) }, { res, mode => distilled.json_body<CheckFreeAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn check_program_access_publications(req: CheckProgramAccessPublicationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.CheckProgramAccessPublications", method: "webcontentpublisher/CheckProgramAccessPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}:checkProgramAccess")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("productId", distilled.told(req.product_id)), ("swgUserToken", distilled.told_secret(req.swg_user_token is .Some(_))), ("canonicalUrl", distilled.told(req.canonical_url))], ["swgUserToken"], [], []) }
     match move distilled.execute(op, to, call, { f => check_program_access_publications_match(f) }, { res, mode => distilled.json_body<CheckProgramAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn create_organizations_publications(req: CreateOrganizationsPublicationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webcontentpublisher.CreateOrganizationsPublications", method: "webcontentpublisher/CreateOrganizationsPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+parent}/publications")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("publicationId", distilled.told(req.publication_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_publications_match(f) }, { res, mode => distilled.json_body<Publication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn create_organizations_publications_ctas(req: CreateOrganizationsPublicatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webcontentpublisher.CreateOrganizationsPublicationsCtas", method: "webcontentpublisher/CreateOrganizationsPublicationsCtas", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+parent}/ctas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("ctaId", distilled.told(req.cta_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_publications_ctas_match(f) }, { res, mode => distilled.json_body<Cta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn generate_platform_site_tokens_users(req: GeneratePlatformSiteTokensUsersR
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webcontentpublisher.GeneratePlatformSiteTokensUsers", method: "webcontentpublisher/GeneratePlatformSiteTokensUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}:generatePlatformSiteTokens")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => generate_platform_site_tokens_users_match(f) }, { res, mode => distilled.json_body<GeneratePlatformSiteTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +246,7 @@ pub fn get_organizations_publications(req: GetOrganizationsPublicationsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.GetOrganizationsPublications", method: "webcontentpublisher/GetOrganizationsPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_publications_match(f) }, { res, mode => distilled.json_body<Publication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +275,7 @@ pub fn get_organizations_publications_ctas(req: GetOrganizationsPublicationsCtas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.GetOrganizationsPublicationsCtas", method: "webcontentpublisher/GetOrganizationsPublicationsCtas", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_publications_ctas_match(f) }, { res, mode => distilled.json_body<Cta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +308,7 @@ pub fn get_survey_question_catalog_organizations_publications(req: GetSurveyQues
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.GetSurveyQuestionCatalogOrganizationsPublications", method: "webcontentpublisher/GetSurveyQuestionCatalogOrganizationsPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_survey_question_catalog_organizations_publications_match(f) }, { res, mode => distilled.json_body<SurveyQuestionCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +347,7 @@ pub fn list_organizations_publications(req: ListOrganizationsPublicationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.ListOrganizationsPublications", method: "webcontentpublisher/ListOrganizationsPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+parent}/publications")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_publications_match(f) }, { res, mode => distilled.json_body<ListPublicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +399,7 @@ pub fn list_organizations_publications_ctas(req: ListOrganizationsPublicationsCt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webcontentpublisher.ListOrganizationsPublicationsCtas", method: "webcontentpublisher/ListOrganizationsPublicationsCtas", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+parent}/ctas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_publications_ctas_match(f) }, { res, mode => distilled.json_body<ListCtasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +470,7 @@ pub fn patch_organizations_publications(req: PatchOrganizationsPublicationsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Webcontentpublisher.PatchOrganizationsPublications", method: "webcontentpublisher/PatchOrganizationsPublications", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_publications_match(f) }, { res, mode => distilled.json_body<Publication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn patch_organizations_publications_ctas(req: PatchOrganizationsPublications
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Webcontentpublisher.PatchOrganizationsPublicationsCtas", method: "webcontentpublisher/PatchOrganizationsPublicationsCtas", system: "gcp-api", attributes: [("gcp.client.service", .Str("webcontentpublisher")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_publications_ctas_match(f) }, { res, mode => distilled.json_body<Cta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -25,6 +25,7 @@ pub fn create_feature_flag_replication_link(req: CreateFeatureFlagReplicationLin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagReplicationLink", method: "FeatureFlagReplicationLinks/CreateFeatureFlagReplicationLink", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flag_replication_links/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureFlagReplicationLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn feature_flag_replication_links_destroy(req: FeatureFlagReplicationLinksDe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flag_replication_links/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagReplicationLinksDestroy", method: "FeatureFlagReplicationLinks/FeatureFlagReplicationLinksDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn list_feature_flag_replication_links(req: ListFeatureFlagReplicationLinksR
     target.push("/feature_flag_replication_links/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFeatureFlagReplicationLinks", method: "FeatureFlagReplicationLinks/ListFeatureFlagReplicationLinks", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flag_replication_links/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FeatureFlagReplicationLink>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

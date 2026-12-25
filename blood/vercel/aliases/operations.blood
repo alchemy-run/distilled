@@ -42,6 +42,7 @@ pub fn assign_alias(req: AssignAliasRequest) -> AssignAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.AssignAlias", method: "Aliases/AssignAlias", system: "vercel-api", attributes: [("url.template", .Str("/v2/deployments/{id}/aliases")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_alias_match(f) }, { res, mode => distilled.json_body<AssignAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> DeleteAliasResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAlias", method: "Aliases/DeleteAlias", system: "vercel-api", attributes: [("url.template", .Str("/v2/aliases/{aliasId}")), ("vercel.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasId", distilled.to_value(req.alias_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { res, mode => distilled.json_body<DeleteAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn get_alias(req: GetAliasRequest) -> GetAliasResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAlias", method: "Aliases/GetAlias", system: "vercel-api", attributes: [("url.template", .Str("/v4/aliases/{idOrAlias}")), ("vercel.id_or_alias", .Str(req.id_or_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrAlias", distilled.to_value(req.id_or_alias)), ("from", distilled.told(req.r#from)), ("projectId", distilled.told(req.project_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alias_match(f) }, { res, mode => distilled.json_body<GetAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn list_aliases(req: ListAliasesRequest) -> ListAliasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAliases", method: "Aliases/ListAliases", system: "vercel-api", attributes: [("url.template", .Str("/v4/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.told(req.domain)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("projectId", distilled.told(req.project_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("rollbackDeploymentId", distilled.told(req.rollback_deployment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aliases_match(f) }, { res, mode => distilled.json_body<ListAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn list_deployment_aliases(req: ListDeploymentAliasesRequest) -> ListDeploym
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListDeploymentAliases", method: "Aliases/ListDeploymentAliases", system: "vercel-api", attributes: [("url.template", .Str("/v2/deployments/{id}/aliases")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_aliases_match(f) }, { res, mode => distilled.json_body<ListDeploymentAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn patch_url_protection_bypass(req: PatchUrlProtectionBypassRequest) -> Map<
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PatchUrlProtectionBypass", method: "Aliases/PatchUrlProtectionBypass", system: "vercel-api", attributes: [("url.template", .Str("/aliases/{id}/protection-bypass")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_url_protection_bypass_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

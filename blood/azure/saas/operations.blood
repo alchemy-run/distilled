@@ -25,6 +25,7 @@ pub fn check_saas_subscription_level_global_name_availability(req: CheckSaasSubs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saas.CheckSaasSubscriptionLevelGlobalNameAvailability", method: "Saas/CheckSaasSubscriptionLevelGlobalNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckSaasSubscriptionLevelGlobalNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn delete_saas_subscription_level(req: DeleteSaasSubscriptionLevelRequest) -
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saas.DeleteSaasSubscriptionLevel", method: "Saas/DeleteSaasSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_saas_subscription_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn delete_saas_tenant_level_resource(req: DeleteSaasTenantLevelResourceReque
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Saas.DeleteSaasTenantLevelResource", method: "Saas/DeleteSaasTenantLevelResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/saasresources/{resourceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_saas_tenant_level_resource_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn get_saas_operation_status_subscription_operation_status(req: GetSaasOpera
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saas.GetSaasOperationStatusSubscriptionOperationStatus", method: "Saas/GetSaasOperationStatusSubscriptionOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/operationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSaasOperationStatusSubscriptionOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn get_saas_operation_status_tenant_operation_status(req: GetSaasOperationSt
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saas.GetSaasOperationStatusTenantOperationStatus", method: "Saas/GetSaasOperationStatusTenantOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/operationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSaasOperationStatusTenantOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn get_saas_subscription_level(req: GetSaasSubscriptionLevelRequest) -> GetS
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saas.GetSaasSubscriptionLevel", method: "Saas/GetSaasSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("$$expandCustomerData", distilled.told(req.expand_customer_data))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSaasSubscriptionLevelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn get_saas_tenant_level_resource(req: GetSaasTenantLevelResourceRequest) ->
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Saas.GetSaasTenantLevelResource", method: "Saas/GetSaasTenantLevelResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/saasresources/{resourceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("$$expandCustomerData", distilled.told(req.expand_customer_data))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSaasTenantLevelResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Saas.ListOperations", method: "Saas/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -222,6 +230,7 @@ pub fn list_saas_subscription_level_access_token(req: ListSaasSubscriptionLevelA
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Saas.ListSaasSubscriptionLevelAccessToken", method: "Saas/ListSaasSubscriptionLevelAccessToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}/listAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["offerUriWithToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessTokenResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn list_saas_subscription_level_by_resource_group(req: ListSaasSubscriptionL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Saas.ListSaasSubscriptionLevelByResourceGroup", method: "Saas/ListSaasSubscriptionLevelByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SaasResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -294,6 +304,7 @@ pub fn list_saas_subscription_level_global_by_azure_subscription(req: ListSaasSu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Saas.ListSaasSubscriptionLevelGlobalByAzureSubscription", method: "Saas/ListSaasSubscriptionLevelGlobalByAzureSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/resources")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SaasResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -344,6 +355,7 @@ pub fn list_saas_tenant_level(req: ListSaasTenantLevelRequest) -> SaasTenantReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Saas.ListSaasTenantLevel", method: "Saas/ListSaasTenantLevel", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/saasresources")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SaasTenantResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -395,6 +407,7 @@ pub fn list_saas_tenant_level_access_token(req: ListSaasTenantLevelAccessTokenRe
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Saas.ListSaasTenantLevelAccessToken", method: "Saas/ListSaasTenantLevelAccessToken", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/saasresources/{resourceId}/listAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], ["offerUriWithToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessTokenResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -431,6 +444,7 @@ pub fn saas_subscription_level_create_or_update(req: SaasSubscriptionLevelCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Saas.SaasSubscriptionLevelCreateOrUpdate", method: "Saas/SaasSubscriptionLevelCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["riskPropertyBagHeader"], ["purchaserEmail", "riskPropertyBagHeader"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => saas_subscription_level_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +473,7 @@ pub fn saas_subscription_level_validate_update(req: SaasSubscriptionLevelValidat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saas.SaasSubscriptionLevelValidateUpdate", method: "Saas/SaasSubscriptionLevelValidateUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["riskPropertyBagHeader"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -498,6 +513,7 @@ pub fn unsubscribe_saas_subscription_level(req: UnsubscribeSaasSubscriptionLevel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saas.UnsubscribeSaasSubscriptionLevel", method: "Saas/UnsubscribeSaasSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}/unsubscribe")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["purchaserEmail", "riskPropertyBagHeader"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => unsubscribe_saas_subscription_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -533,6 +549,7 @@ pub fn update_saas_subscription_level(req: UpdateSaasSubscriptionLevelRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saas.UpdateSaasSubscriptionLevel", method: "Saas/UpdateSaasSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["riskPropertyBagHeader"], ["purchaserEmail", "riskPropertyBagHeader"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_saas_subscription_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -564,6 +581,7 @@ pub fn update_saas_tenant_level_resource(req: UpdateSaasTenantLevelResourceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Saas.UpdateSaasTenantLevelResource", method: "Saas/UpdateSaasTenantLevelResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SaaS/saasresources/{resourceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], ["riskPropertyBagHeader"], ["purchaserEmail", "riskPropertyBagHeader"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_saas_tenant_level_resource_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -591,6 +609,7 @@ pub fn validate_saas_subscription_level_global_purchase(req: ValidateSaasSubscri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saas.ValidateSaasSubscriptionLevelGlobalPurchase", method: "Saas/ValidateSaasSubscriptionLevelGlobalPurchase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SaaS/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], ["riskPropertyBagHeader"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +635,7 @@ pub fn validate_saas_subscription_level_global_purchase_by_subscription(req: Val
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Saas.ValidateSaasSubscriptionLevelGlobalPurchaseBySubscription", method: "Saas/ValidateSaasSubscriptionLevelGlobalPurchaseBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SaaS/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.SaaS")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], ["riskPropertyBagHeader"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

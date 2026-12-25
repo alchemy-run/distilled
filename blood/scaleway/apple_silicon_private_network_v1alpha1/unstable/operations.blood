@@ -31,6 +31,7 @@ pub fn add_server_private_network(req: AddServerPrivateNetworkRequest) -> Server
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddServerPrivateNetwork", method: "AppleSiliconPrivateNetworkV1alpha1/AddServerPrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("server_id", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ServerPrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_server_private_network(req: DeleteServerPrivateNetworkRequest) -> 
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteServerPrivateNetwork", method: "AppleSiliconPrivateNetworkV1alpha1/DeleteServerPrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("server_id", distilled.to_value(req.server_id)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn get_server_private_network(req: GetServerPrivateNetworkRequest) -> Server
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetServerPrivateNetwork", method: "AppleSiliconPrivateNetworkV1alpha1/GetServerPrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("server_id", distilled.to_value(req.server_id)), ("private_network_id", distilled.to_value(req.private_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ServerPrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn list_server_private_networks(req: ListServerPrivateNetworksRequest) -> Li
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListServerPrivateNetworks", method: "AppleSiliconPrivateNetworkV1alpha1/ListServerPrivateNetworks", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("server_id", distilled.told(req.server_id)), ("private_network_id", distilled.told(req.private_network_id)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("ipam_ip_ids", distilled.told(req.ipam_ip_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListServerPrivateNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -187,6 +191,7 @@ pub fn set_server_private_networks(req: SetServerPrivateNetworksRequest) -> SetS
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetServerPrivateNetworks", method: "AppleSiliconPrivateNetworkV1alpha1/SetServerPrivateNetworks", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("server_id", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetServerPrivateNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

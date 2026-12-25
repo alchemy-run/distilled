@@ -34,6 +34,7 @@ pub fn download_hsm_security_domain(req: DownloadHSMSecurityDomainRequest) -> Do
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecurityDomain.DownloadHSMSecurityDomain", method: "KeyvaultSecurityDomain/DownloadHSMSecurityDomain", system: "azure-api", attributes: [("url.template", .Str("/securitydomain/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => download_hsm_security_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn download_hsm_security_domain_pending(req: DownloadHSMSecurityDomainPendin
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultSecurityDomain.DownloadHSMSecurityDomainPending", method: "KeyvaultSecurityDomain/DownloadHSMSecurityDomainPending", system: "azure-api", attributes: [("url.template", .Str("/securitydomain/download/pending"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecurityDomainOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn transfer_hsm_security_domain_key(req: TransferHSMSecurityDomainKeyRequest
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultSecurityDomain.TransferHSMSecurityDomainKey", method: "KeyvaultSecurityDomain/TransferHSMSecurityDomainKey", system: "azure-api", attributes: [("url.template", .Str("/securitydomain/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransferKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn upload_hsm_security_domain(req: UploadHSMSecurityDomainRequest) -> Upload
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecurityDomain.UploadHSMSecurityDomain", method: "KeyvaultSecurityDomain/UploadHSMSecurityDomain", system: "azure-api", attributes: [("url.template", .Str("/securitydomain/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upload_hsm_security_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn upload_hsm_security_domain_pending(req: UploadHSMSecurityDomainPendingReq
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultSecurityDomain.UploadHSMSecurityDomainPending", method: "KeyvaultSecurityDomain/UploadHSMSecurityDomainPending", system: "azure-api", attributes: [("url.template", .Str("/securitydomain/upload/pending"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecurityDomainOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

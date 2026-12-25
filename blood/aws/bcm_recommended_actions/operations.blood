@@ -39,6 +39,7 @@ pub fn list_recommended_actions(req: ListRecommendedActionsRequest) -> ListRecom
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BCMRecommendedActions.ListRecommendedActions", method: "BCMRecommendedActions/ListRecommendedActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommended_actions_match(f) }, { res, mode => distilled.json_body<ListRecommendedActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

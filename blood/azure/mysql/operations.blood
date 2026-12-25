@@ -39,6 +39,7 @@ pub fn advanced_threat_protection_settings_update_put(req: AdvancedThreatProtect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/advancedThreatProtectionSettings/{advancedThreatProtectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))]
     distilled.set_fact(mut facts, "azure.advanced_threat_protection_name", .Str(req.advanced_threat_protection_name.to_str()))
     let op = described(distilled.Operation { name: "Mysql.AdvancedThreatProtectionSettingsUpdatePut", method: "Mysql/AdvancedThreatProtectionSettingsUpdatePut", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("advancedThreatProtectionName", distilled.to_value(req.advanced_threat_protection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => advanced_threat_protection_settings_update_put_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +78,7 @@ pub fn azure_ad_administrators_create_or_update(req: AzureADAdministratorsCreate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/administrators/{administratorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))]
     distilled.set_fact(mut facts, "azure.administrator_name", .Str(req.administrator_name.to_str()))
     let op = described(distilled.Operation { name: "Mysql.AzureADAdministratorsCreateOrUpdate", method: "Mysql/AzureADAdministratorsCreateOrUpdate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("administratorName", distilled.to_value(req.administrator_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => azure_ad_administrators_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +115,7 @@ pub fn configurations_create_or_update(req: ConfigurationsCreateOrUpdateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ConfigurationsCreateOrUpdate", method: "Mysql/ConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/configurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => configurations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +152,7 @@ pub fn create_backup_and_export(req: CreateBackupAndExportRequest) -> CreateBack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.CreateBackupAndExport", method: "Mysql/CreateBackupAndExport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backupAndExport")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_backup_and_export_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -185,6 +189,7 @@ pub fn create_long_running_backup(req: CreateLongRunningBackupRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.CreateLongRunningBackup", method: "Mysql/CreateLongRunningBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backupsV2/{backupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.backup_name", .Str(req.backup_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("backupName", distilled.to_value(req.backup_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_long_running_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -224,6 +229,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.CreateServer", method: "Mysql/CreateServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], ["administratorLoginPassword", "sasToken"], ["administratorLoginPassword", "sasToken"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -260,6 +266,7 @@ pub fn databases_create_or_update(req: DatabasesCreateOrUpdateRequest) -> Databa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.DatabasesCreateOrUpdate", method: "Mysql/DatabasesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => databases_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -291,6 +298,7 @@ pub fn delete_azure_ad_administrator(req: DeleteAzureADAdministratorRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/administrators/{administratorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))]
     distilled.set_fact(mut facts, "azure.administrator_name", .Str(req.administrator_name.to_str()))
     let op = described(distilled.Operation { name: "Mysql.DeleteAzureADAdministrator", method: "Mysql/DeleteAzureADAdministrator", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("administratorName", distilled.to_value(req.administrator_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_azure_ad_administrator_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -320,6 +328,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> DeleteDatabaseResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mysql.DeleteDatabase", method: "Mysql/DeleteDatabase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_database_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -349,6 +358,7 @@ pub fn delete_firewall_rule(req: DeleteFirewallRuleRequest) -> DeleteFirewallRul
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mysql.DeleteFirewallRule", method: "Mysql/DeleteFirewallRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_firewall_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -378,6 +388,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mysql.DeletePrivateEndpointConnection", method: "Mysql/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -405,6 +416,7 @@ pub fn delete_server(req: DeleteServerRequest) -> DeleteServerResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mysql.DeleteServer", method: "Mysql/DeleteServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -427,6 +439,7 @@ pub fn delete_server_key(req: DeleteServerKeyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mysql.DeleteServerKey", method: "Mysql/DeleteServerKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/servers/{serverName}/keys/{keyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -462,6 +475,7 @@ pub fn detach_server_v_net(req: DetachServerVNetRequest) -> DetachServerVNetResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.DetachServerVNet", method: "Mysql/DetachServerVNet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/detachVNet")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], ["administratorLoginPassword", "sasToken"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => detach_server_v_net_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -488,6 +502,7 @@ pub fn execute_check_name_availability(req: ExecuteCheckNameAvailabilityRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ExecuteCheckNameAvailability", method: "Mysql/ExecuteCheckNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NameAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +527,7 @@ pub fn execute_check_name_availability_without_location(req: ExecuteCheckNameAva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ExecuteCheckNameAvailabilityWithoutLocation", method: "Mysql/ExecuteCheckNameAvailabilityWithoutLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NameAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -537,6 +553,7 @@ pub fn execute_check_virtual_network_subnet_usage(req: ExecuteCheckVirtualNetwor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ExecuteCheckVirtualNetworkSubnetUsage", method: "Mysql/ExecuteCheckVirtualNetworkSubnetUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/checkVirtualNetworkSubnetUsage")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworkSubnetUsageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -552,6 +569,7 @@ pub fn execute_get_private_dns_zone_suffix(req: ExecuteGetPrivateDnsZoneSuffixRe
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mysql.ExecuteGetPrivateDnsZoneSuffix", method: "Mysql/ExecuteGetPrivateDnsZoneSuffix", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DBforMySQL/getPrivateDnsZoneSuffix")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateDnsZoneSuffixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -588,6 +606,7 @@ pub fn firewall_rules_create_or_update(req: FirewallRulesCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.FirewallRulesCreateOrUpdate", method: "Mysql/FirewallRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => firewall_rules_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -612,6 +631,7 @@ pub fn get_advanced_threat_protection_settings(req: GetAdvancedThreatProtectionS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/advancedThreatProtectionSettings/{advancedThreatProtectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))]
     distilled.set_fact(mut facts, "azure.advanced_threat_protection_name", .Str(req.advanced_threat_protection_name.to_str()))
     let op = described(distilled.Operation { name: "Mysql.GetAdvancedThreatProtectionSettings", method: "Mysql/GetAdvancedThreatProtectionSettings", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("advancedThreatProtectionName", distilled.to_value(req.advanced_threat_protection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAdvancedThreatProtectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -636,6 +656,7 @@ pub fn get_azure_ad_administrator(req: GetAzureADAdministratorRequest) -> GetAzu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/administrators/{administratorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))]
     distilled.set_fact(mut facts, "azure.administrator_name", .Str(req.administrator_name.to_str()))
     let op = described(distilled.Operation { name: "Mysql.GetAzureADAdministrator", method: "Mysql/GetAzureADAdministrator", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("administratorName", distilled.to_value(req.administrator_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAzureADAdministratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -658,6 +679,7 @@ pub fn get_backup(req: GetBackupRequest) -> GetBackupResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetBackup", method: "Mysql/GetBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backups/{backupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.backup_name", .Str(req.backup_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("backupName", distilled.to_value(req.backup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -680,6 +702,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetConfiguration", method: "Mysql/GetConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/configurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +725,7 @@ pub fn get_database(req: GetDatabaseRequest) -> GetDatabaseResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetDatabase", method: "Mysql/GetDatabase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -724,6 +748,7 @@ pub fn get_firewall_rule(req: GetFirewallRuleRequest) -> GetFirewallRuleResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetFirewallRule", method: "Mysql/GetFirewallRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -744,6 +769,7 @@ pub fn get_location_based_capability_set(req: GetLocationBasedCapabilitySetReque
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetLocationBasedCapabilitySet", method: "Mysql/GetLocationBasedCapabilitySet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/capabilitySets/{capabilitySetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone())), ("azure.capability_set_name", .Str(req.capability_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("capabilitySetName", distilled.to_value(req.capability_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLocationBasedCapabilitySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -766,6 +792,7 @@ pub fn get_long_running_backup(req: GetLongRunningBackupRequest) -> GetLongRunni
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetLongRunningBackup", method: "Mysql/GetLongRunningBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backupsV2/{backupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.backup_name", .Str(req.backup_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("backupName", distilled.to_value(req.backup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLongRunningBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -787,6 +814,7 @@ pub fn get_operation_progress(req: GetOperationProgressRequest) -> GetOperationP
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetOperationProgress", method: "Mysql/GetOperationProgress", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/operationProgress/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -808,6 +836,7 @@ pub fn get_operation_result(req: GetOperationResultRequest) -> GetOperationResul
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetOperationResult", method: "Mysql/GetOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -830,6 +859,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetPrivateEndpointConnection", method: "Mysql/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -852,6 +882,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> GetPriva
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetPrivateLinkResource", method: "Mysql/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateLinkResources/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -872,6 +903,7 @@ pub fn get_server(req: GetServerRequest) -> GetServerResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetServer", method: "Mysql/GetServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], ["administratorLoginPassword", "sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -894,6 +926,7 @@ pub fn get_server_key(req: GetServerKeyRequest) -> GetServerKeyResponse
     distilled.push_query(mut target, "api-version", "2020-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.GetServerKey", method: "Mysql/GetServerKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/servers/{serverName}/keys/{keyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServerKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -916,6 +949,7 @@ pub fn list_advanced_threat_protection_settings(req: ListAdvancedThreatProtectio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListAdvancedThreatProtectionSettings", method: "Mysql/ListAdvancedThreatProtectionSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/advancedThreatProtectionSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AdvancedThreatProtectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -972,6 +1006,7 @@ pub fn list_azure_ad_administrator_by_server(req: ListAzureADAdministratorByServ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListAzureADAdministratorByServer", method: "Mysql/ListAzureADAdministratorByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/administrators")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AdministratorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1028,6 +1063,7 @@ pub fn list_backup_by_server(req: ListBackupByServerRequest) -> ServerBackupList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListBackupByServer", method: "Mysql/ListBackupByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backups")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerBackupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1096,6 +1132,7 @@ pub fn list_configuration_by_server(req: ListConfigurationByServerRequest) -> Co
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListConfigurationByServer", method: "Mysql/ListConfigurationByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/configurations")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("tags", distilled.told(req.tags)), ("keyword", distilled.told(req.keyword)), ("page", distilled.told(req.page)), ("pageSize", distilled.told(req.page_size)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1152,6 +1189,7 @@ pub fn list_database_by_server(req: ListDatabaseByServerRequest) -> DatabaseList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListDatabaseByServer", method: "Mysql/ListDatabaseByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/databases")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatabaseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1208,6 +1246,7 @@ pub fn list_firewall_rule_by_server(req: ListFirewallRuleByServerRequest) -> Fir
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListFirewallRuleByServer", method: "Mysql/ListFirewallRuleByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/firewallRules")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FirewallRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1262,6 +1301,7 @@ pub fn list_location_based_capabilities(req: ListLocationBasedCapabilitiesReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListLocationBasedCapabilities", method: "Mysql/ListLocationBasedCapabilities", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/capabilities")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilitiesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1316,6 +1356,7 @@ pub fn list_location_based_capability_set(req: ListLocationBasedCapabilitySetReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListLocationBasedCapabilitySet", method: "Mysql/ListLocationBasedCapabilitySet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/locations/{locationName}/capabilitySets")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilitySetsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1372,6 +1413,7 @@ pub fn list_log_file_by_server(req: ListLogFileByServerRequest) -> LogFileListRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListLogFileByServer", method: "Mysql/ListLogFileByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/logFiles")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LogFileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1428,6 +1470,7 @@ pub fn list_long_running_backups(req: ListLongRunningBackupsRequest) -> ServerBa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListLongRunningBackups", method: "Mysql/ListLongRunningBackups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backupsV2")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerBackupV2ListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1484,6 +1527,7 @@ pub fn list_maintenances(req: ListMaintenancesRequest) -> MaintenanceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListMaintenances", method: "Mysql/ListMaintenances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/maintenances")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaintenanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1534,6 +1578,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListOperations", method: "Mysql/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DBforMySQL/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1589,6 +1634,7 @@ pub fn list_private_endpoint_connection_by_server(req: ListPrivateEndpointConnec
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.ListPrivateEndpointConnectionByServer", method: "Mysql/ListPrivateEndpointConnectionByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1610,6 +1656,7 @@ pub fn list_private_link_resource_by_server(req: ListPrivateLinkResourceByServer
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.ListPrivateLinkResourceByServer", method: "Mysql/ListPrivateLinkResourceByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPrivateLinkResourceByServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1632,6 +1679,7 @@ pub fn list_replicas_by_server(req: ListReplicasByServerRequest) -> ServerListRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListReplicasByServer", method: "Mysql/ListReplicasByServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/replicas")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], ["administratorLoginPassword", "sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1686,6 +1734,7 @@ pub fn list_server_by_resource_group(req: ListServerByResourceGroupRequest) -> S
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListServerByResourceGroup", method: "Mysql/ListServerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["administratorLoginPassword", "sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1742,6 +1791,7 @@ pub fn list_server_keys(req: ListServerKeysRequest) -> ServerKeyListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-01-01")? }
     let op = described(distilled.Operation { name: "Mysql.ListServerKeys", method: "Mysql/ListServerKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/servers/{serverName}/keys")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerKeyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1794,6 +1844,7 @@ pub fn list_servers(req: ListServersRequest) -> ServerListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-30")? }
     let op = described(distilled.Operation { name: "Mysql.ListServers", method: "Mysql/ListServers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DBforMySQL/flexibleServers")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["administratorLoginPassword", "sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1864,6 +1915,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.PrivateEndpointConnectionsCreateOrUpdate", method: "Mysql/PrivateEndpointConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => private_endpoint_connections_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1886,6 +1938,7 @@ pub fn put_backup(req: PutBackupRequest) -> PutBackupResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Mysql.PutBackup", method: "Mysql/PutBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/backups/{backupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.backup_name", .Str(req.backup_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("backupName", distilled.to_value(req.backup_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1908,6 +1961,7 @@ pub fn read_maintenance(req: ReadMaintenanceRequest) -> ReadMaintenanceResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mysql.ReadMaintenance", method: "Mysql/ReadMaintenance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/maintenances/{maintenanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.maintenance_name", .Str(req.maintenance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("maintenanceName", distilled.to_value(req.maintenance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReadMaintenanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1942,6 +1996,7 @@ pub fn reset_server_gtid(req: ResetServerGtidRequest) -> ResetServerGtidResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ResetServerGtid", method: "Mysql/ResetServerGtid", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/resetGtid")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => reset_server_gtid_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1977,6 +2032,7 @@ pub fn restart_server(req: RestartServerRequest) -> RestartServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.RestartServer", method: "Mysql/RestartServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2005,6 +2061,7 @@ pub fn server_keys_create_or_update(req: ServerKeysCreateOrUpdateRequest) -> Ser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ServerKeysCreateOrUpdate", method: "Mysql/ServerKeysCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/servers/{serverName}/keys/{keyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServerKeysCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2033,6 +2090,7 @@ pub fn servers_failover(req: ServersFailoverRequest) -> ServersFailoverResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mysql.ServersFailover", method: "Mysql/ServersFailover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/failover")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => servers_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2062,6 +2120,7 @@ pub fn servers_migration_cutover_migration(req: ServersMigrationCutoverMigration
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mysql.ServersMigrationCutoverMigration", method: "Mysql/ServersMigrationCutoverMigration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/cutoverMigration")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], ["administratorLoginPassword", "sasToken"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => servers_migration_cutover_migration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2089,6 +2148,7 @@ pub fn servers_upgrade(req: ServersUpgradeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ServersUpgrade", method: "Mysql/ServersUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/servers/{serverName}/upgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2117,6 +2177,7 @@ pub fn start_server(req: StartServerRequest) -> StartServerResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mysql.StartServer", method: "Mysql/StartServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2145,6 +2206,7 @@ pub fn stop_server(req: StopServerRequest) -> StopServerResponse
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mysql.StopServer", method: "Mysql/StopServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2183,6 +2245,7 @@ pub fn update_advanced_threat_protection_settings(req: UpdateAdvancedThreatProte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/advancedThreatProtectionSettings/{advancedThreatProtectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))]
     distilled.set_fact(mut facts, "azure.advanced_threat_protection_name", .Str(req.advanced_threat_protection_name.to_str()))
     let op = described(distilled.Operation { name: "Mysql.UpdateAdvancedThreatProtectionSettings", method: "Mysql/UpdateAdvancedThreatProtectionSettings", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("advancedThreatProtectionName", distilled.to_value(req.advanced_threat_protection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_advanced_threat_protection_settings_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2219,6 +2282,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> UpdateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.UpdateConfiguration", method: "Mysql/UpdateConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/configurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2255,6 +2319,7 @@ pub fn update_configuration_batch(req: UpdateConfigurationBatchRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.UpdateConfigurationBatch", method: "Mysql/UpdateConfigurationBatch", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/updateConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_configuration_batch_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2291,6 +2356,7 @@ pub fn update_maintenance(req: UpdateMaintenanceRequest) -> UpdateMaintenanceRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.UpdateMaintenance", method: "Mysql/UpdateMaintenance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/maintenances/{maintenanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone())), ("azure.maintenance_name", .Str(req.maintenance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name)), ("maintenanceName", distilled.to_value(req.maintenance_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_maintenance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2329,6 +2395,7 @@ pub fn update_server(req: UpdateServerRequest) -> UpdateServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.UpdateServer", method: "Mysql/UpdateServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], ["administratorLoginPassword"], ["administratorLoginPassword", "sasToken"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2350,6 +2417,7 @@ pub fn validate_backup_and_export_backup(req: ValidateBackupAndExportBackupReque
     distilled.push_query(mut target, "api-version", "2024-12-30")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mysql.ValidateBackupAndExportBackup", method: "Mysql/ValidateBackupAndExportBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/validateBackup")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2377,6 +2445,7 @@ pub fn validate_server_estimate_high_availability(req: ValidateServerEstimateHig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mysql.ValidateServerEstimateHighAvailability", method: "Mysql/ValidateServerEstimateHighAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/validateEstimateHighAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DBforMySQL")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.server_name", .Str(req.server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serverName", distilled.to_value(req.server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HighAvailabilityValidationEstimation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

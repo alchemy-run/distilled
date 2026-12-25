@@ -32,6 +32,7 @@ pub fn create_ou_container(req: CreateOuContainerRequest) -> CreateOuContainerRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Domainservices.CreateOuContainer", method: "Domainservices/CreateOuContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Aad/domainServices/{domainServiceName}/ouContainer/{ouContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Aad")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone())), ("azure.ou_container_name", .Str(req.ou_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name)), ("ouContainerName", distilled.to_value(req.ou_container_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateOuContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn delete_domain_service(req: DeleteDomainServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Domainservices.DeleteDomainService", method: "Domainservices/DeleteDomainService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AAD/domainServices/{domainServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn delete_ou_container(req: DeleteOuContainerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Domainservices.DeleteOuContainer", method: "Domainservices/DeleteOuContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Aad/domainServices/{domainServiceName}/ouContainer/{ouContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Aad")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone())), ("azure.ou_container_name", .Str(req.ou_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name)), ("ouContainerName", distilled.to_value(req.ou_container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn domain_services_create_or_update(req: DomainServicesCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Domainservices.DomainServicesCreateOrUpdate", method: "Domainservices/DomainServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AAD/domainServices/{domainServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name))], ["pfxCertificatePassword", "trustPassword"], ["pfxCertificatePassword", "trustPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DomainServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn get_domain_service(req: GetDomainServiceRequest) -> GetDomainServiceRespo
     distilled.push_query(mut target, "api-version", "2022-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Domainservices.GetDomainService", method: "Domainservices/GetDomainService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AAD/domainServices/{domainServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name))], [], ["pfxCertificatePassword", "trustPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDomainServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn get_ou_container(req: GetOuContainerRequest) -> GetOuContainerResponse
     distilled.push_query(mut target, "api-version", "2022-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Domainservices.GetOuContainer", method: "Domainservices/GetOuContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Aad/domainServices/{domainServiceName}/ouContainer/{ouContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Aad")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone())), ("azure.ou_container_name", .Str(req.ou_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name)), ("ouContainerName", distilled.to_value(req.ou_container_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOuContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -170,6 +176,7 @@ pub fn list_domain_service_by_resource_group(req: ListDomainServiceByResourceGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-12-01")? }
     let op = described(distilled.Operation { name: "Domainservices.ListDomainServiceByResourceGroup", method: "Domainservices/ListDomainServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AAD/domainServices")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["pfxCertificatePassword", "trustPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DomainServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn list_domain_service_operations(req: ListDomainServiceOperationsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-12-01")? }
     let op = described(distilled.Operation { name: "Domainservices.ListDomainServiceOperations", method: "Domainservices/ListDomainServiceOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AAD/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -274,6 +282,7 @@ pub fn list_domain_services(req: ListDomainServicesRequest) -> DomainServiceList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-12-01")? }
     let op = described(distilled.Operation { name: "Domainservices.ListDomainServices", method: "Domainservices/ListDomainServices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AAD/domainServices")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["pfxCertificatePassword", "trustPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DomainServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -331,6 +340,7 @@ pub fn list_ou_container(req: ListOuContainerRequest) -> OuContainerListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-12-01")? }
     let op = described(distilled.Operation { name: "Domainservices.ListOuContainer", method: "Domainservices/ListOuContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Aad/domainServices/{domainServiceName}/ouContainer")), ("azure.resource_provider.namespace", .Str("Microsoft.Aad")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OuContainerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -381,6 +391,7 @@ pub fn list_ou_container_operations(req: ListOuContainerOperationsRequest) -> Op
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-12-01")? }
     let op = described(distilled.Operation { name: "Domainservices.ListOuContainerOperations", method: "Domainservices/ListOuContainerOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Aad/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Aad"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -445,6 +456,7 @@ pub fn update_domain_service(req: UpdateDomainServiceRequest) -> UpdateDomainSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Domainservices.UpdateDomainService", method: "Domainservices/UpdateDomainService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AAD/domainServices/{domainServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AAD")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name))], ["pfxCertificatePassword", "trustPassword"], ["pfxCertificatePassword", "trustPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateDomainServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -476,6 +488,7 @@ pub fn update_ou_container(req: UpdateOuContainerRequest) -> UpdateOuContainerRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Domainservices.UpdateOuContainer", method: "Domainservices/UpdateOuContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Aad/domainServices/{domainServiceName}/ouContainer/{ouContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Aad")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.domain_service_name", .Str(req.domain_service_name.clone())), ("azure.ou_container_name", .Str(req.ou_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("domainServiceName", distilled.to_value(req.domain_service_name)), ("ouContainerName", distilled.to_value(req.ou_container_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateOuContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

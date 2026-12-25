@@ -38,6 +38,7 @@ pub fn query_history_record_records(req: QueryHistoryRecordRecordsRequest) -> Qu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromeuxreport.QueryHistoryRecordRecords", method: "chromeuxreport/QueryHistoryRecordRecords", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromeuxreport")), ("url.template", .Str("v1/records:queryHistoryRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_history_record_records_match(f) }, { res, mode => distilled.json_body<QueryHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn query_record_records(req: QueryRecordRecordsRequest) -> QueryResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromeuxreport.QueryRecordRecords", method: "chromeuxreport/QueryRecordRecords", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromeuxreport")), ("url.template", .Str("v1/records:queryRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_record_records_match(f) }, { res, mode => distilled.json_body<QueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

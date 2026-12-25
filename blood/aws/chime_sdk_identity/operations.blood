@@ -46,6 +46,7 @@ pub fn create_app_instance(req: CreateAppInstanceRequest) -> CreateAppInstanceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.CreateAppInstance", method: "ChimeSDKIdentity/CreateAppInstance", system: "aws-api", attributes: [("url.template", .Str("/app-instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Metadata", "Name", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_instance_match(f) }, { res, mode => distilled.json_body<CreateAppInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn create_app_instance_admin(req: CreateAppInstanceAdminRequest) -> CreateAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.CreateAppInstanceAdmin", method: "ChimeSDKIdentity/CreateAppInstanceAdmin", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/admins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => create_app_instance_admin_match(f) }, { res, mode => distilled.json_body<CreateAppInstanceAdminResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +159,7 @@ pub fn create_app_instance_bot(req: CreateAppInstanceBotRequest) -> CreateAppIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.CreateAppInstanceBot", method: "ChimeSDKIdentity/CreateAppInstanceBot", system: "aws-api", attributes: [("url.template", .Str("/app-instance-bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Metadata", "Name", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_instance_bot_match(f) }, { res, mode => distilled.json_body<CreateAppInstanceBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +216,7 @@ pub fn create_app_instance_user(req: CreateAppInstanceUserRequest) -> CreateAppI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.CreateAppInstanceUser", method: "ChimeSDKIdentity/CreateAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AppInstanceUserId", "Key", "Metadata", "Name", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_instance_user_match(f) }, { res, mode => distilled.json_body<CreateAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +259,7 @@ pub fn delete_app_instance(req: DeleteAppInstanceRequest) -> ()
     distilled.push_label(mut target, "AppInstanceArn", req.app_instance_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DeleteAppInstance", method: "ChimeSDKIdentity/DeleteAppInstance", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +306,7 @@ pub fn delete_app_instance_admin(req: DeleteAppInstanceAdminRequest) -> ()
     distilled.push_label(mut target, "AppInstanceAdminArn", req.app_instance_admin_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DeleteAppInstanceAdmin", method: "ChimeSDKIdentity/DeleteAppInstanceAdmin", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceAdminArn", distilled.to_value(req.app_instance_admin_arn)), ("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_instance_admin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn delete_app_instance_bot(req: DeleteAppInstanceBotRequest) -> ()
     distilled.push_label(mut target, "AppInstanceBotArn", req.app_instance_bot_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DeleteAppInstanceBot", method: "ChimeSDKIdentity/DeleteAppInstanceBot", system: "aws-api", attributes: [("url.template", .Str("/app-instance-bots/{AppInstanceBotArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceBotArn", distilled.to_value(req.app_instance_bot_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_instance_bot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +396,7 @@ pub fn delete_app_instance_user(req: DeleteAppInstanceUserRequest) -> ()
     distilled.push_label(mut target, "AppInstanceUserArn", req.app_instance_user_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DeleteAppInstanceUser", method: "ChimeSDKIdentity/DeleteAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_instance_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +441,7 @@ pub fn deregister_app_instance_user_endpoint(req: DeregisterAppInstanceUserEndpo
     distilled.push_label(mut target, "EndpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DeregisterAppInstanceUserEndpoint", method: "ChimeSDKIdentity/DeregisterAppInstanceUserEndpoint", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn)), ("EndpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_app_instance_user_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +482,7 @@ pub fn describe_app_instance(req: DescribeAppInstanceRequest) -> DescribeAppInst
     distilled.push_label(mut target, "AppInstanceArn", req.app_instance_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DescribeAppInstance", method: "ChimeSDKIdentity/DescribeAppInstance", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], ["Metadata", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_instance_match(f) }, { res, mode => distilled.json_body<DescribeAppInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +525,7 @@ pub fn describe_app_instance_admin(req: DescribeAppInstanceAdminRequest) -> Desc
     distilled.push_label(mut target, "AppInstanceAdminArn", req.app_instance_admin_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DescribeAppInstanceAdmin", method: "ChimeSDKIdentity/DescribeAppInstanceAdmin", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/admins/{AppInstanceAdminArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceAdminArn", distilled.to_value(req.app_instance_admin_arn)), ("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_instance_admin_match(f) }, { res, mode => distilled.json_body<DescribeAppInstanceAdminResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +568,7 @@ pub fn describe_app_instance_bot(req: DescribeAppInstanceBotRequest) -> Describe
     distilled.push_label(mut target, "AppInstanceBotArn", req.app_instance_bot_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DescribeAppInstanceBot", method: "ChimeSDKIdentity/DescribeAppInstanceBot", system: "aws-api", attributes: [("url.template", .Str("/app-instance-bots/{AppInstanceBotArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceBotArn", distilled.to_value(req.app_instance_bot_arn))], [], ["Metadata", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_instance_bot_match(f) }, { res, mode => distilled.json_body<DescribeAppInstanceBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +610,7 @@ pub fn describe_app_instance_user(req: DescribeAppInstanceUserRequest) -> Descri
     distilled.push_label(mut target, "AppInstanceUserArn", req.app_instance_user_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DescribeAppInstanceUser", method: "ChimeSDKIdentity/DescribeAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn))], [], ["Metadata", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_instance_user_match(f) }, { res, mode => distilled.json_body<DescribeAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +653,7 @@ pub fn describe_app_instance_user_endpoint(req: DescribeAppInstanceUserEndpointR
     distilled.push_label(mut target, "EndpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.DescribeAppInstanceUserEndpoint", method: "ChimeSDKIdentity/DescribeAppInstanceUserEndpoint", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn)), ("EndpointId", distilled.to_value(req.endpoint_id))], [], ["DeviceToken", "Name", "VoipDeviceToken"], []) }
     match move distilled.execute(op, to, call, { f => describe_app_instance_user_endpoint_match(f) }, { res, mode => distilled.json_body<DescribeAppInstanceUserEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +695,7 @@ pub fn get_app_instance_retention_settings(req: GetAppInstanceRetentionSettingsR
     target.push("/retention-settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.GetAppInstanceRetentionSettings", method: "ChimeSDKIdentity/GetAppInstanceRetentionSettings", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/retention-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_instance_retention_settings_match(f) }, { res, mode => distilled.json_body<GetAppInstanceRetentionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +743,7 @@ pub fn list_app_instance_admins(req: ListAppInstanceAdminsRequest) -> ListAppIns
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.ListAppInstanceAdmins", method: "ChimeSDKIdentity/ListAppInstanceAdmins", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/admins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_app_instance_admins_match(f) }, { res, mode => distilled.json_body<ListAppInstanceAdminsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +807,7 @@ pub fn list_app_instance_bots(req: ListAppInstanceBotsRequest) -> ListAppInstanc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.ListAppInstanceBots", method: "ChimeSDKIdentity/ListAppInstanceBots", system: "aws-api", attributes: [("url.template", .Str("/app-instance-bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app-instance-arn", distilled.to_value(req.app_instance_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_app_instance_bots_match(f) }, { res, mode => distilled.json_body<ListAppInstanceBotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +870,7 @@ pub fn list_app_instances(req: ListAppInstancesRequest) -> ListAppInstancesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.ListAppInstances", method: "ChimeSDKIdentity/ListAppInstances", system: "aws-api", attributes: [("url.template", .Str("/app-instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_app_instances_match(f) }, { res, mode => distilled.json_body<ListAppInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +935,7 @@ pub fn list_app_instance_user_endpoints(req: ListAppInstanceUserEndpointsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.ListAppInstanceUserEndpoints", method: "ChimeSDKIdentity/ListAppInstanceUserEndpoints", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.told_secret(true)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["AppInstanceUserArn", "next-token"], ["Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_app_instance_user_endpoints_match(f) }, { res, mode => distilled.json_body<ListAppInstanceUserEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +998,7 @@ pub fn list_app_instance_users(req: ListAppInstanceUsersRequest) -> ListAppInsta
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.ListAppInstanceUsers", method: "ChimeSDKIdentity/ListAppInstanceUsers", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app-instance-arn", distilled.to_value(req.app_instance_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_app_instance_users_match(f) }, { res, mode => distilled.json_body<ListAppInstanceUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1035,6 +1055,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "arn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.ListTagsForResource", method: "ChimeSDKIdentity/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.resource_arn))], [], ["Key", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1103,7 @@ pub fn put_app_instance_retention_settings(req: PutAppInstanceRetentionSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.PutAppInstanceRetentionSettings", method: "ChimeSDKIdentity/PutAppInstanceRetentionSettings", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/retention-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_app_instance_retention_settings_match(f) }, { res, mode => distilled.json_body<PutAppInstanceRetentionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1157,7 @@ pub fn put_app_instance_user_expiration_settings(req: PutAppInstanceUserExpirati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.PutAppInstanceUserExpirationSettings", method: "ChimeSDKIdentity/PutAppInstanceUserExpirationSettings", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}/expiration-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_app_instance_user_expiration_settings_match(f) }, { res, mode => distilled.json_body<PutAppInstanceUserExpirationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1215,7 @@ pub fn register_app_instance_user_endpoint(req: RegisterAppInstanceUserEndpointR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.RegisterAppInstanceUserEndpoint", method: "ChimeSDKIdentity/RegisterAppInstanceUserEndpoint", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.told_secret(true))], ["AppInstanceUserArn", "DeviceToken", "Name", "VoipDeviceToken"], [], []) }
     match move distilled.execute(op, to, call, { f => register_app_instance_user_endpoint_match(f) }, { res, mode => distilled.json_body<RegisterAppInstanceUserEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1265,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.TagResource", method: "ChimeSDKIdentity/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1314,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.UntagResource", method: "ChimeSDKIdentity/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1364,7 @@ pub fn update_app_instance(req: UpdateAppInstanceRequest) -> UpdateAppInstanceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.UpdateAppInstance", method: "ChimeSDKIdentity/UpdateAppInstance", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], ["Metadata", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_instance_match(f) }, { res, mode => distilled.json_body<UpdateAppInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1416,7 @@ pub fn update_app_instance_bot(req: UpdateAppInstanceBotRequest) -> UpdateAppIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.UpdateAppInstanceBot", method: "ChimeSDKIdentity/UpdateAppInstanceBot", system: "aws-api", attributes: [("url.template", .Str("/app-instance-bots/{AppInstanceBotArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceBotArn", distilled.to_value(req.app_instance_bot_arn))], ["Metadata", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_instance_bot_match(f) }, { res, mode => distilled.json_body<UpdateAppInstanceBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1469,7 @@ pub fn update_app_instance_user(req: UpdateAppInstanceUserRequest) -> UpdateAppI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.UpdateAppInstanceUser", method: "ChimeSDKIdentity/UpdateAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn))], ["Metadata", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_instance_user_match(f) }, { res, mode => distilled.json_body<UpdateAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1495,6 +1524,7 @@ pub fn update_app_instance_user_endpoint(req: UpdateAppInstanceUserEndpointReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKIdentity.UpdateAppInstanceUserEndpoint", method: "ChimeSDKIdentity/UpdateAppInstanceUserEndpoint", system: "aws-api", attributes: [("url.template", .Str("/app-instance-users/{AppInstanceUserArn}/endpoints/{EndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceUserArn", distilled.to_value(req.app_instance_user_arn)), ("EndpointId", distilled.to_value(req.endpoint_id))], ["Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_instance_user_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateAppInstanceUserEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

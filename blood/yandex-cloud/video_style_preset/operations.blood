@@ -37,6 +37,7 @@ pub fn create_style_preset(req: CreateStylePresetRequest) -> CreateStylePresetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateStylePreset", method: "StylePresetService/CreateStylePreset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/stylePresets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateStylePresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn delete_style_preset(req: DeleteStylePresetRequest) -> DeleteStylePresetRe
     distilled.push_label(mut target, "stylePresetId", req.style_preset_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteStylePreset", method: "StylePresetService/DeleteStylePreset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/stylePresets/{stylePresetId}")), ("yandex_cloud.style_preset_id", .Str(req.style_preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stylePresetId", distilled.to_value(req.style_preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteStylePresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_style_preset(req: GetStylePresetRequest) -> GetStylePresetResponse
     distilled.push_label(mut target, "stylePresetId", req.style_preset_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStylePreset", method: "StylePresetService/GetStylePreset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/stylePresets/{stylePresetId}")), ("yandex_cloud.style_preset_id", .Str(req.style_preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stylePresetId", distilled.to_value(req.style_preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStylePresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn list_style_presets(req: ListStylePresetsRequest) -> ListStylePresetsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStylePresets", method: "StylePresetService/ListStylePresets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/stylePresets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.told(req.channel_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStylePresetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -170,6 +174,7 @@ pub fn update_style_preset(req: UpdateStylePresetRequest) -> UpdateStylePresetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateStylePreset", method: "StylePresetService/UpdateStylePreset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/stylePresets/{stylePresetId}")), ("yandex_cloud.style_preset_id", .Str(req.style_preset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stylePresetId", distilled.to_value(req.style_preset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateStylePresetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

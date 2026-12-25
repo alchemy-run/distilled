@@ -35,6 +35,7 @@ pub fn create_group_invitation(req: CreateGroupInvitationRequest) -> APIEntities
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupInvitation", method: "GitLabInvitations/CreateGroupInvitation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/invitations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -70,6 +71,7 @@ pub fn create_project_invitation(req: CreateProjectInvitationRequest) -> APIEnti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectInvitation", method: "GitLabInvitations/CreateProjectInvitation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/invitations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn delete_group_invitation(req: DeleteGroupInvitationRequest) -> ()
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupInvitation", method: "GitLabInvitations/DeleteGroupInvitation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/invitations/{email}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn delete_project_invitation(req: DeleteProjectInvitationRequest) -> ()
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectInvitation", method: "GitLabInvitations/DeleteProjectInvitation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/invitations/{email}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -135,6 +139,7 @@ priv fn get_group_invitations_linked(req: GetGroupInvitationsRequest) -> (Vec<AP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupInvitations", method: "GitLabInvitations/GetGroupInvitations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/invitations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("query", distilled.told(req.query))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_invitations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -208,6 +213,7 @@ priv fn get_project_invitations_linked(req: GetProjectInvitationsRequest) -> (Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectInvitations", method: "GitLabInvitations/GetProjectInvitations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/invitations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("query", distilled.told(req.query))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_invitations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -277,6 +283,7 @@ pub fn put_group_invitation(req: PutGroupInvitationRequest) -> APIEntitiesInvita
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupInvitation", method: "GitLabInvitations/PutGroupInvitation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/invitations/{email}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("email", distilled.to_value(req.email))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -302,6 +309,7 @@ pub fn put_project_invitation(req: PutProjectInvitationRequest) -> APIEntitiesIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectInvitation", method: "GitLabInvitations/PutProjectInvitation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/invitations/{email}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("email", distilled.to_value(req.email))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

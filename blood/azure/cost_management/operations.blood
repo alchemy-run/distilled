@@ -28,6 +28,7 @@ pub fn budgets_create_or_update(req: BudgetsCreateOrUpdateRequest) -> BudgetsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.BudgetsCreateOrUpdate", method: "CostManagement/BudgetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/budgets/{budgetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.budget_name", .Str(req.budget_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("budgetName", distilled.to_value(req.budget_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BudgetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn check_cost_allocation_rule_name_availability(req: CheckCostAllocationRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.CheckCostAllocationRuleNameAvailability", method: "CostManagement/CheckCostAllocationRuleNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/costAllocationRules/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CostAllocationRuleCheckNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn check_scheduled_action_name_availability(req: CheckScheduledActionNameAva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.CheckScheduledActionNameAvailability", method: "CostManagement/CheckScheduledActionNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckScheduledActionNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn check_scheduled_action_name_availability_by_scope(req: CheckScheduledActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.CheckScheduledActionNameAvailabilityByScope", method: "CostManagement/CheckScheduledActionNameAvailabilityByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckScheduledActionNameAvailabilityByScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn cost_allocation_rules_create_or_update(req: CostAllocationRulesCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.CostAllocationRulesCreateOrUpdate", method: "CostManagement/CostAllocationRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/costAllocationRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CostAllocationRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn create_generate_cost_details_report_operation(req: CreateGenerateCostDeta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.CreateGenerateCostDetailsReportOperation", method: "CostManagement/CreateGenerateCostDetailsReportOperation", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/generateCostDetailsReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_generate_cost_details_report_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn create_generate_detailed_cost_report_operation(req: CreateGenerateDetaile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.CreateGenerateDetailedCostReportOperation", method: "CostManagement/CreateGenerateDetailedCostReportOperation", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/generateDetailedCostReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_generate_detailed_cost_report_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +232,7 @@ pub fn delete_budget(req: DeleteBudgetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteBudget", method: "CostManagement/DeleteBudget", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/budgets/{budgetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.budget_name", .Str(req.budget_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("budgetName", distilled.to_value(req.budget_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn delete_cost_allocation_rule(req: DeleteCostAllocationRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteCostAllocationRule", method: "CostManagement/DeleteCostAllocationRule", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/costAllocationRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -261,6 +270,7 @@ pub fn delete_export(req: DeleteExportRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteExport", method: "CostManagement/DeleteExport", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/exports/{exportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.export_name", .Str(req.export_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("exportName", distilled.to_value(req.export_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -281,6 +291,7 @@ pub fn delete_markup_rule(req: DeleteMarkupRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteMarkupRule", method: "CostManagement/DeleteMarkupRule", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -297,6 +308,7 @@ pub fn delete_scheduled_action(req: DeleteScheduledActionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteScheduledAction", method: "CostManagement/DeleteScheduledAction", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/scheduledActions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +327,7 @@ pub fn delete_scheduled_action_by_scope(req: DeleteScheduledActionByScopeRequest
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteScheduledActionByScope", method: "CostManagement/DeleteScheduledActionByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/scheduledActions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -335,6 +348,7 @@ pub fn delete_settings_by_scope(req: DeleteSettingsByScopeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/settings/{type}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))]
     distilled.set_fact(mut facts, "azure.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.DeleteSettingsByScope", method: "CostManagement/DeleteSettingsByScope", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -351,6 +365,7 @@ pub fn delete_view(req: DeleteViewRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteView", method: "CostManagement/DeleteView", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/views/{viewName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("viewName", distilled.to_value(req.view_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -369,6 +384,7 @@ pub fn delete_view_by_scope(req: DeleteViewByScopeRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CostManagement.DeleteViewByScope", method: "CostManagement/DeleteViewByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/views/{viewName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("viewName", distilled.to_value(req.view_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -403,6 +419,7 @@ pub fn dimensions_by_external_cloud_provider_type(req: DimensionsByExternalCloud
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/dimensions")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.external_cloud_provider_id", .Str(req.external_cloud_provider_id.clone()))]
     distilled.set_fact(mut facts, "azure.external_cloud_provider_type", .Str(req.external_cloud_provider_type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.DimensionsByExternalCloudProviderType", method: "CostManagement/DimensionsByExternalCloudProviderType", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("externalCloudProviderType", distilled.to_value(req.external_cloud_provider_type)), ("externalCloudProviderId", distilled.to_value(req.external_cloud_provider_id)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("$$skiptoken", distilled.told(req.skiptoken)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DimensionsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -461,6 +478,7 @@ pub fn dismiss_alert(req: DismissAlertRequest) -> DismissAlertResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.DismissAlert", method: "CostManagement/DismissAlert", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/alerts/{alertId}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DismissAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -502,6 +520,7 @@ pub fn download_price_sheet_by_billing_account(req: DownloadPriceSheetByBillingA
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.DownloadPriceSheetByBillingAccount", method: "CostManagement/DownloadPriceSheetByBillingAccount", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingPeriods/{billingPeriodName}/providers/Microsoft.CostManagement/pricesheets/default/download")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_period_name", .Str(req.billing_period_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingPeriodName", distilled.to_value(req.billing_period_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => download_price_sheet_by_billing_account_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -534,6 +553,7 @@ pub fn download_price_sheet_by_billing_profile(req: DownloadPriceSheetByBillingP
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.DownloadPriceSheetByBillingProfile", method: "CostManagement/DownloadPriceSheetByBillingProfile", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.CostManagement/pricesheets/default/download")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_name", .Str(req.billing_account_name.clone())), ("azure.billing_profile_name", .Str(req.billing_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountName", distilled.to_value(req.billing_account_name)), ("billingProfileName", distilled.to_value(req.billing_profile_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => download_price_sheet_by_billing_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -563,6 +583,7 @@ pub fn download_price_sheet_by_invoice(req: DownloadPriceSheetByInvoiceRequest) 
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.DownloadPriceSheetByInvoice", method: "CostManagement/DownloadPriceSheetByInvoice", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/invoices/{invoiceName}/providers/Microsoft.CostManagement/pricesheets/default/download")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_name", .Str(req.billing_account_name.clone())), ("azure.billing_profile_name", .Str(req.billing_profile_name.clone())), ("azure.invoice_name", .Str(req.invoice_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountName", distilled.to_value(req.billing_account_name)), ("billingProfileName", distilled.to_value(req.billing_profile_name)), ("invoiceName", distilled.to_value(req.invoice_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => download_price_sheet_by_invoice_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -588,6 +609,7 @@ pub fn execute_export(req: ExecuteExportRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ExecuteExport", method: "CostManagement/ExecuteExport", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/exports/{exportName}/run")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.export_name", .Str(req.export_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("exportName", distilled.to_value(req.export_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -617,6 +639,7 @@ pub fn exports_create_or_update(req: ExportsCreateOrUpdateRequest) -> ExportsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ExportsCreateOrUpdate", method: "CostManagement/ExportsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/exports/{exportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.export_name", .Str(req.export_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("exportName", distilled.to_value(req.export_name))], ["sasToken"], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExportsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -652,6 +675,7 @@ pub fn forecast_external_cloud_provider_usage(req: ForecastExternalCloudProvider
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/forecast")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.external_cloud_provider_id", .Str(req.external_cloud_provider_id.clone()))]
     distilled.set_fact(mut facts, "azure.external_cloud_provider_type", .Str(req.external_cloud_provider_type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.ForecastExternalCloudProviderUsage", method: "CostManagement/ForecastExternalCloudProviderUsage", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("externalCloudProviderType", distilled.to_value(req.external_cloud_provider_type)), ("externalCloudProviderId", distilled.to_value(req.external_cloud_provider_id)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ForecastExternalCloudProviderUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -683,6 +707,7 @@ pub fn forecast_usage(req: ForecastUsageRequest) -> ForecastUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ForecastUsage", method: "CostManagement/ForecastUsage", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/forecast")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ForecastUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -720,6 +745,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_billing_account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.GenerateGenerateBenefitUtilizationSummariesReportByBillingAccount", method: "CostManagement/GenerateGenerateBenefitUtilizationSummariesReportByBillingAccount", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_generate_benefit_utilization_summaries_report_by_billing_account_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -758,6 +784,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_billing_profile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.GenerateGenerateBenefitUtilizationSummariesReportByBillingProfile", method: "CostManagement/GenerateGenerateBenefitUtilizationSummariesReportByBillingProfile", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_generate_benefit_utilization_summaries_report_by_billing_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -797,6 +824,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_reservation_id(
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.GenerateGenerateBenefitUtilizationSummariesReportByReservationId", method: "CostManagement/GenerateGenerateBenefitUtilizationSummariesReportByReservationId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Capacity/reservationorders/{reservationOrderId}/reservations/{reservationId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_generate_benefit_utilization_summaries_report_by_reservation_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -835,6 +863,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_reservation_ord
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.GenerateGenerateBenefitUtilizationSummariesReportByReservationOrderId", method: "CostManagement/GenerateGenerateBenefitUtilizationSummariesReportByReservationOrderId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Capacity/reservationorders/{reservationOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_generate_benefit_utilization_summaries_report_by_reservation_order_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -874,6 +903,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_savings_plan_id
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.GenerateGenerateBenefitUtilizationSummariesReportBySavingsPlanId", method: "CostManagement/GenerateGenerateBenefitUtilizationSummariesReportBySavingsPlanId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone())), ("azure.savings_plan_id", .Str(req.savings_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("savingsPlanId", distilled.to_value(req.savings_plan_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_generate_benefit_utilization_summaries_report_by_savings_plan_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -912,6 +942,7 @@ pub fn generate_generate_benefit_utilization_summaries_report_by_savings_plan_or
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.GenerateGenerateBenefitUtilizationSummariesReportBySavingsPlanOrderId", method: "CostManagement/GenerateGenerateBenefitUtilizationSummariesReportBySavingsPlanOrderId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/providers/Microsoft.CostManagement/generateBenefitUtilizationSummariesReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_generate_benefit_utilization_summaries_report_by_savings_plan_order_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -941,6 +972,7 @@ pub fn generate_reservation_details_report_by_billing_account_id(req: GenerateRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.GenerateReservationDetailsReportByBillingAccountId", method: "CostManagement/GenerateReservationDetailsReportByBillingAccountId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/generateReservationDetailsReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_reservation_details_report_by_billing_account_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -972,6 +1004,7 @@ pub fn generate_reservation_details_report_by_billing_profile_id(req: GenerateRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.GenerateReservationDetailsReportByBillingProfileId", method: "CostManagement/GenerateReservationDetailsReportByBillingProfileId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/generateReservationDetailsReport")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_reservation_details_report_by_billing_profile_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -990,6 +1023,7 @@ pub fn get_alert(req: GetAlertRequest) -> GetAlertResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetAlert", method: "CostManagement/GetAlert", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/alerts/{alertId}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1008,6 +1042,7 @@ pub fn get_budget(req: GetBudgetRequest) -> GetBudgetResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetBudget", method: "CostManagement/GetBudget", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/budgets/{budgetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.budget_name", .Str(req.budget_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("budgetName", distilled.to_value(req.budget_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1061,7 @@ pub fn get_cost_allocation_rule(req: GetCostAllocationRuleRequest) -> GetCostAll
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetCostAllocationRule", method: "CostManagement/GetCostAllocationRule", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/costAllocationRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCostAllocationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1047,6 +1083,7 @@ pub fn get_export(req: GetExportRequest) -> GetExportResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetExport", method: "CostManagement/GetExport", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/exports/{exportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.export_name", .Str(req.export_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("exportName", distilled.to_value(req.export_name)), ("$$expand", distilled.told(req.expand))], [], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1066,6 +1103,7 @@ pub fn get_export_execution_history(req: GetExportExecutionHistoryRequest) -> Ex
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetExportExecutionHistory", method: "CostManagement/GetExportExecutionHistory", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/exports/{exportName}/runHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.export_name", .Str(req.export_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("exportName", distilled.to_value(req.export_name))], [], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExportExecutionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1093,6 +1131,7 @@ pub fn get_generate_cost_details_report_operation_results(req: GetGenerateCostDe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetGenerateCostDetailsReportOperationResults", method: "CostManagement/GetGenerateCostDetailsReportOperationResults", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/costDetailsOperationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_generate_cost_details_report_operation_results_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1119,6 +1158,7 @@ pub fn get_generate_detailed_cost_report_operation_result(req: GetGenerateDetail
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetGenerateDetailedCostReportOperationResult", method: "CostManagement/GetGenerateDetailedCostReportOperationResult", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_generate_detailed_cost_report_operation_result_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1138,6 +1178,7 @@ pub fn get_generate_detailed_cost_report_operation_status(req: GetGenerateDetail
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetGenerateDetailedCostReportOperationStatus", method: "CostManagement/GetGenerateDetailedCostReportOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/operationStatus/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGenerateDetailedCostReportOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1158,6 +1199,7 @@ pub fn get_markup_rule(req: GetMarkupRuleRequest) -> GetMarkupRuleResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetMarkupRule", method: "CostManagement/GetMarkupRule", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMarkupRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1174,6 +1216,7 @@ pub fn get_scheduled_action(req: GetScheduledActionRequest) -> GetScheduledActio
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetScheduledAction", method: "CostManagement/GetScheduledAction", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/scheduledActions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScheduledActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1192,6 +1235,7 @@ pub fn get_scheduled_action_by_scope(req: GetScheduledActionByScopeRequest) -> G
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetScheduledActionByScope", method: "CostManagement/GetScheduledActionByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/scheduledActions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScheduledActionByScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1212,6 +1256,7 @@ pub fn get_settings_by_scope(req: GetSettingsByScopeRequest) -> TagInheritanceSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/settings/{type}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))]
     distilled.set_fact(mut facts, "azure.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.GetSettingsByScope", method: "CostManagement/GetSettingsByScope", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TagInheritanceSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1228,6 +1273,7 @@ pub fn get_view(req: GetViewRequest) -> GetViewResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetView", method: "CostManagement/GetView", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/views/{viewName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("viewName", distilled.to_value(req.view_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1246,6 +1292,7 @@ pub fn get_view_by_scope(req: GetViewByScopeRequest) -> GetViewByScopeResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.GetViewByScope", method: "CostManagement/GetViewByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/views/{viewName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("viewName", distilled.to_value(req.view_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetViewByScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1267,6 +1314,7 @@ pub fn list_alert_external(req: ListAlertExternalRequest) -> AlertsResult
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.external_cloud_provider_id", .Str(req.external_cloud_provider_id.clone()))]
     distilled.set_fact(mut facts, "azure.external_cloud_provider_type", .Str(req.external_cloud_provider_type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.ListAlertExternal", method: "CostManagement/ListAlertExternal", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("externalCloudProviderType", distilled.to_value(req.external_cloud_provider_type)), ("externalCloudProviderId", distilled.to_value(req.external_cloud_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1284,6 +1332,7 @@ pub fn list_alerts(req: ListAlertsRequest) -> AlertsResult
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.ListAlerts", method: "CostManagement/ListAlerts", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1311,6 +1360,7 @@ pub fn list_benefit_recommendations(req: ListBenefitRecommendationsRequest) -> B
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListBenefitRecommendations", method: "CostManagement/ListBenefitRecommendations", system: "azure-api", attributes: [("url.template", .Str("/{billingScope}/providers/Microsoft.CostManagement/benefitRecommendations")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_scope", .Str(req.billing_scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingScope", distilled.to_value(req.billing_scope)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BenefitRecommendationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1370,6 +1420,7 @@ pub fn list_benefit_utilization_summary_by_billing_account_id(req: ListBenefitUt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListBenefitUtilizationSummaryByBillingAccountId", method: "CostManagement/ListBenefitUtilizationSummaryByBillingAccountId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("grainParameter", distilled.told(req.grain_parameter)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BenefitUtilizationSummariesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1431,6 +1482,7 @@ pub fn list_benefit_utilization_summary_by_billing_profile_id(req: ListBenefitUt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListBenefitUtilizationSummaryByBillingProfileId", method: "CostManagement/ListBenefitUtilizationSummaryByBillingProfileId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("grainParameter", distilled.told(req.grain_parameter)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BenefitUtilizationSummariesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1491,6 +1543,7 @@ pub fn list_benefit_utilization_summary_by_savings_plan_id(req: ListBenefitUtili
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListBenefitUtilizationSummaryBySavingsPlanId", method: "CostManagement/ListBenefitUtilizationSummaryBySavingsPlanId", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone())), ("azure.savings_plan_id", .Str(req.savings_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("savingsPlanId", distilled.to_value(req.savings_plan_id)), ("$$filter", distilled.told(req.filter)), ("grainParameter", distilled.told(req.grain_parameter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BenefitUtilizationSummariesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1549,6 +1602,7 @@ pub fn list_benefit_utilization_summary_by_savings_plan_order(req: ListBenefitUt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListBenefitUtilizationSummaryBySavingsPlanOrder", method: "CostManagement/ListBenefitUtilizationSummaryBySavingsPlanOrder", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/providers/Microsoft.CostManagement/benefitUtilizationSummaries")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("$$filter", distilled.told(req.filter)), ("grainParameter", distilled.told(req.grain_parameter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BenefitUtilizationSummariesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1604,6 +1658,7 @@ pub fn list_budgets(req: ListBudgetsRequest) -> BudgetsListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListBudgets", method: "CostManagement/ListBudgets", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/budgets")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BudgetsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1656,6 +1711,7 @@ pub fn list_cost_allocation_rules(req: ListCostAllocationRulesRequest) -> CostAl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListCostAllocationRules", method: "CostManagement/ListCostAllocationRules", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.CostManagement/costAllocationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CostAllocationRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1720,6 +1776,7 @@ pub fn list_dimensions(req: ListDimensionsRequest) -> DimensionsListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListDimensions", method: "CostManagement/ListDimensions", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/dimensions")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("$$skiptoken", distilled.told(req.skiptoken)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DimensionsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1774,6 +1831,7 @@ pub fn list_exports(req: ListExportsRequest) -> ExportListResult
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.ListExports", method: "CostManagement/ListExports", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/exports")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$expand", distilled.told(req.expand))], [], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExportListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1794,6 +1852,7 @@ pub fn list_markup_rules(req: ListMarkupRulesRequest) -> MarkupRulePagedResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListMarkupRules", method: "CostManagement/ListMarkupRules", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MarkupRulePagedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1844,6 +1903,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListOperations", method: "CostManagement/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1899,6 +1959,7 @@ pub fn list_scheduled_action_by_scope(req: ListScheduledActionByScopeRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListScheduledActionByScope", method: "CostManagement/ListScheduledActionByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/scheduledActions")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledActionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1952,6 +2013,7 @@ pub fn list_scheduled_actions(req: ListScheduledActionsRequest) -> ScheduledActi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListScheduledActions", method: "CostManagement/ListScheduledActions", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/scheduledActions")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledActionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2003,6 +2065,7 @@ pub fn list_settings(req: ListSettingsRequest) -> SettingsListResult
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CostManagement.ListSettings", method: "CostManagement/ListSettings", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/settings")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SettingsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2021,6 +2084,7 @@ pub fn list_view_by_scope(req: ListViewByScopeRequest) -> ViewListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListViewByScope", method: "CostManagement/ListViewByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/views")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ViewListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2071,6 +2135,7 @@ pub fn list_views(req: ListViewsRequest) -> ViewListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "CostManagement.ListViews", method: "CostManagement/ListViews", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/views")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ViewListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2131,6 +2196,7 @@ pub fn markup_rules_create_or_update(req: MarkupRulesCreateOrUpdateRequest) -> M
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.MarkupRulesCreateOrUpdate", method: "CostManagement/MarkupRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.CostManagement/markupRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MarkupRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2157,6 +2223,7 @@ pub fn query_usage(req: QueryUsageRequest) -> QueryUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.QueryUsage", method: "CostManagement/QueryUsage", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/query")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2187,6 +2254,7 @@ pub fn query_usage_by_external_cloud_provider_type(req: QueryUsageByExternalClou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/Microsoft.CostManagement/{externalCloudProviderType}/{externalCloudProviderId}/query")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.external_cloud_provider_id", .Str(req.external_cloud_provider_id.clone()))]
     distilled.set_fact(mut facts, "azure.external_cloud_provider_type", .Str(req.external_cloud_provider_type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.QueryUsageByExternalCloudProviderType", method: "CostManagement/QueryUsageByExternalCloudProviderType", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("externalCloudProviderType", distilled.to_value(req.external_cloud_provider_type)), ("externalCloudProviderId", distilled.to_value(req.external_cloud_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryUsageByExternalCloudProviderTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2204,6 +2272,7 @@ pub fn run_scheduled_action(req: RunScheduledActionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.RunScheduledAction", method: "CostManagement/RunScheduledAction", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/scheduledActions/{name}/execute")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2223,6 +2292,7 @@ pub fn run_scheduled_action_by_scope(req: RunScheduledActionByScopeRequest) -> (
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CostManagement.RunScheduledActionByScope", method: "CostManagement/RunScheduledActionByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/scheduledActions/{name}/execute")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2247,6 +2317,7 @@ pub fn scheduled_actions_create_or_update(req: ScheduledActionsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ScheduledActionsCreateOrUpdate", method: "CostManagement/ScheduledActionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/scheduledActions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledActionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2273,6 +2344,7 @@ pub fn scheduled_actions_create_or_update_by_scope(req: ScheduledActionsCreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ScheduledActionsCreateOrUpdateByScope", method: "CostManagement/ScheduledActionsCreateOrUpdateByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/scheduledActions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledActionsCreateOrUpdateByScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2296,6 +2368,7 @@ pub fn settings_create_or_update_by_scope(req: SettingsCreateOrUpdateByScopeRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/settings/{type}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone()))]
     distilled.set_fact(mut facts, "azure.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "CostManagement.SettingsCreateOrUpdateByScope", method: "CostManagement/SettingsCreateOrUpdateByScope", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TagInheritanceSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2321,6 +2394,7 @@ pub fn views_create_or_update(req: ViewsCreateOrUpdateRequest) -> ViewsCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ViewsCreateOrUpdate", method: "CostManagement/ViewsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CostManagement/views/{viewName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("viewName", distilled.to_value(req.view_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ViewsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2348,6 +2422,7 @@ pub fn views_create_or_update_by_scope(req: ViewsCreateOrUpdateByScopeRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CostManagement.ViewsCreateOrUpdateByScope", method: "CostManagement/ViewsCreateOrUpdateByScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.CostManagement/views/{viewName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CostManagement")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.view_name", .Str(req.view_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("viewName", distilled.to_value(req.view_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ViewsCreateOrUpdateByScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

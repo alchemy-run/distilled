@@ -17,6 +17,7 @@ pub fn get_hardware_pool(req: GetHardwarePoolRequest) -> GetHardwarePoolResponse
     distilled.push_label(mut target, "hardwarePoolId", req.hardware_pool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetHardwarePool", method: "HardwarePoolService/GetHardwarePool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/hardwarePools/{hardwarePoolId}")), ("yandex_cloud.hardware_pool_id", .Str(req.hardware_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hardwarePoolId", distilled.to_value(req.hardware_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetHardwarePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn list_hardware_pools(req: ListHardwarePoolsRequest) -> ListHardwarePoolsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListHardwarePools", method: "HardwarePoolService/ListHardwarePools", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/hardwarePools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListHardwarePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

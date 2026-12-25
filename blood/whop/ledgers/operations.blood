@@ -55,6 +55,7 @@ pub fn get_financial_report(req: GetFinancialReportRequest) -> GetFinancialRepor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetFinancialReport", method: "Ledgers/GetFinancialReport", system: "whop-api", attributes: [("url.template", .Str("/financial_reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_type", distilled.to_value(req.report_type)), ("currency", distilled.told(req.currency)), ("in_currency", distilled.told(req.in_currency)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("group_by", distilled.told(req.group_by)), ("timezone", distilled.told(req.timezone)), ("line_types", distilled.told(req.line_types)), ("direction", distilled.told(req.direction)), ("include_payment_fee_breakdown", distilled.told(req.include_payment_fee_breakdown)), ("period_only_currencies", distilled.told(req.period_only_currencies))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_financial_report_match(f) }, { res, mode => distilled.json_body<GetFinancialReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn get_financial_report_breakdown(req: GetFinancialReportBreakdownRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetFinancialReportBreakdown", method: "Ledgers/GetFinancialReportBreakdown", system: "whop-api", attributes: [("url.template", .Str("/financial_reports/breakdown"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket", distilled.to_value(req.bucket)), ("direction", distilled.to_value(req.direction)), ("currency", distilled.to_value(req.currency)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("group_by", distilled.told(req.group_by)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_financial_report_breakdown_match(f) }, { res, mode => distilled.json_body<GetFinancialReportBreakdownResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +180,7 @@ pub fn list_financial_activity(req: ListFinancialActivityRequest) -> ListFinanci
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListFinancialActivity", method: "Ledgers/ListFinancialActivity", system: "whop-api", attributes: [("url.template", .Str("/financial_activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id)), ("include_owned_accounts", distilled.told(req.include_owned_accounts)), ("include_resource", distilled.told(req.include_resource)), ("line_types", distilled.told(req.line_types)), ("direction", distilled.told(req.direction)), ("resource_id", distilled.told(req.resource_id)), ("payment_id", distilled.told(req.payment_id)), ("activity_id", distilled.told(req.activity_id)), ("exclude_internal_movements", distilled.told(req.exclude_internal_movements)), ("balance_type", distilled.told(req.balance_type)), ("withdrawal_id", distilled.told(req.withdrawal_id)), ("currency", distilled.told(req.currency)), ("posted_after", distilled.told(req.posted_after)), ("posted_before", distilled.told(req.posted_before)), ("available_after", distilled.told(req.available_after)), ("available_before", distilled.told(req.available_before)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_financial_activity_match(f) }, { res, mode => distilled.json_body<ListFinancialActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

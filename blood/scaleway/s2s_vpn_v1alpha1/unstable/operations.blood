@@ -30,6 +30,7 @@ pub fn change_connection_psk(req: ChangeConnectionPskRequest) -> ChangeConnectio
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ChangeConnectionPsk", method: "S2sVpnV1alpha1/ChangeConnectionPsk", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ChangeConnectionPskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateConnection", method: "S2sVpnV1alpha1/CreateConnection", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], ["pre_shared_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn create_customer_gateway(req: CreateCustomerGatewayRequest) -> CustomerGat
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateCustomerGateway", method: "S2sVpnV1alpha1/CreateCustomerGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CustomerGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -135,6 +138,7 @@ pub fn create_routing_policy(req: CreateRoutingPolicyRequest) -> RoutingPolicy
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateRoutingPolicy", method: "S2sVpnV1alpha1/CreateRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RoutingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -171,6 +175,7 @@ pub fn create_vpn_gateway(req: CreateVpnGatewayRequest) -> VpnGateway
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateVpnGateway", method: "S2sVpnV1alpha1/CreateVpnGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VpnGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -193,6 +198,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteConnection", method: "S2sVpnV1alpha1/DeleteConnection", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -216,6 +222,7 @@ pub fn delete_customer_gateway(req: DeleteCustomerGatewayRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteCustomerGateway", method: "S2sVpnV1alpha1/DeleteCustomerGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -238,6 +245,7 @@ pub fn delete_routing_policy(req: DeleteRoutingPolicyRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteRoutingPolicy", method: "S2sVpnV1alpha1/DeleteRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("routing_policy_id", distilled.to_value(req.routing_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -260,6 +268,7 @@ pub fn delete_vpn_gateway(req: DeleteVpnGatewayRequest) -> VpnGateway
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteVpnGateway", method: "S2sVpnV1alpha1/DeleteVpnGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VpnGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -291,6 +300,7 @@ pub fn detach_routing_policy(req: DetachRoutingPolicyRequest) -> Connection
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DetachRoutingPolicy", method: "S2sVpnV1alpha1/DetachRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -315,6 +325,7 @@ pub fn disable_route_propagation(req: DisableRoutePropagationRequest) -> Connect
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DisableRoutePropagation", method: "S2sVpnV1alpha1/DisableRoutePropagation", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -342,6 +353,7 @@ pub fn enable_route_propagation(req: EnableRoutePropagationRequest) -> Connectio
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableRoutePropagation", method: "S2sVpnV1alpha1/EnableRoutePropagation", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -365,6 +377,7 @@ pub fn get_connection(req: GetConnectionRequest) -> Connection
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetConnection", method: "S2sVpnV1alpha1/GetConnection", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -387,6 +400,7 @@ pub fn get_customer_gateway(req: GetCustomerGatewayRequest) -> CustomerGateway
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetCustomerGateway", method: "S2sVpnV1alpha1/GetCustomerGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CustomerGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -410,6 +424,7 @@ pub fn get_routing_policy(req: GetRoutingPolicyRequest) -> RoutingPolicy
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetRoutingPolicy", method: "S2sVpnV1alpha1/GetRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("routing_policy_id", distilled.to_value(req.routing_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RoutingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -432,6 +447,7 @@ pub fn get_vpn_gateway(req: GetVpnGatewayRequest) -> VpnGateway
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetVpnGateway", method: "S2sVpnV1alpha1/GetVpnGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VpnGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -493,6 +509,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> ListConnectionsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListConnections", method: "S2sVpnV1alpha1/ListConnections", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("statuses", distilled.told(req.statuses)), ("is_ipv6", distilled.told(req.is_ipv6)), ("routing_policy_ids", distilled.told(req.routing_policy_ids)), ("route_propagation_enabled", distilled.told(req.route_propagation_enabled)), ("vpn_gateway_ids", distilled.told(req.vpn_gateway_ids)), ("customer_gateway_ids", distilled.told(req.customer_gateway_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -570,6 +587,7 @@ pub fn list_customer_gateways(req: ListCustomerGatewaysRequest) -> ListCustomerG
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListCustomerGateways", method: "S2sVpnV1alpha1/ListCustomerGateways", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListCustomerGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -650,6 +668,7 @@ pub fn list_routing_policies(req: ListRoutingPoliciesRequest) -> ListRoutingPoli
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListRoutingPolicies", method: "S2sVpnV1alpha1/ListRoutingPolicies", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("ipv6", distilled.told(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRoutingPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -736,6 +755,7 @@ pub fn list_vpn_gateways(req: ListVpnGatewaysRequest) -> ListVpnGatewaysResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListVpnGateways", method: "S2sVpnV1alpha1/ListVpnGateways", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("statuses", distilled.told(req.statuses)), ("gateway_types", distilled.told(req.gateway_types)), ("private_network_ids", distilled.told(req.private_network_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListVpnGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -799,6 +819,7 @@ pub fn list_vpn_gateway_types(req: ListVpnGatewayTypesRequest) -> ListVpnGateway
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListVpnGatewayTypes", method: "S2sVpnV1alpha1/ListVpnGatewayTypes", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListVpnGatewayTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -862,6 +883,7 @@ pub fn renew_connection_psk(req: RenewConnectionPskRequest) -> RenewConnectionPs
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RenewConnectionPsk", method: "S2sVpnV1alpha1/RenewConnectionPsk", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], ["pre_shared_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RenewConnectionPskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -893,6 +915,7 @@ pub fn set_routing_policy(req: SetRoutingPolicyRequest) -> Connection
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetRoutingPolicy", method: "S2sVpnV1alpha1/SetRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -927,6 +950,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> Connection
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateConnection", method: "S2sVpnV1alpha1/UpdateConnection", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -960,6 +984,7 @@ pub fn update_customer_gateway(req: UpdateCustomerGatewayRequest) -> CustomerGat
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateCustomerGateway", method: "S2sVpnV1alpha1/UpdateCustomerGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CustomerGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -992,6 +1017,7 @@ pub fn update_routing_policy(req: UpdateRoutingPolicyRequest) -> RoutingPolicy
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateRoutingPolicy", method: "S2sVpnV1alpha1/UpdateRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("routing_policy_id", distilled.to_value(req.routing_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RoutingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1022,6 +1048,7 @@ pub fn update_vpn_gateway(req: UpdateVpnGatewayRequest) -> VpnGateway
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateVpnGateway", method: "S2sVpnV1alpha1/UpdateVpnGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<VpnGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

@@ -27,6 +27,7 @@ pub fn add_activities(req: AddActivitiesRequest) -> AddActivitiesResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddActivities", method: "Connections/AddActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/microsoft.graph.externalConnectors.addActivities")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AddActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -88,6 +89,7 @@ pub fn create_activities(req: CreateActivitiesRequest) -> CreateActivitiesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateActivities", method: "Connections/CreateActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -116,6 +118,7 @@ pub fn create_external_connection(req: CreateExternalConnectionRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateExternalConnection", method: "Connections/CreateExternalConnection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateExternalConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -141,6 +144,7 @@ pub fn create_groups(req: CreateGroupsRequest) -> CreateGroupsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateGroups", method: "Connections/CreateGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -168,6 +172,7 @@ pub fn create_items(req: CreateItemsRequest) -> CreateItemsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateItems", method: "Connections/CreateItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMembers", method: "Connections/CreateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}/members")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -219,6 +225,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOperations", method: "Connections/CreateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/operations")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -242,6 +249,7 @@ pub fn delete_activities(req: DeleteActivitiesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteActivities", method: "Connections/DeleteActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities/{externalActivityId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone())), ("microsoft_graph.external_activity_id", .Str(req.external_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("externalActivityId", distilled.to_value(req.external_activity_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -261,6 +269,7 @@ pub fn delete_external_connection(req: DeleteExternalConnectionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteExternalConnection", method: "Connections/DeleteExternalConnection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -282,6 +291,7 @@ pub fn delete_groups(req: DeleteGroupsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteGroups", method: "Connections/DeleteGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -303,6 +313,7 @@ pub fn delete_items(req: DeleteItemsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteItems", method: "Connections/DeleteItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -326,6 +337,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMembers", method: "Connections/DeleteMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}/members/{identityId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone())), ("microsoft_graph.identity_id", .Str(req.identity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("identityId", distilled.to_value(req.identity_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -347,6 +359,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOperations", method: "Connections/DeleteOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/operations/{connectionOperationId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.connection_operation_id", .Str(req.connection_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("connectionOperationId", distilled.to_value(req.connection_operation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -376,6 +389,7 @@ pub fn get_activities(req: GetActivitiesRequest) -> GetActivitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetActivities", method: "Connections/GetActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities/{externalActivityId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone())), ("microsoft_graph.external_activity_id", .Str(req.external_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("externalActivityId", distilled.to_value(req.external_activity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -400,6 +414,7 @@ pub fn get_activities_count(req: GetActivitiesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetActivitiesCount", method: "Connections/GetActivitiesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities/$$count")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -420,6 +435,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Connections/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -445,6 +461,7 @@ pub fn get_external_connection(req: GetExternalConnectionRequest) -> GetExternal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetExternalConnection", method: "Connections/GetExternalConnection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetExternalConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -472,6 +489,7 @@ pub fn get_groups(req: GetGroupsRequest) -> GetGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroups", method: "Connections/GetGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -494,6 +512,7 @@ pub fn get_groups_count(req: GetGroupsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroupsCount", method: "Connections/GetGroupsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/$$count")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -521,6 +540,7 @@ pub fn get_items(req: GetItemsRequest) -> GetItemsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItems", method: "Connections/GetItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -543,6 +563,7 @@ pub fn get_items_count(req: GetItemsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsCount", method: "Connections/GetItemsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/$$count")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -573,6 +594,7 @@ pub fn get_members(req: GetMembersRequest) -> GetMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembers", method: "Connections/GetMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}/members/{identityId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone())), ("microsoft_graph.identity_id", .Str(req.identity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("identityId", distilled.to_value(req.identity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -597,6 +619,7 @@ pub fn get_members_count(req: GetMembersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembersCount", method: "Connections/GetMembersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}/members/$$count")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -624,6 +647,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GetOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperations", method: "Connections/GetOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/operations/{connectionOperationId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.connection_operation_id", .Str(req.connection_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("connectionOperationId", distilled.to_value(req.connection_operation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -646,6 +670,7 @@ pub fn get_operations_count(req: GetOperationsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperationsCount", method: "Connections/GetOperationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/operations/$$count")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -677,6 +702,7 @@ pub fn get_performed_by(req: GetPerformedByRequest) -> GetPerformedByResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPerformedBy", method: "Connections/GetPerformedBy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities/{externalActivityId}/performedBy")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone())), ("microsoft_graph.external_activity_id", .Str(req.external_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("externalActivityId", distilled.to_value(req.external_activity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPerformedByResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -703,6 +729,7 @@ pub fn get_schema(req: GetSchemaRequest) -> GetSchemaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSchema", method: "Connections/GetSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/schema")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -752,6 +779,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> ListActivitiesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListActivities", method: "Connections/ListActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -831,6 +859,7 @@ pub fn list_external_connection(req: ListExternalConnectionRequest) -> ListExter
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListExternalConnection", method: "Connections/ListExternalConnection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListExternalConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -912,6 +941,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListGroups", method: "Connections/ListGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -993,6 +1023,7 @@ pub fn list_items(req: ListItemsRequest) -> ListItemsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListItems", method: "Connections/ListItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1077,6 +1108,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMembers", method: "Connections/ListMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}/members")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1158,6 +1190,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOperations", method: "Connections/ListOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/operations")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1220,6 +1253,7 @@ pub fn set_items(req: SetItemsRequest) -> SetItemsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetItems", method: "Connections/SetItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<SetItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1248,6 +1282,7 @@ pub fn update_activities(req: UpdateActivitiesRequest) -> UpdateActivitiesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateActivities", method: "Connections/UpdateActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/items/{externalItemId}/activities/{externalActivityId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_item_id", .Str(req.external_item_id.clone())), ("microsoft_graph.external_activity_id", .Str(req.external_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalItemId", distilled.to_value(req.external_item_id)), ("externalActivityId", distilled.to_value(req.external_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1277,6 +1312,7 @@ pub fn update_external_connection(req: UpdateExternalConnectionRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateExternalConnection", method: "Connections/UpdateExternalConnection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateExternalConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1303,6 +1339,7 @@ pub fn update_groups(req: UpdateGroupsRequest) -> UpdateGroupsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateGroups", method: "Connections/UpdateGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1330,6 +1367,7 @@ pub fn update_members(req: UpdateMembersRequest) -> UpdateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMembers", method: "Connections/UpdateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/groups/{externalGroupId}/members/{identityId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.external_group_id", .Str(req.external_group_id.clone())), ("microsoft_graph.identity_id", .Str(req.identity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("externalGroupId", distilled.to_value(req.external_group_id)), ("identityId", distilled.to_value(req.identity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1356,6 +1394,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOperations", method: "Connections/UpdateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/operations/{connectionOperationId}")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone())), ("microsoft_graph.connection_operation_id", .Str(req.connection_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id)), ("connectionOperationId", distilled.to_value(req.connection_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1381,6 +1420,7 @@ pub fn update_schema(req: UpdateSchemaRequest) -> UpdateSchemaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSchema", method: "Connections/UpdateSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/connections/{externalConnectionId}/schema")), ("microsoft_graph.external_connection_id", .Str(req.external_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalConnectionId", distilled.to_value(req.external_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

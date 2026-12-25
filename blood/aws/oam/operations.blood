@@ -52,6 +52,7 @@ pub fn create_link(req: CreateLinkInput) -> CreateLinkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.CreateLink", method: "OAM/CreateLink", system: "aws-api", attributes: [("url.template", .Str("/CreateLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_link_match(f) }, { res, mode => distilled.json_body<CreateLinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn create_sink(req: CreateSinkInput) -> CreateSinkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.CreateSink", method: "OAM/CreateSink", system: "aws-api", attributes: [("url.template", .Str("/CreateSink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sink_match(f) }, { res, mode => distilled.json_body<CreateSinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn delete_link(req: DeleteLinkInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.DeleteLink", method: "OAM/DeleteLink", system: "aws-api", attributes: [("url.template", .Str("/DeleteLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn delete_sink(req: DeleteSinkInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.DeleteSink", method: "OAM/DeleteSink", system: "aws-api", attributes: [("url.template", .Str("/DeleteSink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sink_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +231,7 @@ pub fn get_link(req: GetLinkInput) -> GetLinkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.GetLink", method: "OAM/GetLink", system: "aws-api", attributes: [("url.template", .Str("/GetLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_match(f) }, { res, mode => distilled.json_body<GetLinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn get_sink(req: GetSinkInput) -> GetSinkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.GetSink", method: "OAM/GetSink", system: "aws-api", attributes: [("url.template", .Str("/GetSink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sink_match(f) }, { res, mode => distilled.json_body<GetSinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +315,7 @@ pub fn get_sink_policy(req: GetSinkPolicyInput) -> GetSinkPolicyOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.GetSinkPolicy", method: "OAM/GetSinkPolicy", system: "aws-api", attributes: [("url.template", .Str("/GetSinkPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sink_policy_match(f) }, { res, mode => distilled.json_body<GetSinkPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +361,7 @@ pub fn list_attached_links(req: ListAttachedLinksInput) -> ListAttachedLinksOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.ListAttachedLinks", method: "OAM/ListAttachedLinks", system: "aws-api", attributes: [("url.template", .Str("/ListAttachedLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_links_match(f) }, { res, mode => distilled.json_body<ListAttachedLinksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +440,7 @@ pub fn list_links(req: ListLinksInput) -> ListLinksOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.ListLinks", method: "OAM/ListLinks", system: "aws-api", attributes: [("url.template", .Str("/ListLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_links_match(f) }, { res, mode => distilled.json_body<ListLinksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +515,7 @@ pub fn list_sinks(req: ListSinksInput) -> ListSinksOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.ListSinks", method: "OAM/ListSinks", system: "aws-api", attributes: [("url.template", .Str("/ListSinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sinks_match(f) }, { res, mode => distilled.json_body<ListSinksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +581,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OAM.ListTagsForResource", method: "OAM/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +632,7 @@ pub fn put_sink_policy(req: PutSinkPolicyInput) -> PutSinkPolicyOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.PutSinkPolicy", method: "OAM/PutSinkPolicy", system: "aws-api", attributes: [("url.template", .Str("/PutSinkPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_sink_policy_match(f) }, { res, mode => distilled.json_body<PutSinkPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +683,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.TagResource", method: "OAM/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +719,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OAM.UntagResource", method: "OAM/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +765,7 @@ pub fn update_link(req: UpdateLinkInput) -> UpdateLinkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OAM.UpdateLink", method: "OAM/UpdateLink", system: "aws-api", attributes: [("url.template", .Str("/UpdateLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_link_match(f) }, { res, mode => distilled.json_body<UpdateLinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

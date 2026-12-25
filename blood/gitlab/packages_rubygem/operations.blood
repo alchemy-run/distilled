@@ -25,6 +25,7 @@ pub fn create_project_packages_rubygems_gem(req: CreateProjectPackagesRubygemsGe
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesRubygemsGem", method: "GitLabPackagesRubygem/CreateProjectPackagesRubygemsGem", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rubygems/api/v1/gems")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn create_project_packages_rubygems_gems_authorize(req: CreateProjectPackage
     target.push("/packages/rubygems/api/v1/gems/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesRubygemsGemsAuthorize", method: "GitLabPackagesRubygem/CreateProjectPackagesRubygemsGemsAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rubygems/api/v1/gems/authorize")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_api_v4_projects_id_packages_rubygems_quick_marshal48_file_name(req: G
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesRubygemsQuickMarshal48FileName", method: "GitLabPackagesRubygem/GetApiV4ProjectsIdPackagesRubygemsQuickMarshal48FileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rubygems/quick/Marshal.4.8/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn get_project_packages_rubygem(req: GetProjectPackagesRubygemRequest, f: ([
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/rubygems/{file_name}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.file_name", .Str(req.file_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesRubygem", method: "GitLabPackagesRubygem/GetProjectPackagesRubygem", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn get_project_packages_rubygems_dependencies(req: GetProjectPackagesRubygem
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesRubygemsDependencies", method: "GitLabPackagesRubygem/GetProjectPackagesRubygemsDependencies", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rubygems/api/v1/dependencies")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("gems", distilled.told(req.gems))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn get_project_packages_rubygems_gem(req: GetProjectPackagesRubygemsGemReque
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesRubygemsGem", method: "GitLabPackagesRubygem/GetProjectPackagesRubygemsGem", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rubygems/gems/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_name", distilled.to_value(req.file_name))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

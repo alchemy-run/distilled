@@ -30,6 +30,7 @@ pub fn add_sql_server_availability_group_databases(req: AddSqlServerAvailability
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.AddSqlServerAvailabilityGroupDatabases", method: "Azurearcdata/AddSqlServerAvailabilityGroupDatabases", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/addDatabases")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddSqlServerAvailabilityGroupDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_active_directory_connector(req: CreateActiveDirectoryConnectorRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateActiveDirectoryConnector", method: "Azurearcdata/CreateActiveDirectoryConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}/activeDirectoryConnectors/{activeDirectoryConnectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone())), ("azure.active_directory_connector_name", .Str(req.active_directory_connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name)), ("activeDirectoryConnectorName", distilled.to_value(req.active_directory_connector_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateActiveDirectoryConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn create_failover_group(req: CreateFailoverGroupRequest) -> CreateFailoverG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateFailoverGroup", method: "Azurearcdata/CreateFailoverGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}/failoverGroups/{failoverGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone())), ("azure.failover_group_name", .Str(req.failover_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name)), ("failoverGroupName", distilled.to_value(req.failover_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateFailoverGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn create_postgres_instance(req: CreatePostgresInstanceRequest) -> CreatePos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreatePostgresInstance", method: "Azurearcdata/CreatePostgresInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/postgresInstances/{postgresInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.postgres_instance_name", .Str(req.postgres_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("postgresInstanceName", distilled.to_value(req.postgres_instance_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreatePostgresInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn create_sql_managed_instance(req: CreateSqlManagedInstanceRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlManagedInstance", method: "Azurearcdata/CreateSqlManagedInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name))], ["adminLoginSecret", "keytab", "keytabSecret", "password", "protectorSecret", "serviceCertificateSecret"], ["adminLoginSecret", "keytab", "keytabSecret", "password", "protectorSecret", "serviceCertificateSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSqlManagedInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn create_sql_server_availability_group(req: CreateSqlServerAvailabilityGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerAvailabilityGroup", method: "Azurearcdata/CreateSqlServerAvailabilityGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSqlServerAvailabilityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -220,6 +226,7 @@ pub fn create_sql_server_availability_group_availability_group(req: CreateSqlSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerAvailabilityGroupAvailabilityGroup", method: "Azurearcdata/CreateSqlServerAvailabilityGroupAvailabilityGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/createAvailabilityGroup")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sql_server_availability_group_availability_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -256,6 +263,7 @@ pub fn create_sql_server_availability_group_distributed_availability_group(req: 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerAvailabilityGroupDistributedAvailabilityGroup", method: "Azurearcdata/CreateSqlServerAvailabilityGroupDistributedAvailabilityGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/createDistributedAvailabilityGroup")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sql_server_availability_group_distributed_availability_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -294,6 +302,7 @@ pub fn create_sql_server_availability_group_managed_instance_link(req: CreateSql
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerAvailabilityGroupManagedInstanceLink", method: "Azurearcdata/CreateSqlServerAvailabilityGroupManagedInstanceLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/createManagedInstanceLink")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location"), ("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_sql_server_availability_group_managed_instance_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -324,6 +333,7 @@ pub fn create_sql_server_database(req: CreateSqlServerDatabaseRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerDatabase", method: "Azurearcdata/CreateSqlServerDatabase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSqlServerDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -352,6 +362,7 @@ pub fn create_sql_server_esu_license(req: CreateSqlServerEsuLicenseRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerEsuLicense", method: "Azurearcdata/CreateSqlServerEsuLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerEsuLicenses/{sqlServerEsuLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_esu_license_name", .Str(req.sql_server_esu_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerEsuLicenseName", distilled.to_value(req.sql_server_esu_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSqlServerEsuLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -380,6 +391,7 @@ pub fn create_sql_server_instance(req: CreateSqlServerInstanceRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerInstance", method: "Azurearcdata/CreateSqlServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSqlServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -408,6 +420,7 @@ pub fn create_sql_server_license(req: CreateSqlServerLicenseRequest) -> CreateSq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.CreateSqlServerLicense", method: "Azurearcdata/CreateSqlServerLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerLicenses/{sqlServerLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_license_name", .Str(req.sql_server_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerLicenseName", distilled.to_value(req.sql_server_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSqlServerLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -430,6 +443,7 @@ pub fn delete_active_directory_connector(req: DeleteActiveDirectoryConnectorRequ
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteActiveDirectoryConnector", method: "Azurearcdata/DeleteActiveDirectoryConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}/activeDirectoryConnectors/{activeDirectoryConnectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone())), ("azure.active_directory_connector_name", .Str(req.active_directory_connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name)), ("activeDirectoryConnectorName", distilled.to_value(req.active_directory_connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -450,6 +464,7 @@ pub fn delete_data_controller_data_controller(req: DeleteDataControllerDataContr
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteDataControllerDataController", method: "Azurearcdata/DeleteDataControllerDataController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -472,6 +487,7 @@ pub fn delete_failover_group(req: DeleteFailoverGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteFailoverGroup", method: "Azurearcdata/DeleteFailoverGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}/failoverGroups/{failoverGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone())), ("azure.failover_group_name", .Str(req.failover_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name)), ("failoverGroupName", distilled.to_value(req.failover_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +508,7 @@ pub fn delete_postgres_instance(req: DeletePostgresInstanceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeletePostgresInstance", method: "Azurearcdata/DeletePostgresInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/postgresInstances/{postgresInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.postgres_instance_name", .Str(req.postgres_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("postgresInstanceName", distilled.to_value(req.postgres_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +529,7 @@ pub fn delete_sql_managed_instance(req: DeleteSqlManagedInstanceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlManagedInstance", method: "Azurearcdata/DeleteSqlManagedInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -540,6 +558,7 @@ pub fn delete_sql_server_availability_group(req: DeleteSqlServerAvailabilityGrou
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlServerAvailabilityGroup", method: "Azurearcdata/DeleteSqlServerAvailabilityGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sql_server_availability_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -571,6 +590,7 @@ pub fn delete_sql_server_availability_group_mi_link(req: DeleteSqlServerAvailabi
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlServerAvailabilityGroupMiLink", method: "Azurearcdata/DeleteSqlServerAvailabilityGroupMiLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/deleteMiLink")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location"), ("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sql_server_availability_group_mi_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -599,6 +619,7 @@ pub fn delete_sql_server_database(req: DeleteSqlServerDatabaseRequest) -> Delete
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlServerDatabase", method: "Azurearcdata/DeleteSqlServerDatabase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sql_server_database_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -619,6 +640,7 @@ pub fn delete_sql_server_esu_license(req: DeleteSqlServerEsuLicenseRequest) -> (
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlServerEsuLicense", method: "Azurearcdata/DeleteSqlServerEsuLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerEsuLicenses/{sqlServerEsuLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_esu_license_name", .Str(req.sql_server_esu_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerEsuLicenseName", distilled.to_value(req.sql_server_esu_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -639,6 +661,7 @@ pub fn delete_sql_server_instance(req: DeleteSqlServerInstanceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlServerInstance", method: "Azurearcdata/DeleteSqlServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -659,6 +682,7 @@ pub fn delete_sql_server_license(req: DeleteSqlServerLicenseRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurearcdata.DeleteSqlServerLicense", method: "Azurearcdata/DeleteSqlServerLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerLicenses/{sqlServerLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_license_name", .Str(req.sql_server_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerLicenseName", distilled.to_value(req.sql_server_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -681,6 +705,7 @@ pub fn get_active_directory_connector(req: GetActiveDirectoryConnectorRequest) -
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetActiveDirectoryConnector", method: "Azurearcdata/GetActiveDirectoryConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}/activeDirectoryConnectors/{activeDirectoryConnectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone())), ("azure.active_directory_connector_name", .Str(req.active_directory_connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name)), ("activeDirectoryConnectorName", distilled.to_value(req.active_directory_connector_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetActiveDirectoryConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -701,6 +726,7 @@ pub fn get_data_controller_data_controller(req: GetDataControllerDataControllerR
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetDataControllerDataController", method: "Azurearcdata/GetDataControllerDataController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name))], [], ["clientSecret", "password", "primaryKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataControllerDataControllerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -723,6 +749,7 @@ pub fn get_failover_group(req: GetFailoverGroupRequest) -> GetFailoverGroupRespo
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetFailoverGroup", method: "Azurearcdata/GetFailoverGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}/failoverGroups/{failoverGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone())), ("azure.failover_group_name", .Str(req.failover_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name)), ("failoverGroupName", distilled.to_value(req.failover_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFailoverGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -743,6 +770,7 @@ pub fn get_postgres_instance(req: GetPostgresInstanceRequest) -> GetPostgresInst
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetPostgresInstance", method: "Azurearcdata/GetPostgresInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/postgresInstances/{postgresInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.postgres_instance_name", .Str(req.postgres_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("postgresInstanceName", distilled.to_value(req.postgres_instance_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPostgresInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -763,6 +791,7 @@ pub fn get_sql_managed_instance(req: GetSqlManagedInstanceRequest) -> GetSqlMana
     distilled.push_query(mut target, "api-version", "2023-09-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlManagedInstance", method: "Azurearcdata/GetSqlManagedInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name))], [], ["adminLoginSecret", "keytab", "keytabSecret", "password", "protectorSecret", "serviceCertificateSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlManagedInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -785,6 +814,7 @@ pub fn get_sql_server_availability_group(req: GetSqlServerAvailabilityGroupReque
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerAvailabilityGroup", method: "Azurearcdata/GetSqlServerAvailabilityGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlServerAvailabilityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -807,6 +837,7 @@ pub fn get_sql_server_database(req: GetSqlServerDatabaseRequest) -> GetSqlServer
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerDatabase", method: "Azurearcdata/GetSqlServerDatabase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlServerDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -827,6 +858,7 @@ pub fn get_sql_server_esu_license(req: GetSqlServerEsuLicenseRequest) -> GetSqlS
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerEsuLicense", method: "Azurearcdata/GetSqlServerEsuLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerEsuLicenses/{sqlServerEsuLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_esu_license_name", .Str(req.sql_server_esu_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerEsuLicenseName", distilled.to_value(req.sql_server_esu_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlServerEsuLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -847,6 +879,7 @@ pub fn get_sql_server_instance(req: GetSqlServerInstanceRequest) -> GetSqlServer
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerInstance", method: "Azurearcdata/GetSqlServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlServerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -876,6 +909,7 @@ pub fn get_sql_server_instance_all_availability_groups(req: GetSqlServerInstance
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerInstanceAllAvailabilityGroups", method: "Azurearcdata/GetSqlServerInstanceAllAvailabilityGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/getAllAvailabilityGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArcSqlServerAvailabilityGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -947,6 +981,7 @@ pub fn get_sql_server_instance_best_practices_assessment(req: GetSqlServerInstan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerInstanceBestPracticesAssessment", method: "Azurearcdata/GetSqlServerInstanceBestPracticesAssessment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/getBestPracticesAssessment")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Location", "location"), ("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_sql_server_instance_best_practices_assessment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -975,6 +1010,7 @@ pub fn get_sql_server_instance_jobs_status(req: GetSqlServerInstanceJobsStatusRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerInstanceJobsStatus", method: "Azurearcdata/GetSqlServerInstanceJobsStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/getJobsStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlServerInstanceJobsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1014,6 +1050,7 @@ pub fn get_sql_server_instance_telemetry(req: GetSqlServerInstanceTelemetryReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerInstanceTelemetry", method: "Azurearcdata/GetSqlServerInstanceTelemetry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/getTelemetry")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_sql_server_instance_telemetry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1034,6 +1071,7 @@ pub fn get_sql_server_license(req: GetSqlServerLicenseRequest) -> GetSqlServerLi
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurearcdata.GetSqlServerLicense", method: "Azurearcdata/GetSqlServerLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerLicenses/{sqlServerLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_license_name", .Str(req.sql_server_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerLicenseName", distilled.to_value(req.sql_server_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlServerLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1056,6 +1094,7 @@ pub fn list_active_directory_connectors(req: ListActiveDirectoryConnectorsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListActiveDirectoryConnectors", method: "Azurearcdata/ListActiveDirectoryConnectors", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}/activeDirectoryConnectors")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListActiveDirectoryConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1110,6 +1149,7 @@ pub fn list_data_controller_in_group(req: ListDataControllerInGroupRequest) -> L
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01-preview")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListDataControllerInGroup", method: "Azurearcdata/ListDataControllerInGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["clientSecret", "password", "primaryKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListDataControllerInGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1162,6 +1202,7 @@ pub fn list_data_controller_in_subscription(req: ListDataControllerInSubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01-preview")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListDataControllerInSubscription", method: "Azurearcdata/ListDataControllerInSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureArcData/dataControllers")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["clientSecret", "password", "primaryKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListDataControllerInSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1218,6 +1259,7 @@ pub fn list_failover_groups(req: ListFailoverGroupsRequest) -> ListFailoverGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01-preview")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListFailoverGroups", method: "Azurearcdata/ListFailoverGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}/failoverGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListFailoverGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1268,6 +1310,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListOperations", method: "Azurearcdata/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureArcData/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1323,6 +1366,7 @@ pub fn list_postgres_instance_by_resource_group(req: ListPostgresInstanceByResou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListPostgresInstanceByResourceGroup", method: "Azurearcdata/ListPostgresInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/postgresInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPostgresInstanceByResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1375,6 +1419,7 @@ pub fn list_postgres_instances(req: ListPostgresInstancesRequest) -> ListPostgre
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListPostgresInstances", method: "Azurearcdata/ListPostgresInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureArcData/postgresInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPostgresInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1430,6 +1475,7 @@ pub fn list_sql_managed_instance_by_resource_group(req: ListSqlManagedInstanceBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01-preview")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlManagedInstanceByResourceGroup", method: "Azurearcdata/ListSqlManagedInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["adminLoginSecret", "keytab", "keytabSecret", "password", "protectorSecret", "serviceCertificateSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSqlManagedInstanceByResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1482,6 +1528,7 @@ pub fn list_sql_managed_instances(req: ListSqlManagedInstancesRequest) -> ListSq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01-preview")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlManagedInstances", method: "Azurearcdata/ListSqlManagedInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureArcData/sqlManagedInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["adminLoginSecret", "keytab", "keytabSecret", "password", "protectorSecret", "serviceCertificateSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSqlManagedInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1538,6 +1585,7 @@ pub fn list_sql_server_availability_groups(req: ListSqlServerAvailabilityGroupsR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerAvailabilityGroups", method: "Azurearcdata/ListSqlServerAvailabilityGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArcSqlServerAvailabilityGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1594,6 +1642,7 @@ pub fn list_sql_server_databases(req: ListSqlServerDatabasesRequest) -> ArcSqlSe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerDatabases", method: "Azurearcdata/ListSqlServerDatabases", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/databases")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArcSqlServerDatabaseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1649,6 +1698,7 @@ pub fn list_sql_server_esu_license_by_resource_group(req: ListSqlServerEsuLicens
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerEsuLicenseByResourceGroup", method: "Azurearcdata/ListSqlServerEsuLicenseByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerEsuLicenses")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlServerEsuLicenseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1701,6 +1751,7 @@ pub fn list_sql_server_esu_licenses(req: ListSqlServerEsuLicensesRequest) -> Sql
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerEsuLicenses", method: "Azurearcdata/ListSqlServerEsuLicenses", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureArcData/sqlServerEsuLicenses")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlServerEsuLicenseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1756,6 +1807,7 @@ pub fn list_sql_server_instance_by_resource_group(req: ListSqlServerInstanceByRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerInstanceByResourceGroup", method: "Azurearcdata/ListSqlServerInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSqlServerInstanceByResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1808,6 +1860,7 @@ pub fn list_sql_server_instances(req: ListSqlServerInstancesRequest) -> ListSqlS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerInstances", method: "Azurearcdata/ListSqlServerInstances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureArcData/sqlServerInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSqlServerInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1863,6 +1916,7 @@ pub fn list_sql_server_license_by_resource_group(req: ListSqlServerLicenseByReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerLicenseByResourceGroup", method: "Azurearcdata/ListSqlServerLicenseByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerLicenses")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSqlServerLicenseByResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1915,6 +1969,7 @@ pub fn list_sql_server_licenses(req: ListSqlServerLicensesRequest) -> ListSqlSer
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Azurearcdata.ListSqlServerLicenses", method: "Azurearcdata/ListSqlServerLicenses", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureArcData/sqlServerLicenses")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSqlServerLicensesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1976,6 +2031,7 @@ pub fn patch_data_controller_data_controller(req: PatchDataControllerDataControl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.PatchDataControllerDataController", method: "Azurearcdata/PatchDataControllerDataController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name))], ["clientSecret", "password", "primaryKey"], ["clientSecret", "password", "primaryKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PatchDataControllerDataControllerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1997,6 +2053,7 @@ pub fn post_sql_server_instance_upgrade(req: PostSqlServerInstanceUpgradeRequest
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.PostSqlServerInstanceUpgrade", method: "Azurearcdata/PostSqlServerInstanceUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/postUpgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PostSqlServerInstanceUpgradeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2026,6 +2083,7 @@ pub fn put_data_controller_data_controller(req: PutDataControllerDataControllerR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.PutDataControllerDataController", method: "Azurearcdata/PutDataControllerDataController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/dataControllers/{dataControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.data_controller_name", .Str(req.data_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dataControllerName", distilled.to_value(req.data_controller_name))], ["clientSecret", "password", "primaryKey"], ["clientSecret", "password", "primaryKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutDataControllerDataControllerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2055,6 +2113,7 @@ pub fn remove_sql_server_availability_group_databases(req: RemoveSqlServerAvaila
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.RemoveSqlServerAvailabilityGroupDatabases", method: "Azurearcdata/RemoveSqlServerAvailabilityGroupDatabases", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/removeDatabases")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RemoveSqlServerAvailabilityGroupDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2076,6 +2135,7 @@ pub fn run_sql_server_instance_best_practices_assessment(req: RunSqlServerInstan
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.RunSqlServerInstanceBestPracticesAssessment", method: "Azurearcdata/RunSqlServerInstanceBestPracticesAssessment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/runBestPracticesAssessment")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RunSqlServerInstanceBestPracticesAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2118,6 +2178,7 @@ pub fn run_sql_server_instance_managed_instance_link_assessment(req: RunSqlServe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.RunSqlServerInstanceManagedInstanceLinkAssessment", method: "Azurearcdata/RunSqlServerInstanceManagedInstanceLinkAssessment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/runManagedInstanceLinkAssessment")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location"), ("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => run_sql_server_instance_managed_instance_link_assessment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2139,6 +2200,7 @@ pub fn run_sql_server_instance_migration_assessment(req: RunSqlServerInstanceMig
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.RunSqlServerInstanceMigrationAssessment", method: "Azurearcdata/RunSqlServerInstanceMigrationAssessment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/runMigrationAssessment")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RunSqlServerInstanceMigrationAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2162,6 +2224,7 @@ pub fn sql_server_availability_groups_detail_view(req: SqlServerAvailabilityGrou
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.SqlServerAvailabilityGroupsDetailView", method: "Azurearcdata/SqlServerAvailabilityGroupsDetailView", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/getDetailView")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlServerAvailabilityGroupsDetailViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2185,6 +2248,7 @@ pub fn sql_server_availability_groups_failover(req: SqlServerAvailabilityGroupsF
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.SqlServerAvailabilityGroupsFailover", method: "Azurearcdata/SqlServerAvailabilityGroupsFailover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/failover")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlServerAvailabilityGroupsFailoverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2224,6 +2288,7 @@ pub fn sql_server_availability_groups_failover_mi_link(req: SqlServerAvailabilit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.SqlServerAvailabilityGroupsFailoverMiLink", method: "Azurearcdata/SqlServerAvailabilityGroupsFailoverMiLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/failoverMiLink")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location"), ("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sql_server_availability_groups_failover_mi_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2247,6 +2312,7 @@ pub fn sql_server_availability_groups_force_failover_allow_data_loss(req: SqlSer
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.SqlServerAvailabilityGroupsForceFailoverAllowDataLoss", method: "Azurearcdata/SqlServerAvailabilityGroupsForceFailoverAllowDataLoss", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}/forceFailoverAllowDataLoss")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlServerAvailabilityGroupsForceFailoverAllowDataLossResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2268,6 +2334,7 @@ pub fn sql_server_instances_pre_upgrade(req: SqlServerInstancesPreUpgradeRequest
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurearcdata.SqlServerInstancesPreUpgrade", method: "Azurearcdata/SqlServerInstancesPreUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/preUpgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlServerInstancesPreUpgradeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2295,6 +2362,7 @@ pub fn update_postgres_instance(req: UpdatePostgresInstanceRequest) -> UpdatePos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdatePostgresInstance", method: "Azurearcdata/UpdatePostgresInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/postgresInstances/{postgresInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.postgres_instance_name", .Str(req.postgres_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("postgresInstanceName", distilled.to_value(req.postgres_instance_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePostgresInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2321,6 +2389,7 @@ pub fn update_sql_managed_instance(req: UpdateSqlManagedInstanceRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdateSqlManagedInstance", method: "Azurearcdata/UpdateSqlManagedInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlManagedInstances/{sqlManagedInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_managed_instance_name", .Str(req.sql_managed_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlManagedInstanceName", distilled.to_value(req.sql_managed_instance_name))], [], ["adminLoginSecret", "keytab", "keytabSecret", "password", "protectorSecret", "serviceCertificateSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSqlManagedInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2357,6 +2426,7 @@ pub fn update_sql_server_availability_group(req: UpdateSqlServerAvailabilityGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdateSqlServerAvailabilityGroup", method: "Azurearcdata/UpdateSqlServerAvailabilityGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/availabilityGroups/{availabilityGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.availability_group_name", .Str(req.availability_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("availabilityGroupName", distilled.to_value(req.availability_group_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sql_server_availability_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2393,6 +2463,7 @@ pub fn update_sql_server_database(req: UpdateSqlServerDatabaseRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdateSqlServerDatabase", method: "Azurearcdata/UpdateSqlServerDatabase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}/databases/{databaseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone())), ("azure.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name)), ("databaseName", distilled.to_value(req.database_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sql_server_database_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2420,6 +2491,7 @@ pub fn update_sql_server_esu_license(req: UpdateSqlServerEsuLicenseRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdateSqlServerEsuLicense", method: "Azurearcdata/UpdateSqlServerEsuLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerEsuLicenses/{sqlServerEsuLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_esu_license_name", .Str(req.sql_server_esu_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerEsuLicenseName", distilled.to_value(req.sql_server_esu_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSqlServerEsuLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2454,6 +2526,7 @@ pub fn update_sql_server_instance(req: UpdateSqlServerInstanceRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdateSqlServerInstance", method: "Azurearcdata/UpdateSqlServerInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerInstances/{sqlServerInstanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_instance_name", .Str(req.sql_server_instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerInstanceName", distilled.to_value(req.sql_server_instance_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sql_server_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2481,6 +2554,7 @@ pub fn update_sql_server_license(req: UpdateSqlServerLicenseRequest) -> UpdateSq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurearcdata.UpdateSqlServerLicense", method: "Azurearcdata/UpdateSqlServerLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureArcData/sqlServerLicenses/{sqlServerLicenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureArcData")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_server_license_name", .Str(req.sql_server_license_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlServerLicenseName", distilled.to_value(req.sql_server_license_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSqlServerLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

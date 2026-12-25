@@ -36,6 +36,7 @@ pub fn associate_to_configuration(req: AssociateToConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.AssociateToConfiguration", method: "chatbot/AssociateToConfiguration", system: "aws-api", attributes: [("url.template", .Str("/associate-to-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_to_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn create_chime_webhook_configuration(req: CreateChimeWebhookConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.CreateChimeWebhookConfiguration", method: "chatbot/CreateChimeWebhookConfiguration", system: "aws-api", attributes: [("url.template", .Str("/create-chime-webhook-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["WebhookDescription", "WebhookUrl"], ["WebhookDescription"], []) }
     match move distilled.execute(op, to, call, { f => create_chime_webhook_configuration_match(f) }, { res, mode => distilled.json_body<CreateChimeWebhookConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn create_custom_action(req: CreateCustomActionRequest) -> CreateCustomActio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.CreateCustomAction", method: "chatbot/CreateCustomAction", system: "aws-api", attributes: [("url.template", .Str("/create-custom-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_action_match(f) }, { res, mode => distilled.json_body<CreateCustomActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn create_microsoft_teams_channel_configuration(req: CreateTeamsChannelConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.CreateMicrosoftTeamsChannelConfiguration", method: "chatbot/CreateMicrosoftTeamsChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/create-ms-teams-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ChannelName", "TeamName"], ["ChannelName", "TeamName"], []) }
     match move distilled.execute(op, to, call, { f => create_microsoft_teams_channel_configuration_match(f) }, { res, mode => distilled.json_body<CreateTeamsChannelConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +234,7 @@ pub fn create_slack_channel_configuration(req: CreateSlackChannelConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.CreateSlackChannelConfiguration", method: "chatbot/CreateSlackChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/create-slack-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SlackChannelName"], ["SlackChannelName"], []) }
     match move distilled.execute(op, to, call, { f => create_slack_channel_configuration_match(f) }, { res, mode => distilled.json_body<CreateSlackChannelConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn delete_chime_webhook_configuration(req: DeleteChimeWebhookConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteChimeWebhookConfiguration", method: "chatbot/DeleteChimeWebhookConfiguration", system: "aws-api", attributes: [("url.template", .Str("/delete-chime-webhook-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chime_webhook_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn delete_custom_action(req: DeleteCustomActionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteCustomAction", method: "chatbot/DeleteCustomAction", system: "aws-api", attributes: [("url.template", .Str("/delete-custom-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +352,7 @@ pub fn delete_microsoft_teams_channel_configuration(req: DeleteTeamsChannelConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteMicrosoftTeamsChannelConfiguration", method: "chatbot/DeleteMicrosoftTeamsChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/delete-ms-teams-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_microsoft_teams_channel_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +392,7 @@ pub fn delete_microsoft_teams_configured_team(req: DeleteTeamsConfiguredTeamRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteMicrosoftTeamsConfiguredTeam", method: "chatbot/DeleteMicrosoftTeamsConfiguredTeam", system: "aws-api", attributes: [("url.template", .Str("/delete-ms-teams-configured-teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_microsoft_teams_configured_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +430,7 @@ pub fn delete_microsoft_teams_user_identity(req: DeleteMicrosoftTeamsUserIdentit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteMicrosoftTeamsUserIdentity", method: "chatbot/DeleteMicrosoftTeamsUserIdentity", system: "aws-api", attributes: [("url.template", .Str("/delete-ms-teams-user-identity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_microsoft_teams_user_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +467,7 @@ pub fn delete_slack_channel_configuration(req: DeleteSlackChannelConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteSlackChannelConfiguration", method: "chatbot/DeleteSlackChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/delete-slack-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slack_channel_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +507,7 @@ pub fn delete_slack_user_identity(req: DeleteSlackUserIdentityRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteSlackUserIdentity", method: "chatbot/DeleteSlackUserIdentity", system: "aws-api", attributes: [("url.template", .Str("/delete-slack-user-identity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slack_user_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +543,7 @@ pub fn delete_slack_workspace_authorization(req: DeleteSlackWorkspaceAuthorizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DeleteSlackWorkspaceAuthorization", method: "chatbot/DeleteSlackWorkspaceAuthorization", system: "aws-api", attributes: [("url.template", .Str("/delete-slack-workspace-authorization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slack_workspace_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +579,7 @@ pub fn describe_chime_webhook_configurations(req: DescribeChimeWebhookConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DescribeChimeWebhookConfigurations", method: "chatbot/DescribeChimeWebhookConfigurations", system: "aws-api", attributes: [("url.template", .Str("/describe-chime-webhook-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["WebhookDescription"], []) }
     match move distilled.execute(op, to, call, { f => describe_chime_webhook_configurations_match(f) }, { res, mode => distilled.json_body<DescribeChimeWebhookConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +650,7 @@ pub fn describe_slack_channel_configurations(req: DescribeSlackChannelConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DescribeSlackChannelConfigurations", method: "chatbot/DescribeSlackChannelConfigurations", system: "aws-api", attributes: [("url.template", .Str("/describe-slack-channel-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SlackChannelName"], []) }
     match move distilled.execute(op, to, call, { f => describe_slack_channel_configurations_match(f) }, { res, mode => distilled.json_body<DescribeSlackChannelConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +721,7 @@ pub fn describe_slack_user_identities(req: DescribeSlackUserIdentitiesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DescribeSlackUserIdentities", method: "chatbot/DescribeSlackUserIdentities", system: "aws-api", attributes: [("url.template", .Str("/describe-slack-user-identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_slack_user_identities_match(f) }, { res, mode => distilled.json_body<DescribeSlackUserIdentitiesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +792,7 @@ pub fn describe_slack_workspaces(req: DescribeSlackWorkspacesRequest) -> Describ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DescribeSlackWorkspaces", method: "chatbot/DescribeSlackWorkspaces", system: "aws-api", attributes: [("url.template", .Str("/describe-slack-workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_slack_workspaces_match(f) }, { res, mode => distilled.json_body<DescribeSlackWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +866,7 @@ pub fn disassociate_from_configuration(req: DisassociateFromConfigurationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.DisassociateFromConfiguration", method: "chatbot/DisassociateFromConfiguration", system: "aws-api", attributes: [("url.template", .Str("/disassociate-from-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_from_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +896,7 @@ pub fn get_account_preferences(req: GetAccountPreferencesRequest) -> GetAccountP
     let target: str = "/get-account-preferences"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.GetAccountPreferences", method: "chatbot/GetAccountPreferences", system: "aws-api", attributes: [("url.template", .Str("/get-account-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_preferences_match(f) }, { res, mode => distilled.json_body<GetAccountPreferencesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +934,7 @@ pub fn get_custom_action(req: GetCustomActionRequest) -> GetCustomActionResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.GetCustomAction", method: "chatbot/GetCustomAction", system: "aws-api", attributes: [("url.template", .Str("/get-custom-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_action_match(f) }, { res, mode => distilled.json_body<GetCustomActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +972,7 @@ pub fn get_microsoft_teams_channel_configuration(req: GetTeamsChannelConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.GetMicrosoftTeamsChannelConfiguration", method: "chatbot/GetMicrosoftTeamsChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/get-ms-teams-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ChannelName", "TeamName"], []) }
     match move distilled.execute(op, to, call, { f => get_microsoft_teams_channel_configuration_match(f) }, { res, mode => distilled.json_body<GetTeamsChannelConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1008,7 @@ pub fn list_associations(req: ListAssociationsRequest) -> ListAssociationsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.ListAssociations", method: "chatbot/ListAssociations", system: "aws-api", attributes: [("url.template", .Str("/list-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associations_match(f) }, { res, mode => distilled.json_body<ListAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1078,7 @@ pub fn list_custom_actions(req: ListCustomActionsRequest) -> ListCustomActionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.ListCustomActions", method: "chatbot/ListCustomActions", system: "aws-api", attributes: [("url.template", .Str("/list-custom-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_actions_match(f) }, { res, mode => distilled.json_body<ListCustomActionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1149,7 @@ pub fn list_microsoft_teams_channel_configurations(req: ListTeamsChannelConfigur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.ListMicrosoftTeamsChannelConfigurations", method: "chatbot/ListMicrosoftTeamsChannelConfigurations", system: "aws-api", attributes: [("url.template", .Str("/list-ms-teams-channel-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ChannelName", "TeamName"], []) }
     match move distilled.execute(op, to, call, { f => list_microsoft_teams_channel_configurations_match(f) }, { res, mode => distilled.json_body<ListTeamsChannelConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1219,7 @@ pub fn list_microsoft_teams_configured_teams(req: ListMicrosoftTeamsConfiguredTe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.ListMicrosoftTeamsConfiguredTeams", method: "chatbot/ListMicrosoftTeamsConfiguredTeams", system: "aws-api", attributes: [("url.template", .Str("/list-ms-teams-configured-teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_microsoft_teams_configured_teams_match(f) }, { res, mode => distilled.json_body<ListMicrosoftTeamsConfiguredTeamsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1290,7 @@ pub fn list_microsoft_teams_user_identities(req: ListMicrosoftTeamsUserIdentitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.ListMicrosoftTeamsUserIdentities", method: "chatbot/ListMicrosoftTeamsUserIdentities", system: "aws-api", attributes: [("url.template", .Str("/list-ms-teams-user-identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_microsoft_teams_user_identities_match(f) }, { res, mode => distilled.json_body<ListMicrosoftTeamsUserIdentitiesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1362,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.ListTagsForResource", method: "chatbot/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/list-tags-for-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1403,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.TagResource", method: "chatbot/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tag-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1415,6 +1443,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.UntagResource", method: "chatbot/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untag-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1450,6 +1479,7 @@ pub fn update_account_preferences(req: UpdateAccountPreferencesRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.UpdateAccountPreferences", method: "chatbot/UpdateAccountPreferences", system: "aws-api", attributes: [("url.template", .Str("/update-account-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_preferences_match(f) }, { res, mode => distilled.json_body<UpdateAccountPreferencesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1521,7 @@ pub fn update_chime_webhook_configuration(req: UpdateChimeWebhookConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.UpdateChimeWebhookConfiguration", method: "chatbot/UpdateChimeWebhookConfiguration", system: "aws-api", attributes: [("url.template", .Str("/update-chime-webhook-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["WebhookDescription", "WebhookUrl"], ["WebhookDescription"], []) }
     match move distilled.execute(op, to, call, { f => update_chime_webhook_configuration_match(f) }, { res, mode => distilled.json_body<UpdateChimeWebhookConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1564,7 @@ pub fn update_custom_action(req: UpdateCustomActionRequest) -> UpdateCustomActio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.UpdateCustomAction", method: "chatbot/UpdateCustomAction", system: "aws-api", attributes: [("url.template", .Str("/update-custom-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_action_match(f) }, { res, mode => distilled.json_body<UpdateCustomActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1577,6 +1609,7 @@ pub fn update_microsoft_teams_channel_configuration(req: UpdateTeamsChannelConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.UpdateMicrosoftTeamsChannelConfiguration", method: "chatbot/UpdateMicrosoftTeamsChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/update-ms-teams-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ChannelName"], ["ChannelName", "TeamName"], []) }
     match move distilled.execute(op, to, call, { f => update_microsoft_teams_channel_configuration_match(f) }, { res, mode => distilled.json_body<UpdateTeamsChannelConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1654,7 @@ pub fn update_slack_channel_configuration(req: UpdateSlackChannelConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "chatbot.UpdateSlackChannelConfiguration", method: "chatbot/UpdateSlackChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/update-slack-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SlackChannelName"], ["SlackChannelName"], []) }
     match move distilled.execute(op, to, call, { f => update_slack_channel_configuration_match(f) }, { res, mode => distilled.json_body<UpdateSlackChannelConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

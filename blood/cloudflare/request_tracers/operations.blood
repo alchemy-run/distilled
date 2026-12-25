@@ -33,6 +33,7 @@ pub fn create_trace(req: CreateTraceRequest) -> CreateTraceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTrace", method: "RequestTracers/CreateTrace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/request-tracer/trace")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["plain_text"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

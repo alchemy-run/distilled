@@ -46,6 +46,7 @@ pub fn associate_lenses(req: AssociateLensesInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.AssociateLenses", method: "WellArchitected/AssociateLenses", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/associateLenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_lenses_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn associate_profiles(req: AssociateProfilesInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.AssociateProfiles", method: "WellArchitected/AssociateProfiles", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/associateProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn create_agent_basic_profile(req: CreateAgentBasicProfileRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateAgentBasicProfile", method: "WellArchitected/CreateAgentBasicProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-basic-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_basic_profile_match(f) }, { res, mode => distilled.json_body<CreateAgentBasicProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn create_agent_context(req: CreateAgentContextRequest) -> CreateAgentContex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateAgentContext", method: "WellArchitected/CreateAgentContext", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], ["additionalContext", "applicationOverview", "architectureOverview", "industry", "title"], ["additionalContext", "applicationOverview", "architectureOverview", "industry", "title"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_context_match(f) }, { res, mode => distilled.json_body<CreateAgentContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn create_agent_goal(req: CreateAgentGoalRequest) -> CreateAgentGoalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateAgentGoal", method: "WellArchitected/CreateAgentGoal", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/goals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], ["description", "title"], ["description", "title"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_goal_match(f) }, { res, mode => distilled.json_body<CreateAgentGoalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +322,7 @@ pub fn create_agent_organizational_profile(req: CreateAgentOrganizationalProfile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateAgentOrganizationalProfile", method: "WellArchitected/CreateAgentOrganizationalProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["businessOverview", "description", "displayName"], ["businessOverview", "description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_organizational_profile_match(f) }, { res, mode => distilled.json_body<CreateAgentOrganizationalProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +379,7 @@ pub fn create_agent_organizational_report(req: CreateAgentOrganizationalReportRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateAgentOrganizationalReport", method: "WellArchitected/CreateAgentOrganizationalReport", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_organizational_report_match(f) }, { res, mode => distilled.json_body<CreateAgentOrganizationalReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +439,7 @@ pub fn create_agent_profile(req: CreateAgentProfileRequest) -> CreateAgentProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateAgentProfile", method: "WellArchitected/CreateAgentProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["businessOverview", "description", "displayName"], ["businessOverview", "description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_profile_match(f) }, { res, mode => distilled.json_body<CreateAgentProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +502,7 @@ pub fn create_lens_share(req: CreateLensShareInput) -> CreateLensShareOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateLensShare", method: "WellArchitected/CreateLensShare", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lens_share_match(f) }, { res, mode => distilled.json_body<CreateLensShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +559,7 @@ pub fn create_lens_version(req: CreateLensVersionInput) -> CreateLensVersionOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateLensVersion", method: "WellArchitected/CreateLensVersion", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lens_version_match(f) }, { res, mode => distilled.json_body<CreateLensVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +611,7 @@ pub fn create_milestone(req: CreateMilestoneInput) -> CreateMilestoneOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateMilestone", method: "WellArchitected/CreateMilestone", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/milestones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_milestone_match(f) }, { res, mode => distilled.json_body<CreateMilestoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +662,7 @@ pub fn create_profile(req: CreateProfileInput) -> CreateProfileOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateProfile", method: "WellArchitected/CreateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +713,7 @@ pub fn create_profile_share(req: CreateProfileShareInput) -> CreateProfileShareO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateProfileShare", method: "WellArchitected/CreateProfileShare", system: "aws-api", attributes: [("url.template", .Str("/profiles/{ProfileArn}/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_share_match(f) }, { res, mode => distilled.json_body<CreateProfileShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +772,7 @@ pub fn create_review_template(req: CreateReviewTemplateInput) -> CreateReviewTem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateReviewTemplate", method: "WellArchitected/CreateReviewTemplate", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_review_template_match(f) }, { res, mode => distilled.json_body<CreateReviewTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +830,7 @@ pub fn create_template_share(req: CreateTemplateShareInput) -> CreateTemplateSha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateTemplateShare", method: "WellArchitected/CreateTemplateShare", system: "aws-api", attributes: [("url.template", .Str("/templates/shares/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_share_match(f) }, { res, mode => distilled.json_body<CreateTemplateShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +911,7 @@ pub fn create_workload(req: CreateWorkloadInput) -> CreateWorkloadOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateWorkload", method: "WellArchitected/CreateWorkload", system: "aws-api", attributes: [("url.template", .Str("/workloads"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_match(f) }, { res, mode => distilled.json_body<CreateWorkloadOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +970,7 @@ pub fn create_workload_share(req: CreateWorkloadShareInput) -> CreateWorkloadSha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.CreateWorkloadShare", method: "WellArchitected/CreateWorkloadShare", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_share_match(f) }, { res, mode => distilled.json_body<CreateWorkloadShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1014,7 @@ pub fn delete_agent_context(req: DeleteAgentContextRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteAgentContext", method: "WellArchitected/DeleteAgentContext", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/contexts/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_context_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1056,7 @@ pub fn delete_agent_goal(req: DeleteAgentGoalRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteAgentGoal", method: "WellArchitected/DeleteAgentGoal", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/goals/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_goal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1097,7 @@ pub fn delete_agent_organizational_report(req: DeleteAgentOrganizationalReportRe
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteAgentOrganizationalReport", method: "WellArchitected/DeleteAgentOrganizationalReport", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-reports/{reportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_organizational_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1140,7 @@ pub fn delete_agent_profile(req: DeleteAgentProfileRequest) -> ()
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteAgentProfile", method: "WellArchitected/DeleteAgentProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1183,7 @@ pub fn delete_agent_profile_policy(req: DeleteAgentProfilePolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteAgentProfilePolicy", method: "WellArchitected/DeleteAgentProfilePolicy", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_profile_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1226,7 @@ pub fn delete_agent_recommendation_policy(req: DeleteAgentRecommendationPolicyRe
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteAgentRecommendationPolicy", method: "WellArchitected/DeleteAgentRecommendationPolicy", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_recommendation_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1252,6 +1275,7 @@ pub fn delete_lens(req: DeleteLensInput) -> ()
     distilled.push_query(mut target, "LensStatus", req.lens_status.to_str())
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteLens", method: "WellArchitected/DeleteLens", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias)), ("ClientRequestToken", distilled.to_value(req.client_request_token)), ("LensStatus", distilled.to_value(req.lens_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1302,6 +1326,7 @@ pub fn delete_lens_share(req: DeleteLensShareInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteLensShare", method: "WellArchitected/DeleteLensShare", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}/shares/{ShareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ShareId", distilled.to_value(req.share_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lens_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1372,7 @@ pub fn delete_profile(req: DeleteProfileInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteProfile", method: "WellArchitected/DeleteProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{ProfileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileArn", distilled.to_value(req.profile_arn)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1416,7 @@ pub fn delete_profile_share(req: DeleteProfileShareInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteProfileShare", method: "WellArchitected/DeleteProfileShare", system: "aws-api", attributes: [("url.template", .Str("/profiles/{ProfileArn}/shares/{ShareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ShareId", distilled.to_value(req.share_id)), ("ProfileArn", distilled.to_value(req.profile_arn)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1461,7 @@ pub fn delete_review_template(req: DeleteReviewTemplateInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteReviewTemplate", method: "WellArchitected/DeleteReviewTemplate", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_review_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1507,7 @@ pub fn delete_template_share(req: DeleteTemplateShareInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteTemplateShare", method: "WellArchitected/DeleteTemplateShare", system: "aws-api", attributes: [("url.template", .Str("/templates/shares/{TemplateArn}/{ShareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ShareId", distilled.to_value(req.share_id)), ("TemplateArn", distilled.to_value(req.template_arn)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1549,7 @@ pub fn delete_workload(req: DeleteWorkloadInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteWorkload", method: "WellArchitected/DeleteWorkload", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1593,7 @@ pub fn delete_workload_share(req: DeleteWorkloadShareInput) -> ()
     distilled.push_query(mut target, "ClientRequestToken", req.client_request_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DeleteWorkloadShare", method: "WellArchitected/DeleteWorkloadShare", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/shares/{ShareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ShareId", distilled.to_value(req.share_id)), ("WorkloadId", distilled.to_value(req.workload_id)), ("ClientRequestToken", distilled.to_value(req.client_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1612,6 +1643,7 @@ pub fn disassociate_lenses(req: DisassociateLensesInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DisassociateLenses", method: "WellArchitected/DisassociateLenses", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/disassociateLenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_lenses_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1659,6 +1691,7 @@ pub fn disassociate_profiles(req: DisassociateProfilesInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.DisassociateProfiles", method: "WellArchitected/DisassociateProfiles", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/disassociateProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1743,7 @@ pub fn export_lens(req: ExportLensInput) -> ExportLensOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ExportLens", method: "WellArchitected/ExportLens", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias)), ("LensVersion", distilled.told(req.lens_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_lens_match(f) }, { res, mode => distilled.json_body<ExportLensOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1785,7 @@ pub fn get_agent_context(req: GetAgentContextRequest) -> GetAgentContextResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentContext", method: "WellArchitected/GetAgentContext", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/contexts/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("id", distilled.to_value(req.id))], [], ["additionalContext", "applicationOverview", "architectureOverview", "industry", "title"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_context_match(f) }, { res, mode => distilled.json_body<GetAgentContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1827,7 @@ pub fn get_agent_goal(req: GetAgentGoalRequest) -> GetAgentGoalResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentGoal", method: "WellArchitected/GetAgentGoal", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/goals/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("id", distilled.to_value(req.id))], [], ["description", "title"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_goal_match(f) }, { res, mode => distilled.json_body<GetAgentGoalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1833,6 +1869,7 @@ pub fn get_agent_organizational_report(req: GetAgentOrganizationalReportRequest)
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentOrganizationalReport", method: "WellArchitected/GetAgentOrganizationalReport", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-reports/{reportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_organizational_report_match(f) }, { res, mode => distilled.json_body<GetAgentOrganizationalReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1914,7 @@ pub fn get_agent_organizational_report_data(req: GetAgentOrganizationalReportDat
     distilled.push_query(mut target, "format", req.format.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentOrganizationalReportData", method: "WellArchitected/GetAgentOrganizationalReportData", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-reports/{reportId}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_organizational_report_data_match(f) }, { res, mode => distilled.json_body<GetAgentOrganizationalReportDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1952,7 @@ pub fn get_agent_preferences(req: GetAgentPreferencesRequest) -> GetAgentPrefere
     let target: str = "/api/v1/agent-preferences"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentPreferences", method: "WellArchitected/GetAgentPreferences", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_preferences_match(f) }, { res, mode => distilled.json_body<GetAgentPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1992,7 @@ pub fn get_agent_profile(req: GetAgentProfileRequest) -> GetAgentProfileResponse
     distilled.push_label(mut target, "profileArn", req.profile_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentProfile", method: "WellArchitected/GetAgentProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], [], ["businessOverview", "description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_profile_match(f) }, { res, mode => distilled.json_body<GetAgentProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1994,6 +2034,7 @@ pub fn get_agent_profile_policy(req: GetAgentProfilePolicyRequest) -> GetAgentPr
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentProfilePolicy", method: "WellArchitected/GetAgentProfilePolicy", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_profile_policy_match(f) }, { res, mode => distilled.json_body<GetAgentProfilePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2040,6 +2081,7 @@ pub fn get_agent_recommendation(req: GetAgentRecommendationRequest) -> GetAgentR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentRecommendation", method: "WellArchitected/GetAgentRecommendation", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn)), ("remediationType", distilled.told(req.remediation_type))], [], ["content", "description", "title", "updateReason"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_recommendation_match(f) }, { res, mode => distilled.json_body<GetAgentRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2087,6 +2129,7 @@ pub fn get_agent_recommendation_generation(req: GetAgentRecommendationGeneration
     distilled.push_label(mut target, "generationId", req.generation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentRecommendationGeneration", method: "WellArchitected/GetAgentRecommendationGeneration", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/generations/{generationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("generationId", distilled.to_value(req.generation_id))], [], ["additionalContext"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_recommendation_generation_match(f) }, { res, mode => distilled.json_body<GetAgentRecommendationGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2129,6 +2172,7 @@ pub fn get_agent_recommendation_policy(req: GetAgentRecommendationPolicyRequest)
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAgentRecommendationPolicy", method: "WellArchitected/GetAgentRecommendationPolicy", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_recommendation_policy_match(f) }, { res, mode => distilled.json_body<GetAgentRecommendationPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2217,7 @@ pub fn get_answer(req: GetAnswerInput) -> GetAnswerOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetAnswer", method: "WellArchitected/GetAnswer", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("QuestionId", distilled.to_value(req.question_id)), ("MilestoneNumber", distilled.told(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_answer_match(f) }, { res, mode => distilled.json_body<GetAnswerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2220,6 +2265,7 @@ pub fn get_consolidated_report(req: GetConsolidatedReportInput) -> GetConsolidat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetConsolidatedReport", method: "WellArchitected/GetConsolidatedReport", system: "aws-api", attributes: [("url.template", .Str("/consolidatedReport"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Format", distilled.to_value(req.format)), ("IncludeSharedResources", distilled.told(req.include_shared_resources)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_consolidated_report_match(f) }, { res, mode => distilled.json_body<GetConsolidatedReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2270,6 +2316,7 @@ pub fn get_global_settings(req: GetGlobalSettingsRequest) -> GetGlobalSettingsOu
     let target: str = "/global-settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetGlobalSettings", method: "WellArchitected/GetGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/global-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_global_settings_match(f) }, { res, mode => distilled.json_body<GetGlobalSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2309,6 +2356,7 @@ pub fn get_lens(req: GetLensInput) -> GetLensOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetLens", method: "WellArchitected/GetLens", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias)), ("LensVersion", distilled.told(req.lens_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lens_match(f) }, { res, mode => distilled.json_body<GetLensOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2351,6 +2399,7 @@ pub fn get_lens_review(req: GetLensReviewInput) -> GetLensReviewOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetLensReview", method: "WellArchitected/GetLensReview", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("MilestoneNumber", distilled.told(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lens_review_match(f) }, { res, mode => distilled.json_body<GetLensReviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2394,6 +2443,7 @@ pub fn get_lens_review_report(req: GetLensReviewReportInput) -> GetLensReviewRep
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetLensReviewReport", method: "WellArchitected/GetLensReviewReport", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("MilestoneNumber", distilled.told(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lens_review_report_match(f) }, { res, mode => distilled.json_body<GetLensReviewReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2438,6 +2488,7 @@ pub fn get_lens_version_difference(req: GetLensVersionDifferenceInput) -> GetLen
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetLensVersionDifference", method: "WellArchitected/GetLensVersionDifference", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}/versionDifference"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias)), ("BaseLensVersion", distilled.told(req.base_lens_version)), ("TargetLensVersion", distilled.told(req.target_lens_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lens_version_difference_match(f) }, { res, mode => distilled.json_body<GetLensVersionDifferenceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2477,6 +2528,7 @@ pub fn get_milestone(req: GetMilestoneInput) -> GetMilestoneOutput
     distilled.push_label(mut target, "MilestoneNumber", "${req.milestone_number}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetMilestone", method: "WellArchitected/GetMilestone", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/milestones/{MilestoneNumber}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("MilestoneNumber", distilled.to_value(req.milestone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_milestone_match(f) }, { res, mode => distilled.json_body<GetMilestoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2517,6 +2569,7 @@ pub fn get_profile(req: GetProfileInput) -> GetProfileOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetProfile", method: "WellArchitected/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{ProfileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileArn", distilled.to_value(req.profile_arn)), ("ProfileVersion", distilled.told(req.profile_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2553,6 +2606,7 @@ pub fn get_profile_template(req: GetProfileTemplateInput) -> GetProfileTemplateO
     let target: str = "/profileTemplate"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetProfileTemplate", method: "WellArchitected/GetProfileTemplate", system: "aws-api", attributes: [("url.template", .Str("/profileTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_template_match(f) }, { res, mode => distilled.json_body<GetProfileTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2590,6 +2644,7 @@ pub fn get_review_template(req: GetReviewTemplateInput) -> GetReviewTemplateOutp
     distilled.push_label(mut target, "TemplateArn", req.template_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetReviewTemplate", method: "WellArchitected/GetReviewTemplate", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_review_template_match(f) }, { res, mode => distilled.json_body<GetReviewTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2631,6 +2686,7 @@ pub fn get_review_template_answer(req: GetReviewTemplateAnswerInput) -> GetRevie
     distilled.push_label(mut target, "QuestionId", req.question_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetReviewTemplateAnswer", method: "WellArchitected/GetReviewTemplateAnswer", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("LensAlias", distilled.to_value(req.lens_alias)), ("QuestionId", distilled.to_value(req.question_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_review_template_answer_match(f) }, { res, mode => distilled.json_body<GetReviewTemplateAnswerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2670,6 +2726,7 @@ pub fn get_review_template_lens_review(req: GetReviewTemplateLensReviewInput) ->
     distilled.push_label(mut target, "LensAlias", req.lens_alias)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetReviewTemplateLensReview", method: "WellArchitected/GetReviewTemplateLensReview", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_review_template_lens_review_match(f) }, { res, mode => distilled.json_body<GetReviewTemplateLensReviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2707,6 +2764,7 @@ pub fn get_workload(req: GetWorkloadInput) -> GetWorkloadOutput
     distilled.push_label(mut target, "WorkloadId", req.workload_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.GetWorkload", method: "WellArchitected/GetWorkload", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_match(f) }, { res, mode => distilled.json_body<GetWorkloadOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2769,6 +2827,7 @@ pub fn import_lens(req: ImportLensInput) -> ImportLensOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ImportLens", method: "WellArchitected/ImportLens", system: "aws-api", attributes: [("url.template", .Str("/importLens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_lens_match(f) }, { res, mode => distilled.json_body<ImportLensOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2815,6 +2874,7 @@ pub fn list_agent_contexts(req: ListAgentContextsRequest) -> ListAgentContextsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentContexts", method: "WellArchitected/ListAgentContexts", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["additionalContext", "applicationOverview", "architectureOverview", "industry", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_agent_contexts_match(f) }, { res, mode => distilled.json_body<ListAgentContextsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2953,7 @@ pub fn list_agent_goals(req: ListAgentGoalsRequest) -> ListAgentGoalsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentGoals", method: "WellArchitected/ListAgentGoals", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/goals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_agent_goals_match(f) }, { res, mode => distilled.json_body<ListAgentGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2973,6 +3034,7 @@ pub fn list_agent_organizational_reports(req: ListAgentOrganizationalReportsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentOrganizationalReports", method: "WellArchitected/ListAgentOrganizationalReports", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_organizational_reports_match(f) }, { res, mode => distilled.json_body<ListAgentOrganizationalReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3049,6 +3111,7 @@ pub fn list_agent_profiles(req: ListAgentProfilesRequest) -> ListAgentProfilesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentProfiles", method: "WellArchitected/ListAgentProfiles", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["businessOverview", "description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_agent_profiles_match(f) }, { res, mode => distilled.json_body<ListAgentProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3135,6 +3198,7 @@ pub fn list_agent_recommendation_generations(req: ListAgentRecommendationGenerat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentRecommendationGenerations", method: "WellArchitected/ListAgentRecommendationGenerations", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/generations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("RecommendationType", distilled.told(req.recommendation_type)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_recommendation_generations_match(f) }, { res, mode => distilled.json_body<ListAgentRecommendationGenerationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3223,6 +3287,7 @@ pub fn list_agent_recommendation_items(req: ListAgentRecommendationItemsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentRecommendationItems", method: "WellArchitected/ListAgentRecommendationItems", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}/items"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn)), ("type", distilled.told(req.r#type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_recommendation_items_match(f) }, { res, mode => distilled.json_body<ListAgentRecommendationItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3313,6 +3378,7 @@ pub fn list_agent_recommendations(req: ListAgentRecommendationsRequest) -> ListA
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAgentRecommendations", method: "WellArchitected/ListAgentRecommendations", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("state", distilled.told(req.state)), ("pillar", distilled.told(req.pillar))], [], ["description", "title", "updateReason"], []) }
     match move distilled.execute(op, to, call, { f => list_agent_recommendations_match(f) }, { res, mode => distilled.json_body<ListAgentRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3402,6 +3468,7 @@ pub fn list_answers(req: ListAnswersInput) -> ListAnswersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListAnswers", method: "WellArchitected/ListAnswers", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("PillarId", distilled.told(req.pillar_id)), ("MilestoneNumber", distilled.told(req.milestone_number)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("QuestionPriority", distilled.told(req.question_priority))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_answers_match(f) }, { res, mode => distilled.json_body<ListAnswersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3467,6 +3534,7 @@ pub fn list_check_details(req: ListCheckDetailsInput) -> ListCheckDetailsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListCheckDetails", method: "WellArchitected/ListCheckDetails", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/checks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_check_details_match(f) }, { res, mode => distilled.json_body<ListCheckDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3532,6 +3600,7 @@ pub fn list_check_summaries(req: ListCheckSummariesInput) -> ListCheckSummariesO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListCheckSummaries", method: "WellArchitected/ListCheckSummaries", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/checkSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_check_summaries_match(f) }, { res, mode => distilled.json_body<ListCheckSummariesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3597,6 +3666,7 @@ pub fn list_lenses(req: ListLensesInput) -> ListLensesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListLenses", method: "WellArchitected/ListLenses", system: "aws-api", attributes: [("url.template", .Str("/lenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("LensType", distilled.told(req.lens_type)), ("LensStatus", distilled.told(req.lens_status)), ("LensName", distilled.told(req.lens_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lenses_match(f) }, { res, mode => distilled.json_body<ListLensesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3667,6 +3737,7 @@ pub fn list_lens_review_improvements(req: ListLensReviewImprovementsInput) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListLensReviewImprovements", method: "WellArchitected/ListLensReviewImprovements", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}/improvements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("PillarId", distilled.told(req.pillar_id)), ("MilestoneNumber", distilled.told(req.milestone_number)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("QuestionPriority", distilled.told(req.question_priority))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lens_review_improvements_match(f) }, { res, mode => distilled.json_body<ListLensReviewImprovementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3730,6 +3801,7 @@ pub fn list_lens_reviews(req: ListLensReviewsInput) -> ListLensReviewsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListLensReviews", method: "WellArchitected/ListLensReviews", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("MilestoneNumber", distilled.told(req.milestone_number)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lens_reviews_match(f) }, { res, mode => distilled.json_body<ListLensReviewsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3796,6 +3868,7 @@ pub fn list_lens_shares(req: ListLensSharesInput) -> ListLensSharesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListLensShares", method: "WellArchitected/ListLensShares", system: "aws-api", attributes: [("url.template", .Str("/lenses/{LensAlias}/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LensAlias", distilled.to_value(req.lens_alias)), ("SharedWithPrefix", distilled.told(req.shared_with_prefix)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("Status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lens_shares_match(f) }, { res, mode => distilled.json_body<ListLensSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3857,6 +3930,7 @@ pub fn list_milestones(req: ListMilestonesInput) -> ListMilestonesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListMilestones", method: "WellArchitected/ListMilestones", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/milestonesSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_milestones_match(f) }, { res, mode => distilled.json_body<ListMilestonesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3916,6 +3990,7 @@ pub fn list_notifications(req: ListNotificationsInput) -> ListNotificationsOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListNotifications", method: "WellArchitected/ListNotifications", system: "aws-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notifications_match(f) }, { res, mode => distilled.json_body<ListNotificationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3974,6 +4049,7 @@ pub fn list_profile_notifications(req: ListProfileNotificationsInput) -> ListPro
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListProfileNotifications", method: "WellArchitected/ListProfileNotifications", system: "aws-api", attributes: [("url.template", .Str("/profileNotifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.told(req.workload_id)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_notifications_match(f) }, { res, mode => distilled.json_body<ListProfileNotificationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4035,6 +4111,7 @@ pub fn list_profiles(req: ListProfilesInput) -> ListProfilesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListProfiles", method: "WellArchitected/ListProfiles", system: "aws-api", attributes: [("url.template", .Str("/profileSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileNamePrefix", distilled.told(req.profile_name_prefix)), ("ProfileOwnerType", distilled.told(req.profile_owner_type)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4100,6 +4177,7 @@ pub fn list_profile_shares(req: ListProfileSharesInput) -> ListProfileSharesOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListProfileShares", method: "WellArchitected/ListProfileShares", system: "aws-api", attributes: [("url.template", .Str("/profiles/{ProfileArn}/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileArn", distilled.to_value(req.profile_arn)), ("SharedWithPrefix", distilled.told(req.shared_with_prefix)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("Status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_shares_match(f) }, { res, mode => distilled.json_body<ListProfileSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4165,6 +4243,7 @@ pub fn list_review_template_answers(req: ListReviewTemplateAnswersInput) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListReviewTemplateAnswers", method: "WellArchitected/ListReviewTemplateAnswers", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("LensAlias", distilled.to_value(req.lens_alias)), ("PillarId", distilled.told(req.pillar_id)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_review_template_answers_match(f) }, { res, mode => distilled.json_body<ListReviewTemplateAnswersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4221,6 +4300,7 @@ pub fn list_review_templates(req: ListReviewTemplatesInput) -> ListReviewTemplat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListReviewTemplates", method: "WellArchitected/ListReviewTemplates", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_review_templates_match(f) }, { res, mode => distilled.json_body<ListReviewTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4293,6 +4373,7 @@ pub fn list_share_invitations(req: ListShareInvitationsInput) -> ListShareInvita
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListShareInvitations", method: "WellArchitected/ListShareInvitations", system: "aws-api", attributes: [("url.template", .Str("/shareInvitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadNamePrefix", distilled.told(req.workload_name_prefix)), ("LensNamePrefix", distilled.told(req.lens_name_prefix)), ("ShareResourceType", distilled.told(req.share_resource_type)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("ProfileNamePrefix", distilled.told(req.profile_name_prefix)), ("TemplateNamePrefix", distilled.told(req.template_name_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_share_invitations_match(f) }, { res, mode => distilled.json_body<ListShareInvitationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4340,6 +4421,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "WorkloadArn", req.workload_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListTagsForResource", method: "WellArchitected/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{WorkloadArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadArn", distilled.to_value(req.workload_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4386,6 +4468,7 @@ pub fn list_template_shares(req: ListTemplateSharesInput) -> ListTemplateSharesO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListTemplateShares", method: "WellArchitected/ListTemplateShares", system: "aws-api", attributes: [("url.template", .Str("/templates/shares/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("SharedWithPrefix", distilled.told(req.shared_with_prefix)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("Status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_shares_match(f) }, { res, mode => distilled.json_body<ListTemplateSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4444,6 +4527,7 @@ pub fn list_workloads(req: ListWorkloadsInput) -> ListWorkloadsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListWorkloads", method: "WellArchitected/ListWorkloads", system: "aws-api", attributes: [("url.template", .Str("/workloadsSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workloads_match(f) }, { res, mode => distilled.json_body<ListWorkloadsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4509,6 +4593,7 @@ pub fn list_workload_shares(req: ListWorkloadSharesInput) -> ListWorkloadSharesO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.ListWorkloadShares", method: "WellArchitected/ListWorkloadShares", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("SharedWithPrefix", distilled.told(req.shared_with_prefix)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("Status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_shares_match(f) }, { res, mode => distilled.json_body<ListWorkloadSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4574,6 +4659,7 @@ pub fn put_agent_preferences(req: PutAgentPreferencesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.PutAgentPreferences", method: "WellArchitected/PutAgentPreferences", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_preferences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4623,6 +4709,7 @@ pub fn put_agent_profile_policy(req: PutAgentProfilePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.PutAgentProfilePolicy", method: "WellArchitected/PutAgentProfilePolicy", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_profile_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4672,6 +4759,7 @@ pub fn put_agent_recommendation_feedback(req: PutAgentRecommendationFeedbackRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.PutAgentRecommendationFeedback", method: "WellArchitected/PutAgentRecommendationFeedback", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn))], ["comments"], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_recommendation_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4722,6 +4810,7 @@ pub fn put_agent_recommendation_policy(req: PutAgentRecommendationPolicyRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.PutAgentRecommendationPolicy", method: "WellArchitected/PutAgentRecommendationPolicy", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_recommendation_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4774,6 +4863,7 @@ pub fn send_agent_organizational_report_data_to_s3(req: SendAgentOrganizationalR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.SendAgentOrganizationalReportDataToS3", method: "WellArchitected/SendAgentOrganizationalReportDataToS3", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-reports/{reportId}/send-to-s3"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_agent_organizational_report_data_to_s3_match(f) }, { res, mode => distilled.json_body<SendAgentOrganizationalReportDataToS3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4837,6 +4927,7 @@ pub fn start_agent_recommendation_generation(req: StartAgentRecommendationGenera
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.StartAgentRecommendationGeneration", method: "WellArchitected/StartAgentRecommendationGeneration", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/generations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], ["additionalContext"], [], []) }
     match move distilled.execute(op, to, call, { f => start_agent_recommendation_generation_match(f) }, { res, mode => distilled.json_body<StartAgentRecommendationGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4876,6 +4967,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.TagResource", method: "WellArchitected/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{WorkloadArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadArn", distilled.to_value(req.workload_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4908,6 +5000,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UntagResource", method: "WellArchitected/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{WorkloadArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadArn", distilled.to_value(req.workload_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4955,6 +5048,7 @@ pub fn update_agent_context(req: UpdateAgentContextRequest) -> UpdateAgentContex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateAgentContext", method: "WellArchitected/UpdateAgentContext", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/contexts/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("id", distilled.to_value(req.id))], ["additionalContext", "applicationOverview", "architectureOverview", "industry", "title"], ["additionalContext", "applicationOverview", "architectureOverview", "industry", "title"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_context_match(f) }, { res, mode => distilled.json_body<UpdateAgentContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5006,6 +5100,7 @@ pub fn update_agent_goal(req: UpdateAgentGoalRequest) -> UpdateAgentGoalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateAgentGoal", method: "WellArchitected/UpdateAgentGoal", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}/goals/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn)), ("id", distilled.to_value(req.id))], ["description", "title"], ["description", "title"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_goal_match(f) }, { res, mode => distilled.json_body<UpdateAgentGoalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5071,6 +5166,7 @@ pub fn update_agent_organizational_profile(req: UpdateAgentOrganizationalProfile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateAgentOrganizationalProfile", method: "WellArchitected/UpdateAgentOrganizationalProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-organizational-profiles/{profileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], ["businessOverview", "description", "displayName"], ["businessOverview", "description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_organizational_profile_match(f) }, { res, mode => distilled.json_body<UpdateAgentOrganizationalProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5138,6 +5234,7 @@ pub fn update_agent_profile(req: UpdateAgentProfileRequest) -> UpdateAgentProfil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateAgentProfile", method: "WellArchitected/UpdateAgentProfile", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-profiles/{profileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileArn", distilled.to_value(req.profile_arn))], ["businessOverview", "description", "displayName"], ["businessOverview", "description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_profile_match(f) }, { res, mode => distilled.json_body<UpdateAgentProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5187,6 +5284,7 @@ pub fn update_agent_recommendation_status(req: UpdateAgentRecommendationStatusRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateAgentRecommendationStatus", method: "WellArchitected/UpdateAgentRecommendationStatus", system: "aws-api", attributes: [("url.template", .Str("/api/v1/agent-recommendations/{recommendationArn}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationArn", distilled.to_value(req.recommendation_arn))], ["updateReason"], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_recommendation_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5240,6 +5338,7 @@ pub fn update_answer(req: UpdateAnswerInput) -> UpdateAnswerOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateAnswer", method: "WellArchitected/UpdateAnswer", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}/answers/{QuestionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias)), ("QuestionId", distilled.to_value(req.question_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_answer_match(f) }, { res, mode => distilled.json_body<UpdateAnswerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5286,6 +5385,7 @@ pub fn update_global_settings(req: UpdateGlobalSettingsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateGlobalSettings", method: "WellArchitected/UpdateGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/global-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5333,6 +5433,7 @@ pub fn update_integration(req: UpdateIntegrationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateIntegration", method: "WellArchitected/UpdateIntegration", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/updateIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5383,6 +5484,7 @@ pub fn update_lens_review(req: UpdateLensReviewInput) -> UpdateLensReviewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateLensReview", method: "WellArchitected/UpdateLensReview", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lens_review_match(f) }, { res, mode => distilled.json_body<UpdateLensReviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5430,6 +5532,7 @@ pub fn update_profile(req: UpdateProfileInput) -> UpdateProfileOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateProfile", method: "WellArchitected/UpdateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{ProfileArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProfileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<UpdateProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5480,6 +5583,7 @@ pub fn update_review_template(req: UpdateReviewTemplateInput) -> UpdateReviewTem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateReviewTemplate", method: "WellArchitected/UpdateReviewTemplate", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_review_template_match(f) }, { res, mode => distilled.json_body<UpdateReviewTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5534,6 +5638,7 @@ pub fn update_review_template_answer(req: UpdateReviewTemplateAnswerInput) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateReviewTemplateAnswer", method: "WellArchitected/UpdateReviewTemplateAnswer", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/answers/{QuestionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("LensAlias", distilled.to_value(req.lens_alias)), ("QuestionId", distilled.to_value(req.question_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_review_template_answer_match(f) }, { res, mode => distilled.json_body<UpdateReviewTemplateAnswerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5583,6 +5688,7 @@ pub fn update_review_template_lens_review(req: UpdateReviewTemplateLensReviewInp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateReviewTemplateLensReview", method: "WellArchitected/UpdateReviewTemplateLensReview", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_review_template_lens_review_match(f) }, { res, mode => distilled.json_body<UpdateReviewTemplateLensReviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5631,6 +5737,7 @@ pub fn update_share_invitation(req: UpdateShareInvitationInput) -> UpdateShareIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateShareInvitation", method: "WellArchitected/UpdateShareInvitation", system: "aws-api", attributes: [("url.template", .Str("/shareInvitations/{ShareInvitationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ShareInvitationId", distilled.to_value(req.share_invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_share_invitation_match(f) }, { res, mode => distilled.json_body<UpdateShareInvitationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5693,6 +5800,7 @@ pub fn update_workload(req: UpdateWorkloadInput) -> UpdateWorkloadOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateWorkload", method: "WellArchitected/UpdateWorkload", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workload_match(f) }, { res, mode => distilled.json_body<UpdateWorkloadOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5741,6 +5849,7 @@ pub fn update_workload_share(req: UpdateWorkloadShareInput) -> UpdateWorkloadSha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpdateWorkloadShare", method: "WellArchitected/UpdateWorkloadShare", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/shares/{ShareId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ShareId", distilled.to_value(req.share_id)), ("WorkloadId", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workload_share_match(f) }, { res, mode => distilled.json_body<UpdateWorkloadShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5793,6 +5902,7 @@ pub fn upgrade_lens_review(req: UpgradeLensReviewInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpgradeLensReview", method: "WellArchitected/UpgradeLensReview", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/lensReviews/{LensAlias}/upgrade"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_lens_review_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5847,6 +5957,7 @@ pub fn upgrade_profile_version(req: UpgradeProfileVersionInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpgradeProfileVersion", method: "WellArchitected/UpgradeProfileVersion", system: "aws-api", attributes: [("url.template", .Str("/workloads/{WorkloadId}/profiles/{ProfileArn}/upgrade"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkloadId", distilled.to_value(req.workload_id)), ("ProfileArn", distilled.to_value(req.profile_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_profile_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5897,6 +6008,7 @@ pub fn upgrade_review_template_lens_review(req: UpgradeReviewTemplateLensReviewI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WellArchitected.UpgradeReviewTemplateLensReview", method: "WellArchitected/UpgradeReviewTemplateLensReview", system: "aws-api", attributes: [("url.template", .Str("/reviewTemplates/{TemplateArn}/lensReviews/{LensAlias}/upgrade"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateArn", distilled.to_value(req.template_arn)), ("LensAlias", distilled.to_value(req.lens_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_review_template_lens_review_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

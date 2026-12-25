@@ -50,6 +50,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOOIDC.CreateToken", method: "SSOOIDC/CreateToken", system: "aws-api", attributes: [("url.template", .Str("/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret", "codeVerifier", "refreshToken"], ["accessToken", "idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +124,7 @@ pub fn create_token_with_iam(req: CreateTokenWithIAMRequest) -> CreateTokenWithI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOOIDC.CreateTokenWithIAM", method: "SSOOIDC/CreateTokenWithIAM", system: "aws-api", attributes: [("url.template", .Str("/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["assertion", "codeVerifier", "refreshToken", "subjectToken"], ["accessToken", "idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => create_token_with_iam_match(f) }, { res, mode => distilled.json_body<CreateTokenWithIAMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +180,7 @@ pub fn register_client(req: RegisterClientRequest) -> RegisterClientResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOOIDC.RegisterClient", method: "SSOOIDC/RegisterClient", system: "aws-api", attributes: [("url.template", .Str("/client/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => register_client_match(f) }, { res, mode => distilled.json_body<RegisterClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +225,7 @@ pub fn start_device_authorization(req: StartDeviceAuthorizationRequest) -> Start
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOOIDC.StartDeviceAuthorization", method: "SSOOIDC/StartDeviceAuthorization", system: "aws-api", attributes: [("url.template", .Str("/device_authorization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => start_device_authorization_match(f) }, { res, mode => distilled.json_body<StartDeviceAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

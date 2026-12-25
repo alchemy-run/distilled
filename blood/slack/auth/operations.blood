@@ -29,6 +29,7 @@ pub fn list_teams(req: ListTeamsRequest) -> ListTeamsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.ListTeams", method: "Auth/ListTeams", system: "slack-api", attributes: [("url.template", .Str("/auth.teams.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -82,6 +83,7 @@ pub fn revoke_auth(req: RevokeAuthRequest) -> RevokeAuthResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.RevokeAuth", method: "Auth/RevokeAuth", system: "slack-api", attributes: [("url.template", .Str("/auth.revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("test", distilled.told(req.r#test))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RevokeAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn test_auth(req: TestAuthRequest) -> TestAuthResponse
     let target: str = "/auth.test"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Slack.TestAuth", method: "Auth/TestAuth", system: "slack-api", attributes: [("url.template", .Str("/auth.test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<TestAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

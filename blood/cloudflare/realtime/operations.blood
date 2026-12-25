@@ -38,6 +38,7 @@ pub fn accept_sip_call(req: AcceptSipCallRequest) -> AcceptSipCallResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.AcceptSipCall", method: "Realtime/AcceptSipCall", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/calls/{callId}/accept")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("callId", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_sip_call_match(f) }, { res, mode => distilled.json_body<AcceptSipCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn create_kit_livestream(req: CreateKitLivestreamRequest) -> CreateKitLivest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKitLivestream", method: "Realtime/CreateKitLivestream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/kit/{app_id}/livestreams")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateKitLivestreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -100,6 +102,7 @@ pub fn create_sfu_app(req: CreateSfuAppRequest) -> CreateSfuAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSfuApp", method: "Realtime/CreateSfuApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/sfu_apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_sfu_app_match(f) }, { res, mode => distilled.json_body<CreateSfuAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn create_sfu_app_legacy(req: CreateSfuAppLegacyRequest) -> CreateSfuAppLega
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSfuAppLegacy", method: "Realtime/CreateSfuAppLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSfuAppLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -165,6 +169,7 @@ pub fn create_sip_config(req: CreateSipConfigRequest) -> CreateSipConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSipConfig", method: "Realtime/CreateSipConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs")), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], ["signingSecret"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_sip_config_match(f) }, { res, mode => distilled.json_body<CreateSipConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +206,7 @@ pub fn create_turn_key(req: CreateTurnKeyRequest) -> CreateTurnKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTurnKey", method: "Realtime/CreateTurnKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/turn_keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_turn_key_match(f) }, { res, mode => distilled.json_body<CreateTurnKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +234,7 @@ pub fn create_turn_key_legacy(req: CreateTurnKeyLegacyRequest) -> CreateTurnKeyL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTurnKeyLegacy", method: "Realtime/CreateTurnKeyLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/turn_keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTurnKeyLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -251,6 +258,7 @@ pub fn delete_sfu_app(req: DeleteSfuAppRequest) -> DeleteSfuAppResponse
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSfuApp", method: "Realtime/DeleteSfuApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/sfu_apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sfu_app_match(f) }, { res, mode => distilled.json_body<DeleteSfuAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +282,7 @@ pub fn delete_sfu_app_legacy(req: DeleteSfuAppLegacyRequest) -> DeleteSfuAppLega
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSfuAppLegacy", method: "Realtime/DeleteSfuAppLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSfuAppLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -304,6 +313,7 @@ pub fn delete_sip_config(req: DeleteSipConfigRequest) -> ()
     distilled.push_label(mut target, "sipConfigId", req.sip_config_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSipConfig", method: "Realtime/DeleteSipConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs/{sipConfigId}")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.sip_config_id", .Str(req.sip_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("sipConfigId", distilled.to_value(req.sip_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sip_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +345,7 @@ pub fn delete_turn_key(req: DeleteTurnKeyRequest) -> DeleteTurnKeyResponse
     distilled.push_label(mut target, "key_id", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTurnKey", method: "Realtime/DeleteTurnKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/turn_keys/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_turn_key_match(f) }, { res, mode => distilled.json_body<DeleteTurnKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +369,7 @@ pub fn delete_turn_key_legacy(req: DeleteTurnKeyLegacyRequest) -> DeleteTurnKeyL
     distilled.push_label(mut target, "key_id", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTurnKeyLegacy", method: "Realtime/DeleteTurnKeyLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/turn_keys/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteTurnKeyLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -381,6 +393,7 @@ pub fn get_sfu_app(req: GetSfuAppRequest) -> GetSfuAppResponse
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSfuApp", method: "Realtime/GetSfuApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/sfu_apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sfu_app_match(f) }, { res, mode => distilled.json_body<GetSfuAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +418,7 @@ pub fn get_sfu_app_legacy(req: GetSfuAppLegacyRequest) -> GetSfuAppLegacyRespons
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSfuAppLegacy", method: "Realtime/GetSfuAppLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSfuAppLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -434,6 +448,7 @@ pub fn get_sip_call(req: GetSipCallRequest) -> GetSipCallResponse
     distilled.push_label(mut target, "callId", req.call_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSipCall", method: "Realtime/GetSipCall", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/calls/{callId}")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("callId", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sip_call_match(f) }, { res, mode => distilled.json_body<GetSipCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +485,7 @@ pub fn get_sip_config(req: GetSipConfigRequest) -> GetSipConfigResponse
     distilled.push_label(mut target, "sipConfigId", req.sip_config_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSipConfig", method: "Realtime/GetSipConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs/{sipConfigId}")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.sip_config_id", .Str(req.sip_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("sipConfigId", distilled.to_value(req.sip_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sip_config_match(f) }, { res, mode => distilled.json_body<GetSipConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +517,7 @@ pub fn get_turn_key(req: GetTurnKeyRequest) -> GetTurnKeyResponse
     distilled.push_label(mut target, "key_id", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTurnKey", method: "Realtime/GetTurnKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/turn_keys/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_turn_key_match(f) }, { res, mode => distilled.json_body<GetTurnKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +542,7 @@ pub fn get_turn_key_legacy(req: GetTurnKeyLegacyRequest) -> GetTurnKeyLegacyResp
     distilled.push_label(mut target, "key_id", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTurnKeyLegacy", method: "Realtime/GetTurnKeyLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/turn_keys/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTurnKeyLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -543,6 +561,7 @@ pub fn list_sfu_app_legacy(req: ListSfuAppLegacyRequest) -> Option<Vec<CallsApp>
     target.push("/calls/apps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSfuAppLegacy", method: "Realtime/ListSfuAppLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CallsApp>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -559,6 +578,7 @@ pub fn list_sfu_apps(req: ListSfuAppsRequest) -> Option<Vec<CallsApp>>
     target.push("/realtime/sfu_apps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSfuApps", method: "Realtime/ListSfuApps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/sfu_apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CallsApp>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -593,6 +613,7 @@ pub fn list_sip_configs(req: ListSipConfigsRequest) -> ListSipConfigsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSipConfigs", method: "Realtime/ListSipConfigs", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs")), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sip_configs_match(f) }, { res, mode => distilled.json_body<ListSipConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +640,7 @@ pub fn list_turn_key_legacy(req: ListTurnKeyLegacyRequest) -> Option<Vec<TurnKey
     target.push("/calls/turn_keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListTurnKeyLegacy", method: "Realtime/ListTurnKeyLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/turn_keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TurnKeyObject>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -635,6 +657,7 @@ pub fn list_turn_keys(req: ListTurnKeysRequest) -> Option<Vec<TurnKeyObject>>
     target.push("/realtime/turn_keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListTurnKeys", method: "Realtime/ListTurnKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/turn_keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TurnKeyObject>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -672,6 +695,7 @@ pub fn reject_sip_call(req: RejectSipCallRequest) -> RejectSipCallResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RejectSipCall", method: "Realtime/RejectSipCall", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/calls/{callId}/reject")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("callId", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_sip_call_match(f) }, { res, mode => distilled.json_body<RejectSipCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +734,7 @@ pub fn revoke_sip_config_previous_credentials(req: RevokeSipConfigPreviousCreden
     target.push("/previous-credentials")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.RevokeSipConfigPreviousCredentials", method: "Realtime/RevokeSipConfigPreviousCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs/{sipConfigId}/previous-credentials")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.sip_config_id", .Str(req.sip_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("sipConfigId", distilled.to_value(req.sip_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_sip_config_previous_credentials_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +768,7 @@ pub fn rotate_relay_token(req: RotateRelayTokenRequest) -> RotateRelayTokenRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RotateRelayToken", method: "Realtime/RotateRelayToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/moq/relays/{relay_id}/tokens/rotate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.relay_id", .Str(req.relay_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("relay_id", distilled.to_value(req.relay_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RotateRelayTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -763,6 +789,7 @@ pub fn rotate_sfu_app_secret(req: RotateSfuAppSecretRequest) -> RotateSfuAppSecr
     target.push("/secrets/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.RotateSfuAppSecret", method: "Realtime/RotateSfuAppSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RotateSfuAppSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -800,6 +827,7 @@ pub fn rotate_sip_config_credentials(req: RotateSipConfigCredentialsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RotateSipConfigCredentials", method: "Realtime/RotateSipConfigCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs/{sipConfigId}/rotate-credentials")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.sip_config_id", .Str(req.sip_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("sipConfigId", distilled.to_value(req.sip_config_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => rotate_sip_config_credentials_match(f) }, { res, mode => distilled.json_body<RotateSipConfigCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -844,6 +872,7 @@ pub fn terminate_sip_call(req: TerminateSipCallRequest) -> TerminateSipCallRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.TerminateSipCall", method: "Realtime/TerminateSipCall", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/calls/{callId}/terminate")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("callId", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_sip_call_match(f) }, { res, mode => distilled.json_body<TerminateSipCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +910,7 @@ pub fn update_sfu_app(req: UpdateSfuAppRequest) -> UpdateSfuAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSfuApp", method: "Realtime/UpdateSfuApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/sfu_apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sfu_app_match(f) }, { res, mode => distilled.json_body<UpdateSfuAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +941,7 @@ pub fn update_sfu_app_legacy(req: UpdateSfuAppLegacyRequest) -> UpdateSfuAppLega
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSfuAppLegacy", method: "Realtime/UpdateSfuAppLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSfuAppLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -950,6 +981,7 @@ pub fn update_sip_call_mix(req: UpdateSipCallMixRequest) -> UpdateSipCallMixResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSipCallMix", method: "Realtime/UpdateSipCallMix", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/calls/{callId}/mix")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("callId", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sip_call_mix_match(f) }, { res, mode => distilled.json_body<UpdateSipCallMixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1029,7 @@ pub fn update_sip_config(req: UpdateSipConfigRequest) -> UpdateSipConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSipConfig", method: "Realtime/UpdateSipConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/apps/{appId}/sip/configs/{sipConfigId}")), ("cloudflare.app_id", .Str(req.app_id.clone())), ("cloudflare.sip_config_id", .Str(req.sip_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("sipConfigId", distilled.to_value(req.sip_config_id))], ["signingSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_sip_config_match(f) }, { res, mode => distilled.json_body<UpdateSipConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1067,7 @@ pub fn update_turn_key(req: UpdateTurnKeyRequest) -> UpdateTurnKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateTurnKey", method: "Realtime/UpdateTurnKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/realtime/turn_keys/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_turn_key_match(f) }, { res, mode => distilled.json_body<UpdateTurnKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1097,7 @@ pub fn update_turn_key_legacy(req: UpdateTurnKeyLegacyRequest) -> UpdateTurnKeyL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateTurnKeyLegacy", method: "Realtime/UpdateTurnKeyLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/calls/turn_keys/{key_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateTurnKeyLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

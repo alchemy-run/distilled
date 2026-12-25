@@ -25,6 +25,7 @@ pub fn create_format_schema(req: CreateFormatSchemaRequest) -> CreateFormatSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFormatSchema", method: "FormatSchemaService/CreateFormatSchema", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/formatSchemas")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFormatSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_format_schema(req: DeleteFormatSchemaRequest) -> DeleteFormatSchem
     distilled.push_label(mut target, "formatSchemaName", req.format_schema_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFormatSchema", method: "FormatSchemaService/DeleteFormatSchema", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/formatSchemas/{formatSchemaName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.format_schema_name", .Str(req.format_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("formatSchemaName", distilled.to_value(req.format_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteFormatSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_format_schema(req: GetFormatSchemaRequest) -> GetFormatSchemaResponse
     distilled.push_label(mut target, "formatSchemaName", req.format_schema_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFormatSchema", method: "FormatSchemaService/GetFormatSchema", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/formatSchemas/{formatSchemaName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.format_schema_name", .Str(req.format_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("formatSchemaName", distilled.to_value(req.format_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFormatSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_format_schemas(req: ListFormatSchemasRequest) -> ListFormatSchemasRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFormatSchemas", method: "FormatSchemaService/ListFormatSchemas", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/formatSchemas")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFormatSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn update_format_schema(req: UpdateFormatSchemaRequest) -> UpdateFormatSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFormatSchema", method: "FormatSchemaService/UpdateFormatSchema", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/formatSchemas/{formatSchemaName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.format_schema_name", .Str(req.format_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("formatSchemaName", distilled.to_value(req.format_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFormatSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

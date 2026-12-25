@@ -34,6 +34,7 @@ pub fn activate_newsletter(req: ActivateNewsletterRequest) -> ActivateNewsletter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/activate"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.ActivateNewsletter", method: "Customerio/ActivateNewsletter", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_newsletter_match(f) }, { res, mode => distilled.json_body<ActivateNewsletterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn add_collection(req: AddCollectionRequest) -> AddCollectionResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.AddCollection", method: "Customerio/AddCollection", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_collection_match(f) }, { res, mode => distilled.json_body<AddCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn broadcast_action_links(req: BroadcastActionLinksRequest) -> BroadcastActi
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastActionLinks", method: "Customerio/BroadcastActionLinks", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("action_id", distilled.to_value(req.action_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_action_links_match(f) }, { res, mode => distilled.json_body<BroadcastActionLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn broadcast_action_metrics(req: BroadcastActionMetricsRequest) -> Broadcast
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastActionMetrics", method: "Customerio/BroadcastActionMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("action_id", distilled.to_value(req.action_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_action_metrics_match(f) }, { res, mode => distilled.json_body<BroadcastActionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn broadcast_actions(req: BroadcastActionsRequest) -> BroadcastActionsRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/broadcasts/{broadcast_id}/actions"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastActions", method: "Customerio/BroadcastActions", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_actions_match(f) }, { res, mode => distilled.json_body<BroadcastActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn broadcast_errors(req: BroadcastErrorsRequest) -> BroadcastErrorsResponse
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastErrors", method: "Customerio/BroadcastErrors", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("trigger_id", distilled.to_value(req.trigger_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_errors_match(f) }, { res, mode => distilled.json_body<BroadcastErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +293,7 @@ pub fn broadcast_links(req: BroadcastLinksRequest) -> BroadcastLinksResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/broadcasts/{broadcast_id}/metrics/links"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastLinks", method: "Customerio/BroadcastLinks", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("unique", distilled.told(req.unique))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_links_match(f) }, { res, mode => distilled.json_body<BroadcastLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +354,7 @@ pub fn broadcast_messages(req: BroadcastMessagesRequest) -> BroadcastMessagesRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/broadcasts/{broadcast_id}/messages"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastMessages", method: "Customerio/BroadcastMessages", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("metric", distilled.told(req.metric)), ("state", distilled.told(req.state)), ("type", distilled.told(req.r#type)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts)), ("get_tracked_responses", distilled.told(req.get_tracked_responses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_messages_match(f) }, { res, mode => distilled.json_body<BroadcastMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +398,7 @@ pub fn broadcast_metrics(req: BroadcastMetricsRequest) -> BroadcastMetricsRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/broadcasts/{broadcast_id}/metrics"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastMetrics", method: "Customerio/BroadcastMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_metrics_match(f) }, { res, mode => distilled.json_body<BroadcastMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +432,7 @@ pub fn broadcast_status(req: BroadcastStatusRequest) -> BroadcastStatusResponse
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "CustomerIo.BroadcastStatus", method: "Customerio/BroadcastStatus", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("trigger_id", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => broadcast_status_match(f) }, { res, mode => distilled.json_body<BroadcastStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +481,7 @@ pub fn campaign_action_links(req: CampaignActionLinksRequest) -> CampaignActionL
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.CampaignActionLinks", method: "Customerio/CampaignActionLinks", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("action_id", distilled.to_value(req.action_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type)), ("unique", distilled.told(req.unique))], [], [], []) }
     match move distilled.execute(op, to, call, { f => campaign_action_links_match(f) }, { res, mode => distilled.json_body<CampaignActionLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +554,7 @@ pub fn campaign_action_metrics(req: CampaignActionMetricsRequest) -> CampaignAct
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.CampaignActionMetrics", method: "Customerio/CampaignActionMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("action_id", distilled.to_value(req.action_id)), ("version", distilled.told(req.version)), ("res", distilled.told(req.res)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("tz", distilled.told(req.tz)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => campaign_action_metrics_match(f) }, { res, mode => distilled.json_body<CampaignActionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +595,7 @@ pub fn campaign_journey_metrics(req: CampaignJourneyMetricsRequest) -> CampaignJ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{campaign_id}/journey_metrics"))]
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     let op = described(distilled.Operation { name: "CustomerIo.CampaignJourneyMetrics", method: "Customerio/CampaignJourneyMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("resolution", distilled.to_value(req.resolution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => campaign_journey_metrics_match(f) }, { res, mode => distilled.json_body<CampaignJourneyMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +639,7 @@ pub fn campaign_link_metrics(req: CampaignLinkMetricsRequest) -> CampaignLinkMet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{campaign_id}/metrics/links"))]
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     let op = described(distilled.Operation { name: "CustomerIo.CampaignLinkMetrics", method: "Customerio/CampaignLinkMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("unique", distilled.told(req.unique))], [], [], []) }
     match move distilled.execute(op, to, call, { f => campaign_link_metrics_match(f) }, { res, mode => distilled.json_body<CampaignLinkMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +698,7 @@ pub fn campaign_metrics(req: CampaignMetricsRequest) -> CampaignMetricsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{campaign_id}/metrics"))]
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     let op = described(distilled.Operation { name: "CustomerIo.CampaignMetrics", method: "Customerio/CampaignMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("version", distilled.told(req.version)), ("res", distilled.told(req.res)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("tz", distilled.told(req.tz)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => campaign_metrics_match(f) }, { res, mode => distilled.json_body<CampaignMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +738,7 @@ pub fn cancel_broadcast_trigger(req: CancelBroadcastTriggerRequest) -> CancelBro
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "CustomerIo.CancelBroadcastTrigger", method: "Customerio/CancelBroadcastTrigger", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("trigger_id", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_broadcast_trigger_match(f) }, { res, mode => distilled.json_body<CancelBroadcastTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +778,7 @@ pub fn cancel_newsletter_trigger(req: CancelNewsletterTriggerRequest) -> CancelN
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     distilled.set_fact(mut facts, "customerio.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "CustomerIo.CancelNewsletterTrigger", method: "Customerio/CancelNewsletterTrigger", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("trigger_id", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_newsletter_trigger_match(f) }, { res, mode => distilled.json_body<CancelNewsletterTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +813,7 @@ pub fn check_collection_source(req: CheckCollectionSourceRequest) -> CheckCollec
     target.push("/check")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "CustomerIo.CheckCollectionSource", method: "Customerio/CheckCollectionSource", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections/sources/{source_id}/check")), ("customerio.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_collection_source_match(f) }, { res, mode => distilled.json_body<CheckCollectionSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +854,7 @@ pub fn create_asset(req: CreateAssetRequest) -> CreateAssetResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateAsset", method: "Customerio/CreateAsset", system: "customerio-api", attributes: [("url.template", .Str("/v1/assets/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_match(f) }, { res, mode => distilled.json_body<CreateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +889,7 @@ pub fn create_asset_folder(req: CreateAssetFolderRequest) -> CreateAssetFolderRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateAssetFolder", method: "Customerio/CreateAssetFolder", system: "customerio-api", attributes: [("url.template", .Str("/v1/assets/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_folder_match(f) }, { res, mode => distilled.json_body<CreateAssetFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +930,7 @@ pub fn create_collection_source(req: CreateCollectionSourceRequest) -> CreateCol
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateCollectionSource", method: "Customerio/CreateCollectionSource", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_key_id", "secret_access_key", "service_account_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_source_match(f) }, { res, mode => distilled.json_body<CreateCollectionSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +961,7 @@ pub fn create_man_segment(req: CreateManSegmentRequest) -> CreateManSegmentRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateManSegment", method: "Customerio/CreateManSegment", system: "customerio-api", attributes: [("url.template", .Str("/v1/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_man_segment_match(f) }, { res, mode => distilled.json_body<CreateManSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1020,7 @@ pub fn create_newsletter(req: CreateNewsletterRequest) -> CreateNewsletterRespon
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateNewsletter", method: "Customerio/CreateNewsletter", system: "customerio-api", attributes: [("url.template", .Str("/v1/newsletters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_newsletter_match(f) }, { res, mode => distilled.json_body<CreateNewsletterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1061,7 @@ pub fn create_newsletter_language_variant(req: CreateNewsletterLanguageVariantRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/language"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.CreateNewsletterLanguageVariant", method: "Customerio/CreateNewsletterLanguageVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_newsletter_language_variant_match(f) }, { res, mode => distilled.json_body<CreateNewsletterLanguageVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1095,7 @@ pub fn create_newsletter_test_group(req: CreateNewsletterTestGroupRequest) -> Cr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/test_groups"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.CreateNewsletterTestGroup", method: "Customerio/CreateNewsletterTestGroup", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_newsletter_test_group_match(f) }, { res, mode => distilled.json_body<CreateNewsletterTestGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1137,7 @@ pub fn create_newsletter_test_language_variant(req: CreateNewsletterTestLanguage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/test_group/{test_group_id}/language")), ("customerio.test_group_id", .Str(req.test_group_id.clone()))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.CreateNewsletterTestLanguageVariant", method: "Customerio/CreateNewsletterTestLanguageVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("test_group_id", distilled.to_value(req.test_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_newsletter_test_language_variant_match(f) }, { res, mode => distilled.json_body<CreateNewsletterTestLanguageVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1170,7 @@ pub fn create_snippet(req: CreateSnippetRequest) -> CreateSnippetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateSnippet", method: "Customerio/CreateSnippet", system: "customerio-api", attributes: [("url.template", .Str("/v1/snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snippet_match(f) }, { res, mode => distilled.json_body<CreateSnippetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1204,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.CreateWebhook", method: "Customerio/CreateWebhook", system: "customerio-api", attributes: [("url.template", .Str("/v1/reporting_webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1233,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/assets/files/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteAsset", method: "Customerio/DeleteAsset", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1233,6 +1262,7 @@ pub fn delete_asset_folder(req: DeleteAssetFolderRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/assets/folders/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteAssetFolder", method: "Customerio/DeleteAssetFolder", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1292,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteCollection", method: "Customerio/DeleteCollection", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1321,7 @@ pub fn delete_collection_source(req: DeleteCollectionSourceRequest) -> ()
     distilled.push_label(mut target, "source_id", req.source_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CustomerIo.DeleteCollectionSource", method: "Customerio/DeleteCollectionSource", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections/sources/{source_id}")), ("customerio.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1349,7 @@ pub fn delete_collection_sync(req: DeleteCollectionSyncRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/sync"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteCollectionSync", method: "Customerio/DeleteCollectionSync", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_sync_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1378,7 @@ pub fn delete_man_segment(req: DeleteManSegmentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/segments/{segment_id}"))]
     distilled.set_fact(mut facts, "customerio.segment_id", .Int(req.segment_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteManSegment", method: "Customerio/DeleteManSegment", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_man_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1379,6 +1413,7 @@ pub fn delete_newsletter_language_variant(req: DeleteNewsletterLanguageVariantRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/language/{language}")), ("customerio.language", .Str(req.language.clone()))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteNewsletterLanguageVariant", method: "Customerio/DeleteNewsletterLanguageVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_newsletter_language_variant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1444,7 @@ pub fn delete_newsletters(req: DeleteNewslettersRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteNewsletters", method: "Customerio/DeleteNewsletters", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_newsletters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1480,7 @@ pub fn delete_newsletter_test_language_variant(req: DeleteNewsletterTestLanguage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/test_group/{test_group_id}/language/{language}")), ("customerio.test_group_id", .Str(req.test_group_id.clone())), ("customerio.language", .Str(req.language.clone()))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteNewsletterTestLanguageVariant", method: "Customerio/DeleteNewsletterTestLanguageVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("test_group_id", distilled.to_value(req.test_group_id)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_newsletter_test_language_variant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1507,7 @@ pub fn delete_snippet(req: DeleteSnippetRequest) -> ()
     distilled.push_label(mut target, "snippet_name", req.snippet_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CustomerIo.DeleteSnippet", method: "Customerio/DeleteSnippet", system: "customerio-api", attributes: [("url.template", .Str("/v1/snippets/{snippet_name}")), ("customerio.snippet_name", .Str(req.snippet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snippet_name", distilled.to_value(req.snippet_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snippet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1531,7 @@ pub fn delete_suppression(req: DeleteSuppressionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/esp/suppression/{suppression_type}/{email_address}")), ("customerio.email_address", .Str(req.email_address.clone()))]
     distilled.set_fact(mut facts, "customerio.suppression_type", .Str(req.suppression_type.to_str()))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteSuppression", method: "Customerio/DeleteSuppression", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("suppression_type", distilled.to_value(req.suppression_type)), ("email_address", distilled.to_value(req.email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -1515,6 +1554,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/reporting_webhooks/{webhook_id}"))]
     distilled.set_fact(mut facts, "customerio.webhook_id", .Int(req.webhook_id))
     let op = described(distilled.Operation { name: "CustomerIo.DeleteWebhook", method: "Customerio/DeleteWebhook", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1582,7 @@ pub fn download_export(req: DownloadExportRequest) -> DownloadExportResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/exports/{export_id}/download"))]
     distilled.set_fact(mut facts, "customerio.export_id", .Int(req.export_id))
     let op = described(distilled.Operation { name: "CustomerIo.DownloadExport", method: "Customerio/DownloadExport", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_export_match(f) }, { res, mode => distilled.json_body<DownloadExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1622,7 @@ pub fn end_live_notification(req: EndLiveNotificationRequest) -> EndLiveNotifica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.EndLiveNotification", method: "Customerio/EndLiveNotification", system: "customerio-api", attributes: [("url.template", .Str("/v1/live_notifications/end"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => end_live_notification_match(f) }, { res, mode => distilled.json_body<EndLiveNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1626,6 +1668,7 @@ pub fn exchange_service_account_token(req: ExchangeServiceAccountTokenRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.ExchangeServiceAccountToken", method: "Customerio/ExchangeServiceAccountToken", system: "customerio-api", attributes: [("url.template", .Str("/v1/service_accounts/oauth/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_service_account_token_match(f) }, { res, mode => distilled.json_body<ExchangeServiceAccountTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1705,7 @@ pub fn export_deliveries_data(req: ExportDeliveriesDataRequest) -> ExportDeliver
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.ExportDeliveriesData", method: "Customerio/ExportDeliveriesData", system: "customerio-api", attributes: [("url.template", .Str("/v1/exports/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_deliveries_data_match(f) }, { res, mode => distilled.json_body<ExportDeliveriesDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1737,7 @@ pub fn export_people_data(req: ExportPeopleDataRequest) -> ExportPeopleDataRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.ExportPeopleData", method: "Customerio/ExportPeopleData", system: "customerio-api", attributes: [("url.template", .Str("/v1/exports/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_people_data_match(f) }, { res, mode => distilled.json_body<ExportPeopleDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1722,6 +1767,7 @@ pub fn get_account_audit_log(req: GetAccountAuditLogRequest) -> GetAccountAuditL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/account/audit_logs/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.GetAccountAuditLog", method: "Customerio/GetAccountAuditLog", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_audit_log_match(f) }, { res, mode => distilled.json_body<GetAccountAuditLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1748,6 +1794,7 @@ pub fn get_archived_message(req: GetArchivedMessageRequest) -> GetArchivedMessag
     target.push("/archived_message")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetArchivedMessage", method: "Customerio/GetArchivedMessage", system: "customerio-api", attributes: [("url.template", .Str("/v1/messages/{message_id}/archived_message")), ("customerio.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_archived_message_match(f) }, { res, mode => distilled.json_body<GetArchivedMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1822,7 @@ pub fn get_asset(req: GetAssetRequest) -> GetAssetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/assets/files/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.GetAsset", method: "Customerio/GetAsset", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_match(f) }, { res, mode => distilled.json_body<GetAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1802,6 +1850,7 @@ pub fn get_asset_folder(req: GetAssetFolderRequest) -> GetAssetFolderResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/assets/folders/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.GetAssetFolder", method: "Customerio/GetAssetFolder", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_folder_match(f) }, { res, mode => distilled.json_body<GetAssetFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1878,7 @@ pub fn get_broadcast(req: GetBroadcastRequest) -> GetBroadcastResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/broadcasts/{broadcast_id}"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetBroadcast", method: "Customerio/GetBroadcast", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_broadcast_match(f) }, { res, mode => distilled.json_body<GetBroadcastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1860,6 +1910,7 @@ pub fn get_broadcast_action(req: GetBroadcastActionRequest) -> GetBroadcastActio
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetBroadcastAction", method: "Customerio/GetBroadcastAction", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("action_id", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_broadcast_action_match(f) }, { res, mode => distilled.json_body<GetBroadcastActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1898,6 +1949,7 @@ pub fn get_broadcast_action_language(req: GetBroadcastActionLanguageRequest) -> 
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.GetBroadcastActionLanguage", method: "Customerio/GetBroadcastActionLanguage", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("action_id", distilled.to_value(req.action_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_broadcast_action_language_match(f) }, { res, mode => distilled.json_body<GetBroadcastActionLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1980,7 @@ pub fn get_campaign_action(req: GetCampaignActionRequest) -> GetCampaignActionRe
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCampaignAction", method: "Customerio/GetCampaignAction", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("action_id", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_action_match(f) }, { res, mode => distilled.json_body<GetCampaignActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1966,6 +2019,7 @@ pub fn get_campaign_action_translation(req: GetCampaignActionTranslationRequest)
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.GetCampaignActionTranslation", method: "Customerio/GetCampaignActionTranslation", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("action_id", distilled.to_value(req.action_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_action_translation_match(f) }, { res, mode => distilled.json_body<GetCampaignActionTranslationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2079,7 @@ pub fn get_campaign_messages(req: GetCampaignMessagesRequest) -> GetCampaignMess
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{campaign_id}/messages"))]
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCampaignMessages", method: "Customerio/GetCampaignMessages", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("type", distilled.told(req.r#type)), ("metric", distilled.told(req.metric)), ("drafts", distilled.told(req.drafts)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts)), ("get_tracked_responses", distilled.told(req.get_tracked_responses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_messages_match(f) }, { res, mode => distilled.json_body<GetCampaignMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2052,6 +2107,7 @@ pub fn get_campaigns(req: GetCampaignsRequest) -> GetCampaignsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{campaign_id}"))]
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCampaigns", method: "Customerio/GetCampaigns", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaigns_match(f) }, { res, mode => distilled.json_body<GetCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2076,6 +2132,7 @@ pub fn get_channels(req: GetChannelsRequest) -> GetChannelsResponse
     let target: str = "/v1/subscription_channels"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetChannels", method: "Customerio/GetChannels", system: "customerio-api", attributes: [("url.template", .Str("/v1/subscription_channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2094,6 +2151,7 @@ pub fn get_cio_allowlist(req: GetCioAllowlistRequest) -> GetCioAllowlistResponse
     let target: str = "/v1/info/ip_addresses"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetCioAllowlist", method: "Customerio/GetCioAllowlist", system: "customerio-api", attributes: [("url.template", .Str("/v1/info/ip_addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetCioAllowlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2118,6 +2176,7 @@ pub fn get_collection(req: GetCollectionRequest) -> GetCollectionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCollection", method: "Customerio/GetCollection", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_match(f) }, { res, mode => distilled.json_body<GetCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2162,6 +2221,7 @@ pub fn get_collection_contents(req: GetCollectionContentsRequest) -> GetCollecti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/content"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCollectionContents", method: "Customerio/GetCollectionContents", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id)), ("keys", distilled.told(req.keys)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_contents_match(f) }, { res, mode => distilled.json_body<GetCollectionContentsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2182,6 +2242,7 @@ pub fn get_collections(req: GetCollectionsRequest) -> GetCollectionsResponse
     let target: str = "/v1/collections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetCollections", method: "Customerio/GetCollections", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2202,6 +2263,7 @@ pub fn get_collection_source(req: GetCollectionSourceRequest) -> GetCollectionSo
     distilled.push_label(mut target, "source_id", req.source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetCollectionSource", method: "Customerio/GetCollectionSource", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections/sources/{source_id}")), ("customerio.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_source_match(f) }, { res, mode => distilled.json_body<GetCollectionSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2291,7 @@ pub fn get_collection_sync(req: GetCollectionSyncRequest) -> GetCollectionSyncRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/sync"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCollectionSync", method: "Customerio/GetCollectionSync", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_sync_match(f) }, { res, mode => distilled.json_body<GetCollectionSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2262,6 +2325,7 @@ pub fn get_collection_sync_rejects(req: GetCollectionSyncRejectsRequest) -> GetC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/sync/rejects"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCollectionSyncRejects", method: "Customerio/GetCollectionSyncRejects", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_sync_rejects_match(f) }, { res, mode => distilled.json_body<GetCollectionSyncRejectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2290,6 +2354,7 @@ pub fn get_collection_write(req: GetCollectionWriteRequest) -> GetCollectionWrit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/writes/{write_id}")), ("customerio.write_id", .Str(req.write_id.clone()))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetCollectionWrite", method: "Customerio/GetCollectionWrite", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id)), ("write_id", distilled.to_value(req.write_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_write_match(f) }, { res, mode => distilled.json_body<GetCollectionWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2324,6 +2389,7 @@ pub fn get_domain_suppressions_by_type(req: GetDomainSuppressionsByTypeRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/esp/domains/{domain_name}/suppression/{suppression_type}")), ("customerio.domain_name", .Str(req.domain_name.clone()))]
     distilled.set_fact(mut facts, "customerio.suppression_type", .Str(req.suppression_type.to_str()))
     let op = described(distilled.Operation { name: "CustomerIo.GetDomainSuppressionsByType", method: "Customerio/GetDomainSuppressionsByType", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain_name", distilled.to_value(req.domain_name)), ("suppression_type", distilled.to_value(req.suppression_type)), ("limit", distilled.told(req.limit)), ("start", distilled.told(req.start)), ("email", distilled.told(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetDomainSuppressionsByTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2346,6 +2412,7 @@ pub fn get_export(req: GetExportRequest) -> GetExportResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/exports/{export_id}"))]
     distilled.set_fact(mut facts, "customerio.export_id", .Int(req.export_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetExport", method: "Customerio/GetExport", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_match(f) }, { res, mode => distilled.json_body<GetExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2436,7 @@ pub fn get_import(req: GetImportRequest) -> GetImportResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/imports/{import_id}"))]
     distilled.set_fact(mut facts, "customerio.import_id", .Int(req.import_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetImport", method: "Customerio/GetImport", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2391,6 +2459,7 @@ pub fn get_live_notification(req: GetLiveNotificationRequest) -> GetLiveNotifica
     distilled.push_label(mut target, "instance_id", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetLiveNotification", method: "Customerio/GetLiveNotification", system: "customerio-api", attributes: [("url.template", .Str("/v1/live_notifications/{instance_id}")), ("customerio.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance_id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_live_notification_match(f) }, { res, mode => distilled.json_body<GetLiveNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2419,6 +2488,7 @@ pub fn get_message(req: GetMessageRequest) -> GetMessageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetMessage", method: "Customerio/GetMessage", system: "customerio-api", attributes: [("url.template", .Str("/v1/messages/{message_id}")), ("customerio.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_id", distilled.to_value(req.message_id)), ("get_tracked_responses", distilled.told(req.get_tracked_responses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_message_match(f) }, { res, mode => distilled.json_body<GetMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2461,6 +2531,7 @@ pub fn get_newsletter_links(req: GetNewsletterLinksRequest) -> GetNewsletterLink
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/metrics/links"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterLinks", method: "Customerio/GetNewsletterLinks", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("unique", distilled.told(req.unique))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_links_match(f) }, { res, mode => distilled.json_body<GetNewsletterLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2573,7 @@ pub fn get_newsletter_metrics(req: GetNewsletterMetricsRequest) -> GetNewsletter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/metrics"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterMetrics", method: "Customerio/GetNewsletterMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_metrics_match(f) }, { res, mode => distilled.json_body<GetNewsletterMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2555,6 +2627,7 @@ pub fn get_newsletter_msg_meta(req: GetNewsletterMsgMetaRequest) -> GetNewslette
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/messages"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterMsgMeta", method: "Customerio/GetNewsletterMsgMeta", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("metric", distilled.told(req.metric)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts)), ("get_tracked_responses", distilled.told(req.get_tracked_responses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_msg_meta_match(f) }, { res, mode => distilled.json_body<GetNewsletterMsgMetaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2581,6 +2654,7 @@ pub fn get_newsletters(req: GetNewslettersRequest) -> GetNewslettersResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletters", method: "Customerio/GetNewsletters", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletters_match(f) }, { res, mode => distilled.json_body<GetNewslettersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2609,6 +2683,7 @@ pub fn get_newsletter_test_groups(req: GetNewsletterTestGroupsRequest) -> GetNew
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/test_groups"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterTestGroups", method: "Customerio/GetNewsletterTestGroups", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_test_groups_match(f) }, { res, mode => distilled.json_body<GetNewsletterTestGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2639,6 +2714,7 @@ pub fn get_newsletter_variant(req: GetNewsletterVariantRequest) -> GetNewsletter
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     distilled.set_fact(mut facts, "customerio.content_id", .Int(req.content_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterVariant", method: "Customerio/GetNewsletterVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("content_id", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_variant_match(f) }, { res, mode => distilled.json_body<GetNewsletterVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2675,6 +2751,7 @@ pub fn get_newsletter_variant_translation(req: GetNewsletterVariantTranslationRe
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterVariantTranslation", method: "Customerio/GetNewsletterVariantTranslation", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_variant_translation_match(f) }, { res, mode => distilled.json_body<GetNewsletterVariantTranslationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2714,6 +2791,7 @@ pub fn get_newsletter_variant_translation_test(req: GetNewsletterVariantTranslat
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.GetNewsletterVariantTranslationTest", method: "Customerio/GetNewsletterVariantTranslationTest", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("test_group_id", distilled.to_value(req.test_group_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_newsletter_variant_translation_test_match(f) }, { res, mode => distilled.json_body<GetNewsletterVariantTranslationTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2742,6 +2820,7 @@ pub fn get_object_attributes(req: GetObjectAttributesRequest) -> GetObjectAttrib
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/objects/{object_type_id}/{object_id}/attributes")), ("customerio.object_id", .Str(req.object_id.clone()))]
     distilled.set_fact(mut facts, "customerio.object_type_id", .Int(req.object_type_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetObjectAttributes", method: "Customerio/GetObjectAttributes", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("object_type_id", distilled.to_value(req.object_type_id)), ("object_id", distilled.to_value(req.object_id)), ("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetObjectAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2774,6 +2853,7 @@ pub fn get_object_relationships(req: GetObjectRelationshipsRequest) -> GetObject
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/objects/{object_type_id}/{object_id}/relationships")), ("customerio.object_id", .Str(req.object_id.clone()))]
     distilled.set_fact(mut facts, "customerio.object_type_id", .Int(req.object_type_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetObjectRelationships", method: "Customerio/GetObjectRelationships", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("object_type_id", distilled.to_value(req.object_type_id)), ("object_id", distilled.to_value(req.object_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetObjectRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2806,6 +2886,7 @@ pub fn get_objects_filter(req: GetObjectsFilterRequest) -> GetObjectsFilterRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.GetObjectsFilter", method: "Customerio/GetObjectsFilter", system: "customerio-api", attributes: [("url.template", .Str("/v1/objects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetObjectsFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2822,6 +2903,7 @@ pub fn get_object_types(req: GetObjectTypesRequest) -> GetObjectTypesResponse
     let target: str = "/v1/object_types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetObjectTypes", method: "Customerio/GetObjectTypes", system: "customerio-api", attributes: [("url.template", .Str("/v1/object_types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetObjectTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2854,6 +2936,7 @@ pub fn get_optouts(req: GetOptoutsRequest) -> GetOptoutsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetOptouts", method: "Customerio/GetOptouts", system: "customerio-api", attributes: [("url.template", .Str("/v1/optouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetOptoutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2883,6 +2966,7 @@ pub fn get_people_by_id(req: GetPeopleByIdRequest) -> GetPeopleByIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.GetPeopleById", method: "Customerio/GetPeopleById", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_people_by_id_match(f) }, { res, mode => distilled.json_body<GetPeopleByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2906,6 +2990,7 @@ pub fn get_people_email(req: GetPeopleEmailRequest) -> GetPeopleEmailResponse
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPeopleEmail", method: "Customerio/GetPeopleEmail", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetPeopleEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2941,6 +3026,7 @@ pub fn get_people_filter(req: GetPeopleFilterRequest) -> GetPeopleFilterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.GetPeopleFilter", method: "Customerio/GetPeopleFilter", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetPeopleFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -2981,6 +3067,7 @@ pub fn get_person_activities(req: GetPersonActivitiesRequest) -> GetPersonActivi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonActivities", method: "Customerio/GetPersonActivities", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/activities")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_activities_match(f) }, { res, mode => distilled.json_body<GetPersonActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3010,6 +3097,7 @@ pub fn get_person_attributes(req: GetPersonAttributesRequest) -> GetPersonAttrib
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonAttributes", method: "Customerio/GetPersonAttributes", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/attributes")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_attributes_match(f) }, { res, mode => distilled.json_body<GetPersonAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3055,6 +3143,7 @@ pub fn get_person_messages(req: GetPersonMessagesRequest) -> GetPersonMessagesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonMessages", method: "Customerio/GetPersonMessages", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/messages")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_messages_match(f) }, { res, mode => distilled.json_body<GetPersonMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3086,6 +3175,7 @@ pub fn get_person_optouts(req: GetPersonOptoutsRequest) -> GetPersonOptoutsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonOptouts", method: "Customerio/GetPersonOptouts", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/optouts")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_optouts_match(f) }, { res, mode => distilled.json_body<GetPersonOptoutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3123,6 +3213,7 @@ pub fn get_person_relationships(req: GetPersonRelationshipsRequest) -> GetPerson
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonRelationships", method: "Customerio/GetPersonRelationships", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/relationships")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_relationships_match(f) }, { res, mode => distilled.json_body<GetPersonRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3150,6 +3241,7 @@ pub fn get_person_segments(req: GetPersonSegmentsRequest) -> GetPersonSegmentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonSegments", method: "Customerio/GetPersonSegments", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/segments")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_segments_match(f) }, { res, mode => distilled.json_body<GetPersonSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3183,6 +3275,7 @@ pub fn get_person_subscription_preferences(req: GetPersonSubscriptionPreferences
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetPersonSubscriptionPreferences", method: "Customerio/GetPersonSubscriptionPreferences", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/subscription_preferences")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_subscription_preferences_match(f) }, { res, mode => distilled.json_body<GetPersonSubscriptionPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3209,6 +3302,7 @@ pub fn get_segment(req: GetSegmentRequest) -> GetSegmentResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/segments/{segment_id}"))]
     distilled.set_fact(mut facts, "customerio.segment_id", .Int(req.segment_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetSegment", method: "Customerio/GetSegment", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_match(f) }, { res, mode => distilled.json_body<GetSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3329,7 @@ pub fn get_segment_count(req: GetSegmentCountRequest) -> GetSegmentCountResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/segments/{segment_id}/customer_count"))]
     distilled.set_fact(mut facts, "customerio.segment_id", .Int(req.segment_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetSegmentCount", method: "Customerio/GetSegmentCount", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_count_match(f) }, { res, mode => distilled.json_body<GetSegmentCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3262,6 +3357,7 @@ pub fn get_segment_dependencies(req: GetSegmentDependenciesRequest) -> GetSegmen
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/segments/{segment_id}/used_by"))]
     distilled.set_fact(mut facts, "customerio.segment_id", .Int(req.segment_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetSegmentDependencies", method: "Customerio/GetSegmentDependencies", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_dependencies_match(f) }, { res, mode => distilled.json_body<GetSegmentDependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3302,6 +3398,7 @@ pub fn get_segment_membership(req: GetSegmentMembershipRequest) -> GetSegmentMem
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/segments/{segment_id}/membership"))]
     distilled.set_fact(mut facts, "customerio.segment_id", .Int(req.segment_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetSegmentMembership", method: "Customerio/GetSegmentMembership", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_membership_match(f) }, { res, mode => distilled.json_body<GetSegmentMembershipResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3327,6 +3424,7 @@ pub fn get_sender(req: GetSenderRequest) -> GetSenderResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/sender_identities/{sender_id}"))]
     distilled.set_fact(mut facts, "customerio.sender_id", .Int(req.sender_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetSender", method: "Customerio/GetSender", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sender_id", distilled.to_value(req.sender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sender_match(f) }, { res, mode => distilled.json_body<GetSenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3353,6 +3451,7 @@ pub fn get_sender_usage(req: GetSenderUsageRequest) -> GetSenderUsageResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/sender_identities/{sender_id}/used_by"))]
     distilled.set_fact(mut facts, "customerio.sender_id", .Int(req.sender_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetSenderUsage", method: "Customerio/GetSenderUsage", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sender_id", distilled.to_value(req.sender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sender_usage_match(f) }, { res, mode => distilled.json_body<GetSenderUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3383,6 +3482,7 @@ pub fn get_subscription_center_token(req: GetSubscriptionCenterTokenRequest) -> 
     target.push("/token")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetSubscriptionCenterToken", method: "Customerio/GetSubscriptionCenterToken", system: "customerio-api", attributes: [("url.template", .Str("/v1/subscription_center/{customer_id}/token")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_center_token_match(f) }, { res, mode => distilled.json_body<GetSubscriptionCenterTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3405,6 +3505,7 @@ pub fn get_suppression(req: GetSuppressionRequest) -> GetSuppressionResponse
     distilled.push_label(mut target, "email_address", req.email_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetSuppression", method: "Customerio/GetSuppression", system: "customerio-api", attributes: [("url.template", .Str("/v1/esp/search_suppression/{email_address}")), ("customerio.email_address", .Str(req.email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email_address", distilled.to_value(req.email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetSuppressionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -3440,6 +3541,7 @@ pub fn get_suppression_by_type(req: GetSuppressionByTypeRequest) -> GetSuppressi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/esp/suppression/{suppression_type}"))]
     distilled.set_fact(mut facts, "customerio.suppression_type", .Str(req.suppression_type.to_str()))
     let op = described(distilled.Operation { name: "CustomerIo.GetSuppressionByType", method: "Customerio/GetSuppressionByType", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("suppression_type", distilled.to_value(req.suppression_type)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetSuppressionByTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -3459,6 +3561,7 @@ pub fn get_topics(req: GetTopicsRequest) -> GetTopicsResponse
     let target: str = "/v1/subscription_topics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.GetTopics", method: "Customerio/GetTopics", system: "customerio-api", attributes: [("url.template", .Str("/v1/subscription_topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<GetTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -3481,6 +3584,7 @@ pub fn get_transactional(req: GetTransactionalRequest) -> GetTransactionalRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/transactional/{transactional_id}"))]
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetTransactional", method: "Customerio/GetTransactional", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transactional_match(f) }, { res, mode => distilled.json_body<GetTransactionalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3513,6 +3617,7 @@ pub fn get_transactional_translation_by_id(req: GetTransactionalTranslationByIdR
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     distilled.set_fact(mut facts, "customerio.content_id", .Int(req.content_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetTransactionalTranslationById", method: "Customerio/GetTransactionalTranslationById", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("content_id", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transactional_translation_by_id_match(f) }, { res, mode => distilled.json_body<GetTransactionalTranslationByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3550,6 +3655,7 @@ pub fn get_transactional_variant(req: GetTransactionalVariantRequest) -> GetTran
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.GetTransactionalVariant", method: "Customerio/GetTransactionalVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transactional_variant_match(f) }, { res, mode => distilled.json_body<GetTransactionalVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3596,6 +3702,7 @@ pub fn get_variant_links(req: GetVariantLinksRequest) -> GetVariantLinksResponse
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     distilled.set_fact(mut facts, "customerio.content_id", .Int(req.content_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetVariantLinks", method: "Customerio/GetVariantLinks", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("content_id", distilled.to_value(req.content_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variant_links_match(f) }, { res, mode => distilled.json_body<GetVariantLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3642,6 +3749,7 @@ pub fn get_variant_metrics(req: GetVariantMetricsRequest) -> GetVariantMetricsRe
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     distilled.set_fact(mut facts, "customerio.content_id", .Int(req.content_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetVariantMetrics", method: "Customerio/GetVariantMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("content_id", distilled.to_value(req.content_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variant_metrics_match(f) }, { res, mode => distilled.json_body<GetVariantMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3667,6 +3775,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/reporting_webhooks/{webhook_id}"))]
     distilled.set_fact(mut facts, "customerio.webhook_id", .Int(req.webhook_id))
     let op = described(distilled.Operation { name: "CustomerIo.GetWebhook", method: "Customerio/GetWebhook", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3695,6 +3804,7 @@ pub fn get_workspace_audit_log(req: GetWorkspaceAuditLogRequest) -> GetWorkspace
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/audit_logs/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.GetWorkspaceAuditLog", method: "Customerio/GetWorkspaceAuditLog", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workspace_audit_log_match(f) }, { res, mode => distilled.json_body<GetWorkspaceAuditLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3745,6 +3855,7 @@ pub fn import(req: ImportRequest) -> ImportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.Import", method: "Customerio/Import", system: "customerio-api", attributes: [("url.template", .Str("/v1/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -3809,6 +3920,7 @@ pub fn list_account_audit_logs(req: ListAccountAuditLogsRequest) -> ListAccountA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListAccountAuditLogs", method: "Customerio/ListAccountAuditLogs", system: "customerio-api", attributes: [("url.template", .Str("/v1/account/audit_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("sort_order", distilled.told(req.sort_order)), ("cursor", distilled.told(req.cursor)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("user_id", distilled.told(req.user_id)), ("service_account_id", distilled.told(req.service_account_id)), ("ip_addr", distilled.told(req.ip_addr)), ("object_type", distilled.told(req.object_type)), ("object_id", distilled.told(req.object_id)), ("action", distilled.told(req.action)), ("attribute_name", distilled.told(req.attribute_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_audit_logs_match(f) }, { res, mode => distilled.json_body<ListAccountAuditLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3851,6 +3963,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> ListActivitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListActivities", method: "Customerio/ListActivities", system: "customerio-api", attributes: [("url.template", .Str("/v1/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name)), ("deleted", distilled.told(req.deleted)), ("customer_id", distilled.told(req.customer_id)), ("id_type", distilled.told(req.id_type)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -3884,6 +3997,7 @@ pub fn list_asset_folders(req: ListAssetFoldersRequest) -> ListAssetFoldersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListAssetFolders", method: "Customerio/ListAssetFolders", system: "customerio-api", attributes: [("url.template", .Str("/v1/assets/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("parent_folder_id", distilled.told(req.parent_folder_id)), ("direct_descendants_only", distilled.told(req.direct_descendants_only)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_folders_match(f) }, { res, mode => distilled.json_body<ListAssetFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3921,6 +4035,7 @@ pub fn list_assets(req: ListAssetsRequest) -> ListAssetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListAssets", method: "Customerio/ListAssets", system: "customerio-api", attributes: [("url.template", .Str("/v1/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("parent_folder_id", distilled.told(req.parent_folder_id)), ("direct_descendants_only", distilled.told(req.direct_descendants_only)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3940,6 +4055,7 @@ pub fn list_broadcasts(req: ListBroadcastsRequest) -> ListBroadcastsResponse
     let target: str = "/v1/broadcasts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListBroadcasts", method: "Customerio/ListBroadcasts", system: "customerio-api", attributes: [("url.template", .Str("/v1/broadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListBroadcastsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -3965,6 +4081,7 @@ pub fn list_broadcast_triggers(req: ListBroadcastTriggersRequest) -> ListBroadca
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/broadcasts/{broadcast_id}/triggers"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.ListBroadcastTriggers", method: "Customerio/ListBroadcastTriggers", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_broadcast_triggers_match(f) }, { res, mode => distilled.json_body<ListBroadcastTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4005,6 +4122,7 @@ pub fn list_campaign_actions(req: ListCampaignActionsRequest) -> ListCampaignAct
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{campaign_id}/actions"))]
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     let op = described(distilled.Operation { name: "CustomerIo.ListCampaignActions", method: "Customerio/ListCampaignActions", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_campaign_actions_match(f) }, { res, mode => distilled.json_body<ListCampaignActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4023,6 +4141,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     let target: str = "/v1/campaigns"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListCampaigns", method: "Customerio/ListCampaigns", system: "customerio-api", attributes: [("url.template", .Str("/v1/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4038,6 +4157,7 @@ pub fn list_collection_sources(req: ListCollectionSourcesRequest) -> ListCollect
     let target: str = "/v1/collections/sources"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListCollectionSources", method: "Customerio/ListCollectionSources", system: "customerio-api", attributes: [("url.template", .Str("/v1/collections/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListCollectionSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4053,6 +4173,7 @@ pub fn list_exports(req: ListExportsRequest) -> ListExportsResponse
     let target: str = "/v1/exports"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListExports", method: "Customerio/ListExports", system: "customerio-api", attributes: [("url.template", .Str("/v1/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4114,6 +4235,7 @@ pub fn list_messages(req: ListMessagesRequest) -> ListMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListMessages", method: "Customerio/ListMessages", system: "customerio-api", attributes: [("url.template", .Str("/v1/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("type", distilled.told(req.r#type)), ("metric", distilled.told(req.metric)), ("drafts", distilled.told(req.drafts)), ("campaign_id", distilled.told(req.campaign_id)), ("newsletter_id", distilled.told(req.newsletter_id)), ("action_id", distilled.told(req.action_id)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts)), ("get_tracked_responses", distilled.told(req.get_tracked_responses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4141,6 +4263,7 @@ pub fn list_newsletters(req: ListNewslettersRequest) -> ListNewslettersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListNewsletters", method: "Customerio/ListNewsletters", system: "customerio-api", attributes: [("url.template", .Str("/v1/newsletters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListNewslettersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4166,6 +4289,7 @@ pub fn list_newsletter_variants(req: ListNewsletterVariantsRequest) -> ListNewsl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/contents"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.ListNewsletterVariants", method: "Customerio/ListNewsletterVariants", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_newsletter_variants_match(f) }, { res, mode => distilled.json_body<ListNewsletterVariantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4184,6 +4308,7 @@ pub fn list_segments(req: ListSegmentsRequest) -> ListSegmentsResponse
     let target: str = "/v1/segments"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListSegments", method: "Customerio/ListSegments", system: "customerio-api", attributes: [("url.template", .Str("/v1/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4211,6 +4336,7 @@ pub fn list_senders(req: ListSendersRequest) -> ListSendersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListSenders", method: "Customerio/ListSenders", system: "customerio-api", attributes: [("url.template", .Str("/v1/sender_identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("hidden", distilled.told(req.hidden))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListSendersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4226,6 +4352,7 @@ pub fn list_snippets(req: ListSnippetsRequest) -> ListSnippetsResponse
     let target: str = "/v1/snippets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListSnippets", method: "Customerio/ListSnippets", system: "customerio-api", attributes: [("url.template", .Str("/v1/snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListSnippetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4242,6 +4369,7 @@ pub fn list_transactional(req: ListTransactionalRequest) -> ListTransactionalRes
     let target: str = "/v1/transactional"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListTransactional", method: "Customerio/ListTransactional", system: "customerio-api", attributes: [("url.template", .Str("/v1/transactional"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListTransactionalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4267,6 +4395,7 @@ pub fn list_transactional_variants(req: ListTransactionalVariantsRequest) -> Lis
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/transactional/{transactional_id}/contents"))]
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     let op = described(distilled.Operation { name: "CustomerIo.ListTransactionalVariants", method: "Customerio/ListTransactionalVariants", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transactional_variants_match(f) }, { res, mode => distilled.json_body<ListTransactionalVariantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4285,6 +4414,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     let target: str = "/v1/reporting_webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListWebhooks", method: "Customerio/ListWebhooks", system: "customerio-api", attributes: [("url.template", .Str("/v1/reporting_webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4356,6 +4486,7 @@ pub fn list_workspace_audit_logs(req: ListWorkspaceAuditLogsRequest) -> ListWork
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListWorkspaceAuditLogs", method: "Customerio/ListWorkspaceAuditLogs", system: "customerio-api", attributes: [("url.template", .Str("/v1/audit_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("sort_order", distilled.told(req.sort_order)), ("cursor", distilled.told(req.cursor)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time)), ("user_id", distilled.told(req.user_id)), ("service_account_id", distilled.told(req.service_account_id)), ("ip_addr", distilled.told(req.ip_addr)), ("object_type", distilled.told(req.object_type)), ("object_id", distilled.told(req.object_id)), ("action", distilled.told(req.action)), ("attribute_name", distilled.told(req.attribute_name)), ("campaign_id", distilled.told(req.campaign_id)), ("campaign_type", distilled.told(req.campaign_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspace_audit_logs_match(f) }, { res, mode => distilled.json_body<ListWorkspaceAuditLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4381,6 +4512,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     let target: str = "/v1/workspaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CustomerIo.ListWorkspaces", method: "Customerio/ListWorkspaces", system: "customerio-api", attributes: [("url.template", .Str("/v1/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4408,6 +4540,7 @@ pub fn poll_collection_sync(req: PollCollectionSyncRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/sync/poll"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.PollCollectionSync", method: "Customerio/PollCollectionSync", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_collection_sync_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4434,6 +4567,7 @@ pub fn post_suppression(req: PostSuppressionRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/esp/suppression/{suppression_type}/{email_address}")), ("customerio.email_address", .Str(req.email_address.clone()))]
     distilled.set_fact(mut facts, "customerio.suppression_type", .Str(req.suppression_type.to_str()))
     let op = described(distilled.Operation { name: "CustomerIo.PostSuppression", method: "Customerio/PostSuppression", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("suppression_type", distilled.to_value(req.suppression_type)), ("email_address", distilled.to_value(req.email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => customerio.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail customerio.api_error(found.id, failure)
@@ -4487,6 +4621,7 @@ pub fn put_collection_sync(req: PutCollectionSyncRequest) -> PutCollectionSyncRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/sync"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.PutCollectionSync", method: "Customerio/PutCollectionSync", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_collection_sync_match(f) }, { res, mode => distilled.json_body<PutCollectionSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4548,6 +4683,7 @@ pub fn schedule_newsletter(req: ScheduleNewsletterRequest) -> ScheduleNewsletter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/schedule"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.ScheduleNewsletter", method: "Customerio/ScheduleNewsletter", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_newsletter_match(f) }, { res, mode => distilled.json_body<ScheduleNewsletterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4613,6 +4749,7 @@ pub fn send_email(req: SendEmailRequest) -> SendEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendEmail", method: "Customerio/SendEmail", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/email"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_email_match(f) }, { res, mode => distilled.json_body<SendEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4658,6 +4795,7 @@ pub fn send_in_app(req: SendInAppRequest) -> SendInAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendInApp", method: "Customerio/SendInApp", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/in_app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_in_app_match(f) }, { res, mode => distilled.json_body<SendInAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4703,6 +4841,7 @@ pub fn send_inbox_message(req: SendInboxMessageRequest) -> SendInboxMessageRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendInboxMessage", method: "Customerio/SendInboxMessage", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/inbox_message"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_inbox_message_match(f) }, { res, mode => distilled.json_body<SendInboxMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4753,6 +4892,7 @@ pub fn send_newsletter(req: SendNewsletterRequest) -> SendNewsletterResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/send"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.SendNewsletter", method: "Customerio/SendNewsletter", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_newsletter_match(f) }, { res, mode => distilled.json_body<SendNewsletterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4813,6 +4953,7 @@ pub fn send_push(req: SendPushRequest) -> SendPushResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendPush", method: "Customerio/SendPush", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => send_push_match(f) }, { res, mode => distilled.json_body<SendPushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4860,6 +5001,7 @@ pub fn send_sms(req: SendSMSRequest) -> SendSMSResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendSMS", method: "Customerio/SendSMS", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_sms_match(f) }, { res, mode => distilled.json_body<SendSMSResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4920,6 +5062,7 @@ pub fn send_web_push(req: SendWebPushRequest) -> SendWebPushResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendWebPush", method: "Customerio/SendWebPush", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/web_push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => send_web_push_match(f) }, { res, mode => distilled.json_body<SendWebPushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4970,6 +5113,7 @@ pub fn send_whats_app(req: SendWhatsAppRequest) -> SendWhatsAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.SendWhatsApp", method: "Customerio/SendWhatsApp", system: "customerio-api", attributes: [("url.template", .Str("/v1/send/whatsapp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_whats_app_match(f) }, { res, mode => distilled.json_body<SendWhatsAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5018,6 +5162,7 @@ pub fn start_live_notification(req: StartLiveNotificationRequest) -> StartLiveNo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.StartLiveNotification", method: "Customerio/StartLiveNotification", system: "customerio-api", attributes: [("url.template", .Str("/v1/live_notifications/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_live_notification_match(f) }, { res, mode => distilled.json_body<StartLiveNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5069,6 +5214,7 @@ pub fn submit_collection_write(req: SubmitCollectionWriteRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/writes"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.SubmitCollectionWrite", method: "Customerio/SubmitCollectionWrite", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_collection_write_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5111,6 +5257,7 @@ pub fn transactional_links(req: TransactionalLinksRequest) -> TransactionalLinks
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/transactional/{transactional_id}/metrics/links"))]
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     let op = described(distilled.Operation { name: "CustomerIo.TransactionalLinks", method: "Customerio/TransactionalLinks", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps)), ("unique", distilled.told(req.unique))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transactional_links_match(f) }, { res, mode => distilled.json_body<TransactionalLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5165,6 +5312,7 @@ pub fn transactional_messages(req: TransactionalMessagesRequest) -> Transactiona
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/transactional/{transactional_id}/messages"))]
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     let op = described(distilled.Operation { name: "CustomerIo.TransactionalMessages", method: "Customerio/TransactionalMessages", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit)), ("metric", distilled.told(req.metric)), ("state", distilled.told(req.state)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts)), ("get_tracked_responses", distilled.told(req.get_tracked_responses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transactional_messages_match(f) }, { res, mode => distilled.json_body<TransactionalMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5203,6 +5351,7 @@ pub fn transactional_metrics(req: TransactionalMetricsRequest) -> TransactionalM
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/transactional/{transactional_id}/metrics"))]
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     let op = described(distilled.Operation { name: "CustomerIo.TransactionalMetrics", method: "Customerio/TransactionalMetrics", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("period", distilled.told(req.period)), ("steps", distilled.told(req.steps))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transactional_metrics_match(f) }, { res, mode => distilled.json_body<TransactionalMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5272,6 +5421,7 @@ pub fn trigger_broadcast(req: TriggerBroadcastRequest) -> TriggerBroadcastRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/campaigns/{broadcast_id}/triggers"))]
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     let op = described(distilled.Operation { name: "CustomerIo.TriggerBroadcast", method: "Customerio/TriggerBroadcast", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_broadcast_match(f) }, { res, mode => distilled.json_body<TriggerBroadcastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5324,6 +5474,7 @@ pub fn trigger_newsletter(req: TriggerNewsletterRequest) -> TriggerNewsletterRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/newsletters/{newsletter_id}/triggers"))]
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     let op = described(distilled.Operation { name: "CustomerIo.TriggerNewsletter", method: "Customerio/TriggerNewsletter", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_newsletter_match(f) }, { res, mode => distilled.json_body<TriggerNewsletterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5362,6 +5513,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/assets/files/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateAsset", method: "Customerio/UpdateAsset", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5400,6 +5552,7 @@ pub fn update_asset_folder(req: UpdateAssetFolderRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/assets/folders/{id}"))]
     distilled.set_fact(mut facts, "customerio.id", .Int(req.id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateAssetFolder", method: "Customerio/UpdateAssetFolder", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5440,6 +5593,7 @@ pub fn update_attribute_metadata(req: UpdateAttributeMetadataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateAttributeMetadata", method: "Customerio/UpdateAttributeMetadata", system: "customerio-api", attributes: [("url.template", .Str("/v1/data_index/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attribute_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5491,6 +5645,7 @@ pub fn update_broadcast_action(req: UpdateBroadcastActionRequest) -> UpdateBroad
     distilled.set_fact(mut facts, "customerio.broadcast_id", .Int(req.broadcast_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateBroadcastAction", method: "Customerio/UpdateBroadcastAction", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("action_id", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_broadcast_action_match(f) }, { res, mode => distilled.json_body<UpdateBroadcastActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5538,6 +5693,7 @@ pub fn update_broadcast_action_language(req: UpdateBroadcastActionLanguageReques
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateBroadcastActionLanguage", method: "Customerio/UpdateBroadcastActionLanguage", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("broadcast_id", distilled.to_value(req.broadcast_id)), ("action_id", distilled.to_value(req.action_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_broadcast_action_language_match(f) }, { res, mode => distilled.json_body<UpdateBroadcastActionLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5589,6 +5745,7 @@ pub fn update_campaign_action(req: UpdateCampaignActionRequest) -> UpdateCampaig
     distilled.set_fact(mut facts, "customerio.campaign_id", .Int(req.campaign_id))
     distilled.set_fact(mut facts, "customerio.action_id", .Int(req.action_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateCampaignAction", method: "Customerio/UpdateCampaignAction", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("action_id", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_action_match(f) }, { res, mode => distilled.json_body<UpdateCampaignActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5636,6 +5793,7 @@ pub fn update_campaign_action_translation(req: UpdateCampaignActionTranslationRe
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateCampaignActionTranslation", method: "Customerio/UpdateCampaignActionTranslation", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("campaign_id", distilled.to_value(req.campaign_id)), ("action_id", distilled.to_value(req.action_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_action_translation_match(f) }, { res, mode => distilled.json_body<UpdateCampaignActionTranslationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5689,6 +5847,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> UpdateCollectionRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateCollection", method: "Customerio/UpdateCollection", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_match(f) }, { res, mode => distilled.json_body<UpdateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5732,6 +5891,7 @@ pub fn update_collection_contents(req: UpdateCollectionContentsRequest) -> Updat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/collections/{collection_id}/content"))]
     distilled.set_fact(mut facts, "customerio.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateCollectionContents", method: "Customerio/UpdateCollectionContents", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_contents_match(f) }, { res, mode => distilled.json_body<UpdateCollectionContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5767,6 +5927,7 @@ pub fn update_event_metadata(req: UpdateEventMetadataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateEventMetadata", method: "Customerio/UpdateEventMetadata", system: "customerio-api", attributes: [("url.template", .Str("/v1/data_index/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5806,6 +5967,7 @@ pub fn update_live_notification(req: UpdateLiveNotificationRequest) -> UpdateLiv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateLiveNotification", method: "Customerio/UpdateLiveNotification", system: "customerio-api", attributes: [("url.template", .Str("/v1/live_notifications/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_live_notification_match(f) }, { res, mode => distilled.json_body<UpdateLiveNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5853,6 +6015,7 @@ pub fn update_newsletter_test_translation(req: UpdateNewsletterTestTranslationRe
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateNewsletterTestTranslation", method: "Customerio/UpdateNewsletterTestTranslation", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("test_group_id", distilled.to_value(req.test_group_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_newsletter_test_translation_match(f) }, { res, mode => distilled.json_body<UpdateNewsletterTestTranslationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5908,6 +6071,7 @@ pub fn update_newsletter_variant(req: UpdateNewsletterVariantRequest) -> UpdateN
     distilled.set_fact(mut facts, "customerio.newsletter_id", .Int(req.newsletter_id))
     distilled.set_fact(mut facts, "customerio.content_id", .Int(req.content_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateNewsletterVariant", method: "Customerio/UpdateNewsletterVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("content_id", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_newsletter_variant_match(f) }, { res, mode => distilled.json_body<UpdateNewsletterVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5954,6 +6118,7 @@ pub fn update_newsletter_variant_translation(req: UpdateNewsletterVariantTransla
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateNewsletterVariantTranslation", method: "Customerio/UpdateNewsletterVariantTranslation", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("newsletter_id", distilled.to_value(req.newsletter_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_newsletter_variant_translation_match(f) }, { res, mode => distilled.json_body<UpdateNewsletterVariantTranslationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5995,6 +6160,7 @@ pub fn update_person_optouts(req: UpdatePersonOptoutsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.UpdatePersonOptouts", method: "Customerio/UpdatePersonOptouts", system: "customerio-api", attributes: [("url.template", .Str("/v1/customers/{customer_id}/optouts")), ("customerio.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customer_id", distilled.to_value(req.customer_id)), ("id_type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_person_optouts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6027,6 +6193,7 @@ pub fn update_snippets(req: UpdateSnippetsRequest) -> UpdateSnippetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateSnippets", method: "Customerio/UpdateSnippets", system: "customerio-api", attributes: [("url.template", .Str("/v1/snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snippets_match(f) }, { res, mode => distilled.json_body<UpdateSnippetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6086,6 +6253,7 @@ pub fn update_transactional(req: UpdateTransactionalRequest) -> UpdateTransactio
     distilled.set_fact(mut facts, "customerio.transactional_id", .Int(req.transactional_id))
     distilled.set_fact(mut facts, "customerio.content_id", .Int(req.content_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateTransactional", method: "Customerio/UpdateTransactional", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("content_id", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_transactional_match(f) }, { res, mode => distilled.json_body<UpdateTransactionalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6139,6 +6307,7 @@ pub fn update_transactional_variant(req: UpdateTransactionalVariantRequest) -> U
         distilled.set_fact(mut facts, "customerio.language", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "CustomerIo.UpdateTransactionalVariant", method: "Customerio/UpdateTransactionalVariant", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("transactional_id", distilled.to_value(req.transactional_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_transactional_variant_match(f) }, { res, mode => distilled.json_body<UpdateTransactionalVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6177,6 +6346,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/reporting_webhooks/{webhook_id}"))]
     distilled.set_fact(mut facts, "customerio.webhook_id", .Int(req.webhook_id))
     let op = described(distilled.Operation { name: "CustomerIo.UpdateWebhook", method: "Customerio/UpdateWebhook", system: "customerio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

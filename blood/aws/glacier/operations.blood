@@ -48,6 +48,7 @@ pub fn abort_multipart_upload(req: AbortMultipartUploadInput) -> ()
     distilled.push_label(mut target, "uploadId", req.upload_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.AbortMultipartUpload", method: "Glacier/AbortMultipartUpload", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("uploadId", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_multipart_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn abort_vault_lock(req: AbortVaultLockInput) -> ()
     target.push("/lock-policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.AbortVaultLock", method: "Glacier/AbortVaultLock", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/lock-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_vault_lock_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +151,7 @@ pub fn add_tags_to_vault(req: AddTagsToVaultInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.AddTagsToVault", method: "Glacier/AddTagsToVault", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +239,7 @@ pub fn complete_multipart_upload(req: CompleteMultipartUploadInput) -> ArchiveCr
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.CompleteMultipartUpload", method: "Glacier/CompleteMultipartUpload", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-archive-size", distilled.told(req.archive_size)), ("x-amz-sha256-tree-hash", distilled.told(req.checksum))], [], [], [("Location", "location"), ("x-amz-sha256-tree-hash", "x-amz-sha256-tree-hash"), ("x-amz-archive-id", "x-amz-archive-id")]) }
     match move distilled.execute(op, to, call, { f => complete_multipart_upload_match(f) }, { res, mode => complete_multipart_upload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +290,7 @@ pub fn complete_vault_lock(req: CompleteVaultLockInput) -> ()
     distilled.push_label(mut target, "lockId", req.lock_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.CompleteVaultLock", method: "Glacier/CompleteVaultLock", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/lock-policy/{lockId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("lockId", distilled.to_value(req.lock_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_vault_lock_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +347,7 @@ pub fn create_vault(req: CreateVaultInput) -> CreateVaultOutput
     distilled.push_label(mut target, "vaultName", req.vault_name)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.CreateVault", method: "Glacier/CreateVault", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_vault_match(f) }, { res, mode => create_vault_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +403,7 @@ pub fn delete_archive(req: DeleteArchiveInput) -> ()
     distilled.push_label(mut target, "archiveId", req.archive_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.DeleteArchive", method: "Glacier/DeleteArchive", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/archives/{archiveId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("archiveId", distilled.to_value(req.archive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_archive_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +459,7 @@ pub fn delete_vault(req: DeleteVaultInput) -> ()
     distilled.push_label(mut target, "vaultName", req.vault_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.DeleteVault", method: "Glacier/DeleteVault", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +504,7 @@ pub fn delete_vault_access_policy(req: DeleteVaultAccessPolicyInput) -> ()
     target.push("/access-policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.DeleteVaultAccessPolicy", method: "Glacier/DeleteVaultAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vault_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +555,7 @@ pub fn delete_vault_notifications(req: DeleteVaultNotificationsInput) -> ()
     target.push("/notification-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.DeleteVaultNotifications", method: "Glacier/DeleteVaultNotifications", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/notification-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vault_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +608,7 @@ pub fn describe_job(req: DescribeJobInput) -> GlacierJobDescription
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.DescribeJob", method: "Glacier/DescribeJob", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_match(f) }, { res, mode => distilled.json_body<GlacierJobDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +663,7 @@ pub fn describe_vault(req: DescribeVaultInput) -> DescribeVaultOutput
     distilled.push_label(mut target, "vaultName", req.vault_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.DescribeVault", method: "Glacier/DescribeVault", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vault_match(f) }, { res, mode => distilled.json_body<DescribeVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +700,7 @@ pub fn get_data_retrieval_policy(req: GetDataRetrievalPolicyInput) -> GetDataRet
     target.push("/policies/data-retrieval")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.GetDataRetrievalPolicy", method: "Glacier/GetDataRetrievalPolicy", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/policies/data-retrieval"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_retrieval_policy_match(f) }, { res, mode => distilled.json_body<GetDataRetrievalPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +776,7 @@ pub fn get_job_output(req: GetJobOutputInput, f: ([u8]) -> () fails E) -> http.C
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.GetJobOutput", method: "Glacier/GetJobOutput", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/jobs/{jobId}/output"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("jobId", distilled.to_value(req.job_id)), ("Range", distilled.told(req.range))], [], [], [("x-amz-sha256-tree-hash", "x-amz-sha256-tree-hash"), ("Content-Range", "content-range"), ("Accept-Ranges", "accept-ranges"), ("Content-Type", "content-type"), ("x-amz-archive-description", "x-amz-archive-description")]) }
     match move distilled.download(op, to, call, { f => get_job_output_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -807,6 +821,7 @@ pub fn get_vault_access_policy(req: GetVaultAccessPolicyInput) -> Option<VaultAc
     target.push("/access-policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.GetVaultAccessPolicy", method: "Glacier/GetVaultAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_access_policy_match(f) }, { res, mode => distilled.json_body<Option<VaultAccessPolicy>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +872,7 @@ pub fn get_vault_lock(req: GetVaultLockInput) -> GetVaultLockOutput
     target.push("/lock-policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.GetVaultLock", method: "Glacier/GetVaultLock", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/lock-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_lock_match(f) }, { res, mode => distilled.json_body<GetVaultLockOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +926,7 @@ pub fn get_vault_notifications(req: GetVaultNotificationsInput) -> Option<VaultN
     target.push("/notification-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.GetVaultNotifications", method: "Glacier/GetVaultNotifications", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/notification-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_notifications_match(f) }, { res, mode => distilled.json_body<Option<VaultNotificationConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +983,7 @@ pub fn initiate_job(req: InitiateJobInput) -> InitiateJobOutput
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.InitiateJob", method: "Glacier/InitiateJob", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], [("Location", "location"), ("x-amz-job-id", "x-amz-job-id"), ("x-amz-job-output-path", "x-amz-job-output-path")]) }
     match move distilled.execute(op, to, call, { f => initiate_job_match(f) }, { res, mode => initiate_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1061,7 @@ pub fn initiate_multipart_upload(req: InitiateMultipartUploadInput) -> InitiateM
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.InitiateMultipartUpload", method: "Glacier/InitiateMultipartUpload", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/multipart-uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("x-amz-archive-description", distilled.told(req.archive_description)), ("x-amz-part-size", distilled.told(req.part_size))], [], [], [("Location", "location"), ("x-amz-multipart-upload-id", "x-amz-multipart-upload-id")]) }
     match move distilled.execute(op, to, call, { f => initiate_multipart_upload_match(f) }, { res, mode => initiate_multipart_upload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1130,7 @@ pub fn initiate_vault_lock(req: InitiateVaultLockInput) -> InitiateVaultLockOutp
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.InitiateVaultLock", method: "Glacier/InitiateVaultLock", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/lock-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], [("x-amz-lock-id", "x-amz-lock-id")]) }
     match move distilled.execute(op, to, call, { f => initiate_vault_lock_match(f) }, { res, mode => initiate_vault_lock_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1206,7 @@ pub fn list_jobs(req: ListJobsInput) -> ListJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.ListJobs", method: "Glacier/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker)), ("statuscode", distilled.told(req.statuscode)), ("completed", distilled.told(req.completed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1287,6 +1308,7 @@ pub fn list_multipart_uploads(req: ListMultipartUploadsInput) -> ListMultipartUp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.ListMultipartUploads", method: "Glacier/ListMultipartUploads", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/multipart-uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("limit", distilled.told(req.limit)), ("marker", distilled.told(req.marker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multipart_uploads_match(f) }, { res, mode => distilled.json_body<ListMultipartUploadsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1385,6 +1407,7 @@ pub fn list_parts(req: ListPartsInput) -> ListPartsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.ListParts", method: "Glacier/ListParts", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("uploadId", distilled.to_value(req.upload_id)), ("marker", distilled.told(req.marker)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_parts_match(f) }, { res, mode => distilled.json_body<ListPartsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1475,7 @@ pub fn list_provisioned_capacity(req: ListProvisionedCapacityInput) -> ListProvi
     target.push("/provisioned-capacity")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.ListProvisionedCapacity", method: "Glacier/ListProvisionedCapacity", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/provisioned-capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioned_capacity_match(f) }, { res, mode => distilled.json_body<ListProvisionedCapacityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1515,7 @@ pub fn list_tags_for_vault(req: ListTagsForVaultInput) -> ListTagsForVaultOutput
     target.push("/tags")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.ListTagsForVault", method: "Glacier/ListTagsForVault", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_vault_match(f) }, { res, mode => distilled.json_body<ListTagsForVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1574,7 @@ pub fn list_vaults(req: ListVaultsInput) -> ListVaultsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.ListVaults", method: "Glacier/ListVaults", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("marker", distilled.told(req.marker)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vaults_match(f) }, { res, mode => distilled.json_body<ListVaultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1649,7 @@ pub fn purchase_provisioned_capacity(req: PurchaseProvisionedCapacityInput) -> P
     target.push("/provisioned-capacity")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.PurchaseProvisionedCapacity", method: "Glacier/PurchaseProvisionedCapacity", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/provisioned-capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], [("x-amz-capacity-id", "x-amz-capacity-id")]) }
     match move distilled.execute(op, to, call, { f => purchase_provisioned_capacity_match(f) }, { res, mode => purchase_provisioned_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1698,7 @@ pub fn remove_tags_from_vault(req: RemoveTagsFromVaultInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.RemoveTagsFromVault", method: "Glacier/RemoveTagsFromVault", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1744,7 @@ pub fn set_data_retrieval_policy(req: SetDataRetrievalPolicyInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.SetDataRetrievalPolicy", method: "Glacier/SetDataRetrievalPolicy", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/policies/data-retrieval"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_data_retrieval_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1763,6 +1792,7 @@ pub fn set_vault_access_policy(req: SetVaultAccessPolicyInput) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.SetVaultAccessPolicy", method: "Glacier/SetVaultAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_vault_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1828,6 +1858,7 @@ pub fn set_vault_notifications(req: SetVaultNotificationsInput) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.SetVaultNotifications", method: "Glacier/SetVaultNotifications", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/notification-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_vault_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1945,7 @@ pub fn upload_archive(req: UploadArchiveInput) -> ArchiveCreationOutput
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.UploadArchive", method: "Glacier/UploadArchive", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/archives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultName", distilled.to_value(req.vault_name)), ("accountId", distilled.to_value(req.account_id)), ("x-amz-archive-description", distilled.told(req.archive_description)), ("x-amz-sha256-tree-hash", distilled.told(req.checksum))], [], [], [("Location", "location"), ("x-amz-sha256-tree-hash", "x-amz-sha256-tree-hash"), ("x-amz-archive-id", "x-amz-archive-id")]) }
     match move distilled.execute(op, to, call, { f => upload_archive_match(f) }, { res, mode => upload_archive_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2036,7 @@ pub fn upload_multipart_part(req: UploadMultipartPartInput) -> UploadMultipartPa
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Glacier.UploadMultipartPart", method: "Glacier/UploadMultipartPart", system: "aws-api", attributes: [("url.template", .Str("/{accountId}/vaults/{vaultName}/multipart-uploads/{uploadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("vaultName", distilled.to_value(req.vault_name)), ("uploadId", distilled.to_value(req.upload_id)), ("x-amz-sha256-tree-hash", distilled.told(req.checksum)), ("Content-Range", distilled.told(req.range))], [], [], [("x-amz-sha256-tree-hash", "x-amz-sha256-tree-hash")]) }
     match move distilled.execute(op, to, call, { f => upload_multipart_part_match(f) }, { res, mode => upload_multipart_part_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

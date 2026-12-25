@@ -39,6 +39,7 @@ pub fn acquire_ssrs_lease_instances(req: AcquireSsrsLeaseInstancesRequest) -> Sq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.AcquireSsrsLeaseInstances", method: "sqladmin/AcquireSsrsLeaseInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/acquireSsrsLease")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acquire_ssrs_lease_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesAcquireSsrsLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn add_entra_id_certificate_instances(req: AddEntraIdCertificateInstancesReq
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.AddEntraIdCertificateInstances", method: "sqladmin/AddEntraIdCertificateInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/addEntraIdCertificate")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => add_entra_id_certificate_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn add_server_ca_instances(req: AddServerCaInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.AddServerCaInstances", method: "sqladmin/AddServerCaInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/addServerCa")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => add_server_ca_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn add_server_certificate_instances(req: AddServerCertificateInstancesReques
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.AddServerCertificateInstances", method: "sqladmin/AddServerCertificateInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/addServerCertificate")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => add_server_certificate_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.CancelOperations", method: "sqladmin/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/operations/{operation}/cancel")), ("gcp.project", .Str(req.project.clone())), ("gcp.operation", .Str(req.operation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("operation", distilled.to_value(req.operation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +250,7 @@ pub fn clone_instances(req: CloneInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.CloneInstances", method: "sqladmin/CloneInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/clone")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => clone_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn connect_resolve(req: ConnectResolveRequest) -> ConnectSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ConnectResolve", method: "sqladmin/ConnectResolve", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/locations/{location}/dns/{dnsName}:resolveConnectSettings")), ("gcp.location", .Str(req.location.clone())), ("gcp.dns_name", .Str(req.dns_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location)), ("dnsName", distilled.to_value(req.dns_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_resolve_match(f) }, { res, mode => distilled.json_body<ConnectSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +345,7 @@ pub fn create_backup_backups(req: CreateBackupBackupsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.CreateBackupBackups", method: "sqladmin/CreateBackupBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_backup_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +397,7 @@ pub fn create_blue_green_deployments(req: CreateBlueGreenDeploymentsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.CreateBlueGreenDeployments", method: "sqladmin/CreateBlueGreenDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+parent}/blueGreenDeployments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blueGreenDeploymentId", distilled.told(req.blue_green_deployment_id)), ("parent", distilled.to_value(req.parent))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_blue_green_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +446,7 @@ pub fn create_ephemeral_ssl_certs(req: CreateEphemeralSslCertsRequest) -> SslCer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.CreateEphemeralSslCerts", method: "sqladmin/CreateEphemeralSslCerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/createEphemeral")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location)), ("instance", distilled.to_value(req.instance))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ephemeral_ssl_certs_match(f) }, { res, mode => distilled.json_body<SslCert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +481,7 @@ pub fn delete_backup_backups(req: DeleteBackupBackupsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteBackupBackups", method: "sqladmin/DeleteBackupBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +520,7 @@ pub fn delete_backup_runs(req: DeleteBackupRunsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteBackupRuns", method: "sqladmin/DeleteBackupRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/backupRuns/{id}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_runs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +557,7 @@ pub fn delete_blue_green_deployments(req: DeleteBlueGreenDeploymentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteBlueGreenDeployments", method: "sqladmin/DeleteBlueGreenDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("deleteOldSource", distilled.told(req.delete_old_source))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_blue_green_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +594,7 @@ pub fn delete_customer_managed_certificates(req: DeleteCustomerManagedCertificat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteCustomerManagedCertificates", method: "sqladmin/DeleteCustomerManagedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.certificate_bundle", .Str(req.certificate_bundle.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("certificateBundle", distilled.to_value(req.certificate_bundle))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_customer_managed_certificates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +635,7 @@ pub fn delete_databases(req: DeleteDatabasesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteDatabases", method: "sqladmin/DeleteDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/databases/{database}")), ("gcp.database", .Str(req.database.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("database", distilled.to_value(req.database)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +686,7 @@ pub fn delete_instances(req: DeleteInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteInstances", method: "sqladmin/DeleteInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("finalBackupDescription", distilled.told(req.final_backup_description)), ("finalBackupExpiryTime", distilled.told(req.final_backup_expiry_time)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("finalBackupTtlDays", distilled.told(req.final_backup_ttl_days)), ("enableFinalBackup", distilled.told(req.enable_final_backup))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +725,7 @@ pub fn delete_ssl_certs(req: DeleteSslCertsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteSslCerts", method: "sqladmin/DeleteSslCerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}")), ("gcp.project", .Str(req.project.clone())), ("gcp.sha1_fingerprint", .Str(req.sha1_fingerprint.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("sha1Fingerprint", distilled.to_value(req.sha1_fingerprint)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_ssl_certs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +772,7 @@ pub fn delete_users(req: DeleteUsersRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqladmin.DeleteUsers", method: "sqladmin/DeleteUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/users")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.told(req.name)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("host", distilled.told(req.host))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +819,7 @@ pub fn demote_instances(req: DemoteInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.DemoteInstances", method: "sqladmin/DemoteInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/demote")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => demote_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +864,7 @@ pub fn demote_master_instances(req: DemoteMasterInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.DemoteMasterInstances", method: "sqladmin/DemoteMasterInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/demoteMaster")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project))], ["password"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => demote_master_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +916,7 @@ pub fn execute_sql_instances(req: ExecuteSqlInstancesRequest) -> SqlInstancesExe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ExecuteSqlInstances", method: "sqladmin/ExecuteSqlInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/executeSql")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sql_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesExecuteSqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +966,7 @@ pub fn execute_sql_read_only_instances(req: ExecuteSqlReadOnlyInstancesRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ExecuteSqlReadOnlyInstances", method: "sqladmin/ExecuteSqlReadOnlyInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/executeSqlReadOnly")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], ["passwordSecretVersion"], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sql_read_only_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesExecuteSqlReadOnlyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1011,7 @@ pub fn export_instances(req: ExportInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ExportInstances", method: "sqladmin/ExportInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/export")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], ["privateKeyPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => export_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1061,7 @@ pub fn failover_instances(req: FailoverInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.FailoverInstances", method: "sqladmin/FailoverInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/failover")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => failover_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1108,7 @@ pub fn generate_ephemeral_cert_connect(req: GenerateEphemeralCertConnectRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.GenerateEphemeralCertConnect", method: "sqladmin/GenerateEphemeralCertConnect", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}:generateEphemeralCert")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => generate_ephemeral_cert_connect_match(f) }, { res, mode => distilled.json_body<GenerateEphemeralCertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1140,7 @@ pub fn get_backup_backups(req: GetBackupBackupsRequest) -> Backup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetBackupBackups", method: "sqladmin/GetBackupBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_backup_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1175,7 @@ pub fn get_backup_runs(req: GetBackupRunsRequest) -> BackupRun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetBackupRuns", method: "sqladmin/GetBackupRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/backupRuns/{id}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_runs_match(f) }, { res, mode => distilled.json_body<BackupRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1208,7 @@ pub fn get_blue_green_deployments(req: GetBlueGreenDeploymentsRequest) -> BlueGr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetBlueGreenDeployments", method: "sqladmin/GetBlueGreenDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blue_green_deployments_match(f) }, { res, mode => distilled.json_body<BlueGreenDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1243,7 @@ pub fn get_connect(req: GetConnectRequest) -> ConnectSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetConnect", method: "sqladmin/GetConnect", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/connectSettings")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("readTime", distilled.told(req.read_time)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connect_match(f) }, { res, mode => distilled.json_body<ConnectSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1280,7 @@ pub fn get_databases(req: GetDatabasesRequest) -> Database
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetDatabases", method: "sqladmin/GetDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/databases/{database}")), ("gcp.database", .Str(req.database.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("database", distilled.to_value(req.database)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_databases_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1316,7 @@ pub fn get_disk_shrink_config_projects_instances(req: GetDiskShrinkConfigProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetDiskShrinkConfigProjectsInstances", method: "sqladmin/GetDiskShrinkConfigProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/getDiskShrinkConfig")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_disk_shrink_config_projects_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesGetDiskShrinkConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1350,7 @@ pub fn get_instances(req: GetInstancesRequest) -> DatabaseInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetInstances", method: "sqladmin/GetInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_instances_match(f) }, { res, mode => distilled.json_body<DatabaseInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1388,7 @@ pub fn get_latest_recovery_time_projects_instances(req: GetLatestRecoveryTimePro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetLatestRecoveryTimeProjectsInstances", method: "sqladmin/GetLatestRecoveryTimeProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/getLatestRecoveryTime")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("sourceInstanceDeletionTime", distilled.told(req.source_instance_deletion_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_recovery_time_projects_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesGetLatestRecoveryTimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1422,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetOperations", method: "sqladmin/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/operations/{operation}")), ("gcp.operation", .Str(req.operation.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("operation", distilled.to_value(req.operation)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1457,7 @@ pub fn get_ssl_certs(req: GetSslCertsRequest) -> SslCert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetSslCerts", method: "sqladmin/GetSslCerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/sslCerts/{sha1Fingerprint}")), ("gcp.sha1_fingerprint", .Str(req.sha1_fingerprint.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sha1Fingerprint", distilled.to_value(req.sha1_fingerprint)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ssl_certs_match(f) }, { res, mode => distilled.json_body<SslCert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1498,7 @@ pub fn get_users(req: GetUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.GetUsers", method: "sqladmin/GetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/users/{name}")), ("gcp.name", .Str(req.name.clone())), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("host", distilled.told(req.host)), ("location", distilled.told(req.location)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1542,7 @@ pub fn import_instances(req: ImportInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ImportInstances", method: "sqladmin/ImportInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/import")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location))], ["privateKeyPassword", "pvkPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => import_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1565,6 +1602,7 @@ pub fn insert_backup_runs(req: InsertBackupRunsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.InsertBackupRuns", method: "sqladmin/InsertBackupRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/backupRuns")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => insert_backup_runs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1656,7 @@ pub fn insert_databases(req: InsertDatabasesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.InsertDatabases", method: "sqladmin/InsertDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/databases")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => insert_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1755,7 @@ pub fn insert_instances(req: InsertInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.InsertInstances", method: "sqladmin/InsertInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => insert_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1759,6 +1799,7 @@ pub fn insert_ssl_certs(req: InsertSslCertsRequest) -> SslCertsInsertResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.InsertSslCerts", method: "sqladmin/InsertSslCerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/sslCerts")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["certPrivateKey", "privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => insert_ssl_certs_match(f) }, { res, mode => distilled.json_body<SslCertsInsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1858,7 @@ pub fn insert_users(req: InsertUsersRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.InsertUsers", method: "sqladmin/InsertUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/users")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], ["password"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => insert_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1901,7 @@ pub fn list_backup_runs(req: ListBackupRunsRequest) -> BackupRunsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListBackupRuns", method: "sqladmin/ListBackupRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/backupRuns")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_runs_match(f) }, { res, mode => distilled.json_body<BackupRunsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1975,7 @@ pub fn list_backups_backups(req: ListBackupsBackupsRequest) -> ListBackupsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListBackupsBackups", method: "sqladmin/ListBackupsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => list_backups_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1989,6 +2033,7 @@ pub fn list_blue_green_deployments(req: ListBlueGreenDeploymentsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListBlueGreenDeployments", method: "sqladmin/ListBlueGreenDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+parent}/blueGreenDeployments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_blue_green_deployments_match(f) }, { res, mode => distilled.json_body<ListBlueGreenDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2036,6 +2081,7 @@ pub fn list_customer_managed_certificates(req: ListCustomerManagedCertificatesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListCustomerManagedCertificates", method: "sqladmin/ListCustomerManagedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/customerManagedCertificates")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_managed_certificates_match(f) }, { res, mode => distilled.json_body<ListCustomerManagedCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2071,6 +2117,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> DatabasesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListDatabases", method: "sqladmin/ListDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/databases")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_match(f) }, { res, mode => distilled.json_body<DatabasesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2155,7 @@ pub fn list_entra_id_certificates_instances(req: ListEntraIdCertificatesInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListEntraIdCertificatesInstances", method: "sqladmin/ListEntraIdCertificatesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/listEntraIdCertificates")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entra_id_certificates_instances_match(f) }, { res, mode => distilled.json_body<InstancesListEntraIdCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2189,7 @@ pub fn list_flags(req: ListFlagsRequest) -> FlagsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListFlags", method: "sqladmin/ListFlags", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/flags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("flagScope", distilled.told(req.flag_scope)), ("databaseVersion", distilled.told(req.database_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flags_match(f) }, { res, mode => distilled.json_body<FlagsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2182,6 +2231,7 @@ pub fn list_instances(req: ListInstancesRequest) -> InstancesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListInstances", method: "sqladmin/ListInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<InstancesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2258,6 +2308,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListOperations", method: "sqladmin/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/operations")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location)), ("pageToken", distilled.told(req.page_token)), ("instance", distilled.told(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<OperationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2329,6 +2380,7 @@ pub fn list_server_cas_instances(req: ListServerCasInstancesRequest) -> Instance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListServerCasInstances", method: "sqladmin/ListServerCasInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/listServerCas")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_cas_instances_match(f) }, { res, mode => distilled.json_body<InstancesListServerCasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2419,7 @@ pub fn list_server_certificates_instances(req: ListServerCertificatesInstancesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListServerCertificatesInstances", method: "sqladmin/ListServerCertificatesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/listServerCertificates")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_certificates_instances_match(f) }, { res, mode => distilled.json_body<InstancesListServerCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2452,7 @@ pub fn list_ssl_certs(req: ListSslCertsRequest) -> SslCertsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListSslCerts", method: "sqladmin/ListSslCerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/sslCerts")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ssl_certs_match(f) }, { res, mode => distilled.json_body<SslCertsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2430,6 +2484,7 @@ pub fn list_tiers(req: ListTiersRequest) -> TiersListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListTiers", method: "sqladmin/ListTiers", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/tiers")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tiers_match(f) }, { res, mode => distilled.json_body<TiersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2465,6 +2520,7 @@ pub fn list_users(req: ListUsersRequest) -> UsersListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListUsers", method: "sqladmin/ListUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/users")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<UsersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2497,6 +2553,7 @@ pub fn list_workload_captures(req: ListWorkloadCapturesRequest) -> WorkloadCaptu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqladmin.ListWorkloadCaptures", method: "sqladmin/ListWorkloadCaptures", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/workloadCaptures")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workload_captures_match(f) }, { res, mode => distilled.json_body<WorkloadCapturesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2548,6 +2605,7 @@ pub fn patch_databases(req: PatchDatabasesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.PatchDatabases", method: "sqladmin/PatchDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/databases/{database}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.database", .Str(req.database.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("database", distilled.to_value(req.database)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => patch_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2654,6 +2712,7 @@ pub fn patch_instances(req: PatchInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.PatchInstances", method: "sqladmin/PatchInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("reconcilePscNetworkingForce", distilled.told(req.reconcile_psc_networking_force)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location)), ("reconcilePscNetworking", distilled.told(req.reconcile_psc_networking))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => patch_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2698,6 +2757,7 @@ pub fn perform_disk_shrink_projects_instances(req: PerformDiskShrinkProjectsInst
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.PerformDiskShrinkProjectsInstances", method: "sqladmin/PerformDiskShrinkProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/performDiskShrink")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => perform_disk_shrink_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2746,6 +2806,7 @@ pub fn point_in_time_restore_instances(req: PointInTimeRestoreInstancesRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.PointInTimeRestoreInstances", method: "sqladmin/PointInTimeRestoreInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+parent}:pointInTimeRestore")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => point_in_time_restore_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2790,6 +2851,7 @@ pub fn pre_check_major_version_upgrade_instances(req: PreCheckMajorVersionUpgrad
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.PreCheckMajorVersionUpgradeInstances", method: "sqladmin/PreCheckMajorVersionUpgradeInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/preCheckMajorVersionUpgrade")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => pre_check_major_version_upgrade_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2832,6 +2894,7 @@ pub fn promote_replica_instances(req: PromoteReplicaInstancesRequest) -> Operati
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.PromoteReplicaInstances", method: "sqladmin/PromoteReplicaInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/promoteReplica")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("failover", distilled.told(req.failover)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => promote_replica_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2876,6 +2939,7 @@ pub fn reconcile_networking_projects_instances(req: ReconcileNetworkingProjectsI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ReconcileNetworkingProjectsInstances", method: "sqladmin/ReconcileNetworkingProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}:reconcileNetworking")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => reconcile_networking_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2920,6 +2984,7 @@ pub fn reencrypt_instances(req: ReencryptInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ReencryptInstances", method: "sqladmin/ReencryptInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/reencrypt")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => reencrypt_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2958,6 +3023,7 @@ pub fn release_ssrs_lease_instances(req: ReleaseSsrsLeaseInstancesRequest) -> Sq
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.ReleaseSsrsLeaseInstances", method: "sqladmin/ReleaseSsrsLeaseInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/releaseSsrsLease")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_ssrs_lease_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesReleaseSsrsLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3002,6 +3068,7 @@ pub fn reschedule_maintenance_projects_instances(req: RescheduleMaintenanceProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.RescheduleMaintenanceProjectsInstances", method: "sqladmin/RescheduleMaintenanceProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/rescheduleMaintenance")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => reschedule_maintenance_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3043,6 +3110,7 @@ pub fn reset_replica_size_projects_instances(req: ResetReplicaSizeProjectsInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.ResetReplicaSizeProjectsInstances", method: "sqladmin/ResetReplicaSizeProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/resetReplicaSize")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => reset_replica_size_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3084,6 +3152,7 @@ pub fn reset_ssl_config_instances(req: ResetSslConfigInstancesRequest) -> Operat
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.ResetSslConfigInstances", method: "sqladmin/ResetSslConfigInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/resetSslConfig")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("mode", distilled.told(req.mode)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => reset_ssl_config_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3122,6 +3191,7 @@ pub fn restart_instances(req: RestartInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.RestartInstances", method: "sqladmin/RestartInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/restart")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => restart_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3172,6 +3242,7 @@ pub fn restore_backup_instances(req: RestoreBackupInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.RestoreBackupInstances", method: "sqladmin/RestoreBackupInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/restoreBackup")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_backup_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3217,6 +3288,7 @@ pub fn rotate_entra_id_certificate_instances(req: RotateEntraIdCertificateInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.RotateEntraIdCertificateInstances", method: "sqladmin/RotateEntraIdCertificateInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/rotateEntraIdCertificate")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => rotate_entra_id_certificate_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3264,6 +3336,7 @@ pub fn rotate_server_ca_instances(req: RotateServerCaInstancesRequest) -> Operat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.RotateServerCaInstances", method: "sqladmin/RotateServerCaInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/rotateServerCa")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => rotate_server_ca_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3310,6 +3383,7 @@ pub fn rotate_server_certificate_instances(req: RotateServerCertificateInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.RotateServerCertificateInstances", method: "sqladmin/RotateServerCertificateInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/rotateServerCertificate")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => rotate_server_certificate_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3357,6 +3431,7 @@ pub fn start_external_sync_projects_instances(req: StartExternalSyncProjectsInst
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.StartExternalSyncProjectsInstances", method: "sqladmin/StartExternalSyncProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/startExternalSync")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_external_sync_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3395,6 +3470,7 @@ pub fn start_instances(req: StartInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.StartInstances", method: "sqladmin/StartInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}:start")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3440,6 +3516,7 @@ pub fn start_replay_workload_captures(req: StartReplayWorkloadCapturesRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.StartReplayWorkloadCaptures", method: "sqladmin/StartReplayWorkloadCaptures", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/workloadCaptures/{workloadId}:startReplay")), ("gcp.workload_id", .Str(req.workload_id.clone())), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("workloadId", distilled.to_value(req.workload_id)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_replay_workload_captures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3478,6 +3555,7 @@ pub fn start_replica_instances(req: StartReplicaInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.StartReplicaInstances", method: "sqladmin/StartReplicaInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/startReplica")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.told(req.location)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_replica_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3522,6 +3600,7 @@ pub fn start_workload_captures(req: StartWorkloadCapturesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.StartWorkloadCaptures", method: "sqladmin/StartWorkloadCaptures", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/workloadCaptures:start")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_workload_captures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3560,6 +3639,7 @@ pub fn stop_instances(req: StopInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.StopInstances", method: "sqladmin/StopInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}:stop")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => stop_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3601,6 +3681,7 @@ pub fn stop_replay_workload_captures(req: StopReplayWorkloadCapturesRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.StopReplayWorkloadCaptures", method: "sqladmin/StopReplayWorkloadCaptures", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/workloadCaptures:stopReplay")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => stop_replay_workload_captures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3639,6 +3720,7 @@ pub fn stop_replica_instances(req: StopReplicaInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.StopReplicaInstances", method: "sqladmin/StopReplicaInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/stopReplica")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => stop_replica_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3680,6 +3762,7 @@ pub fn stop_workload_captures(req: StopWorkloadCapturesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.StopWorkloadCaptures", method: "sqladmin/StopWorkloadCaptures", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/workloadCaptures:stop")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => stop_workload_captures_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3718,6 +3801,7 @@ pub fn switchover_blue_green_deployments(req: SwitchoverBlueGreenDeploymentsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.SwitchoverBlueGreenDeployments", method: "sqladmin/SwitchoverBlueGreenDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+name}:switchover")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => switchover_blue_green_deployments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3759,6 +3843,7 @@ pub fn switchover_instances(req: SwitchoverInstancesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqladmin.SwitchoverInstances", method: "sqladmin/SwitchoverInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/switchover")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dbTimeout", distilled.told(req.db_timeout)), ("location", distilled.told(req.location)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => switchover_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3803,6 +3888,7 @@ pub fn truncate_log_instances(req: TruncateLogInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.TruncateLogInstances", method: "sqladmin/TruncateLogInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/truncateLog")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => truncate_log_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3867,6 +3953,7 @@ pub fn update_backup_backups(req: UpdateBackupBackupsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.UpdateBackupBackups", method: "sqladmin/UpdateBackupBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_backup_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3912,6 +3999,7 @@ pub fn update_customer_managed_certificates(req: UpdateCustomerManagedCertificat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.UpdateCustomerManagedCertificates", method: "sqladmin/UpdateCustomerManagedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}")), ("gcp.certificate_bundle", .Str(req.certificate_bundle.clone())), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("certificateBundle", distilled.to_value(req.certificate_bundle)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_customer_managed_certificates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3964,6 +4052,7 @@ pub fn update_databases(req: UpdateDatabasesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.UpdateDatabases", method: "sqladmin/UpdateDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/databases/{database}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("database", distilled.to_value(req.database)), ("location", distilled.told(req.location))], [], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_databases_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4064,6 +4153,7 @@ pub fn update_instances(req: UpdateInstancesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.UpdateInstances", method: "sqladmin/UpdateInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}")), ("gcp.instance", .Str(req.instance.clone())), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instance", distilled.to_value(req.instance)), ("project", distilled.to_value(req.project)), ("location", distilled.told(req.location))], ["password", "passwordMaximumAge", "passwordMinimumAge", "rootPassword"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4135,6 +4225,7 @@ pub fn update_users(req: UpdateUsersRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.UpdateUsers", method: "sqladmin/UpdateUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/users")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.told(req.name)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance)), ("revokeExistingServerRoles", distilled.told(req.revoke_existing_server_roles)), ("serverRoles", distilled.told(req.server_roles)), ("host", distilled.told(req.host)), ("revokeExistingRoles", distilled.told(req.revoke_existing_roles)), ("location", distilled.told(req.location)), ("databaseRoles", distilled.told(req.database_roles))], ["password"], ["privateKeyPassword", "pvkPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4184,6 +4275,7 @@ pub fn verify_external_sync_settings_projects_instances(req: VerifyExternalSyncS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqladmin.VerifyExternalSyncSettingsProjectsInstances", method: "sqladmin/VerifyExternalSyncSettingsProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("sqladmin")), ("url.template", .Str("v1/projects/{project}/instances/{instance}/verifyExternalSyncSettings")), ("gcp.project", .Str(req.project.clone())), ("gcp.instance", .Str(req.instance.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project)), ("instance", distilled.to_value(req.instance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_external_sync_settings_projects_instances_match(f) }, { res, mode => distilled.json_body<SqlInstancesVerifyExternalSyncSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

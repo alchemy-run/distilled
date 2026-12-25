@@ -45,6 +45,7 @@ priv fn get_analytics_code_review_linked(req: GetAnalyticsCodeReviewRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAnalyticsCodeReview", method: "GitLabCodeReviewAnalytics/GetAnalyticsCodeReview", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/analytics/code_review"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("label_name", distilled.told(req.label_name)), ("milestone_title", distilled.told(req.milestone_title)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("not", distilled.told(req.not)), ("not[label_name]", distilled.told(req.not_label_name_)), ("not[milestone_title]", distilled.told(req.not_milestone_title_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_analytics_code_review_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

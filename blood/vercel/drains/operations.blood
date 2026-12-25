@@ -48,6 +48,7 @@ pub fn create_drain(req: CreateDrainRequest) -> CreateDrainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateDrain", method: "Drains/CreateDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/drains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_drain_match(f) }, { res, mode => distilled.json_body<CreateDrainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn delete_drain(req: DeleteDrainRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteDrain", method: "Drains/DeleteDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/drains/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_drain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn get_drain(req: GetDrainRequest) -> GetDrainResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDrain", method: "Drains/GetDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/drains/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("includeMetadata", distilled.told(req.include_metadata)), ("includeDeliveryStats", distilled.told(req.include_delivery_stats)), ("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drain_match(f) }, { res, mode => distilled.json_body<GetDrainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn get_drains(req: GetDrainsRequest) -> GetDrainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDrains", method: "Drains/GetDrains", system: "vercel-api", attributes: [("url.template", .Str("/v1/drains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("includeMetadata", distilled.told(req.include_metadata)), ("includeDeliveryStats", distilled.told(req.include_delivery_stats)), ("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drains_match(f) }, { res, mode => distilled.json_body<GetDrainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn test_drain(req: TestDrainRequest) -> TestDrainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.TestDrain", method: "Drains/TestDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/drains/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => test_drain_match(f) }, { res, mode => distilled.json_body<TestDrainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn update_drain(req: UpdateDrainRequest) -> UpdateDrainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateDrain", method: "Drains/UpdateDrain", system: "vercel-api", attributes: [("url.template", .Str("/v1/drains/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("includeSecrets", distilled.told(req.include_secrets)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_drain_match(f) }, { res, mode => distilled.json_body<UpdateDrainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

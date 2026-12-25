@@ -24,6 +24,7 @@ pub fn get_project_snapshot(req: GetProjectSnapshotRequest, f: ([u8]) -> () fail
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnapshot", method: "GitLabProjectSnapshots/GetProjectSnapshot", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/snapshot")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("wiki", distilled.told(req.wiki))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

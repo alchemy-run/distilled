@@ -25,6 +25,7 @@ pub fn acknowledge_web_analytics_achievement_celebration(req: AcknowledgeWebAnal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AcknowledgeWebAnalyticsAchievementCelebration", method: "WebAnalyticsAchievements/AcknowledgeWebAnalyticsAchievementCelebration", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_achievements/acknowledge_celebration/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AcknowledgeCelebrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn update_web_analytics_achievement_preferences(req: UpdateWebAnalyticsAchie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWebAnalyticsAchievementPreferences", method: "WebAnalyticsAchievements/UpdateWebAnalyticsAchievementPreferences", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_achievements/preferences/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WebAnalyticsUserPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn web_analytics_achievements_overview(req: WebAnalyticsAchievementsOverview
     target.push("/web_analytics_achievements/overview/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsAchievementsOverview", method: "WebAnalyticsAchievements/WebAnalyticsAchievementsOverview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_achievements/overview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AchievementsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn web_analytics_achievements_preferences(req: WebAnalyticsAchievementsPrefe
     target.push("/web_analytics_achievements/preferences/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsAchievementsPreferences", method: "WebAnalyticsAchievements/WebAnalyticsAchievementsPreferences", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_achievements/preferences/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WebAnalyticsUserPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn web_analytics_achievements_record_interaction(req: WebAnalyticsAchievemen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsAchievementsRecordInteraction", method: "WebAnalyticsAchievements/WebAnalyticsAchievementsRecordInteraction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_achievements/record_interaction/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RecordInteractionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -131,6 +136,7 @@ pub fn web_analytics_achievements_record_visit(req: WebAnalyticsAchievementsReco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsAchievementsRecordVisit", method: "WebAnalyticsAchievements/WebAnalyticsAchievementsRecordVisit", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_achievements/record_visit/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RecordVisitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

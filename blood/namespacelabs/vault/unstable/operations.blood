@@ -36,6 +36,7 @@ pub fn create_object(req: CreateObjectRequest) -> CreateObjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateObject", method: "VaultService/CreateObject", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.vault.v1beta.VaultService/CreateObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_object_match(f) }, { res, mode => distilled.json_body<CreateObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteObject", method: "VaultService/DeleteObject", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.vault.v1beta.VaultService/DeleteObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn describe_object(req: DescribeObjectRequest) -> DescribeObjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribeObject", method: "VaultService/DescribeObject", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.vault.v1beta.VaultService/DescribeObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => describe_object_match(f) }, { res, mode => distilled.json_body<DescribeObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn list_objects(req: ListObjectsRequest) -> ListObjectsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListObjects", method: "VaultService/ListObjects", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.vault.v1beta.VaultService/ListObjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_objects_match(f) }, { res, mode => distilled.json_body<ListObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn update_object(req: UpdateObjectRequest) -> UpdateObjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateObject", method: "VaultService/UpdateObject", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.vault.v1beta.VaultService/UpdateObject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["newValue"], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_match(f) }, { res, mode => distilled.json_body<UpdateObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

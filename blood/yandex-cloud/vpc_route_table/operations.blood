@@ -27,6 +27,7 @@ pub fn create_route_table(req: CreateRouteTableRequest) -> CreateRouteTableRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateRouteTable", method: "RouteTableService/CreateRouteTable", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateRouteTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_route_table(req: DeleteRouteTableRequest) -> DeleteRouteTableRespo
     distilled.push_label(mut target, "routeTableId", req.route_table_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteRouteTable", method: "RouteTableService/DeleteRouteTable", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables/{routeTableId}")), ("yandex_cloud.route_table_id", .Str(req.route_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeTableId", distilled.to_value(req.route_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteRouteTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_route_table(req: GetRouteTableRequest) -> GetRouteTableResponse
     distilled.push_label(mut target, "routeTableId", req.route_table_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRouteTable", method: "RouteTableService/GetRouteTable", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables/{routeTableId}")), ("yandex_cloud.route_table_id", .Str(req.route_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeTableId", distilled.to_value(req.route_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRouteTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "RouteTableService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables/{routeTableId}/operations")), ("yandex_cloud.route_table_id", .Str(req.route_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeTableId", distilled.to_value(req.route_table_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn list_route_tables(req: ListRouteTablesRequest) -> ListRouteTablesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRouteTables", method: "RouteTableService/ListRouteTables", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRouteTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -196,6 +201,7 @@ pub fn move_route_table(req: MoveRouteTableRequest) -> MoveRouteTableResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveRouteTable", method: "RouteTableService/MoveRouteTable", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables/{routeTableId}:move")), ("yandex_cloud.route_table_id", .Str(req.route_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeTableId", distilled.to_value(req.route_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveRouteTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn update_route_table(req: UpdateRouteTableRequest) -> UpdateRouteTableRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRouteTable", method: "RouteTableService/UpdateRouteTable", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/routeTables/{routeTableId}")), ("yandex_cloud.route_table_id", .Str(req.route_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeTableId", distilled.to_value(req.route_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRouteTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

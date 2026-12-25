@@ -25,6 +25,7 @@ pub fn get_payout_account(req: GetPayoutAccountRequest) -> PayoutAccount
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPayoutAccount", method: "PayoutAccounts/GetPayoutAccount", system: "whop-api", attributes: [("url.template", .Str("/payout_accounts/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payout_account_match(f) }, { res, mode => distilled.json_body<PayoutAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

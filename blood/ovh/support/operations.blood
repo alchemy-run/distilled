@@ -30,6 +30,7 @@ pub fn create_support_ticket(req: CreateSupportTicketRequest) -> SupportNewMessa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSupportTicket", method: "Support/CreateSupportTicket", system: "ovh-api", attributes: [("url.template", .Str("/support/tickets/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SupportNewMessageInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn create_support_ticket_close(req: CreateSupportTicketCloseRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}/close"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.CreateSupportTicketClose", method: "Support/CreateSupportTicketClose", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn create_support_ticket_reopen(req: CreateSupportTicketReopenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}/reopen"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.CreateSupportTicketReopen", method: "Support/CreateSupportTicketReopen", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn create_support_ticket_score(req: CreateSupportTicketScoreRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}/score"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.CreateSupportTicketScore", method: "Support/CreateSupportTicketScore", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn get_support_ticket(req: GetSupportTicketRequest) -> SupportTicket
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.GetSupportTicket", method: "Support/GetSupportTicket", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SupportTicket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn get_support_ticket_can_be_scored(req: GetSupportTicketCanBeScoredRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}/canBeScored"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.GetSupportTicketCanBeScored", method: "Support/GetSupportTicketCanBeScored", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -150,6 +156,7 @@ pub fn list_support_ticket_messages(req: ListSupportTicketMessagesRequest) -> Ve
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}/messages"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.ListSupportTicketMessages", method: "Support/ListSupportTicketMessages", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SupportMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -203,6 +210,7 @@ pub fn list_support_tickets(req: ListSupportTicketsRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSupportTickets", method: "Support/ListSupportTickets", system: "ovh-api", attributes: [("url.template", .Str("/support/tickets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("archived", distilled.told(req.archived)), ("category", distilled.told(req.category)), ("customerReplyNeeded", distilled.told(req.customer_reply_needed)), ("excludeAutogenerated", distilled.told(req.exclude_autogenerated)), ("maxCreationDate", distilled.told(req.max_creation_date)), ("minCreationDate", distilled.told(req.min_creation_date)), ("page", distilled.told(req.page)), ("pageSize", distilled.told(req.page_size)), ("product", distilled.told(req.product)), ("serviceName", distilled.told(req.service_name)), ("status", distilled.told(req.status)), ("subject", distilled.told(req.subject)), ("ticketNumber", distilled.told(req.ticket_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -227,6 +235,7 @@ pub fn reply_support_ticket(req: ReplySupportTicketRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/support/tickets/{ticketId}/reply"))]
     distilled.set_fact(mut facts, "ovh.ticket_id", .Int(req.ticket_id))
     let op = described(distilled.Operation { name: "OVH.ReplySupportTicket", method: "Support/ReplySupportTicket", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

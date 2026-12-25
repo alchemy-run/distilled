@@ -40,6 +40,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> Connection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateConnection", method: "GrafanaProvisioningV1beta1/CreateConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn create_connection_authorize(req: CreateConnectionAuthorizeRequest) -> Con
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateConnectionAuthorize", method: "GrafanaProvisioningV1beta1/CreateConnectionAuthorize", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}/authorize")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ConnectionAuthorizeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -106,6 +108,7 @@ pub fn create_job(req: CreateJobRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateJob", method: "GrafanaProvisioningV1beta1/CreateJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -145,6 +148,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> Repository
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateRepository", method: "GrafanaProvisioningV1beta1/CreateRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn create_repository_files_with_path(req: CreateRepositoryFilesWithPathReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateRepositoryFilesWithPath", method: "GrafanaProvisioningV1beta1/CreateRepositoryFilesWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/files/{path}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path)), ("ref", distilled.told(req.ref)), ("message", distilled.told(req.message)), ("skipDryRun", distilled.told(req.skip_dry_run)), ("originalPath", distilled.told(req.original_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceWrapper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -215,6 +220,7 @@ pub fn create_repository_jobs(req: CreateRepositoryJobsRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateRepositoryJobs", method: "GrafanaProvisioningV1beta1/CreateRepositoryJobs", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/jobs")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -233,6 +239,7 @@ pub fn create_repository_webhook(req: CreateRepositoryWebhookRequest) -> Webhook
     target.push("/webhook")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Grafana.CreateRepositoryWebhook", method: "GrafanaProvisioningV1beta1/CreateRepositoryWebhook", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/webhook")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -294,6 +301,7 @@ pub fn deletecollection_connection(req: DeletecollectionConnectionRequest) -> St
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionConnection", method: "GrafanaProvisioningV1beta1/DeletecollectionConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -355,6 +363,7 @@ pub fn deletecollection_job(req: DeletecollectionJobRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionJob", method: "GrafanaProvisioningV1beta1/DeletecollectionJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -416,6 +425,7 @@ pub fn deletecollection_repository(req: DeletecollectionRepositoryRequest) -> St
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionRepository", method: "GrafanaProvisioningV1beta1/DeletecollectionRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -451,6 +461,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteConnection", method: "GrafanaProvisioningV1beta1/DeleteConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -486,6 +497,7 @@ pub fn delete_job(req: DeleteJobRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteJob", method: "GrafanaProvisioningV1beta1/DeleteJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -521,6 +533,7 @@ pub fn delete_repository(req: DeleteRepositoryRequest) -> Repository
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteRepository", method: "GrafanaProvisioningV1beta1/DeleteRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -552,6 +565,7 @@ pub fn delete_repository_files_with_path(req: DeleteRepositoryFilesWithPathReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteRepositoryFilesWithPath", method: "GrafanaProvisioningV1beta1/DeleteRepositoryFilesWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/files/{path}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path)), ("ref", distilled.told(req.ref)), ("message", distilled.told(req.message)), ("skipDryRun", distilled.told(req.skip_dry_run)), ("originalPath", distilled.told(req.original_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceWrapper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -566,6 +580,7 @@ pub fn get_api_resources(req: GetAPIResourcesRequest) -> APIResourceList
     let target: str = "/apis/provisioning.grafana.app/v1beta1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetAPIResources", method: "GrafanaProvisioningV1beta1/GetAPIResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -586,6 +601,7 @@ pub fn get_connection(req: GetConnectionRequest) -> Connection
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetConnection", method: "GrafanaProvisioningV1beta1/GetConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -605,6 +621,7 @@ pub fn get_connection_repositories(req: GetConnectionRepositoriesRequest) -> Get
     target.push("/repositories")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetConnectionRepositories", method: "GrafanaProvisioningV1beta1/GetConnectionRepositories", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}/repositories")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<GetConnectionRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -626,6 +643,7 @@ pub fn get_connection_status(req: GetConnectionStatusRequest) -> Connection
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetConnectionStatus", method: "GrafanaProvisioningV1beta1/GetConnectionStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -642,6 +660,7 @@ pub fn get_frontend_settings(req: GetFrontendSettingsRequest) -> RepositoryViewL
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetFrontendSettings", method: "GrafanaProvisioningV1beta1/GetFrontendSettings", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/settings")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<RepositoryViewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -662,6 +681,7 @@ pub fn get_job(req: GetJobRequest) -> Job
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetJob", method: "GrafanaProvisioningV1beta1/GetJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -682,6 +702,7 @@ pub fn get_repository(req: GetRepositoryRequest) -> Repository
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepository", method: "GrafanaProvisioningV1beta1/GetRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -703,6 +724,7 @@ pub fn get_repository_files(req: GetRepositoryFilesRequest) -> GetRepositoryFile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryFiles", method: "GrafanaProvisioningV1beta1/GetRepositoryFiles", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/files/")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<GetRepositoryFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -725,6 +747,7 @@ pub fn get_repository_files_with_path(req: GetRepositoryFilesWithPathRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryFilesWithPath", method: "GrafanaProvisioningV1beta1/GetRepositoryFilesWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/files/{path}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceWrapper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -746,6 +769,7 @@ pub fn get_repository_history(req: GetRepositoryHistoryRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryHistory", method: "GrafanaProvisioningV1beta1/GetRepositoryHistory", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/history")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -768,6 +792,7 @@ pub fn get_repository_history_with_path(req: GetRepositoryHistoryWithPathRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryHistoryWithPath", method: "GrafanaProvisioningV1beta1/GetRepositoryHistoryWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/history/{path}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -786,6 +811,7 @@ pub fn get_repository_jobs(req: GetRepositoryJobsRequest) -> JobList
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryJobs", method: "GrafanaProvisioningV1beta1/GetRepositoryJobs", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/jobs")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<JobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -805,6 +831,7 @@ pub fn get_repository_jobs_with_path(req: GetRepositoryJobsWithPathRequest) -> J
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryJobsWithPath", method: "GrafanaProvisioningV1beta1/GetRepositoryJobsWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/jobs/{uid}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -823,6 +850,7 @@ pub fn get_repository_refs(req: GetRepositoryRefsRequest) -> GetRepositoryRefsRe
     target.push("/refs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryRefs", method: "GrafanaProvisioningV1beta1/GetRepositoryRefs", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/refs")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<GetRepositoryRefsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -842,6 +870,7 @@ pub fn get_repository_render_with_path(req: GetRepositoryRenderWithPathRequest) 
     distilled.push_label(mut target, "guid", req.guid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryRenderWithPath", method: "GrafanaProvisioningV1beta1/GetRepositoryRenderWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/render/{guid}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.guid", .Str(req.guid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("guid", distilled.to_value(req.guid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -866,6 +895,7 @@ pub fn get_repository_resources(req: GetRepositoryResourcesRequest) -> ResourceL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryResources", method: "GrafanaProvisioningV1beta1/GetRepositoryResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/resources")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("limit", distilled.told(req.limit)), ("continue", distilled.told(req.r#continue))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -884,6 +914,7 @@ pub fn get_repository_stats(req: GetRepositoryStatsRequest) -> ResourceCountList
     target.push("/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryStats", method: "GrafanaProvisioningV1beta1/GetRepositoryStats", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/stats")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceCountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -905,6 +936,7 @@ pub fn get_repository_status(req: GetRepositoryStatusRequest) -> Repository
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetRepositoryStatus", method: "GrafanaProvisioningV1beta1/GetRepositoryStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -921,6 +953,7 @@ pub fn get_resource_stats(req: GetResourceStatsRequest) -> ResourceStats
     target.push("/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetResourceStats", method: "GrafanaProvisioningV1beta1/GetResourceStats", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/stats")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -961,6 +994,7 @@ pub fn list_connection(req: ListConnectionRequest) -> ConnectionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListConnection", method: "GrafanaProvisioningV1beta1/ListConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ConnectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -992,6 +1026,7 @@ pub fn list_connection_search_v1beta1(req: ListConnectionSearchV1beta1Request) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListConnectionSearchV1beta1", method: "GrafanaProvisioningV1beta1/ListConnectionSearchV1beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1032,6 +1067,7 @@ pub fn list_job(req: ListJobRequest) -> JobList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListJob", method: "GrafanaProvisioningV1beta1/ListJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<JobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1063,6 +1099,7 @@ pub fn list_job_search_v1beta1(req: ListJobSearchV1beta1Request) -> SearchResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListJobSearchV1beta1", method: "GrafanaProvisioningV1beta1/ListJobSearchV1beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1103,6 +1140,7 @@ pub fn list_repository(req: ListRepositoryRequest) -> RepositoryList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListRepository", method: "GrafanaProvisioningV1beta1/ListRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<RepositoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1134,6 +1172,7 @@ pub fn list_repository_search_v1beta1(req: ListRepositorySearchV1beta1Request) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListRepositorySearchV1beta1", method: "GrafanaProvisioningV1beta1/ListRepositorySearchV1beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1174,6 +1213,7 @@ pub fn replace_connection(req: ReplaceConnectionRequest) -> Connection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceConnection", method: "GrafanaProvisioningV1beta1/ReplaceConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1215,6 +1255,7 @@ pub fn replace_connection_status(req: ReplaceConnectionStatusRequest) -> Connect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceConnectionStatus", method: "GrafanaProvisioningV1beta1/ReplaceConnectionStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1254,6 +1295,7 @@ pub fn replace_job(req: ReplaceJobRequest) -> Job
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceJob", method: "GrafanaProvisioningV1beta1/ReplaceJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1294,6 +1336,7 @@ pub fn replace_repository(req: ReplaceRepositoryRequest) -> Repository
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceRepository", method: "GrafanaProvisioningV1beta1/ReplaceRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1330,6 +1373,7 @@ pub fn replace_repository_files_with_path(req: ReplaceRepositoryFilesWithPathReq
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceRepositoryFilesWithPath", method: "GrafanaProvisioningV1beta1/ReplaceRepositoryFilesWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/files/{path}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path)), ("ref", distilled.told(req.ref)), ("message", distilled.told(req.message)), ("skipDryRun", distilled.told(req.skip_dry_run)), ("originalPath", distilled.told(req.original_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<ResourceWrapper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1371,6 +1415,7 @@ pub fn replace_repository_status(req: ReplaceRepositoryStatusRequest) -> Reposit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceRepositoryStatus", method: "GrafanaProvisioningV1beta1/ReplaceRepositoryStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1419,6 +1464,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> Connection
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateConnection", method: "GrafanaProvisioningV1beta1/UpdateConnection", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1468,6 +1514,7 @@ pub fn update_connection_status(req: UpdateConnectionStatusRequest) -> Connectio
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateConnectionStatus", method: "GrafanaProvisioningV1beta1/UpdateConnectionStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/connections/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1515,6 +1562,7 @@ pub fn update_job(req: UpdateJobRequest) -> Job
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateJob", method: "GrafanaProvisioningV1beta1/UpdateJob", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/jobs/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1563,6 +1611,7 @@ pub fn update_repository(req: UpdateRepositoryRequest) -> Repository
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateRepository", method: "GrafanaProvisioningV1beta1/UpdateRepository", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1612,6 +1661,7 @@ pub fn update_repository_status(req: UpdateRepositoryStatusRequest) -> Repositor
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateRepositoryStatus", method: "GrafanaProvisioningV1beta1/UpdateRepositoryStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/provisioning.grafana.app/v1beta1/namespaces/{namespace}/repositories/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

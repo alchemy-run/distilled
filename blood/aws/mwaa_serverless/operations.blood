@@ -43,6 +43,7 @@ pub fn create_airflow_ui_url(req: CreateAirflowUiUrlRequest) -> CreateAirflowUiU
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.CreateAirflowUiUrl", method: "MWAAServerless/CreateAirflowUiUrl", system: "aws-api", attributes: [("url.template", .Str("/airflow-ui-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AuthorizedUrl", "SessionId"], []) }
     match move distilled.execute(op, to, call, { f => create_airflow_ui_url_match(f) }, { res, mode => distilled.json_body<CreateAirflowUiUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.CreateWorkflow", method: "MWAAServerless/CreateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Variables"], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_match(f) }, { res, mode => distilled.json_body<CreateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.DeleteWorkflow", method: "MWAAServerless/DeleteWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +201,7 @@ pub fn get_task_instance(req: GetTaskInstanceRequest) -> GetTaskInstanceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.GetTaskInstance", method: "MWAAServerless/GetTaskInstance", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/runs/{RunId}/tasks/{TaskInstanceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_instance_match(f) }, { res, mode => distilled.json_body<GetTaskInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +245,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.GetWorkflow", method: "MWAAServerless/GetWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Subject", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +289,7 @@ pub fn get_workflow_run(req: GetWorkflowRunRequest) -> GetWorkflowRunResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.GetWorkflowRun", method: "MWAAServerless/GetWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/runs/{RunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["OverrideParameters", "Subject"], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_run_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +332,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.ListTagsForResource", method: "MWAAServerless/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +376,7 @@ pub fn list_task_instances(req: ListTaskInstancesRequest) -> ListTaskInstancesRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.ListTaskInstances", method: "MWAAServerless/ListTaskInstances", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/runs/{RunId}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_task_instances_match(f) }, { res, mode => distilled.json_body<ListTaskInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +453,7 @@ pub fn list_workflow_runs(req: ListWorkflowRunsRequest) -> ListWorkflowRunsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.ListWorkflowRuns", method: "MWAAServerless/ListWorkflowRuns", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_runs_match(f) }, { res, mode => distilled.json_body<ListWorkflowRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +534,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.ListWorkflows", method: "MWAAServerless/ListWorkflows", system: "aws-api", attributes: [("url.template", .Str("/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +610,7 @@ pub fn list_workflow_versions(req: ListWorkflowVersionsRequest) -> ListWorkflowV
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.ListWorkflowVersions", method: "MWAAServerless/ListWorkflowVersions", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_versions_match(f) }, { res, mode => distilled.json_body<ListWorkflowVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +696,7 @@ pub fn start_workflow_run(req: StartWorkflowRunRequest) -> StartWorkflowRunRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.StartWorkflowRun", method: "MWAAServerless/StartWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["OverrideParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => start_workflow_run_match(f) }, { res, mode => distilled.json_body<StartWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +746,7 @@ pub fn stop_workflow_run(req: StopWorkflowRunRequest) -> StopWorkflowRunResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.StopWorkflowRun", method: "MWAAServerless/StopWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}/runs/{RunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_workflow_run_match(f) }, { res, mode => distilled.json_body<StopWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +790,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.TagResource", method: "MWAAServerless/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +834,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.UntagResource", method: "MWAAServerless/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +893,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> UpdateWorkflowResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAAServerless.UpdateWorkflow", method: "MWAAServerless/UpdateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/workflows/{WorkflowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Variables"], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

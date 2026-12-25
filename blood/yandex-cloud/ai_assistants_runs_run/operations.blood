@@ -29,6 +29,7 @@ pub fn create_run(req: CreateRunRequest) -> CreateRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateRun", method: "RunService/CreateRun", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_last_by_thread(req: GetLastByThreadRequest) -> GetLastByThreadRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLastByThread", method: "RunService/GetLastByThread", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/runs:getByThread"))] })
+    if distilled.Telemetry.verbose() { op.tell([("threadId", distilled.told(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLastByThreadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_run(req: GetRunRequest) -> GetRunResponse
     distilled.push_label(mut target, "runId", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRun", method: "RunService/GetRun", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/runs/{runId}")), ("yandex_cloud.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn list_runs(req: ListRunsRequest) -> ListRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRuns", method: "RunService/ListRuns", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn submit_to_run(req: SubmitToRunRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SubmitToRun", method: "RunService/SubmitToRun", system: "yandex-cloud-api", attributes: [("url.template", .Str("/assistants/v1/runs/submit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn get_application_component_details(req: GetApplicationComponentDetailsRequ
     distilled.push_label(mut target, "applicationComponentId", req.application_component_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetApplicationComponentDetails", method: "MigrationHubStrategy/GetApplicationComponentDetails", system: "aws-api", attributes: [("url.template", .Str("/get-applicationcomponent-details/{applicationComponentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationComponentId", distilled.to_value(req.application_component_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_component_details_match(f) }, { res, mode => distilled.json_body<GetApplicationComponentDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_application_component_strategies(req: GetApplicationComponentStrategi
     distilled.push_label(mut target, "applicationComponentId", req.application_component_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetApplicationComponentStrategies", method: "MigrationHubStrategy/GetApplicationComponentStrategies", system: "aws-api", attributes: [("url.template", .Str("/get-applicationcomponent-strategies/{applicationComponentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationComponentId", distilled.to_value(req.application_component_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_component_strategies_match(f) }, { res, mode => distilled.json_body<GetApplicationComponentStrategiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn get_assessment(req: GetAssessmentRequest) -> GetAssessmentResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetAssessment", method: "MigrationHubStrategy/GetAssessment", system: "aws-api", attributes: [("url.template", .Str("/get-assessment/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_assessment_match(f) }, { res, mode => distilled.json_body<GetAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn get_import_file_task(req: GetImportFileTaskRequest) -> GetImportFileTaskR
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetImportFileTask", method: "MigrationHubStrategy/GetImportFileTask", system: "aws-api", attributes: [("url.template", .Str("/get-import-file-task/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_file_task_match(f) }, { res, mode => distilled.json_body<GetImportFileTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +165,7 @@ pub fn get_latest_assessment_id(req: GetLatestAssessmentIdRequest) -> GetLatestA
     let target: str = "/get-latest-assessment-id"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetLatestAssessmentId", method: "MigrationHubStrategy/GetLatestAssessmentId", system: "aws-api", attributes: [("url.template", .Str("/get-latest-assessment-id"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_assessment_id_match(f) }, { res, mode => distilled.json_body<GetLatestAssessmentIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn get_portfolio_preferences(req: GetPortfolioPreferencesRequest) -> GetPort
     let target: str = "/get-portfolio-preferences"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetPortfolioPreferences", method: "MigrationHubStrategy/GetPortfolioPreferences", system: "aws-api", attributes: [("url.template", .Str("/get-portfolio-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portfolio_preferences_match(f) }, { res, mode => distilled.json_body<GetPortfolioPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +232,7 @@ pub fn get_portfolio_summary(req: GetPortfolioSummaryRequest) -> GetPortfolioSum
     let target: str = "/get-portfolio-summary"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetPortfolioSummary", method: "MigrationHubStrategy/GetPortfolioSummary", system: "aws-api", attributes: [("url.template", .Str("/get-portfolio-summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portfolio_summary_match(f) }, { res, mode => distilled.json_body<GetPortfolioSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +268,7 @@ pub fn get_recommendation_report_details(req: GetRecommendationReportDetailsRequ
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetRecommendationReportDetails", method: "MigrationHubStrategy/GetRecommendationReportDetails", system: "aws-api", attributes: [("url.template", .Str("/get-recommendation-report-details/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_report_details_match(f) }, { res, mode => distilled.json_body<GetRecommendationReportDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +312,7 @@ pub fn get_server_details(req: GetServerDetailsRequest) -> GetServerDetailsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetServerDetails", method: "MigrationHubStrategy/GetServerDetails", system: "aws-api", attributes: [("url.template", .Str("/get-server-details/{serverId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_details_match(f) }, { res, mode => distilled.json_body<GetServerDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +384,7 @@ pub fn get_server_strategies(req: GetServerStrategiesRequest) -> GetServerStrate
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.GetServerStrategies", method: "MigrationHubStrategy/GetServerStrategies", system: "aws-api", attributes: [("url.template", .Str("/get-server-strategies/{serverId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_strategies_match(f) }, { res, mode => distilled.json_body<GetServerStrategiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +428,7 @@ pub fn list_analyzable_servers(req: ListAnalyzableServersRequest) -> ListAnalyza
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.ListAnalyzableServers", method: "MigrationHubStrategy/ListAnalyzableServers", system: "aws-api", attributes: [("url.template", .Str("/list-analyzable-servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_analyzable_servers_match(f) }, { res, mode => distilled.json_body<ListAnalyzableServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +505,7 @@ pub fn list_application_components(req: ListApplicationComponentsRequest) -> Lis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.ListApplicationComponents", method: "MigrationHubStrategy/ListApplicationComponents", system: "aws-api", attributes: [("url.template", .Str("/list-applicationcomponents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_components_match(f) }, { res, mode => distilled.json_body<ListApplicationComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +579,7 @@ pub fn list_collectors(req: ListCollectorsRequest) -> ListCollectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.ListCollectors", method: "MigrationHubStrategy/ListCollectors", system: "aws-api", attributes: [("url.template", .Str("/list-collectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collectors_match(f) }, { res, mode => distilled.json_body<ListCollectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +653,7 @@ pub fn list_import_file_task(req: ListImportFileTaskRequest) -> ListImportFileTa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.ListImportFileTask", method: "MigrationHubStrategy/ListImportFileTask", system: "aws-api", attributes: [("url.template", .Str("/list-import-file-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_file_task_match(f) }, { res, mode => distilled.json_body<ListImportFileTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +732,7 @@ pub fn list_servers(req: ListServersRequest) -> ListServersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.ListServers", method: "MigrationHubStrategy/ListServers", system: "aws-api", attributes: [("url.template", .Str("/list-servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_servers_match(f) }, { res, mode => distilled.json_body<ListServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +811,7 @@ pub fn put_portfolio_preferences(req: PutPortfolioPreferencesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.PutPortfolioPreferences", method: "MigrationHubStrategy/PutPortfolioPreferences", system: "aws-api", attributes: [("url.template", .Str("/put-portfolio-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_portfolio_preferences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +855,7 @@ pub fn start_assessment(req: StartAssessmentRequest) -> StartAssessmentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.StartAssessment", method: "MigrationHubStrategy/StartAssessment", system: "aws-api", attributes: [("url.template", .Str("/start-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_assessment_match(f) }, { res, mode => distilled.json_body<StartAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +902,7 @@ pub fn start_import_file_task(req: StartImportFileTaskRequest) -> StartImportFil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.StartImportFileTask", method: "MigrationHubStrategy/StartImportFileTask", system: "aws-api", attributes: [("url.template", .Str("/start-import-file-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_import_file_task_match(f) }, { res, mode => distilled.json_body<StartImportFileTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +946,7 @@ pub fn start_recommendation_report_generation(req: StartRecommendationReportGene
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.StartRecommendationReportGeneration", method: "MigrationHubStrategy/StartRecommendationReportGeneration", system: "aws-api", attributes: [("url.template", .Str("/start-recommendation-report-generation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_recommendation_report_generation_match(f) }, { res, mode => distilled.json_body<StartRecommendationReportGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +987,7 @@ pub fn stop_assessment(req: StopAssessmentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.StopAssessment", method: "MigrationHubStrategy/StopAssessment", system: "aws-api", attributes: [("url.template", .Str("/stop-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_assessment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1033,7 @@ pub fn update_application_component_config(req: UpdateApplicationComponentConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.UpdateApplicationComponentConfig", method: "MigrationHubStrategy/UpdateApplicationComponentConfig", system: "aws-api", attributes: [("url.template", .Str("/update-applicationcomponent-config/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secretsManagerKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_component_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1053,6 +1074,7 @@ pub fn update_server_config(req: UpdateServerConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubStrategy.UpdateServerConfig", method: "MigrationHubStrategy/UpdateServerConfig", system: "aws-api", attributes: [("url.template", .Str("/update-server-config/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_server_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

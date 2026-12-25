@@ -31,6 +31,7 @@ pub fn accept_privacy_policy(req: AcceptPrivacyPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.AcceptPrivacyPolicy", method: "Users/AcceptPrivacyPolicy", system: "daytona-v2-api", attributes: [("url.template", .Str("/me/privacy-policy/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_privacy_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_current_user(req: GetCurrentUserRequest) -> User
     let target: str = "/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetCurrentUser", method: "Users/GetCurrentUser", system: "daytona-v2-api", attributes: [("url.template", .Str("/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn get_privacy_policy(req: GetPrivacyPolicyRequest) -> PrivacyPolicyStatus
     let target: str = "/me/privacy-policy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetPrivacyPolicy", method: "Users/GetPrivacyPolicy", system: "daytona-v2-api", attributes: [("url.template", .Str("/me/privacy-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_privacy_policy_match(f) }, { res, mode => distilled.json_body<PrivacyPolicyStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

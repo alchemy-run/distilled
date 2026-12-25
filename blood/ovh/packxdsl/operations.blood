@@ -17,6 +17,7 @@ pub fn cancel_pack_xdsl_resiliation(req: CancelPackXdslResiliationRequest) -> ()
     target.push("/cancelResiliation")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CancelPackXdslResiliation", method: "Packxdsl/CancelPackXdslResiliation", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/cancelResiliation")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn create_pack_xdsl_address_move_offer(req: CreatePackXdslAddressMoveOfferRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslAddressMoveOffer", method: "Packxdsl/CreatePackXdslAddressMoveOffer", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/addressMove/offers")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslAsyncTaskPackXdslAddressMoveMoveOfferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn create_pack_xdsl_address_move_services_to_delete_unpack_term(req: CreateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslAddressMoveServicesToDeleteUnpackTerm", method: "Packxdsl/CreatePackXdslAddressMoveServicesToDeleteUnpackTerm", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/addressMove/servicesToDeleteUnpackTerms")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslMigrationSubServicesDetailsToDelete>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn create_pack_xdsl_change_contact(req: CreatePackXdslChangeContactRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslChangeContact", method: "Packxdsl/CreatePackXdslChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/changeContact")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn create_pack_xdsl_domain_service(req: CreatePackXdslDomainServiceRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslDomainService", method: "Packxdsl/CreatePackXdslDomainService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/domain/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -135,6 +140,7 @@ pub fn create_pack_xdsl_email_pro_service(req: CreatePackXdslEmailProServiceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslEmailProService", method: "Packxdsl/CreatePackXdslEmailProService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/emailPro/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn create_pack_xdsl_hosted_email_service(req: CreatePackXdslHostedEmailServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslHostedEmailService", method: "Packxdsl/CreatePackXdslHostedEmailService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -182,6 +189,7 @@ pub fn create_pack_xdsl_hosted_email_service_change_password(req: CreatePackXdsl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslHostedEmailServiceChangePassword", method: "Packxdsl/CreatePackXdslHostedEmailServiceChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services/{domain}/changePassword")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -204,6 +212,7 @@ pub fn create_pack_xdsl_migration_offer(req: CreatePackXdslMigrationOfferRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslMigrationOffer", method: "Packxdsl/CreatePackXdslMigrationOffer", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/migration/offers")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslAsyncTaskPackXdslMigrationMigrationOfferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn create_pack_xdsl_migration_services_to_delete_unpack_term(req: CreatePack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslMigrationServicesToDeleteUnpackTerm", method: "Packxdsl/CreatePackXdslMigrationServicesToDeleteUnpackTerm", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/migration/servicesToDeleteUnpackTerms")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslMigrationSubServicesDetailsToDelete>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -251,6 +261,7 @@ pub fn create_pack_xdsl_resiliate(req: CreatePackXdslResiliateRequest) -> PackXd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslResiliate", method: "Packxdsl/CreatePackXdslResiliate", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/resiliate")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslResiliationFollowUpDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -267,6 +278,7 @@ pub fn create_pack_xdsl_voip_ecofax_service(req: CreatePackXdslVoipEcofaxService
     target.push("/voipEcofax/services")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslVoipEcofaxService", method: "Packxdsl/CreatePackXdslVoipEcofaxService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipEcofax/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -293,6 +305,7 @@ pub fn create_pack_xdsl_voip_line_option_custom_shipping_address(req: CreatePack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslVoipLineOptionCustomShippingAddress", method: "Packxdsl/CreatePackXdslVoipLineOptionCustomShippingAddress", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipLine/options/customShippingAddress")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -317,6 +330,7 @@ pub fn create_pack_xdsl_voip_line_service(req: CreatePackXdslVoipLineServiceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreatePackXdslVoipLineService", method: "Packxdsl/CreatePackXdslVoipLineService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipLine/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslVoIPLineOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -334,6 +348,7 @@ pub fn delete_pack_xdsl_hosted_email_service(req: DeletePackXdslHostedEmailServi
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeletePackXdslHostedEmailService", method: "Packxdsl/DeletePackXdslHostedEmailService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services/{domain}")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -350,6 +365,7 @@ pub fn generate_pack_xdsl_promotion_code(req: GeneratePackXdslPromotionCodeReque
     target.push("/promotionCode/generate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.GeneratePackXdslPromotionCode", method: "Packxdsl/GeneratePackXdslPromotionCode", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/promotionCode/generate")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -365,6 +381,7 @@ pub fn get_pack_xdsl(req: GetPackXdslRequest) -> PackXdslPackAdslWithIAM
     distilled.push_label(mut target, "packName", req.pack_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdsl", method: "Packxdsl/GetPackXdsl", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslPackAdslWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -381,6 +398,7 @@ pub fn get_pack_xdsl_can_cancel_resiliation(req: GetPackXdslCanCancelResiliation
     target.push("/canCancelResiliation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslCanCancelResiliation", method: "Packxdsl/GetPackXdslCanCancelResiliation", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/canCancelResiliation")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -397,6 +415,7 @@ pub fn get_pack_xdsl_contact_owner(req: GetPackXdslContactOwnerRequest) -> PackX
     target.push("/contactOwner")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslContactOwner", method: "Packxdsl/GetPackXdslContactOwner", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/contactOwner")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslContactInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -414,6 +433,7 @@ pub fn get_pack_xdsl_email_pro_option_is_email_available(req: GetPackXdslEmailPr
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslEmailProOptionIsEmailAvailable", method: "Packxdsl/GetPackXdslEmailProOptionIsEmailAvailable", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/emailPro/options/isEmailAvailable")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -431,6 +451,7 @@ pub fn get_pack_xdsl_exchange_account_service(req: GetPackXdslExchangeAccountSer
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslExchangeAccountService", method: "Packxdsl/GetPackXdslExchangeAccountService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/exchangeAccount/services/{domain}")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslExchangeAccountService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -448,6 +469,7 @@ pub fn get_pack_xdsl_exchange_individual_option_is_email_available(req: GetPackX
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslExchangeIndividualOptionIsEmailAvailable", method: "Packxdsl/GetPackXdslExchangeIndividualOptionIsEmailAvailable", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/exchangeIndividual/options/isEmailAvailable")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -465,6 +487,7 @@ pub fn get_pack_xdsl_hosted_email_service(req: GetPackXdslHostedEmailServiceRequ
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslHostedEmailService", method: "Packxdsl/GetPackXdslHostedEmailService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services/{domain}")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslHostedEmailService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -483,6 +506,7 @@ pub fn get_pack_xdsl_hosted_email_service_account(req: GetPackXdslHostedEmailSer
     target.push("/account")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslHostedEmailServiceAccount", method: "Packxdsl/GetPackXdslHostedEmailServiceAccount", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services/{domain}/account")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslHostedEmailAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -499,6 +523,7 @@ pub fn get_pack_xdsl_resiliation_follow_up(req: GetPackXdslResiliationFollowUpRe
     target.push("/resiliationFollowUp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslResiliationFollowUp", method: "Packxdsl/GetPackXdslResiliationFollowUp", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/resiliationFollowUp")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslResiliationFollowUpDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -518,6 +543,7 @@ pub fn get_pack_xdsl_resiliation_terms(req: GetPackXdslResiliationTermsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslResiliationTerms", method: "Packxdsl/GetPackXdslResiliationTerms", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/resiliationTerms")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("resiliationDate", distilled.told(req.resiliation_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslResiliationTerms>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -534,6 +560,7 @@ pub fn get_pack_xdsl_service_infos(req: GetPackXdslServiceInfosRequest) -> Servi
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslServiceInfos", method: "Packxdsl/GetPackXdslServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/serviceInfos")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -551,6 +578,7 @@ pub fn get_pack_xdsl_sub_service(req: GetPackXdslSubServiceRequest) -> PackXdslS
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslSubService", method: "Packxdsl/GetPackXdslSubService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/subServices/{domain}")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -569,6 +597,7 @@ pub fn get_pack_xdsl_sub_service_keep_service_terms(req: GetPackXdslSubServiceKe
     target.push("/keepServiceTerms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslSubServiceKeepServiceTerms", method: "Packxdsl/GetPackXdslSubServiceKeepServiceTerms", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/subServices/{domain}/keepServiceTerms")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslUnpackTerms>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -588,6 +617,7 @@ pub fn get_pack_xdsl_task(req: GetPackXdslTaskRequest) -> PackXdslTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pack/xdsl/{packName}/tasks/{id}")), ("ovh.pack_name", .Str(req.pack_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetPackXdslTask", method: "Packxdsl/GetPackXdslTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -605,6 +635,7 @@ pub fn get_pack_xdsl_voip_line_service(req: GetPackXdslVoipLineServiceRequest) -
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPackXdslVoipLineService", method: "Packxdsl/GetPackXdslVoipLineService", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipLine/services/{domain}")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslVoipLineService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -622,6 +653,7 @@ pub fn list_pack_xdsl(req: ListPackXdslRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdsl", method: "Packxdsl/ListPackXdsl", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -638,6 +670,7 @@ pub fn list_pack_xdsl_domain_option_tlds(req: ListPackXdslDomainOptionTldsReques
     target.push("/domain/options/tlds")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslDomainOptionTlds", method: "Packxdsl/ListPackXdslDomainOptionTlds", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/domain/options/tlds")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -654,6 +687,7 @@ pub fn list_pack_xdsl_domain_services(req: ListPackXdslDomainServicesRequest) ->
     target.push("/domain/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslDomainServices", method: "Packxdsl/ListPackXdslDomainServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/domain/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -670,6 +704,7 @@ pub fn list_pack_xdsl_email_pro_option_domains(req: ListPackXdslEmailProOptionDo
     target.push("/emailPro/options/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslEmailProOptionDomains", method: "Packxdsl/ListPackXdslEmailProOptionDomains", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/emailPro/options/domains")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -686,6 +721,7 @@ pub fn list_pack_xdsl_email_pro_services(req: ListPackXdslEmailProServicesReques
     target.push("/emailPro/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslEmailProServices", method: "Packxdsl/ListPackXdslEmailProServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/emailPro/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -702,6 +738,7 @@ pub fn list_pack_xdsl_exchange_account_services(req: ListPackXdslExchangeAccount
     target.push("/exchangeAccount/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslExchangeAccountServices", method: "Packxdsl/ListPackXdslExchangeAccountServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/exchangeAccount/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -718,6 +755,7 @@ pub fn list_pack_xdsl_exchange_individual_option_domains(req: ListPackXdslExchan
     target.push("/exchangeIndividual/options/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslExchangeIndividualOptionDomains", method: "Packxdsl/ListPackXdslExchangeIndividualOptionDomains", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/exchangeIndividual/options/domains")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -734,6 +772,7 @@ pub fn list_pack_xdsl_exchange_organization_services(req: ListPackXdslExchangeOr
     target.push("/exchangeOrganization/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslExchangeOrganizationServices", method: "Packxdsl/ListPackXdslExchangeOrganizationServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/exchangeOrganization/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -750,6 +789,7 @@ pub fn list_pack_xdsl_hosted_email_option_domains(req: ListPackXdslHostedEmailOp
     target.push("/hostedEmail/options/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslHostedEmailOptionDomains", method: "Packxdsl/ListPackXdslHostedEmailOptionDomains", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/options/domains")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -768,6 +808,7 @@ pub fn list_pack_xdsl_hosted_email_service_configuration(req: ListPackXdslHosted
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslHostedEmailServiceConfiguration", method: "Packxdsl/ListPackXdslHostedEmailServiceConfiguration", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services/{domain}/configuration")), ("ovh.pack_name", .Str(req.pack_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslHostedEmailConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -784,6 +825,7 @@ pub fn list_pack_xdsl_hosted_email_services(req: ListPackXdslHostedEmailServices
     target.push("/hostedEmail/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslHostedEmailServices", method: "Packxdsl/ListPackXdslHostedEmailServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/hostedEmail/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -800,6 +842,7 @@ pub fn list_pack_xdsl_order_follow_up(req: ListPackXdslOrderFollowUpRequest) -> 
     target.push("/orderFollowUp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslOrderFollowUp", method: "Packxdsl/ListPackXdslOrderFollowUp", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/orderFollowUp")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslOrderFollowUpStep>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -816,6 +859,7 @@ pub fn list_pack_xdsl_promotion_code_capabilities(req: ListPackXdslPromotionCode
     target.push("/promotionCode/capabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslPromotionCodeCapabilities", method: "Packxdsl/ListPackXdslPromotionCodeCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/promotionCode/capabilities")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslPromotionCodeCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -831,6 +875,7 @@ pub fn list_pack_xdsl_search(req: ListPackXdslSearchRequest) -> Vec<PackXdslPack
     distilled.push_query(mut target, "pattern", req.pattern)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslSearch", method: "Packxdsl/ListPackXdslSearch", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pattern", distilled.to_value(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslPackDetail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -847,6 +892,7 @@ pub fn list_pack_xdsl_services(req: ListPackXdslServicesRequest) -> Vec<PackXdsl
     target.push("/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslServices", method: "Packxdsl/ListPackXdslServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslServiceInformation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -864,6 +910,7 @@ pub fn list_pack_xdsl_shipping_addresses(req: ListPackXdslShippingAddressesReque
     distilled.push_query(mut target, "context", req.context.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslShippingAddresses", method: "Packxdsl/ListPackXdslShippingAddresses", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/shippingAddresses")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("context", distilled.to_value(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslShippingAddress>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -880,6 +927,7 @@ pub fn list_pack_xdsl_sub_services(req: ListPackXdslSubServicesRequest) -> Vec<s
     target.push("/subServices")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslSubServices", method: "Packxdsl/ListPackXdslSubServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/subServices")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -902,6 +950,7 @@ pub fn list_pack_xdsl_tasks(req: ListPackXdslTasksRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslTasks", method: "Packxdsl/ListPackXdslTasks", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/tasks")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -918,6 +967,7 @@ pub fn list_pack_xdsl_voip_billing_account_services(req: ListPackXdslVoipBilling
     target.push("/voipBillingAccount/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslVoipBillingAccountServices", method: "Packxdsl/ListPackXdslVoipBillingAccountServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipBillingAccount/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -934,6 +984,7 @@ pub fn list_pack_xdsl_voip_ecofax_services(req: ListPackXdslVoipEcofaxServicesRe
     target.push("/voipEcofax/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslVoipEcofaxServices", method: "Packxdsl/ListPackXdslVoipEcofaxServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipEcofax/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -950,6 +1001,7 @@ pub fn list_pack_xdsl_voip_line_option_hardwares(req: ListPackXdslVoipLineOption
     target.push("/voipLine/options/hardwares")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslVoipLineOptionHardwares", method: "Packxdsl/ListPackXdslVoipLineOptionHardwares", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipLine/options/hardwares")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslVoIPHardware>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -966,6 +1018,7 @@ pub fn list_pack_xdsl_voip_line_option_shipping_addresses(req: ListPackXdslVoipL
     target.push("/voipLine/options/shippingAddresses")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslVoipLineOptionShippingAddresses", method: "Packxdsl/ListPackXdslVoipLineOptionShippingAddresses", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipLine/options/shippingAddresses")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PackXdslShippingAddress>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -982,6 +1035,7 @@ pub fn list_pack_xdsl_voip_line_services(req: ListPackXdslVoipLineServicesReques
     target.push("/voipLine/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslVoipLineServices", method: "Packxdsl/ListPackXdslVoipLineServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/voipLine/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -998,6 +1052,7 @@ pub fn list_pack_xdsl_xdsl_access_services(req: ListPackXdslXdslAccessServicesRe
     target.push("/xdslAccess/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListPackXdslXdslAccessServices", method: "Packxdsl/ListPackXdslXdslAccessServices", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/xdslAccess/services")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1038,6 +1093,7 @@ pub fn migrate_pack_xdsl_migration(req: MigratePackXdslMigrationRequest) -> Pack
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.MigratePackXdslMigration", method: "Packxdsl/MigratePackXdslMigration", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/migration/migrate")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1084,6 +1140,7 @@ pub fn move_pack_xdsl_address_move_offer(req: MovePackXdslAddressMoveOfferReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.MovePackXdslAddressMoveOffer", method: "Packxdsl/MovePackXdslAddressMoveOffer", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/addressMove/moveOffer")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<PackXdslAsyncTaskLong>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1105,6 +1162,7 @@ pub fn put_pack_xdsl(req: PutPackXdslRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutPackXdsl", method: "Packxdsl/PutPackXdsl", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1127,6 +1185,7 @@ pub fn put_pack_xdsl_service_infos(req: PutPackXdslServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutPackXdslServiceInfos", method: "Packxdsl/PutPackXdslServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/pack/xdsl/{packName}/serviceInfos")), ("ovh.pack_name", .Str(req.pack_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("packName", distilled.to_value(req.pack_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

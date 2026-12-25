@@ -24,6 +24,7 @@ pub fn get_confirmation_token(req: GetConfirmationTokenRequest) -> ConfirmationT
     distilled.push_query(mut target, "account_id", req.account_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetConfirmationToken", method: "ConfirmationTokens/GetConfirmationToken", system: "whop-api", attributes: [("url.template", .Str("/confirmation_tokens/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_confirmation_token_match(f) }, { res, mode => distilled.json_body<ConfirmationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -33,6 +33,7 @@ pub fn deactivate_authorization(req: DeactivateAuthorizationRequest) -> Authoriz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acme.DeactivateAuthorization", method: "Acme/DeactivateAuthorization", system: "acme-api", attributes: [("url.template", .Str("/authz/{url}/deactivate")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => deactivate_authorization_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn download_certificate(req: DownloadCertificateRequest) -> CertificateChain
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Acme.DownloadCertificate", method: "Acme/DownloadCertificate", system: "acme-api", attributes: [("url.template", .Str("/cert/{url}")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => download_certificate_match(f) }, { res, mode => distilled.json_body<CertificateChain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn finalize_order(req: FinalizeOrderRequest) -> OrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acme.FinalizeOrder", method: "Acme/FinalizeOrder", system: "acme-api", attributes: [("url.template", .Str("/finalize/{url}")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => finalize_order_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn get_authorization(req: GetAuthorizationRequest) -> Authorization
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Acme.GetAuthorization", method: "Acme/GetAuthorization", system: "acme-api", attributes: [("url.template", .Str("/authz/{url}")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => get_authorization_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +168,7 @@ pub fn get_directory(req: GetDirectoryRequest) -> Directory
     let target: str = "/directory"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Acme.GetDirectory", method: "Acme/GetDirectory", system: "acme-api", attributes: [("url.template", .Str("/directory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move acme.send(op, to, call, { f => acme.api_match(f) }, { res, mode => distilled.json_body<Directory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail acme.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn get_order(req: GetOrderRequest) -> OrderResponse
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Acme.GetOrder", method: "Acme/GetOrder", system: "acme-api", attributes: [("url.template", .Str("/order/{url}")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => get_order_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +242,7 @@ pub fn new_account(req: NewAccountRequest) -> AccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acme.NewAccount", method: "Acme/NewAccount", system: "acme-api", attributes: [("url.template", .Str("/newAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move acme.send(op, to, call, { f => new_account_match(f) }, { res, mode => distilled.json_body<AccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +271,7 @@ pub fn new_nonce(req: NewNonceRequest) -> NonceResponse
     let target: str = "/newNonce"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Acme.NewNonce", method: "Acme/NewNonce", system: "acme-api", attributes: [("url.template", .Str("/newNonce"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move acme.send(op, to, call, { f => acme.api_match(f) }, { res, mode => distilled.json_body<NonceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail acme.api_error(found.id, failure)
@@ -299,6 +307,7 @@ pub fn new_order(req: NewOrderRequest) -> OrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acme.NewOrder", method: "Acme/NewOrder", system: "acme-api", attributes: [("url.template", .Str("/newOrder"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move acme.send(op, to, call, { f => new_order_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +349,7 @@ pub fn respond_challenge(req: RespondChallengeRequest) -> Challenge
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Acme.RespondChallenge", method: "Acme/RespondChallenge", system: "acme-api", attributes: [("url.template", .Str("/challenge/{url}")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => respond_challenge_match(f) }, { res, mode => distilled.json_body<Challenge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +396,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acme.RevokeCertificate", method: "Acme/RevokeCertificate", system: "acme-api", attributes: [("url.template", .Str("/revokeCert"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move acme.send(op, to, call, { f => revoke_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +441,7 @@ pub fn update_account(req: UpdateAccountRequest) -> AccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Acme.UpdateAccount", method: "Acme/UpdateAccount", system: "acme-api", attributes: [("url.template", .Str("/account/{url}")), ("acme.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move acme.send(op, to, call, { f => update_account_match(f) }, { res, mode => distilled.json_body<AccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

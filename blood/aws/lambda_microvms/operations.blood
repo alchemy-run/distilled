@@ -43,6 +43,7 @@ pub fn create_microvm_auth_token(req: CreateMicrovmAuthTokenRequest) -> CreateMi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.CreateMicrovmAuthToken", method: "LambdaMicrovms/CreateMicrovmAuthToken", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms/{microvmIdentifier}/auth-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("microvmIdentifier", distilled.to_value(req.microvm_identifier))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => create_microvm_auth_token_match(f) }, { res, mode => distilled.json_body<CreateMicrovmAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn create_microvm_image(req: CreateMicrovmImageRequest) -> CreateMicrovmImag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.CreateMicrovmImage", method: "LambdaMicrovms/CreateMicrovmImage", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environmentVariables"], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => create_microvm_image_match(f) }, { res, mode => distilled.json_body<CreateMicrovmImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +159,7 @@ pub fn create_microvm_shell_auth_token(req: CreateMicrovmShellAuthTokenRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.CreateMicrovmShellAuthToken", method: "LambdaMicrovms/CreateMicrovmShellAuthToken", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms/{microvmIdentifier}/shell-auth-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("microvmIdentifier", distilled.to_value(req.microvm_identifier))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => create_microvm_shell_auth_token_match(f) }, { res, mode => distilled.json_body<CreateMicrovmShellAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +201,7 @@ pub fn delete_microvm_image(req: DeleteMicrovmImageInput) -> DeleteMicrovmImageO
     distilled.push_label(mut target, "imageIdentifier", req.image_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.DeleteMicrovmImage", method: "LambdaMicrovms/DeleteMicrovmImage", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_microvm_image_match(f) }, { res, mode => distilled.json_body<DeleteMicrovmImageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +245,7 @@ pub fn delete_microvm_image_version(req: DeleteMicrovmImageVersionInput) -> Dele
     distilled.push_label(mut target, "imageVersion", req.image_version)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.DeleteMicrovmImageVersion", method: "LambdaMicrovms/DeleteMicrovmImageVersion", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier)), ("imageVersion", distilled.to_value(req.image_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_microvm_image_version_match(f) }, { res, mode => distilled.json_body<DeleteMicrovmImageVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +286,7 @@ pub fn get_microvm(req: GetMicrovmRequest) -> GetMicrovmResponse
     distilled.push_label(mut target, "microvmIdentifier", req.microvm_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.GetMicrovm", method: "LambdaMicrovms/GetMicrovm", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms/{microvmIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("microvmIdentifier", distilled.to_value(req.microvm_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microvm_match(f) }, { res, mode => distilled.json_body<GetMicrovmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +325,7 @@ pub fn get_microvm_image(req: GetMicrovmImageInput) -> GetMicrovmImageOutput
     distilled.push_label(mut target, "imageIdentifier", req.image_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.GetMicrovmImage", method: "LambdaMicrovms/GetMicrovmImage", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microvm_image_match(f) }, { res, mode => distilled.json_body<GetMicrovmImageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +368,7 @@ pub fn get_microvm_image_build(req: GetMicrovmImageBuildInput) -> GetMicrovmImag
     distilled.push_label(mut target, "buildId", req.build_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.GetMicrovmImageBuild", method: "LambdaMicrovms/GetMicrovmImageBuild", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds/{buildId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier)), ("imageVersion", distilled.to_value(req.image_version)), ("buildId", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_microvm_image_build_match(f) }, { res, mode => distilled.json_body<GetMicrovmImageBuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +409,7 @@ pub fn get_microvm_image_version(req: GetMicrovmImageVersionInput) -> GetMicrovm
     distilled.push_label(mut target, "imageVersion", req.image_version)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.GetMicrovmImageVersion", method: "LambdaMicrovms/GetMicrovmImageVersion", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier)), ("imageVersion", distilled.to_value(req.image_version))], [], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => get_microvm_image_version_match(f) }, { res, mode => distilled.json_body<GetMicrovmImageVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +451,7 @@ pub fn list_managed_microvm_images(req: ListManagedMicrovmImagesInput) -> ListMa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListManagedMicrovmImages", method: "LambdaMicrovms/ListManagedMicrovmImages", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/managed-microvm-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_microvm_images_match(f) }, { res, mode => distilled.json_body<ListManagedMicrovmImagesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +530,7 @@ pub fn list_managed_microvm_image_versions(req: ListManagedMicrovmImageVersionsI
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListManagedMicrovmImageVersions", method: "LambdaMicrovms/ListManagedMicrovmImageVersions", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/managed-microvm-images/{imageIdentifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("imageIdentifier", distilled.to_value(req.image_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_microvm_image_versions_match(f) }, { res, mode => distilled.json_body<ListManagedMicrovmImageVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +621,7 @@ pub fn list_microvm_image_builds(req: ListMicrovmImageBuildsInput) -> ListMicrov
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListMicrovmImageBuilds", method: "LambdaMicrovms/ListMicrovmImageBuilds", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}/builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("imageIdentifier", distilled.to_value(req.image_identifier)), ("imageVersion", distilled.to_value(req.image_version)), ("architecture", distilled.told(req.architecture)), ("chipset", distilled.told(req.chipset)), ("chipsetGeneration", distilled.told(req.chipset_generation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_microvm_image_builds_match(f) }, { res, mode => distilled.json_body<ListMicrovmImageBuildsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +700,7 @@ pub fn list_microvm_images(req: ListMicrovmImagesRequest) -> ListMicrovmImagesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListMicrovmImages", method: "LambdaMicrovms/ListMicrovmImages", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("nameFilter", distilled.told(req.name_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_microvm_images_match(f) }, { res, mode => distilled.json_body<ListMicrovmImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +779,7 @@ pub fn list_microvm_image_versions(req: ListMicrovmImageVersionsInput) -> ListMi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListMicrovmImageVersions", method: "LambdaMicrovms/ListMicrovmImageVersions", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("imageIdentifier", distilled.to_value(req.image_identifier))], [], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => list_microvm_image_versions_match(f) }, { res, mode => distilled.json_body<ListMicrovmImageVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +863,7 @@ pub fn list_microvms(req: ListMicrovmsRequest) -> ListMicrovmsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListMicrovms", method: "LambdaMicrovms/ListMicrovms", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("imageIdentifier", distilled.told(req.image_identifier)), ("imageVersion", distilled.told(req.image_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_microvms_match(f) }, { res, mode => distilled.json_body<ListMicrovmsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +935,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     distilled.push_label(mut target, "Resource", req.resource)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ListTags", method: "LambdaMicrovms/ListTags", system: "aws-api", attributes: [("url.template", .Str("/2017-03-31/tags/{Resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +980,7 @@ pub fn resume_microvm(req: ResumeMicrovmRequest) -> ()
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.ResumeMicrovm", method: "LambdaMicrovms/ResumeMicrovm", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms/{microvmIdentifier}/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([("microvmIdentifier", distilled.to_value(req.microvm_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_microvm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1041,7 @@ pub fn run_microvm(req: RunMicrovmRequest) -> RunMicrovmResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.RunMicrovm", method: "LambdaMicrovms/RunMicrovm", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["runHookPayload"], [], []) }
     match move distilled.execute(op, to, call, { f => run_microvm_match(f) }, { res, mode => distilled.json_body<RunMicrovmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1087,7 @@ pub fn suspend_microvm(req: SuspendMicrovmRequest) -> ()
     target.push("/suspend")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.SuspendMicrovm", method: "LambdaMicrovms/SuspendMicrovm", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms/{microvmIdentifier}/suspend"))] })
+    if distilled.Telemetry.verbose() { op.tell([("microvmIdentifier", distilled.to_value(req.microvm_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_microvm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1134,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.TagResource", method: "LambdaMicrovms/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2017-03-31/tags/{Resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1179,7 @@ pub fn terminate_microvm(req: TerminateMicrovmRequest) -> ()
     distilled.push_label(mut target, "microvmIdentifier", req.microvm_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.TerminateMicrovm", method: "LambdaMicrovms/TerminateMicrovm", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvms/{microvmIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("microvmIdentifier", distilled.to_value(req.microvm_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_microvm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1200,6 +1221,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.UntagResource", method: "LambdaMicrovms/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2017-03-31/tags/{Resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1289,7 @@ pub fn update_microvm_image(req: UpdateMicrovmImageRequest) -> UpdateMicrovmImag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.UpdateMicrovmImage", method: "LambdaMicrovms/UpdateMicrovmImage", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier))], ["environmentVariables"], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => update_microvm_image_match(f) }, { res, mode => distilled.json_body<UpdateMicrovmImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1339,7 @@ pub fn update_microvm_image_version(req: UpdateMicrovmImageVersionRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaMicrovms.UpdateMicrovmImageVersion", method: "LambdaMicrovms/UpdateMicrovmImageVersion", system: "aws-api", attributes: [("url.template", .Str("/2025-09-09/microvm-images/{imageIdentifier}/versions/{imageVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageIdentifier", distilled.to_value(req.image_identifier)), ("imageVersion", distilled.to_value(req.image_version))], [], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => update_microvm_image_version_match(f) }, { res, mode => distilled.json_body<UpdateMicrovmImageVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

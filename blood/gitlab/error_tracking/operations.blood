@@ -18,6 +18,7 @@ pub fn create_project_error_tracking_client_key(req: CreateProjectErrorTrackingC
     target.push("/error_tracking/client_keys")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectErrorTrackingClientKey", method: "GitLabErrorTracking/CreateProjectErrorTrackingClientKey", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/error_tracking/client_keys")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesErrorTrackingClientKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_project_error_tracking_client_key(req: DeleteProjectErrorTrackingC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/error_tracking/client_keys/{key_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectErrorTrackingClientKey", method: "GitLabErrorTracking/DeleteProjectErrorTrackingClientKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesErrorTrackingClientKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_project_error_tracking_client_keys(req: GetProjectErrorTrackingClient
     target.push("/error_tracking/client_keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectErrorTrackingClientKeys", method: "GitLabErrorTracking/GetProjectErrorTrackingClientKeys", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/error_tracking/client_keys")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesErrorTrackingClientKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn get_project_error_tracking_settings(req: GetProjectErrorTrackingSettingsR
     target.push("/error_tracking/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectErrorTrackingSettings", method: "GitLabErrorTracking/GetProjectErrorTrackingSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/error_tracking/settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesErrorTrackingProjectSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -96,6 +100,7 @@ pub fn put_project_error_tracking_settings(req: PutProjectErrorTrackingSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectErrorTrackingSettings", method: "GitLabErrorTracking/PutProjectErrorTrackingSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/error_tracking/settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesErrorTrackingProjectSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn update_project_error_tracking_settings(req: UpdateProjectErrorTrackingSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectErrorTrackingSettings", method: "GitLabErrorTracking/UpdateProjectErrorTrackingSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/error_tracking/settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesErrorTrackingProjectSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

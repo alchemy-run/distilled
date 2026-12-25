@@ -25,6 +25,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateGateway", method: "GatewayService/CreateGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> DeleteGatewayResponse
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteGateway", method: "GatewayService/DeleteGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways/{gatewayId}")), ("yandex_cloud.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_gateway(req: GetGatewayRequest) -> GetGatewayResponse
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetGateway", method: "GatewayService/GetGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways/{gatewayId}")), ("yandex_cloud.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> ListGatewaysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListGateways", method: "GatewayService/ListGateways", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "GatewayService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways/{gatewayId}/operations")), ("yandex_cloud.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn move_gateway(req: MoveGatewayRequest) -> MoveGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveGateway", method: "GatewayService/MoveGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways/{gatewayId}:move")), ("yandex_cloud.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -219,6 +225,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> UpdateGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateGateway", method: "GatewayService/UpdateGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/gateways/{gatewayId}")), ("yandex_cloud.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

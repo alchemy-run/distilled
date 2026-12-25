@@ -30,6 +30,7 @@ pub fn create_group_epic_related_epic(req: CreateGroupEpicRelatedEpicRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}/related_epics")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupEpicRelatedEpic", method: "GitLabEpics/CreateGroupEpicRelatedEpic", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelatedEpicLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_group_epic_todo(req: CreateGroupEpicTodoRequest) -> APIEntitiesTod
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}/todo")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupEpicTodo", method: "GitLabEpics/CreateGroupEpicTodo", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTodo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn delete_api_v4_groups_id_dash_epics_epic_iid(req: DeleteApiV4GroupsIdDashE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashEpicsEpicIid", method: "GitLabEpics/DeleteApiV4GroupsIdDashEpicsEpicIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn delete_api_v4_groups_id_dash_epics_epic_iid_epics_child_epic_id(req: Dele
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.child_epic_id", .Int(req.child_epic_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId", method: "GitLabEpics/DeleteApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("child_epic_id", distilled.to_value(req.child_epic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn delete_api_v4_groups_id_dash_epics_epic_iid_issues_epic_issue_id(req: Del
     distilled.push_label(mut target, "epic_issue_id", req.epic_issue_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueId", method: "GitLabEpics/DeleteApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueId", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}/issues/{epic_issue_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.epic_iid", .Str(req.epic_iid.clone())), ("gitlab.epic_issue_id", .Str(req.epic_issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("epic_issue_id", distilled.to_value(req.epic_issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpicIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -136,6 +141,7 @@ pub fn delete_group_epic_related_epic(req: DeleteGroupEpicRelatedEpicRequest) ->
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.related_epic_link_id", .Int(req.related_epic_link_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupEpicRelatedEpic", method: "GitLabEpics/DeleteGroupEpicRelatedEpic", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("related_epic_link_id", distilled.to_value(req.related_epic_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelatedEpicLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -226,6 +232,7 @@ priv fn get_api_v4_groups_id_dash_epics_linked(req: GetApiV4GroupsIdDashEpicsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashEpics", method: "GitLabEpics/GetApiV4GroupsIdDashEpics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/epics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("search", distilled.told(req.search)), ("state", distilled.told(req.state)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("labels", distilled.told(req.labels)), ("with_labels_details", distilled.told(req.with_labels_details)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups)), ("include_descendant_groups", distilled.told(req.include_descendant_groups)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_api_v4_groups_id_dash_epics_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -290,6 +297,7 @@ pub fn get_api_v4_groups_id_dash_epics_epic_iid(req: GetApiV4GroupsIdDashEpicsEp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/-/epics/{epic_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashEpicsEpicIid", method: "GitLabEpics/GetApiV4GroupsIdDashEpicsEpicIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -310,6 +318,7 @@ pub fn get_api_v4_groups_id_dash_epics_epic_iid_epics(req: GetApiV4GroupsIdDashE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}/epics")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashEpicsEpicIidEpics", method: "GitLabEpics/GetApiV4GroupsIdDashEpicsEpicIidEpics", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesEpic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -338,6 +347,7 @@ priv fn get_api_v4_groups_id_dash_epics_epic_iid_issues_linked(req: GetApiV4Grou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashEpicsEpicIidIssues", method: "GitLabEpics/GetApiV4GroupsIdDashEpicsEpicIidIssues", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/epics/{epic_iid}/issues")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.epic_iid", .Str(req.epic_iid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_api_v4_groups_id_dash_epics_epic_iid_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -400,6 +410,7 @@ pub fn get_group_epic(req: GetGroupEpicRequest) -> APIEntitiesEpic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpic", method: "GitLabEpics/GetGroupEpic", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -420,6 +431,7 @@ pub fn get_group_epic_board(req: GetGroupEpicBoardRequest) -> APIEntitiesEpicBoa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epic_boards/{board_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicBoard", method: "GitLabEpics/GetGroupEpicBoard", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpicBoard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -443,6 +455,7 @@ pub fn get_group_epic_board_list(req: GetGroupEpicBoardListRequest) -> APIEntiti
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "gitlab.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicBoardList", method: "GitLabEpics/GetGroupEpicBoardList", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpicBoardsListDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -473,6 +486,7 @@ priv fn get_group_epic_board_lists_linked(req: GetGroupEpicBoardListsRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epic_boards/{board_id}/lists")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicBoardLists", method: "GitLabEpics/GetGroupEpicBoardLists", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("board_id", distilled.to_value(req.board_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_board_lists_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -541,6 +555,7 @@ priv fn get_group_epic_boards_linked(req: GetGroupEpicBoardsRequest) -> (Vec<API
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicBoards", method: "GitLabEpics/GetGroupEpicBoards", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/epic_boards")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_boards_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -611,6 +626,7 @@ priv fn get_group_epic_issues_linked(req: GetGroupEpicIssuesRequest) -> (Vec<API
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicIssues", method: "GitLabEpics/GetGroupEpicIssues", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}/issues")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.epic_iid", .Str(req.epic_iid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epic_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -674,6 +690,7 @@ pub fn get_group_epic_related_epics(req: GetGroupEpicRelatedEpicsRequest) -> Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/epics/{epic_iid}/related_epics")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpicRelatedEpics", method: "GitLabEpics/GetGroupEpicRelatedEpics", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesRelatedEpic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -764,6 +781,7 @@ priv fn get_group_epics_linked(req: GetGroupEpicsRequest) -> (Vec<APIEntitiesEpi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEpics", method: "GitLabEpics/GetGroupEpics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/epics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("search", distilled.told(req.search)), ("state", distilled.told(req.state)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("labels", distilled.told(req.labels)), ("with_labels_details", distilled.told(req.with_labels_details)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups)), ("include_descendant_groups", distilled.told(req.include_descendant_groups)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_epics_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -847,6 +865,7 @@ priv fn get_group_related_epic_links_linked(req: GetGroupRelatedEpicLinksRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupRelatedEpicLinks", method: "GitLabEpics/GetGroupRelatedEpicLinks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/related_epic_links")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_related_epic_links_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -927,6 +946,7 @@ pub fn post_api_v4_groups_id_dash_epics(req: PostApiV4GroupsIdDashEpicsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashEpics", method: "GitLabEpics/PostApiV4GroupsIdDashEpics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/(-/)epics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -955,6 +975,7 @@ pub fn post_api_v4_groups_id_dash_epics_epic_iid_epics(req: PostApiV4GroupsIdDas
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}/epics")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashEpicsEpicIidEpics", method: "GitLabEpics/PostApiV4GroupsIdDashEpicsEpicIidEpics", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesLinkedEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -978,6 +999,7 @@ pub fn post_api_v4_groups_id_dash_epics_epic_iid_epics_child_epic_id(req: PostAp
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.child_epic_id", .Int(req.child_epic_id))
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId", method: "GitLabEpics/PostApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("child_epic_id", distilled.to_value(req.child_epic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1004,6 +1026,7 @@ pub fn post_api_v4_groups_id_dash_epics_epic_iid_issues_issue_id(req: PostApiV4G
     distilled.push_label(mut target, "epic_issue_id", req.epic_issue_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdDashEpicsEpicIidIssuesIssueId", method: "GitLabEpics/PostApiV4GroupsIdDashEpicsEpicIidIssuesIssueId", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}/issues/{epic_issue_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.epic_iid", .Str(req.epic_iid.clone())), ("gitlab.epic_issue_id", .Str(req.epic_issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("epic_issue_id", distilled.to_value(req.epic_issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpicIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1049,6 +1072,7 @@ pub fn put_api_v4_groups_id_dash_epics_epic_iid(req: PutApiV4GroupsIdDashEpicsEp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashEpicsEpicIid", method: "GitLabEpics/PutApiV4GroupsIdDashEpicsEpicIid", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEpic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1078,6 +1102,7 @@ pub fn put_api_v4_groups_id_dash_epics_epic_iid_epics_child_epic_id(req: PutApiV
     distilled.set_fact(mut facts, "gitlab.epic_iid", .Int(req.epic_iid))
     distilled.set_fact(mut facts, "gitlab.child_epic_id", .Int(req.child_epic_id))
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId", method: "GitLabEpics/PutApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("child_epic_id", distilled.to_value(req.child_epic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesEpic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1106,6 +1131,7 @@ pub fn put_api_v4_groups_id_dash_epics_epic_iid_issues_epic_issue_id(req: PutApi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueId", method: "GitLabEpics/PutApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueId", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/(-/)epics/{epic_iid}/issues/{epic_issue_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.epic_iid", .Str(req.epic_iid.clone())), ("gitlab.epic_issue_id", .Str(req.epic_issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("epic_iid", distilled.to_value(req.epic_iid)), ("epic_issue_id", distilled.to_value(req.epic_issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesEpicIssue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

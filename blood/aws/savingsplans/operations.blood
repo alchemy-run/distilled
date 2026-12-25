@@ -41,6 +41,7 @@ pub fn create_savings_plan(req: CreateSavingsPlanRequest) -> CreateSavingsPlanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.CreateSavingsPlan", method: "savingsplans/CreateSavingsPlan", system: "aws-api", attributes: [("url.template", .Str("/CreateSavingsPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_savings_plan_match(f) }, { res, mode => distilled.json_body<CreateSavingsPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn delete_queued_savings_plan(req: DeleteQueuedSavingsPlanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.DeleteQueuedSavingsPlan", method: "savingsplans/DeleteQueuedSavingsPlan", system: "aws-api", attributes: [("url.template", .Str("/DeleteQueuedSavingsPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queued_savings_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn describe_savings_plan_rates(req: DescribeSavingsPlanRatesRequest) -> Desc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.DescribeSavingsPlanRates", method: "savingsplans/DescribeSavingsPlanRates", system: "aws-api", attributes: [("url.template", .Str("/DescribeSavingsPlanRates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_savings_plan_rates_match(f) }, { res, mode => distilled.json_body<DescribeSavingsPlanRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn describe_savings_plans(req: DescribeSavingsPlansRequest) -> DescribeSavin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.DescribeSavingsPlans", method: "savingsplans/DescribeSavingsPlans", system: "aws-api", attributes: [("url.template", .Str("/DescribeSavingsPlans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_savings_plans_match(f) }, { res, mode => distilled.json_body<DescribeSavingsPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +205,7 @@ pub fn describe_savings_plans_offering_rates(req: DescribeSavingsPlansOfferingRa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.DescribeSavingsPlansOfferingRates", method: "savingsplans/DescribeSavingsPlansOfferingRates", system: "aws-api", attributes: [("url.template", .Str("/DescribeSavingsPlansOfferingRates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_savings_plans_offering_rates_match(f) }, { res, mode => distilled.json_body<DescribeSavingsPlansOfferingRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn describe_savings_plans_offerings(req: DescribeSavingsPlansOfferingsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.DescribeSavingsPlansOfferings", method: "savingsplans/DescribeSavingsPlansOfferings", system: "aws-api", attributes: [("url.template", .Str("/DescribeSavingsPlansOfferings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_savings_plans_offerings_match(f) }, { res, mode => distilled.json_body<DescribeSavingsPlansOfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +287,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.ListTagsForResource", method: "savingsplans/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn return_savings_plan(req: ReturnSavingsPlanRequest) -> ReturnSavingsPlanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.ReturnSavingsPlan", method: "savingsplans/ReturnSavingsPlan", system: "aws-api", attributes: [("url.template", .Str("/ReturnSavingsPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => return_savings_plan_match(f) }, { res, mode => distilled.json_body<ReturnSavingsPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.TagResource", method: "savingsplans/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +408,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "savingsplans.UntagResource", method: "savingsplans/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

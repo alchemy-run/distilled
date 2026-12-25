@@ -35,6 +35,7 @@ pub fn accept_channel_handshake(req: AcceptChannelHandshakeRequest) -> AcceptCha
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.AcceptChannelHandshake", method: "PartnerCentralChannel/AcceptChannelHandshake", system: "aws-api", attributes: [("url.template", .Str("/AcceptChannelHandshake"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_channel_handshake_match(f) }, { res, mode => distilled.json_body<AcceptChannelHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn cancel_channel_contract(req: CancelChannelContractRequest) -> CancelChann
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.CancelChannelContract", method: "PartnerCentralChannel/CancelChannelContract", system: "aws-api", attributes: [("url.template", .Str("/CancelChannelContract"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_channel_contract_match(f) }, { res, mode => distilled.json_body<CancelChannelContractResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn cancel_channel_handshake(req: CancelChannelHandshakeRequest) -> CancelCha
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.CancelChannelHandshake", method: "PartnerCentralChannel/CancelChannelHandshake", system: "aws-api", attributes: [("url.template", .Str("/CancelChannelHandshake"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_channel_handshake_match(f) }, { res, mode => distilled.json_body<CancelChannelHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn create_channel_contract(req: CreateChannelContractRequest) -> CreateChann
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.CreateChannelContract", method: "PartnerCentralChannel/CreateChannelContract", system: "aws-api", attributes: [("url.template", .Str("/CreateChannelContract"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["legalEntityAddress", "legalEntityName", "signatoryEmail", "signatoryName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_contract_match(f) }, { res, mode => distilled.json_body<CreateChannelContractResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn create_channel_handshake(req: CreateChannelHandshakeRequest) -> CreateCha
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.CreateChannelHandshake", method: "PartnerCentralChannel/CreateChannelHandshake", system: "aws-api", attributes: [("url.template", .Str("/CreateChannelHandshake"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_handshake_match(f) }, { res, mode => distilled.json_body<CreateChannelHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn create_program_management_account(req: CreateProgramManagementAccountRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.CreateProgramManagementAccount", method: "PartnerCentralChannel/CreateProgramManagementAccount", system: "aws-api", attributes: [("url.template", .Str("/CreateProgramManagementAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_program_management_account_match(f) }, { res, mode => distilled.json_body<CreateProgramManagementAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +330,7 @@ pub fn create_relationship(req: CreateRelationshipRequest) -> CreateRelationship
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.CreateRelationship", method: "PartnerCentralChannel/CreateRelationship", system: "aws-api", attributes: [("url.template", .Str("/CreateRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_relationship_match(f) }, { res, mode => distilled.json_body<CreateRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +376,7 @@ pub fn delete_program_management_account(req: DeleteProgramManagementAccountRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.DeleteProgramManagementAccount", method: "PartnerCentralChannel/DeleteProgramManagementAccount", system: "aws-api", attributes: [("url.template", .Str("/DeleteProgramManagementAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_program_management_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +422,7 @@ pub fn delete_relationship(req: DeleteRelationshipRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.DeleteRelationship", method: "PartnerCentralChannel/DeleteRelationship", system: "aws-api", attributes: [("url.template", .Str("/DeleteRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_relationship_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +464,7 @@ pub fn get_channel_contract(req: GetChannelContractRequest) -> GetChannelContrac
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.GetChannelContract", method: "PartnerCentralChannel/GetChannelContract", system: "aws-api", attributes: [("url.template", .Str("/GetChannelContract"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["legalEntityAddress", "legalEntityName", "signatoryEmail", "signatoryName"], []) }
     match move distilled.execute(op, to, call, { f => get_channel_contract_match(f) }, { res, mode => distilled.json_body<GetChannelContractResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +506,7 @@ pub fn get_relationship(req: GetRelationshipRequest) -> GetRelationshipResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.GetRelationship", method: "PartnerCentralChannel/GetRelationship", system: "aws-api", attributes: [("url.template", .Str("/GetRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relationship_match(f) }, { res, mode => distilled.json_body<GetRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +552,7 @@ pub fn list_channel_contracts(req: ListChannelContractsRequest) -> ListChannelCo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.ListChannelContracts", method: "PartnerCentralChannel/ListChannelContracts", system: "aws-api", attributes: [("url.template", .Str("/ListChannelContracts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["legalEntityNames"], ["legalEntityName"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_contracts_match(f) }, { res, mode => distilled.json_body<ListChannelContractsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +634,7 @@ pub fn list_channel_handshakes(req: ListChannelHandshakesRequest) -> ListChannel
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.ListChannelHandshakes", method: "PartnerCentralChannel/ListChannelHandshakes", system: "aws-api", attributes: [("url.template", .Str("/ListChannelHandshakes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channel_handshakes_match(f) }, { res, mode => distilled.json_body<ListChannelHandshakesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +716,7 @@ pub fn list_program_management_accounts(req: ListProgramManagementAccountsReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.ListProgramManagementAccounts", method: "PartnerCentralChannel/ListProgramManagementAccounts", system: "aws-api", attributes: [("url.template", .Str("/ListProgramManagementAccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_program_management_accounts_match(f) }, { res, mode => distilled.json_body<ListProgramManagementAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +797,7 @@ pub fn list_relationships(req: ListRelationshipsRequest) -> ListRelationshipsRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.ListRelationships", method: "PartnerCentralChannel/ListRelationships", system: "aws-api", attributes: [("url.template", .Str("/ListRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_relationships_match(f) }, { res, mode => distilled.json_body<ListRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +871,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.ListTagsForResource", method: "PartnerCentralChannel/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +912,7 @@ pub fn reject_channel_handshake(req: RejectChannelHandshakeRequest) -> RejectCha
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.RejectChannelHandshake", method: "PartnerCentralChannel/RejectChannelHandshake", system: "aws-api", attributes: [("url.template", .Str("/RejectChannelHandshake"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_channel_handshake_match(f) }, { res, mode => distilled.json_body<RejectChannelHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +954,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.TagResource", method: "PartnerCentralChannel/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +997,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.UntagResource", method: "PartnerCentralChannel/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1023,6 +1042,7 @@ pub fn update_program_management_account(req: UpdateProgramManagementAccountRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.UpdateProgramManagementAccount", method: "PartnerCentralChannel/UpdateProgramManagementAccount", system: "aws-api", attributes: [("url.template", .Str("/UpdateProgramManagementAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_program_management_account_match(f) }, { res, mode => distilled.json_body<UpdateProgramManagementAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1089,7 @@ pub fn update_relationship(req: UpdateRelationshipRequest) -> UpdateRelationship
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralChannel.UpdateRelationship", method: "PartnerCentralChannel/UpdateRelationship", system: "aws-api", attributes: [("url.template", .Str("/UpdateRelationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_relationship_match(f) }, { res, mode => distilled.json_body<UpdateRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

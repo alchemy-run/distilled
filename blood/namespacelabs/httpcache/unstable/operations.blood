@@ -34,6 +34,7 @@ pub fn ensure_http_cache(req: EnsureHttpCacheRequest) -> EnsureHttpCacheResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureHttpCache", method: "HttpCacheService/EnsureHttpCache", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.httpcache.v1beta.HttpCacheService/EnsureHttpCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ensure_http_cache_match(f) }, { res, mode => distilled.json_body<EnsureHttpCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn get_access_policy(req: GetAccessPolicyRequest) -> GetAccessPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetAccessPolicy", method: "HttpCacheService/GetAccessPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.httpcache.v1beta.HttpCacheService/GetAccessPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_policy_match(f) }, { res, mode => distilled.json_body<GetAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

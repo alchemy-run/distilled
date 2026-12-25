@@ -33,6 +33,7 @@ pub fn batch_delete_projects_locations_agents_test_cases(req: BatchDeleteProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.BatchDeleteProjectsLocationsAgentsTestCases", method: "dialogflow/BatchDeleteProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/testCases:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_projects_locations_agents_test_cases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn batch_run_projects_locations_agents_test_cases(req: BatchRunProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.BatchRunProjectsLocationsAgentsTestCases", method: "dialogflow/BatchRunProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/testCases:batchRun")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_run_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn calculate_coverage_projects_locations_agents_test_cases(req: CalculateCov
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.CalculateCoverageProjectsLocationsAgentsTestCases", method: "dialogflow/CalculateCoverageProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+agent}/testCases:calculateCoverage")), ("gcp.agent", .Str(req.agent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("type", distilled.told(req.r#type)), ("agent", distilled.to_value(req.agent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => calculate_coverage_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3CalculateCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dialogflow.CancelProjectsLocationsOperations", method: "dialogflow/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn cancel_projects_operations(req: CancelProjectsOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dialogflow.CancelProjectsOperations", method: "dialogflow/CancelProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +211,7 @@ pub fn compare_versions_projects_locations_agents_flows_versions(req: CompareVer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CompareVersionsProjectsLocationsAgentsFlowsVersions", method: "dialogflow/CompareVersionsProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+baseVersion}:compareVersions")), ("gcp.base_version", .Str(req.base_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("baseVersion", distilled.to_value(req.base_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compare_versions_projects_locations_agents_flows_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3CompareVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +273,7 @@ pub fn create_projects_locations_agents(req: CreateProjectsLocationsAgentsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgents", method: "dialogflow/CreateProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/agents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["accessToken", "passphrase", "privateKey"], ["accessToken", "passphrase", "privateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +322,7 @@ pub fn create_projects_locations_agents_entity_types(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsEntityTypes", method: "dialogflow/CreateProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3EntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +367,7 @@ pub fn create_projects_locations_agents_environments(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsEnvironments", method: "dialogflow/CreateProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/environments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["clientSecret", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +420,7 @@ pub fn create_projects_locations_agents_environments_experiments(req: CreateProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/CreateProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/experiments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_environments_experiments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +461,7 @@ pub fn create_projects_locations_agents_environments_sessions_entity_types(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", method: "dialogflow/CreateProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_environments_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SessionEntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +515,7 @@ pub fn create_projects_locations_agents_flows(req: CreateProjectsLocationsAgents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsFlows", method: "dialogflow/CreateProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/flows")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Flow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn create_projects_locations_agents_flows_pages(req: CreateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsFlowsPages", method: "dialogflow/CreateProjectsLocationsAgentsFlowsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/pages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_flows_pages_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +610,7 @@ pub fn create_projects_locations_agents_flows_transition_route_groups(req: Creat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsFlowsTransitionRouteGroups", method: "dialogflow/CreateProjectsLocationsAgentsFlowsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/transitionRouteGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_flows_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TransitionRouteGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +654,7 @@ pub fn create_projects_locations_agents_flows_versions(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsFlowsVersions", method: "dialogflow/CreateProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_flows_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +701,7 @@ pub fn create_projects_locations_agents_generators(req: CreateProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsGenerators", method: "dialogflow/CreateProjectsLocationsAgentsGenerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/generators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_generators_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Generator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +751,7 @@ pub fn create_projects_locations_agents_intents(req: CreateProjectsLocationsAgen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsIntents", method: "dialogflow/CreateProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/intents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_intents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Intent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +806,7 @@ pub fn create_projects_locations_agents_playbooks(req: CreateProjectsLocationsAg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsPlaybooks", method: "dialogflow/CreateProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/playbooks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_playbooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Playbook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +855,7 @@ pub fn create_projects_locations_agents_playbooks_examples(req: CreateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsPlaybooksExamples", method: "dialogflow/CreateProjectsLocationsAgentsPlaybooksExamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/examples")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_playbooks_examples_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Example>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +898,7 @@ pub fn create_projects_locations_agents_playbooks_versions(req: CreateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsPlaybooksVersions", method: "dialogflow/CreateProjectsLocationsAgentsPlaybooksVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_playbooks_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3PlaybookVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +939,7 @@ pub fn create_projects_locations_agents_sessions_entity_types(req: CreateProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsSessionsEntityTypes", method: "dialogflow/CreateProjectsLocationsAgentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SessionEntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +985,7 @@ pub fn create_projects_locations_agents_test_cases(req: CreateProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsTestCases", method: "dialogflow/CreateProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/testCases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TestCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1030,7 @@ pub fn create_projects_locations_agents_tools(req: CreateProjectsLocationsAgents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsTools", method: "dialogflow/CreateProjectsLocationsAgentsTools", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/tools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["apiKey", "clientSecret", "token"], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_tools_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Tool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1073,7 @@ pub fn create_projects_locations_agents_tools_versions(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsToolsVersions", method: "dialogflow/CreateProjectsLocationsAgentsToolsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["apiKey", "clientSecret", "token"], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_tools_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ToolVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1117,7 @@ pub fn create_projects_locations_agents_transition_route_groups(req: CreateProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsTransitionRouteGroups", method: "dialogflow/CreateProjectsLocationsAgentsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/transitionRouteGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TransitionRouteGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1161,7 @@ pub fn create_projects_locations_agents_webhooks(req: CreateProjectsLocationsAge
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsAgentsWebhooks", method: "dialogflow/CreateProjectsLocationsAgentsWebhooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/webhooks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["clientSecret", "password"], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_agents_webhooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1210,7 @@ pub fn create_projects_locations_security_settings(req: CreateProjectsLocationsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.CreateProjectsLocationsSecuritySettings", method: "dialogflow/CreateProjectsLocationsSecuritySettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/securitySettings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_security_settings_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SecuritySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1242,7 @@ pub fn delete_projects_locations_agents(req: DeleteProjectsLocationsAgentsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgents", method: "dialogflow/DeleteProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1277,7 @@ pub fn delete_projects_locations_agents_entity_types(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsEntityTypes", method: "dialogflow/DeleteProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_entity_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1309,7 @@ pub fn delete_projects_locations_agents_environments(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsEnvironments", method: "dialogflow/DeleteProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_environments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1311,6 +1341,7 @@ pub fn delete_projects_locations_agents_environments_experiments(req: DeleteProj
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/DeleteProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_environments_experiments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1373,7 @@ pub fn delete_projects_locations_agents_environments_sessions_entity_types(req: 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", method: "dialogflow/DeleteProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_environments_sessions_entity_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1408,7 @@ pub fn delete_projects_locations_agents_flows(req: DeleteProjectsLocationsAgents
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsFlows", method: "dialogflow/DeleteProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_flows_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1443,7 @@ pub fn delete_projects_locations_agents_flows_pages(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsFlowsPages", method: "dialogflow/DeleteProjectsLocationsAgentsFlowsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_flows_pages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1478,7 @@ pub fn delete_projects_locations_agents_flows_transition_route_groups(req: Delet
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsFlowsTransitionRouteGroups", method: "dialogflow/DeleteProjectsLocationsAgentsFlowsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_flows_transition_route_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1510,7 @@ pub fn delete_projects_locations_agents_flows_versions(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsFlowsVersions", method: "dialogflow/DeleteProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_flows_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1545,7 @@ pub fn delete_projects_locations_agents_generators(req: DeleteProjectsLocationsA
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsGenerators", method: "dialogflow/DeleteProjectsLocationsAgentsGenerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_generators_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1540,6 +1577,7 @@ pub fn delete_projects_locations_agents_intents(req: DeleteProjectsLocationsAgen
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsIntents", method: "dialogflow/DeleteProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_intents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1609,7 @@ pub fn delete_projects_locations_agents_playbooks(req: DeleteProjectsLocationsAg
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsPlaybooks", method: "dialogflow/DeleteProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_playbooks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1602,6 +1641,7 @@ pub fn delete_projects_locations_agents_playbooks_examples(req: DeleteProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsPlaybooksExamples", method: "dialogflow/DeleteProjectsLocationsAgentsPlaybooksExamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_playbooks_examples_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1633,6 +1673,7 @@ pub fn delete_projects_locations_agents_playbooks_versions(req: DeleteProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsPlaybooksVersions", method: "dialogflow/DeleteProjectsLocationsAgentsPlaybooksVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_playbooks_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1664,6 +1705,7 @@ pub fn delete_projects_locations_agents_sessions_entity_types(req: DeleteProject
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsSessionsEntityTypes", method: "dialogflow/DeleteProjectsLocationsAgentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_sessions_entity_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1740,7 @@ pub fn delete_projects_locations_agents_tools(req: DeleteProjectsLocationsAgents
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsTools", method: "dialogflow/DeleteProjectsLocationsAgentsTools", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_tools_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1775,7 @@ pub fn delete_projects_locations_agents_tools_versions(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsToolsVersions", method: "dialogflow/DeleteProjectsLocationsAgentsToolsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_tools_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1766,6 +1810,7 @@ pub fn delete_projects_locations_agents_transition_route_groups(req: DeleteProje
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsTransitionRouteGroups", method: "dialogflow/DeleteProjectsLocationsAgentsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_transition_route_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1845,7 @@ pub fn delete_projects_locations_agents_webhooks(req: DeleteProjectsLocationsAge
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsAgentsWebhooks", method: "dialogflow/DeleteProjectsLocationsAgentsWebhooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_agents_webhooks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1877,7 @@ pub fn delete_projects_locations_security_settings(req: DeleteProjectsLocationsS
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dialogflow.DeleteProjectsLocationsSecuritySettings", method: "dialogflow/DeleteProjectsLocationsSecuritySettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_security_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1869,6 +1916,7 @@ pub fn deploy_flow_projects_locations_agents_environments(req: DeployFlowProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.DeployFlowProjectsLocationsAgentsEnvironments", method: "dialogflow/DeployFlowProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+environment}:deployFlow")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_flow_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1958,7 @@ pub fn detect_intent_projects_locations_agents_environments_sessions(req: Detect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.DetectIntentProjectsLocationsAgentsEnvironmentsSessions", method: "dialogflow/DetectIntentProjectsLocationsAgentsEnvironmentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:detectIntent")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_intent_projects_locations_agents_environments_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3DetectIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1951,6 +2000,7 @@ pub fn detect_intent_projects_locations_agents_sessions(req: DetectIntentProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.DetectIntentProjectsLocationsAgentsSessions", method: "dialogflow/DetectIntentProjectsLocationsAgentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:detectIntent")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_intent_projects_locations_agents_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3DetectIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1993,6 +2043,7 @@ pub fn export_projects_locations_agents(req: ExportProjectsLocationsAgentsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ExportProjectsLocationsAgents", method: "dialogflow/ExportProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2086,7 @@ pub fn export_projects_locations_agents_entity_types(req: ExportProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ExportProjectsLocationsAgentsEntityTypes", method: "dialogflow/ExportProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes:export")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_agents_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2126,7 @@ pub fn export_projects_locations_agents_flows(req: ExportProjectsLocationsAgents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ExportProjectsLocationsAgentsFlows", method: "dialogflow/ExportProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2168,7 @@ pub fn export_projects_locations_agents_intents(req: ExportProjectsLocationsAgen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ExportProjectsLocationsAgentsIntents", method: "dialogflow/ExportProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/intents:export")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_agents_intents_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2208,7 @@ pub fn export_projects_locations_agents_playbooks(req: ExportProjectsLocationsAg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ExportProjectsLocationsAgentsPlaybooks", method: "dialogflow/ExportProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_agents_playbooks_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2194,6 +2249,7 @@ pub fn export_projects_locations_agents_test_cases(req: ExportProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ExportProjectsLocationsAgentsTestCases", method: "dialogflow/ExportProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/testCases:export")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2290,7 @@ pub fn fulfill_intent_projects_locations_agents_environments_sessions(req: Fulfi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.FulfillIntentProjectsLocationsAgentsEnvironmentsSessions", method: "dialogflow/FulfillIntentProjectsLocationsAgentsEnvironmentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:fulfillIntent")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fulfill_intent_projects_locations_agents_environments_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3FulfillIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2274,6 +2331,7 @@ pub fn fulfill_intent_projects_locations_agents_sessions(req: FulfillIntentProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.FulfillIntentProjectsLocationsAgentsSessions", method: "dialogflow/FulfillIntentProjectsLocationsAgentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:fulfillIntent")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fulfill_intent_projects_locations_agents_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3FulfillIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2306,6 +2364,7 @@ pub fn get_generative_settings_projects_locations_agents(req: GetGenerativeSetti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetGenerativeSettingsProjectsLocationsAgents", method: "dialogflow/GetGenerativeSettingsProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generative_settings_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3GenerativeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2333,6 +2392,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> GoogleCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocations", method: "dialogflow/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2360,6 +2420,7 @@ pub fn get_projects_locations_agents(req: GetProjectsLocationsAgentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgents", method: "dialogflow/GetProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["accessToken", "passphrase", "privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2387,6 +2448,7 @@ pub fn get_projects_locations_agents_changelogs(req: GetProjectsLocationsAgentsC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsChangelogs", method: "dialogflow/GetProjectsLocationsAgentsChangelogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_changelogs_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Changelog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2417,6 +2479,7 @@ pub fn get_projects_locations_agents_entity_types(req: GetProjectsLocationsAgent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsEntityTypes", method: "dialogflow/GetProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3EntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2507,7 @@ pub fn get_projects_locations_agents_environments(req: GetProjectsLocationsAgent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsEnvironments", method: "dialogflow/GetProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2471,6 +2535,7 @@ pub fn get_projects_locations_agents_environments_deployments(req: GetProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsEnvironmentsDeployments", method: "dialogflow/GetProjectsLocationsAgentsEnvironmentsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_environments_deployments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2498,6 +2563,7 @@ pub fn get_projects_locations_agents_environments_experiments(req: GetProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/GetProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_environments_experiments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2525,6 +2591,7 @@ pub fn get_projects_locations_agents_environments_sessions_entity_types(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", method: "dialogflow/GetProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_environments_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SessionEntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2555,6 +2622,7 @@ pub fn get_projects_locations_agents_flows(req: GetProjectsLocationsAgentsFlowsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsFlows", method: "dialogflow/GetProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Flow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2653,7 @@ pub fn get_projects_locations_agents_flows_pages(req: GetProjectsLocationsAgents
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsFlowsPages", method: "dialogflow/GetProjectsLocationsAgentsFlowsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_flows_pages_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2615,6 +2684,7 @@ pub fn get_projects_locations_agents_flows_transition_route_groups(req: GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsFlowsTransitionRouteGroups", method: "dialogflow/GetProjectsLocationsAgentsFlowsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_flows_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TransitionRouteGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2712,7 @@ pub fn get_projects_locations_agents_flows_versions(req: GetProjectsLocationsAge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsFlowsVersions", method: "dialogflow/GetProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_flows_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2672,6 +2743,7 @@ pub fn get_projects_locations_agents_generators(req: GetProjectsLocationsAgentsG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsGenerators", method: "dialogflow/GetProjectsLocationsAgentsGenerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_generators_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Generator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2702,6 +2774,7 @@ pub fn get_projects_locations_agents_intents(req: GetProjectsLocationsAgentsInte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsIntents", method: "dialogflow/GetProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_intents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Intent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2729,6 +2802,7 @@ pub fn get_projects_locations_agents_playbooks(req: GetProjectsLocationsAgentsPl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsPlaybooks", method: "dialogflow/GetProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_playbooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Playbook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2756,6 +2830,7 @@ pub fn get_projects_locations_agents_playbooks_examples(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsPlaybooksExamples", method: "dialogflow/GetProjectsLocationsAgentsPlaybooksExamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_playbooks_examples_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Example>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2783,6 +2858,7 @@ pub fn get_projects_locations_agents_playbooks_versions(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsPlaybooksVersions", method: "dialogflow/GetProjectsLocationsAgentsPlaybooksVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_playbooks_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3PlaybookVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2810,6 +2886,7 @@ pub fn get_projects_locations_agents_sessions_entity_types(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsSessionsEntityTypes", method: "dialogflow/GetProjectsLocationsAgentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SessionEntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2837,6 +2914,7 @@ pub fn get_projects_locations_agents_test_cases(req: GetProjectsLocationsAgentsT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsTestCases", method: "dialogflow/GetProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TestCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2864,6 +2942,7 @@ pub fn get_projects_locations_agents_test_cases_results(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsTestCasesResults", method: "dialogflow/GetProjectsLocationsAgentsTestCasesResults", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_test_cases_results_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TestCaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2970,7 @@ pub fn get_projects_locations_agents_tools(req: GetProjectsLocationsAgentsToolsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsTools", method: "dialogflow/GetProjectsLocationsAgentsTools", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_tools_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Tool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2918,6 +2998,7 @@ pub fn get_projects_locations_agents_tools_versions(req: GetProjectsLocationsAge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsToolsVersions", method: "dialogflow/GetProjectsLocationsAgentsToolsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_tools_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ToolVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2948,6 +3029,7 @@ pub fn get_projects_locations_agents_transition_route_groups(req: GetProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsTransitionRouteGroups", method: "dialogflow/GetProjectsLocationsAgentsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TransitionRouteGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2975,6 +3057,7 @@ pub fn get_projects_locations_agents_webhooks(req: GetProjectsLocationsAgentsWeb
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsAgentsWebhooks", method: "dialogflow/GetProjectsLocationsAgentsWebhooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_agents_webhooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3002,6 +3085,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsOperations", method: "dialogflow/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3029,6 +3113,7 @@ pub fn get_projects_locations_security_settings(req: GetProjectsLocationsSecurit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsLocationsSecuritySettings", method: "dialogflow/GetProjectsLocationsSecuritySettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_security_settings_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SecuritySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3056,6 +3141,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> GoogleLongr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetProjectsOperations", method: "dialogflow/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3086,6 +3172,7 @@ pub fn get_validation_result_projects_locations_agents(req: GetValidationResultP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetValidationResultProjectsLocationsAgents", method: "dialogflow/GetValidationResultProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_validation_result_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3AgentValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3203,7 @@ pub fn get_validation_result_projects_locations_agents_flows(req: GetValidationR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.GetValidationResultProjectsLocationsAgentsFlows", method: "dialogflow/GetValidationResultProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_validation_result_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3FlowValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3155,6 +3243,7 @@ pub fn import_projects_locations_agents_entity_types(req: ImportProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ImportProjectsLocationsAgentsEntityTypes", method: "dialogflow/ImportProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_agents_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3196,6 +3285,7 @@ pub fn import_projects_locations_agents_flows(req: ImportProjectsLocationsAgents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ImportProjectsLocationsAgentsFlows", method: "dialogflow/ImportProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/flows:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3236,6 +3326,7 @@ pub fn import_projects_locations_agents_intents(req: ImportProjectsLocationsAgen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ImportProjectsLocationsAgentsIntents", method: "dialogflow/ImportProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/intents:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_agents_intents_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3276,6 +3367,7 @@ pub fn import_projects_locations_agents_playbooks(req: ImportProjectsLocationsAg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ImportProjectsLocationsAgentsPlaybooks", method: "dialogflow/ImportProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/playbooks:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_agents_playbooks_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3315,6 +3407,7 @@ pub fn import_projects_locations_agents_test_cases(req: ImportProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ImportProjectsLocationsAgentsTestCases", method: "dialogflow/ImportProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/testCases:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3357,6 +3450,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> GoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocations", method: "dialogflow/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3407,6 +3501,7 @@ pub fn list_projects_locations_agents(req: ListProjectsLocationsAgentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgents", method: "dialogflow/ListProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/agents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], ["accessToken", "passphrase", "privateKey"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3460,6 +3555,7 @@ pub fn list_projects_locations_agents_changelogs(req: ListProjectsLocationsAgent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsChangelogs", method: "dialogflow/ListProjectsLocationsAgentsChangelogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/changelogs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_changelogs_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListChangelogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3513,6 +3609,7 @@ pub fn list_projects_locations_agents_entity_types(req: ListProjectsLocationsAge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsEntityTypes", method: "dialogflow/ListProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListEntityTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3563,6 +3660,7 @@ pub fn list_projects_locations_agents_environments(req: ListProjectsLocationsAge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsEnvironments", method: "dialogflow/ListProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/environments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3613,6 +3711,7 @@ pub fn list_projects_locations_agents_environments_continuous_test_results(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsEnvironmentsContinuousTestResults", method: "dialogflow/ListProjectsLocationsAgentsEnvironmentsContinuousTestResults", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/continuousTestResults")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_environments_continuous_test_results_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListContinuousTestResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3663,6 +3762,7 @@ pub fn list_projects_locations_agents_environments_deployments(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsEnvironmentsDeployments", method: "dialogflow/ListProjectsLocationsAgentsEnvironmentsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/deployments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_environments_deployments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3713,6 +3813,7 @@ pub fn list_projects_locations_agents_environments_experiments(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/ListProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/experiments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_environments_experiments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListExperimentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3763,6 +3864,7 @@ pub fn list_projects_locations_agents_environments_sessions_entity_types(req: Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", method: "dialogflow/ListProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_environments_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListSessionEntityTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3816,6 +3918,7 @@ pub fn list_projects_locations_agents_flows(req: ListProjectsLocationsAgentsFlow
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsFlows", method: "dialogflow/ListProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/flows")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3869,6 +3972,7 @@ pub fn list_projects_locations_agents_flows_pages(req: ListProjectsLocationsAgen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsFlowsPages", method: "dialogflow/ListProjectsLocationsAgentsFlowsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/pages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_flows_pages_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListPagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3922,6 +4026,7 @@ pub fn list_projects_locations_agents_flows_transition_route_groups(req: ListPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsFlowsTransitionRouteGroups", method: "dialogflow/ListProjectsLocationsAgentsFlowsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/transitionRouteGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_flows_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListTransitionRouteGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3972,6 +4077,7 @@ pub fn list_projects_locations_agents_flows_versions(req: ListProjectsLocationsA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsFlowsVersions", method: "dialogflow/ListProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_flows_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4025,6 +4131,7 @@ pub fn list_projects_locations_agents_generators(req: ListProjectsLocationsAgent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsGenerators", method: "dialogflow/ListProjectsLocationsAgentsGenerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/generators")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_generators_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListGeneratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4081,6 +4188,7 @@ pub fn list_projects_locations_agents_intents(req: ListProjectsLocationsAgentsIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsIntents", method: "dialogflow/ListProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/intents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("intentView", distilled.told(req.intent_view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_intents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListIntentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4131,6 +4239,7 @@ pub fn list_projects_locations_agents_playbooks(req: ListProjectsLocationsAgents
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsPlaybooks", method: "dialogflow/ListProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/playbooks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_playbooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListPlaybooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4184,6 +4293,7 @@ pub fn list_projects_locations_agents_playbooks_examples(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsPlaybooksExamples", method: "dialogflow/ListProjectsLocationsAgentsPlaybooksExamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/examples")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_playbooks_examples_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListExamplesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4234,6 +4344,7 @@ pub fn list_projects_locations_agents_playbooks_versions(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsPlaybooksVersions", method: "dialogflow/ListProjectsLocationsAgentsPlaybooksVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_playbooks_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListPlaybookVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4284,6 +4395,7 @@ pub fn list_projects_locations_agents_sessions_entity_types(req: ListProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsSessionsEntityTypes", method: "dialogflow/ListProjectsLocationsAgentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/entityTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListSessionEntityTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4337,6 +4449,7 @@ pub fn list_projects_locations_agents_test_cases(req: ListProjectsLocationsAgent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsTestCases", method: "dialogflow/ListProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/testCases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListTestCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4390,6 +4503,7 @@ pub fn list_projects_locations_agents_test_cases_results(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsTestCasesResults", method: "dialogflow/ListProjectsLocationsAgentsTestCasesResults", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/results")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_test_cases_results_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListTestCaseResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4440,6 +4554,7 @@ pub fn list_projects_locations_agents_tools(req: ListProjectsLocationsAgentsTool
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsTools", method: "dialogflow/ListProjectsLocationsAgentsTools", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/tools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_tools_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListToolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4490,6 +4605,7 @@ pub fn list_projects_locations_agents_tools_versions(req: ListProjectsLocationsA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsToolsVersions", method: "dialogflow/ListProjectsLocationsAgentsToolsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_tools_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListToolVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4543,6 +4659,7 @@ pub fn list_projects_locations_agents_transition_route_groups(req: ListProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsTransitionRouteGroups", method: "dialogflow/ListProjectsLocationsAgentsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/transitionRouteGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListTransitionRouteGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4593,6 +4710,7 @@ pub fn list_projects_locations_agents_webhooks(req: ListProjectsLocationsAgentsW
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsAgentsWebhooks", method: "dialogflow/ListProjectsLocationsAgentsWebhooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/webhooks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_agents_webhooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4649,6 +4767,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsOperations", method: "dialogflow/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4699,6 +4818,7 @@ pub fn list_projects_locations_security_settings(req: ListProjectsLocationsSecur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsLocationsSecuritySettings", method: "dialogflow/ListProjectsLocationsSecuritySettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+parent}/securitySettings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_security_settings_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3ListSecuritySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4755,6 +4875,7 @@ pub fn list_projects_operations(req: ListProjectsOperationsRequest) -> GoogleLon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.ListProjectsOperations", method: "dialogflow/ListProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4807,6 +4928,7 @@ pub fn load_projects_locations_agents_flows_versions(req: LoadProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.LoadProjectsLocationsAgentsFlowsVersions", method: "dialogflow/LoadProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:load")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_projects_locations_agents_flows_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4843,6 +4965,7 @@ pub fn lookup_environment_history_projects_locations_agents_environments(req: Lo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dialogflow.LookupEnvironmentHistoryProjectsLocationsAgentsEnvironments", method: "dialogflow/LookupEnvironmentHistoryProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:lookupEnvironmentHistory")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => lookup_environment_history_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3LookupEnvironmentHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4897,6 +5020,7 @@ pub fn match_intent_projects_locations_agents_environments_sessions(req: MatchIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.MatchIntentProjectsLocationsAgentsEnvironmentsSessions", method: "dialogflow/MatchIntentProjectsLocationsAgentsEnvironmentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:matchIntent")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => match_intent_projects_locations_agents_environments_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3MatchIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4937,6 +5061,7 @@ pub fn match_intent_projects_locations_agents_sessions(req: MatchIntentProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.MatchIntentProjectsLocationsAgentsSessions", method: "dialogflow/MatchIntentProjectsLocationsAgentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:matchIntent")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => match_intent_projects_locations_agents_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3MatchIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4999,6 +5124,7 @@ pub fn patch_projects_locations_agents(req: PatchProjectsLocationsAgentsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgents", method: "dialogflow/PatchProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["accessToken", "passphrase", "privateKey"], ["accessToken", "passphrase", "privateKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Agent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5048,6 +5174,7 @@ pub fn patch_projects_locations_agents_entity_types(req: PatchProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsEntityTypes", method: "dialogflow/PatchProjectsLocationsAgentsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3EntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5093,6 +5220,7 @@ pub fn patch_projects_locations_agents_environments(req: PatchProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsEnvironments", method: "dialogflow/PatchProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["clientSecret", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5146,6 +5274,7 @@ pub fn patch_projects_locations_agents_environments_experiments(req: PatchProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/PatchProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_environments_experiments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5187,6 +5316,7 @@ pub fn patch_projects_locations_agents_environments_sessions_entity_types(req: P
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", method: "dialogflow/PatchProjectsLocationsAgentsEnvironmentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_environments_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SessionEntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5241,6 +5371,7 @@ pub fn patch_projects_locations_agents_flows(req: PatchProjectsLocationsAgentsFl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsFlows", method: "dialogflow/PatchProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Flow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5292,6 +5423,7 @@ pub fn patch_projects_locations_agents_flows_pages(req: PatchProjectsLocationsAg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsFlowsPages", method: "dialogflow/PatchProjectsLocationsAgentsFlowsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_flows_pages_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5336,6 +5468,7 @@ pub fn patch_projects_locations_agents_flows_transition_route_groups(req: PatchP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsFlowsTransitionRouteGroups", method: "dialogflow/PatchProjectsLocationsAgentsFlowsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_flows_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TransitionRouteGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5380,6 +5513,7 @@ pub fn patch_projects_locations_agents_flows_versions(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsFlowsVersions", method: "dialogflow/PatchProjectsLocationsAgentsFlowsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_flows_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5427,6 +5561,7 @@ pub fn patch_projects_locations_agents_generators(req: PatchProjectsLocationsAge
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsGenerators", method: "dialogflow/PatchProjectsLocationsAgentsGenerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("languageCode", distilled.told(req.language_code)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_generators_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Generator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5477,6 +5612,7 @@ pub fn patch_projects_locations_agents_intents(req: PatchProjectsLocationsAgents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsIntents", method: "dialogflow/PatchProjectsLocationsAgentsIntents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_intents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Intent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5532,6 +5668,7 @@ pub fn patch_projects_locations_agents_playbooks(req: PatchProjectsLocationsAgen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsPlaybooks", method: "dialogflow/PatchProjectsLocationsAgentsPlaybooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_playbooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Playbook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5581,6 +5718,7 @@ pub fn patch_projects_locations_agents_playbooks_examples(req: PatchProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsPlaybooksExamples", method: "dialogflow/PatchProjectsLocationsAgentsPlaybooksExamples", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_playbooks_examples_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Example>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5622,6 +5760,7 @@ pub fn patch_projects_locations_agents_sessions_entity_types(req: PatchProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsSessionsEntityTypes", method: "dialogflow/PatchProjectsLocationsAgentsSessionsEntityTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_sessions_entity_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SessionEntityType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5668,6 +5807,7 @@ pub fn patch_projects_locations_agents_test_cases(req: PatchProjectsLocationsAge
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsTestCases", method: "dialogflow/PatchProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TestCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5713,6 +5853,7 @@ pub fn patch_projects_locations_agents_tools(req: PatchProjectsLocationsAgentsTo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsTools", method: "dialogflow/PatchProjectsLocationsAgentsTools", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["apiKey", "clientSecret", "token"], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_tools_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Tool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5757,6 +5898,7 @@ pub fn patch_projects_locations_agents_transition_route_groups(req: PatchProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsTransitionRouteGroups", method: "dialogflow/PatchProjectsLocationsAgentsTransitionRouteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_transition_route_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3TransitionRouteGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5801,6 +5943,7 @@ pub fn patch_projects_locations_agents_webhooks(req: PatchProjectsLocationsAgent
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsAgentsWebhooks", method: "dialogflow/PatchProjectsLocationsAgentsWebhooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["clientSecret", "password"], ["clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_agents_webhooks_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5850,6 +5993,7 @@ pub fn patch_projects_locations_security_settings(req: PatchProjectsLocationsSec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.PatchProjectsLocationsSecuritySettings", method: "dialogflow/PatchProjectsLocationsSecuritySettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_security_settings_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3SecuritySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5891,6 +6035,7 @@ pub fn restore_projects_locations_agents(req: RestoreProjectsLocationsAgentsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.RestoreProjectsLocationsAgents", method: "dialogflow/RestoreProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:restore")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5928,6 +6073,7 @@ pub fn restore_projects_locations_agents_playbooks_versions(req: RestoreProjects
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.RestoreProjectsLocationsAgentsPlaybooksVersions", method: "dialogflow/RestoreProjectsLocationsAgentsPlaybooksVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:restore")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_locations_agents_playbooks_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3RestorePlaybookVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5965,6 +6111,7 @@ pub fn restore_projects_locations_agents_tools_versions(req: RestoreProjectsLoca
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.RestoreProjectsLocationsAgentsToolsVersions", method: "dialogflow/RestoreProjectsLocationsAgentsToolsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:restore")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["apiKey", "clientSecret", "token"], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_locations_agents_tools_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3RestoreToolVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6002,6 +6149,7 @@ pub fn run_continuous_test_projects_locations_agents_environments(req: RunContin
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.RunContinuousTestProjectsLocationsAgentsEnvironments", method: "dialogflow/RunContinuousTestProjectsLocationsAgentsEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+environment}:runContinuousTest")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_continuous_test_projects_locations_agents_environments_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6040,6 +6188,7 @@ pub fn run_projects_locations_agents_test_cases(req: RunProjectsLocationsAgentsT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.RunProjectsLocationsAgentsTestCases", method: "dialogflow/RunProjectsLocationsAgentsTestCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:run")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_projects_locations_agents_test_cases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6081,6 +6230,7 @@ pub fn server_streaming_detect_intent_projects_locations_agents_environments_ses
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessions", method: "dialogflow/ServerStreamingDetectIntentProjectsLocationsAgentsEnvironmentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:serverStreamingDetectIntent")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => server_streaming_detect_intent_projects_locations_agents_environments_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3DetectIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6122,6 +6272,7 @@ pub fn server_streaming_detect_intent_projects_locations_agents_sessions(req: Se
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ServerStreamingDetectIntentProjectsLocationsAgentsSessions", method: "dialogflow/ServerStreamingDetectIntentProjectsLocationsAgentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:serverStreamingDetectIntent")), ("gcp.session", .Str(req.session.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => server_streaming_detect_intent_projects_locations_agents_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3DetectIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6159,6 +6310,7 @@ pub fn start_projects_locations_agents_environments_experiments(req: StartProjec
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.StartProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/StartProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:start")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_locations_agents_environments_experiments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6196,6 +6348,7 @@ pub fn stop_projects_locations_agents_environments_experiments(req: StopProjects
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.StopProjectsLocationsAgentsEnvironmentsExperiments", method: "dialogflow/StopProjectsLocationsAgentsEnvironmentsExperiments", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_agents_environments_experiments_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6236,6 +6389,7 @@ pub fn submit_answer_feedback_projects_locations_agents_sessions(req: SubmitAnsw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.SubmitAnswerFeedbackProjectsLocationsAgentsSessions", method: "dialogflow/SubmitAnswerFeedbackProjectsLocationsAgentsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+session}:submitAnswerFeedback")), ("gcp.session", .Str(req.session.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("session", distilled.to_value(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_answer_feedback_projects_locations_agents_sessions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3AnswerFeedback>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6273,6 +6427,7 @@ pub fn train_projects_locations_agents_flows(req: TrainProjectsLocationsAgentsFl
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.TrainProjectsLocationsAgentsFlows", method: "dialogflow/TrainProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:train")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => train_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6317,6 +6472,7 @@ pub fn update_generative_settings_projects_locations_agents(req: UpdateGenerativ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.UpdateGenerativeSettingsProjectsLocationsAgents", method: "dialogflow/UpdateGenerativeSettingsProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_generative_settings_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3GenerativeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6355,6 +6511,7 @@ pub fn validate_projects_locations_agents(req: ValidateProjectsLocationsAgentsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ValidateProjectsLocationsAgents", method: "dialogflow/ValidateProjectsLocationsAgents", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:validate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_projects_locations_agents_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3AgentValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6393,6 +6550,7 @@ pub fn validate_projects_locations_agents_flows(req: ValidateProjectsLocationsAg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dialogflow.ValidateProjectsLocationsAgentsFlows", method: "dialogflow/ValidateProjectsLocationsAgentsFlows", system: "gcp-api", attributes: [("gcp.client.service", .Str("dialogflow")), ("url.template", .Str("v3/{+name}:validate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_projects_locations_agents_flows_match(f) }, { res, mode => distilled.json_body<GoogleCloudDialogflowCxV3FlowValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

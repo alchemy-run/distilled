@@ -40,6 +40,7 @@ pub fn batch_record_events_game_stats(req: BatchRecordEventsGameStatsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.BatchRecordEventsGameStats", method: "games/BatchRecordEventsGameStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/{playerId}/gameStats:batchRecordEvents")), ("gcp.player_id", .Str(req.player_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("playerId", distilled.to_value(req.player_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_record_events_game_stats_match(f) }, { res, mode => distilled.json_body<BatchRecordEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn check_revisions(req: CheckRevisionsRequest) -> RevisionCheckResponse
     distilled.push_query(mut target, "clientRevision", req.client_revision)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.CheckRevisions", method: "games/CheckRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/revisions/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientRevision", distilled.to_value(req.client_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_revisions_match(f) }, { res, mode => distilled.json_body<RevisionCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn games_player_tokens_recall(req: GamesPlayerTokensRecallRequest) -> Retrie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GamesPlayerTokensRecall", method: "games/GamesPlayerTokensRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/recall/gamesPlayerTokens/{sessionId}")), ("gcp.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sessionId", distilled.to_value(req.session_id)), ("applicationIds", distilled.told(req.application_ids))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => games_player_tokens_recall_match(f) }, { res, mode => distilled.json_body<RetrieveGamesPlayerTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn generate_play_grouping_api_token_accesstokens(req: GeneratePlayGroupingAp
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.GeneratePlayGroupingApiTokenAccesstokens", method: "games/GeneratePlayGroupingApiTokenAccesstokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/accesstokens/generatePlayGroupingApiToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("persona", distilled.told(req.persona)), ("packageName", distilled.told(req.package_name))], [], ["tokenValue"], []) }
     match move distilled.execute(op, to, call, { f => generate_play_grouping_api_token_accesstokens_match(f) }, { res, mode => distilled.json_body<GeneratePlayGroupingApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +183,7 @@ pub fn generate_recall_play_grouping_api_token_accesstokens(req: GenerateRecallP
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.GenerateRecallPlayGroupingApiTokenAccesstokens", method: "games/GenerateRecallPlayGroupingApiTokenAccesstokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/accesstokens/generateRecallPlayGroupingApiToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("persona", distilled.told(req.persona)), ("recallSessionId", distilled.told(req.recall_session_id)), ("packageName", distilled.told(req.package_name))], [], ["tokenValue"], []) }
     match move distilled.execute(op, to, call, { f => generate_recall_play_grouping_api_token_accesstokens_match(f) }, { res, mode => distilled.json_body<GenerateRecallPlayGroupingApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn get_applications(req: GetApplicationsRequest) -> Application
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetApplications", method: "games/GetApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/applications/{applicationId}")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("platformType", distilled.told(req.platform_type)), ("language", distilled.told(req.language)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_applications_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +258,7 @@ pub fn get_end_point_applications(req: GetEndPointApplicationsRequest) -> EndPoi
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.GetEndPointApplications", method: "games/GetEndPointApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/applications/getEndPoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.told(req.application_id)), ("endPointType", distilled.told(req.end_point_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_end_point_applications_match(f) }, { res, mode => distilled.json_body<EndPoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +292,7 @@ pub fn get_leaderboards(req: GetLeaderboardsRequest) -> Leaderboard
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetLeaderboards", method: "games/GetLeaderboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/leaderboards/{leaderboardId}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_leaderboards_match(f) }, { res, mode => distilled.json_body<Leaderboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +320,7 @@ pub fn get_metagame_config_metagame(req: GetMetagameConfigMetagameRequest) -> Me
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetMetagameConfigMetagame", method: "games/GetMetagameConfigMetagame", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/metagameConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metagame_config_metagame_match(f) }, { res, mode => distilled.json_body<MetagameConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +353,7 @@ pub fn get_multiple_application_player_ids_players(req: GetMultipleApplicationPl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetMultipleApplicationPlayerIdsPlayers", method: "games/GetMultipleApplicationPlayerIdsPlayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/me/multipleApplicationPlayerIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationIds", distilled.told(req.application_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_multiple_application_player_ids_players_match(f) }, { res, mode => distilled.json_body<GetMultipleApplicationPlayerIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +389,7 @@ pub fn get_players(req: GetPlayersRequest) -> Player
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetPlayers", method: "games/GetPlayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/{playerId}")), ("gcp.player_id", .Str(req.player_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("playerId", distilled.to_value(req.player_id)), ("playerIdConsistencyToken", distilled.told(req.player_id_consistency_token)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_players_match(f) }, { res, mode => distilled.json_body<Player>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +417,7 @@ pub fn get_scoped_player_ids_players(req: GetScopedPlayerIdsPlayersRequest) -> S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetScopedPlayerIdsPlayers", method: "games/GetScopedPlayerIdsPlayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/me/scopedIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scoped_player_ids_players_match(f) }, { res, mode => distilled.json_body<ScopedPlayerIds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +467,7 @@ pub fn get_scores(req: GetScoresRequest) -> PlayerLeaderboardScoreListResponse
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/{playerId}/leaderboards/{leaderboardId}/scores/{timeSpan}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone())), ("gcp.player_id", .Str(req.player_id.clone()))]
     distilled.set_fact(mut facts, "gcp.time_span", .Str(req.time_span.to_str()))
     let op = described(distilled.Operation { name: "Games.GetScores", method: "games/GetScores", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id)), ("playerId", distilled.to_value(req.player_id)), ("timeSpan", distilled.to_value(req.time_span)), ("pageToken", distilled.told(req.page_token)), ("language", distilled.told(req.language)), ("includeRankType", distilled.told(req.include_rank_type)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scores_match(f) }, { res, mode => distilled.json_body<PlayerLeaderboardScoreListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +533,7 @@ pub fn get_snapshots(req: GetSnapshotsRequest) -> Snapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetSnapshots", method: "games/GetSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/snapshots/{snapshotId}")), ("gcp.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("snapshotId", distilled.to_value(req.snapshot_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshots_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +562,7 @@ pub fn get_stats(req: GetStatsRequest) -> StatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetStats", method: "games/GetStats", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stats_match(f) }, { res, mode => distilled.json_body<StatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +592,7 @@ pub fn get_tokens_recall(req: GetTokensRecallRequest) -> RetrievePlayerTokensRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.GetTokensRecall", method: "games/GetTokensRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/recall/tokens/{sessionId}")), ("gcp.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sessionId", distilled.to_value(req.session_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_tokens_recall_match(f) }, { res, mode => distilled.json_body<RetrievePlayerTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +629,7 @@ pub fn increment_achievements(req: IncrementAchievementsRequest) -> AchievementI
     distilled.push_query(mut target, "stepsToIncrement", "${req.steps_to_increment}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.IncrementAchievements", method: "games/IncrementAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/achievements/{achievementId}/increment")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("stepsToIncrement", distilled.to_value(req.steps_to_increment)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => increment_achievements_match(f) }, { res, mode => distilled.json_body<AchievementIncrementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +662,7 @@ pub fn last_token_from_all_developer_games_recall(req: LastTokenFromAllDeveloper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.LastTokenFromAllDeveloperGamesRecall", method: "games/LastTokenFromAllDeveloperGamesRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/recall/developerGamesLastPlayerToken/{sessionId}")), ("gcp.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sessionId", distilled.to_value(req.session_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => last_token_from_all_developer_games_recall_match(f) }, { res, mode => distilled.json_body<RetrieveDeveloperGamesLastPlayerTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +705,7 @@ pub fn link_persona_recall(req: LinkPersonaRecallRequest) -> LinkPersonaResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.LinkPersonaRecall", method: "games/LinkPersonaRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/recall:linkPersona"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => link_persona_recall_match(f) }, { res, mode => distilled.json_body<LinkPersonaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +744,7 @@ pub fn list_achievement_definitions(req: ListAchievementDefinitionsRequest) -> A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.ListAchievementDefinitions", method: "games/ListAchievementDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/achievements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_achievement_definitions_match(f) }, { res, mode => distilled.json_body<AchievementDefinitionsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +821,7 @@ pub fn list_achievements(req: ListAchievementsRequest) -> PlayerAchievementListR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.ListAchievements", method: "games/ListAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/{playerId}/achievements")), ("gcp.player_id", .Str(req.player_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("language", distilled.told(req.language)), ("playerId", distilled.to_value(req.player_id)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_achievements_match(f) }, { res, mode => distilled.json_body<PlayerAchievementListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +893,7 @@ pub fn list_by_player_events(req: ListByPlayerEventsRequest) -> PlayerEventListR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.ListByPlayerEvents", method: "games/ListByPlayerEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("language", distilled.told(req.language)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_by_player_events_match(f) }, { res, mode => distilled.json_body<PlayerEventListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +969,7 @@ pub fn list_categories_by_player_metagame(req: ListCategoriesByPlayerMetagameReq
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/{playerId}/categories/{collection}")), ("gcp.player_id", .Str(req.player_id.clone()))]
     distilled.set_fact(mut facts, "gcp.collection", .Str(req.collection.to_str()))
     let op = described(distilled.Operation { name: "Games.ListCategoriesByPlayerMetagame", method: "games/ListCategoriesByPlayerMetagame", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("language", distilled.told(req.language)), ("collection", distilled.to_value(req.collection)), ("playerId", distilled.to_value(req.player_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_by_player_metagame_match(f) }, { res, mode => distilled.json_body<CategoryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1040,7 @@ pub fn list_definitions_events(req: ListDefinitionsEventsRequest) -> EventDefini
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.ListDefinitionsEvents", method: "games/ListDefinitionsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/eventDefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("language", distilled.told(req.language)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_definitions_events_match(f) }, { res, mode => distilled.json_body<EventDefinitionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1111,7 @@ pub fn list_leaderboards(req: ListLeaderboardsRequest) -> LeaderboardListRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.ListLeaderboards", method: "games/ListLeaderboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/leaderboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("language", distilled.told(req.language)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_leaderboards_match(f) }, { res, mode => distilled.json_body<LeaderboardListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1185,7 @@ pub fn list_players(req: ListPlayersRequest) -> PlayerListResponse
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/me/players/{collection}"))]
     distilled.set_fact(mut facts, "gcp.collection", .Str(req.collection.to_str()))
     let op = described(distilled.Operation { name: "Games.ListPlayers", method: "games/ListPlayers", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("language", distilled.told(req.language)), ("collection", distilled.to_value(req.collection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_players_match(f) }, { res, mode => distilled.json_body<PlayerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1262,7 @@ pub fn list_scores(req: ListScoresRequest) -> LeaderboardScores
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/leaderboards/{leaderboardId}/scores/{collection}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))]
     distilled.set_fact(mut facts, "gcp.collection", .Str(req.collection.to_str()))
     let op = described(distilled.Operation { name: "Games.ListScores", method: "games/ListScores", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id)), ("maxResults", distilled.told(req.max_results)), ("language", distilled.told(req.language)), ("collection", distilled.to_value(req.collection)), ("timeSpan", distilled.to_value(req.time_span)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scores_match(f) }, { res, mode => distilled.json_body<LeaderboardScores>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1309,6 +1336,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> SnapshotListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.ListSnapshots", method: "games/ListSnapshots", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/players/{playerId}/snapshots")), ("gcp.player_id", .Str(req.player_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("playerId", distilled.to_value(req.player_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snapshots_match(f) }, { res, mode => distilled.json_body<SnapshotListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1419,7 @@ pub fn list_window_scores(req: ListWindowScoresRequest) -> LeaderboardScores
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/leaderboards/{leaderboardId}/window/{collection}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))]
     distilled.set_fact(mut facts, "gcp.collection", .Str(req.collection.to_str()))
     let op = described(distilled.Operation { name: "Games.ListWindowScores", method: "games/ListWindowScores", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("collection", distilled.to_value(req.collection)), ("resultsAbove", distilled.told(req.results_above)), ("language", distilled.told(req.language)), ("returnTopIfAbsent", distilled.told(req.return_top_if_absent)), ("leaderboardId", distilled.to_value(req.leaderboard_id)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("timeSpan", distilled.to_value(req.time_span))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_window_scores_match(f) }, { res, mode => distilled.json_body<LeaderboardScores>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1483,7 @@ pub fn played_applications(req: PlayedApplicationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.PlayedApplications", method: "games/PlayedApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/applications/played"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => played_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1498,6 +1528,7 @@ pub fn record_events(req: RecordEventsRequest) -> EventUpdateResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.RecordEvents", method: "games/RecordEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => record_events_match(f) }, { res, mode => distilled.json_body<EventUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1566,7 @@ pub fn reset_persona_recall(req: ResetPersonaRecallRequest) -> ResetPersonaRespo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.ResetPersonaRecall", method: "games/ResetPersonaRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/recall:resetPersona"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_persona_recall_match(f) }, { res, mode => distilled.json_body<ResetPersonaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1601,7 @@ pub fn reveal_achievements(req: RevealAchievementsRequest) -> AchievementRevealR
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.RevealAchievements", method: "games/RevealAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/achievements/{achievementId}/reveal")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reveal_achievements_match(f) }, { res, mode => distilled.json_body<AchievementRevealResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1605,6 +1638,7 @@ pub fn set_steps_at_least_achievements(req: SetStepsAtLeastAchievementsRequest) 
     distilled.push_query(mut target, "steps", "${req.steps}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.SetStepsAtLeastAchievements", method: "games/SetStepsAtLeastAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/achievements/{achievementId}/setStepsAtLeast")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("steps", distilled.to_value(req.steps)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_steps_at_least_achievements_match(f) }, { res, mode => distilled.json_body<AchievementSetStepsAtLeastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1680,7 @@ pub fn submit_multiple_scores(req: SubmitMultipleScoresRequest) -> PlayerScoreLi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.SubmitMultipleScores", method: "games/SubmitMultipleScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/leaderboards/scores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_multiple_scores_match(f) }, { res, mode => distilled.json_body<PlayerScoreListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1721,7 @@ pub fn submit_scores(req: SubmitScoresRequest) -> PlayerScoreResponse
     distilled.push_query(mut target, "score", req.score)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.SubmitScores", method: "games/SubmitScores", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/leaderboards/{leaderboardId}/scores")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scoreTag", distilled.told(req.score_tag)), ("language", distilled.told(req.language)), ("score", distilled.to_value(req.score)), ("leaderboardId", distilled.to_value(req.leaderboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_scores_match(f) }, { res, mode => distilled.json_body<PlayerScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1762,7 @@ pub fn unlink_persona_recall(req: UnlinkPersonaRecallRequest) -> UnlinkPersonaRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.UnlinkPersonaRecall", method: "games/UnlinkPersonaRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/recall:unlinkPersona"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_persona_recall_match(f) }, { res, mode => distilled.json_body<UnlinkPersonaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1759,6 +1796,7 @@ pub fn unlock_achievements(req: UnlockAchievementsRequest) -> AchievementUnlockR
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Games.UnlockAchievements", method: "games/UnlockAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/achievements/{achievementId}/unlock")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlock_achievements_match(f) }, { res, mode => distilled.json_body<AchievementUnlockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1797,6 +1835,7 @@ pub fn update_multiple_achievements(req: UpdateMultipleAchievementsRequest) -> A
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Games.UpdateMultipleAchievements", method: "games/UpdateMultipleAchievements", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/achievements/updateMultiple"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_multiple_achievements_match(f) }, { res, mode => distilled.json_body<AchievementUpdateMultipleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1868,7 @@ pub fn verify_applications(req: VerifyApplicationsRequest) -> ApplicationVerifyR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Games.VerifyApplications", method: "games/VerifyApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("games")), ("url.template", .Str("games/v1/applications/{applicationId}/verify")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_applications_match(f) }, { res, mode => distilled.json_body<ApplicationVerifyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

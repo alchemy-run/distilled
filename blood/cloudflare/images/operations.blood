@@ -19,6 +19,7 @@ pub fn abort_import(req: AbortImportRequest) -> AbortImportResponse
     target.push("/lifecycle/abort")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.AbortImport", method: "Images/AbortImport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle/abort")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AbortImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn check_import_source(req: CheckImportSourceRequest) -> CheckImportSourceRe
     target.push("/connectivity")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.CheckImportSource", method: "Images/CheckImportSource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}/connectivity")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CheckImportSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn check_import_source_pre(req: CheckImportSourcePreRequest) -> CheckImportS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CheckImportSourcePre", method: "Images/CheckImportSourcePre", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources/connectivity-precheck")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CheckImportSourcePreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn create_image(req: CreateImageRequest) -> CreateImageResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateImage", method: "Images/CreateImage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_match(f) }, { res, mode => distilled.json_body<CreateImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +142,7 @@ pub fn create_import(req: CreateImportRequest) -> CreateImportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateImport", method: "Images/CreateImport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn create_import_source(req: CreateImportSourceRequest) -> CreateImportSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateImportSource", method: "Images/CreateImportSource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateImportSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -187,6 +193,7 @@ pub fn create_key(req: CreateKeyRequest) -> CreateKeyResponse
     distilled.push_label(mut target, "signing_key_name", req.signing_key_name)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateKey", method: "Images/CreateKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/keys/{signing_key_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.signing_key_name", .Str(req.signing_key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("signing_key_name", distilled.to_value(req.signing_key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<CreateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +222,7 @@ pub fn create_v1_direct_upload(req: CreateV1DirectUploadRequest) -> CreateV1Dire
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateV1DirectUpload", method: "Images/CreateV1DirectUpload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/direct_upload")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateV1DirectUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn create_variant(req: CreateVariantRequest) -> CreateVariantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVariant", method: "Images/CreateVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/variants")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_variant_match(f) }, { res, mode => distilled.json_body<CreateVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +285,7 @@ pub fn delete_image(req: DeleteImageRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "image_id", req.image_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteImage", method: "Images/DeleteImage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/{image_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("image_id", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +307,7 @@ pub fn delete_import(req: DeleteImportRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "migration_id", req.migration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteImport", method: "Images/DeleteImport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn delete_import_source(req: DeleteImportSourceRequest) -> Option<std.json.V
     distilled.push_label(mut target, "source_id", req.source_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteImportSource", method: "Images/DeleteImportSource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -339,6 +351,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> DeleteKeyResponse
     distilled.push_label(mut target, "signing_key_name", req.signing_key_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKey", method: "Images/DeleteKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/keys/{signing_key_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.signing_key_name", .Str(req.signing_key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("signing_key_name", distilled.to_value(req.signing_key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => distilled.json_body<DeleteKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +382,7 @@ pub fn delete_variant(req: DeleteVariantRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "variant_id", req.variant_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVariant", method: "Images/DeleteVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/variants/{variant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("variant_id", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_variant_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +412,7 @@ pub fn edit_config(req: EditConfigRequest) -> EditConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditConfig", method: "Images/EditConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -430,6 +445,7 @@ pub fn edit_image(req: EditImageRequest) -> EditImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditImage", method: "Images/EditImage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/{image_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("image_id", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_image_match(f) }, { res, mode => distilled.json_body<EditImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +483,7 @@ pub fn edit_variant(req: EditVariantRequest) -> EditVariantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditVariant", method: "Images/EditVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/variants/{variant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("variant_id", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_variant_match(f) }, { res, mode => distilled.json_body<EditVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +507,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     target.push("/images/v1/config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConfig", method: "Images/GetConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -506,6 +524,7 @@ pub fn get_flow(req: GetFlowRequest) -> GetFlowResponse
     target.push("/images/v1/flows")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetFlow", method: "Images/GetFlow", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/images/v1/flows")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -529,6 +548,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     distilled.push_label(mut target, "image_id", req.image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImage", method: "Images/GetImage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/{image_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("image_id", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +579,7 @@ pub fn get_image_blob(req: GetImageBlobRequest, f: ([u8]) -> () fails E) -> http
     target.push("/blob")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetImageBlob", method: "Images/GetImageBlob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/{image_id}/blob")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("image_id", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_image_blob_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -585,6 +606,7 @@ pub fn get_image_stats(req: GetImageStatsRequest) -> GetImageStatsResponse
     target.push("/images/v1/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImageStats", method: "Images/GetImageStats", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/stats")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_stats_match(f) }, { res, mode => distilled.json_body<GetImageStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +627,7 @@ pub fn get_import(req: GetImportRequest) -> GetImportResponse
     distilled.push_label(mut target, "migration_id", req.migration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImport", method: "Images/GetImport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -629,6 +652,7 @@ pub fn get_import_logs(req: GetImportLogsRequest) -> GetImportLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImportLogs", method: "Images/GetImportLogs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/logs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("migration_id", distilled.to_value(req.migration_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetImportLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -647,6 +671,7 @@ pub fn get_import_progress(req: GetImportProgressRequest) -> GetImportProgressRe
     target.push("/lifecycle")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImportProgress", method: "Images/GetImportProgress", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetImportProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -664,6 +689,7 @@ pub fn get_import_source(req: GetImportSourceRequest) -> GetImportSourceResponse
     distilled.push_label(mut target, "source_id", req.source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImportSource", method: "Images/GetImportSource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetImportSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -683,6 +709,7 @@ pub fn get_v1_variants_flat(req: GetV1VariantsFlatRequest) -> GetV1VariantsFlatR
     target.push("/flat")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetV1VariantsFlat", method: "Images/GetV1VariantsFlat", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/variants/{variant_id}/flat")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("variant_id", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetV1VariantsFlatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -708,6 +735,7 @@ pub fn get_variant(req: GetVariantRequest) -> GetVariantResponse
     distilled.push_label(mut target, "variant_id", req.variant_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVariant", method: "Images/GetVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/variants/{variant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.variant_id", .Str(req.variant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("variant_id", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variant_match(f) }, { res, mode => distilled.json_body<GetVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -772,6 +800,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListImages", method: "Images/ListImages", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("continuation_token", distilled.told(req.continuation_token)), ("per_page", distilled.told(req.per_page)), ("sort_order", distilled.told(req.sort_order)), ("creator", distilled.told(req.creator)), ("meta", distilled.told(req.meta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_images_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +826,7 @@ pub fn list_import(req: ListImportRequest) -> ListImportResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListImport", method: "Images/ListImport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -822,6 +852,7 @@ pub fn list_import_sources(req: ListImportSourcesRequest) -> ListImportSourcesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListImportSources", method: "Images/ListImportSources", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListImportSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -843,6 +874,7 @@ pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     target.push("/images/v1/keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKeys", method: "Images/ListKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_keys_match(f) }, { res, mode => distilled.json_body<ListKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +894,7 @@ pub fn list_metadata_keys(req: ListMetadataKeysRequest) -> ListMetadataKeysRespo
     target.push("/images/v2/metadata/keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMetadataKeys", method: "Images/ListMetadataKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/metadata/keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListMetadataKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -896,6 +929,7 @@ priv fn list_v1_linked(req: ListV1Request) -> (ListV1Response, Option<str>)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListV1", method: "Images/ListV1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("creator", distilled.told(req.creator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_v1_match(f) }, { res, mode => list_v1_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +978,7 @@ pub fn list_variants(req: ListVariantsRequest) -> ListVariantsResponse
     target.push("/images/v1/variants")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVariants", method: "Images/ListVariants", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v1/variants")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_variants_match(f) }, { res, mode => distilled.json_body<ListVariantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +1000,7 @@ pub fn start_import(req: StartImportRequest) -> StartImportResponse
     target.push("/lifecycle/start")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.StartImport", method: "Images/StartImport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/migrations/{migration_id}/lifecycle/start")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<StartImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -989,6 +1025,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateFlow", method: "Images/UpdateFlow", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/images/v1/flows")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1012,6 +1049,7 @@ pub fn update_import_source(req: UpdateImportSourceRequest) -> UpdateImportSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateImportSource", method: "Images/UpdateImportSource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/sourcingkit/sources/{source_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateImportSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1061,6 +1099,7 @@ pub fn upload_image_direct(req: UploadImageDirectRequest) -> UploadImageDirectRe
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UploadImageDirect", method: "Images/UploadImageDirect", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/images/v2/direct_upload")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_image_direct_match(f) }, { res, mode => distilled.json_body<UploadImageDirectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -31,6 +31,7 @@ pub fn create_click_pipe(req: CreateClickPipeRequest) -> ClickPipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickPipe", method: "ClickPipes/CreateClickPipe", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], ["clientSecret", "connectionString", "password", "privateKey", "secretKey", "serviceAccountFile", "serviceAccountKey", "uri"], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn create_click_pipe_reverse_private_endpoint(req: CreateClickPipeReversePri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateClickPipeReversePrivateEndpoint", method: "ClickPipes/CreateClickPipeReversePrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ReversePrivateEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn delete_click_pipe(req: DeleteClickPipeRequest) -> DeleteClickPipeResponse
     distilled.push_label(mut target, "clickPipeId", req.click_pipe_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickPipe", method: "ClickPipes/DeleteClickPipe", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteClickPipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn delete_click_pipe_reverse_private_endpoint(req: DeleteClickPipeReversePri
     distilled.push_label(mut target, "reversePrivateEndpointId", req.reverse_private_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteClickPipeReversePrivateEndpoint", method: "ClickPipes/DeleteClickPipeReversePrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints/{reversePrivateEndpointId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.reverse_private_endpoint_id", .Str(req.reverse_private_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("reversePrivateEndpointId", distilled.to_value(req.reverse_private_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteClickPipeReversePrivateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_click_pipe(req: GetClickPipeRequest) -> ClickPipe
     distilled.push_label(mut target, "clickPipeId", req.click_pipe_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickPipe", method: "ClickPipes/GetClickPipe", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -144,6 +149,7 @@ pub fn get_click_pipe_cdc_scaling(req: GetClickPipeCdcScalingRequest) -> ClickPi
     target.push("/clickpipesCdcScaling")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickPipeCdcScaling", method: "ClickPipes/GetClickPipeCdcScaling", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesCdcScaling")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipesCdcScaling>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn get_click_pipe_reverse_private_endpoint(req: GetClickPipeReversePrivateEn
     distilled.push_label(mut target, "reversePrivateEndpointId", req.reverse_private_endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickPipeReversePrivateEndpoint", method: "ClickPipes/GetClickPipeReversePrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints/{reversePrivateEndpointId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.reverse_private_endpoint_id", .Str(req.reverse_private_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("reversePrivateEndpointId", distilled.to_value(req.reverse_private_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ReversePrivateEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -183,6 +190,7 @@ pub fn get_click_pipe_settings(req: GetClickPipeSettingsRequest) -> ClickPipeSet
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickPipeSettings", method: "ClickPipes/GetClickPipeSettings", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}/settings")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -202,6 +210,7 @@ pub fn list_click_pipe_reverse_private_endpoints(req: ListClickPipeReversePrivat
     target.push("/clickpipesReversePrivateEndpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickPipeReversePrivateEndpoints", method: "ClickPipes/ListClickPipeReversePrivateEndpoints", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<ReversePrivateEndpoint>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -234,6 +243,7 @@ pub fn list_click_pipes(req: ListClickPipesRequest) -> ListClickPipesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListClickPipes", method: "ClickPipes/ListClickPipes", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListClickPipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn update_click_pipe(req: UpdateClickPipeRequest) -> ClickPipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickPipe", method: "ClickPipes/UpdateClickPipe", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], ["connectionString", "password", "privateKey", "secretKey", "serviceAccountFile", "serviceAccountKey", "uri"], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -338,6 +349,7 @@ pub fn update_click_pipe_cdc_scaling(req: UpdateClickPipeCdcScalingRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickPipeCdcScaling", method: "ClickPipes/UpdateClickPipeCdcScaling", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesCdcScaling")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipesCdcScaling>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -365,6 +377,7 @@ pub fn update_click_pipe_reverse_private_endpoint(req: UpdateClickPipeReversePri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickPipeReversePrivateEndpoint", method: "ClickPipes/UpdateClickPipeReversePrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipesReversePrivateEndpoints/{reversePrivateEndpointId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.reverse_private_endpoint_id", .Str(req.reverse_private_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("reversePrivateEndpointId", distilled.to_value(req.reverse_private_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ReversePrivateEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -396,6 +409,7 @@ pub fn update_click_pipe_scaling(req: UpdateClickPipeScalingRequest) -> ClickPip
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickPipeScaling", method: "ClickPipes/UpdateClickPipeScaling", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}/scaling")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -437,6 +451,7 @@ pub fn update_click_pipe_settings(req: UpdateClickPipeSettingsRequest) -> ClickP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickPipeSettings", method: "ClickPipes/UpdateClickPipeSettings", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}/settings")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -466,6 +481,7 @@ pub fn update_click_pipe_state(req: UpdateClickPipeStateRequest) -> ClickPipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateClickPipeState", method: "ClickPipes/UpdateClickPipeState", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/{clickPipeId}/state")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.click_pipe_id", .Str(req.click_pipe_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("clickPipeId", distilled.to_value(req.click_pipe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

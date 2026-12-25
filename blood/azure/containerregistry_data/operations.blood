@@ -33,6 +33,7 @@ pub fn authentication_exchange_aad_access_token_for_acr_refresh_token(req: Authe
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.AuthenticationExchangeAadAccessTokenForAcrRefreshToken", method: "ContainerregistryData/AuthenticationExchangeAadAccessTokenForAcrRefreshToken", system: "azure-api", attributes: [("url.template", .Str("/oauth2/exchange"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => authentication_exchange_aad_access_token_for_acr_refresh_token_match(f) }, { res, mode => distilled.json_body<AcrRefreshToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn authentication_exchange_acr_refresh_token_for_acr_access_token(req: Authe
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.AuthenticationExchangeAcrRefreshTokenForAcrAccessToken", method: "ContainerregistryData/AuthenticationExchangeAcrRefreshTokenForAcrAccessToken", system: "azure-api", attributes: [("url.template", .Str("/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => authentication_exchange_acr_refresh_token_for_acr_access_token_match(f) }, { res, mode => distilled.json_body<AcrAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn check_container_registry_blob_blob_exists(req: CheckContainerRegistryBlob
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.CheckContainerRegistryBlobBlobExists", method: "ContainerregistryData/CheckContainerRegistryBlobBlobExists", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_container_registry_blob_blob_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +170,7 @@ pub fn check_container_registry_blob_chunk_exists(req: CheckContainerRegistryBlo
     headers.push(("range", req.range.clone()))
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "ContainerregistryData.CheckContainerRegistryBlobChunkExists", method: "ContainerregistryData/CheckContainerRegistryBlobChunkExists", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest)), ("range", distilled.to_value(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_container_registry_blob_chunk_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn check_container_registry_docker_v2_support(req: CheckContainerRegistryDoc
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.CheckContainerRegistryDockerV2Support", method: "ContainerregistryData/CheckContainerRegistryDockerV2Support", system: "azure-api", attributes: [("url.template", .Str("/v2/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_container_registry_docker_v2_support_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn container_registry_blob_cancel_upload(req: ContainerRegistryBlobCancelUpl
     azure.push_raw_query(mut target, link_query)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.ContainerRegistryBlobCancelUpload", method: "ContainerregistryData/ContainerRegistryBlobCancelUpload", system: "azure-api", attributes: [("url.template", .Str("/{nextBlobUuidLink+}")), ("azure.next_blob_uuid_link", .Str(req.next_blob_uuid_link.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextBlobUuidLink", distilled.to_value(req.next_blob_uuid_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_registry_blob_cancel_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +307,7 @@ pub fn container_registry_blob_get_upload_status(req: ContainerRegistryBlobGetUp
     azure.push_raw_query(mut target, link_query)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.ContainerRegistryBlobGetUploadStatus", method: "ContainerregistryData/ContainerRegistryBlobGetUploadStatus", system: "azure-api", attributes: [("url.template", .Str("/{nextBlobUuidLink+}")), ("azure.next_blob_uuid_link", .Str(req.next_blob_uuid_link.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextBlobUuidLink", distilled.to_value(req.next_blob_uuid_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => container_registry_blob_get_upload_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +363,7 @@ pub fn container_registry_blob_mount_blob(req: ContainerRegistryBlobMountBlobReq
     let content = http.ClientBody.Bytes { data: [] }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.ContainerRegistryBlobMountBlob", method: "ContainerregistryData/ContainerRegistryBlobMountBlob", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/uploads/")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("from", distilled.to_value(req.r#from)), ("mount", distilled.to_value(req.mount))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => container_registry_blob_mount_blob_match(f) }, { res, mode => container_registry_blob_mount_blob_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +415,7 @@ pub fn container_registry_blob_start_upload(req: ContainerRegistryBlobStartUploa
     let content = http.ClientBody.Bytes { data: [] }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.ContainerRegistryBlobStartUpload", method: "ContainerregistryData/ContainerRegistryBlobStartUpload", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/uploads/")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => container_registry_blob_start_upload_match(f) }, { res, mode => container_registry_blob_start_upload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +473,7 @@ pub fn create_container_registry_manifest(req: CreateContainerRegistryManifestRe
     headers.push(("Content-Type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.CreateContainerRegistryManifest", method: "ContainerregistryData/CreateContainerRegistryManifest", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/manifests/{reference}")), ("azure.name", .Str(req.name.clone())), ("azure.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("reference", distilled.to_value(req.reference)), ("Content-Type", distilled.to_value(req.content_type))], [], [], [("Location", "location"), ("Docker-Content-Digest", "docker-content-digest")]) }
     match move distilled.execute(op, to, call, { f => create_container_registry_manifest_match(f) }, { res, mode => create_container_registry_manifest_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +519,7 @@ pub fn delete_container_registry_blob_blob(req: DeleteContainerRegistryBlobBlobR
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.DeleteContainerRegistryBlobBlob", method: "ContainerregistryData/DeleteContainerRegistryBlobBlob", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_registry_blob_blob_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +566,7 @@ pub fn delete_container_registry_manifest(req: DeleteContainerRegistryManifestRe
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.DeleteContainerRegistryManifest", method: "ContainerregistryData/DeleteContainerRegistryManifest", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/manifests/{reference}")), ("azure.name", .Str(req.name.clone())), ("azure.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_registry_manifest_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +610,7 @@ pub fn delete_container_registry_repository(req: DeleteContainerRegistryReposito
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.DeleteContainerRegistryRepository", method: "ContainerregistryData/DeleteContainerRegistryRepository", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_registry_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +656,7 @@ pub fn delete_container_registry_tag(req: DeleteContainerRegistryTagRequest) -> 
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.DeleteContainerRegistryTag", method: "ContainerregistryData/DeleteContainerRegistryTag", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_tags/{reference}")), ("azure.name", .Str(req.name.clone())), ("azure.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_registry_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +701,7 @@ pub fn get_authentication_acr_access_token_from_login(req: GetAuthenticationAcrA
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetAuthenticationAcrAccessTokenFromLogin", method: "ContainerregistryData/GetAuthenticationAcrAccessTokenFromLogin", system: "azure-api", attributes: [("url.template", .Str("/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("service", distilled.to_value(req.r#service)), ("scope", distilled.to_value(req.r#scope))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => get_authentication_acr_access_token_from_login_match(f) }, { res, mode => distilled.json_body<AcrAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +748,7 @@ pub fn get_container_registry_blob_blob(req: GetContainerRegistryBlobBlobRequest
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryBlobBlob", method: "ContainerregistryData/GetContainerRegistryBlobBlob", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_container_registry_blob_blob_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -782,6 +798,7 @@ pub fn get_container_registry_blob_chunk(req: GetContainerRegistryBlobChunkReque
     headers.push(("range", req.range.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryBlobChunk", method: "ContainerregistryData/GetContainerRegistryBlobChunk", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/blobs/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest)), ("range", distilled.to_value(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_blob_chunk_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +853,7 @@ pub fn get_container_registry_manifest(req: GetContainerRegistryManifestRequest)
     headers.push(("Accept", "application/vnd.oci.image.manifest.v1+json, application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.docker.distribution.manifest.list.v2+json"))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "application/vnd.oci.image.manifest.v1+json, application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.docker.distribution.manifest.list.v2+json" }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryManifest", method: "ContainerregistryData/GetContainerRegistryManifest", system: "azure-api", attributes: [("url.template", .Str("/v2/{name}/manifests/{reference}")), ("azure.name", .Str(req.name.clone())), ("azure.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("reference", distilled.to_value(req.reference))], [], [], [("Docker-Content-Digest", "docker-content-digest")]) }
     match move distilled.execute(op, to, call, { f => get_container_registry_manifest_match(f) }, { res, mode => get_container_registry_manifest_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +899,7 @@ pub fn get_container_registry_manifest_properties(req: GetContainerRegistryManif
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryManifestProperties", method: "ContainerregistryData/GetContainerRegistryManifestProperties", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_manifests/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_manifest_properties_match(f) }, { res, mode => distilled.json_body<ArtifactManifestProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +953,7 @@ pub fn get_container_registry_manifests(req: GetContainerRegistryManifestsReques
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryManifests", method: "ContainerregistryData/GetContainerRegistryManifests", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_manifests")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("last", distilled.told(req.last)), ("n", distilled.told(req.n)), ("orderby", distilled.told(req.orderby))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_manifests_match(f) }, { res, mode => distilled.json_body<AcrManifests>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +997,7 @@ pub fn get_container_registry_properties(req: GetContainerRegistryPropertiesRequ
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryProperties", method: "ContainerregistryData/GetContainerRegistryProperties", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_properties_match(f) }, { res, mode => distilled.json_body<ContainerRepositoryProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1047,7 @@ pub fn get_container_registry_repositories(req: GetContainerRegistryRepositories
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-07-01")? }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryRepositories", method: "ContainerregistryData/GetContainerRegistryRepositories", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/_catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("last", distilled.told(req.last)), ("n", distilled.told(req.n)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_repositories_match(f) }, { res, mode => distilled.json_body<Repositories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1127,7 @@ pub fn get_container_registry_tag_properties(req: GetContainerRegistryTagPropert
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryTagProperties", method: "ContainerregistryData/GetContainerRegistryTagProperties", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_tags/{reference}")), ("azure.name", .Str(req.name.clone())), ("azure.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_tag_properties_match(f) }, { res, mode => distilled.json_body<ArtifactTagProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1161,6 +1184,7 @@ pub fn get_container_registry_tags(req: GetContainerRegistryTagsRequest) -> TagL
     distilled.push_query(mut target, "api-version", "2021-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ContainerregistryData.GetContainerRegistryTags", method: "ContainerregistryData/GetContainerRegistryTags", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_tags")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("last", distilled.told(req.last)), ("n", distilled.told(req.n)), ("orderby", distilled.told(req.orderby)), ("digest", distilled.told(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_tags_match(f) }, { res, mode => distilled.json_body<TagList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1239,7 @@ pub fn update_container_registry_manifest_properties(req: UpdateContainerRegistr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.UpdateContainerRegistryManifestProperties", method: "ContainerregistryData/UpdateContainerRegistryManifestProperties", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_manifests/{digest}")), ("azure.name", .Str(req.name.clone())), ("azure.digest", .Str(req.digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("digest", distilled.to_value(req.digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_registry_manifest_properties_match(f) }, { res, mode => distilled.json_body<ArtifactManifestProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1292,7 @@ pub fn update_container_registry_properties(req: UpdateContainerRegistryProperti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.UpdateContainerRegistryProperties", method: "ContainerregistryData/UpdateContainerRegistryProperties", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_registry_properties_match(f) }, { res, mode => distilled.json_body<ContainerRepositoryProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1347,7 @@ pub fn update_container_registry_tag_attributes(req: UpdateContainerRegistryTagA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.UpdateContainerRegistryTagAttributes", method: "ContainerregistryData/UpdateContainerRegistryTagAttributes", system: "azure-api", attributes: [("url.template", .Str("/acr/v1/{name}/_tags/{reference}")), ("azure.name", .Str(req.name.clone())), ("azure.reference", .Str(req.reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_registry_tag_attributes_match(f) }, { res, mode => distilled.json_body<ArtifactTagProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1404,7 @@ pub fn upload_container_registry_blob_chunk(req: UploadContainerRegistryBlobChun
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.UploadContainerRegistryBlobChunk", method: "ContainerregistryData/UploadContainerRegistryBlobChunk", system: "azure-api", attributes: [("url.template", .Str("/{nextBlobUuidLink+}")), ("azure.next_blob_uuid_link", .Str(req.next_blob_uuid_link.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextBlobUuidLink", distilled.to_value(req.next_blob_uuid_link))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => upload_container_registry_blob_chunk_match(f) }, { res, mode => upload_container_registry_blob_chunk_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1466,7 @@ pub fn upload_container_registry_blob_complete(req: UploadContainerRegistryBlobC
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "ContainerregistryData.UploadContainerRegistryBlobComplete", method: "ContainerregistryData/UploadContainerRegistryBlobComplete", system: "azure-api", attributes: [("url.template", .Str("/{nextBlobUuidLink+}")), ("azure.next_blob_uuid_link", .Str(req.next_blob_uuid_link.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextBlobUuidLink", distilled.to_value(req.next_blob_uuid_link)), ("digest", distilled.to_value(req.digest))], [], [], [("Location", "location"), ("Docker-Content-Digest", "docker-content-digest")]) }
     match move distilled.execute(op, to, call, { f => upload_container_registry_blob_complete_match(f) }, { res, mode => upload_container_registry_blob_complete_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -24,6 +24,7 @@ pub fn delete_group_enterprise_user(req: DeleteGroupEnterpriseUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/enterprise_users/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupEnterpriseUser", method: "GitLabEnterpriseUsers/DeleteGroupEnterpriseUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id)), ("hard_delete", distilled.told(req.hard_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_group_enterprise_user(req: GetGroupEnterpriseUserRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/enterprise_users/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEnterpriseUser", method: "GitLabEnterpriseUsers/GetGroupEnterpriseUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesUserPublic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -91,6 +93,7 @@ priv fn get_group_enterprise_users_linked(req: GetGroupEnterpriseUsersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupEnterpriseUsers", method: "GitLabEnterpriseUsers/GetGroupEnterpriseUsers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/enterprise_users")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("username", distilled.told(req.username)), ("search", distilled.told(req.search)), ("active", distilled.told(req.active)), ("blocked", distilled.told(req.blocked)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("two_factor", distilled.told(req.two_factor)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_enterprise_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -163,6 +166,7 @@ pub fn update_group_enterprise_user(req: UpdateGroupEnterpriseUserRequest) -> AP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/enterprise_users/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupEnterpriseUser", method: "GitLabEnterpriseUsers/UpdateGroupEnterpriseUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesUserPublic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -185,6 +189,7 @@ pub fn update_group_enterprise_user_disable_two_factor(req: UpdateGroupEnterpris
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/enterprise_users/{user_id}/disable_two_factor")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupEnterpriseUserDisableTwoFactor", method: "GitLabEnterpriseUsers/UpdateGroupEnterpriseUserDisableTwoFactor", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

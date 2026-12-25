@@ -23,6 +23,7 @@ pub fn cancel_document_translation_operation_translation(req: CancelDocumentTran
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "TranslationDocument.CancelDocumentTranslationOperationTranslation", method: "TranslationDocument/CancelDocumentTranslationOperationTranslation", system: "azure-api", attributes: [("url.template", .Str("/document/batches/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TranslationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn document_translation_operations_document_translate(req: DocumentTranslati
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "TranslationDocument.DocumentTranslationOperationsDocumentTranslate", method: "TranslationDocument/DocumentTranslationOperationsDocumentTranslate", system: "azure-api", attributes: [("url.template", .Str("/document:translate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceLanguage", distilled.told(req.source_language)), ("targetLanguage", distilled.to_value(req.target_language)), ("category", distilled.told(req.category)), ("deploymentName", distilled.told(req.deployment_name)), ("allowFallback", distilled.told(req.allow_fallback)), ("translateTextWithinImage", distilled.told(req.translate_text_within_image)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -135,6 +137,7 @@ pub fn get_document_translation_operation_documents_status(req: GetDocumentTrans
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "TranslationDocument.GetDocumentTranslationOperationDocumentsStatus", method: "TranslationDocument/GetDocumentTranslationOperationDocumentsStatus", system: "azure-api", attributes: [("url.template", .Str("/document/batches/{id}/documents")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("ids", distilled.told(req.ids)), ("statuses", distilled.told(req.statuses)), ("createdDateTimeUtcStart", distilled.told(req.created_date_time_utc_start)), ("createdDateTimeUtcEnd", distilled.told(req.created_date_time_utc_end)), ("orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DocumentsStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +194,7 @@ pub fn get_document_translation_operation_document_status(req: GetDocumentTransl
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TranslationDocument.GetDocumentTranslationOperationDocumentStatus", method: "TranslationDocument/GetDocumentTranslationOperationDocumentStatus", system: "azure-api", attributes: [("url.template", .Str("/document/batches/{id}/documents/{documentId}")), ("azure.id", .Str(req.id.clone())), ("azure.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("documentId", distilled.to_value(req.document_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DocumentStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -212,6 +216,7 @@ pub fn get_document_translation_operation_supported_formats(req: GetDocumentTran
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TranslationDocument.GetDocumentTranslationOperationSupportedFormats", method: "TranslationDocument/GetDocumentTranslationOperationSupportedFormats", system: "azure-api", attributes: [("url.template", .Str("/document/formats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SupportedFileFormats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -284,6 +289,7 @@ pub fn get_document_translation_operation_translations_status(req: GetDocumentTr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "TranslationDocument.GetDocumentTranslationOperationTranslationsStatus", method: "TranslationDocument/GetDocumentTranslationOperationTranslationsStatus", system: "azure-api", attributes: [("url.template", .Str("/document/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("ids", distilled.told(req.ids)), ("statuses", distilled.told(req.statuses)), ("createdDateTimeUtcStart", distilled.told(req.created_date_time_utc_start)), ("createdDateTimeUtcEnd", distilled.told(req.created_date_time_utc_end)), ("orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TranslationsStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +345,7 @@ pub fn get_document_translation_operation_translation_status(req: GetDocumentTra
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "TranslationDocument.GetDocumentTranslationOperationTranslationStatus", method: "TranslationDocument/GetDocumentTranslationOperationTranslationStatus", system: "azure-api", attributes: [("url.template", .Str("/document/batches/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TranslationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -378,6 +385,7 @@ pub fn start_document_translation_operation_translation(req: StartDocumentTransl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "TranslationDocument.StartDocumentTranslationOperationTranslation", method: "TranslationDocument/StartDocumentTranslationOperationTranslation", system: "azure-api", attributes: [("url.template", .Str("/document/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_document_translation_operation_translation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -19,6 +19,7 @@ pub fn get_notification(req: GetNotificationRequest) -> GetNotificationResponse
     distilled.push_query(mut target, "api-version", "2021-03-03")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacenotifications.GetNotification", method: "Marketplacenotifications/GetNotification", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscription}/providers/Microsoft.MarketplaceNotifications/reviewsNotification/{notification}")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceNotifications")), ("azure.subscription", .Str(req.subscription.clone())), ("azure.notification", .Str(req.notification.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription", distilled.to_value(req.subscription)), ("notification", distilled.to_value(req.notification)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn get_notification_operations(req: GetNotificationOperationsRequest) -> Ava
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-03-03")? }
     let op = described(distilled.Operation { name: "Marketplacenotifications.GetNotificationOperations", method: "Marketplacenotifications/GetNotificationOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.MarketplaceNotifications/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceNotifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailableOperations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> NotificationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-03-03")? }
     let op = described(distilled.Operation { name: "Marketplacenotifications.ListNotifications", method: "Marketplacenotifications/ListNotifications", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscription}/providers/Microsoft.MarketplaceNotifications/reviewsNotifications")), ("azure.resource_provider.namespace", .Str("Microsoft.MarketplaceNotifications")), ("azure.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription", distilled.to_value(req.subscription)), ("principalId", distilled.to_value(req.principal_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NotificationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

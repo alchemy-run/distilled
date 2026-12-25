@@ -30,6 +30,7 @@ pub fn create_image_from_data(req: CreateImageFromDataRequest) -> ImageCreateSum
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateImageFromData", method: "CognitiveservicesCustomVisionTraining/CreateImageFromData", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("tagIds", distilled.told(req.tag_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageCreateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn create_image_from_files(req: CreateImageFromFilesRequest) -> ImageCreateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateImageFromFiles", method: "CognitiveservicesCustomVisionTraining/CreateImageFromFiles", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/files")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageCreateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn create_image_from_predictions(req: CreateImageFromPredictionsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateImageFromPredictions", method: "CognitiveservicesCustomVisionTraining/CreateImageFromPredictions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/predictions")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageCreateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn create_image_from_urls(req: CreateImageFromUrlsRequest) -> ImageCreateSum
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateImageFromUrls", method: "CognitiveservicesCustomVisionTraining/CreateImageFromUrls", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/urls")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageCreateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn create_image_regions(req: CreateImageRegionsRequest) -> ImageRegionCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateImageRegions", method: "CognitiveservicesCustomVisionTraining/CreateImageRegions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/regions")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageRegionCreateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -174,6 +179,7 @@ pub fn create_image_tags(req: CreateImageTagsRequest) -> ImageTagCreateSummary
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateImageTags", method: "CognitiveservicesCustomVisionTraining/CreateImageTags", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/tags")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageTagCreateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateProject", method: "CognitiveservicesCustomVisionTraining/CreateProject", system: "azure-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("description", distilled.told(req.description)), ("domainId", distilled.told(req.domain_id)), ("classificationType", distilled.told(req.classification_type)), ("targetExportPlatforms", distilled.told(req.target_export_platforms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -234,6 +241,7 @@ pub fn create_project_tag(req: CreateProjectTagRequest) -> Tag
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.CreateProjectTag", method: "CognitiveservicesCustomVisionTraining/CreateProjectTag", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/tags")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name)), ("description", distilled.told(req.description)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -264,6 +272,7 @@ pub fn delete_image(req: DeleteImageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeleteImage", method: "CognitiveservicesCustomVisionTraining/DeleteImage", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("imageIds", distilled.told(req.image_ids)), ("allImages", distilled.told(req.all_images)), ("allIterations", distilled.told(req.all_iterations))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +295,7 @@ pub fn delete_image_regions(req: DeleteImageRegionsRequest) -> ()
     if parts.len() > 0 { distilled.push_query(mut target, "regionIds", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeleteImageRegions", method: "CognitiveservicesCustomVisionTraining/DeleteImageRegions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/regions")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("regionIds", distilled.to_value(req.region_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -311,6 +321,7 @@ pub fn delete_image_tags(req: DeleteImageTagsRequest) -> ()
     if parts.len() > 0 { distilled.push_query(mut target, "tagIds", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeleteImageTags", method: "CognitiveservicesCustomVisionTraining/DeleteImageTags", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/tags")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("imageIds", distilled.to_value(req.image_ids)), ("tagIds", distilled.to_value(req.tag_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -331,6 +342,7 @@ pub fn delete_iteration(req: DeleteIterationRequest) -> ()
     distilled.push_label(mut target, "iterationId", req.iteration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeleteIteration", method: "CognitiveservicesCustomVisionTraining/DeleteIteration", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -353,6 +365,7 @@ pub fn delete_prediction(req: DeletePredictionRequest) -> ()
     if parts.len() > 0 { distilled.push_query(mut target, "ids", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeletePrediction", method: "CognitiveservicesCustomVisionTraining/DeletePrediction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/predictions")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +384,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeleteProject", method: "CognitiveservicesCustomVisionTraining/DeleteProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -391,6 +405,7 @@ pub fn delete_project_tag(req: DeleteProjectTagRequest) -> ()
     distilled.push_label(mut target, "tagId", req.tag_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.DeleteProjectTag", method: "CognitiveservicesCustomVisionTraining/DeleteProjectTag", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/tags/{tagId}")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -417,6 +432,7 @@ pub fn export_iteration(req: ExportIterationRequest) -> Export
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ExportIteration", method: "CognitiveservicesCustomVisionTraining/ExportIteration", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/export")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id)), ("platform", distilled.to_value(req.platform)), ("flavor", distilled.told(req.flavor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Export>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -436,6 +452,7 @@ pub fn export_project(req: ExportProjectRequest) -> ProjectExport
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ExportProject", method: "CognitiveservicesCustomVisionTraining/ExportProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/export")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProjectExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -454,6 +471,7 @@ pub fn get_domain(req: GetDomainRequest) -> Domain
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetDomain", method: "CognitiveservicesCustomVisionTraining/GetDomain", system: "azure-api", attributes: [("url.template", .Str("/domains/{domainId}")), ("azure.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +507,7 @@ pub fn get_image_count(req: GetImageCountRequest) -> i64
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetImageCount", method: "CognitiveservicesCustomVisionTraining/GetImageCount", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/count")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("taggingStatus", distilled.told(req.tagging_status)), ("$$filter", distilled.told(req.filter)), ("tagIds", distilled.told(req.tag_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +531,7 @@ pub fn get_image_region_proposals(req: GetImageRegionProposalsRequest) -> ImageR
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetImageRegionProposals", method: "CognitiveservicesCustomVisionTraining/GetImageRegionProposals", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/{imageId}/regionproposals")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageRegionProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -541,6 +561,7 @@ pub fn get_image_suggested_count(req: GetImageSuggestedCountRequest) -> Map<str,
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetImageSuggestedCount", method: "CognitiveservicesCustomVisionTraining/GetImageSuggestedCount", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/suggested/count")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -570,6 +591,7 @@ pub fn get_image_tagged_count(req: GetImageTaggedCountRequest) -> i64
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetImageTaggedCount", method: "CognitiveservicesCustomVisionTraining/GetImageTaggedCount", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/tagged/count")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("tagIds", distilled.told(req.tag_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -593,6 +615,7 @@ pub fn get_image_untagged_count(req: GetImageUntaggedCountRequest) -> i64
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetImageUntaggedCount", method: "CognitiveservicesCustomVisionTraining/GetImageUntaggedCount", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/untagged/count")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -613,6 +636,7 @@ pub fn get_iteration(req: GetIterationRequest) -> Iteration
     distilled.push_label(mut target, "iterationId", req.iteration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetIteration", method: "CognitiveservicesCustomVisionTraining/GetIteration", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Iteration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -640,6 +664,7 @@ pub fn get_iteration_performance(req: GetIterationPerformanceRequest) -> Iterati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetIterationPerformance", method: "CognitiveservicesCustomVisionTraining/GetIterationPerformance", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/performance")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id)), ("threshold", distilled.told(req.threshold)), ("overlapThreshold", distilled.told(req.overlap_threshold))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IterationPerformance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -669,6 +694,7 @@ pub fn get_iteration_performance_image_count(req: GetIterationPerformanceImageCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetIterationPerformanceImageCount", method: "CognitiveservicesCustomVisionTraining/GetIterationPerformanceImageCount", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/performance/images/count")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id)), ("tagIds", distilled.told(req.tag_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -687,6 +713,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetProject", method: "CognitiveservicesCustomVisionTraining/GetProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -707,6 +734,7 @@ pub fn get_project_artifact(req: GetProjectArtifactRequest) -> std.json.Value
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetProjectArtifact", method: "CognitiveservicesCustomVisionTraining/GetProjectArtifact", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/artifacts")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -730,6 +758,7 @@ pub fn get_project_tag(req: GetProjectTagRequest) -> Tag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.GetProjectTag", method: "CognitiveservicesCustomVisionTraining/GetProjectTag", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/tags/{tagId}")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("tagId", distilled.to_value(req.tag_id)), ("iterationId", distilled.told(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -752,6 +781,7 @@ pub fn import_project(req: ImportProjectRequest) -> Project
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ImportProject", method: "CognitiveservicesCustomVisionTraining/ImportProject", system: "azure-api", attributes: [("url.template", .Str("/projects/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("token", distilled.told_secret(true)), ("name", distilled.told(req.name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +799,7 @@ pub fn list_domains(req: ListDomainsRequest) -> Vec<Domain>
     let target: str = "/domains"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListDomains", method: "CognitiveservicesCustomVisionTraining/ListDomains", system: "azure-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Domain>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -797,6 +828,7 @@ pub fn list_image_by_ids(req: ListImageByIdsRequest) -> Vec<Image>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListImageByIds", method: "CognitiveservicesCustomVisionTraining/ListImageByIds", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/id")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("imageIds", distilled.told(req.image_ids)), ("iterationId", distilled.told(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Image>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -842,6 +874,7 @@ pub fn list_images(req: ListImagesRequest) -> Vec<Image>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListImages", method: "CognitiveservicesCustomVisionTraining/ListImages", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("tagIds", distilled.told(req.tag_ids)), ("taggingStatus", distilled.told(req.tagging_status)), ("$$filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("take", distilled.told(req.take)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Image>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -874,6 +907,7 @@ pub fn list_image_suggested(req: ListImageSuggestedRequest) -> SuggestedTagAndRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListImageSuggested", method: "CognitiveservicesCustomVisionTraining/ListImageSuggested", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/suggested")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuggestedTagAndRegionQuery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -914,6 +948,7 @@ pub fn list_image_tagged(req: ListImageTaggedRequest) -> Vec<Image>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListImageTagged", method: "CognitiveservicesCustomVisionTraining/ListImageTagged", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/tagged")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("tagIds", distilled.told(req.tag_ids)), ("orderBy", distilled.told(req.order_by)), ("take", distilled.told(req.take)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Image>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -947,6 +982,7 @@ pub fn list_image_untagged(req: ListImageUntaggedRequest) -> Vec<Image>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListImageUntagged", method: "CognitiveservicesCustomVisionTraining/ListImageUntagged", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/untagged")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("orderBy", distilled.told(req.order_by)), ("take", distilled.told(req.take)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Image>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -968,6 +1004,7 @@ pub fn list_iteration_exports(req: ListIterationExportsRequest) -> Vec<Export>
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListIterationExports", method: "CognitiveservicesCustomVisionTraining/ListIterationExports", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/export")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Export>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1007,6 +1044,7 @@ pub fn list_iteration_performance_images(req: ListIterationPerformanceImagesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListIterationPerformanceImages", method: "CognitiveservicesCustomVisionTraining/ListIterationPerformanceImages", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/performance/images")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id)), ("tagIds", distilled.told(req.tag_ids)), ("orderBy", distilled.told(req.order_by)), ("take", distilled.told(req.take)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<ImagePerformance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1064,7 @@ pub fn list_iterations(req: ListIterationsRequest) -> Vec<Iteration>
     target.push("/iterations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListIterations", method: "CognitiveservicesCustomVisionTraining/ListIterations", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Iteration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1043,6 +1082,7 @@ pub fn list_projects(req: ListProjectsRequest) -> Vec<Project>
     let target: str = "/projects"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListProjects", method: "CognitiveservicesCustomVisionTraining/ListProjects", system: "azure-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Project>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1065,6 +1105,7 @@ pub fn list_project_tags(req: ListProjectTagsRequest) -> Vec<Tag>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ListProjectTags", method: "CognitiveservicesCustomVisionTraining/ListProjectTags", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/tags")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Tag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1098,6 +1139,7 @@ pub fn predictions_query(req: PredictionsQueryRequest) -> PredictionQueryResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.PredictionsQuery", method: "CognitiveservicesCustomVisionTraining/PredictionsQuery", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/predictions/query")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PredictionQueryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1124,6 +1166,7 @@ pub fn projects_quick_test_image(req: ProjectsQuickTestImageRequest) -> ImagePre
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ProjectsQuickTestImage", method: "CognitiveservicesCustomVisionTraining/ProjectsQuickTestImage", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/quicktest/image")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("store", distilled.told(req.store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1155,6 +1198,7 @@ pub fn projects_quick_test_image_url(req: ProjectsQuickTestImageUrlRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ProjectsQuickTestImageUrl", method: "CognitiveservicesCustomVisionTraining/ProjectsQuickTestImageUrl", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/quicktest/url")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.told(req.iteration_id)), ("store", distilled.told(req.store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1182,6 +1226,7 @@ pub fn projects_suggest_tags_and_regions(req: ProjectsSuggestTagsAndRegionsReque
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ProjectsSuggestTagsAndRegions", method: "CognitiveservicesCustomVisionTraining/ProjectsSuggestTagsAndRegions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/tagsandregions/suggestions")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id)), ("imageIds", distilled.to_value(req.image_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<SuggestedTagAndRegion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1219,6 +1264,7 @@ pub fn projects_train(req: ProjectsTrainRequest) -> Iteration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.ProjectsTrain", method: "CognitiveservicesCustomVisionTraining/ProjectsTrain", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/train")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("trainingType", distilled.told(req.training_type)), ("reservedBudgetInHours", distilled.told(req.reserved_budget_in_hours)), ("forceTrain", distilled.told(req.force_train)), ("notificationEmailAddress", distilled.told(req.notification_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Iteration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1246,6 +1292,7 @@ pub fn publish_iteration(req: PublishIterationRequest) -> bool
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.PublishIteration", method: "CognitiveservicesCustomVisionTraining/PublishIteration", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/publish")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id)), ("publishName", distilled.to_value(req.publish_name)), ("predictionId", distilled.to_value(req.prediction_id)), ("overwrite", distilled.told(req.overwrite))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1267,6 +1314,7 @@ pub fn unpublish_iteration(req: UnpublishIterationRequest) -> ()
     target.push("/publish")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.UnpublishIteration", method: "CognitiveservicesCustomVisionTraining/UnpublishIteration", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}/publish")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1293,6 +1341,7 @@ pub fn update_image_metadata(req: UpdateImageMetadataRequest) -> ImageMetadataUp
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.UpdateImageMetadata", method: "CognitiveservicesCustomVisionTraining/UpdateImageMetadata", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/images/metadata")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("imageIds", distilled.to_value(req.image_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageMetadataUpdateSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1319,6 +1368,7 @@ pub fn update_iteration(req: UpdateIterationRequest) -> Iteration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.UpdateIteration", method: "CognitiveservicesCustomVisionTraining/UpdateIteration", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/iterations/{iterationId}")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.iteration_id", .Str(req.iteration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("iterationId", distilled.to_value(req.iteration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Iteration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1346,6 +1396,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.UpdateProject", method: "CognitiveservicesCustomVisionTraining/UpdateProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}")), ("azure.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1374,6 +1425,7 @@ pub fn update_project_tag(req: UpdateProjectTagRequest) -> Tag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionTraining.UpdateProjectTag", method: "CognitiveservicesCustomVisionTraining/UpdateProjectTag", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectId}/tags/{tagId}")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -43,6 +43,7 @@ pub fn accept_project_transfer_request(req: AcceptProjectTransferRequestRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.AcceptProjectTransferRequest", method: "Projects/AcceptProjectTransferRequest", system: "vercel-api", attributes: [("url.template", .Str("/projects/transfer-request/{code}")), ("vercel.code", .Str(req.code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("code", distilled.to_value(req.code)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_project_transfer_request_match(f) }, { res, mode => distilled.json_body<AcceptProjectTransferRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn add_project_domain(req: AddProjectDomainRequest) -> AddProjectDomainRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.AddProjectDomain", method: "Projects/AddProjectDomain", system: "vercel-api", attributes: [("url.template", .Str("/v10/projects/{idOrName}/domains")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_domain_match(f) }, { res, mode => distilled.json_body<AddProjectDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn batch_remove_project_env(req: BatchRemoveProjectEnvRequest) -> BatchRemov
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.BatchRemoveProjectEnv", method: "Projects/BatchRemoveProjectEnv", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/env")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_remove_project_env_match(f) }, { res, mode => distilled.json_body<BatchRemoveProjectEnvResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateProject", method: "Projects/CreateProject", system: "vercel-api", attributes: [("url.template", .Str("/v11/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn create_project_env(req: CreateProjectEnvRequest) -> CreateProjectEnvRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateProjectEnv", method: "Projects/CreateProjectEnv", system: "vercel-api", attributes: [("url.template", .Str("/v10/projects/{idOrName}/env")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("upsert", distilled.told(req.upsert)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_project_env_match(f) }, { res, mode => distilled.json_body<CreateProjectEnvResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +312,7 @@ pub fn create_project_transfer_request(req: CreateProjectTransferRequestRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateProjectTransferRequest", method: "Projects/CreateProjectTransferRequest", system: "vercel-api", attributes: [("url.template", .Str("/projects/{idOrName}/transfer-request")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["callbackSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_transfer_request_match(f) }, { res, mode => distilled.json_body<CreateProjectTransferRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +356,7 @@ pub fn create_trace_session(req: CreateTraceSessionRequest) -> CreateTraceSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateTraceSession", method: "Projects/CreateTraceSession", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/traces/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_trace_session_match(f) }, { res, mode => distilled.json_body<CreateTraceSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +393,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteProject", method: "Projects/DeleteProject", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +431,7 @@ pub fn delete_project_avatar(req: DeleteProjectAvatarRequest) -> DeleteProjectAv
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteProjectAvatar", method: "Projects/DeleteProjectAvatar", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/avatar")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => delete_project_avatar_match(f) }, { res, mode => distilled.json_body<DeleteProjectAvatarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +481,7 @@ pub fn edit_project_env(req: EditProjectEnvRequest) -> EditProjectEnvResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.EditProjectEnv", method: "Projects/EditProjectEnv", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/env/{id}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => edit_project_env_match(f) }, { res, mode => distilled.json_body<EditProjectEnvResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +533,7 @@ pub fn filter_project_envs(req: FilterProjectEnvsRequest) -> FilterProjectEnvsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.FilterProjectEnvs", method: "Projects/FilterProjectEnvs", system: "vercel-api", attributes: [("url.template", .Str("/v10/projects/{idOrName}/env")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("gitBranch", distilled.told(req.git_branch)), ("decrypt", distilled.told(req.decrypt)), ("source", distilled.told(req.source)), ("customEnvironmentId", distilled.told(req.custom_environment_id)), ("customEnvironmentSlug", distilled.told(req.custom_environment_slug)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => filter_project_envs_match(f) }, { res, mode => distilled.json_body<FilterProjectEnvsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +571,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProject", method: "Projects/GetProject", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("rollbackInfo", distilled.told(req.rollback_info)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +607,7 @@ pub fn get_project_domain(req: GetProjectDomainRequest) -> GetProjectDomainRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectDomain", method: "Projects/GetProjectDomain", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/domains/{domain}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_domain_match(f) }, { res, mode => distilled.json_body<GetProjectDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +676,7 @@ pub fn get_project_domains(req: GetProjectDomainsRequest) -> GetProjectDomainsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectDomains", method: "Projects/GetProjectDomains", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/domains")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("production", distilled.told(req.production)), ("target", distilled.told(req.target)), ("customEnvironmentId", distilled.told(req.custom_environment_id)), ("gitBranch", distilled.told(req.git_branch)), ("redirects", distilled.told(req.redirects)), ("redirect", distilled.told(req.redirect)), ("verified", distilled.told(req.verified)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("order", distilled.told(req.order)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_domains_match(f) }, { res, mode => distilled.json_body<GetProjectDomainsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +713,7 @@ pub fn get_project_env(req: GetProjectEnvRequest) -> GetProjectEnvResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectEnv", method: "Projects/GetProjectEnv", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/env/{id}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_project_env_match(f) }, { res, mode => distilled.json_body<GetProjectEnvResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +802,7 @@ pub fn get_projects(req: GetProjectsRequest) -> Option<GetProjectsResponseBody>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjects", method: "Projects/GetProjects", system: "vercel-api", attributes: [("url.template", .Str("/v10/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("gitForkProtection", distilled.told(req.git_fork_protection)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("ids", distilled.told(req.ids)), ("repo", distilled.told(req.repo)), ("repoId", distilled.told(req.repo_id)), ("repoUrl", distilled.told(req.repo_url)), ("excludeRepos", distilled.told(req.exclude_repos)), ("edgeConfigId", distilled.told(req.edge_config_id)), ("edgeConfigTokenId", distilled.told(req.edge_config_token_id)), ("deprecated", distilled.told(req.deprecated)), ("elasticConcurrencyEnabled", distilled.told(req.elastic_concurrency_enabled)), ("staticIpsEnabled", distilled.told(req.static_ips_enabled)), ("buildMachineTypes", distilled.told(req.build_machine_types)), ("buildQueueConfiguration", distilled.told(req.build_queue_configuration)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_match(f) }, { res, mode => distilled.json_body<Option<GetProjectsResponseBody>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +843,7 @@ pub fn get_project_token(req: GetProjectTokenRequest) -> GetProjectTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.GetProjectToken", method: "Projects/GetProjectToken", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/token")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_project_token_match(f) }, { res, mode => distilled.json_body<GetProjectTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +878,7 @@ pub fn get_project_trace(req: GetProjectTraceRequest) -> GetProjectTraceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectTrace", method: "Projects/GetProjectTrace", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/traces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.to_value(req.request_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_trace_match(f) }, { res, mode => distilled.json_body<GetProjectTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +913,7 @@ pub fn get_project_trusted_sources(req: GetProjectTrustedSourcesRequest) -> GetP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectTrustedSources", method: "Projects/GetProjectTrustedSources", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/trusted-sources")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_trusted_sources_match(f) }, { res, mode => distilled.json_body<GetProjectTrustedSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +961,7 @@ pub fn list_promote_aliases(req: ListPromoteAliasesRequest) -> ListPromoteAliase
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListPromoteAliases", method: "Projects/ListPromoteAliases", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/promote/aliases")), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("failedOnly", distilled.told(req.failed_only)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_promote_aliases_match(f) }, { res, mode => distilled.json_body<ListPromoteAliasesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1009,7 @@ pub fn move_project_domain(req: MoveProjectDomainRequest) -> MoveProjectDomainRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.MoveProjectDomain", method: "Projects/MoveProjectDomain", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/domains/{domain}/move")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_project_domain_match(f) }, { res, mode => distilled.json_body<MoveProjectDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1048,7 @@ pub fn pause_project(req: PauseProjectRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.PauseProject", method: "Projects/PauseProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/pause")), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1092,7 @@ pub fn remove_project_domain(req: RemoveProjectDomainRequest) -> std.json.Value
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RemoveProjectDomain", method: "Projects/RemoveProjectDomain", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/domains/{domain}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_project_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1135,7 @@ pub fn remove_project_env(req: RemoveProjectEnvRequest) -> RemoveProjectEnvRespo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.RemoveProjectEnv", method: "Projects/RemoveProjectEnv", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/env/{id}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("id", distilled.to_value(req.id)), ("customEnvironmentId", distilled.told(req.custom_environment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => remove_project_env_match(f) }, { res, mode => distilled.json_body<RemoveProjectEnvResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1179,7 @@ pub fn request_promote(req: RequestPromoteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.RequestPromote", method: "Projects/RequestPromote", system: "vercel-api", attributes: [("url.template", .Str("/v10/projects/{projectId}/promote/{deploymentId}")), ("vercel.project_id", .Str(req.project_id.clone())), ("vercel.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("deploymentId", distilled.to_value(req.deployment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_promote_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1224,7 @@ pub fn request_rollback(req: RequestRollbackRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.RequestRollback", method: "Projects/RequestRollback", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/rollback/{deploymentId}")), ("vercel.project_id", .Str(req.project_id.clone())), ("vercel.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("deploymentId", distilled.to_value(req.deployment_id)), ("description", distilled.told(req.description)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_rollback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1265,7 @@ pub fn unpause_project(req: UnpauseProjectRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.UnpauseProject", method: "Projects/UnpauseProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/unpause")), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpause_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1287,6 +1314,7 @@ pub fn update_microfrontends(req: UpdateMicrofrontendsRequest) -> UpdateMicrofro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateMicrofrontends", method: "Projects/UpdateMicrofrontends", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/microfrontends")), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_microfrontends_match(f) }, { res, mode => distilled.json_body<UpdateMicrofrontendsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1403,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateProject", method: "Projects/UpdateProject", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["password"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1451,7 @@ pub fn update_project_domain(req: UpdateProjectDomainRequest) -> UpdateProjectDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateProjectDomain", method: "Projects/UpdateProjectDomain", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/domains/{domain}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_domain_match(f) }, { res, mode => distilled.json_body<UpdateProjectDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1467,6 +1497,7 @@ pub fn update_project_protection_bypass(req: UpdateProjectProtectionBypassReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateProjectProtectionBypass", method: "Projects/UpdateProjectProtectionBypass", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/protection-bypass")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_protection_bypass_match(f) }, { res, mode => distilled.json_body<UpdateProjectProtectionBypassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1538,7 @@ pub fn update_projects_by_project_id_rollback_by_deployment_id_update_descriptio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription", method: "Projects/UpdateProjectsByProjectIdRollbackByDeploymentIdUpdateDescription", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/rollback/{deploymentId}/update-description")), ("vercel.project_id", .Str(req.project_id.clone())), ("vercel.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_by_project_id_rollback_by_deployment_id_update_description_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1551,6 +1583,7 @@ pub fn update_project_trusted_sources(req: UpdateProjectTrustedSourcesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateProjectTrustedSources", method: "Projects/UpdateProjectTrustedSources", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/trusted-sources")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_trusted_sources_match(f) }, { res, mode => distilled.json_body<UpdateProjectTrustedSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1593,6 +1626,7 @@ pub fn upload_project_avatar(req: UploadProjectAvatarRequest) -> UploadProjectAv
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.UploadProjectAvatar", method: "Projects/UploadProjectAvatar", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/avatar")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => upload_project_avatar_match(f) }, { res, mode => distilled.json_body<UploadProjectAvatarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1669,7 @@ pub fn verify_project_domain(req: VerifyProjectDomainRequest) -> VerifyProjectDo
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.VerifyProjectDomain", method: "Projects/VerifyProjectDomain", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/domains/{domain}/verify")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_project_domain_match(f) }, { res, mode => distilled.json_body<VerifyProjectDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

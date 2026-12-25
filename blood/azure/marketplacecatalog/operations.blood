@@ -37,6 +37,7 @@ pub fn get_product_get_by_billing_account(req: GetProductGetByBillingAccountRequ
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.GetProductGetByBillingAccount", method: "Marketplacecatalog/GetProductGetByBillingAccount", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products/{productId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("productId", distilled.to_value(req.product_id)), ("includeStopSoldPlans", distilled.told(req.include_stop_sold_plans)), ("language", distilled.told(req.language)), ("includeHiddenPlans", distilled.told(req.include_hidden_plans)), ("includeServiceInstructionTemplates", distilled.told(req.include_service_instruction_templates)), ("planId", distilled.told(req.plan_id)), ("skuId", distilled.told(req.sku_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn get_product_get_by_billing_profile(req: GetProductGetByBillingProfileRequ
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.GetProductGetByBillingProfile", method: "Marketplacecatalog/GetProductGetByBillingProfile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products/{productId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone())), ("azure.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("productId", distilled.to_value(req.product_id)), ("includeStopSoldPlans", distilled.told(req.include_stop_sold_plans)), ("language", distilled.told(req.language)), ("includeHiddenPlans", distilled.told(req.include_hidden_plans)), ("includeServiceInstructionTemplates", distilled.told(req.include_service_instruction_templates)), ("planId", distilled.told(req.plan_id)), ("skuId", distilled.told(req.sku_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +116,7 @@ pub fn get_product_get_by_subscription(req: GetProductGetBySubscriptionRequest) 
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.GetProductGetBySubscription", method: "Marketplacecatalog/GetProductGetBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products/{productId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("productId", distilled.to_value(req.product_id)), ("includeStopSoldPlans", distilled.told(req.include_stop_sold_plans)), ("language", distilled.told(req.language)), ("includeHiddenPlans", distilled.told(req.include_hidden_plans)), ("includeServiceInstructionTemplates", distilled.told(req.include_service_instruction_templates)), ("planId", distilled.told(req.plan_id)), ("skuId", distilled.told(req.sku_id)), ("lookUpOfferInTenantLevel", distilled.told(req.look_up_offer_in_tenant_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +155,7 @@ pub fn get_product_get_by_tenant(req: GetProductGetByTenantRequest) -> ProductDe
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.GetProductGetByTenant", method: "Marketplacecatalog/GetProductGetByTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/products/{productId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("market", distilled.to_value(req.market)), ("includeStopSoldPlans", distilled.told(req.include_stop_sold_plans)), ("language", distilled.told(req.language)), ("pricingAudience", distilled.told(req.pricing_audience)), ("includeHiddenPlans", distilled.told(req.include_hidden_plans)), ("includeServiceInstructionTemplates", distilled.told(req.include_service_instruction_templates)), ("planId", distilled.told(req.plan_id)), ("skuId", distilled.told(req.sku_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -182,6 +186,7 @@ pub fn get_skus_by_billing_account(req: GetSkusByBillingAccountRequest) -> GetSk
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.GetSkusByBillingAccount", method: "Marketplacecatalog/GetSkusByBillingAccount", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus/{skuId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.sku_id", .Str(req.sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("skuId", distilled.to_value(req.sku_id)), ("language", distilled.told(req.language)), ("includeStopSold", distilled.told(req.include_stop_sold)), ("includeFutureAvailabilities", distilled.told(req.include_future_availabilities))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSkusByBillingAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -214,6 +219,7 @@ pub fn get_skus_by_billing_profile(req: GetSkusByBillingProfileRequest) -> GetSk
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.GetSkusByBillingProfile", method: "Marketplacecatalog/GetSkusByBillingProfile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus/{skuId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone())), ("azure.sku_id", .Str(req.sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("skuId", distilled.to_value(req.sku_id)), ("language", distilled.told(req.language)), ("includeStopSold", distilled.told(req.include_stop_sold)), ("includeFutureAvailabilities", distilled.told(req.include_future_availabilities))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSkusByBillingProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -247,6 +253,7 @@ pub fn list_edge_zones_products(req: ListEdgeZonesProductsRequest) -> PageResult
     distilled.push_query(mut target, "api-version", "2022-07-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListEdgeZonesProducts", method: "Marketplacecatalog/ListEdgeZonesProducts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/locations/{location}/edgeZones/{edgeZone}/products")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.edge_zone", .Str(req.edge_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("edgeZone", distilled.to_value(req.edge_zone)), ("language", distilled.told(req.language)), ("market", distilled.told(req.market)), ("$$select", distilled.told(req.select)), ("$$skipToken", distilled.told(req.skip_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PageResultOfCatalogItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -269,6 +276,7 @@ pub fn list_get_api_keys(req: ListGetApiKeysRequest) -> ApiKeys
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-01-01-preview")? }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListGetApiKeys", method: "Marketplacecatalog/ListGetApiKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/keys")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -319,6 +327,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-01-01-preview")? }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListOperations", method: "Marketplacecatalog/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -394,6 +403,7 @@ pub fn list_product_list_by_billing_account(req: ListProductListByBillingAccount
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListProductListByBillingAccount", method: "Marketplacecatalog/ListProductListByBillingAccount", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/products")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("language", distilled.told(req.language)), ("excludePublicOffersAndPublicPlans", distilled.told(req.exclude_public_offers_and_public_plans)), ("locations", distilled.told(req.locations)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("$$orderBy", distilled.told(req.order_by)), ("$$search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductSummaryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +447,7 @@ pub fn list_product_list_by_billing_profile(req: ListProductListByBillingProfile
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListProductListByBillingProfile", method: "Marketplacecatalog/ListProductListByBillingProfile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/products")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("language", distilled.told(req.language)), ("excludePublicOffersAndPublicPlans", distilled.told(req.exclude_public_offers_and_public_plans)), ("locations", distilled.told(req.locations)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("$$orderBy", distilled.told(req.order_by)), ("$$search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductSummaryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -475,6 +486,7 @@ pub fn list_product_list_by_subscription(req: ListProductListBySubscriptionReque
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListProductListBySubscription", method: "Marketplacecatalog/ListProductListBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/products")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("language", distilled.told(req.language)), ("excludePublicOffersAndPublicPlans", distilled.told(req.exclude_public_offers_and_public_plans)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("$$orderBy", distilled.told(req.order_by)), ("$$search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductSummaryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -514,6 +526,7 @@ pub fn list_product_list_by_tenant(req: ListProductListByTenantRequest) -> Produ
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListProductListByTenant", method: "Marketplacecatalog/ListProductListByTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/products")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([("market", distilled.told(req.market)), ("language", distilled.told(req.language)), ("excludePublicOffersAndPublicPlans", distilled.told(req.exclude_public_offers_and_public_plans)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("$$orderBy", distilled.told(req.order_by)), ("$$search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductSummaryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -554,6 +567,7 @@ pub fn list_skus_by_billing_account(req: ListSkusByBillingAccountRequest) -> Sku
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListSkusByBillingAccount", method: "Marketplacecatalog/ListSkusByBillingAccount", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Marketplace/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("serviceFamily", distilled.to_value(req.service_family)), ("service", distilled.to_value(req.r#service)), ("language", distilled.told(req.language)), ("locations", distilled.told(req.locations)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("$$orderBy", distilled.told(req.order_by)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuSummaryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -630,6 +644,7 @@ pub fn list_skus_by_billing_profile(req: ListSkusByBillingProfileRequest) -> Sku
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Marketplacecatalog.ListSkusByBillingProfile", method: "Marketplacecatalog/ListSkusByBillingProfile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/billingProfiles/{billingProfileId}/providers/Microsoft.Marketplace/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.billing_profile_id", .Str(req.billing_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("billingProfileId", distilled.to_value(req.billing_profile_id)), ("serviceFamily", distilled.to_value(req.service_family)), ("service", distilled.to_value(req.r#service)), ("language", distilled.told(req.language)), ("locations", distilled.told(req.locations)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("$$orderBy", distilled.told(req.order_by)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuSummaryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -687,6 +702,7 @@ pub fn post_create_api_key(req: PostCreateApiKeyRequest) -> ApiKey
     distilled.push_query(mut target, "api-version", "2023-01-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.PostCreateApiKey", method: "Marketplacecatalog/PostCreateApiKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/keys/{apiKeyAlias}/create")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.api_key_alias", .Str(req.api_key_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("apiKeyAlias", distilled.to_value(req.api_key_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -710,6 +726,7 @@ pub fn post_revoke_api_key(req: PostRevokeApiKeyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-01-01-preview")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplacecatalog.PostRevokeApiKey", method: "Marketplacecatalog/PostRevokeApiKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Marketplace/keys/{apiKeyAlias}/revoke")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.api_key_alias", .Str(req.api_key_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("apiKeyAlias", distilled.to_value(req.api_key_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -756,6 +773,7 @@ pub fn search_post_arm(req: SearchPostArmRequest) -> SearchResponseDto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplacecatalog.SearchPostArm", method: "Marketplacecatalog/SearchPostArm", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/search")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchResponseDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

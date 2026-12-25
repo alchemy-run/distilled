@@ -25,6 +25,7 @@ pub fn aeo_brands_competitor_candidates(req: AeoBrandsCompetitorCandidatesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoBrandsCompetitorCandidates", method: "WebAnalytics/AeoBrandsCompetitorCandidates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_brands/competitor_candidates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AEOCompetitorCandidate>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn aeo_brands_detail(req: AeoBrandsDetailRequest) -> AEOBrandDetail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoBrandsDetail", method: "WebAnalytics/AeoBrandsDetail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_brands/{id}/detail/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOBrandDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn aeo_keywords_destroy(req: AeoKeywordsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AeoKeywordsDestroy", method: "WebAnalytics/AeoKeywordsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn aeo_keywords_modifiers(req: AeoKeywordsModifiersRequest) -> AEOKeywordMod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoKeywordsModifiers", method: "WebAnalytics/AeoKeywordsModifiers", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/modifiers/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("keyword", distilled.told(req.keyword)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOKeywordModifierReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -161,6 +165,7 @@ pub fn aeo_keywords_report(req: AeoKeywordsReportRequest) -> AEOKeywordReport
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoKeywordsReport", method: "WebAnalytics/AeoKeywordsReport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/report/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOKeywordReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -198,6 +203,7 @@ pub fn aeo_keywords_suggest(req: AeoKeywordsSuggestRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AeoKeywordsSuggest", method: "WebAnalytics/AeoKeywordsSuggest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/suggest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aeo_keywords_suggest_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +238,7 @@ pub fn aeo_prompts_bulk_import(req: AeoPromptsBulkImportRequest) -> AEOPromptImp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsBulkImport", method: "WebAnalytics/AeoPromptsBulkImport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/bulk_import/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aeo_prompts_bulk_import_match(f) }, { res, mode => distilled.json_body<AEOPromptImportResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +278,7 @@ pub fn aeo_prompts_checks(req: AeoPromptsChecksRequest) -> PaginatedAEOPromptChe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsChecks", method: "WebAnalytics/AeoPromptsChecks", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/checks/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("engine", distilled.told(req.engine)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("since", distilled.told(req.since)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAEOPromptCheckList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -331,6 +339,7 @@ pub fn aeo_prompts_citations(req: AeoPromptsCitationsRequest) -> PaginatedAEOPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsCitations", method: "WebAnalytics/AeoPromptsCitations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/citations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("brand", distilled.told(req.brand)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("domain", distilled.told(req.domain)), ("engine", distilled.told(req.engine)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("topic", distilled.told(req.topic)), ("url", distilled.told(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aeo_prompts_citations_match(f) }, { res, mode => distilled.json_body<PaginatedAEOPromptCitationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +362,7 @@ pub fn aeo_prompts_destroy(req: AeoPromptsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsDestroy", method: "WebAnalytics/AeoPromptsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -396,6 +406,7 @@ pub fn aeo_prompts_head_to_head_prompts(req: AeoPromptsHeadToHeadPromptsRequest)
     distilled.push_query(mut target, "topic", req.topic)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsHeadToHeadPrompts", method: "WebAnalytics/AeoPromptsHeadToHeadPrompts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/head_to_head_prompts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("brand", distilled.to_value(req.brand)), ("branded", distilled.told(req.branded)), ("current_prompts", distilled.told(req.current_prompts)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aeo_prompts_head_to_head_prompts_match(f) }, { res, mode => distilled.json_body<AEOPromptSetHeadToHeadPrompts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +449,7 @@ pub fn aeo_prompts_movers(req: AeoPromptsMoversRequest) -> AEOPromptSetMovers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsMovers", method: "WebAnalytics/AeoPromptsMovers", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/movers/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPromptSetMovers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -479,6 +491,7 @@ pub fn aeo_prompts_overview(req: AeoPromptsOverviewRequest) -> AEOPromptSetOverv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsOverview", method: "WebAnalytics/AeoPromptsOverview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/overview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branded", distilled.told(req.branded)), ("current_prompts", distilled.told(req.current_prompts)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPromptSetOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -518,6 +531,7 @@ pub fn aeo_prompts_rankings(req: AeoPromptsRankingsRequest) -> AEOPromptSetRanki
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsRankings", method: "WebAnalytics/AeoPromptsRankings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/rankings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branded", distilled.told(req.branded)), ("current_prompts", distilled.told(req.current_prompts)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPromptSetRankings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -539,6 +553,7 @@ pub fn aeo_prompts_stats(req: AeoPromptsStatsRequest) -> AEOPromptStats
     target.push("/stats/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsStats", method: "WebAnalytics/AeoPromptsStats", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/stats/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPromptStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -571,6 +586,7 @@ pub fn aeo_prompts_suggest(req: AeoPromptsSuggestRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsSuggest", method: "WebAnalytics/AeoPromptsSuggest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/suggest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -618,6 +634,7 @@ pub fn aeo_prompts_topic_brand_prompts(req: AeoPromptsTopicBrandPromptsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsTopicBrandPrompts", method: "WebAnalytics/AeoPromptsTopicBrandPrompts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/topic_brand_prompts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("brand", distilled.to_value(req.brand)), ("brand_topic", distilled.to_value(req.brand_topic)), ("branded", distilled.told(req.branded)), ("current_prompts", distilled.told(req.current_prompts)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aeo_prompts_topic_brand_prompts_match(f) }, { res, mode => distilled.json_body<AEOPromptSetTopicBrandPrompts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +656,7 @@ pub fn aeo_prompts_topics(req: AeoPromptsTopicsRequest) -> Vec<AEOPromptTopic>
     target.push("/aeo_prompts/topics/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsTopics", method: "WebAnalytics/AeoPromptsTopics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/topics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AEOPromptTopic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -658,6 +676,7 @@ pub fn aeo_prompts_versions(req: AeoPromptsVersionsRequest) -> Vec<AEOPromptVers
     target.push("/versions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoPromptsVersions", method: "WebAnalytics/AeoPromptsVersions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AEOPromptVersion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -677,6 +696,7 @@ pub fn aeo_setup_context(req: AeoSetupContextRequest) -> AEOSetupContext
     target.push("/aeo_setup/context/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AeoSetupContext", method: "WebAnalytics/AeoSetupContext", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_setup/context/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOSetupContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -708,6 +728,7 @@ pub fn bulk_aeo_prompt_set_topic(req: BulkAeoPromptSetTopicRequest) -> AEOPrompt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BulkAeoPromptSetTopic", method: "WebAnalytics/BulkAeoPromptSetTopic", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/bulk_set_topic/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_aeo_prompt_set_topic_match(f) }, { res, mode => distilled.json_body<AEOPromptTopicChange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +753,7 @@ pub fn cancel_aeo_setup(req: CancelAeoSetupRequest) -> AEOSetupJob
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CancelAeoSetup", method: "WebAnalytics/CancelAeoSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_setup/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOSetupJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -751,6 +773,7 @@ pub fn cancel_web_analytics_content_autopilot_run(req: CancelWebAnalyticsContent
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CancelWebAnalyticsContentAutopilotRun", method: "WebAnalytics/CancelWebAnalyticsContentAutopilotRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_runs/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -779,6 +802,7 @@ pub fn create_aeo_brand(req: CreateAeoBrandRequest) -> AEOBrand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAeoBrand", method: "WebAnalytics/CreateAeoBrand", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_brands/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOBrand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -808,6 +832,7 @@ pub fn create_aeo_keyword(req: CreateAeoKeywordRequest) -> AEOKeywordCreateResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAeoKeyword", method: "WebAnalytics/CreateAeoKeyword", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_aeo_keyword_match(f) }, { res, mode => distilled.json_body<AEOKeywordCreateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +857,7 @@ pub fn create_aeo_prompt_dashboard(req: CreateAeoPromptDashboardRequest) -> AEOV
     target.push("/aeo_prompts/create_dashboard/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAeoPromptDashboard", method: "WebAnalytics/CreateAeoPromptDashboard", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/create_dashboard/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOVisibilityDashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -880,6 +906,7 @@ pub fn create_aeo_setup(req: CreateAeoSetupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAeoSetup", method: "WebAnalytics/CreateAeoSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_setup/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_aeo_setup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +930,7 @@ pub fn dismiss_web_analytics_content_autopilot_opportunity(req: DismissWebAnalyt
     target.push("/dismiss/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.DismissWebAnalyticsContentAutopilotOpportunity", method: "WebAnalytics/DismissWebAnalyticsContentAutopilotOpportunity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_opportunities/{id}/dismiss/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotOpportunity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -929,6 +957,7 @@ pub fn edit_web_analytics_content_autopilot_proposal(req: EditWebAnalyticsConten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.EditWebAnalyticsContentAutopilotProposal", method: "WebAnalytics/EditWebAnalyticsContentAutopilotProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/edit/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -947,6 +976,7 @@ pub fn export_web_analytics_content_autopilot_proposal(req: ExportWebAnalyticsCo
     target.push("/export/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ExportWebAnalyticsContentAutopilotProposal", method: "WebAnalytics/ExportWebAnalyticsContentAutopilotProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/export/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -975,6 +1005,7 @@ pub fn fetch_web_analytics_llms_txt(req: FetchWebAnalyticsLlmsTxtRequest) -> Llm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FetchWebAnalyticsLlmsTxt", method: "WebAnalytics/FetchWebAnalyticsLlmsTxt", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics/llms_txt/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_web_analytics_llms_txt_match(f) }, { res, mode => distilled.json_body<LlmsTxtFetchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1027,7 @@ pub fn get_aeo_brand(req: GetAeoBrandRequest) -> AEOBrand
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoBrand", method: "WebAnalytics/GetAeoBrand", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_brands/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOBrand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1014,6 +1046,7 @@ pub fn get_aeo_keyword(req: GetAeoKeywordRequest) -> AEOKeyword
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoKeyword", method: "WebAnalytics/GetAeoKeyword", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOKeyword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1034,6 +1067,7 @@ pub fn get_aeo_keywords_suggestion(req: GetAeoKeywordsSuggestionRequest) -> AEOK
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoKeywordsSuggestion", method: "WebAnalytics/GetAeoKeywordsSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/suggest/{job_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOKeywordSuggestionJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1053,6 +1087,7 @@ pub fn get_aeo_prompt(req: GetAeoPromptRequest) -> AEOPrompt
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoPrompt", method: "WebAnalytics/GetAeoPrompt", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPrompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1079,6 +1114,7 @@ pub fn get_aeo_prompts_check(req: GetAeoPromptsCheckRequest) -> AEOPromptCheck
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoPromptsCheck", method: "WebAnalytics/GetAeoPromptsCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/checks/{check_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.check_id", .Str(req.check_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("check_id", distilled.to_value(req.check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aeo_prompts_check_match(f) }, { res, mode => distilled.json_body<AEOPromptCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1138,7 @@ pub fn get_aeo_prompts_suggestion(req: GetAeoPromptsSuggestionRequest) -> AEOPro
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoPromptsSuggestion", method: "WebAnalytics/GetAeoPromptsSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/suggest/{job_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPromptSuggestionJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1121,6 +1158,7 @@ pub fn get_aeo_setup(req: GetAeoSetupRequest) -> AEOSetupJob
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAeoSetup", method: "WebAnalytics/GetAeoSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_setup/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOSetupJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1154,6 +1192,7 @@ pub fn list_aeo_brands(req: ListAeoBrandsRequest) -> PaginatedAEOBrandList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAeoBrands", method: "WebAnalytics/ListAeoBrands", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_brands/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAEOBrandList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1172,6 +1211,7 @@ pub fn list_aeo_engines(req: ListAeoEnginesRequest) -> Vec<AEOEngineSetting>
     target.push("/aeo_engines/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAeoEngines", method: "WebAnalytics/ListAeoEngines", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_engines/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AEOEngineSetting>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1189,6 +1229,7 @@ pub fn list_aeo_keywords(req: ListAeoKeywordsRequest) -> Vec<AEOKeyword>
     target.push("/aeo_keywords/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAeoKeywords", method: "WebAnalytics/ListAeoKeywords", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_keywords/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AEOKeyword>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1239,6 +1280,7 @@ pub fn list_aeo_prompts(req: ListAeoPromptsRequest) -> PaginatedAEOPromptList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAeoPrompts", method: "WebAnalytics/ListAeoPrompts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("active", distilled.told(req.active)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("include_archived", distilled.told(req.include_archived)), ("limit", distilled.told(req.limit)), ("needs_improvement", distilled.told(req.needs_improvement)), ("offset", distilled.told(req.offset)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAEOPromptList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1270,6 +1312,7 @@ pub fn merge_aeo_prompts_topic(req: MergeAeoPromptsTopicRequest) -> AEOPromptTop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.MergeAeoPromptsTopic", method: "WebAnalytics/MergeAeoPromptsTopic", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/topics/merge/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_aeo_prompts_topic_match(f) }, { res, mode => distilled.json_body<AEOPromptTopicChange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1340,7 @@ pub fn refresh_web_analytics_content_autopilot_opportunity(req: RefreshWebAnalyt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.RefreshWebAnalyticsContentAutopilotOpportunity", method: "WebAnalytics/RefreshWebAnalyticsContentAutopilotOpportunity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_opportunities/refresh/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ContentAutopilotOpportunity>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1316,6 +1360,7 @@ pub fn regenerate_web_analytics_content_autopilot_proposal(req: RegenerateWebAna
     target.push("/regenerate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.RegenerateWebAnalyticsContentAutopilotProposal", method: "WebAnalytics/RegenerateWebAnalyticsContentAutopilotProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/regenerate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1334,6 +1379,7 @@ pub fn reject_web_analytics_content_autopilot_proposal(req: RejectWebAnalyticsCo
     target.push("/reject/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.RejectWebAnalyticsContentAutopilotProposal", method: "WebAnalytics/RejectWebAnalyticsContentAutopilotProposal", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_proposals/{id}/reject/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotProposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1364,6 +1410,7 @@ pub fn remove_aeo_prompts_topic(req: RemoveAeoPromptsTopicRequest) -> AEOPromptT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.RemoveAeoPromptsTopic", method: "WebAnalytics/RemoveAeoPromptsTopic", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/topics/remove/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_aeo_prompts_topic_match(f) }, { res, mode => distilled.json_body<AEOPromptTopicChange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1447,7 @@ pub fn rename_aeo_prompts_topic(req: RenameAeoPromptsTopicRequest) -> AEOPromptT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.RenameAeoPromptsTopic", method: "WebAnalytics/RenameAeoPromptsTopic", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/topics/rename/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_aeo_prompts_topic_match(f) }, { res, mode => distilled.json_body<AEOPromptTopicChange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1478,7 @@ pub fn reset_aeo_setup(req: ResetAeoSetupRequest) -> ()
     target.push("/aeo_setup/reset/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ResetAeoSetup", method: "WebAnalytics/ResetAeoSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_setup/reset/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_aeo_setup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1450,6 +1499,7 @@ pub fn run_aeo_engines_last(req: RunAeoEnginesLastRequest) -> AEOLastRun
     target.push("/aeo_engines/last_run/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.RunAeoEnginesLast", method: "WebAnalytics/RunAeoEnginesLast", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_engines/last_run/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOLastRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1488,6 +1538,7 @@ pub fn search_aeo_prompt_detail(req: SearchAeoPromptDetailRequest) -> AEOPromptS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.SearchAeoPromptDetail", method: "WebAnalytics/SearchAeoPromptDetail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/search_detail/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branded", distilled.told(req.branded)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("engine", distilled.told(req.engine)), ("search", distilled.to_value(req.search)), ("topic", distilled.told(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOPromptSetSearchDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1511,6 +1562,7 @@ pub fn start_web_analytics_content_autopilot_run(req: StartWebAnalyticsContentAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.StartWebAnalyticsContentAutopilotRun", method: "WebAnalytics/StartWebAnalyticsContentAutopilotRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_runs/start/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1530,6 +1582,7 @@ pub fn stop_aeo_setup_checks(req: StopAeoSetupChecksRequest) -> ()
     target.push("/aeo_setup/stop_checks/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.StopAeoSetupChecks", method: "WebAnalytics/StopAeoSetupChecks", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_setup/stop_checks/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1558,6 +1611,7 @@ pub fn update_aeo_brands_partial(req: UpdateAeoBrandsPartialRequest) -> AEOBrand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAeoBrandsPartial", method: "WebAnalytics/UpdateAeoBrandsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_brands/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOBrand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1585,6 +1639,7 @@ pub fn update_aeo_engines_partial(req: UpdateAeoEnginesPartialRequest) -> AEOEng
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAeoEnginesPartial", method: "WebAnalytics/UpdateAeoEnginesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_engines/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AEOEngineSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1622,6 +1677,7 @@ pub fn update_aeo_prompts_partial(req: UpdateAeoPromptsPartialRequest) -> AEOPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAeoPromptsPartial", method: "WebAnalytics/UpdateAeoPromptsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/aeo_prompts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_aeo_prompts_partial_match(f) }, { res, mode => distilled.json_body<AEOPrompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1706,7 @@ pub fn web_analytics_content_autopilot_opportunities_draft(req: WebAnalyticsCont
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsContentAutopilotOpportunitiesDraft", method: "WebAnalytics/WebAnalyticsContentAutopilotOpportunitiesDraft", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_opportunities/draft/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1673,6 +1730,7 @@ pub fn web_analytics_content_autopilot_profiles_discover(req: WebAnalyticsConten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsContentAutopilotProfilesDiscover", method: "WebAnalytics/WebAnalyticsContentAutopilotProfilesDiscover", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_profiles/discover/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotSiteDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1698,6 +1756,7 @@ pub fn web_analytics_recap(req: WebAnalyticsRecapRequest) -> WebAnalyticsRecapRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsRecap", method: "WebAnalytics/WebAnalyticsRecap", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics/recap/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("compare", distilled.told(req.compare)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WebAnalyticsRecapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1724,6 +1783,7 @@ pub fn web_analytics_weekly_digest(req: WebAnalyticsWeeklyDigestRequest) -> Week
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsWeeklyDigest", method: "WebAnalytics/WebAnalyticsWeeklyDigest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics/weekly_digest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("compare", distilled.told(req.compare)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WeeklyDigestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

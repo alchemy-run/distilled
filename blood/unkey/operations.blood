@@ -33,6 +33,7 @@ pub fn analytics_get_gateway_requests(req: AnalyticsGetGatewayRequestsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.AnalyticsGetGatewayRequests", method: "Unkey/AnalyticsGetGatewayRequests", system: "unkey-api", attributes: [("url.template", .Str("/v2/analytics.getGatewayRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => analytics_get_gateway_requests_match(f) }, { res, mode => distilled.json_body<V2AnalyticsGetGatewayRequestsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn analytics_get_ratelimits(req: AnalyticsGetRatelimitsRequest) -> V2Analyti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.AnalyticsGetRatelimits", method: "Unkey/AnalyticsGetRatelimits", system: "unkey-api", attributes: [("url.template", .Str("/v2/analytics.getRatelimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => analytics_get_ratelimits_match(f) }, { res, mode => distilled.json_body<V2AnalyticsGetRatelimitsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn analytics_get_runtime_logs(req: AnalyticsGetRuntimeLogsRequest) -> V2Anal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.AnalyticsGetRuntimeLogs", method: "Unkey/AnalyticsGetRuntimeLogs", system: "unkey-api", attributes: [("url.template", .Str("/v2/analytics.getRuntimeLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => analytics_get_runtime_logs_match(f) }, { res, mode => distilled.json_body<V2AnalyticsGetRuntimeLogsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn analytics_get_verifications(req: AnalyticsGetVerificationsRequest) -> V2A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.AnalyticsGetVerifications", method: "Unkey/AnalyticsGetVerifications", system: "unkey-api", attributes: [("url.template", .Str("/v2/analytics.getVerifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => analytics_get_verifications_match(f) }, { res, mode => distilled.json_body<V2AnalyticsGetVerificationsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn apis_create_api(req: ApisCreateApiRequest) -> V2ApisCreateApiResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ApisCreateApi", method: "Unkey/ApisCreateApi", system: "unkey-api", attributes: [("url.template", .Str("/v2/apis.createApi"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apis_create_api_match(f) }, { res, mode => distilled.json_body<V2ApisCreateApiResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn apis_delete_api(req: ApisDeleteApiRequest) -> V2ApisDeleteApiResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ApisDeleteApi", method: "Unkey/ApisDeleteApi", system: "unkey-api", attributes: [("url.template", .Str("/v2/apis.deleteApi"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apis_delete_api_match(f) }, { res, mode => distilled.json_body<V2ApisDeleteApiResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn apis_get_api(req: ApisGetApiRequest) -> V2ApisGetApiResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ApisGetApi", method: "Unkey/ApisGetApi", system: "unkey-api", attributes: [("url.template", .Str("/v2/apis.getApi"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apis_get_api_match(f) }, { res, mode => distilled.json_body<V2ApisGetApiResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +311,7 @@ pub fn apis_list_keys(req: ApisListKeysRequest) -> V2ApisListKeysResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ApisListKeys", method: "Unkey/ApisListKeys", system: "unkey-api", attributes: [("url.template", .Str("/v2/apis.listKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => apis_list_keys_match(f) }, { res, mode => distilled.json_body<V2ApisListKeysResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +385,7 @@ pub fn authorize_deployment(req: AuthorizeDeploymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.AuthorizeDeployment", method: "Unkey/AuthorizeDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.authorizeDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +424,7 @@ pub fn cancel_deployment(req: CancelDeploymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CancelDeployment", method: "Unkey/CancelDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.cancelDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn cli_exchange_token(req: CliExchangeTokenRequest) -> V2CliExchangeTokenRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CliExchangeToken", method: "Unkey/CliExchangeToken", system: "unkey-api", attributes: [("url.template", .Str("/v2/cli.exchangeToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refreshToken"], ["accessToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => cli_exchange_token_match(f) }, { res, mode => distilled.json_body<V2CliExchangeTokenResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +496,7 @@ pub fn cli_get_device_login(req: CliGetDeviceLoginRequest) -> V2CliGetDeviceLogi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CliGetDeviceLogin", method: "Unkey/CliGetDeviceLogin", system: "unkey-api", attributes: [("url.template", .Str("/v2/cli.getDeviceLogin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cli_get_device_login_match(f) }, { res, mode => distilled.json_body<V2CliGetDeviceLoginResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +521,7 @@ pub fn cli_list_sessions(req: CliListSessionsRequest) -> V2CliListSessionsRespon
     let target: str = "/v2/cli.listSessions"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unkey.CliListSessions", method: "Unkey/CliListSessions", system: "unkey-api", attributes: [("url.template", .Str("/v2/cli.listSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cli_list_sessions_match(f) }, { res, mode => distilled.json_body<V2CliListSessionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +553,7 @@ pub fn cli_revoke_session(req: CliRevokeSessionRequest) -> V2CliRevokeSessionRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CliRevokeSession", method: "Unkey/CliRevokeSession", system: "unkey-api", attributes: [("url.template", .Str("/v2/cli.revokeSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cli_revoke_session_match(f) }, { res, mode => distilled.json_body<V2CliRevokeSessionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +585,7 @@ pub fn cli_start_device_login(req: CliStartDeviceLoginRequest) -> V2CliStartDevi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CliStartDeviceLogin", method: "Unkey/CliStartDeviceLogin", system: "unkey-api", attributes: [("url.template", .Str("/v2/cli.startDeviceLogin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cli_start_device_login_match(f) }, { res, mode => distilled.json_body<V2CliStartDeviceLoginResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +629,7 @@ pub fn connect_database(req: ConnectDatabaseRequest) -> V2DatabasesConnectDataba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ConnectDatabase", method: "Unkey/ConnectDatabase", system: "unkey-api", attributes: [("url.template", .Str("/v2/databases.connectDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_database_match(f) }, { res, mode => distilled.json_body<V2DatabasesConnectDatabaseResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +675,7 @@ pub fn create_app(req: CreateAppRequest) -> V2AppsCreateAppResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateApp", method: "Unkey/CreateApp", system: "unkey-api", attributes: [("url.template", .Str("/v2/apps.createApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<V2AppsCreateAppResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +758,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> V2ConnectionsCreateCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateConnection", method: "Unkey/CreateConnection", system: "unkey-api", attributes: [("url.template", .Str("/v2/connections.createConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<V2ConnectionsCreateConnectionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +815,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> V2DatabasesCreateDatabaseR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateDatabase", method: "Unkey/CreateDatabase", system: "unkey-api", attributes: [("url.template", .Str("/v2/databases.createDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_match(f) }, { res, mode => distilled.json_body<V2DatabasesCreateDatabaseResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +865,7 @@ pub fn create_deployment_v3(req: CreateDeploymentV3Request) -> V3DeploymentsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateDeploymentV3", method: "Unkey/CreateDeploymentV3", system: "unkey-api", attributes: [("url.template", .Str("/v3/deployments.createDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_v3_match(f) }, { res, mode => distilled.json_body<V3DeploymentsCreateDeploymentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +919,7 @@ pub fn create_domain(req: CreateDomainRequest) -> V2DomainsCreateDomainResponseB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateDomain", method: "Unkey/CreateDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/domains.createDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<V2DomainsCreateDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +960,7 @@ pub fn create_identity(req: CreateIdentityRequest) -> V2IdentitiesCreateIdentity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateIdentity", method: "Unkey/CreateIdentity", system: "unkey-api", attributes: [("url.template", .Str("/v2/identities.createIdentity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_identity_match(f) }, { res, mode => distilled.json_body<V2IdentitiesCreateIdentityResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1019,7 @@ pub fn create_key(req: CreateKeyRequest) -> V2KeysCreateKeyResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateKey", method: "Unkey/CreateKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.createKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<V2KeysCreateKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1071,7 @@ pub fn create_portal(req: CreatePortalRequest) -> V2PortalCreatePortalResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreatePortal", method: "Unkey/CreatePortal", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.createPortal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_match(f) }, { res, mode => distilled.json_body<V2PortalCreatePortalResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1111,7 @@ pub fn create_project(req: CreateProjectRequest) -> V2ProjectsCreateProjectRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.CreateProject", method: "Unkey/CreateProject", system: "unkey-api", attributes: [("url.template", .Str("/v2/projects.createProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<V2ProjectsCreateProjectResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1163,7 @@ pub fn databases_create_branch(req: DatabasesCreateBranchRequest) -> V2Databases
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DatabasesCreateBranch", method: "Unkey/DatabasesCreateBranch", system: "unkey-api", attributes: [("url.template", .Str("/v2/databases.createBranch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => databases_create_branch_match(f) }, { res, mode => distilled.json_body<V2DatabasesCreateBranchResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1188,6 +1214,7 @@ pub fn databases_list_branches(req: DatabasesListBranchesRequest) -> V2Databases
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DatabasesListBranches", method: "Unkey/DatabasesListBranches", system: "unkey-api", attributes: [("url.template", .Str("/v2/databases.listBranches"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => databases_list_branches_match(f) }, { res, mode => distilled.json_body<V2DatabasesListBranchesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1261,6 +1288,7 @@ pub fn delete_app(req: DeleteAppRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeleteApp", method: "Unkey/DeleteApp", system: "unkey-api", attributes: [("url.template", .Str("/v2/apps.deleteApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1336,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> V2ConnectionsDeleteCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeleteConnection", method: "Unkey/DeleteConnection", system: "unkey-api", attributes: [("url.template", .Str("/v2/connections.deleteConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<V2ConnectionsDeleteConnectionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1374,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> V2DomainsDeleteDomainResponseB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeleteDomain", method: "Unkey/DeleteDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/domains.deleteDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<V2DomainsDeleteDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1410,7 @@ pub fn delete_identity(req: DeleteIdentityRequest) -> V2IdentitiesDeleteIdentity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeleteIdentity", method: "Unkey/DeleteIdentity", system: "unkey-api", attributes: [("url.template", .Str("/v2/identities.deleteIdentity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_match(f) }, { res, mode => distilled.json_body<V2IdentitiesDeleteIdentityResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1455,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> V2KeysDeleteKeyResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeleteKey", method: "Unkey/DeleteKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.deleteKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => distilled.json_body<V2KeysDeleteKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1497,7 @@ pub fn delete_portal(req: DeletePortalRequest) -> V2PortalDeletePortalResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeletePortal", method: "Unkey/DeletePortal", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.deletePortal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portal_match(f) }, { res, mode => distilled.json_body<V2PortalDeletePortalResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1504,6 +1537,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeleteProject", method: "Unkey/DeleteProject", system: "unkey-api", attributes: [("url.template", .Str("/v2/projects.deleteProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1588,7 @@ pub fn deployments_list_build_logs(req: DeploymentsListBuildLogsRequest) -> V2De
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeploymentsListBuildLogs", method: "Unkey/DeploymentsListBuildLogs", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.listBuildLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deployments_list_build_logs_match(f) }, { res, mode => distilled.json_body<V2DeploymentsListBuildLogsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1629,6 +1664,7 @@ pub fn deployments_promote_deployment(req: DeploymentsPromoteDeploymentRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeploymentsPromoteDeployment", method: "Unkey/DeploymentsPromoteDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.promoteDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deployments_promote_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1706,7 @@ pub fn deployments_rollback_deployment(req: DeploymentsRollbackDeploymentRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DeploymentsRollbackDeployment", method: "Unkey/DeploymentsRollbackDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.rollbackDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deployments_rollback_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1755,7 @@ pub fn disconnect_database(req: DisconnectDatabaseRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.DisconnectDatabase", method: "Unkey/DisconnectDatabase", system: "unkey-api", attributes: [("url.template", .Str("/v2/databases.disconnectDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1768,6 +1806,7 @@ pub fn environments_set_environment_variables(req: EnvironmentsSetEnvironmentVar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.EnvironmentsSetEnvironmentVariables", method: "Unkey/EnvironmentsSetEnvironmentVariables", system: "unkey-api", attributes: [("url.template", .Str("/v2/environments.setEnvironmentVariables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => environments_set_environment_variables_match(f) }, { res, mode => distilled.json_body<V2EnvironmentsSetEnvironmentVariablesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1826,6 +1865,7 @@ pub fn environments_update_settings(req: EnvironmentsUpdateSettingsRequest) -> V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.EnvironmentsUpdateSettings", method: "Unkey/EnvironmentsUpdateSettings", system: "unkey-api", attributes: [("url.template", .Str("/v2/environments.updateSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => environments_update_settings_match(f) }, { res, mode => distilled.json_body<V2EnvironmentsUpdateSettingsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1864,6 +1904,7 @@ pub fn gateway_list_policies(req: GatewayListPoliciesRequest) -> V2GatewayListPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GatewayListPolicies", method: "Unkey/GatewayListPolicies", system: "unkey-api", attributes: [("url.template", .Str("/v2/gateway.listPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gateway_list_policies_match(f) }, { res, mode => distilled.json_body<V2GatewayListPoliciesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1913,6 +1954,7 @@ pub fn gateway_set_policies(req: GatewaySetPoliciesRequest) -> V2GatewaySetPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GatewaySetPolicies", method: "Unkey/GatewaySetPolicies", system: "unkey-api", attributes: [("url.template", .Str("/v2/gateway.setPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gateway_set_policies_match(f) }, { res, mode => distilled.json_body<V2GatewaySetPoliciesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1966,6 +2008,7 @@ pub fn gateway_update_policy(req: GatewayUpdatePolicyRequest) -> V2GatewayUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GatewayUpdatePolicy", method: "Unkey/GatewayUpdatePolicy", system: "unkey-api", attributes: [("url.template", .Str("/v2/gateway.updatePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gateway_update_policy_match(f) }, { res, mode => distilled.json_body<V2GatewayUpdatePolicyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2002,6 +2045,7 @@ pub fn get_app(req: GetAppRequest) -> V2AppsGetAppResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetApp", method: "Unkey/GetApp", system: "unkey-api", attributes: [("url.template", .Str("/v2/apps.getApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<V2AppsGetAppResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2081,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> V2DeploymentsGetDeploymentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetDeployment", method: "Unkey/GetDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.getDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<V2DeploymentsGetDeploymentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2127,7 @@ pub fn get_domain(req: GetDomainRequest) -> V2DomainsGetDomainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetDomain", method: "Unkey/GetDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/domains.getDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<V2DomainsGetDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2120,6 +2166,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> V2EnvironmentsGetEnvironme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetEnvironment", method: "Unkey/GetEnvironment", system: "unkey-api", attributes: [("url.template", .Str("/v2/environments.getEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<V2EnvironmentsGetEnvironmentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2201,7 @@ pub fn get_identity(req: GetIdentityRequest) -> V2IdentitiesGetIdentityResponseB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetIdentity", method: "Unkey/GetIdentity", system: "unkey-api", attributes: [("url.template", .Str("/v2/identities.getIdentity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_match(f) }, { res, mode => distilled.json_body<V2IdentitiesGetIdentityResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2248,7 @@ pub fn get_key(req: GetKeyRequest) -> V2KeysGetKeyResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetKey", method: "Unkey/GetKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.getKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<V2KeysGetKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2237,6 +2286,7 @@ pub fn get_portal(req: GetPortalRequest) -> V2PortalGetPortalResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetPortal", method: "Unkey/GetPortal", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.getPortal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portal_match(f) }, { res, mode => distilled.json_body<V2PortalGetPortalResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2272,6 +2322,7 @@ pub fn get_project(req: GetProjectRequest) -> V2ProjectsGetProjectResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.GetProject", method: "Unkey/GetProject", system: "unkey-api", attributes: [("url.template", .Str("/v2/projects.getProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<V2ProjectsGetProjectResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2304,6 +2355,7 @@ pub fn github_install_app(req: GithubInstallAppRequest) -> V2GithubInstallAppRes
     let target: str = "/v2/github.installApp"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unkey.GithubInstallApp", method: "Unkey/GithubInstallApp", system: "unkey-api", attributes: [("url.template", .Str("/v2/github.installApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github_install_app_match(f) }, { res, mode => distilled.json_body<V2GithubInstallAppResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2337,6 +2389,7 @@ pub fn integrations_planetscale_connect_account(req: IntegrationsPlanetscaleConn
     let target: str = "/v2/integrations/planetscale.connectAccount"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unkey.IntegrationsPlanetscaleConnectAccount", method: "Unkey/IntegrationsPlanetscaleConnectAccount", system: "unkey-api", attributes: [("url.template", .Str("/v2/integrations/planetscale.connectAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_planetscale_connect_account_match(f) }, { res, mode => distilled.json_body<V2IntegrationsPlanetscaleConnectAccountResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2377,6 +2430,7 @@ pub fn integrations_planetscale_disconnect_account(req: IntegrationsPlanetscaleD
     let target: str = "/v2/integrations/planetscale.disconnectAccount"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unkey.IntegrationsPlanetscaleDisconnectAccount", method: "Unkey/IntegrationsPlanetscaleDisconnectAccount", system: "unkey-api", attributes: [("url.template", .Str("/v2/integrations/planetscale.disconnectAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_planetscale_disconnect_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2419,6 +2473,7 @@ pub fn integrations_planetscale_list_cluster_sizes(req: IntegrationsPlanetscaleL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.IntegrationsPlanetscaleListClusterSizes", method: "Unkey/IntegrationsPlanetscaleListClusterSizes", system: "unkey-api", attributes: [("url.template", .Str("/v2/integrations/planetscale.listClusterSizes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_planetscale_list_cluster_sizes_match(f) }, { res, mode => distilled.json_body<V2IntegrationsPlanetscaleListClusterSizesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2466,6 +2521,7 @@ pub fn integrations_planetscale_list_organization_databases(req: IntegrationsPla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.IntegrationsPlanetscaleListOrganizationDatabases", method: "Unkey/IntegrationsPlanetscaleListOrganizationDatabases", system: "unkey-api", attributes: [("url.template", .Str("/v2/integrations/planetscale.listOrganizationDatabases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_planetscale_list_organization_databases_match(f) }, { res, mode => distilled.json_body<V2IntegrationsPlanetscaleListOrganizationDatabasesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2548,6 +2604,7 @@ pub fn integrations_planetscale_list_organizations(req: IntegrationsPlanetscaleL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.IntegrationsPlanetscaleListOrganizations", method: "Unkey/IntegrationsPlanetscaleListOrganizations", system: "unkey-api", attributes: [("url.template", .Str("/v2/integrations/planetscale.listOrganizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_planetscale_list_organizations_match(f) }, { res, mode => distilled.json_body<V2IntegrationsPlanetscaleListOrganizationsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2618,6 +2675,7 @@ pub fn integrations_planetscale_list_regions(req: IntegrationsPlanetscaleListReg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.IntegrationsPlanetscaleListRegions", method: "Unkey/IntegrationsPlanetscaleListRegions", system: "unkey-api", attributes: [("url.template", .Str("/v2/integrations/planetscale.listRegions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => integrations_planetscale_list_regions_match(f) }, { res, mode => distilled.json_body<V2IntegrationsPlanetscaleListRegionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2660,6 +2718,7 @@ pub fn keys_add_permissions(req: KeysAddPermissionsRequest) -> V2KeysAddPermissi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysAddPermissions", method: "Unkey/KeysAddPermissions", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.addPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_add_permissions_match(f) }, { res, mode => distilled.json_body<V2KeysAddPermissionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2759,7 @@ pub fn keys_add_roles(req: KeysAddRolesRequest) -> V2KeysAddRolesResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysAddRoles", method: "Unkey/KeysAddRoles", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.addRoles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_add_roles_match(f) }, { res, mode => distilled.json_body<V2KeysAddRolesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2741,6 +2801,7 @@ pub fn keys_remove_permissions(req: KeysRemovePermissionsRequest) -> V2KeysRemov
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysRemovePermissions", method: "Unkey/KeysRemovePermissions", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.removePermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_remove_permissions_match(f) }, { res, mode => distilled.json_body<V2KeysRemovePermissionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2781,6 +2842,7 @@ pub fn keys_remove_roles(req: KeysRemoveRolesRequest) -> V2KeysRemoveRolesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysRemoveRoles", method: "Unkey/KeysRemoveRoles", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.removeRoles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_remove_roles_match(f) }, { res, mode => distilled.json_body<V2KeysRemoveRolesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2823,6 +2885,7 @@ pub fn keys_reroll_key(req: KeysRerollKeyRequest) -> V3KeysRerollKeyResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysRerollKey", method: "Unkey/KeysRerollKey", system: "unkey-api", attributes: [("url.template", .Str("/v3/keys.rerollKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_reroll_key_match(f) }, { res, mode => distilled.json_body<V3KeysRerollKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2866,6 +2929,7 @@ pub fn keys_set_permissions(req: KeysSetPermissionsRequest) -> V2KeysSetPermissi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysSetPermissions", method: "Unkey/KeysSetPermissions", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.setPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_set_permissions_match(f) }, { res, mode => distilled.json_body<V2KeysSetPermissionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2907,6 +2971,7 @@ pub fn keys_set_roles(req: KeysSetRolesRequest) -> V2KeysSetRolesResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysSetRoles", method: "Unkey/KeysSetRoles", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.setRoles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_set_roles_match(f) }, { res, mode => distilled.json_body<V2KeysSetRolesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2953,6 +3018,7 @@ pub fn keys_update_credits(req: KeysUpdateCreditsRequest) -> V2KeysUpdateCredits
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysUpdateCredits", method: "Unkey/KeysUpdateCredits", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.updateCredits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => keys_update_credits_match(f) }, { res, mode => distilled.json_body<V2KeysUpdateCreditsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3060,7 @@ pub fn keys_whoami(req: KeysWhoamiRequest) -> V2KeysWhoamiResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.KeysWhoami", method: "Unkey/KeysWhoami", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.whoami"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => keys_whoami_match(f) }, { res, mode => distilled.json_body<V2KeysWhoamiResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3032,6 +3099,7 @@ pub fn list_apps(req: ListAppsRequest) -> V2AppsListAppsResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListApps", method: "Unkey/ListApps", system: "unkey-api", attributes: [("url.template", .Str("/v2/apps.listApps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<V2AppsListAppsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3126,6 +3194,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> V2ConnectionsListConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListConnections", method: "Unkey/ListConnections", system: "unkey-api", attributes: [("url.template", .Str("/v2/connections.listConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connections_match(f) }, { res, mode => distilled.json_body<V2ConnectionsListConnectionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3208,6 +3277,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> V2DatabasesListDatabasesResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListDatabases", method: "Unkey/ListDatabases", system: "unkey-api", attributes: [("url.template", .Str("/v2/databases.listDatabases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_match(f) }, { res, mode => distilled.json_body<V2DatabasesListDatabasesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3361,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> V2DeploymentsListDeploym
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListDeployments", method: "Unkey/ListDeployments", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.listDeployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<V2DeploymentsListDeploymentsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3374,6 +3445,7 @@ pub fn list_domains(req: ListDomainsRequest) -> V2DomainsListDomainsResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListDomains", method: "Unkey/ListDomains", system: "unkey-api", attributes: [("url.template", .Str("/v2/domains.listDomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<V2DomainsListDomainsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3445,6 +3517,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> V2EnvironmentsListEnvi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListEnvironments", method: "Unkey/ListEnvironments", system: "unkey-api", attributes: [("url.template", .Str("/v2/environments.listEnvironments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<V2EnvironmentsListEnvironmentsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3488,6 +3561,7 @@ pub fn list_environment_variables(req: ListEnvironmentVariablesRequest) -> V2Env
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListEnvironmentVariables", method: "Unkey/ListEnvironmentVariables", system: "unkey-api", attributes: [("url.template", .Str("/v2/environments.listEnvironmentVariables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_variables_match(f) }, { res, mode => distilled.json_body<V2EnvironmentsListEnvironmentVariablesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3557,6 +3631,7 @@ pub fn list_identities(req: ListIdentitiesRequest) -> V2IdentitiesListIdentities
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListIdentities", method: "Unkey/ListIdentities", system: "unkey-api", attributes: [("url.template", .Str("/v2/identities.listIdentities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identities_match(f) }, { res, mode => distilled.json_body<V2IdentitiesListIdentitiesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3625,6 +3700,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> V2PermissionsListPermiss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListPermissions", method: "Unkey/ListPermissions", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.listPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<V2PermissionsListPermissionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3695,6 +3771,7 @@ pub fn list_projects(req: ListProjectsRequest) -> V2ProjectsListProjectsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.ListProjects", method: "Unkey/ListProjects", system: "unkey-api", attributes: [("url.template", .Str("/v2/projects.listProjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<V2ProjectsListProjectsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3751,6 +3828,7 @@ pub fn liveness(req: LivenessRequest) -> V2LivenessResponseBody
     let target: str = "/v2/liveness"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unkey.Liveness", method: "Unkey/Liveness", system: "unkey-api", attributes: [("url.template", .Str("/v2/liveness"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unkey.api_match(f) }, { res, mode => distilled.json_body<V2LivenessResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail unkey.api_error(found.id, failure)
@@ -3784,6 +3862,7 @@ pub fn login_cli_decide_device(req: LoginCliDecideDeviceRequest) -> V2CliDecideD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.LoginCliDecideDevice", method: "Unkey/LoginCliDecideDevice", system: "unkey-api", attributes: [("url.template", .Str("/v2/cli.decideDeviceLogin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => login_cli_decide_device_match(f) }, { res, mode => distilled.json_body<V2CliDecideDeviceLoginResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3826,6 +3905,7 @@ pub fn logs_get_api_request_metrics(req: LogsGetApiRequestMetricsRequest) -> V2L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.LogsGetApiRequestMetrics", method: "Unkey/LogsGetApiRequestMetrics", system: "unkey-api", attributes: [("url.template", .Str("/v2/logs.getApiRequestMetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => logs_get_api_request_metrics_match(f) }, { res, mode => distilled.json_body<V2LogsGetApiRequestMetricsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3869,6 +3949,7 @@ pub fn logs_list_api_requests(req: LogsListApiRequestsRequest) -> V2LogsListApiR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.LogsListApiRequests", method: "Unkey/LogsListApiRequests", system: "unkey-api", attributes: [("url.template", .Str("/v2/logs.listApiRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => logs_list_api_requests_match(f) }, { res, mode => distilled.json_body<V2LogsListApiRequestsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3940,6 +4021,7 @@ pub fn migrate_keys(req: MigrateKeysRequest) -> V2KeysMigrateKeysResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.MigrateKeys", method: "Unkey/MigrateKeys", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.migrateKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => migrate_keys_match(f) }, { res, mode => distilled.json_body<V2KeysMigrateKeysResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3982,6 +4064,7 @@ pub fn permissions_create_permission(req: PermissionsCreatePermissionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsCreatePermission", method: "Unkey/PermissionsCreatePermission", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.createPermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_create_permission_match(f) }, { res, mode => distilled.json_body<V2PermissionsCreatePermissionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4025,6 +4108,7 @@ pub fn permissions_create_role(req: PermissionsCreateRoleRequest) -> V2Permissio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsCreateRole", method: "Unkey/PermissionsCreateRole", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.createRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_create_role_match(f) }, { res, mode => distilled.json_body<V2PermissionsCreateRoleResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4061,6 +4145,7 @@ pub fn permissions_delete_permission(req: PermissionsDeletePermissionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsDeletePermission", method: "Unkey/PermissionsDeletePermission", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.deletePermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_delete_permission_match(f) }, { res, mode => distilled.json_body<V2PermissionsDeletePermissionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4097,6 +4182,7 @@ pub fn permissions_delete_role(req: PermissionsDeleteRoleRequest) -> V2Permissio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsDeleteRole", method: "Unkey/PermissionsDeleteRole", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.deleteRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_delete_role_match(f) }, { res, mode => distilled.json_body<V2PermissionsDeleteRoleResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4131,6 +4217,7 @@ pub fn permissions_get_permission(req: PermissionsGetPermissionRequest) -> V2Per
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsGetPermission", method: "Unkey/PermissionsGetPermission", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.getPermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_get_permission_match(f) }, { res, mode => distilled.json_body<V2PermissionsGetPermissionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4164,6 +4251,7 @@ pub fn permissions_get_role(req: PermissionsGetRoleRequest) -> V2PermissionsGetR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsGetRole", method: "Unkey/PermissionsGetRole", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.getRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_get_role_match(f) }, { res, mode => distilled.json_body<V2PermissionsGetRoleResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4200,6 +4288,7 @@ pub fn permissions_list_roles(req: PermissionsListRolesRequest) -> V2Permissions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsListRoles", method: "Unkey/PermissionsListRoles", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.listRoles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_list_roles_match(f) }, { res, mode => distilled.json_body<V2PermissionsListRolesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4274,6 +4363,7 @@ pub fn permissions_set_role_permissions(req: PermissionsSetRolePermissionsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsSetRolePermissions", method: "Unkey/PermissionsSetRolePermissions", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.setRolePermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_set_role_permissions_match(f) }, { res, mode => distilled.json_body<V2PermissionsSetRolePermissionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4316,6 +4406,7 @@ pub fn permissions_update_permission(req: PermissionsUpdatePermissionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsUpdatePermission", method: "Unkey/PermissionsUpdatePermission", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.updatePermission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_update_permission_match(f) }, { res, mode => distilled.json_body<V2PermissionsUpdatePermissionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4360,6 +4451,7 @@ pub fn permissions_update_role(req: PermissionsUpdateRoleRequest) -> V2Permissio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PermissionsUpdateRole", method: "Unkey/PermissionsUpdateRole", system: "unkey-api", attributes: [("url.template", .Str("/v2/permissions.updateRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => permissions_update_role_match(f) }, { res, mode => distilled.json_body<V2PermissionsUpdateRoleResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4402,6 +4494,7 @@ pub fn portal_create_domain(req: PortalCreateDomainRequest) -> V2PortalCreateDom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalCreateDomain", method: "Unkey/PortalCreateDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.createDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_create_domain_match(f) }, { res, mode => distilled.json_body<V2PortalCreateDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4442,6 +4535,7 @@ pub fn portal_create_key(req: PortalCreateKeyRequest) -> V2KeysCreateKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalCreateKey", method: "Unkey/PortalCreateKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.createKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_create_key_match(f) }, { res, mode => distilled.json_body<V2KeysCreateKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4503,6 +4597,7 @@ pub fn portal_create_session(req: PortalCreateSessionRequest) -> V2PortalCreateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalCreateSession", method: "Unkey/PortalCreateSession", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.createSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_create_session_match(f) }, { res, mode => distilled.json_body<V2PortalCreateSessionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4541,6 +4636,7 @@ pub fn portal_delete_domain(req: PortalDeleteDomainRequest) -> V2PortalDeleteDom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalDeleteDomain", method: "Unkey/PortalDeleteDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.deleteDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_delete_domain_match(f) }, { res, mode => distilled.json_body<V2PortalDeleteDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4576,6 +4672,7 @@ pub fn portal_delete_key(req: PortalDeleteKeyRequest) -> V2KeysDeleteKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalDeleteKey", method: "Unkey/PortalDeleteKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.deleteKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_delete_key_match(f) }, { res, mode => distilled.json_body<V2KeysDeleteKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4611,6 +4708,7 @@ pub fn portal_exchange_code(req: PortalExchangeCodeRequest) -> V2PortalExchangeC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalExchangeCode", method: "Unkey/PortalExchangeCode", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.exchangeCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => portal_exchange_code_match(f) }, { res, mode => distilled.json_body<V2PortalExchangeCodeResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4646,6 +4744,7 @@ pub fn portal_get_domain(req: PortalGetDomainRequest) -> V2PortalGetDomainRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalGetDomain", method: "Unkey/PortalGetDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.getDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_get_domain_match(f) }, { res, mode => distilled.json_body<V2PortalGetDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4688,6 +4787,7 @@ pub fn portal_get_verifications(req: PortalGetVerificationsRequest) -> V2PortalG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalGetVerifications", method: "Unkey/PortalGetVerifications", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.getVerifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_get_verifications_match(f) }, { res, mode => distilled.json_body<V2PortalGetVerificationsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4724,6 +4824,7 @@ pub fn portal_list_domains(req: PortalListDomainsRequest) -> V2PortalListDomains
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalListDomains", method: "Unkey/PortalListDomains", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.listDomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_list_domains_match(f) }, { res, mode => distilled.json_body<V2PortalListDomainsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4762,6 +4863,7 @@ pub fn portal_list_keys(req: PortalListKeysRequest) -> V2PortalListKeysResponseB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalListKeys", method: "Unkey/PortalListKeys", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.listKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => portal_list_keys_match(f) }, { res, mode => distilled.json_body<V2PortalListKeysResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4837,6 +4939,7 @@ pub fn portal_list_sessions(req: PortalListSessionsRequest) -> V2PortalListSessi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalListSessions", method: "Unkey/PortalListSessions", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.listSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_list_sessions_match(f) }, { res, mode => distilled.json_body<V2PortalListSessionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4906,6 +5009,7 @@ pub fn portal_reroll_key(req: PortalRerollKeyRequest) -> V2KeysRerollKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalRerollKey", method: "Unkey/PortalRerollKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.rerollKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_reroll_key_match(f) }, { res, mode => distilled.json_body<V2KeysRerollKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4949,6 +5053,7 @@ pub fn portal_revoke_session(req: PortalRevokeSessionRequest) -> V2PortalRevokeS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalRevokeSession", method: "Unkey/PortalRevokeSession", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.revokeSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_revoke_session_match(f) }, { res, mode => distilled.json_body<V2PortalRevokeSessionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4988,6 +5093,7 @@ pub fn portal_verify_domain(req: PortalVerifyDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.PortalVerifyDomain", method: "Unkey/PortalVerifyDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.verifyDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => portal_verify_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5026,6 +5132,7 @@ pub fn ratelimit_create_namespace(req: RatelimitCreateNamespaceRequest) -> V2Rat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitCreateNamespace", method: "Unkey/RatelimitCreateNamespace", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.createNamespace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_create_namespace_match(f) }, { res, mode => distilled.json_body<V2RatelimitCreateNamespaceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5065,6 +5172,7 @@ pub fn ratelimit_delete_namespace(req: RatelimitDeleteNamespaceRequest) -> V2Rat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitDeleteNamespace", method: "Unkey/RatelimitDeleteNamespace", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.deleteNamespace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_delete_namespace_match(f) }, { res, mode => distilled.json_body<V2RatelimitDeleteNamespaceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5106,6 +5214,7 @@ pub fn ratelimit_delete_override(req: RatelimitDeleteOverrideRequest) -> V2Ratel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitDeleteOverride", method: "Unkey/RatelimitDeleteOverride", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.deleteOverride"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_delete_override_match(f) }, { res, mode => distilled.json_body<V2RatelimitDeleteOverrideResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5143,6 +5252,7 @@ pub fn ratelimit_get_override(req: RatelimitGetOverrideRequest) -> V2RatelimitGe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitGetOverride", method: "Unkey/RatelimitGetOverride", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.getOverride"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_get_override_match(f) }, { res, mode => distilled.json_body<V2RatelimitGetOverrideResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5193,6 +5303,7 @@ pub fn ratelimit_limit(req: RatelimitLimitRequest) -> V3RatelimitLimitResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitLimit", method: "Unkey/RatelimitLimit", system: "unkey-api", attributes: [("url.template", .Str("/v3/ratelimit.limit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_limit_match(f) }, { res, mode => distilled.json_body<V3RatelimitLimitResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5233,6 +5344,7 @@ pub fn ratelimit_list_namespaces(req: RatelimitListNamespacesRequest) -> V2Ratel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitListNamespaces", method: "Unkey/RatelimitListNamespaces", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.listNamespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_list_namespaces_match(f) }, { res, mode => distilled.json_body<V2RatelimitListNamespacesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5303,6 +5415,7 @@ pub fn ratelimit_list_overrides(req: RatelimitListOverridesRequest) -> V2Ratelim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitListOverrides", method: "Unkey/RatelimitListOverrides", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.listOverrides"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_list_overrides_match(f) }, { res, mode => distilled.json_body<V2RatelimitListOverridesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5379,6 +5492,7 @@ pub fn ratelimit_multi_limit(req: RatelimitMultiLimitRequest) -> V3RatelimitMult
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitMultiLimit", method: "Unkey/RatelimitMultiLimit", system: "unkey-api", attributes: [("url.template", .Str("/v3/ratelimit.multiLimit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_multi_limit_match(f) }, { res, mode => distilled.json_body<V3RatelimitMultiLimitResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5420,6 +5534,7 @@ pub fn ratelimit_set_override(req: RatelimitSetOverrideRequest) -> V2RatelimitSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitSetOverride", method: "Unkey/RatelimitSetOverride", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.setOverride"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_set_override_match(f) }, { res, mode => distilled.json_body<V2RatelimitSetOverrideResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5463,6 +5578,7 @@ pub fn ratelimit_update_namespace(req: RatelimitUpdateNamespaceRequest) -> V2Rat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RatelimitUpdateNamespace", method: "Unkey/RatelimitUpdateNamespace", system: "unkey-api", attributes: [("url.template", .Str("/v2/ratelimit.updateNamespace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ratelimit_update_namespace_match(f) }, { res, mode => distilled.json_body<V2RatelimitUpdateNamespaceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5508,6 +5624,7 @@ pub fn remove_environment_variables(req: RemoveEnvironmentVariablesRequest) -> V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RemoveEnvironmentVariables", method: "Unkey/RemoveEnvironmentVariables", system: "unkey-api", attributes: [("url.template", .Str("/v2/environments.removeEnvironmentVariables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_environment_variables_match(f) }, { res, mode => distilled.json_body<V2EnvironmentsRemoveEnvironmentVariablesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5544,6 +5661,7 @@ pub fn root_keys_create_key(req: RootKeysCreateKeyRequest) -> V2RootKeysCreateKe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RootKeysCreateKey", method: "Unkey/RootKeysCreateKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/rootKeys.createKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => root_keys_create_key_match(f) }, { res, mode => distilled.json_body<V2RootKeysCreateKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5578,6 +5696,7 @@ pub fn root_keys_delete_key(req: RootKeysDeleteKeyRequest) -> V2RootKeysDeleteKe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RootKeysDeleteKey", method: "Unkey/RootKeysDeleteKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/rootKeys.deleteKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => root_keys_delete_key_match(f) }, { res, mode => distilled.json_body<V2RootKeysDeleteKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5614,6 +5733,7 @@ pub fn root_keys_list_keys(req: RootKeysListKeysRequest) -> V2RootKeysListKeysRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RootKeysListKeys", method: "Unkey/RootKeysListKeys", system: "unkey-api", attributes: [("url.template", .Str("/v2/rootKeys.listKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => root_keys_list_keys_match(f) }, { res, mode => distilled.json_body<V2RootKeysListKeysResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5685,6 +5805,7 @@ pub fn root_keys_reroll_key(req: RootKeysRerollKeyRequest) -> V2RootKeysRerollKe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RootKeysRerollKey", method: "Unkey/RootKeysRerollKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/rootKeys.rerollKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => root_keys_reroll_key_match(f) }, { res, mode => distilled.json_body<V2RootKeysRerollKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5727,6 +5848,7 @@ pub fn root_keys_update_key(req: RootKeysUpdateKeyRequest) -> V2RootKeysUpdateKe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.RootKeysUpdateKey", method: "Unkey/RootKeysUpdateKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/rootKeys.updateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => root_keys_update_key_match(f) }, { res, mode => distilled.json_body<V2RootKeysUpdateKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5766,6 +5888,7 @@ pub fn start_deployment(req: StartDeploymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.StartDeployment", method: "Unkey/StartDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.startDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5806,6 +5929,7 @@ pub fn stop_deployment(req: StopDeploymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.StopDeployment", method: "Unkey/StopDeployment", system: "unkey-api", attributes: [("url.template", .Str("/v2/deployments.stopDeployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5853,6 +5977,7 @@ pub fn update_app(req: UpdateAppRequest) -> V2AppsUpdateAppResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.UpdateApp", method: "Unkey/UpdateApp", system: "unkey-api", attributes: [("url.template", .Str("/v2/apps.updateApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<V2AppsUpdateAppResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5928,6 +6053,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> V2ConnectionsUpdateCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.UpdateConnection", method: "Unkey/UpdateConnection", system: "unkey-api", attributes: [("url.template", .Str("/v2/connections.updateConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connection_match(f) }, { res, mode => distilled.json_body<V2ConnectionsUpdateConnectionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5966,6 +6092,7 @@ pub fn update_identity(req: UpdateIdentityRequest) -> V2IdentitiesUpdateIdentity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.UpdateIdentity", method: "Unkey/UpdateIdentity", system: "unkey-api", attributes: [("url.template", .Str("/v2/identities.updateIdentity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_identity_match(f) }, { res, mode => distilled.json_body<V2IdentitiesUpdateIdentityResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6018,6 +6145,7 @@ pub fn update_key(req: UpdateKeyRequest) -> V2KeysUpdateKeyResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.UpdateKey", method: "Unkey/UpdateKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.updateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_key_match(f) }, { res, mode => distilled.json_body<V2KeysUpdateKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6070,6 +6198,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> V2PortalUpdatePortalResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.UpdatePortal", method: "Unkey/UpdatePortal", system: "unkey-api", attributes: [("url.template", .Str("/v2/portal.updatePortal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_portal_match(f) }, { res, mode => distilled.json_body<V2PortalUpdatePortalResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6112,6 +6241,7 @@ pub fn update_project(req: UpdateProjectRequest) -> V2ProjectsUpdateProjectRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.UpdateProject", method: "Unkey/UpdateProject", system: "unkey-api", attributes: [("url.template", .Str("/v2/projects.updateProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<V2ProjectsUpdateProjectResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6154,6 +6284,7 @@ pub fn verify_domain(req: VerifyDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.VerifyDomain", method: "Unkey/VerifyDomain", system: "unkey-api", attributes: [("url.template", .Str("/v2/domains.verifyDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6207,6 +6338,7 @@ pub fn verify_key(req: VerifyKeyRequest) -> V2KeysVerifyKeyResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.VerifyKey", method: "Unkey/VerifyKey", system: "unkey-api", attributes: [("url.template", .Str("/v2/keys.verifyKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_key_match(f) }, { res, mode => distilled.json_body<V2KeysVerifyKeyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6236,6 +6368,7 @@ pub fn workspace_get_flags(req: WorkspaceGetFlagsRequest) -> V2WorkspaceGetFlags
     let target: str = "/v2/workspace.getFlags"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unkey.WorkspaceGetFlags", method: "Unkey/WorkspaceGetFlags", system: "unkey-api", attributes: [("url.template", .Str("/v2/workspace.getFlags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => workspace_get_flags_match(f) }, { res, mode => distilled.json_body<V2WorkspaceGetFlagsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6267,6 +6400,7 @@ pub fn workspace_get_limits(req: WorkspaceGetLimitsRequest) -> V2WorkspaceGetLim
     let target: str = "/v2/workspace.getLimits"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unkey.WorkspaceGetLimits", method: "Unkey/WorkspaceGetLimits", system: "unkey-api", attributes: [("url.template", .Str("/v2/workspace.getLimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => workspace_get_limits_match(f) }, { res, mode => distilled.json_body<V2WorkspaceGetLimitsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6303,6 +6437,7 @@ pub fn workspace_get_usage(req: WorkspaceGetUsageRequest) -> V2WorkspaceGetUsage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.WorkspaceGetUsage", method: "Unkey/WorkspaceGetUsage", system: "unkey-api", attributes: [("url.template", .Str("/v2/workspace.getUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => workspace_get_usage_match(f) }, { res, mode => distilled.json_body<V2WorkspaceGetUsageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6337,6 +6472,7 @@ pub fn workspace_update_flag(req: WorkspaceUpdateFlagRequest) -> V2WorkspaceUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unkey.WorkspaceUpdateFlag", method: "Unkey/WorkspaceUpdateFlag", system: "unkey-api", attributes: [("url.template", .Str("/v2/workspace.updateFlag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => workspace_update_flag_match(f) }, { res, mode => distilled.json_body<V2WorkspaceUpdateFlagResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn app_service_certificate_orders_create_or_update(req: AppServiceCertificat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.AppServiceCertificateOrdersCreateOrUpdate", method: "Certificateregistration/AppServiceCertificateOrdersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], ["domainVerificationToken"], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => app_service_certificate_orders_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +78,7 @@ pub fn app_service_certificate_orders_create_or_update_certificate(req: AppServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.AppServiceCertificateOrdersCreateOrUpdateCertificate", method: "Certificateregistration/AppServiceCertificateOrdersCreateOrUpdateCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => app_service_certificate_orders_create_or_update_certificate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +107,7 @@ pub fn app_service_certificate_orders_reissue(req: AppServiceCertificateOrdersRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.AppServiceCertificateOrdersReissue", method: "Certificateregistration/AppServiceCertificateOrdersReissue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/reissue")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn delete_app_service_certificate_order(req: DeleteAppServiceCertificateOrde
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Certificateregistration.DeleteAppServiceCertificateOrder", method: "Certificateregistration/DeleteAppServiceCertificateOrder", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn delete_app_service_certificate_order_certificate(req: DeleteAppServiceCer
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Certificateregistration.DeleteAppServiceCertificateOrderCertificate", method: "Certificateregistration/DeleteAppServiceCertificateOrderCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn get_app_service_certificate_order(req: GetAppServiceCertificateOrderReque
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Certificateregistration.GetAppServiceCertificateOrder", method: "Certificateregistration/GetAppServiceCertificateOrder", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], ["domainVerificationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAppServiceCertificateOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +197,7 @@ pub fn get_app_service_certificate_order_certificate(req: GetAppServiceCertifica
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Certificateregistration.GetAppServiceCertificateOrderCertificate", method: "Certificateregistration/GetAppServiceCertificateOrderCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAppServiceCertificateOrderCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -213,6 +220,7 @@ pub fn get_app_service_certificate_order_certificate_actions(req: GetAppServiceC
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Certificateregistration.GetAppServiceCertificateOrderCertificateActions", method: "Certificateregistration/GetAppServiceCertificateOrderCertificateActions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{name}/retrieveCertificateActions")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<CertificateOrderAction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -234,6 +242,7 @@ pub fn get_app_service_certificate_order_certificate_email_history(req: GetAppSe
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Certificateregistration.GetAppServiceCertificateOrderCertificateEmailHistory", method: "Certificateregistration/GetAppServiceCertificateOrderCertificateEmailHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{name}/retrieveEmailHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<CertificateEmail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -269,6 +278,7 @@ pub fn get_app_service_certificate_order_site_seal(req: GetAppServiceCertificate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.GetAppServiceCertificateOrderSiteSeal", method: "Certificateregistration/GetAppServiceCertificateOrderSiteSeal", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/retrieveSiteSeal")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SiteSeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +311,7 @@ pub fn get_certificate_orders_diagnostic_app_service_certificate_order_detector_
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Certificateregistration.GetCertificateOrdersDiagnosticAppServiceCertificateOrderDetectorResponse", method: "Certificateregistration/GetCertificateOrdersDiagnosticAppServiceCertificateOrderDetectorResponse", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/detectors/{detectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone())), ("azure.detector_name", .Str(req.detector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("detectorName", distilled.to_value(req.detector_name)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("timeGrain", distilled.told(req.time_grain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCertificateOrdersDiagnosticAppServiceCertificateOrderDetectorResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -322,6 +333,7 @@ pub fn list_app_service_certificate_order_by_resource_group(req: ListAppServiceC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01")? }
     let op = described(distilled.Operation { name: "Certificateregistration.ListAppServiceCertificateOrderByResourceGroup", method: "Certificateregistration/ListAppServiceCertificateOrderByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["domainVerificationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppServiceCertificateOrderCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -379,6 +391,7 @@ pub fn list_app_service_certificate_order_certificates(req: ListAppServiceCertif
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01")? }
     let op = described(distilled.Operation { name: "Certificateregistration.ListAppServiceCertificateOrderCertificates", method: "Certificateregistration/ListAppServiceCertificateOrderCertificates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppServiceCertificateCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -432,6 +445,7 @@ pub fn list_app_service_certificate_orders(req: ListAppServiceCertificateOrdersR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01")? }
     let op = described(distilled.Operation { name: "Certificateregistration.ListAppServiceCertificateOrders", method: "Certificateregistration/ListAppServiceCertificateOrders", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.CertificateRegistration/certificateOrders")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["domainVerificationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppServiceCertificateOrderCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +503,7 @@ pub fn list_certificate_orders_diagnostic_app_service_certificate_order_detector
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01")? }
     let op = described(distilled.Operation { name: "Certificateregistration.ListCertificateOrdersDiagnosticAppServiceCertificateOrderDetectorResponse", method: "Certificateregistration/ListCertificateOrdersDiagnosticAppServiceCertificateOrderDetectorResponse", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/detectors")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DetectorResponseCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -541,6 +556,7 @@ pub fn list_certificate_registration_provider_operations(req: ListCertificateReg
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-01")? }
     let op = described(distilled.Operation { name: "Certificateregistration.ListCertificateRegistrationProviderOperations", method: "Certificateregistration/ListCertificateRegistrationProviderOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.CertificateRegistration/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CsmOperationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -603,6 +619,7 @@ pub fn renew_app_service_certificate_order(req: RenewAppServiceCertificateOrderR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.RenewAppServiceCertificateOrder", method: "Certificateregistration/RenewAppServiceCertificateOrder", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/renew")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -624,6 +641,7 @@ pub fn resend_app_service_certificate_order_email(req: ResendAppServiceCertifica
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Certificateregistration.ResendAppServiceCertificateOrderEmail", method: "Certificateregistration/ResendAppServiceCertificateOrderEmail", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/resendEmail")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -653,6 +671,7 @@ pub fn resend_app_service_certificate_order_request_emails(req: ResendAppService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.ResendAppServiceCertificateOrderRequestEmails", method: "Certificateregistration/ResendAppServiceCertificateOrderRequestEmails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/resendRequestEmails")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -681,6 +700,7 @@ pub fn update_app_service_certificate_order(req: UpdateAppServiceCertificateOrde
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.UpdateAppServiceCertificateOrder", method: "Certificateregistration/UpdateAppServiceCertificateOrder", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], ["domainVerificationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAppServiceCertificateOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -711,6 +731,7 @@ pub fn update_app_service_certificate_order_certificate(req: UpdateAppServiceCer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.UpdateAppServiceCertificateOrderCertificate", method: "Certificateregistration/UpdateAppServiceCertificateOrderCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/certificates/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAppServiceCertificateOrderCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -738,6 +759,7 @@ pub fn validate_app_service_certificate_order_purchase_information(req: Validate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Certificateregistration.ValidateAppServiceCertificateOrderPurchaseInformation", method: "Certificateregistration/ValidateAppServiceCertificateOrderPurchaseInformation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.CertificateRegistration/validateCertificateRegistrationInformation")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -760,6 +782,7 @@ pub fn verify_app_service_certificate_order_domain_ownership(req: VerifyAppServi
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Certificateregistration.VerifyAppServiceCertificateOrderDomainOwnership", method: "Certificateregistration/VerifyAppServiceCertificateOrderDomainOwnership", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.CertificateRegistration/certificateOrders/{certificateOrderName}/verifyDomainOwnership")), ("azure.resource_provider.namespace", .Str("Microsoft.CertificateRegistration")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.certificate_order_name", .Str(req.certificate_order_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("certificateOrderName", distilled.to_value(req.certificate_order_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

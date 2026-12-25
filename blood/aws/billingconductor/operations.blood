@@ -45,6 +45,7 @@ pub fn associate_accounts(req: AssociateAccountsInput) -> AssociateAccountsOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.AssociateAccounts", method: "billingconductor/AssociateAccounts", system: "aws-api", attributes: [("url.template", .Str("/associate-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_accounts_match(f) }, { res, mode => distilled.json_body<AssociateAccountsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn associate_pricing_rules(req: AssociatePricingRulesInput) -> AssociatePric
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.AssociatePricingRules", method: "billingconductor/AssociatePricingRules", system: "aws-api", attributes: [("url.template", .Str("/associate-pricing-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_pricing_rules_match(f) }, { res, mode => distilled.json_body<AssociatePricingRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn batch_associate_resources_to_custom_line_item(req: BatchAssociateResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.BatchAssociateResourcesToCustomLineItem", method: "billingconductor/BatchAssociateResourcesToCustomLineItem", system: "aws-api", attributes: [("url.template", .Str("/batch-associate-resources-to-custom-line-item"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_resources_to_custom_line_item_match(f) }, { res, mode => distilled.json_body<BatchAssociateResourcesToCustomLineItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn batch_disassociate_resources_from_custom_line_item(req: BatchDisassociate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.BatchDisassociateResourcesFromCustomLineItem", method: "billingconductor/BatchDisassociateResourcesFromCustomLineItem", system: "aws-api", attributes: [("url.template", .Str("/batch-disassociate-resources-from-custom-line-item"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_resources_from_custom_line_item_match(f) }, { res, mode => distilled.json_body<BatchDisassociateResourcesFromCustomLineItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +250,7 @@ pub fn create_billing_group(req: CreateBillingGroupInput) -> CreateBillingGroupO
     headers.push(("X-Amzn-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.CreateBillingGroup", method: "billingconductor/CreateBillingGroup", system: "aws-api", attributes: [("url.template", .Str("/create-billing-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-Client-Token", distilled.told(req.client_token))], ["Description", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_billing_group_match(f) }, { res, mode => distilled.json_body<CreateBillingGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_custom_line_item(req: CreateCustomLineItemInput) -> CreateCustomLi
     headers.push(("X-Amzn-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.CreateCustomLineItem", method: "billingconductor/CreateCustomLineItem", system: "aws-api", attributes: [("url.template", .Str("/create-custom-line-item"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-Client-Token", distilled.told(req.client_token))], ["Description", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_line_item_match(f) }, { res, mode => distilled.json_body<CreateCustomLineItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +362,7 @@ pub fn create_pricing_plan(req: CreatePricingPlanInput) -> CreatePricingPlanOutp
     headers.push(("X-Amzn-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.CreatePricingPlan", method: "billingconductor/CreatePricingPlan", system: "aws-api", attributes: [("url.template", .Str("/create-pricing-plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-Client-Token", distilled.told(req.client_token))], ["Description", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_pricing_plan_match(f) }, { res, mode => distilled.json_body<CreatePricingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +421,7 @@ pub fn create_pricing_rule(req: CreatePricingRuleInput) -> CreatePricingRuleOutp
     headers.push(("X-Amzn-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.CreatePricingRule", method: "billingconductor/CreatePricingRule", system: "aws-api", attributes: [("url.template", .Str("/create-pricing-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-Client-Token", distilled.told(req.client_token))], ["Description", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_pricing_rule_match(f) }, { res, mode => distilled.json_body<CreatePricingRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +463,7 @@ pub fn delete_billing_group(req: DeleteBillingGroupInput) -> DeleteBillingGroupO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.DeleteBillingGroup", method: "billingconductor/DeleteBillingGroup", system: "aws-api", attributes: [("url.template", .Str("/delete-billing-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_billing_group_match(f) }, { res, mode => distilled.json_body<DeleteBillingGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +507,7 @@ pub fn delete_custom_line_item(req: DeleteCustomLineItemInput) -> DeleteCustomLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.DeleteCustomLineItem", method: "billingconductor/DeleteCustomLineItem", system: "aws-api", attributes: [("url.template", .Str("/delete-custom-line-item"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_line_item_match(f) }, { res, mode => distilled.json_body<DeleteCustomLineItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +551,7 @@ pub fn delete_pricing_plan(req: DeletePricingPlanInput) -> DeletePricingPlanOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.DeletePricingPlan", method: "billingconductor/DeletePricingPlan", system: "aws-api", attributes: [("url.template", .Str("/delete-pricing-plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pricing_plan_match(f) }, { res, mode => distilled.json_body<DeletePricingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +594,7 @@ pub fn delete_pricing_rule(req: DeletePricingRuleInput) -> DeletePricingRuleOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.DeletePricingRule", method: "billingconductor/DeletePricingRule", system: "aws-api", attributes: [("url.template", .Str("/delete-pricing-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pricing_rule_match(f) }, { res, mode => distilled.json_body<DeletePricingRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +640,7 @@ pub fn disassociate_accounts(req: DisassociateAccountsInput) -> DisassociateAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.DisassociateAccounts", method: "billingconductor/DisassociateAccounts", system: "aws-api", attributes: [("url.template", .Str("/disassociate-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_accounts_match(f) }, { res, mode => distilled.json_body<DisassociateAccountsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +687,7 @@ pub fn disassociate_pricing_rules(req: DisassociatePricingRulesInput) -> Disasso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.DisassociatePricingRules", method: "billingconductor/DisassociatePricingRules", system: "aws-api", attributes: [("url.template", .Str("/disassociate-pricing-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_pricing_rules_match(f) }, { res, mode => distilled.json_body<DisassociatePricingRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +736,7 @@ pub fn get_billing_group_cost_report(req: GetBillingGroupCostReportInput) -> Get
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.GetBillingGroupCostReport", method: "billingconductor/GetBillingGroupCostReport", system: "aws-api", attributes: [("url.template", .Str("/get-billing-group-cost-report"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_group_cost_report_match(f) }, { res, mode => distilled.json_body<GetBillingGroupCostReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +813,7 @@ pub fn get_billing_transfer_preference(req: GetBillingTransferPreferenceInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.GetBillingTransferPreference", method: "billingconductor/GetBillingTransferPreference", system: "aws-api", attributes: [("url.template", .Str("/get-billing-transfer-preference"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_transfer_preference_match(f) }, { res, mode => distilled.json_body<GetBillingTransferPreferenceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +861,7 @@ pub fn list_account_associations(req: ListAccountAssociationsInput) -> ListAccou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListAccountAssociations", method: "billingconductor/ListAccountAssociations", system: "aws-api", attributes: [("url.template", .Str("/list-account-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountEmail", "AccountName"], []) }
     match move distilled.execute(op, to, call, { f => list_account_associations_match(f) }, { res, mode => distilled.json_body<ListAccountAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +943,7 @@ pub fn list_billing_group_cost_reports(req: ListBillingGroupCostReportsInput) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListBillingGroupCostReports", method: "billingconductor/ListBillingGroupCostReports", system: "aws-api", attributes: [("url.template", .Str("/list-billing-group-cost-reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_group_cost_reports_match(f) }, { res, mode => distilled.json_body<ListBillingGroupCostReportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1024,7 @@ pub fn list_billing_groups(req: ListBillingGroupsInput) -> ListBillingGroupsOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListBillingGroups", method: "billingconductor/ListBillingGroups", system: "aws-api", attributes: [("url.template", .Str("/list-billing-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_billing_groups_match(f) }, { res, mode => distilled.json_body<ListBillingGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1105,7 @@ pub fn list_custom_line_items(req: ListCustomLineItemsInput) -> ListCustomLineIt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListCustomLineItems", method: "billingconductor/ListCustomLineItems", system: "aws-api", attributes: [("url.template", .Str("/list-custom-line-items"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Names"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_custom_line_items_match(f) }, { res, mode => distilled.json_body<ListCustomLineItemsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1183,7 @@ pub fn list_custom_line_item_versions(req: ListCustomLineItemVersionsInput) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListCustomLineItemVersions", method: "billingconductor/ListCustomLineItemVersions", system: "aws-api", attributes: [("url.template", .Str("/list-custom-line-item-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_custom_line_item_versions_match(f) }, { res, mode => distilled.json_body<ListCustomLineItemVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1261,7 @@ pub fn list_pricing_plans(req: ListPricingPlansInput) -> ListPricingPlansOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListPricingPlans", method: "billingconductor/ListPricingPlans", system: "aws-api", attributes: [("url.template", .Str("/list-pricing-plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_pricing_plans_match(f) }, { res, mode => distilled.json_body<ListPricingPlansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1340,7 @@ pub fn list_pricing_plans_associated_with_pricing_rule(req: ListPricingPlansAsso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListPricingPlansAssociatedWithPricingRule", method: "billingconductor/ListPricingPlansAssociatedWithPricingRule", system: "aws-api", attributes: [("url.template", .Str("/list-pricing-plans-associated-with-pricing-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pricing_plans_associated_with_pricing_rule_match(f) }, { res, mode => distilled.json_body<ListPricingPlansAssociatedWithPricingRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1419,7 @@ pub fn list_pricing_rules(req: ListPricingRulesInput) -> ListPricingRulesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListPricingRules", method: "billingconductor/ListPricingRules", system: "aws-api", attributes: [("url.template", .Str("/list-pricing-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_pricing_rules_match(f) }, { res, mode => distilled.json_body<ListPricingRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1474,6 +1498,7 @@ pub fn list_pricing_rules_associated_to_pricing_plan(req: ListPricingRulesAssoci
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListPricingRulesAssociatedToPricingPlan", method: "billingconductor/ListPricingRulesAssociatedToPricingPlan", system: "aws-api", attributes: [("url.template", .Str("/list-pricing-rules-associated-to-pricing-plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pricing_rules_associated_to_pricing_plan_match(f) }, { res, mode => distilled.json_body<ListPricingRulesAssociatedToPricingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1579,7 @@ pub fn list_resources_associated_to_custom_line_item(req: ListResourcesAssociate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListResourcesAssociatedToCustomLineItem", method: "billingconductor/ListResourcesAssociatedToCustomLineItem", system: "aws-api", attributes: [("url.template", .Str("/list-resources-associated-to-custom-line-item"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_associated_to_custom_line_item_match(f) }, { res, mode => distilled.json_body<ListResourcesAssociatedToCustomLineItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1651,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.ListTagsForResource", method: "billingconductor/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1697,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.TagResource", method: "billingconductor/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1736,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.UntagResource", method: "billingconductor/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1786,7 @@ pub fn update_billing_group(req: UpdateBillingGroupInput) -> UpdateBillingGroupO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.UpdateBillingGroup", method: "billingconductor/UpdateBillingGroup", system: "aws-api", attributes: [("url.template", .Str("/update-billing-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_billing_group_match(f) }, { res, mode => distilled.json_body<UpdateBillingGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1841,7 @@ pub fn update_billing_transfer_preference(req: UpdateBillingTransferPreferenceIn
     headers.push(("X-Amzn-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.UpdateBillingTransferPreference", method: "billingconductor/UpdateBillingTransferPreference", system: "aws-api", attributes: [("url.template", .Str("/update-billing-transfer-preference"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_billing_transfer_preference_match(f) }, { res, mode => distilled.json_body<UpdateBillingTransferPreferenceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1860,6 +1891,7 @@ pub fn update_custom_line_item(req: UpdateCustomLineItemInput) -> UpdateCustomLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.UpdateCustomLineItem", method: "billingconductor/UpdateCustomLineItem", system: "aws-api", attributes: [("url.template", .Str("/update-custom-line-item"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_custom_line_item_match(f) }, { res, mode => distilled.json_body<UpdateCustomLineItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1907,6 +1939,7 @@ pub fn update_pricing_plan(req: UpdatePricingPlanInput) -> UpdatePricingPlanOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.UpdatePricingPlan", method: "billingconductor/UpdatePricingPlan", system: "aws-api", attributes: [("url.template", .Str("/update-pricing-plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_pricing_plan_match(f) }, { res, mode => distilled.json_body<UpdatePricingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +1990,7 @@ pub fn update_pricing_rule(req: UpdatePricingRuleInput) -> UpdatePricingRuleOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "billingconductor.UpdatePricingRule", method: "billingconductor/UpdatePricingRule", system: "aws-api", attributes: [("url.template", .Str("/update-pricing-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Name"], ["Description", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_pricing_rule_match(f) }, { res, mode => distilled.json_body<UpdatePricingRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

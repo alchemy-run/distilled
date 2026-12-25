@@ -16,6 +16,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetService", method: "ServiceService/GetService", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/services/{id}")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListServices", method: "ServiceService/ListServices", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

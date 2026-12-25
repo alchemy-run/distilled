@@ -63,6 +63,7 @@ pub fn batch_create_related_item(req: BatchCreateRelatedItemRequest) -> BatchCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.BatchCreateRelatedItem", method: "ConnectCases/BatchCreateRelatedItem", system: "aws-api", attributes: [("url.template", .Str("/cases:batchCreateRelatedItem"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["customEntity", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_related_item_match(f) }, { res, mode => distilled.json_body<BatchCreateRelatedItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +113,7 @@ pub fn batch_get_case_rule(req: BatchGetCaseRuleRequest) -> BatchGetCaseRuleResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.BatchGetCaseRule", method: "ConnectCases/BatchGetCaseRule", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/rules-batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_case_rule_match(f) }, { res, mode => distilled.json_body<BatchGetCaseRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn batch_get_field(req: BatchGetFieldRequest) -> BatchGetFieldResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.BatchGetField", method: "ConnectCases/BatchGetField", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields-batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_field_match(f) }, { res, mode => distilled.json_body<BatchGetFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn batch_put_field_options(req: BatchPutFieldOptionsRequest) -> BatchPutFiel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.BatchPutFieldOptions", method: "ConnectCases/BatchPutFieldOptions", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields/{fieldId}/options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("fieldId", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_field_options_match(f) }, { res, mode => distilled.json_body<BatchPutFieldOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +284,7 @@ pub fn batch_update_case(req: BatchUpdateCaseRequest) -> BatchUpdateCaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.BatchUpdateCase", method: "ConnectCases/BatchUpdateCase", system: "aws-api", attributes: [("url.template", .Str("/cases:batchUpdateCase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["customEntity", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_case_match(f) }, { res, mode => distilled.json_body<BatchUpdateCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +357,7 @@ pub fn create_case(req: CreateCaseRequest) -> CreateCaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateCase", method: "ConnectCases/CreateCase", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], ["customEntity", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => create_case_match(f) }, { res, mode => distilled.json_body<CreateCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +412,7 @@ pub fn create_case_rule(req: CreateCaseRuleRequest) -> CreateCaseRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateCaseRule", method: "ConnectCases/CreateCaseRule", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/case-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_case_rule_match(f) }, { res, mode => distilled.json_body<CreateCaseRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +467,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateDomain", method: "ConnectCases/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +521,7 @@ pub fn create_field(req: CreateFieldRequest) -> CreateFieldResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateField", method: "ConnectCases/CreateField", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_field_match(f) }, { res, mode => distilled.json_body<CreateFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +576,7 @@ pub fn create_layout(req: CreateLayoutRequest) -> CreateLayoutResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateLayout", method: "ConnectCases/CreateLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/layouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_layout_match(f) }, { res, mode => distilled.json_body<CreateLayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +662,7 @@ pub fn create_related_item(req: CreateRelatedItemRequest) -> CreateRelatedItemRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateRelatedItem", method: "ConnectCases/CreateRelatedItem", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/related-items/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id)), ("identifierType", distilled.told(req.identifier_type))], ["customEntity", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_related_item_match(f) }, { res, mode => distilled.json_body<CreateRelatedItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +732,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.CreateTemplate", method: "ConnectCases/CreateTemplate", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +787,7 @@ pub fn delete_case(req: DeleteCaseRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteCase", method: "ConnectCases/DeleteCase", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_case_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +834,7 @@ pub fn delete_case_rule(req: DeleteCaseRuleRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteCaseRule", method: "ConnectCases/DeleteCaseRule", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/case-rules/{caseRuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseRuleId", distilled.to_value(req.case_rule_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_case_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +878,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> ()
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteDomain", method: "ConnectCases/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +946,7 @@ pub fn delete_field(req: DeleteFieldRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteField", method: "ConnectCases/DeleteField", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields/{fieldId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("fieldId", distilled.to_value(req.field_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_field_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +997,7 @@ pub fn delete_layout(req: DeleteLayoutRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteLayout", method: "ConnectCases/DeleteLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/layouts/{layoutId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("layoutId", distilled.to_value(req.layout_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_layout_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1050,7 @@ pub fn delete_related_item(req: DeleteRelatedItemRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteRelatedItem", method: "ConnectCases/DeleteRelatedItem", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id)), ("relatedItemId", distilled.to_value(req.related_item_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_related_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1100,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.DeleteTemplate", method: "ConnectCases/DeleteTemplate", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/templates/{templateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("templateId", distilled.to_value(req.template_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1134,6 +1153,7 @@ pub fn get_case(req: GetCaseRequest) -> GetCaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetCase", method: "ConnectCases/GetCase", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id)), ("domainId", distilled.to_value(req.domain_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_case_match(f) }, { res, mode => distilled.json_body<GetCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1217,7 @@ pub fn get_case_audit_events(req: GetCaseAuditEventsRequest) -> GetCaseAuditEven
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetCaseAuditEvents", method: "ConnectCases/GetCaseAuditEvents", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/audit-history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("caseId", distilled.to_value(req.case_id)), ("domainId", distilled.to_value(req.domain_id))], [], ["customEntity"], []) }
     match move distilled.execute(op, to, call, { f => get_case_audit_events_match(f) }, { res, mode => distilled.json_body<GetCaseAuditEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1272,7 @@ pub fn get_case_event_configuration(req: GetCaseEventConfigurationRequest) -> Ge
     target.push("/case-event-configuration")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetCaseEventConfiguration", method: "ConnectCases/GetCaseEventConfiguration", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/case-event-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_case_event_configuration_match(f) }, { res, mode => distilled.json_body<GetCaseEventConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1310,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetDomain", method: "ConnectCases/GetDomain", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1353,7 @@ pub fn get_layout(req: GetLayoutRequest) -> GetLayoutResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetLayout", method: "ConnectCases/GetLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/layouts/{layoutId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("layoutId", distilled.to_value(req.layout_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layout_match(f) }, { res, mode => distilled.json_body<GetLayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1405,7 @@ pub fn get_merge_cases_status(req: GetMergeCasesStatusRequest) -> GetMergeCasesS
     target.push("/merge-status")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetMergeCasesStatus", method: "ConnectCases/GetMergeCasesStatus", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/merge-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_merge_cases_status_match(f) }, { res, mode => distilled.json_body<GetMergeCasesStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1457,7 @@ pub fn get_template(req: GetTemplateRequest) -> GetTemplateResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.GetTemplate", method: "ConnectCases/GetTemplate", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/templates/{templateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("templateId", distilled.to_value(req.template_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<GetTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1505,7 @@ pub fn list_case_rules(req: ListCaseRulesRequest) -> ListCaseRulesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListCaseRules", method: "ConnectCases/ListCaseRules", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/rules-list/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_case_rules_match(f) }, { res, mode => distilled.json_body<ListCaseRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1586,7 @@ pub fn list_cases_for_contact(req: ListCasesForContactRequest) -> ListCasesForCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListCasesForContact", method: "ConnectCases/ListCasesForContact", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/list-cases-for-contact"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cases_for_contact_match(f) }, { res, mode => distilled.json_body<ListCasesForContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1644,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListDomains", method: "ConnectCases/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/domains-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1709,7 @@ pub fn list_field_options(req: ListFieldOptionsRequest) -> ListFieldOptionsRespo
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListFieldOptions", method: "ConnectCases/ListFieldOptions", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields/{fieldId}/options-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("fieldId", distilled.to_value(req.field_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("values", distilled.told(req.values))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_field_options_match(f) }, { res, mode => distilled.json_body<ListFieldOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1770,7 @@ pub fn list_fields(req: ListFieldsRequest) -> ListFieldsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListFields", method: "ConnectCases/ListFields", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fields_match(f) }, { res, mode => distilled.json_body<ListFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1832,7 @@ pub fn list_layouts(req: ListLayoutsRequest) -> ListLayoutsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListLayouts", method: "ConnectCases/ListLayouts", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/layouts-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_layouts_match(f) }, { res, mode => distilled.json_body<ListLayoutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1886,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListTagsForResource", method: "ConnectCases/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1943,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.ListTemplates", method: "ConnectCases/ListTemplates", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/templates-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2009,7 @@ pub fn put_case_event_configuration(req: PutCaseEventConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.PutCaseEventConfiguration", method: "ConnectCases/PutCaseEventConfiguration", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/case-event-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_case_event_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2041,6 +2076,7 @@ pub fn search_all_related_items(req: SearchAllRelatedItemsRequest) -> SearchAllR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.SearchAllRelatedItems", method: "ConnectCases/SearchAllRelatedItems", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/related-items-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], ["name"], ["customEntity", "name"], []) }
     match move distilled.execute(op, to, call, { f => search_all_related_items_match(f) }, { res, mode => distilled.json_body<SearchAllRelatedItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2163,7 @@ pub fn search_cases(req: SearchCasesRequest) -> SearchCasesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.SearchCases", method: "ConnectCases/SearchCases", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_cases_match(f) }, { res, mode => distilled.json_body<SearchCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2213,6 +2250,7 @@ pub fn search_related_items(req: SearchRelatedItemsRequest) -> SearchRelatedItem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.SearchRelatedItems", method: "ConnectCases/SearchRelatedItems", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/related-items-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id)), ("identifierType", distilled.told(req.identifier_type))], ["name"], ["customEntity", "name"], []) }
     match move distilled.execute(op, to, call, { f => search_related_items_match(f) }, { res, mode => distilled.json_body<SearchRelatedItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2328,6 +2366,7 @@ pub fn start_merge_cases(req: StartMergeCasesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.StartMergeCases", method: "ConnectCases/StartMergeCases", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/merge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id))], ["customEntity"], [], []) }
     match move distilled.execute(op, to, call, { f => start_merge_cases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2412,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.TagResource", method: "ConnectCases/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2411,6 +2451,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UntagResource", method: "ConnectCases/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2476,6 +2517,7 @@ pub fn update_case(req: UpdateCaseRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UpdateCase", method: "ConnectCases/UpdateCase", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id)), ("identifierType", distilled.told(req.identifier_type))], ["customEntity", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => update_case_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2534,6 +2576,7 @@ pub fn update_case_rule(req: UpdateCaseRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UpdateCaseRule", method: "ConnectCases/UpdateCaseRule", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/case-rules/{caseRuleId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseRuleId", distilled.to_value(req.case_rule_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_case_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2631,7 @@ pub fn update_field(req: UpdateFieldRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UpdateField", method: "ConnectCases/UpdateField", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/fields/{fieldId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("fieldId", distilled.to_value(req.field_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_field_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2646,6 +2690,7 @@ pub fn update_layout(req: UpdateLayoutRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UpdateLayout", method: "ConnectCases/UpdateLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/layouts/{layoutId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("layoutId", distilled.to_value(req.layout_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_layout_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2771,7 @@ pub fn update_related_item(req: UpdateRelatedItemRequest) -> UpdateRelatedItemRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UpdateRelatedItem", method: "ConnectCases/UpdateRelatedItem", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/cases/{caseId}/related-items/{relatedItemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("caseId", distilled.to_value(req.case_id)), ("relatedItemId", distilled.to_value(req.related_item_id)), ("identifierType", distilled.told(req.identifier_type))], ["customEntity"], ["customEntity", "name"], []) }
     match move distilled.execute(op, to, call, { f => update_related_item_match(f) }, { res, mode => distilled.json_body<UpdateRelatedItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2798,6 +2844,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCases.UpdateTemplate", method: "ConnectCases/UpdateTemplate", system: "aws-api", attributes: [("url.template", .Str("/domains/{domainId}/templates/{templateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("templateId", distilled.to_value(req.template_id)), ("identifierType", distilled.told(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

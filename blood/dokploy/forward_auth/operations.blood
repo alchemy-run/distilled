@@ -27,6 +27,7 @@ pub fn deploy_forward_auth_on_server(req: DeployForwardAuthOnServerRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployForwardAuthOnServer", method: "ForwardAuth/DeployForwardAuthOnServer", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.deployOnServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_forward_auth_on_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn disable_forward_auth(req: DisableForwardAuthRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DisableForwardAuth", method: "ForwardAuth/DisableForwardAuth", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_forward_auth_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn enable_forward_auth(req: EnableForwardAuthRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.EnableForwardAuth", method: "ForwardAuth/EnableForwardAuth", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_forward_auth_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +113,7 @@ pub fn get_forward_auth_domain(req: GetForwardAuthDomainRequest) -> std.json.Val
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetForwardAuthDomain", method: "ForwardAuth/GetForwardAuthDomain", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.getAuthDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forward_auth_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +139,7 @@ pub fn get_forward_auth_server_status(req: GetForwardAuthServerStatusRequest) ->
     let target: str = "/forwardAuth.serverStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetForwardAuthServerStatus", method: "ForwardAuth/GetForwardAuthServerStatus", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.serverStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forward_auth_server_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +166,7 @@ pub fn get_forward_auth_status(req: GetForwardAuthStatusRequest) -> std.json.Val
     distilled.push_query(mut target, "domainId", req.domain_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetForwardAuthStatus", method: "ForwardAuth/GetForwardAuthStatus", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_forward_auth_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +192,7 @@ pub fn list_forward_auth_providers(req: ListForwardAuthProvidersRequest) -> std.
     let target: str = "/forwardAuth.listProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListForwardAuthProviders", method: "ForwardAuth/ListForwardAuthProviders", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.listProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forward_auth_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +223,7 @@ pub fn remove_forward_auth_domain(req: RemoveForwardAuthDomainRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveForwardAuthDomain", method: "ForwardAuth/RemoveForwardAuthDomain", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.removeAuthDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_forward_auth_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +253,7 @@ pub fn remove_forward_auth_on_server(req: RemoveForwardAuthOnServerRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveForwardAuthOnServer", method: "ForwardAuth/RemoveForwardAuthOnServer", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.removeOnServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_forward_auth_on_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +286,7 @@ pub fn set_forward_auth_allowlist(req: SetForwardAuthAllowlistRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetForwardAuthAllowlist", method: "ForwardAuth/SetForwardAuthAllowlist", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.setAllowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_forward_auth_allowlist_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +320,7 @@ pub fn set_forward_auth_domain(req: SetForwardAuthDomainRequest) -> std.json.Val
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetForwardAuthDomain", method: "ForwardAuth/SetForwardAuthDomain", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.setAuthDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_forward_auth_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +351,7 @@ pub fn set_forward_auth_preview_enabled(req: SetForwardAuthPreviewEnabledRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetForwardAuthPreviewEnabled", method: "ForwardAuth/SetForwardAuthPreviewEnabled", system: "dokploy-api", attributes: [("url.template", .Str("/forwardAuth.setPreviewEnabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_forward_auth_preview_enabled_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn ensure_bazel_cache(req: EnsureBazelCacheRequest) -> EnsureBazelCacheRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureBazelCache", method: "BazelCacheService/EnsureBazelCache", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.bazel.v1beta.BazelCacheService/EnsureBazelCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["clientKeyPem"], []) }
     match move distilled.execute(op, to, call, { f => ensure_bazel_cache_match(f) }, { res, mode => distilled.json_body<EnsureBazelCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

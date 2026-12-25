@@ -27,6 +27,7 @@ pub fn account_views_destroy(req: AccountViewsDestroyRequest) -> ()
     distilled.push_query(mut target, "version", "${req.version}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AccountViewsDestroy", method: "AccountViews/AccountViewsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_views/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => account_views_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn create_account_view(req: CreateAccountViewRequest) -> AccountView
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAccountView", method: "AccountViews/CreateAccountView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_views/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_view_match(f) }, { res, mode => distilled.json_body<AccountView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn get_account_view(req: GetAccountViewRequest) -> AccountView
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAccountView", method: "AccountViews/GetAccountView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_views/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AccountView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn list_account_views(req: ListAccountViewsRequest) -> Vec<AccountView>
     target.push("/account_views/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountViews", method: "AccountViews/ListAccountViews", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_views/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AccountView>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn update_account_views_partial(req: UpdateAccountViewsPartialRequest) -> Ac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAccountViewsPartial", method: "AccountViews/UpdateAccountViewsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_views/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_views_partial_match(f) }, { res, mode => distilled.json_body<AccountView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

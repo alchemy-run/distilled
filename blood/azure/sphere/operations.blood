@@ -22,6 +22,7 @@ pub fn catalogs_count_devices(req: CatalogsCountDevicesRequest) -> CatalogsCount
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sphere.CatalogsCountDevices", method: "Sphere/CatalogsCountDevices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/countDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogsCountDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn catalogs_create_or_update(req: CatalogsCreateOrUpdateRequest) -> Catalogs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.CatalogsCreateOrUpdate", method: "Sphere/CatalogsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => catalogs_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn claim_device_group_devices(req: ClaimDeviceGroupDevicesRequest) -> ClaimD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.ClaimDeviceGroupDevices", method: "Sphere/ClaimDeviceGroupDevices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/claimDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => claim_device_group_devices_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn delete_catalog(req: DeleteCatalogRequest) -> DeleteCatalogResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sphere.DeleteCatalog", method: "Sphere/DeleteCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_catalog_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> DeleteDeploymentRespon
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sphere.DeleteDeployment", method: "Sphere/DeleteDeployment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/deployments/{deploymentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_deployment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn delete_device(req: DeleteDeviceRequest) -> DeleteDeviceResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sphere.DeleteDevice", method: "Sphere/DeleteDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn delete_device_group(req: DeleteDeviceGroupRequest) -> DeleteDeviceGroupRe
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sphere.DeleteDeviceGroup", method: "Sphere/DeleteDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_device_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +258,7 @@ pub fn delete_image(req: DeleteImageRequest) -> DeleteImageResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sphere.DeleteImage", method: "Sphere/DeleteImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/images/{imageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("imageName", distilled.to_value(req.image_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_image_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -281,6 +289,7 @@ pub fn delete_product(req: DeleteProductRequest) -> DeleteProductResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sphere.DeleteProduct", method: "Sphere/DeleteProduct", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_product_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +330,7 @@ pub fn deployments_create_or_update(req: DeploymentsCreateOrUpdateRequest) -> De
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.DeploymentsCreateOrUpdate", method: "Sphere/DeploymentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/deployments/{deploymentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => deployments_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -347,6 +357,7 @@ pub fn device_groups_count_devices(req: DeviceGroupsCountDevicesRequest) -> Devi
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sphere.DeviceGroupsCountDevices", method: "Sphere/DeviceGroupsCountDevices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/countDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroupsCountDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -385,6 +396,7 @@ pub fn device_groups_create_or_update(req: DeviceGroupsCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.DeviceGroupsCreateOrUpdate", method: "Sphere/DeviceGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => device_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -425,6 +437,7 @@ pub fn devices_create_or_update(req: DevicesCreateOrUpdateRequest) -> DevicesCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.DevicesCreateOrUpdate", method: "Sphere/DevicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => devices_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -468,6 +481,7 @@ pub fn generate_device_capability_image(req: GenerateDeviceCapabilityImageReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.GenerateDeviceCapabilityImage", method: "Sphere/GenerateDeviceCapabilityImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/devices/{deviceName}/generateCapabilityImage")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_device_capability_image_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -493,6 +507,7 @@ pub fn generate_product_default_device_groups(req: GenerateProductDefaultDeviceG
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.GenerateProductDefaultDeviceGroups", method: "Sphere/GenerateProductDefaultDeviceGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/generateDefaultDeviceGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -547,6 +562,7 @@ pub fn get_catalog(req: GetCatalogRequest) -> GetCatalogResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetCatalog", method: "Sphere/GetCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -569,6 +585,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetCertificate", method: "Sphere/GetCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/certificates/{serialNumber}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.serial_number", .Str(req.serial_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("serialNumber", distilled.to_value(req.serial_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -592,6 +609,7 @@ pub fn get_certificate_cert_chain(req: GetCertificateCertChainRequest) -> Certif
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sphere.GetCertificateCertChain", method: "Sphere/GetCertificateCertChain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/certificates/{serialNumber}/retrieveCertChain")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.serial_number", .Str(req.serial_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("serialNumber", distilled.to_value(req.serial_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CertificateChainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -621,6 +639,7 @@ pub fn get_certificate_proof_of_possession_nonce(req: GetCertificateProofOfPosse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.GetCertificateProofOfPossessionNonce", method: "Sphere/GetCertificateProofOfPossessionNonce", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/certificates/{serialNumber}/retrieveProofOfPossessionNonce")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.serial_number", .Str(req.serial_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("serialNumber", distilled.to_value(req.serial_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCertificateProofOfPossessionNonceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -648,6 +667,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetDeployment", method: "Sphere/GetDeployment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/deployments/{deploymentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -675,6 +695,7 @@ pub fn get_device(req: GetDeviceRequest) -> GetDeviceResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetDevice", method: "Sphere/GetDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -700,6 +721,7 @@ pub fn get_device_group(req: GetDeviceGroupRequest) -> GetDeviceGroupResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetDeviceGroup", method: "Sphere/GetDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -722,6 +744,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetImage", method: "Sphere/GetImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/images/{imageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("imageName", distilled.to_value(req.image_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -745,6 +768,7 @@ pub fn get_product(req: GetProductRequest) -> GetProductResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sphere.GetProduct", method: "Sphere/GetProduct", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -780,6 +804,7 @@ pub fn images_create_or_update(req: ImagesCreateOrUpdateRequest) -> ImagesCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.ImagesCreateOrUpdate", method: "Sphere/ImagesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/images/{imageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("imageName", distilled.to_value(req.image_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => images_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -800,6 +825,7 @@ pub fn list_catalog_by_resource_group(req: ListCatalogByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCatalogByResourceGroup", method: "Sphere/ListCatalogByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -852,6 +878,7 @@ pub fn list_catalog_by_subscription(req: ListCatalogBySubscriptionRequest) -> Ca
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCatalogBySubscription", method: "Sphere/ListCatalogBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureSphere/catalogs")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -920,6 +947,7 @@ pub fn list_catalog_deployments(req: ListCatalogDeploymentsRequest) -> Deploymen
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCatalogDeployments", method: "Sphere/ListCatalogDeployments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/listDeployments")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -994,6 +1022,7 @@ pub fn list_catalog_device_groups(req: ListCatalogDeviceGroupsRequest) -> Device
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCatalogDeviceGroups", method: "Sphere/ListCatalogDeviceGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/listDeviceGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1062,6 +1091,7 @@ pub fn list_catalog_device_insights(req: ListCatalogDeviceInsightsRequest) -> Pa
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCatalogDeviceInsights", method: "Sphere/ListCatalogDeviceInsights", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/listDeviceInsights")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDeviceInsight>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1130,6 +1160,7 @@ pub fn list_catalog_devices(req: ListCatalogDevicesRequest) -> DeviceListResult
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCatalogDevices", method: "Sphere/ListCatalogDevices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/listDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1198,6 +1229,7 @@ pub fn list_certificate_by_catalog(req: ListCertificateByCatalogRequest) -> Cert
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListCertificateByCatalog", method: "Sphere/ListCertificateByCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/certificates")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CertificateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1271,6 +1303,7 @@ pub fn list_deployment_by_device_group(req: ListDeploymentByDeviceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListDeploymentByDeviceGroup", method: "Sphere/ListDeploymentByDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/deployments")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1332,6 +1365,7 @@ pub fn list_device_by_device_group(req: ListDeviceByDeviceGroupRequest) -> Devic
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListDeviceByDeviceGroup", method: "Sphere/ListDeviceByDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/devices")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1403,6 +1437,7 @@ pub fn list_device_group_by_product(req: ListDeviceGroupByProductRequest) -> Dev
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListDeviceGroupByProduct", method: "Sphere/ListDeviceGroupByProduct", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeviceGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1471,6 +1506,7 @@ pub fn list_image_by_catalog(req: ListImageByCatalogRequest) -> ImageListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListImageByCatalog", method: "Sphere/ListImageByCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/images")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1521,6 +1557,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListOperations", method: "Sphere/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureSphere/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1577,6 +1614,7 @@ pub fn list_product_by_catalog(req: ListProductByCatalogRequest) -> ProductListR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Sphere.ListProductByCatalog", method: "Sphere/ListProductByCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1635,6 +1673,7 @@ pub fn products_count_devices(req: ProductsCountDevicesRequest) -> ProductsCount
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sphere.ProductsCountDevices", method: "Sphere/ProductsCountDevices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/countDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductsCountDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1671,6 +1710,7 @@ pub fn products_create_or_update(req: ProductsCreateOrUpdateRequest) -> Products
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.ProductsCreateOrUpdate", method: "Sphere/ProductsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => products_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1697,6 +1737,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> UpdateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.UpdateCatalog", method: "Sphere/UpdateCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1738,6 +1779,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.UpdateDevice", method: "Sphere/UpdateDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}/devices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1777,6 +1819,7 @@ pub fn update_device_group(req: UpdateDeviceGroupRequest) -> UpdateDeviceGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.UpdateDeviceGroup", method: "Sphere/UpdateDeviceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}/deviceGroups/{deviceGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone())), ("azure.device_group_name", .Str(req.device_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name)), ("deviceGroupName", distilled.to_value(req.device_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_device_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1814,6 +1857,7 @@ pub fn update_product(req: UpdateProductRequest) -> UpdateProductResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.UpdateProduct", method: "Sphere/UpdateProduct", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/products/{productName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("productName", distilled.to_value(req.product_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_product_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1848,6 +1892,7 @@ pub fn upload_catalog_image(req: UploadCatalogImageRequest) -> UploadCatalogImag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sphere.UploadCatalogImage", method: "Sphere/UploadCatalogImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureSphere/catalogs/{catalogName}/uploadImage")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureSphere")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upload_catalog_image_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -39,6 +39,7 @@ pub fn create_db_backup(req: CreateDbBackupInput) -> CreateDbBackupOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.CreateDbBackup", method: "TimestreamInfluxDB/CreateDbBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_backup_match(f) }, { res, mode => distilled.json_body<CreateDbBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +104,7 @@ pub fn create_db_cluster(req: CreateDbClusterInput) -> CreateDbClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.CreateDbCluster", method: "TimestreamInfluxDB/CreateDbCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "username"], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_match(f) }, { res, mode => distilled.json_body<CreateDbClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn create_db_instance(req: CreateDbInstanceInput) -> CreateDbInstanceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.CreateDbInstance", method: "TimestreamInfluxDB/CreateDbInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "username"], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_instance_match(f) }, { res, mode => distilled.json_body<CreateDbInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +214,7 @@ pub fn create_db_parameter_group(req: CreateDbParameterGroupInput) -> CreateDbPa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.CreateDbParameterGroup", method: "TimestreamInfluxDB/CreateDbParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_parameter_group_match(f) }, { res, mode => distilled.json_body<CreateDbParameterGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +257,7 @@ pub fn delete_db_backup(req: DeleteDbBackupInput) -> DeleteDbBackupOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.DeleteDbBackup", method: "TimestreamInfluxDB/DeleteDbBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_backup_match(f) }, { res, mode => distilled.json_body<DeleteDbBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +300,7 @@ pub fn delete_db_cluster(req: DeleteDbClusterInput) -> DeleteDbClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.DeleteDbCluster", method: "TimestreamInfluxDB/DeleteDbCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_match(f) }, { res, mode => distilled.json_body<DeleteDbClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +343,7 @@ pub fn delete_db_instance(req: DeleteDbInstanceInput) -> DeleteDbInstanceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.DeleteDbInstance", method: "TimestreamInfluxDB/DeleteDbInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_instance_match(f) }, { res, mode => distilled.json_body<DeleteDbInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +384,7 @@ pub fn get_db_backup(req: GetDbBackupInput) -> GetDbBackupOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.GetDbBackup", method: "TimestreamInfluxDB/GetDbBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_db_backup_match(f) }, { res, mode => distilled.json_body<GetDbBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +424,7 @@ pub fn get_db_cluster(req: GetDbClusterInput) -> GetDbClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.GetDbCluster", method: "TimestreamInfluxDB/GetDbCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_db_cluster_match(f) }, { res, mode => distilled.json_body<GetDbClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +464,7 @@ pub fn get_db_instance(req: GetDbInstanceInput) -> GetDbInstanceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.GetDbInstance", method: "TimestreamInfluxDB/GetDbInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_db_instance_match(f) }, { res, mode => distilled.json_body<GetDbInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +504,7 @@ pub fn get_db_parameter_group(req: GetDbParameterGroupInput) -> GetDbParameterGr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.GetDbParameterGroup", method: "TimestreamInfluxDB/GetDbParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_db_parameter_group_match(f) }, { res, mode => distilled.json_body<GetDbParameterGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +546,7 @@ pub fn list_db_backups(req: ListDbBackupsInput) -> ListDbBackupsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.ListDbBackups", method: "TimestreamInfluxDB/ListDbBackups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_backups_match(f) }, { res, mode => distilled.json_body<ListDbBackupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +621,7 @@ pub fn list_db_clusters(req: ListDbClustersInput) -> ListDbClustersOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.ListDbClusters", method: "TimestreamInfluxDB/ListDbClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_clusters_match(f) }, { res, mode => distilled.json_body<ListDbClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +696,7 @@ pub fn list_db_instances(req: ListDbInstancesInput) -> ListDbInstancesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.ListDbInstances", method: "TimestreamInfluxDB/ListDbInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_instances_match(f) }, { res, mode => distilled.json_body<ListDbInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +772,7 @@ pub fn list_db_instances_for_cluster(req: ListDbInstancesForClusterInput) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.ListDbInstancesForCluster", method: "TimestreamInfluxDB/ListDbInstancesForCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_instances_for_cluster_match(f) }, { res, mode => distilled.json_body<ListDbInstancesForClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +847,7 @@ pub fn list_db_parameter_groups(req: ListDbParameterGroupsInput) -> ListDbParame
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.ListDbParameterGroups", method: "TimestreamInfluxDB/ListDbParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_parameter_groups_match(f) }, { res, mode => distilled.json_body<ListDbParameterGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +917,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.ListTagsForResource", method: "TimestreamInfluxDB/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +955,7 @@ pub fn reboot_db_cluster(req: RebootDbClusterInput) -> RebootDbClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.RebootDbCluster", method: "TimestreamInfluxDB/RebootDbCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_cluster_match(f) }, { res, mode => distilled.json_body<RebootDbClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +997,7 @@ pub fn reboot_db_instance(req: RebootDbInstanceInput) -> RebootDbInstanceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.RebootDbInstance", method: "TimestreamInfluxDB/RebootDbInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_instance_match(f) }, { res, mode => distilled.json_body<RebootDbInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1056,7 @@ pub fn restore_from_db_backup(req: RestoreFromDbBackupInput) -> RestoreFromDbBac
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.RestoreFromDbBackup", method: "TimestreamInfluxDB/RestoreFromDbBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_from_db_backup_match(f) }, { res, mode => distilled.json_body<RestoreFromDbBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1097,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.TagResource", method: "TimestreamInfluxDB/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1131,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.UntagResource", method: "TimestreamInfluxDB/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1154,6 +1176,7 @@ pub fn update_db_cluster(req: UpdateDbClusterInput) -> UpdateDbClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.UpdateDbCluster", method: "TimestreamInfluxDB/UpdateDbCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_db_cluster_match(f) }, { res, mode => distilled.json_body<UpdateDbClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1227,7 @@ pub fn update_db_instance(req: UpdateDbInstanceInput) -> UpdateDbInstanceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TimestreamInfluxDB.UpdateDbInstance", method: "TimestreamInfluxDB/UpdateDbInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_db_instance_match(f) }, { res, mode => distilled.json_body<UpdateDbInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

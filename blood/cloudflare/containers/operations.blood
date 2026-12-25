@@ -49,6 +49,7 @@ pub fn create_application(req: CreateApplicationRequest) -> Option<ContainersApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateApplication", method: "Containers/CreateApplication", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<Option<ContainersApplicationResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_application_rollout(req: CreateApplicationRolloutRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateApplicationRollout", method: "Containers/CreateApplicationRollout", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}/rollouts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_rollout_match(f) }, { res, mode => distilled.json_body<CreateApplicationRolloutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRegistry", method: "Containers/CreateRegistry", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/registries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -155,6 +158,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> DeleteApplicationRes
     distilled.push_label(mut target, "application_id", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteApplication", method: "Containers/DeleteApplication", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { res, mode => distilled.json_body<DeleteApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> DeleteRegistryResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRegistry", method: "Containers/DeleteRegistry", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/registries/{domain}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -201,6 +206,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> DeleteSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSnapshot", method: "Containers/DeleteSnapshot", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/snapshots/{snapshot_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("snapshot_id", distilled.to_value(req.snapshot_id)), ("jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -242,6 +248,7 @@ pub fn edit_application(req: EditApplicationRequest) -> Option<ContainersApplica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditApplication", method: "Containers/EditApplication", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_application_match(f) }, { res, mode => distilled.json_body<Option<ContainersApplicationResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +285,7 @@ pub fn generate_registry_credentials(req: GenerateRegistryCredentialsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.GenerateRegistryCredentials", method: "Containers/GenerateRegistryCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/registries/{domain}/credentials")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain", distilled.to_value(req.domain))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => generate_registry_credentials_match(f) }, { res, mode => distilled.json_body<GenerateRegistryCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +313,7 @@ pub fn get_application(req: GetApplicationRequest) -> Option<ContainersApplicati
     distilled.push_label(mut target, "application_id", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetApplication", method: "Containers/GetApplication", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<Option<ContainersApplicationResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +337,7 @@ pub fn get_application_instance(req: GetApplicationInstanceRequest) -> GetApplic
     distilled.push_label(mut target, "instance_id", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetApplicationInstance", method: "Containers/GetApplicationInstance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}/instances/{instance_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id)), ("instance_id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetApplicationInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -348,6 +358,7 @@ pub fn get_container_identity(req: GetContainerIdentityRequest) -> Option<std.js
     target.push("/containers/me")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetContainerIdentity", method: "Containers/GetContainerIdentity", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/me")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_identity_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +379,7 @@ pub fn get_container_usage(req: GetContainerUsageRequest) -> GetContainerUsageRe
     target.push("/containers/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetContainerUsage", method: "Containers/GetContainerUsage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetContainerUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -388,6 +400,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> GetSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSnapshot", method: "Containers/GetSnapshot", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/snapshots/{snapshot_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("snapshot_id", distilled.to_value(req.snapshot_id)), ("jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -429,6 +442,7 @@ priv fn list_application_instances_linked(req: ListApplicationInstancesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListApplicationInstances", method: "Containers/ListApplicationInstances", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}/instances-v2")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id)), ("per_page", distilled.told(req.per_page)), ("page_token", distilled.told(req.page_token)), ("state", distilled.told(req.state)), ("name_prefix", distilled.told(req.name_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_instances_match(f) }, { res, mode => list_application_instances_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +519,7 @@ pub fn list_application_instances_v1(req: ListApplicationInstancesV1Request) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListApplicationInstancesV1", method: "Containers/ListApplicationInstancesV1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}/instances")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id)), ("per_page", distilled.told(req.per_page)), ("page_token", distilled.told(req.page_token)), ("state", distilled.told(req.state)), ("name_prefix", distilled.told(req.name_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListApplicationInstancesV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -539,6 +554,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> Option<Vec<ContainersA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListApplications", method: "Containers/ListApplications", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("page_token", distilled.told(req.page_token)), ("name", distilled.told(req.name)), ("image", distilled.told(req.image))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<Option<Vec<ContainersApplicationResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +584,7 @@ pub fn list_application_versions(req: ListApplicationVersionsRequest) -> Option<
     target.push("/versions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListApplicationVersions", method: "Containers/ListApplicationVersions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/applications/{application_id}/versions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_versions_match(f) }, { res, mode => distilled.json_body<Option<Vec<ApplicationVersion>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +606,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> Option<Vec<ContainerRegist
     target.push("/containers/registries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegistries", method: "Containers/ListRegistries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/registries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ContainerRegistry>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -619,6 +637,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> Option<Vec<CcSnapshot>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSnapshots", method: "Containers/ListSnapshots", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/snapshots")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.told(req.application_id)), ("per_page", distilled.told(req.per_page)), ("page_token", distilled.told(req.page_token)), ("jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CcSnapshot>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -652,6 +671,7 @@ pub fn prepare_image(req: PrepareImageRequest) -> PrepareImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PrepareImage", method: "Containers/PrepareImage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/containers/image-preparations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prepare_image_match(f) }, { res, mode => distilled.json_body<PrepareImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

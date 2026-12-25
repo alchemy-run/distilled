@@ -26,6 +26,7 @@ pub fn create_communities(req: CreateCommunitiesRequest) -> CreateCommunitiesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateCommunities", method: "EmployeeExperience/CreateCommunities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn create_learning_contents(req: CreateLearningContentsRequest) -> CreateLea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLearningContents", method: "EmployeeExperience/CreateLearningContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLearningContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn create_learning_course_activities(req: CreateLearningCourseActivitiesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLearningCourseActivities", method: "EmployeeExperience/CreateLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn create_learning_providers(req: CreateLearningProvidersRequest) -> CreateL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLearningProviders", method: "EmployeeExperience/CreateLearningProviders", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLearningProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn create_learning_providers_learning_course_activities(req: CreateLearningP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLearningProvidersLearningCourseActivities", method: "EmployeeExperience/CreateLearningProvidersLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProvider_id}/learningCourseActivities")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProvider_id", distilled.to_value(req.learning_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLearningProvidersLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -181,6 +186,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMembers", method: "EmployeeExperience/CreateMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn delete_by_externalcourse_activity_id(req: DeleteByExternalcourseActivityI
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteByExternalcourseActivityId", method: "EmployeeExperience/DeleteByExternalcourseActivityId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities(externalcourseActivityId='{externalcourseActivityId}')")), ("microsoft_graph.externalcourse_activity_id", .Str(req.externalcourse_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalcourseActivityId", distilled.to_value(req.externalcourse_activity_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -224,6 +231,7 @@ pub fn delete_by_external_id(req: DeleteByExternalIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteByExternalId", method: "EmployeeExperience/DeleteByExternalId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents(externalId='{externalId}')")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("externalId", distilled.to_value(req.external_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -246,6 +254,7 @@ pub fn delete_communities(req: DeleteCommunitiesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteCommunities", method: "EmployeeExperience/DeleteCommunities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -268,6 +277,7 @@ pub fn delete_learning_contents(req: DeleteLearningContentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLearningContents", method: "EmployeeExperience/DeleteLearningContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents/{learningContentId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.learning_content_id", .Str(req.learning_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("learningContentId", distilled.to_value(req.learning_content_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -287,6 +297,7 @@ pub fn delete_learning_course_activities(req: DeleteLearningCourseActivitiesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLearningCourseActivities", method: "EmployeeExperience/DeleteLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities/{learningCourseActivityId}")), ("microsoft_graph.learning_course_activity_id", .Str(req.learning_course_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningCourseActivityId", distilled.to_value(req.learning_course_activity_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -310,6 +321,7 @@ pub fn delete_learning_course_activities_by_externalcourse_activity_id(req: Dele
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLearningCourseActivitiesByExternalcourseActivityId", method: "EmployeeExperience/DeleteLearningCourseActivitiesByExternalcourseActivityId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningCourseActivities(externalcourseActivityId='{externalcourseActivityId}')")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.externalcourse_activity_id", .Str(req.externalcourse_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("externalcourseActivityId", distilled.to_value(req.externalcourse_activity_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -330,6 +342,7 @@ pub fn delete_learning_providers(req: DeleteLearningProvidersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLearningProviders", method: "EmployeeExperience/DeleteLearningProviders", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -352,6 +365,7 @@ pub fn delete_learning_providers_learning_course_activities(req: DeleteLearningP
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLearningProvidersLearningCourseActivities", method: "EmployeeExperience/DeleteLearningProvidersLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningCourseActivities/{learningCourseActivityId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.learning_course_activity_id", .Str(req.learning_course_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("learningCourseActivityId", distilled.to_value(req.learning_course_activity_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -373,6 +387,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMembers", method: "EmployeeExperience/DeleteMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -400,6 +415,7 @@ pub fn get_by_externalcourse_activity_id(req: GetByExternalcourseActivityIdReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByExternalcourseActivityId", method: "EmployeeExperience/GetByExternalcourseActivityId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities(externalcourseActivityId='{externalcourseActivityId}')")), ("microsoft_graph.externalcourse_activity_id", .Str(req.externalcourse_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalcourseActivityId", distilled.to_value(req.externalcourse_activity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByExternalcourseActivityIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -429,6 +445,7 @@ pub fn get_by_external_id(req: GetByExternalIdRequest) -> GetByExternalIdRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByExternalId", method: "EmployeeExperience/GetByExternalId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents(externalId='{externalId}')")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("externalId", distilled.to_value(req.external_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -459,6 +476,7 @@ pub fn get_by_user_principal_name(req: GetByUserPrincipalNameRequest) -> GetByUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByUserPrincipalName", method: "EmployeeExperience/GetByUserPrincipalName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners(userPrincipalName='{userPrincipalName}')")), ("microsoft_graph.community_id", .Str(req.community_id.clone())), ("microsoft_graph.user_principal_name", .Str(req.user_principal_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("userPrincipalName", distilled.to_value(req.user_principal_name)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByUserPrincipalNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -484,6 +502,7 @@ pub fn get_communities(req: GetCommunitiesRequest) -> GetCommunitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCommunities", method: "EmployeeExperience/GetCommunities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -504,6 +523,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "EmployeeExperience/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -523,6 +543,7 @@ pub fn get_employee_experience(req: GetEmployeeExperienceRequest) -> EmployeeExp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmployeeExperience", method: "EmployeeExperience/GetEmployeeExperience", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<EmployeeExperience2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -549,6 +570,7 @@ pub fn get_engagement_async_operations(req: GetEngagementAsyncOperationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEngagementAsyncOperations", method: "EmployeeExperience/GetEngagementAsyncOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/engagementAsyncOperations/{engagementAsyncOperationId}")), ("microsoft_graph.engagement_async_operation_id", .Str(req.engagement_async_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementAsyncOperationId", distilled.to_value(req.engagement_async_operation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetEngagementAsyncOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -576,6 +598,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroup", method: "EmployeeExperience/GetGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/group")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -604,6 +627,7 @@ pub fn get_learning_contents(req: GetLearningContentsRequest) -> GetLearningCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningContents", method: "EmployeeExperience/GetLearningContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents/{learningContentId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.learning_content_id", .Str(req.learning_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("learningContentId", distilled.to_value(req.learning_content_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLearningContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -626,6 +650,7 @@ pub fn get_learning_contents_count(req: GetLearningContentsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningContentsCount", method: "EmployeeExperience/GetLearningContentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents/$$count")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -652,6 +677,7 @@ pub fn get_learning_course_activities(req: GetLearningCourseActivitiesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningCourseActivities", method: "EmployeeExperience/GetLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities/{learningCourseActivityId}")), ("microsoft_graph.learning_course_activity_id", .Str(req.learning_course_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningCourseActivityId", distilled.to_value(req.learning_course_activity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -680,6 +706,7 @@ pub fn get_learning_course_activities_by_externalcourse_activity_id(req: GetLear
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningCourseActivitiesByExternalcourseActivityId", method: "EmployeeExperience/GetLearningCourseActivitiesByExternalcourseActivityId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningCourseActivities(externalcourseActivityId='{externalcourseActivityId}')")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.externalcourse_activity_id", .Str(req.externalcourse_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("externalcourseActivityId", distilled.to_value(req.externalcourse_activity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLearningCourseActivitiesByExternalcourseActivityIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -700,6 +727,7 @@ pub fn get_learning_course_activities_count(req: GetLearningCourseActivitiesCoun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningCourseActivitiesCount", method: "EmployeeExperience/GetLearningCourseActivitiesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -725,6 +753,7 @@ pub fn get_learning_providers(req: GetLearningProvidersRequest) -> GetLearningPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningProviders", method: "EmployeeExperience/GetLearningProviders", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLearningProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -752,6 +781,7 @@ pub fn get_learning_providers_learning_course_activities(req: GetLearningProvide
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningProvidersLearningCourseActivities", method: "EmployeeExperience/GetLearningProvidersLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningCourseActivities/{learningCourseActivityId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.learning_course_activity_id", .Str(req.learning_course_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("learningCourseActivityId", distilled.to_value(req.learning_course_activity_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLearningProvidersLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -774,6 +804,7 @@ pub fn get_learning_providers_learning_course_activities_count(req: GetLearningP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLearningProvidersLearningCourseActivitiesCount", method: "EmployeeExperience/GetLearningProvidersLearningCourseActivitiesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningCourseActivities/$$count")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -804,6 +835,7 @@ pub fn get_mailbox_settings(req: GetMailboxSettingsRequest) -> MailboxSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMailboxSettings", method: "EmployeeExperience/GetMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners/{userId}/mailboxSettings")), ("microsoft_graph.community_id", .Str(req.community_id.clone())), ("microsoft_graph.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("userId", distilled.to_value(req.user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -831,6 +863,7 @@ pub fn get_members(req: GetMembersRequest) -> GetMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembers", method: "EmployeeExperience/GetMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -853,6 +886,7 @@ pub fn get_members_count(req: GetMembersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMembersCount", method: "EmployeeExperience/GetMembersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/$$count")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -882,6 +916,7 @@ pub fn get_owners(req: GetOwnersRequest) -> GetOwnersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwners", method: "EmployeeExperience/GetOwners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners/{userId}")), ("microsoft_graph.community_id", .Str(req.community_id.clone())), ("microsoft_graph.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("userId", distilled.to_value(req.user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOwnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -904,6 +939,7 @@ pub fn get_owners_count(req: GetOwnersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersCount", method: "EmployeeExperience/GetOwnersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners/$$count")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -928,6 +964,7 @@ pub fn get_owners_service_provisioning_errors_count(req: GetOwnersServiceProvisi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersServiceProvisioningErrorsCount", method: "EmployeeExperience/GetOwnersServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners/{userId}/serviceProvisioningErrors/$$count")), ("microsoft_graph.community_id", .Str(req.community_id.clone())), ("microsoft_graph.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("userId", distilled.to_value(req.user_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -953,6 +990,7 @@ pub fn get_roles(req: GetRolesRequest) -> GetRolesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRoles", method: "EmployeeExperience/GetRoles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -975,6 +1013,7 @@ pub fn get_service_provisioning_errors_count(req: GetServiceProvisioningErrorsCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceProvisioningErrorsCount", method: "EmployeeExperience/GetServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/group/serviceProvisioningErrors/$$count")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1003,6 +1042,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUser", method: "EmployeeExperience/GetUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}/user")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1033,6 +1073,7 @@ pub fn get_user_mailbox_settings(req: GetUserMailboxSettingsRequest) -> MailboxS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUserMailboxSettings", method: "EmployeeExperience/GetUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}/user/mailboxSettings")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1057,6 +1098,7 @@ pub fn get_user_service_provisioning_errors_count(req: GetUserServiceProvisionin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUserServiceProvisioningErrorsCount", method: "EmployeeExperience/GetUserServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}/user/serviceProvisioningErrors/$$count")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1102,6 +1144,7 @@ pub fn list_communities(req: ListCommunitiesRequest) -> ListCommunitiesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListCommunities", method: "EmployeeExperience/ListCommunities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1182,6 +1225,7 @@ pub fn list_engagement_async_operations(req: ListEngagementAsyncOperationsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListEngagementAsyncOperations", method: "EmployeeExperience/ListEngagementAsyncOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/engagementAsyncOperations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListEngagementAsyncOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1264,6 +1308,7 @@ pub fn list_learning_contents(req: ListLearningContentsRequest) -> ListLearningC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLearningContents", method: "EmployeeExperience/ListLearningContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLearningContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1344,6 +1389,7 @@ pub fn list_learning_course_activities(req: ListLearningCourseActivitiesRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLearningCourseActivities", method: "EmployeeExperience/ListLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1424,6 +1470,7 @@ pub fn list_learning_providers(req: ListLearningProvidersRequest) -> ListLearnin
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLearningProviders", method: "EmployeeExperience/ListLearningProviders", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLearningProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1506,6 +1553,7 @@ pub fn list_learning_providers_learning_course_activities(req: ListLearningProvi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLearningProvidersLearningCourseActivities", method: "EmployeeExperience/ListLearningProvidersLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningCourseActivities")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLearningProvidersLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1587,6 +1635,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMembers", method: "EmployeeExperience/ListMembers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1670,6 +1719,7 @@ pub fn list_owners(req: ListOwnersRequest) -> ListOwnersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOwners", method: "EmployeeExperience/ListOwners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOwnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1755,6 +1805,7 @@ pub fn list_owners_service_provisioning_errors(req: ListOwnersServiceProvisionin
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOwnersServiceProvisioningErrors", method: "EmployeeExperience/ListOwnersServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners/{userId}/serviceProvisioningErrors")), ("microsoft_graph.community_id", .Str(req.community_id.clone())), ("microsoft_graph.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("userId", distilled.to_value(req.user_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOwnersServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1834,6 +1885,7 @@ pub fn list_roles(req: ListRolesRequest) -> ListRolesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRoles", method: "EmployeeExperience/ListRoles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1917,6 +1969,7 @@ pub fn list_service_provisioning_errors(req: ListServiceProvisioningErrorsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListServiceProvisioningErrors", method: "EmployeeExperience/ListServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/group/serviceProvisioningErrors")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2002,6 +2055,7 @@ pub fn list_user_service_provisioning_errors(req: ListUserServiceProvisioningErr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListUserServiceProvisioningErrors", method: "EmployeeExperience/ListUserServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}/user/serviceProvisioningErrors")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListUserServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2065,6 +2119,7 @@ pub fn update_by_externalcourse_activity_id(req: UpdateByExternalcourseActivityI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateByExternalcourseActivityId", method: "EmployeeExperience/UpdateByExternalcourseActivityId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities(externalcourseActivityId='{externalcourseActivityId}')")), ("microsoft_graph.externalcourse_activity_id", .Str(req.externalcourse_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalcourseActivityId", distilled.to_value(req.externalcourse_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateByExternalcourseActivityIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2108,6 +2163,7 @@ pub fn update_by_external_id(req: UpdateByExternalIdRequest) -> UpdateByExternal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateByExternalId", method: "EmployeeExperience/UpdateByExternalId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents(externalId='{externalId}')")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("externalId", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2134,6 +2190,7 @@ pub fn update_communities(req: UpdateCommunitiesRequest) -> UpdateCommunitiesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateCommunities", method: "EmployeeExperience/UpdateCommunities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}")), ("microsoft_graph.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2154,6 +2211,7 @@ pub fn update_employee_experience(req: UpdateEmployeeExperienceRequest) -> Emplo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateEmployeeExperience", method: "EmployeeExperience/UpdateEmployeeExperience", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<EmployeeExperience2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2197,6 +2255,7 @@ pub fn update_learning_contents(req: UpdateLearningContentsRequest) -> UpdateLea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLearningContents", method: "EmployeeExperience/UpdateLearningContents", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}/learningContents/{learningContentId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.learning_content_id", .Str(req.learning_content_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id)), ("learningContentId", distilled.to_value(req.learning_content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLearningContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2226,6 +2285,7 @@ pub fn update_learning_course_activities(req: UpdateLearningCourseActivitiesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLearningCourseActivities", method: "EmployeeExperience/UpdateLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningCourseActivities/{learningCourseActivityId}")), ("microsoft_graph.learning_course_activity_id", .Str(req.learning_course_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningCourseActivityId", distilled.to_value(req.learning_course_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2257,6 +2317,7 @@ pub fn update_learning_course_activities_by_externalcourse_activity_id(req: Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLearningCourseActivitiesByExternalcourseActivityId", method: "EmployeeExperience/UpdateLearningCourseActivitiesByExternalcourseActivityId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProvider_id}/learningCourseActivities(externalcourseActivityId='{externalcourseActivityId}')")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.externalcourse_activity_id", .Str(req.externalcourse_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProvider_id", distilled.to_value(req.learning_provider_id)), ("externalcourseActivityId", distilled.to_value(req.externalcourse_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLearningCourseActivitiesByExternalcourseActivityIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2286,6 +2347,7 @@ pub fn update_learning_providers(req: UpdateLearningProvidersRequest) -> UpdateL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLearningProviders", method: "EmployeeExperience/UpdateLearningProviders", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProviderId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProviderId", distilled.to_value(req.learning_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLearningProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2317,6 +2379,7 @@ pub fn update_learning_providers_learning_course_activities(req: UpdateLearningP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLearningProvidersLearningCourseActivities", method: "EmployeeExperience/UpdateLearningProvidersLearningCourseActivities", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/learningProviders/{learningProvider_id}/learningCourseActivities/{learningCourseActivityId}")), ("microsoft_graph.learning_provider_id", .Str(req.learning_provider_id.clone())), ("microsoft_graph.learning_course_activity_id", .Str(req.learning_course_activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("learningProvider_id", distilled.to_value(req.learning_provider_id)), ("learningCourseActivityId", distilled.to_value(req.learning_course_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLearningProvidersLearningCourseActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2350,6 +2413,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMailboxSettings", method: "EmployeeExperience/UpdateMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/communities/{communityId}/owners/{userId}/mailboxSettings")), ("microsoft_graph.community_id", .Str(req.community_id.clone())), ("microsoft_graph.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2383,6 +2447,7 @@ pub fn update_user_mailbox_settings(req: UpdateUserMailboxSettingsRequest) -> Ma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUserMailboxSettings", method: "EmployeeExperience/UpdateUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}/user/mailboxSettings")), ("microsoft_graph.engagement_role_id", .Str(req.engagement_role_id.clone())), ("microsoft_graph.engagement_role_member_id", .Str(req.engagement_role_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("engagementRoleId", distilled.to_value(req.engagement_role_id)), ("engagementRoleMemberId", distilled.to_value(req.engagement_role_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

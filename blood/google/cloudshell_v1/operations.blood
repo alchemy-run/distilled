@@ -36,6 +36,7 @@ pub fn add_public_key_users_environments(req: AddPublicKeyUsersEnvironmentsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.AddPublicKeyUsersEnvironments", method: "cloudshell/AddPublicKeyUsersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+environment}:addPublicKey")), ("gcp.environment", .Str(req.environment.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_public_key_users_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn authorize_users_environments(req: AuthorizeUsersEnvironmentsRequest) -> O
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.AuthorizeUsersEnvironments", method: "cloudshell/AuthorizeUsersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}:authorize")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["accessToken", "idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_users_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.CancelOperations", method: "cloudshell/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +160,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudshell.DeleteOperations", method: "cloudshell/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn generate_access_token_users_environments(req: GenerateAccessTokenUsersEnv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GenerateAccessTokenUsersEnvironments", method: "cloudshell/GenerateAccessTokenUsersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+environment}:generateAccessToken")), ("gcp.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("expireTime", distilled.told(req.expire_time)), ("environment", distilled.to_value(req.environment)), ("ttl", distilled.told(req.ttl))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => generate_access_token_users_environments_match(f) }, { res, mode => distilled.json_body<GenerateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +228,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GetOperations", method: "cloudshell/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +257,7 @@ pub fn get_users_environments(req: GetUsersEnvironmentsRequest) -> Environment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GetUsersEnvironments", method: "cloudshell/GetUsersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_environments_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +299,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.ListOperations", method: "cloudshell/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +355,7 @@ pub fn remove_public_key_users_environments(req: RemovePublicKeyUsersEnvironment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.RemovePublicKeyUsersEnvironments", method: "cloudshell/RemovePublicKeyUsersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+environment}:removePublicKey")), ("gcp.environment", .Str(req.environment.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_public_key_users_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +400,7 @@ pub fn start_users_environments(req: StartUsersEnvironmentsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.StartUsersEnvironments", method: "cloudshell/StartUsersEnvironments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudshell")), ("url.template", .Str("v1/{+name}:start")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["accessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => start_users_environments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

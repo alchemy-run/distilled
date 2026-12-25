@@ -21,6 +21,7 @@ pub fn check_ekm_connection(req: CheckEkmConnectionRequest) -> EkmProxyInfo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.CheckEkmConnection", method: "KeyvaultAdministration/CheckEkmConnection", system: "azure-api", attributes: [("url.template", .Str("/ekm/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EkmProxyInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_ekm_connection(req: CreateEkmConnectionRequest) -> EkmConnection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.CreateEkmConnection", method: "KeyvaultAdministration/CreateEkmConnection", system: "azure-api", attributes: [("url.template", .Str("/ekm/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EkmConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn create_role_assignment(req: CreateRoleAssignmentRequest) -> RoleAssignmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.CreateRoleAssignment", method: "KeyvaultAdministration/CreateRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_assignment_name", .Str(req.role_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("roleAssignmentName", distilled.to_value(req.role_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn delete_ekm_connection(req: DeleteEkmConnectionRequest) -> EkmConnection
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.DeleteEkmConnection", method: "KeyvaultAdministration/DeleteEkmConnection", system: "azure-api", attributes: [("url.template", .Str("/ekm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EkmConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn delete_role_assignment(req: DeleteRoleAssignmentRequest) -> RoleAssignmen
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.DeleteRoleAssignment", method: "KeyvaultAdministration/DeleteRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_assignment_name", .Str(req.role_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("roleAssignmentName", distilled.to_value(req.role_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -134,6 +139,7 @@ pub fn delete_role_definition(req: DeleteRoleDefinitionRequest) -> RoleDefinitio
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.DeleteRoleDefinition", method: "KeyvaultAdministration/DeleteRoleDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_definition_name", .Str(req.role_definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("roleDefinitionName", distilled.to_value(req.role_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn full_backup(req: FullBackupRequest) -> FullBackupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.FullBackup", method: "KeyvaultAdministration/FullBackup", system: "azure-api", attributes: [("url.template", .Str("/backup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => full_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn full_backup_status(req: FullBackupStatusRequest) -> FullBackupOperation
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.FullBackupStatus", method: "KeyvaultAdministration/FullBackupStatus", system: "azure-api", attributes: [("url.template", .Str("/backup/{jobId}/pending")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FullBackupOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn full_restore_operation(req: FullRestoreOperationRequest) -> FullRestoreOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.FullRestoreOperation", method: "KeyvaultAdministration/FullRestoreOperation", system: "azure-api", attributes: [("url.template", .Str("/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => full_restore_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -237,6 +246,7 @@ pub fn get_ekm_certificate(req: GetEkmCertificateRequest) -> EkmProxyClientCerti
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.GetEkmCertificate", method: "KeyvaultAdministration/GetEkmCertificate", system: "azure-api", attributes: [("url.template", .Str("/ekm/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EkmProxyClientCertificateInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -255,6 +265,7 @@ pub fn get_ekm_connection(req: GetEkmConnectionRequest) -> EkmConnection
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.GetEkmConnection", method: "KeyvaultAdministration/GetEkmConnection", system: "azure-api", attributes: [("url.template", .Str("/ekm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EkmConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -275,6 +286,7 @@ pub fn get_role_assignment(req: GetRoleAssignmentRequest) -> RoleAssignment
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.GetRoleAssignment", method: "KeyvaultAdministration/GetRoleAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleAssignments/{roleAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_assignment_name", .Str(req.role_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("roleAssignmentName", distilled.to_value(req.role_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -295,6 +307,7 @@ pub fn get_role_definition(req: GetRoleDefinitionRequest) -> RoleDefinition
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.GetRoleDefinition", method: "KeyvaultAdministration/GetRoleDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_definition_name", .Str(req.role_definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("roleDefinitionName", distilled.to_value(req.role_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -313,6 +326,7 @@ pub fn get_setting(req: GetSettingRequest) -> Setting
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.GetSetting", method: "KeyvaultAdministration/GetSetting", system: "azure-api", attributes: [("url.template", .Str("/settings/{settingName}")), ("azure.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Setting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -331,6 +345,7 @@ pub fn get_settings(req: GetSettingsRequest) -> SettingsListResult
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.GetSettings", method: "KeyvaultAdministration/GetSettings", system: "azure-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SettingsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -354,6 +369,7 @@ pub fn list_role_assignment_for_scope(req: ListRoleAssignmentForScopeRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.ListRoleAssignmentForScope", method: "KeyvaultAdministration/ListRoleAssignmentForScope", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +427,7 @@ pub fn list_role_definitions(req: ListRoleDefinitionsRequest) -> RoleDefinitionL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.ListRoleDefinitions", method: "KeyvaultAdministration/ListRoleDefinitions", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleDefinitions")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinitionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -478,6 +495,7 @@ pub fn pre_full_backup(req: PreFullBackupRequest) -> PreFullBackupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.PreFullBackup", method: "KeyvaultAdministration/PreFullBackup", system: "azure-api", attributes: [("url.template", .Str("/prebackup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pre_full_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -510,6 +528,7 @@ pub fn pre_full_restore_operation(req: PreFullRestoreOperationRequest) -> PreFul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.PreFullRestoreOperation", method: "KeyvaultAdministration/PreFullRestoreOperation", system: "azure-api", attributes: [("url.template", .Str("/prerestore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pre_full_restore_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -529,6 +548,7 @@ pub fn restore_status(req: RestoreStatusRequest) -> RestoreOperation
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.RestoreStatus", method: "KeyvaultAdministration/RestoreStatus", system: "azure-api", attributes: [("url.template", .Str("/restore/{jobId}/pending")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RestoreOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -555,6 +575,7 @@ pub fn role_definitions_create_or_update(req: RoleDefinitionsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.RoleDefinitionsCreateOrUpdate", method: "KeyvaultAdministration/RoleDefinitionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope+}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Authorization")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.role_definition_name", .Str(req.role_definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("scope", distilled.to_value(req.r#scope)), ("roleDefinitionName", distilled.to_value(req.role_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -590,6 +611,7 @@ pub fn selective_key_restore_operation(req: SelectiveKeyRestoreOperationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.SelectiveKeyRestoreOperation", method: "KeyvaultAdministration/SelectiveKeyRestoreOperation", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/restore")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => selective_key_restore_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -609,6 +631,7 @@ pub fn selective_key_restore_status(req: SelectiveKeyRestoreStatusRequest) -> Se
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.SelectiveKeyRestoreStatus", method: "KeyvaultAdministration/SelectiveKeyRestoreStatus", system: "azure-api", attributes: [("url.template", .Str("/restore/{jobId}/pending")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SelectiveKeyRestoreOperation2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -637,6 +660,7 @@ pub fn update_ekm_connection(req: UpdateEkmConnectionRequest) -> EkmConnection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.UpdateEkmConnection", method: "KeyvaultAdministration/UpdateEkmConnection", system: "azure-api", attributes: [("url.template", .Str("/ekm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EkmConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -662,6 +686,7 @@ pub fn update_setting(req: UpdateSettingRequest) -> Setting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultAdministration.UpdateSetting", method: "KeyvaultAdministration/UpdateSetting", system: "azure-api", attributes: [("url.template", .Str("/settings/{settingName}")), ("azure.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Setting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

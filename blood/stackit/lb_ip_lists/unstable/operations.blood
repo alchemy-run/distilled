@@ -28,6 +28,7 @@ pub fn delete_ip_list(req: DeleteIPListRequest) -> std.json.Value
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteIPList", method: "LbIpLists/DeleteIPList", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{region}/ip-lists/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_list_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_ip_list(req: GetIPListRequest) -> GetIPListResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetIPList", method: "LbIpLists/GetIPList", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{region}/ip-lists/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ip_list_match(f) }, { res, mode => distilled.json_body<GetIPListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_quota(req: GetQuotaRequest) -> GetQuotaResponse
     target.push("/quotas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetQuota", method: "LbIpLists/GetQuota", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{region}/quotas")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quota_match(f) }, { res, mode => distilled.json_body<GetQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn list_ip_lists(req: ListIPListsRequest) -> ListIPListsResponse
     target.push("/ip-lists")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListIPLists", method: "LbIpLists/ListIPLists", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{region}/ip-lists")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ip_lists_match(f) }, { res, mode => distilled.json_body<ListIPListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +160,7 @@ pub fn upload_ip_list(req: UploadIPListRequest) -> GetIPListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UploadIPList", method: "LbIpLists/UploadIPList", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/regions/{region}/ip-lists/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_ip_list_match(f) }, { res, mode => distilled.json_body<GetIPListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

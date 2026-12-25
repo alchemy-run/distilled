@@ -19,6 +19,7 @@ pub fn check_user_access(req: CheckUserAccessRequest) -> CheckUserAccessResponse
     distilled.push_label(mut target, "resource_id", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.CheckUserAccess", method: "Users/CheckUserAccess", system: "whop-api", attributes: [("url.template", .Str("/users/{id}/access/{resource_id}")), ("whop.id", .Str(req.id.clone())), ("whop.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("resource_id", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<CheckUserAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_oauth_grant(req: CreateOauthGrantRequest) -> OauthGrant
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateOauthGrant", method: "Users/CreateOauthGrant", system: "whop-api", attributes: [("url.template", .Str("/users/me/oauth_grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_oauth_grant_match(f) }, { res, mode => distilled.json_body<OauthGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn create_passkey(req: CreatePasskeyRequest) -> Passkey
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreatePasskey", method: "Users/CreatePasskey", system: "whop-api", attributes: [("url.template", .Str("/users/me/passkeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_passkey_match(f) }, { res, mode => distilled.json_body<Passkey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn create_passkey_challenge(req: CreatePasskeyChallengeRequest) -> PasskeyCh
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreatePasskeyChallenge", method: "Users/CreatePasskeyChallenge", system: "whop-api", attributes: [("url.template", .Str("/users/me/passkeys/challenge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_passkey_challenge_match(f) }, { res, mode => distilled.json_body<PasskeyChallenge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn delete_passkey(req: DeletePasskeyRequest) -> DeletePasskeyResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Whop.DeletePasskey", method: "Users/DeletePasskey", system: "whop-api", attributes: [("url.template", .Str("/users/me/passkeys/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_passkey_match(f) }, { res, mode => distilled.json_body<DeletePasskeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn get_current_user(req: GetCurrentUserRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCurrentUser", method: "Users/GetCurrentUser", system: "whop-api", attributes: [("url.template", .Str("/users/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_trading", distilled.told(req.include_trading)), ("account_id", distilled.told(req.account_id)), ("include_balance", distilled.told(req.include_balance)), ("include_balance_history", distilled.told(req.include_balance_history)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("interval", distilled.told(req.interval)), ("time_zone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn get_user(req: GetUserRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetUser", method: "Users/GetUser", system: "whop-api", attributes: [("url.template", .Str("/users/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("include_trading", distilled.told(req.include_trading)), ("account_id", distilled.told(req.account_id)), ("include_balance", distilled.told(req.include_balance)), ("include_balance_history", distilled.told(req.include_balance_history)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("interval", distilled.told(req.interval)), ("time_zone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +328,7 @@ pub fn get_user_fees(req: GetUserFeesRequest) -> UserFees
     target.push("/fees")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetUserFees", method: "Users/GetUserFees", system: "whop-api", attributes: [("url.template", .Str("/users/{user_id}/fees")), ("whop.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_fees_match(f) }, { res, mode => distilled.json_body<UserFees>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +347,7 @@ pub fn get_user_preferences(req: GetUserPreferencesRequest) -> UserPreferences
     let target: str = "/users/me/preferences"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetUserPreferences", method: "Users/GetUserPreferences", system: "whop-api", attributes: [("url.template", .Str("/users/me/preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<UserPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -383,6 +392,7 @@ pub fn list_oauth_grants(req: ListOauthGrantsRequest) -> ListOauthGrantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListOauthGrants", method: "Users/ListOauthGrants", system: "whop-api", attributes: [("url.template", .Str("/users/me/oauth_grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.told(req.app_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_oauth_grants_match(f) }, { res, mode => distilled.json_body<ListOauthGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +471,7 @@ pub fn list_passkeys(req: ListPasskeysRequest) -> ListPasskeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPasskeys", method: "Users/ListPasskeys", system: "whop-api", attributes: [("url.template", .Str("/users/me/passkeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_passkeys_match(f) }, { res, mode => distilled.json_body<ListPasskeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +531,7 @@ pub fn list_user_notification_experience_preferences(req: ListUserNotificationEx
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListUserNotificationExperiencePreferences", method: "Users/ListUserNotificationExperiencePreferences", system: "whop-api", attributes: [("url.template", .Str("/users/me/preferences/notifications/experiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListUserNotificationExperiencePreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -591,6 +603,7 @@ pub fn list_user_notification_topic_preferences(req: ListUserNotificationTopicPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListUserNotificationTopicPreferences", method: "Users/ListUserNotificationTopicPreferences", system: "whop-api", attributes: [("url.template", .Str("/users/me/preferences/notifications/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel", distilled.told(req.channel)), ("account_id", distilled.told(req.account_id)), ("team_account_id", distilled.told(req.team_account_id)), ("experience_id", distilled.told(req.experience_id)), ("topic_id", distilled.told(req.topic_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListUserNotificationTopicPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -647,6 +660,7 @@ pub fn list_user_recommended_actions(req: ListUserRecommendedActionsRequest) -> 
     target.push("/recommend_actions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListUserRecommendedActions", method: "Users/ListUserRecommendedActions", system: "whop-api", attributes: [("url.template", .Str("/users/{id}/recommend_actions")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_recommended_actions_match(f) }, { res, mode => distilled.json_body<ListUserRecommendedActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +697,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListUsers", method: "Users/ListUsers", system: "whop-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("context_channel_id", distilled.told(req.context_channel_id)), ("query", distilled.told(req.query)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -747,6 +762,7 @@ pub fn revoke_oauth_grant(req: RevokeOauthGrantRequest) -> OauthGrant
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.RevokeOauthGrant", method: "Users/RevokeOauthGrant", system: "whop-api", attributes: [("url.template", .Str("/users/me/oauth_grants/{id}/revoke")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_oauth_grant_match(f) }, { res, mode => distilled.json_body<OauthGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +798,7 @@ pub fn set_user_notification_preferences(req: SetUserNotificationPreferencesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.SetUserNotificationPreferences", method: "Users/SetUserNotificationPreferences", system: "whop-api", attributes: [("url.template", .Str("/users/me/preferences/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_user_notification_preferences_match(f) }, { res, mode => distilled.json_body<SetUserNotificationPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +837,7 @@ pub fn update_current_user(req: UpdateCurrentUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateCurrentUser", method: "Users/UpdateCurrentUser", system: "whop-api", attributes: [("url.template", .Str("/users/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_current_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +872,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateUser", method: "Users/UpdateUser", system: "whop-api", attributes: [("url.template", .Str("/users/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -887,6 +906,7 @@ pub fn update_user_preferences(req: UpdateUserPreferencesRequest) -> UserPrefere
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateUserPreferences", method: "Users/UpdateUserPreferences", system: "whop-api", attributes: [("url.template", .Str("/users/me/preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_preferences_match(f) }, { res, mode => distilled.json_body<UserPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

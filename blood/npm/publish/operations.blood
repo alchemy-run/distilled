@@ -36,6 +36,7 @@ pub fn publish_package(req: PublishPackageRequest) -> PublishPackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Npm.PublishPackage", method: "Publish/PublishPackage", system: "npm-api", attributes: [("url.template", .Str("/{escapedPackageName}")), ("npm.escaped_package_name", .Str(req.escaped_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("escapedPackageName", distilled.to_value(req.escaped_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<PublishPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)

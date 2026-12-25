@@ -30,6 +30,7 @@ pub fn acknowledge_notification_set_enterprises(req: AcknowledgeNotificationSetE
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.AcknowledgeNotificationSetEnterprises", method: "androidenterprise/AcknowledgeNotificationSetEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/acknowledgeNotificationSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("notificationSetId", distilled.told(req.notification_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_notification_set_enterprises_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn approve_products(req: ApproveProductsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.ApproveProducts", method: "androidenterprise/ApproveProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}/approve")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn complete_signup_enterprises(req: CompleteSignupEnterprisesRequest) -> Ent
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.CompleteSignupEnterprises", method: "androidenterprise/CompleteSignupEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/completeSignup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseToken", distilled.told_secret(req.enterprise_token is .Some(_))), ("completionToken", distilled.told_secret(req.completion_token is .Some(_)))], ["completionToken", "enterpriseToken"], [], []) }
     match move distilled.execute(op, to, call, { f => complete_signup_enterprises_match(f) }, { res, mode => distilled.json_body<Enterprise>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn create_enrollment_tokens(req: CreateEnrollmentTokensRequest) -> Enrollmen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.CreateEnrollmentTokens", method: "androidenterprise/CreateEnrollmentTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/enrollmentTokens")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_enrollment_tokens_match(f) }, { res, mode => distilled.json_body<EnrollmentToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +211,7 @@ pub fn create_web_token_enterprises(req: CreateWebTokenEnterprisesRequest) -> Ad
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.CreateWebTokenEnterprises", method: "androidenterprise/CreateWebTokenEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/createWebToken")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_web_token_enterprises_match(f) }, { res, mode => distilled.json_body<AdministratorWebToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn delete_entitlements(req: DeleteEntitlementsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteEntitlements", method: "androidenterprise/DeleteEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/entitlements/{entitlementId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.entitlement_id", .Str(req.entitlement_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("entitlementId", distilled.to_value(req.entitlement_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entitlements_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +291,7 @@ pub fn delete_installs(req: DeleteInstallsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteInstalls", method: "androidenterprise/DeleteInstalls", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/installs/{installId}")), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.install_id", .Str(req.install_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deviceId", distilled.to_value(req.device_id)), ("userId", distilled.to_value(req.user_id)), ("installId", distilled.to_value(req.install_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_installs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +330,7 @@ pub fn delete_managedconfigurationsfordevice(req: DeleteManagedconfigurationsfor
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteManagedconfigurationsfordevice", method: "androidenterprise/DeleteManagedconfigurationsfordevice", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/managedConfigurationsForDevice/{managedConfigurationForDeviceId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.managed_configuration_for_device_id", .Str(req.managed_configuration_for_device_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("deviceId", distilled.to_value(req.device_id)), ("managedConfigurationForDeviceId", distilled.to_value(req.managed_configuration_for_device_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managedconfigurationsfordevice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +367,7 @@ pub fn delete_managedconfigurationsforuser(req: DeleteManagedconfigurationsforus
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteManagedconfigurationsforuser", method: "androidenterprise/DeleteManagedconfigurationsforuser", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/managedConfigurationsForUser/{managedConfigurationForUserId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.managed_configuration_for_user_id", .Str(req.managed_configuration_for_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id)), ("managedConfigurationForUserId", distilled.to_value(req.managed_configuration_for_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managedconfigurationsforuser_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +405,7 @@ pub fn delete_serviceaccountkeys(req: DeleteServiceaccountkeysRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteServiceaccountkeys", method: "androidenterprise/DeleteServiceaccountkeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/serviceAccountKeys/{keyId}")), ("gcp.key_id", .Str(req.key_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("keyId", distilled.to_value(req.key_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_serviceaccountkeys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +443,7 @@ pub fn delete_storelayoutclusters(req: DeleteStorelayoutclustersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteStorelayoutclusters", method: "androidenterprise/DeleteStorelayoutclusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}/clusters/{clusterId}")), ("gcp.cluster_id", .Str(req.cluster_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterId", distilled.to_value(req.cluster_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storelayoutclusters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +480,7 @@ pub fn delete_storelayoutpages(req: DeleteStorelayoutpagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteStorelayoutpages", method: "androidenterprise/DeleteStorelayoutpages", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storelayoutpages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +516,7 @@ pub fn delete_users(req: DeleteUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteUsers", method: "androidenterprise/DeleteUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +552,7 @@ pub fn delete_webapps(req: DeleteWebappsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.DeleteWebapps", method: "androidenterprise/DeleteWebapps", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/webApps/{webAppId}")), ("gcp.web_app_id", .Str(req.web_app_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("webAppId", distilled.to_value(req.web_app_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webapps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +598,7 @@ pub fn enroll_enterprises(req: EnrollEnterprisesRequest) -> Enterprise
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.EnrollEnterprises", method: "androidenterprise/EnrollEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/enroll"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_enterprises_match(f) }, { res, mode => distilled.json_body<Enterprise>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +638,7 @@ pub fn force_report_upload_devices(req: ForceReportUploadDevicesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ForceReportUploadDevices", method: "androidenterprise/ForceReportUploadDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/forceReportUpload")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => force_report_upload_devices_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +684,7 @@ pub fn generate_approval_url_products(req: GenerateApprovalUrlProductsRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GenerateApprovalUrlProducts", method: "androidenterprise/GenerateApprovalUrlProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}/generateApprovalUrl")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("languageCode", distilled.told(req.language_code)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_approval_url_products_match(f) }, { res, mode => distilled.json_body<ProductsGenerateApprovalUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +723,7 @@ pub fn generate_authentication_token_users(req: GenerateAuthenticationTokenUsers
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GenerateAuthenticationTokenUsers", method: "androidenterprise/GenerateAuthenticationTokenUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/authenticationToken")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => generate_authentication_token_users_match(f) }, { res, mode => distilled.json_body<AuthenticationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +765,7 @@ pub fn generate_enterprise_upgrade_url_enterprises(req: GenerateEnterpriseUpgrad
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GenerateEnterpriseUpgradeUrlEnterprises", method: "androidenterprise/GenerateEnterpriseUpgradeUrlEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/generateEnterpriseUpgradeUrl")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("adminEmail", distilled.told(req.admin_email)), ("allowedDomains", distilled.told(req.allowed_domains)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_enterprise_upgrade_url_enterprises_match(f) }, { res, mode => distilled.json_body<GenerateEnterpriseUpgradeUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +806,7 @@ pub fn generate_signup_url_enterprises(req: GenerateSignupUrlEnterprisesRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GenerateSignupUrlEnterprises", method: "androidenterprise/GenerateSignupUrlEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/signupUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("callbackUrl", distilled.told(req.callback_url)), ("adminEmail", distilled.told(req.admin_email)), ("allowedDomains", distilled.told(req.allowed_domains))], [], ["completionToken"], []) }
     match move distilled.execute(op, to, call, { f => generate_signup_url_enterprises_match(f) }, { res, mode => distilled.json_body<SignupInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +847,7 @@ pub fn get_app_restrictions_schema_products(req: GetAppRestrictionsSchemaProduct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetAppRestrictionsSchemaProducts", method: "androidenterprise/GetAppRestrictionsSchemaProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}/appRestrictionsSchema")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("language", distilled.told(req.language)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_restrictions_schema_products_match(f) }, { res, mode => distilled.json_body<AppRestrictionsSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +880,7 @@ pub fn get_available_product_set_users(req: GetAvailableProductSetUsersRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetAvailableProductSetUsers", method: "androidenterprise/GetAvailableProductSetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/availableProductSet")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_available_product_set_users_match(f) }, { res, mode => distilled.json_body<ProductSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -891,6 +913,7 @@ pub fn get_devices(req: GetDevicesRequest) -> Device
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetDevices", method: "androidenterprise/GetDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}")), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deviceId", distilled.to_value(req.device_id)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_devices_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +943,7 @@ pub fn get_enterprises(req: GetEnterprisesRequest) -> Enterprise
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetEnterprises", method: "androidenterprise/GetEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enterprises_match(f) }, { res, mode => distilled.json_body<Enterprise>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +978,7 @@ pub fn get_entitlements(req: GetEntitlementsRequest) -> Entitlement
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetEntitlements", method: "androidenterprise/GetEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/entitlements/{entitlementId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.entitlement_id", .Str(req.entitlement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id)), ("entitlementId", distilled.to_value(req.entitlement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entitlements_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1010,7 @@ pub fn get_grouplicenses(req: GetGrouplicensesRequest) -> GroupLicense
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetGrouplicenses", method: "androidenterprise/GetGrouplicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/groupLicenses/{groupLicenseId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.group_license_id", .Str(req.group_license_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("groupLicenseId", distilled.to_value(req.group_license_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_grouplicenses_match(f) }, { res, mode => distilled.json_body<GroupLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1045,7 @@ pub fn get_installs(req: GetInstallsRequest) -> Install
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetInstalls", method: "androidenterprise/GetInstalls", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/installs/{installId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.install_id", .Str(req.install_id.clone())), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("installId", distilled.to_value(req.install_id)), ("deviceId", distilled.to_value(req.device_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_installs_match(f) }, { res, mode => distilled.json_body<Install>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1053,6 +1080,7 @@ pub fn get_managedconfigurationsfordevice(req: GetManagedconfigurationsfordevice
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetManagedconfigurationsfordevice", method: "androidenterprise/GetManagedconfigurationsfordevice", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/managedConfigurationsForDevice/{managedConfigurationForDeviceId}")), ("gcp.managed_configuration_for_device_id", .Str(req.managed_configuration_for_device_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedConfigurationForDeviceId", distilled.to_value(req.managed_configuration_for_device_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managedconfigurationsfordevice_match(f) }, { res, mode => distilled.json_body<ManagedConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1113,7 @@ pub fn get_managedconfigurationsforuser(req: GetManagedconfigurationsforuserRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetManagedconfigurationsforuser", method: "androidenterprise/GetManagedconfigurationsforuser", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/managedConfigurationsForUser/{managedConfigurationForUserId}")), ("gcp.managed_configuration_for_user_id", .Str(req.managed_configuration_for_user_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("managedConfigurationForUserId", distilled.to_value(req.managed_configuration_for_user_id)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managedconfigurationsforuser_match(f) }, { res, mode => distilled.json_body<ManagedConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1145,7 @@ pub fn get_permissions(req: GetPermissionsRequest) -> Permission
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetPermissions", method: "androidenterprise/GetPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/permissions/{permissionId}")), ("gcp.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permissionId", distilled.to_value(req.permission_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permissions_match(f) }, { res, mode => distilled.json_body<Permission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1177,7 @@ pub fn get_permissions_products(req: GetPermissionsProductsRequest) -> ProductPe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetPermissionsProducts", method: "androidenterprise/GetPermissionsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}/permissions")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permissions_products_match(f) }, { res, mode => distilled.json_body<ProductPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1211,7 @@ pub fn get_products(req: GetProductsRequest) -> Product
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetProducts", method: "androidenterprise/GetProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("language", distilled.told(req.language)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_products_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1254,7 @@ pub fn get_service_account_enterprises(req: GetServiceAccountEnterprisesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetServiceAccountEnterprises", method: "androidenterprise/GetServiceAccountEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/serviceAccount")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("keyType", distilled.told(req.key_type)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], ["data"], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_enterprises_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1296,7 @@ pub fn get_state_devices(req: GetStateDevicesRequest) -> DeviceState
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetStateDevices", method: "androidenterprise/GetStateDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/state")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("deviceId", distilled.to_value(req.device_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_state_devices_match(f) }, { res, mode => distilled.json_body<DeviceState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1330,7 @@ pub fn get_storelayoutclusters(req: GetStorelayoutclustersRequest) -> StoreClust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetStorelayoutclusters", method: "androidenterprise/GetStorelayoutclusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}/clusters/{clusterId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.cluster_id", .Str(req.cluster_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("clusterId", distilled.to_value(req.cluster_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storelayoutclusters_match(f) }, { res, mode => distilled.json_body<StoreCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1362,7 @@ pub fn get_store_layout_enterprises(req: GetStoreLayoutEnterprisesRequest) -> St
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetStoreLayoutEnterprises", method: "androidenterprise/GetStoreLayoutEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_store_layout_enterprises_match(f) }, { res, mode => distilled.json_body<StoreLayout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1394,7 @@ pub fn get_storelayoutpages(req: GetStorelayoutpagesRequest) -> StorePage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetStorelayoutpages", method: "androidenterprise/GetStorelayoutpages", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}")), ("gcp.page_id", .Str(req.page_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageId", distilled.to_value(req.page_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storelayoutpages_match(f) }, { res, mode => distilled.json_body<StorePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1426,7 @@ pub fn get_users(req: GetUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetUsers", method: "androidenterprise/GetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1458,7 @@ pub fn get_webapps(req: GetWebappsRequest) -> WebApp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.GetWebapps", method: "androidenterprise/GetWebapps", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/webApps/{webAppId}")), ("gcp.web_app_id", .Str(req.web_app_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("webAppId", distilled.to_value(req.web_app_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webapps_match(f) }, { res, mode => distilled.json_body<WebApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1503,7 @@ pub fn insert_serviceaccountkeys(req: InsertServiceaccountkeysRequest) -> Servic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.InsertServiceaccountkeys", method: "androidenterprise/InsertServiceaccountkeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/serviceAccountKeys")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], ["data"], ["data"], []) }
     match move distilled.execute(op, to, call, { f => insert_serviceaccountkeys_match(f) }, { res, mode => distilled.json_body<ServiceAccountKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1549,7 @@ pub fn insert_storelayoutclusters(req: InsertStorelayoutclustersRequest) -> Stor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.InsertStorelayoutclusters", method: "androidenterprise/InsertStorelayoutclusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}/clusters")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_storelayoutclusters_match(f) }, { res, mode => distilled.json_body<StoreCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1593,7 @@ pub fn insert_storelayoutpages(req: InsertStorelayoutpagesRequest) -> StorePage
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.InsertStorelayoutpages", method: "androidenterprise/InsertStorelayoutpages", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_storelayoutpages_match(f) }, { res, mode => distilled.json_body<StorePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1642,7 @@ pub fn insert_users(req: InsertUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.InsertUsers", method: "androidenterprise/InsertUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1689,7 @@ pub fn insert_webapps(req: InsertWebappsRequest) -> WebApp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.InsertWebapps", method: "androidenterprise/InsertWebapps", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/webApps")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_webapps_match(f) }, { res, mode => distilled.json_body<WebApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1724,7 @@ pub fn list_devices(req: ListDevicesRequest) -> DevicesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListDevices", method: "androidenterprise/ListDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_match(f) }, { res, mode => distilled.json_body<DevicesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1757,7 @@ pub fn list_enterprises(req: ListEnterprisesRequest) -> EnterprisesListResponse
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListEnterprises", method: "androidenterprise/ListEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enterprises_match(f) }, { res, mode => distilled.json_body<EnterprisesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1745,6 +1791,7 @@ pub fn list_entitlements(req: ListEntitlementsRequest) -> EntitlementsListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListEntitlements", method: "androidenterprise/ListEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/entitlements")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entitlements_match(f) }, { res, mode => distilled.json_body<EntitlementsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1823,7 @@ pub fn list_grouplicenses(req: ListGrouplicensesRequest) -> GroupLicensesListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListGrouplicenses", method: "androidenterprise/ListGrouplicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/groupLicenses")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_grouplicenses_match(f) }, { res, mode => distilled.json_body<GroupLicensesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1809,6 +1857,7 @@ pub fn list_grouplicenseusers(req: ListGrouplicenseusersRequest) -> GroupLicense
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListGrouplicenseusers", method: "androidenterprise/ListGrouplicenseusers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/groupLicenses/{groupLicenseId}/users")), ("gcp.group_license_id", .Str(req.group_license_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupLicenseId", distilled.to_value(req.group_license_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_grouplicenseusers_match(f) }, { res, mode => distilled.json_body<GroupLicenseUsersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1842,6 +1891,7 @@ pub fn list_installs(req: ListInstallsRequest) -> InstallsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListInstalls", method: "androidenterprise/ListInstalls", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/installs")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_installs_match(f) }, { res, mode => distilled.json_body<InstallsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1925,7 @@ pub fn list_managedconfigurationsfordevice(req: ListManagedconfigurationsfordevi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListManagedconfigurationsfordevice", method: "androidenterprise/ListManagedconfigurationsfordevice", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/managedConfigurationsForDevice")), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deviceId", distilled.to_value(req.device_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managedconfigurationsfordevice_match(f) }, { res, mode => distilled.json_body<ManagedConfigurationsForDeviceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1906,6 +1957,7 @@ pub fn list_managedconfigurationsforuser(req: ListManagedconfigurationsforuserRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListManagedconfigurationsforuser", method: "androidenterprise/ListManagedconfigurationsforuser", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/managedConfigurationsForUser")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managedconfigurationsforuser_match(f) }, { res, mode => distilled.json_body<ManagedConfigurationsForUserListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1989,7 @@ pub fn list_managedconfigurationssettings(req: ListManagedconfigurationssettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListManagedconfigurationssettings", method: "androidenterprise/ListManagedconfigurationssettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}/managedConfigurationsSettings")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managedconfigurationssettings_match(f) }, { res, mode => distilled.json_body<ManagedConfigurationsSettingsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1983,6 +2036,7 @@ pub fn list_products(req: ListProductsRequest) -> ProductsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListProducts", method: "androidenterprise/ListProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("approved", distilled.told(req.approved)), ("language", distilled.told(req.language)), ("query", distilled.told(req.query)), ("token", distilled.told(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<ProductsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2015,6 +2069,7 @@ pub fn list_serviceaccountkeys(req: ListServiceaccountkeysRequest) -> ServiceAcc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListServiceaccountkeys", method: "androidenterprise/ListServiceaccountkeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/serviceAccountKeys")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], ["data"], []) }
     match move distilled.execute(op, to, call, { f => list_serviceaccountkeys_match(f) }, { res, mode => distilled.json_body<ServiceAccountKeysListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2047,6 +2102,7 @@ pub fn list_storelayoutclusters(req: ListStorelayoutclustersRequest) -> StoreLay
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListStorelayoutclusters", method: "androidenterprise/ListStorelayoutclusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}/clusters")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storelayoutclusters_match(f) }, { res, mode => distilled.json_body<StoreLayoutClustersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2134,7 @@ pub fn list_storelayoutpages(req: ListStorelayoutpagesRequest) -> StoreLayoutPag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListStorelayoutpages", method: "androidenterprise/ListStorelayoutpages", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storelayoutpages_match(f) }, { res, mode => distilled.json_body<StoreLayoutPagesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2111,6 +2168,7 @@ pub fn list_users(req: ListUsersRequest) -> UsersListResponse
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListUsers", method: "androidenterprise/ListUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<UsersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2199,7 @@ pub fn list_webapps(req: ListWebappsRequest) -> WebAppsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidenterprise.ListWebapps", method: "androidenterprise/ListWebapps", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/webApps")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webapps_match(f) }, { res, mode => distilled.json_body<WebAppsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2184,6 +2243,7 @@ pub fn pull_notification_set_enterprises(req: PullNotificationSetEnterprisesRequ
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.PullNotificationSetEnterprises", method: "androidenterprise/PullNotificationSetEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/pullNotificationSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestMode", distilled.told(req.request_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pull_notification_set_enterprises_match(f) }, { res, mode => distilled.json_body<NotificationSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2281,7 @@ pub fn revoke_device_access_users(req: RevokeDeviceAccessUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidenterprise.RevokeDeviceAccessUsers", method: "androidenterprise/RevokeDeviceAccessUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/deviceAccess")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_device_access_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2316,7 @@ pub fn send_test_push_notification_enterprises(req: SendTestPushNotificationEnte
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.SendTestPushNotificationEnterprises", method: "androidenterprise/SendTestPushNotificationEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/sendTestPushNotification")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_test_push_notification_enterprises_match(f) }, { res, mode => distilled.json_body<EnterprisesSendTestPushNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2294,6 +2356,7 @@ pub fn set_account_enterprises(req: SetAccountEnterprisesRequest) -> EnterpriseA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.SetAccountEnterprises", method: "androidenterprise/SetAccountEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/account")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_account_enterprises_match(f) }, { res, mode => distilled.json_body<EnterpriseAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2403,7 @@ pub fn set_available_product_set_users(req: SetAvailableProductSetUsersRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.SetAvailableProductSetUsers", method: "androidenterprise/SetAvailableProductSetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/availableProductSet")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_available_product_set_users_match(f) }, { res, mode => distilled.json_body<ProductSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2389,6 +2453,7 @@ pub fn set_state_devices(req: SetStateDevicesRequest) -> DeviceState
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.SetStateDevices", method: "androidenterprise/SetStateDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/state")), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deviceId", distilled.to_value(req.device_id)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_state_devices_match(f) }, { res, mode => distilled.json_body<DeviceState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2434,6 +2499,7 @@ pub fn set_store_layout_enterprises(req: SetStoreLayoutEnterprisesRequest) -> St
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.SetStoreLayoutEnterprises", method: "androidenterprise/SetStoreLayoutEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_store_layout_enterprises_match(f) }, { res, mode => distilled.json_body<StoreLayout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2471,6 +2537,7 @@ pub fn unapprove_products(req: UnapproveProductsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.UnapproveProducts", method: "androidenterprise/UnapproveProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/products/{productId}/unapprove")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unapprove_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2504,6 +2571,7 @@ pub fn unenroll_enterprises(req: UnenrollEnterprisesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidenterprise.UnenrollEnterprises", method: "androidenterprise/UnenrollEnterprises", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/unenroll")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_enterprises_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2564,6 +2632,7 @@ pub fn update_devices(req: UpdateDevicesRequest) -> Device
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateDevices", method: "androidenterprise/UpdateDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}")), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deviceId", distilled.to_value(req.device_id)), ("updateMask", distilled.told(req.update_mask)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_devices_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2611,6 +2680,7 @@ pub fn update_entitlements(req: UpdateEntitlementsRequest) -> Entitlement
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateEntitlements", method: "androidenterprise/UpdateEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/entitlements/{entitlementId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.entitlement_id", .Str(req.entitlement_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("install", distilled.told(req.install)), ("entitlementId", distilled.to_value(req.entitlement_id)), ("enterpriseId", distilled.to_value(req.enterprise_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_entitlements_match(f) }, { res, mode => distilled.json_body<Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2658,6 +2728,7 @@ pub fn update_installs(req: UpdateInstallsRequest) -> Install
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateInstalls", method: "androidenterprise/UpdateInstalls", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/installs/{installId}")), ("gcp.install_id", .Str(req.install_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("installId", distilled.to_value(req.install_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("deviceId", distilled.to_value(req.device_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_installs_match(f) }, { res, mode => distilled.json_body<Install>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2705,6 +2776,7 @@ pub fn update_managedconfigurationsfordevice(req: UpdateManagedconfigurationsfor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateManagedconfigurationsfordevice", method: "androidenterprise/UpdateManagedconfigurationsfordevice", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/devices/{deviceId}/managedConfigurationsForDevice/{managedConfigurationForDeviceId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.managed_configuration_for_device_id", .Str(req.managed_configuration_for_device_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("managedConfigurationForDeviceId", distilled.to_value(req.managed_configuration_for_device_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managedconfigurationsfordevice_match(f) }, { res, mode => distilled.json_body<ManagedConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2754,6 +2826,7 @@ pub fn update_managedconfigurationsforuser(req: UpdateManagedconfigurationsforus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateManagedconfigurationsforuser", method: "androidenterprise/UpdateManagedconfigurationsforuser", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}/managedConfigurationsForUser/{managedConfigurationForUserId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.managed_configuration_for_user_id", .Str(req.managed_configuration_for_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("managedConfigurationForUserId", distilled.to_value(req.managed_configuration_for_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managedconfigurationsforuser_match(f) }, { res, mode => distilled.json_body<ManagedConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2800,6 +2873,7 @@ pub fn update_storelayoutclusters(req: UpdateStorelayoutclustersRequest) -> Stor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateStorelayoutclusters", method: "androidenterprise/UpdateStorelayoutclusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}/clusters/{clusterId}")), ("gcp.cluster_id", .Str(req.cluster_id.clone())), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterId", distilled.to_value(req.cluster_id)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_storelayoutclusters_match(f) }, { res, mode => distilled.json_body<StoreCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2844,6 +2918,7 @@ pub fn update_storelayoutpages(req: UpdateStorelayoutpagesRequest) -> StorePage
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateStorelayoutpages", method: "androidenterprise/UpdateStorelayoutpages", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/storeLayout/pages/{pageId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_storelayoutpages_match(f) }, { res, mode => distilled.json_body<StorePage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2968,7 @@ pub fn update_users(req: UpdateUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateUsers", method: "androidenterprise/UpdateUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/users/{userId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2939,6 +3015,7 @@ pub fn update_webapps(req: UpdateWebappsRequest) -> WebApp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidenterprise.UpdateWebapps", method: "androidenterprise/UpdateWebapps", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidenterprise")), ("url.template", .Str("androidenterprise/v1/enterprises/{enterpriseId}/webApps/{webAppId}")), ("gcp.enterprise_id", .Str(req.enterprise_id.clone())), ("gcp.web_app_id", .Str(req.web_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enterpriseId", distilled.to_value(req.enterprise_id)), ("webAppId", distilled.to_value(req.web_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webapps_match(f) }, { res, mode => distilled.json_body<WebApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

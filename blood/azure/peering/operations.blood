@@ -25,6 +25,7 @@ pub fn check_service_provider_availability(req: CheckServiceProviderAvailability
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Peering.CheckServiceProviderAvailability", method: "Peering/CheckServiceProviderAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/checkServiceProviderAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckServiceProviderAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn connection_monitor_tests_create_or_update(req: ConnectionMonitorTestsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.ConnectionMonitorTestsCreateOrUpdate", method: "Peering/ConnectionMonitorTestsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/connectionMonitorTests/{connectionMonitorTestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone())), ("azure.connection_monitor_test_name", .Str(req.connection_monitor_test_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("connectionMonitorTestName", distilled.to_value(req.connection_monitor_test_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectionMonitorTestsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn delete_connection_monitor_test(req: DeleteConnectionMonitorTestRequest) -
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeleteConnectionMonitorTest", method: "Peering/DeleteConnectionMonitorTest", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/connectionMonitorTests/{connectionMonitorTestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone())), ("azure.connection_monitor_test_name", .Str(req.connection_monitor_test_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("connectionMonitorTestName", distilled.to_value(req.connection_monitor_test_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn delete_peer_asn(req: DeletePeerAsnRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeletePeerAsn", method: "Peering/DeletePeerAsn", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peerAsns/{peerAsnName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.peer_asn_name", .Str(req.peer_asn_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peerAsnName", distilled.to_value(req.peer_asn_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn delete_peering(req: DeletePeeringRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeletePeering", method: "Peering/DeletePeering", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn delete_peering_service(req: DeletePeeringServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeletePeeringService", method: "Peering/DeletePeeringService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn delete_prefix(req: DeletePrefixRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeletePrefix", method: "Peering/DeletePrefix", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/prefixes/{prefixName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone())), ("azure.prefix_name", .Str(req.prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("prefixName", distilled.to_value(req.prefix_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -183,6 +190,7 @@ pub fn delete_registered_asn(req: DeleteRegisteredAsnRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeleteRegisteredAsn", method: "Peering/DeleteRegisteredAsn", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredAsns/{registeredAsnName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_asn_name", .Str(req.registered_asn_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredAsnName", distilled.to_value(req.registered_asn_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +214,7 @@ pub fn delete_registered_prefix(req: DeleteRegisteredPrefixRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Peering.DeleteRegisteredPrefix", method: "Peering/DeleteRegisteredPrefix", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredPrefixes/{registeredPrefixName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_prefix_name", .Str(req.registered_prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredPrefixName", distilled.to_value(req.registered_prefix_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +238,7 @@ pub fn get_connection_monitor_test(req: GetConnectionMonitorTestRequest) -> GetC
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetConnectionMonitorTest", method: "Peering/GetConnectionMonitorTest", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/connectionMonitorTests/{connectionMonitorTestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone())), ("azure.connection_monitor_test_name", .Str(req.connection_monitor_test_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("connectionMonitorTestName", distilled.to_value(req.connection_monitor_test_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConnectionMonitorTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -247,6 +257,7 @@ pub fn get_peer_asn(req: GetPeerAsnRequest) -> GetPeerAsnResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetPeerAsn", method: "Peering/GetPeerAsn", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peerAsns/{peerAsnName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.peer_asn_name", .Str(req.peer_asn_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peerAsnName", distilled.to_value(req.peer_asn_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPeerAsnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -268,6 +279,7 @@ pub fn get_peering(req: GetPeeringRequest) -> GetPeeringResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetPeering", method: "Peering/GetPeering", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPeeringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +301,7 @@ pub fn get_peering_service(req: GetPeeringServiceRequest) -> GetPeeringServiceRe
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetPeeringService", method: "Peering/GetPeeringService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPeeringServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +328,7 @@ pub fn get_prefix(req: GetPrefixRequest) -> GetPrefixResponse
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetPrefix", method: "Peering/GetPrefix", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/prefixes/{prefixName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone())), ("azure.prefix_name", .Str(req.prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("prefixName", distilled.to_value(req.prefix_name)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -338,6 +352,7 @@ pub fn get_registered_asn(req: GetRegisteredAsnRequest) -> GetRegisteredAsnRespo
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetRegisteredAsn", method: "Peering/GetRegisteredAsn", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredAsns/{registeredAsnName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_asn_name", .Str(req.registered_asn_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredAsnName", distilled.to_value(req.registered_asn_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegisteredAsnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +376,7 @@ pub fn get_registered_prefix(req: GetRegisteredPrefixRequest) -> GetRegisteredPr
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Peering.GetRegisteredPrefix", method: "Peering/GetRegisteredPrefix", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredPrefixes/{registeredPrefixName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_prefix_name", .Str(req.registered_prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredPrefixName", distilled.to_value(req.registered_prefix_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegisteredPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -382,6 +398,7 @@ pub fn invoke_looking_glass(req: InvokeLookingGlassRequest) -> LookingGlassOutpu
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Peering.InvokeLookingGlass", method: "Peering/InvokeLookingGlass", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/lookingGlass")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("command", distilled.to_value(req.command)), ("sourceType", distilled.to_value(req.source_type)), ("sourceLocation", distilled.to_value(req.source_location)), ("destinationIP", distilled.to_value(req.destination_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LookingGlassOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -401,6 +418,7 @@ pub fn list_cdn_peering_prefixes(req: ListCdnPeeringPrefixesRequest) -> CdnPeeri
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListCdnPeeringPrefixes", method: "Peering/ListCdnPeeringPrefixes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/cdnPeeringPrefixes")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peeringLocation", distilled.to_value(req.peering_location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CdnPeeringPrefixListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -458,6 +476,7 @@ pub fn list_connection_monitor_test_by_peering_service(req: ListConnectionMonito
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListConnectionMonitorTestByPeeringService", method: "Peering/ListConnectionMonitorTestByPeeringService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/connectionMonitorTests")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectionMonitorTestListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -519,6 +538,7 @@ pub fn list_legacy_peerings(req: ListLegacyPeeringsRequest) -> PeeringListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListLegacyPeerings", method: "Peering/ListLegacyPeerings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/legacyPeerings")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peeringLocation", distilled.to_value(req.peering_location)), ("kind", distilled.to_value(req.kind)), ("asn", distilled.told(req.asn)), ("directPeeringType", distilled.told(req.direct_peering_type)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -569,6 +589,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListOperations", method: "Peering/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Peering/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -621,6 +642,7 @@ pub fn list_peer_asn_by_subscription(req: ListPeerAsnBySubscriptionRequest) -> P
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeerAsnBySubscription", method: "Peering/ListPeerAsnBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peerAsns")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeerAsnListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -675,6 +697,7 @@ pub fn list_peering_by_resource_group(req: ListPeeringByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringByResourceGroup", method: "Peering/ListPeeringByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -727,6 +750,7 @@ pub fn list_peering_by_subscription(req: ListPeeringBySubscriptionRequest) -> Pe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringBySubscription", method: "Peering/ListPeeringBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peerings")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -783,6 +807,7 @@ pub fn list_peering_locations(req: ListPeeringLocationsRequest) -> PeeringLocati
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringLocations", method: "Peering/ListPeeringLocations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peeringLocations")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("kind", distilled.to_value(req.kind)), ("directPeeringType", distilled.told(req.direct_peering_type)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringLocationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -837,6 +862,7 @@ pub fn list_peering_service_by_resource_group(req: ListPeeringServiceByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringServiceByResourceGroup", method: "Peering/ListPeeringServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -889,6 +915,7 @@ pub fn list_peering_service_by_subscription(req: ListPeeringServiceBySubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringServiceBySubscription", method: "Peering/ListPeeringServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peeringServices")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -941,6 +968,7 @@ pub fn list_peering_service_countries(req: ListPeeringServiceCountriesRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringServiceCountries", method: "Peering/ListPeeringServiceCountries", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peeringServiceCountries")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServiceCountryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -996,6 +1024,7 @@ pub fn list_peering_service_locations(req: ListPeeringServiceLocationsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringServiceLocations", method: "Peering/ListPeeringServiceLocations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peeringServiceLocations")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("country", distilled.told(req.country)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServiceLocationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1048,6 +1077,7 @@ pub fn list_peering_service_providers(req: ListPeeringServiceProvidersRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPeeringServiceProviders", method: "Peering/ListPeeringServiceProviders", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peeringServiceProviders")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServiceProviderListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1107,6 +1137,7 @@ pub fn list_prefix_by_peering_service(req: ListPrefixByPeeringServiceRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListPrefixByPeeringService", method: "Peering/ListPrefixByPeeringService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/prefixes")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServicePrefixListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1179,6 +1210,7 @@ pub fn list_received_route_by_peering(req: ListReceivedRouteByPeeringRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListReceivedRouteByPeering", method: "Peering/ListReceivedRouteByPeering", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/receivedRoutes")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("prefix", distilled.told(req.prefix)), ("asPath", distilled.told(req.as_path)), ("originAsValidationState", distilled.told(req.origin_as_validation_state)), ("rpkiValidationState", distilled.told(req.rpki_validation_state)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringReceivedRouteListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1235,6 +1267,7 @@ pub fn list_registered_asn_by_peering(req: ListRegisteredAsnByPeeringRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListRegisteredAsnByPeering", method: "Peering/ListRegisteredAsnByPeering", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredAsns")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringRegisteredAsnListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1291,6 +1324,7 @@ pub fn list_registered_prefix_by_peering(req: ListRegisteredPrefixByPeeringReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListRegisteredPrefixByPeering", method: "Peering/ListRegisteredPrefixByPeering", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredPrefixes")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringRegisteredPrefixListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1350,6 +1384,7 @@ pub fn list_rp_unbilled_prefixes(req: ListRpUnbilledPrefixesRequest) -> RpUnbill
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Peering.ListRpUnbilledPrefixes", method: "Peering/ListRpUnbilledPrefixes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/rpUnbilledPrefixes")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("consolidate", distilled.told(req.consolidate)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RpUnbilledPrefixListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1409,6 +1444,7 @@ pub fn peer_asns_create_or_update(req: PeerAsnsCreateOrUpdateRequest) -> PeerAsn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.PeerAsnsCreateOrUpdate", method: "Peering/PeerAsnsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/peerAsns/{peerAsnName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.peer_asn_name", .Str(req.peer_asn_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peerAsnName", distilled.to_value(req.peer_asn_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeerAsnsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1440,6 +1476,7 @@ pub fn peerings_create_or_update(req: PeeringsCreateOrUpdateRequest) -> Peerings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.PeeringsCreateOrUpdate", method: "Peering/PeeringsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1470,6 +1507,7 @@ pub fn peering_services_create_or_update(req: PeeringServicesCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.PeeringServicesCreateOrUpdate", method: "Peering/PeeringServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PeeringServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1487,6 +1525,7 @@ pub fn peering_services_initialize_connection_monitor(req: PeeringServicesInitia
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Peering.PeeringServicesInitializeConnectionMonitor", method: "Peering/PeeringServicesInitializeConnectionMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Peering/initializeConnectionMonitor")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1516,6 +1555,7 @@ pub fn prefixes_create_or_update(req: PrefixesCreateOrUpdateRequest) -> Prefixes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.PrefixesCreateOrUpdate", method: "Peering/PrefixesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}/prefixes/{prefixName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone())), ("azure.prefix_name", .Str(req.prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name)), ("prefixName", distilled.to_value(req.prefix_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrefixesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1545,6 +1585,7 @@ pub fn registered_asns_create_or_update(req: RegisteredAsnsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.RegisteredAsnsCreateOrUpdate", method: "Peering/RegisteredAsnsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredAsns/{registeredAsnName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_asn_name", .Str(req.registered_asn_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredAsnName", distilled.to_value(req.registered_asn_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegisteredAsnsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1574,6 +1615,7 @@ pub fn registered_prefixes_create_or_update(req: RegisteredPrefixesCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Peering.RegisteredPrefixesCreateOrUpdate", method: "Peering/RegisteredPrefixesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredPrefixes/{registeredPrefixName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_prefix_name", .Str(req.registered_prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredPrefixName", distilled.to_value(req.registered_prefix_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegisteredPrefixesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1601,6 +1643,7 @@ pub fn update_peering(req: UpdatePeeringRequest) -> UpdatePeeringResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Peering.UpdatePeering", method: "Peering/UpdatePeering", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePeeringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1628,6 +1671,7 @@ pub fn update_peering_service(req: UpdatePeeringServiceRequest) -> UpdatePeering
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Peering.UpdatePeeringService", method: "Peering/UpdatePeeringService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peeringServices/{peeringServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_service_name", .Str(req.peering_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringServiceName", distilled.to_value(req.peering_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePeeringServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1652,6 +1696,7 @@ pub fn validate_registered_prefix(req: ValidateRegisteredPrefixRequest) -> Valid
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Peering.ValidateRegisteredPrefix", method: "Peering/ValidateRegisteredPrefix", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Peering/peerings/{peeringName}/registeredPrefixes/{registeredPrefixName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.Peering")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.peering_name", .Str(req.peering_name.clone())), ("azure.registered_prefix_name", .Str(req.registered_prefix_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("peeringName", distilled.to_value(req.peering_name)), ("registeredPrefixName", distilled.to_value(req.registered_prefix_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateRegisteredPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

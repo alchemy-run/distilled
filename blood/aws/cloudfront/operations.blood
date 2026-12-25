@@ -43,6 +43,7 @@ pub fn associate_alias(req: AssociateAliasRequest) -> ()
     distilled.push_query(mut target, "Alias", req.alias)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.AssociateAlias", method: "CloudFront/AssociateAlias", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{TargetDistributionId}/associate-alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TargetDistributionId", distilled.to_value(req.target_distribution_id)), ("Alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn associate_distribution_tenant_web_acl(req: AssociateDistributionTenantWeb
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.AssociateDistributionTenantWebACL", method: "CloudFront/AssociateDistributionTenantWebACL", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Id}/associate-web-acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => associate_distribution_tenant_web_acl_match(f) }, { res, mode => associate_distribution_tenant_web_acl_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn associate_distribution_web_acl(req: AssociateDistributionWebACLRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.AssociateDistributionWebACL", method: "CloudFront/AssociateDistributionWebACL", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}/associate-web-acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => associate_distribution_web_acl_match(f) }, { res, mode => associate_distribution_web_acl_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +270,7 @@ pub fn copy_distribution(req: CopyDistributionRequest) -> CopyDistributionResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CopyDistribution", method: "CloudFront/CopyDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{PrimaryDistributionId}/copy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PrimaryDistributionId", distilled.to_value(req.primary_distribution_id)), ("Staging", distilled.told(req.staging)), ("If-Match", distilled.told(req.if_match))], [], ["Comment", "HeaderValue"], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => copy_distribution_match(f) }, { res, mode => copy_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +378,7 @@ pub fn create_anycast_ip_list(req: CreateAnycastIpListRequest) -> CreateAnycastI
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateAnycastIpList", method: "CloudFront/CreateAnycastIpList", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/anycast-ip-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_anycast_ip_list_match(f) }, { res, mode => create_anycast_ip_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +444,7 @@ pub fn create_cache_policy(req: CreateCachePolicyRequest) -> CreateCachePolicyRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateCachePolicy", method: "CloudFront/CreateCachePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/cache-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_cache_policy_match(f) }, { res, mode => create_cache_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +497,7 @@ pub fn create_cloud_front_origin_access_identity(req: CreateCloudFrontOriginAcce
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateCloudFrontOriginAccessIdentity", method: "CloudFront/CreateCloudFrontOriginAccessIdentity", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-identity/cloudfront"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_cloud_front_origin_access_identity_match(f) }, { res, mode => create_cloud_front_origin_access_identity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +547,7 @@ pub fn create_connection_function(req: CreateConnectionFunctionRequest) -> Creat
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateConnectionFunction", method: "CloudFront/CreateConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ConnectionFunctionCode"], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_connection_function_match(f) }, { res, mode => create_connection_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +599,7 @@ pub fn create_connection_group(req: CreateConnectionGroupRequest) -> CreateConne
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateConnectionGroup", method: "CloudFront/CreateConnectionGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_connection_group_match(f) }, { res, mode => create_connection_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +654,7 @@ pub fn create_continuous_deployment_policy(req: CreateContinuousDeploymentPolicy
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateContinuousDeploymentPolicy", method: "CloudFront/CreateContinuousDeploymentPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/continuous-deployment-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_continuous_deployment_policy_match(f) }, { res, mode => create_continuous_deployment_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +763,7 @@ pub fn create_distribution(req: CreateDistributionRequest) -> CreateDistribution
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateDistribution", method: "CloudFront/CreateDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Comment", "HeaderValue"], ["Comment", "HeaderValue"], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_distribution_match(f) }, { res, mode => create_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +881,7 @@ pub fn create_distribution_tenant(req: CreateDistributionTenantRequest) -> Creat
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateDistributionTenant", method: "CloudFront/CreateDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_distribution_tenant_match(f) }, { res, mode => create_distribution_tenant_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +998,7 @@ pub fn create_distribution_with_tags(req: CreateDistributionWithTagsRequest) -> 
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateDistributionWithTags", method: "CloudFront/CreateDistributionWithTags", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Comment", "HeaderValue"], ["Comment", "HeaderValue"], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_distribution_with_tags_match(f) }, { res, mode => create_distribution_with_tags_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1109,7 @@ pub fn create_field_level_encryption_config(req: CreateFieldLevelEncryptionConfi
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateFieldLevelEncryptionConfig", method: "CloudFront/CreateFieldLevelEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_field_level_encryption_config_match(f) }, { res, mode => create_field_level_encryption_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1161,7 @@ pub fn create_field_level_encryption_profile(req: CreateFieldLevelEncryptionProf
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateFieldLevelEncryptionProfile", method: "CloudFront/CreateFieldLevelEncryptionProfile", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_field_level_encryption_profile_match(f) }, { res, mode => create_field_level_encryption_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1219,7 @@ pub fn create_function(req: CreateFunctionRequest) -> CreateFunctionResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateFunction", method: "CloudFront/CreateFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FunctionCode"], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_function_match(f) }, { res, mode => create_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1254,6 +1270,7 @@ pub fn create_invalidation(req: CreateInvalidationRequest) -> CreateInvalidation
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateInvalidation", method: "CloudFront/CreateInvalidation", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{DistributionId}/invalidation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_invalidation_match(f) }, { res, mode => create_invalidation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1323,7 @@ pub fn create_invalidation_for_distribution_tenant(req: CreateInvalidationForDis
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateInvalidationForDistributionTenant", method: "CloudFront/CreateInvalidationForDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Id}/invalidation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_invalidation_for_distribution_tenant_match(f) }, { res, mode => create_invalidation_for_distribution_tenant_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1380,7 @@ pub fn create_key_group(req: CreateKeyGroupRequest) -> CreateKeyGroupResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateKeyGroup", method: "CloudFront/CreateKeyGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_key_group_match(f) }, { res, mode => create_key_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1430,7 @@ pub fn create_key_value_store(req: CreateKeyValueStoreRequest) -> CreateKeyValue
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateKeyValueStore", method: "CloudFront/CreateKeyValueStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-value-store"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => create_key_value_store_match(f) }, { res, mode => create_key_value_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1455,6 +1475,7 @@ pub fn create_monitoring_subscription(req: CreateMonitoringSubscriptionRequest) 
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateMonitoringSubscription", method: "CloudFront/CreateMonitoringSubscription", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributions/{DistributionId}/monitoring-subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitoring_subscription_match(f) }, { res, mode => aws.xml_body<Option<MonitoringSubscription>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1503,6 +1524,7 @@ pub fn create_origin_access_control(req: CreateOriginAccessControlRequest) -> Cr
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateOriginAccessControl", method: "CloudFront/CreateOriginAccessControl", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_origin_access_control_match(f) }, { res, mode => create_origin_access_control_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1585,7 @@ pub fn create_origin_request_policy(req: CreateOriginRequestPolicyRequest) -> Cr
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateOriginRequestPolicy", method: "CloudFront/CreateOriginRequestPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-request-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_origin_request_policy_match(f) }, { res, mode => create_origin_request_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1636,7 @@ pub fn create_public_key(req: CreatePublicKeyRequest) -> CreatePublicKeyResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreatePublicKey", method: "CloudFront/CreatePublicKey", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/public-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_public_key_match(f) }, { res, mode => create_public_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1678,7 @@ pub fn create_realtime_log_config(req: CreateRealtimeLogConfigRequest) -> Create
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateRealtimeLogConfig", method: "CloudFront/CreateRealtimeLogConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/realtime-log-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_realtime_log_config_match(f) }, { res, mode => aws.xml_body<CreateRealtimeLogConfigResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1736,7 @@ pub fn create_response_headers_policy(req: CreateResponseHeadersPolicyRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateResponseHeadersPolicy", method: "CloudFront/CreateResponseHeadersPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/response-headers-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_response_headers_policy_match(f) }, { res, mode => create_response_headers_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1796,7 @@ pub fn create_streaming_distribution(req: CreateStreamingDistributionRequest) ->
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateStreamingDistribution", method: "CloudFront/CreateStreamingDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_streaming_distribution_match(f) }, { res, mode => create_streaming_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1863,7 @@ pub fn create_streaming_distribution_with_tags(req: CreateStreamingDistributionW
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateStreamingDistributionWithTags", method: "CloudFront/CreateStreamingDistributionWithTags", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_streaming_distribution_with_tags_match(f) }, { res, mode => create_streaming_distribution_with_tags_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1920,7 @@ pub fn create_trust_store(req: CreateTrustStoreRequest) -> CreateTrustStoreResul
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateTrustStore", method: "CloudFront/CreateTrustStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/trust-store"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_trust_store_match(f) }, { res, mode => create_trust_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1940,6 +1969,7 @@ pub fn create_vpc_origin(req: CreateVpcOriginRequest) -> CreateVpcOriginResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.CreateVpcOrigin", method: "CloudFront/CreateVpcOrigin", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/vpc-origin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Location", "location"), ("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_vpc_origin_match(f) }, { res, mode => create_vpc_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2008,7 @@ pub fn delete_anycast_ip_list(req: DeleteAnycastIpListRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteAnycastIpList", method: "CloudFront/DeleteAnycastIpList", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/anycast-ip-list/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_anycast_ip_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2021,6 +2052,7 @@ pub fn delete_cache_policy(req: DeleteCachePolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteCachePolicy", method: "CloudFront/DeleteCachePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/cache-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cache_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2057,6 +2089,7 @@ pub fn delete_cloud_front_origin_access_identity(req: DeleteCloudFrontOriginAcce
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteCloudFrontOriginAccessIdentity", method: "CloudFront/DeleteCloudFrontOriginAccessIdentity", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-identity/cloudfront/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_front_origin_access_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2092,6 +2125,7 @@ pub fn delete_connection_function(req: DeleteConnectionFunctionRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteConnectionFunction", method: "CloudFront/DeleteConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_function_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2162,7 @@ pub fn delete_connection_group(req: DeleteConnectionGroupRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteConnectionGroup", method: "CloudFront/DeleteConnectionGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-group/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2167,6 +2202,7 @@ pub fn delete_continuous_deployment_policy(req: DeleteContinuousDeploymentPolicy
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteContinuousDeploymentPolicy", method: "CloudFront/DeleteContinuousDeploymentPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/continuous-deployment-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_continuous_deployment_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2242,7 @@ pub fn delete_distribution(req: DeleteDistributionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteDistribution", method: "CloudFront/DeleteDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_distribution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2280,7 @@ pub fn delete_distribution_tenant(req: DeleteDistributionTenantRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteDistributionTenant", method: "CloudFront/DeleteDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_distribution_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2316,7 @@ pub fn delete_field_level_encryption_config(req: DeleteFieldLevelEncryptionConfi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteFieldLevelEncryptionConfig", method: "CloudFront/DeleteFieldLevelEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_field_level_encryption_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2313,6 +2352,7 @@ pub fn delete_field_level_encryption_profile(req: DeleteFieldLevelEncryptionProf
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteFieldLevelEncryptionProfile", method: "CloudFront/DeleteFieldLevelEncryptionProfile", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption-profile/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_field_level_encryption_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2390,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteFunction", method: "CloudFront/DeleteFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2388,6 +2429,7 @@ pub fn delete_key_group(req: DeleteKeyGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteKeyGroup", method: "CloudFront/DeleteKeyGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-group/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2463,7 @@ pub fn delete_key_value_store(req: DeleteKeyValueStoreRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteKeyValueStore", method: "CloudFront/DeleteKeyValueStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-value-store/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_value_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2453,6 +2496,7 @@ pub fn delete_monitoring_subscription(req: DeleteMonitoringSubscriptionRequest) 
     target.push("/monitoring-subscription")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteMonitoringSubscription", method: "CloudFront/DeleteMonitoringSubscription", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributions/{DistributionId}/monitoring-subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitoring_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2489,6 +2533,7 @@ pub fn delete_origin_access_control(req: DeleteOriginAccessControlRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteOriginAccessControl", method: "CloudFront/DeleteOriginAccessControl", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-control/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_access_control_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2530,6 +2575,7 @@ pub fn delete_origin_request_policy(req: DeleteOriginRequestPolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteOriginRequestPolicy", method: "CloudFront/DeleteOriginRequestPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-request-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_request_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2612,7 @@ pub fn delete_public_key(req: DeletePublicKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeletePublicKey", method: "CloudFront/DeletePublicKey", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/public-key/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_public_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2607,6 +2654,7 @@ pub fn delete_realtime_log_config(req: DeleteRealtimeLogConfigRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteRealtimeLogConfig", method: "CloudFront/DeleteRealtimeLogConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/delete-realtime-log-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_realtime_log_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2643,6 +2691,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteResourcePolicy", method: "CloudFront/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/delete-resource-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2685,6 +2734,7 @@ pub fn delete_response_headers_policy(req: DeleteResponseHeadersPolicyRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteResponseHeadersPolicy", method: "CloudFront/DeleteResponseHeadersPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/response-headers-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_response_headers_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2744,6 +2794,7 @@ pub fn delete_streaming_distribution(req: DeleteStreamingDistributionRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteStreamingDistribution", method: "CloudFront/DeleteStreamingDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_streaming_distribution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2829,7 @@ pub fn delete_trust_store(req: DeleteTrustStoreRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteTrustStore", method: "CloudFront/DeleteTrustStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/trust-store/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2822,6 +2874,7 @@ pub fn delete_vpc_origin(req: DeleteVpcOriginRequest) -> DeleteVpcOriginResult
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DeleteVpcOrigin", method: "CloudFront/DeleteVpcOrigin", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/vpc-origin/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => delete_vpc_origin_match(f) }, { res, mode => delete_vpc_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2866,6 +2919,7 @@ pub fn describe_connection_function(req: DescribeConnectionFunctionRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DescribeConnectionFunction", method: "CloudFront/DescribeConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function/{Identifier}/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("Stage", distilled.told(req.stage))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => describe_connection_function_match(f) }, { res, mode => describe_connection_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2907,6 +2961,7 @@ pub fn describe_function(req: DescribeFunctionRequest) -> DescribeFunctionResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DescribeFunction", method: "CloudFront/DescribeFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function/{Name}/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("Stage", distilled.told(req.stage))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => describe_function_match(f) }, { res, mode => describe_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2941,6 +2996,7 @@ pub fn describe_key_value_store(req: DescribeKeyValueStoreRequest) -> DescribeKe
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DescribeKeyValueStore", method: "CloudFront/DescribeKeyValueStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-value-store/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => describe_key_value_store_match(f) }, { res, mode => describe_key_value_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2983,6 +3039,7 @@ pub fn disassociate_distribution_tenant_web_acl(req: DisassociateDistributionTen
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DisassociateDistributionTenantWebACL", method: "CloudFront/DisassociateDistributionTenantWebACL", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Id}/disassociate-web-acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disassociate_distribution_tenant_web_acl_match(f) }, { res, mode => disassociate_distribution_tenant_web_acl_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3026,6 +3083,7 @@ pub fn disassociate_distribution_web_acl(req: DisassociateDistributionWebACLRequ
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.DisassociateDistributionWebACL", method: "CloudFront/DisassociateDistributionWebACL", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}/disassociate-web-acl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disassociate_distribution_web_acl_match(f) }, { res, mode => disassociate_distribution_web_acl_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3063,6 +3121,7 @@ pub fn get_anycast_ip_list(req: GetAnycastIpListRequest) -> GetAnycastIpListResu
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetAnycastIpList", method: "CloudFront/GetAnycastIpList", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/anycast-ip-list/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_anycast_ip_list_match(f) }, { res, mode => get_anycast_ip_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3103,6 +3162,7 @@ pub fn get_cache_policy(req: GetCachePolicyRequest) -> GetCachePolicyResult
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetCachePolicy", method: "CloudFront/GetCachePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/cache-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_cache_policy_match(f) }, { res, mode => get_cache_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3140,6 +3200,7 @@ pub fn get_cache_policy_config(req: GetCachePolicyConfigRequest) -> GetCachePoli
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetCachePolicyConfig", method: "CloudFront/GetCachePolicyConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/cache-policy/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_cache_policy_config_match(f) }, { res, mode => get_cache_policy_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3172,6 +3233,7 @@ pub fn get_cloud_front_origin_access_identity(req: GetCloudFrontOriginAccessIden
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetCloudFrontOriginAccessIdentity", method: "CloudFront/GetCloudFrontOriginAccessIdentity", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-identity/cloudfront/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_cloud_front_origin_access_identity_match(f) }, { res, mode => get_cloud_front_origin_access_identity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3205,6 +3267,7 @@ pub fn get_cloud_front_origin_access_identity_config(req: GetCloudFrontOriginAcc
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetCloudFrontOriginAccessIdentityConfig", method: "CloudFront/GetCloudFrontOriginAccessIdentityConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-identity/cloudfront/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_cloud_front_origin_access_identity_config_match(f) }, { res, mode => get_cloud_front_origin_access_identity_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3298,7 @@ pub fn get_connection_function(req: GetConnectionFunctionRequest, f: ([u8]) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetConnectionFunction", method: "CloudFront/GetConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("Stage", distilled.told(req.stage))], [], ["*"], [("ETag", "etag"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_connection_function_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -3268,6 +3332,7 @@ pub fn get_connection_group(req: GetConnectionGroupRequest) -> GetConnectionGrou
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetConnectionGroup", method: "CloudFront/GetConnectionGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-group/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_connection_group_match(f) }, { res, mode => get_connection_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3300,6 +3365,7 @@ pub fn get_connection_group_by_routing_endpoint(req: GetConnectionGroupByRouting
     distilled.push_query(mut target, "RoutingEndpoint", req.routing_endpoint)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetConnectionGroupByRoutingEndpoint", method: "CloudFront/GetConnectionGroupByRoutingEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RoutingEndpoint", distilled.to_value(req.routing_endpoint))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_connection_group_by_routing_endpoint_match(f) }, { res, mode => get_connection_group_by_routing_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3399,7 @@ pub fn get_continuous_deployment_policy(req: GetContinuousDeploymentPolicyReques
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetContinuousDeploymentPolicy", method: "CloudFront/GetContinuousDeploymentPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/continuous-deployment-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_continuous_deployment_policy_match(f) }, { res, mode => get_continuous_deployment_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3366,6 +3433,7 @@ pub fn get_continuous_deployment_policy_config(req: GetContinuousDeploymentPolic
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetContinuousDeploymentPolicyConfig", method: "CloudFront/GetContinuousDeploymentPolicyConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/continuous-deployment-policy/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_continuous_deployment_policy_config_match(f) }, { res, mode => get_continuous_deployment_policy_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3398,6 +3466,7 @@ pub fn get_distribution(req: GetDistributionRequest) -> GetDistributionResult
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetDistribution", method: "CloudFront/GetDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["Comment", "HeaderValue"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_distribution_match(f) }, { res, mode => get_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3431,6 +3500,7 @@ pub fn get_distribution_config(req: GetDistributionConfigRequest) -> GetDistribu
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetDistributionConfig", method: "CloudFront/GetDistributionConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["Comment", "HeaderValue"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_distribution_config_match(f) }, { res, mode => get_distribution_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3463,6 +3533,7 @@ pub fn get_distribution_tenant(req: GetDistributionTenantRequest) -> GetDistribu
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetDistributionTenant", method: "CloudFront/GetDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_distribution_tenant_match(f) }, { res, mode => get_distribution_tenant_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3495,6 +3566,7 @@ pub fn get_distribution_tenant_by_domain(req: GetDistributionTenantByDomainReque
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetDistributionTenantByDomain", method: "CloudFront/GetDistributionTenantByDomain", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_distribution_tenant_by_domain_match(f) }, { res, mode => get_distribution_tenant_by_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3527,6 +3599,7 @@ pub fn get_field_level_encryption(req: GetFieldLevelEncryptionRequest) -> GetFie
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetFieldLevelEncryption", method: "CloudFront/GetFieldLevelEncryption", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_field_level_encryption_match(f) }, { res, mode => get_field_level_encryption_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3560,6 +3633,7 @@ pub fn get_field_level_encryption_config(req: GetFieldLevelEncryptionConfigReque
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetFieldLevelEncryptionConfig", method: "CloudFront/GetFieldLevelEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_field_level_encryption_config_match(f) }, { res, mode => get_field_level_encryption_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3592,6 +3666,7 @@ pub fn get_field_level_encryption_profile(req: GetFieldLevelEncryptionProfileReq
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetFieldLevelEncryptionProfile", method: "CloudFront/GetFieldLevelEncryptionProfile", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption-profile/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_field_level_encryption_profile_match(f) }, { res, mode => get_field_level_encryption_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3625,6 +3700,7 @@ pub fn get_field_level_encryption_profile_config(req: GetFieldLevelEncryptionPro
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetFieldLevelEncryptionProfileConfig", method: "CloudFront/GetFieldLevelEncryptionProfileConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption-profile/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_field_level_encryption_profile_config_match(f) }, { res, mode => get_field_level_encryption_profile_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3656,6 +3732,7 @@ pub fn get_function(req: GetFunctionRequest, f: ([u8]) -> () fails E) -> http.Cl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetFunction", method: "CloudFront/GetFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("Stage", distilled.told(req.stage))], [], ["*"], [("ETag", "etag"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_function_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -3684,6 +3761,7 @@ pub fn get_invalidation(req: GetInvalidationRequest) -> Option<Invalidation>
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetInvalidation", method: "CloudFront/GetInvalidation", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{DistributionId}/invalidation/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id)), ("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invalidation_match(f) }, { res, mode => aws.xml_body<Option<Invalidation>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3713,6 +3791,7 @@ pub fn get_invalidation_for_distribution_tenant(req: GetInvalidationForDistribut
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetInvalidationForDistributionTenant", method: "CloudFront/GetInvalidationForDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{DistributionTenantId}/invalidation/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionTenantId", distilled.to_value(req.distribution_tenant_id)), ("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invalidation_for_distribution_tenant_match(f) }, { res, mode => aws.xml_body<Option<Invalidation>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3749,6 +3828,7 @@ pub fn get_key_group(req: GetKeyGroupRequest) -> GetKeyGroupResult
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetKeyGroup", method: "CloudFront/GetKeyGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-group/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_key_group_match(f) }, { res, mode => get_key_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3784,6 +3864,7 @@ pub fn get_key_group_config(req: GetKeyGroupConfigRequest) -> GetKeyGroupConfigR
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetKeyGroupConfig", method: "CloudFront/GetKeyGroupConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-group/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_key_group_config_match(f) }, { res, mode => get_key_group_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3808,6 +3889,7 @@ pub fn get_managed_certificate_details(req: GetManagedCertificateDetailsRequest)
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetManagedCertificateDetails", method: "CloudFront/GetManagedCertificateDetails", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/managed-certificate/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_certificate_details_match(f) }, { res, mode => aws.xml_body<Option<ManagedCertificateDetails>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3837,6 +3919,7 @@ pub fn get_monitoring_subscription(req: GetMonitoringSubscriptionRequest) -> Opt
     target.push("/monitoring-subscription")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetMonitoringSubscription", method: "CloudFront/GetMonitoringSubscription", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributions/{DistributionId}/monitoring-subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitoring_subscription_match(f) }, { res, mode => aws.xml_body<Option<MonitoringSubscription>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3871,6 +3954,7 @@ pub fn get_origin_access_control(req: GetOriginAccessControlRequest) -> GetOrigi
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetOriginAccessControl", method: "CloudFront/GetOriginAccessControl", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-control/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_origin_access_control_match(f) }, { res, mode => get_origin_access_control_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3904,6 +3988,7 @@ pub fn get_origin_access_control_config(req: GetOriginAccessControlConfigRequest
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetOriginAccessControlConfig", method: "CloudFront/GetOriginAccessControlConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-control/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_origin_access_control_config_match(f) }, { res, mode => get_origin_access_control_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3942,6 +4027,7 @@ pub fn get_origin_request_policy(req: GetOriginRequestPolicyRequest) -> GetOrigi
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetOriginRequestPolicy", method: "CloudFront/GetOriginRequestPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-request-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_origin_request_policy_match(f) }, { res, mode => get_origin_request_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3980,6 +4066,7 @@ pub fn get_origin_request_policy_config(req: GetOriginRequestPolicyConfigRequest
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetOriginRequestPolicyConfig", method: "CloudFront/GetOriginRequestPolicyConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-request-policy/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_origin_request_policy_config_match(f) }, { res, mode => get_origin_request_policy_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4012,6 +4099,7 @@ pub fn get_public_key(req: GetPublicKeyRequest) -> GetPublicKeyResult
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetPublicKey", method: "CloudFront/GetPublicKey", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/public-key/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_public_key_match(f) }, { res, mode => get_public_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4045,6 +4133,7 @@ pub fn get_public_key_config(req: GetPublicKeyConfigRequest) -> GetPublicKeyConf
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetPublicKeyConfig", method: "CloudFront/GetPublicKeyConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/public-key/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_public_key_config_match(f) }, { res, mode => get_public_key_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4080,6 +4169,7 @@ pub fn get_realtime_log_config(req: GetRealtimeLogConfigRequest) -> GetRealtimeL
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetRealtimeLogConfig", method: "CloudFront/GetRealtimeLogConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/get-realtime-log-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_realtime_log_config_match(f) }, { res, mode => aws.xml_body<GetRealtimeLogConfigResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4114,6 +4204,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetResourcePolicy", method: "CloudFront/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/get-resource-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => aws.xml_body<GetResourcePolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4153,6 +4244,7 @@ pub fn get_response_headers_policy(req: GetResponseHeadersPolicyRequest) -> GetR
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetResponseHeadersPolicy", method: "CloudFront/GetResponseHeadersPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/response-headers-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_response_headers_policy_match(f) }, { res, mode => get_response_headers_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4191,6 +4283,7 @@ pub fn get_response_headers_policy_config(req: GetResponseHeadersPolicyConfigReq
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetResponseHeadersPolicyConfig", method: "CloudFront/GetResponseHeadersPolicyConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/response-headers-policy/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_response_headers_policy_config_match(f) }, { res, mode => get_response_headers_policy_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4224,6 +4317,7 @@ pub fn get_streaming_distribution(req: GetStreamingDistributionRequest) -> GetSt
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetStreamingDistribution", method: "CloudFront/GetStreamingDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_streaming_distribution_match(f) }, { res, mode => get_streaming_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4257,6 +4351,7 @@ pub fn get_streaming_distribution_config(req: GetStreamingDistributionConfigRequ
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetStreamingDistributionConfig", method: "CloudFront/GetStreamingDistributionConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_streaming_distribution_config_match(f) }, { res, mode => get_streaming_distribution_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4290,6 +4385,7 @@ pub fn get_trust_store(req: GetTrustStoreRequest) -> GetTrustStoreResult
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetTrustStore", method: "CloudFront/GetTrustStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/trust-store/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_trust_store_match(f) }, { res, mode => get_trust_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4325,6 +4421,7 @@ pub fn get_vpc_origin(req: GetVpcOriginRequest) -> GetVpcOriginResult
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.GetVpcOrigin", method: "CloudFront/GetVpcOrigin", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/vpc-origin/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_vpc_origin_match(f) }, { res, mode => get_vpc_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4359,6 +4456,7 @@ pub fn list_anycast_ip_lists(req: ListAnycastIpListsRequest) -> Option<AnycastIp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListAnycastIpLists", method: "CloudFront/ListAnycastIpLists", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/anycast-ip-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_anycast_ip_lists_match(f) }, { res, mode => aws.xml_body<Option<AnycastIpListCollection>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4401,6 +4499,7 @@ pub fn list_cache_policies(req: ListCachePoliciesRequest) -> Option<CachePolicyL
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListCachePolicies", method: "CloudFront/ListCachePolicies", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/cache-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.told(req.r#type)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cache_policies_match(f) }, { res, mode => aws.xml_body<Option<CachePolicyList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4431,6 +4530,7 @@ pub fn list_cloud_front_origin_access_identities(req: ListCloudFrontOriginAccess
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListCloudFrontOriginAccessIdentities", method: "CloudFront/ListCloudFrontOriginAccessIdentities", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-identity/cloudfront"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_front_origin_access_identities_match(f) }, { res, mode => aws.xml_body<Option<CloudFrontOriginAccessIdentityList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4527,6 +4627,7 @@ pub fn list_conflicting_aliases(req: ListConflictingAliasesRequest) -> Option<Co
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListConflictingAliases", method: "CloudFront/ListConflictingAliases", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/conflicting-alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id)), ("Alias", distilled.to_value(req.alias)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_conflicting_aliases_match(f) }, { res, mode => aws.xml_body<Option<ConflictingAliasesList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4560,6 +4661,7 @@ pub fn list_connection_functions(req: ListConnectionFunctionsRequest) -> ListCon
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListConnectionFunctions", method: "CloudFront/ListConnectionFunctions", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connection_functions_match(f) }, { res, mode => aws.xml_body<ListConnectionFunctionsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4632,6 +4734,7 @@ pub fn list_connection_groups(req: ListConnectionGroupsRequest) -> ListConnectio
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListConnectionGroups", method: "CloudFront/ListConnectionGroups", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connection_groups_match(f) }, { res, mode => aws.xml_body<ListConnectionGroupsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4707,6 +4810,7 @@ pub fn list_continuous_deployment_policies(req: ListContinuousDeploymentPolicies
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListContinuousDeploymentPolicies", method: "CloudFront/ListContinuousDeploymentPolicies", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/continuous-deployment-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_continuous_deployment_policies_match(f) }, { res, mode => aws.xml_body<Option<ContinuousDeploymentPolicyList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4737,6 +4841,7 @@ pub fn list_distributions(req: ListDistributionsRequest) -> Option<DistributionL
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributions", method: "CloudFront/ListDistributions", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4808,6 +4913,7 @@ pub fn list_distributions_by_anycast_ip_list_id(req: ListDistributionsByAnycastI
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByAnycastIpListId", method: "CloudFront/ListDistributionsByAnycastIpListId", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByAnycastIpListId/{AnycastIpListId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("AnycastIpListId", distilled.to_value(req.anycast_ip_list_id))], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_anycast_ip_list_id_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4847,6 +4953,7 @@ pub fn list_distributions_by_cache_policy_id(req: ListDistributionsByCachePolicy
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByCachePolicyId", method: "CloudFront/ListDistributionsByCachePolicyId", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByCachePolicyId/{CachePolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("CachePolicyId", distilled.to_value(req.cache_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_cache_policy_id_match(f) }, { res, mode => aws.xml_body<Option<DistributionIdList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4880,6 +4987,7 @@ pub fn list_distributions_by_connection_function(req: ListDistributionsByConnect
     distilled.push_query(mut target, "ConnectionFunctionIdentifier", req.connection_function_identifier)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByConnectionFunction", method: "CloudFront/ListDistributionsByConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByConnectionFunction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("ConnectionFunctionIdentifier", distilled.to_value(req.connection_function_identifier))], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_connection_function_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4950,6 +5058,7 @@ pub fn list_distributions_by_connection_mode(req: ListDistributionsByConnectionM
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByConnectionMode", method: "CloudFront/ListDistributionsByConnectionMode", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByConnectionMode/{ConnectionMode}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("ConnectionMode", distilled.to_value(req.connection_mode))], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_connection_mode_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5024,6 +5133,7 @@ pub fn list_distributions_by_key_group(req: ListDistributionsByKeyGroupRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByKeyGroup", method: "CloudFront/ListDistributionsByKeyGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByKeyGroupId/{KeyGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("KeyGroupId", distilled.to_value(req.key_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_key_group_match(f) }, { res, mode => aws.xml_body<Option<DistributionIdList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5061,6 +5171,7 @@ pub fn list_distributions_by_origin_request_policy_id(req: ListDistributionsByOr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByOriginRequestPolicyId", method: "CloudFront/ListDistributionsByOriginRequestPolicyId", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByOriginRequestPolicyId/{OriginRequestPolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("OriginRequestPolicyId", distilled.to_value(req.origin_request_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_origin_request_policy_id_match(f) }, { res, mode => aws.xml_body<Option<DistributionIdList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5096,6 +5207,7 @@ pub fn list_distributions_by_owned_resource(req: ListDistributionsByOwnedResourc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByOwnedResource", method: "CloudFront/ListDistributionsByOwnedResource", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByOwnedResource/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_owned_resource_match(f) }, { res, mode => aws.xml_body<Option<DistributionIdOwnerList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5138,6 +5250,7 @@ pub fn list_distributions_by_realtime_log_config(req: ListDistributionsByRealtim
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByRealtimeLogConfig", method: "CloudFront/ListDistributionsByRealtimeLogConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByRealtimeLogConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_realtime_log_config_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5174,6 +5287,7 @@ pub fn list_distributions_by_response_headers_policy_id(req: ListDistributionsBy
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByResponseHeadersPolicyId", method: "CloudFront/ListDistributionsByResponseHeadersPolicyId", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByResponseHeadersPolicyId/{ResponseHeadersPolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("ResponseHeadersPolicyId", distilled.to_value(req.response_headers_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_response_headers_policy_id_match(f) }, { res, mode => aws.xml_body<Option<DistributionIdList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5207,6 +5321,7 @@ pub fn list_distributions_by_trust_store(req: ListDistributionsByTrustStoreReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByTrustStore", method: "CloudFront/ListDistributionsByTrustStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByTrustStore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrustStoreIdentifier", distilled.to_value(req.trust_store_identifier)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_trust_store_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5279,6 +5394,7 @@ pub fn list_distributions_by_vpc_origin_id(req: ListDistributionsByVpcOriginIdRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByVpcOriginId", method: "CloudFront/ListDistributionsByVpcOriginId", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByVpcOriginId/{VpcOriginId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("VpcOriginId", distilled.to_value(req.vpc_origin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_vpc_origin_id_match(f) }, { res, mode => aws.xml_body<Option<DistributionIdList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5312,6 +5428,7 @@ pub fn list_distributions_by_web_acl_id(req: ListDistributionsByWebACLIdRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionsByWebACLId", method: "CloudFront/ListDistributionsByWebACLId", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distributionsByWebACLId/{WebACLId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("WebACLId", distilled.to_value(req.web_acl_id))], [], ["Comment", "HeaderValue"], []) }
     match move distilled.execute(op, to, call, { f => list_distributions_by_web_acl_id_match(f) }, { res, mode => aws.xml_body<Option<DistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5345,6 +5462,7 @@ pub fn list_distribution_tenants(req: ListDistributionTenantsRequest) -> ListDis
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionTenants", method: "CloudFront/ListDistributionTenants", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distribution_tenants_match(f) }, { res, mode => aws.xml_body<ListDistributionTenantsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5420,6 +5538,7 @@ pub fn list_distribution_tenants_by_customization(req: ListDistributionTenantsBy
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDistributionTenantsByCustomization", method: "CloudFront/ListDistributionTenantsByCustomization", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenants-by-customization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distribution_tenants_by_customization_match(f) }, { res, mode => aws.xml_body<ListDistributionTenantsByCustomizationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5517,6 +5636,7 @@ pub fn list_domain_conflicts(req: ListDomainConflictsRequest) -> ListDomainConfl
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListDomainConflicts", method: "CloudFront/ListDomainConflicts", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/domain-conflicts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_conflicts_match(f) }, { res, mode => aws.xml_body<ListDomainConflictsResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5586,6 +5706,7 @@ pub fn list_field_level_encryption_configs(req: ListFieldLevelEncryptionConfigsR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListFieldLevelEncryptionConfigs", method: "CloudFront/ListFieldLevelEncryptionConfigs", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_field_level_encryption_configs_match(f) }, { res, mode => aws.xml_body<Option<FieldLevelEncryptionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5615,6 +5736,7 @@ pub fn list_field_level_encryption_profiles(req: ListFieldLevelEncryptionProfile
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListFieldLevelEncryptionProfiles", method: "CloudFront/ListFieldLevelEncryptionProfiles", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_field_level_encryption_profiles_match(f) }, { res, mode => aws.xml_body<Option<FieldLevelEncryptionProfileList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5653,6 +5775,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> Option<FunctionList>
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListFunctions", method: "CloudFront/ListFunctions", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("Stage", distilled.told(req.stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_functions_match(f) }, { res, mode => aws.xml_body<Option<FunctionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5686,6 +5809,7 @@ pub fn list_invalidations(req: ListInvalidationsRequest) -> Option<InvalidationL
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListInvalidations", method: "CloudFront/ListInvalidations", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{DistributionId}/invalidation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DistributionId", distilled.to_value(req.distribution_id)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invalidations_match(f) }, { res, mode => aws.xml_body<Option<InvalidationList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5758,6 +5882,7 @@ pub fn list_invalidations_for_distribution_tenant(req: ListInvalidationsForDistr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListInvalidationsForDistributionTenant", method: "CloudFront/ListInvalidationsForDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Id}/invalidation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invalidations_for_distribution_tenant_match(f) }, { res, mode => aws.xml_body<Option<InvalidationList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5830,6 +5955,7 @@ pub fn list_key_groups(req: ListKeyGroupsRequest) -> Option<KeyGroupList>
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListKeyGroups", method: "CloudFront/ListKeyGroups", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_key_groups_match(f) }, { res, mode => aws.xml_body<Option<KeyGroupList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5863,6 +5989,7 @@ pub fn list_key_value_stores(req: ListKeyValueStoresRequest) -> Option<KeyValueS
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListKeyValueStores", method: "CloudFront/ListKeyValueStores", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-value-store"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("Status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_key_value_stores_match(f) }, { res, mode => aws.xml_body<Option<KeyValueStoreList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5938,6 +6065,7 @@ pub fn list_origin_access_controls(req: ListOriginAccessControlsRequest) -> Opti
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListOriginAccessControls", method: "CloudFront/ListOriginAccessControls", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_access_controls_match(f) }, { res, mode => aws.xml_body<Option<OriginAccessControlList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6015,6 +6143,7 @@ pub fn list_origin_request_policies(req: ListOriginRequestPoliciesRequest) -> Op
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListOriginRequestPolicies", method: "CloudFront/ListOriginRequestPolicies", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-request-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.told(req.r#type)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_request_policies_match(f) }, { res, mode => aws.xml_body<Option<OriginRequestPolicyList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6045,6 +6174,7 @@ pub fn list_public_keys(req: ListPublicKeysRequest) -> Option<PublicKeyList>
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListPublicKeys", method: "CloudFront/ListPublicKeys", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/public-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_keys_match(f) }, { res, mode => aws.xml_body<Option<PublicKeyList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6117,6 +6247,7 @@ pub fn list_realtime_log_configs(req: ListRealtimeLogConfigsRequest) -> Option<R
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListRealtimeLogConfigs", method: "CloudFront/ListRealtimeLogConfigs", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/realtime-log-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxItems", distilled.told(req.max_items)), ("Marker", distilled.told(req.marker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_realtime_log_configs_match(f) }, { res, mode => aws.xml_body<Option<RealtimeLogConfigs>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6158,6 +6289,7 @@ pub fn list_response_headers_policies(req: ListResponseHeadersPoliciesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListResponseHeadersPolicies", method: "CloudFront/ListResponseHeadersPolicies", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/response-headers-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.told(req.r#type)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_response_headers_policies_match(f) }, { res, mode => aws.xml_body<Option<ResponseHeadersPolicyList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6188,6 +6320,7 @@ pub fn list_streaming_distributions(req: ListStreamingDistributionsRequest) -> O
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListStreamingDistributions", method: "CloudFront/ListStreamingDistributions", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streaming_distributions_match(f) }, { res, mode => aws.xml_body<Option<StreamingDistributionList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6254,6 +6387,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> Tags
     distilled.push_query(mut target, "Resource", req.resource)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListTagsForResource", method: "CloudFront/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<Tags>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6288,6 +6422,7 @@ pub fn list_trust_stores(req: ListTrustStoresRequest) -> ListTrustStoresResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListTrustStores", method: "CloudFront/ListTrustStores", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/trust-stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trust_stores_match(f) }, { res, mode => aws.xml_body<ListTrustStoresResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6359,6 +6494,7 @@ pub fn list_vpc_origins(req: ListVpcOriginsRequest) -> Option<VpcOriginList>
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.ListVpcOrigins", method: "CloudFront/ListVpcOrigins", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/vpc-origin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_origins_match(f) }, { res, mode => aws.xml_body<Option<VpcOriginList>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6393,6 +6529,7 @@ pub fn publish_connection_function(req: PublishConnectionFunctionRequest) -> Opt
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.PublishConnectionFunction", method: "CloudFront/PublishConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function/{Id}/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_connection_function_match(f) }, { res, mode => aws.xml_body<Option<ConnectionFunctionSummary>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6435,6 +6572,7 @@ pub fn publish_function(req: PublishFunctionRequest) -> Option<FunctionSummary>
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.PublishFunction", method: "CloudFront/PublishFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function/{Name}/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_function_match(f) }, { res, mode => aws.xml_body<Option<FunctionSummary>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6473,6 +6611,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.PutResourcePolicy", method: "CloudFront/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/put-resource-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => aws.xml_body<PutResourcePolicyResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6514,6 +6653,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.TagResource", method: "CloudFront/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6554,6 +6694,7 @@ pub fn test_connection_function(req: TestConnectionFunctionRequest) -> Option<Co
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.TestConnectionFunction", method: "CloudFront/TestConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function/{Id}/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], ["ConnectionObject"], ["ConnectionFunctionErrorMessage", "ConnectionFunctionExecutionLogs", "ConnectionFunctionOutput"], []) }
     match move distilled.execute(op, to, call, { f => test_connection_function_match(f) }, { res, mode => aws.xml_body<Option<ConnectionFunctionTestResult>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6605,6 +6746,7 @@ pub fn test_function(req: TestFunctionRequest) -> Option<TestResult>
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.TestFunction", method: "CloudFront/TestFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function/{Name}/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("If-Match", distilled.to_value(req.if_match))], ["EventObject"], ["FunctionErrorMessage", "FunctionExecutionLogs", "FunctionOutput"], []) }
     match move distilled.execute(op, to, call, { f => test_function_match(f) }, { res, mode => aws.xml_body<Option<TestResult>>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6645,6 +6787,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UntagResource", method: "CloudFront/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/tagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6691,6 +6834,7 @@ pub fn update_anycast_ip_list(req: UpdateAnycastIpListRequest) -> UpdateAnycastI
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateAnycastIpList", method: "CloudFront/UpdateAnycastIpList", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/anycast-ip-list/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_anycast_ip_list_match(f) }, { res, mode => update_anycast_ip_list_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6756,6 +6900,7 @@ pub fn update_cache_policy(req: UpdateCachePolicyRequest) -> UpdateCachePolicyRe
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateCachePolicy", method: "CloudFront/UpdateCachePolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/cache-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_cache_policy_match(f) }, { res, mode => update_cache_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6814,6 +6959,7 @@ pub fn update_cloud_front_origin_access_identity(req: UpdateCloudFrontOriginAcce
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateCloudFrontOriginAccessIdentity", method: "CloudFront/UpdateCloudFrontOriginAccessIdentity", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-identity/cloudfront/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_cloud_front_origin_access_identity_match(f) }, { res, mode => update_cloud_front_origin_access_identity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6865,6 +7011,7 @@ pub fn update_connection_function(req: UpdateConnectionFunctionRequest) -> Updat
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateConnectionFunction", method: "CloudFront/UpdateConnectionFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-function/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], ["ConnectionFunctionCode"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_connection_function_match(f) }, { res, mode => update_connection_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6918,6 +7065,7 @@ pub fn update_connection_group(req: UpdateConnectionGroupRequest) -> UpdateConne
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateConnectionGroup", method: "CloudFront/UpdateConnectionGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/connection-group/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_connection_group_match(f) }, { res, mode => update_connection_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6981,6 +7129,7 @@ pub fn update_continuous_deployment_policy(req: UpdateContinuousDeploymentPolicy
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateContinuousDeploymentPolicy", method: "CloudFront/UpdateContinuousDeploymentPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/continuous-deployment-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_continuous_deployment_policy_match(f) }, { res, mode => update_continuous_deployment_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7110,6 +7259,7 @@ pub fn update_distribution(req: UpdateDistributionRequest) -> UpdateDistribution
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateDistribution", method: "CloudFront/UpdateDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], ["Comment", "HeaderValue"], ["Comment", "HeaderValue"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_distribution_match(f) }, { res, mode => update_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7229,6 +7379,7 @@ pub fn update_distribution_tenant(req: UpdateDistributionTenantRequest) -> Updat
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateDistributionTenant", method: "CloudFront/UpdateDistributionTenant", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution-tenant/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_distribution_tenant_match(f) }, { res, mode => update_distribution_tenant_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7351,6 +7502,7 @@ pub fn update_distribution_with_staging_config(req: UpdateDistributionWithStagin
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateDistributionWithStagingConfig", method: "CloudFront/UpdateDistributionWithStagingConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/distribution/{Id}/promote-staging-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("StagingDistributionId", distilled.told(req.staging_distribution_id)), ("If-Match", distilled.told(req.if_match))], [], ["Comment", "HeaderValue"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_distribution_with_staging_config_match(f) }, { res, mode => update_distribution_with_staging_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7473,6 +7625,7 @@ pub fn update_domain_association(req: UpdateDomainAssociationRequest) -> UpdateD
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateDomainAssociation", method: "CloudFront/UpdateDomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/domain-association"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_domain_association_match(f) }, { res, mode => update_domain_association_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7531,6 +7684,7 @@ pub fn update_field_level_encryption_config(req: UpdateFieldLevelEncryptionConfi
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateFieldLevelEncryptionConfig", method: "CloudFront/UpdateFieldLevelEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_field_level_encryption_config_match(f) }, { res, mode => update_field_level_encryption_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7593,6 +7747,7 @@ pub fn update_field_level_encryption_profile(req: UpdateFieldLevelEncryptionProf
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateFieldLevelEncryptionProfile", method: "CloudFront/UpdateFieldLevelEncryptionProfile", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/field-level-encryption-profile/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_field_level_encryption_profile_match(f) }, { res, mode => update_field_level_encryption_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7651,6 +7806,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateFunction", method: "CloudFront/UpdateFunction", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/function/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("If-Match", distilled.to_value(req.if_match))], ["FunctionCode"], [], [("ETtag", "ettag")]) }
     match move distilled.execute(op, to, call, { f => update_function_match(f) }, { res, mode => update_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7707,6 +7863,7 @@ pub fn update_key_group(req: UpdateKeyGroupRequest) -> UpdateKeyGroupResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateKeyGroup", method: "CloudFront/UpdateKeyGroup", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-group/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_key_group_match(f) }, { res, mode => update_key_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7754,6 +7911,7 @@ pub fn update_key_value_store(req: UpdateKeyValueStoreRequest) -> UpdateKeyValue
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateKeyValueStore", method: "CloudFront/UpdateKeyValueStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/key-value-store/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_key_value_store_match(f) }, { res, mode => update_key_value_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7806,6 +7964,7 @@ pub fn update_origin_access_control(req: UpdateOriginAccessControlRequest) -> Up
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateOriginAccessControl", method: "CloudFront/UpdateOriginAccessControl", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-access-control/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_origin_access_control_match(f) }, { res, mode => update_origin_access_control_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7869,6 +8028,7 @@ pub fn update_origin_request_policy(req: UpdateOriginRequestPolicyRequest) -> Up
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateOriginRequestPolicy", method: "CloudFront/UpdateOriginRequestPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/origin-request-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_origin_request_policy_match(f) }, { res, mode => update_origin_request_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7926,6 +8086,7 @@ pub fn update_public_key(req: UpdatePublicKeyRequest) -> UpdatePublicKeyResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdatePublicKey", method: "CloudFront/UpdatePublicKey", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/public-key/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_public_key_match(f) }, { res, mode => update_public_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7974,6 +8135,7 @@ pub fn update_realtime_log_config(req: UpdateRealtimeLogConfigRequest) -> Update
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateRealtimeLogConfig", method: "CloudFront/UpdateRealtimeLogConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/realtime-log-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_realtime_log_config_match(f) }, { res, mode => aws.xml_body<UpdateRealtimeLogConfigResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8033,6 +8195,7 @@ pub fn update_response_headers_policy(req: UpdateResponseHeadersPolicyRequest) -
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateResponseHeadersPolicy", method: "CloudFront/UpdateResponseHeadersPolicy", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/response-headers-policy/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_response_headers_policy_match(f) }, { res, mode => update_response_headers_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8097,6 +8260,7 @@ pub fn update_streaming_distribution(req: UpdateStreamingDistributionRequest) ->
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateStreamingDistribution", method: "CloudFront/UpdateStreamingDistribution", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/streaming-distribution/{Id}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_streaming_distribution_match(f) }, { res, mode => update_streaming_distribution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8157,6 +8321,7 @@ pub fn update_trust_store(req: UpdateTrustStoreRequest) -> UpdateTrustStoreResul
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateTrustStore", method: "CloudFront/UpdateTrustStore", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/trust-store/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("UseClientCertificateOCSPEndpoint", distilled.told(req.use_client_certificate_ocsp_endpoint)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_trust_store_match(f) }, { res, mode => update_trust_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8209,6 +8374,7 @@ pub fn update_vpc_origin(req: UpdateVpcOriginRequest) -> UpdateVpcOriginResult
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.UpdateVpcOrigin", method: "CloudFront/UpdateVpcOrigin", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/vpc-origin/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_vpc_origin_match(f) }, { res, mode => update_vpc_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8253,6 +8419,7 @@ pub fn verify_dns_configuration(req: VerifyDnsConfigurationRequest) -> VerifyDns
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFront.VerifyDnsConfiguration", method: "CloudFront/VerifyDnsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2020-05-31/verify-dns-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_dns_configuration_match(f) }, { res, mode => aws.xml_body<VerifyDnsConfigurationResult>(res, []) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

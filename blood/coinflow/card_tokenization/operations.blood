@@ -24,6 +24,7 @@ pub fn associate_cvv(req: AssociateCvvRequest) -> ServerToServerTokenizationResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.AssociateCvv", method: "CardTokenization/AssociateCvv", system: "coinflow-api", attributes: [("url.template", .Str("/tokenize/associate-cvv"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ServerToServerTokenizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn card_only(req: CardOnlyRequest) -> ServerToServerTokenizationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CardOnly", method: "CardTokenization/CardOnly", system: "coinflow-api", attributes: [("url.template", .Str("/tokenize/card-only"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ServerToServerTokenizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn tokenize(req: TokenizeRequest) -> ServerToServerTokenizationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.Tokenize", method: "CardTokenization/Tokenize", system: "coinflow-api", attributes: [("url.template", .Str("/tokenize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ServerToServerTokenizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

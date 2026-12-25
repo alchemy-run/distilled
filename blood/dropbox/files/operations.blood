@@ -45,6 +45,7 @@ pub fn copy_batch_check_v2(req: CopyBatchCheckV2Request) -> FilesRelocationBatch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CopyBatchCheckV2", method: "Files/CopyBatchCheckV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/copy_batch/check_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_batch_check_v2_match(f) }, { res, mode => distilled.json_body<FilesRelocationBatchV2JobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn copy_batch_v2(req: CopyBatchV2Request) -> FilesRelocationBatchV2Launch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CopyBatchV2", method: "Files/CopyBatchV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/copy_batch_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_batch_v2_match(f) }, { res, mode => distilled.json_body<FilesRelocationBatchV2Launch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn copy_reference_get(req: CopyReferenceGetRequest) -> FilesGetCopyReference
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CopyReferenceGet", method: "Files/CopyReferenceGet", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/copy_reference/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_reference_get_match(f) }, { res, mode => distilled.json_body<FilesGetCopyReferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn copy_reference_save(req: CopyReferenceSaveRequest) -> FilesSaveCopyRefere
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CopyReferenceSave", method: "Files/CopyReferenceSave", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/copy_reference/save"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_reference_save_match(f) }, { res, mode => distilled.json_body<FilesSaveCopyReferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +246,7 @@ pub fn copy_v2(req: CopyV2Request) -> CopyV2Response
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CopyV2", method: "Files/CopyV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/copy_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_v2_match(f) }, { res, mode => distilled.json_body<CopyV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +301,7 @@ pub fn create_folder_batch(req: CreateFolderBatchRequest) -> FilesCreateFolderBa
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CreateFolderBatch", method: "Files/CreateFolderBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/create_folder_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folder_batch_match(f) }, { res, mode => distilled.json_body<FilesCreateFolderBatchLaunch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn create_folder_batch_check(req: CreateFolderBatchCheckRequest) -> FilesCre
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CreateFolderBatchCheck", method: "Files/CreateFolderBatchCheck", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/create_folder_batch/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folder_batch_check_match(f) }, { res, mode => distilled.json_body<FilesCreateFolderBatchJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +401,7 @@ pub fn create_folder_v2(req: CreateFolderV2Request) -> CreateFolderV2Response
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.CreateFolderV2", method: "Files/CreateFolderV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/create_folder_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folder_v2_match(f) }, { res, mode => distilled.json_body<CreateFolderV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> FilesDeleteBatchLaunch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DeleteBatch", method: "Files/DeleteBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/delete_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_match(f) }, { res, mode => distilled.json_body<FilesDeleteBatchLaunch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +502,7 @@ pub fn delete_batch_check(req: DeleteBatchCheckRequest) -> FilesDeleteBatchJobSt
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DeleteBatchCheck", method: "Files/DeleteBatchCheck", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/delete_batch/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_check_match(f) }, { res, mode => distilled.json_body<FilesDeleteBatchJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +555,7 @@ pub fn delete_v2(req: DeleteV2Request) -> DeleteV2Response
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DeleteV2", method: "Files/DeleteV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/delete_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_v2_match(f) }, { res, mode => distilled.json_body<DeleteV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +600,7 @@ pub fn download(req: DownloadRequest, f: ([u8]) -> () fails E) -> http.ClientHea
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.Download", method: "Files/Download", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -630,6 +642,7 @@ pub fn download_zip(req: DownloadZipRequest, f: ([u8]) -> () fails E) -> http.Cl
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.DownloadZip", method: "Files/DownloadZip", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/download_zip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_zip_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -675,6 +688,7 @@ pub fn export(req: ExportRequest, f: ([u8]) -> () fails E) -> http.ClientHeaders
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.Export", method: "Files/Export", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => export_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -719,6 +733,7 @@ pub fn get_file_lock_batch(req: GetFileLockBatchRequest) -> GetFileLockBatchResp
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetFileLockBatch", method: "Files/GetFileLockBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_file_lock_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_lock_batch_match(f) }, { res, mode => distilled.json_body<GetFileLockBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +786,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> FilesMetadata
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetMetadata", method: "Files/GetMetadata", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_match(f) }, { res, mode => distilled.json_body<FilesMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +834,7 @@ pub fn get_preview(req: GetPreviewRequest, f: ([u8]) -> () fails E) -> http.Clie
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.GetPreview", method: "Files/GetPreview", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_preview_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -863,6 +880,7 @@ pub fn get_temporary_link(req: GetTemporaryLinkRequest) -> FilesGetTemporaryLink
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetTemporaryLink", method: "Files/GetTemporaryLink", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_temporary_link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_temporary_link_match(f) }, { res, mode => distilled.json_body<FilesGetTemporaryLinkResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +944,7 @@ pub fn get_temporary_upload_link(req: GetTemporaryUploadLinkRequest) -> FilesGet
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetTemporaryUploadLink", method: "Files/GetTemporaryUploadLink", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_temporary_upload_link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_temporary_upload_link_match(f) }, { res, mode => distilled.json_body<FilesGetTemporaryUploadLinkResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +991,7 @@ pub fn get_thumbnail(req: GetThumbnailRequest, f: ([u8]) -> () fails E) -> http.
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.GetThumbnail", method: "Files/GetThumbnail", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_thumbnail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_thumbnail_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1042,7 @@ pub fn get_thumbnail_batch(req: GetThumbnailBatchRequest) -> FilesGetThumbnailBa
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GetThumbnailBatch", method: "Files/GetThumbnailBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_thumbnail_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_thumbnail_batch_match(f) }, { res, mode => distilled.json_body<FilesGetThumbnailBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1090,7 @@ pub fn get_thumbnail_v2(req: GetThumbnailV2Request, f: ([u8]) -> () fails E) -> 
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.GetThumbnailV2", method: "Files/GetThumbnailV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/get_thumbnail_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], ["password"], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_thumbnail_v2_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1167,7 @@ pub fn list_folder(req: ListFolderRequest) -> FilesListFolderResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolder", method: "Files/ListFolder", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/list_folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_match(f) }, { res, mode => distilled.json_body<FilesListFolderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1220,7 @@ pub fn list_folder_continue(req: ListFolderContinueRequest) -> FilesListFolderRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolderContinue", method: "Files/ListFolderContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/list_folder/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_continue_match(f) }, { res, mode => distilled.json_body<FilesListFolderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1317,7 @@ pub fn list_folder_get_latest_cursor(req: ListFolderGetLatestCursorRequest) -> F
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolderGetLatestCursor", method: "Files/ListFolderGetLatestCursor", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/list_folder/get_latest_cursor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_get_latest_cursor_match(f) }, { res, mode => distilled.json_body<FilesListFolderGetLatestCursorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1360,7 @@ pub fn list_folder_longpoll(req: ListFolderLongpollRequest) -> FilesListFolderLo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListFolderLongpoll", method: "Files/ListFolderLongpoll", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/list_folder/longpoll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_longpoll_match(f) }, { res, mode => distilled.json_body<FilesListFolderLongpollResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1419,7 @@ pub fn list_revisions(req: ListRevisionsRequest) -> FilesListRevisionsResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.ListRevisions", method: "Files/ListRevisions", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/list_revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revisions_match(f) }, { res, mode => distilled.json_body<FilesListRevisionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1439,6 +1466,7 @@ pub fn lock_file_batch(req: LockFileBatchRequest) -> LockFileBatchResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LockFileBatch", method: "Files/LockFileBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/lock_file_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lock_file_batch_match(f) }, { res, mode => distilled.json_body<LockFileBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1488,6 +1516,7 @@ pub fn move_batch_check_v2(req: MoveBatchCheckV2Request) -> FilesRelocationBatch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MoveBatchCheckV2", method: "Files/MoveBatchCheckV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/move_batch/check_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_batch_check_v2_match(f) }, { res, mode => distilled.json_body<FilesRelocationBatchV2JobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1573,7 @@ pub fn move_batch_v2(req: MoveBatchV2Request) -> FilesRelocationBatchV2Launch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MoveBatchV2", method: "Files/MoveBatchV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/move_batch_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_batch_v2_match(f) }, { res, mode => distilled.json_body<FilesRelocationBatchV2Launch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1627,7 @@ pub fn move_v2(req: MoveV2Request) -> MoveV2Response
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MoveV2", method: "Files/MoveV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/move_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_v2_match(f) }, { res, mode => distilled.json_body<MoveV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1640,6 +1671,7 @@ pub fn paper_create(req: PaperCreateRequest) -> FilesPaperCreateResult
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PaperCreate", method: "Files/PaperCreate", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/paper/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paper_create_match(f) }, { res, mode => distilled.json_body<FilesPaperCreateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1715,7 @@ pub fn paper_update(req: PaperUpdateRequest) -> FilesPaperUpdateResult
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PaperUpdate", method: "Files/PaperUpdate", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/paper/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paper_update_match(f) }, { res, mode => distilled.json_body<FilesPaperUpdateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1768,7 @@ pub fn permanently_delete(req: PermanentlyDeleteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.PermanentlyDelete", method: "Files/PermanentlyDelete", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/permanently_delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => permanently_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1784,6 +1818,7 @@ pub fn restore(req: RestoreRequest) -> RestoreResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.Restore", method: "Files/Restore", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_match(f) }, { res, mode => distilled.json_body<RestoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1864,7 @@ pub fn save_url(req: SaveUrlRequest) -> FilesSaveUrlResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SaveUrl", method: "Files/SaveUrl", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/save_url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_url_match(f) }, { res, mode => distilled.json_body<FilesSaveUrlResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1873,6 +1909,7 @@ pub fn save_url_check_job_status(req: SaveUrlCheckJobStatusRequest) -> FilesSave
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SaveUrlCheckJobStatus", method: "Files/SaveUrlCheckJobStatus", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/save_url/check_job_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_url_check_job_status_match(f) }, { res, mode => distilled.json_body<FilesSaveUrlJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1958,7 @@ pub fn search_continue_v2(req: SearchContinueV2Request) -> FilesSearchV2Result
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SearchContinueV2", method: "Files/SearchContinueV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/search/continue_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_continue_v2_match(f) }, { res, mode => distilled.json_body<FilesSearchV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2005,6 +2043,7 @@ pub fn search_v2(req: SearchV2Request) -> FilesSearchV2Result
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SearchV2", method: "Files/SearchV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/search_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_v2_match(f) }, { res, mode => distilled.json_body<FilesSearchV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2051,6 +2090,7 @@ pub fn tags_add(req: TagsAddRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TagsAdd", method: "Files/TagsAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/tags/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tags_add_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2095,6 +2135,7 @@ pub fn tags_get(req: TagsGetRequest) -> FileTaggingGetTagsResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TagsGet", method: "Files/TagsGet", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/tags/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tags_get_match(f) }, { res, mode => distilled.json_body<FileTaggingGetTagsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2140,6 +2181,7 @@ pub fn tags_remove(req: TagsRemoveRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TagsRemove", method: "Files/TagsRemove", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/tags/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tags_remove_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2191,6 +2233,7 @@ pub fn unlock_file_batch(req: UnlockFileBatchRequest) -> UnlockFileBatchResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UnlockFileBatch", method: "Files/UnlockFileBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/unlock_file_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlock_file_batch_match(f) }, { res, mode => distilled.json_body<UnlockFileBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2286,7 @@ pub fn upload(req: UploadRequest) -> UploadResponse
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.Upload", method: "Files/Upload", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_match(f) }, { res, mode => distilled.json_body<UploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2342,7 @@ pub fn upload_session_append_batch(req: UploadSessionAppendBatchRequest) -> File
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionAppendBatch", method: "Files/UploadSessionAppendBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/append_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_append_batch_match(f) }, { res, mode => distilled.json_body<FilesUploadSessionAppendBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2395,7 @@ pub fn upload_session_append_v2(req: UploadSessionAppendV2Request) -> ()
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionAppendV2", method: "Files/UploadSessionAppendV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/append_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_append_v2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2402,6 +2448,7 @@ pub fn upload_session_finish(req: UploadSessionFinishRequest) -> UploadSessionFi
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionFinish", method: "Files/UploadSessionFinish", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/finish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_finish_match(f) }, { res, mode => distilled.json_body<UploadSessionFinishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2452,6 +2499,7 @@ pub fn upload_session_finish_batch_check(req: UploadSessionFinishBatchCheckReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionFinishBatchCheck", method: "Files/UploadSessionFinishBatchCheck", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/finish_batch/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_finish_batch_check_match(f) }, { res, mode => distilled.json_body<FilesUploadSessionFinishBatchJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2514,6 +2562,7 @@ pub fn upload_session_finish_batch_v2(req: UploadSessionFinishBatchV2Request) ->
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionFinishBatchV2", method: "Files/UploadSessionFinishBatchV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/finish_batch_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_finish_batch_v2_match(f) }, { res, mode => distilled.json_body<FilesUploadSessionFinishBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2645,7 @@ pub fn upload_session_start(req: UploadSessionStartRequest) -> FilesUploadSessio
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionStart", method: "Files/UploadSessionStart", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_start_match(f) }, { res, mode => distilled.json_body<FilesUploadSessionStartResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2649,6 +2699,7 @@ pub fn upload_session_start_batch(req: UploadSessionStartBatchRequest) -> FilesU
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.UploadSessionStartBatch", method: "Files/UploadSessionStartBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/files/upload_session/start_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_session_start_batch_match(f) }, { res, mode => distilled.json_body<FilesUploadSessionStartBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

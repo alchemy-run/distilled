@@ -40,6 +40,7 @@ pub fn create_marketplace_revenue_share(req: CreateMarketplaceRevenueShareInput)
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.CreateMarketplaceRevenueShare", method: "PartnerCentralRevenueMeasurement/CreateMarketplaceRevenueShare", system: "aws-api", attributes: [("url.template", .Str("/CreateMarketplaceRevenueShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountIds"], [], []) }
     match move distilled.execute(op, to, call, { f => create_marketplace_revenue_share_match(f) }, { res, mode => distilled.json_body<CreateMarketplaceRevenueShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_marketplace_revenue_share_allocation(req: CreateMarketplaceRevenue
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.CreateMarketplaceRevenueShareAllocation", method: "PartnerCentralRevenueMeasurement/CreateMarketplaceRevenueShareAllocation", system: "aws-api", attributes: [("url.template", .Str("/CreateMarketplaceRevenueShareAllocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_marketplace_revenue_share_allocation_match(f) }, { res, mode => distilled.json_body<CreateMarketplaceRevenueShareAllocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_revenue_attribution(req: CreateRevenueAttributionInput) -> CreateR
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.CreateRevenueAttribution", method: "PartnerCentralRevenueMeasurement/CreateRevenueAttribution", system: "aws-api", attributes: [("url.template", .Str("/CreateRevenueAttribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_revenue_attribution_match(f) }, { res, mode => distilled.json_body<CreateRevenueAttributionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn get_marketplace_revenue_share(req: GetMarketplaceRevenueShareInput) -> Ge
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.GetMarketplaceRevenueShare", method: "PartnerCentralRevenueMeasurement/GetMarketplaceRevenueShare", system: "aws-api", attributes: [("url.template", .Str("/GetMarketplaceRevenueShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountIds"], []) }
     match move distilled.execute(op, to, call, { f => get_marketplace_revenue_share_match(f) }, { res, mode => distilled.json_body<GetMarketplaceRevenueShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn get_marketplace_revenue_share_allocation(req: GetMarketplaceRevenueShareA
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.GetMarketplaceRevenueShareAllocation", method: "PartnerCentralRevenueMeasurement/GetMarketplaceRevenueShareAllocation", system: "aws-api", attributes: [("url.template", .Str("/GetMarketplaceRevenueShareAllocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_marketplace_revenue_share_allocation_match(f) }, { res, mode => distilled.json_body<GetMarketplaceRevenueShareAllocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn get_revenue_attribution(req: GetRevenueAttributionInput) -> GetRevenueAtt
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.GetRevenueAttribution", method: "PartnerCentralRevenueMeasurement/GetRevenueAttribution", system: "aws-api", attributes: [("url.template", .Str("/GetRevenueAttribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_revenue_attribution_match(f) }, { res, mode => distilled.json_body<GetRevenueAttributionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +318,7 @@ pub fn get_revenue_attribution_allocation(req: GetRevenueAttributionAllocationIn
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.GetRevenueAttributionAllocation", method: "PartnerCentralRevenueMeasurement/GetRevenueAttributionAllocation", system: "aws-api", attributes: [("url.template", .Str("/GetRevenueAttributionAllocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CustomerAwsAccountId"], []) }
     match move distilled.execute(op, to, call, { f => get_revenue_attribution_allocation_match(f) }, { res, mode => distilled.json_body<GetRevenueAttributionAllocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn get_revenue_attribution_allocations_task(req: GetRevenueAttributionAlloca
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.GetRevenueAttributionAllocationsTask", method: "PartnerCentralRevenueMeasurement/GetRevenueAttributionAllocationsTask", system: "aws-api", attributes: [("url.template", .Str("/GetRevenueAttributionAllocationsTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CustomerAwsAccountId"], []) }
     match move distilled.execute(op, to, call, { f => get_revenue_attribution_allocations_task_match(f) }, { res, mode => distilled.json_body<GetRevenueAttributionAllocationsTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +413,7 @@ pub fn list_marketplace_revenue_share_allocations(req: ListMarketplaceRevenueSha
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.ListMarketplaceRevenueShareAllocations", method: "PartnerCentralRevenueMeasurement/ListMarketplaceRevenueShareAllocations", system: "aws-api", attributes: [("url.template", .Str("/ListMarketplaceRevenueShareAllocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_marketplace_revenue_share_allocations_match(f) }, { res, mode => distilled.json_body<ListMarketplaceRevenueShareAllocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +496,7 @@ pub fn list_marketplace_revenue_shares(req: ListMarketplaceRevenueSharesInput) -
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.ListMarketplaceRevenueShares", method: "PartnerCentralRevenueMeasurement/ListMarketplaceRevenueShares", system: "aws-api", attributes: [("url.template", .Str("/ListMarketplaceRevenueShares"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_marketplace_revenue_shares_match(f) }, { res, mode => distilled.json_body<ListMarketplaceRevenueSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -575,6 +585,7 @@ pub fn list_revenue_attribution_allocations(req: ListRevenueAttributionAllocatio
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.ListRevenueAttributionAllocations", method: "PartnerCentralRevenueMeasurement/ListRevenueAttributionAllocations", system: "aws-api", attributes: [("url.template", .Str("/ListRevenueAttributionAllocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CustomerAwsAccountIdFilters"], ["CustomerAwsAccountId"], []) }
     match move distilled.execute(op, to, call, { f => list_revenue_attribution_allocations_match(f) }, { res, mode => distilled.json_body<ListRevenueAttributionAllocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +667,7 @@ pub fn list_revenue_attributions(req: ListRevenueAttributionsInput) -> ListReven
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.ListRevenueAttributions", method: "PartnerCentralRevenueMeasurement/ListRevenueAttributions", system: "aws-api", attributes: [("url.template", .Str("/ListRevenueAttributions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revenue_attributions_match(f) }, { res, mode => distilled.json_body<ListRevenueAttributionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +741,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.ListTagsForResource", method: "PartnerCentralRevenueMeasurement/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +789,7 @@ pub fn start_revenue_attribution_allocations_task(req: StartRevenueAttributionAl
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.StartRevenueAttributionAllocationsTask", method: "PartnerCentralRevenueMeasurement/StartRevenueAttributionAllocationsTask", system: "aws-api", attributes: [("url.template", .Str("/StartRevenueAttributionAllocationsTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CustomerAwsAccountId"], [], []) }
     match move distilled.execute(op, to, call, { f => start_revenue_attribution_allocations_task_match(f) }, { res, mode => distilled.json_body<StartRevenueAttributionAllocationsTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +832,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.TagResource", method: "PartnerCentralRevenueMeasurement/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +875,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.UntagResource", method: "PartnerCentralRevenueMeasurement/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +926,7 @@ pub fn update_marketplace_revenue_share(req: UpdateMarketplaceRevenueShareInput)
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.UpdateMarketplaceRevenueShare", method: "PartnerCentralRevenueMeasurement/UpdateMarketplaceRevenueShare", system: "aws-api", attributes: [("url.template", .Str("/UpdateMarketplaceRevenueShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountIds"], [], []) }
     match move distilled.execute(op, to, call, { f => update_marketplace_revenue_share_match(f) }, { res, mode => distilled.json_body<UpdateMarketplaceRevenueShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +977,7 @@ pub fn update_marketplace_revenue_share_allocation(req: UpdateMarketplaceRevenue
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.UpdateMarketplaceRevenueShareAllocation", method: "PartnerCentralRevenueMeasurement/UpdateMarketplaceRevenueShareAllocation", system: "aws-api", attributes: [("url.template", .Str("/UpdateMarketplaceRevenueShareAllocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_marketplace_revenue_share_allocation_match(f) }, { res, mode => distilled.json_body<UpdateMarketplaceRevenueShareAllocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1025,7 @@ pub fn update_revenue_attribution(req: UpdateRevenueAttributionInput) -> UpdateR
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralRevenueMeasurement.UpdateRevenueAttribution", method: "PartnerCentralRevenueMeasurement/UpdateRevenueAttribution", system: "aws-api", attributes: [("url.template", .Str("/UpdateRevenueAttribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_revenue_attribution_match(f) }, { res, mode => distilled.json_body<UpdateRevenueAttributionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

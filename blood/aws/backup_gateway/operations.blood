@@ -35,6 +35,7 @@ pub fn associate_gateway_to_server(req: AssociateGatewayToServerInput) -> Associ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.AssociateGatewayToServer", method: "BackupGateway/AssociateGatewayToServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_gateway_to_server_match(f) }, { res, mode => distilled.json_body<AssociateGatewayToServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_gateway(req: CreateGatewayInput) -> CreateGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.CreateGateway", method: "BackupGateway/CreateGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_match(f) }, { res, mode => distilled.json_body<CreateGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn delete_gateway(req: DeleteGatewayInput) -> DeleteGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.DeleteGateway", method: "BackupGateway/DeleteGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { res, mode => distilled.json_body<DeleteGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +153,7 @@ pub fn delete_hypervisor(req: DeleteHypervisorInput) -> DeleteHypervisorOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.DeleteHypervisor", method: "BackupGateway/DeleteHypervisor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hypervisor_match(f) }, { res, mode => distilled.json_body<DeleteHypervisorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +195,7 @@ pub fn disassociate_gateway_from_server(req: DisassociateGatewayFromServerInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.DisassociateGatewayFromServer", method: "BackupGateway/DisassociateGatewayFromServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_gateway_from_server_match(f) }, { res, mode => distilled.json_body<DisassociateGatewayFromServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn get_bandwidth_rate_limit_schedule(req: GetBandwidthRateLimitScheduleInput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.GetBandwidthRateLimitSchedule", method: "BackupGateway/GetBandwidthRateLimitSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bandwidth_rate_limit_schedule_match(f) }, { res, mode => distilled.json_body<GetBandwidthRateLimitScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn get_gateway(req: GetGatewayInput) -> GetGatewayOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.GetGateway", method: "BackupGateway/GetGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_match(f) }, { res, mode => distilled.json_body<GetGatewayOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn get_hypervisor(req: GetHypervisorInput) -> GetHypervisorOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.GetHypervisor", method: "BackupGateway/GetHypervisor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hypervisor_match(f) }, { res, mode => distilled.json_body<GetHypervisorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn get_hypervisor_property_mappings(req: GetHypervisorPropertyMappingsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.GetHypervisorPropertyMappings", method: "BackupGateway/GetHypervisorPropertyMappings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hypervisor_property_mappings_match(f) }, { res, mode => distilled.json_body<GetHypervisorPropertyMappingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn get_virtual_machine(req: GetVirtualMachineInput) -> GetVirtualMachineOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.GetVirtualMachine", method: "BackupGateway/GetVirtualMachine", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_machine_match(f) }, { res, mode => distilled.json_body<GetVirtualMachineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +436,7 @@ pub fn import_hypervisor_configuration(req: ImportHypervisorConfigurationInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.ImportHypervisorConfiguration", method: "BackupGateway/ImportHypervisorConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "Username"], [], []) }
     match move distilled.execute(op, to, call, { f => import_hypervisor_configuration_match(f) }, { res, mode => distilled.json_body<ImportHypervisorConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +476,7 @@ pub fn list_gateways(req: ListGatewaysInput) -> ListGatewaysOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.ListGateways", method: "BackupGateway/ListGateways", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateways_match(f) }, { res, mode => distilled.json_body<ListGatewaysOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +547,7 @@ pub fn list_hypervisors(req: ListHypervisorsInput) -> ListHypervisorsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.ListHypervisors", method: "BackupGateway/ListHypervisors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hypervisors_match(f) }, { res, mode => distilled.json_body<ListHypervisorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +618,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.ListTagsForResource", method: "BackupGateway/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +657,7 @@ pub fn list_virtual_machines(req: ListVirtualMachinesInput) -> ListVirtualMachin
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.ListVirtualMachines", method: "BackupGateway/ListVirtualMachines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_machines_match(f) }, { res, mode => distilled.json_body<ListVirtualMachinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -716,6 +731,7 @@ pub fn put_bandwidth_rate_limit_schedule(req: PutBandwidthRateLimitScheduleInput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.PutBandwidthRateLimitSchedule", method: "BackupGateway/PutBandwidthRateLimitSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_bandwidth_rate_limit_schedule_match(f) }, { res, mode => distilled.json_body<PutBandwidthRateLimitScheduleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +775,7 @@ pub fn put_hypervisor_property_mappings(req: PutHypervisorPropertyMappingsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.PutHypervisorPropertyMappings", method: "BackupGateway/PutHypervisorPropertyMappings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_hypervisor_property_mappings_match(f) }, { res, mode => distilled.json_body<PutHypervisorPropertyMappingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +820,7 @@ pub fn put_maintenance_start_time(req: PutMaintenanceStartTimeInput) -> PutMaint
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.PutMaintenanceStartTime", method: "BackupGateway/PutMaintenanceStartTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_maintenance_start_time_match(f) }, { res, mode => distilled.json_body<PutMaintenanceStartTimeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +860,7 @@ pub fn start_virtual_machines_metadata_sync(req: StartVirtualMachinesMetadataSyn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.StartVirtualMachinesMetadataSync", method: "BackupGateway/StartVirtualMachinesMetadataSync", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_virtual_machines_metadata_sync_match(f) }, { res, mode => distilled.json_body<StartVirtualMachinesMetadataSyncOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +900,7 @@ pub fn tag_resource(req: TagResourceInput) -> TagResourceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.TagResource", method: "BackupGateway/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { res, mode => distilled.json_body<TagResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +943,7 @@ pub fn test_hypervisor_configuration(req: TestHypervisorConfigurationInput) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.TestHypervisorConfiguration", method: "BackupGateway/TestHypervisorConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "Username"], [], []) }
     match move distilled.execute(op, to, call, { f => test_hypervisor_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +983,7 @@ pub fn untag_resource(req: UntagResourceInput) -> UntagResourceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.UntagResource", method: "BackupGateway/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { res, mode => distilled.json_body<UntagResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1024,7 @@ pub fn update_gateway_information(req: UpdateGatewayInformationInput) -> UpdateG
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.UpdateGatewayInformation", method: "BackupGateway/UpdateGatewayInformation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_information_match(f) }, { res, mode => distilled.json_body<UpdateGatewayInformationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1065,7 @@ pub fn update_gateway_software_now(req: UpdateGatewaySoftwareNowInput) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.UpdateGatewaySoftwareNow", method: "BackupGateway/UpdateGatewaySoftwareNow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_software_now_match(f) }, { res, mode => distilled.json_body<UpdateGatewaySoftwareNowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1111,7 @@ pub fn update_hypervisor(req: UpdateHypervisorInput) -> UpdateHypervisorOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BackupGateway.UpdateHypervisor", method: "BackupGateway/UpdateHypervisor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "Username"], [], []) }
     match move distilled.execute(op, to, call, { f => update_hypervisor_match(f) }, { res, mode => distilled.json_body<UpdateHypervisorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

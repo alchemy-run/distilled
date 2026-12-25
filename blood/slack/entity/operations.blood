@@ -32,6 +32,7 @@ pub fn acknowledge_comment_action(req: AcknowledgeCommentActionRequest) -> Ackno
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AcknowledgeCommentAction", method: "Entity/AcknowledgeCommentAction", system: "slack-api", attributes: [("url.template", .Str("/entity.acknowledgeCommentAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AcknowledgeCommentActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn present_comments(req: PresentCommentsRequest) -> PresentCommentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.PresentComments", method: "Entity/PresentComments", system: "slack-api", attributes: [("url.template", .Str("/entity.presentComments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<PresentCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn present_details(req: PresentDetailsRequest) -> PresentDetailsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.PresentDetails", method: "Entity/PresentDetails", system: "slack-api", attributes: [("url.template", .Str("/entity.presentDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<PresentDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

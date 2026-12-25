@@ -39,6 +39,7 @@ pub fn create_data_quality_schedule(req: CreateDataQualityScheduleRequest) -> Da
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateDataQualitySchedule", method: "DataQualityScheduleService/CreateDataQualitySchedule", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/dataQualitySchedule")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_quality_schedule_match(f) }, { res, mode => distilled.json_body<DataQualitySchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn delete_data_quality_schedule(req: DeleteDataQualityScheduleRequest) -> ()
     distilled.push_label(mut target, "dataQualityScheduleId", req.data_quality_schedule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteDataQualitySchedule", method: "DataQualityScheduleService/DeleteDataQualitySchedule", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/dataQualitySchedule/{dataQualityScheduleId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.data_quality_schedule_id", .Str(req.data_quality_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("dataQualityScheduleId", distilled.to_value(req.data_quality_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_quality_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn get_data_quality_schedule(req: GetDataQualityScheduleRequest) -> DataQual
     target.push("/dataQualitySchedule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetDataQualitySchedule", method: "DataQualityScheduleService/GetDataQualitySchedule", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/dataQualitySchedule")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_quality_schedule_match(f) }, { res, mode => distilled.json_body<DataQualityScheduleWithQualityChecks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +153,7 @@ pub fn update_data_quality_schedule(req: UpdateDataQualityScheduleRequest) -> Da
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateDataQualitySchedule", method: "DataQualityScheduleService/UpdateDataQualitySchedule", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/dataQualitySchedule/{dataQualityScheduleId}")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.data_quality_schedule_id", .Str(req.data_quality_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("dataQualityScheduleId", distilled.to_value(req.data_quality_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_quality_schedule_match(f) }, { res, mode => distilled.json_body<DataQualitySchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

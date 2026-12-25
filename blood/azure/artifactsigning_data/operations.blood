@@ -23,6 +23,7 @@ pub fn certificate_profile_operations_get_sign_certificate_chain(req: Certificat
     distilled.push_query(mut target, "api-version", "2024-06-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArtifactsigningData.CertificateProfileOperationsGetSignCertificateChain", method: "ArtifactsigningData/CertificateProfileOperationsGetSignCertificateChain", system: "azure-api", attributes: [("url.template", .Str("/codesigningaccounts/{accountName}/certificateprofiles/{certificateProfile}/sign/certchain")), ("azure.account_name", .Str(req.account_name.clone())), ("azure.certificate_profile", .Str(req.certificate_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountName", distilled.to_value(req.account_name)), ("certificateProfile", distilled.to_value(req.certificate_profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn certificate_profile_operations_get_sign_root_certificate(req: Certificate
     distilled.push_query(mut target, "api-version", "2024-06-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArtifactsigningData.CertificateProfileOperationsGetSignRootCertificate", method: "ArtifactsigningData/CertificateProfileOperationsGetSignRootCertificate", system: "azure-api", attributes: [("url.template", .Str("/codesigningaccounts/{accountName}/certificateprofiles/{certificateProfile}/sign/rootcert")), ("azure.account_name", .Str(req.account_name.clone())), ("azure.certificate_profile", .Str(req.certificate_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountName", distilled.to_value(req.account_name)), ("certificateProfile", distilled.to_value(req.certificate_profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_certificate_profile_operation_signing_status(req: GetCertificateProfi
     distilled.push_query(mut target, "api-version", "2024-06-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArtifactsigningData.GetCertificateProfileOperationSigningStatus", method: "ArtifactsigningData/GetCertificateProfileOperationSigningStatus", system: "azure-api", attributes: [("url.template", .Str("/codesigningaccounts/{accountName}/certificateprofiles/{certificateProfile}/sign/{operationId}")), ("azure.account_name", .Str(req.account_name.clone())), ("azure.certificate_profile", .Str(req.certificate_profile.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountName", distilled.to_value(req.account_name)), ("certificateProfile", distilled.to_value(req.certificate_profile)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCertificateProfileOperationSigningStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn list_certificate_profile_operation_extended_key_usages(req: ListCertifica
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-15")? }
     let op = described(distilled.Operation { name: "ArtifactsigningData.ListCertificateProfileOperationExtendedKeyUsages", method: "ArtifactsigningData/ListCertificateProfileOperationExtendedKeyUsages", system: "azure-api", attributes: [("url.template", .Str("/codesigningaccounts/{accountName}/certificateprofiles/{certificateProfile}/sign/eku")), ("azure.account_name", .Str(req.account_name.clone())), ("azure.certificate_profile", .Str(req.certificate_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountName", distilled.to_value(req.account_name)), ("certificateProfile", distilled.to_value(req.certificate_profile)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedExtendedKeyUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +175,7 @@ pub fn sign_certificate_profile_operation(req: SignCertificateProfileOperationRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "ArtifactsigningData.SignCertificateProfileOperation", method: "ArtifactsigningData/SignCertificateProfileOperation", system: "azure-api", attributes: [("url.template", .Str("/codesigningaccounts/{accountName}/certificateprofiles/{certificateProfile}:sign")), ("azure.account_name", .Str(req.account_name.clone())), ("azure.certificate_profile", .Str(req.certificate_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountName", distilled.to_value(req.account_name)), ("certificateProfile", distilled.to_value(req.certificate_profile)), ("client-version", distilled.told(req.client_version)), ("x-correlation-id", distilled.told(req.x_correlation_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sign_certificate_profile_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -39,6 +39,7 @@ pub fn aliases_create_or_update(req: AliasesCreateOrUpdateRequest) -> SearchAlia
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.AliasesCreateOrUpdate", method: "SearchData/AliasesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/aliases('{aliasName}')")), ("azure.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("aliasName", distilled.to_value(req.alias_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn create_alias(req: CreateAliasRequest) -> SearchAlias
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateAlias", method: "SearchData/CreateAlias", system: "azure-api", attributes: [("url.template", .Str("/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +107,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> SearchIndexerDataSour
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateDataSource", method: "SearchData/CreateDataSource", system: "azure-api", attributes: [("url.template", .Str("/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["applicationSecret", "connectionString"], ["applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerDataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +153,7 @@ pub fn create_index(req: CreateIndexRequest) -> SearchIndex
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateIndex", method: "SearchData/CreateIndex", system: "azure-api", attributes: [("url.template", .Str("/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["apiKey", "applicationSecret", "filterToken"], ["apiKey", "applicationSecret", "filterToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn create_indexer(req: CreateIndexerRequest) -> SearchIndexer
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateIndexer", method: "SearchData/CreateIndexer", system: "azure-api", attributes: [("url.template", .Str("/indexers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["applicationSecret"], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +230,7 @@ pub fn create_knowledge_base(req: CreateKnowledgeBaseRequest) -> KnowledgeBase
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateKnowledgeBase", method: "SearchData/CreateKnowledgeBase", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["apiKey", "applicationSecret"], ["apiKey", "applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -249,6 +255,7 @@ pub fn create_knowledge_source(req: CreateKnowledgeSourceRequest) -> KnowledgeSo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateKnowledgeSource", method: "SearchData/CreateKnowledgeSource", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["apiKey", "applicationSecret", "connectionString"], ["apiKey", "applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +290,7 @@ pub fn create_skillset(req: CreateSkillsetRequest) -> SearchIndexerSkillset
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateSkillset", method: "SearchData/CreateSkillset", system: "azure-api", attributes: [("url.template", .Str("/skillsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["apiKey", "applicationSecret", "storageConnectionString"], ["apiKey", "applicationSecret", "storageConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerSkillset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -314,6 +322,7 @@ pub fn create_synonym_map(req: CreateSynonymMapRequest) -> SynonymMap
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.CreateSynonymMap", method: "SearchData/CreateSynonymMap", system: "azure-api", attributes: [("url.template", .Str("/synonymmaps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["applicationSecret"], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SynonymMap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +369,7 @@ pub fn data_sources_create_or_update(req: DataSourcesCreateOrUpdateRequest) -> S
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.DataSourcesCreateOrUpdate", method: "SearchData/DataSourcesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/datasources('{dataSourceName}')")), ("azure.data_source_name", .Str(req.data_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("dataSourceName", distilled.to_value(req.data_source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["applicationSecret", "connectionString"], ["applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerDataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -390,6 +400,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteAlias", method: "SearchData/DeleteAlias", system: "azure-api", attributes: [("url.template", .Str("/aliases('{aliasName}')")), ("azure.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("aliasName", distilled.to_value(req.alias_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -419,6 +430,7 @@ pub fn delete_data_source(req: DeleteDataSourceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteDataSource", method: "SearchData/DeleteDataSource", system: "azure-api", attributes: [("url.template", .Str("/datasources('{dataSourceName}')")), ("azure.data_source_name", .Str(req.data_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("dataSourceName", distilled.to_value(req.data_source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -450,6 +462,7 @@ pub fn delete_index(req: DeleteIndexRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteIndex", method: "SearchData/DeleteIndex", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -479,6 +492,7 @@ pub fn delete_indexer(req: DeleteIndexerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteIndexer", method: "SearchData/DeleteIndexer", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -508,6 +522,7 @@ pub fn delete_knowledge_base(req: DeleteKnowledgeBaseRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteKnowledgeBase", method: "SearchData/DeleteKnowledgeBase", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases('{knowledgeBaseName}')")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -537,6 +552,7 @@ pub fn delete_knowledge_source(req: DeleteKnowledgeSourceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteKnowledgeSource", method: "SearchData/DeleteKnowledgeSource", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')")), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -562,6 +578,7 @@ pub fn delete_knowledge_source_file(req: DeleteKnowledgeSourceFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteKnowledgeSourceFile", method: "SearchData/DeleteKnowledgeSourceFile", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')/files('{fileId}')")), ("azure.source_name", .Str(req.source_name.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("fileId", distilled.to_value(req.file_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -591,6 +608,7 @@ pub fn delete_skillset(req: DeleteSkillsetRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteSkillset", method: "SearchData/DeleteSkillset", system: "azure-api", attributes: [("url.template", .Str("/skillsets('{skillsetName}')")), ("azure.skillset_name", .Str(req.skillset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skillsetName", distilled.to_value(req.skillset_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -620,6 +638,7 @@ pub fn delete_synonym_map(req: DeleteSynonymMapRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DeleteSynonymMap", method: "SearchData/DeleteSynonymMap", system: "azure-api", attributes: [("url.template", .Str("/synonymmaps('{synonymMapName}')")), ("azure.synonym_map_name", .Str(req.synonym_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("synonymMapName", distilled.to_value(req.synonym_map_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -643,6 +662,7 @@ pub fn documents_count(req: DocumentsCountRequest) -> i64
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DocumentsCount", method: "SearchData/DocumentsCount", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/$$count")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -761,6 +781,7 @@ pub fn documents_search_get(req: DocumentsSearchGetRequest) -> SearchDocumentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.DocumentsSearchGet", method: "SearchData/DocumentsSearchGet", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("search", distilled.told(req.search)), ("$$count", distilled.told(req.count)), ("facet", distilled.told(req.facet)), ("$$filter", distilled.told(req.filter)), ("highlight", distilled.told(req.highlight)), ("highlightPostTag", distilled.told(req.highlight_post_tag)), ("highlightPreTag", distilled.told(req.highlight_pre_tag)), ("minimumCoverage", distilled.told(req.minimum_coverage)), ("moreLikeThis", distilled.told(req.more_like_this)), ("$$orderby", distilled.told(req.orderby)), ("queryType", distilled.told(req.query_type)), ("scoringParameter", distilled.told(req.scoring_parameter)), ("scoringProfile", distilled.told(req.scoring_profile)), ("searchFields", distilled.told(req.search_fields)), ("searchMode", distilled.told(req.search_mode)), ("scoringStatistics", distilled.told(req.scoring_statistics)), ("sessionId", distilled.told(req.session_id)), ("$$select", distilled.told(req.select)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top)), ("semanticConfiguration", distilled.told(req.semantic_configuration)), ("semanticErrorHandling", distilled.told(req.semantic_error_handling)), ("semanticMaxWaitInMilliseconds", distilled.told(req.semantic_max_wait_in_milliseconds)), ("answers", distilled.told(req.answers)), ("captions", distilled.told(req.captions)), ("semanticQuery", distilled.told(req.semantic_query)), ("debug", distilled.told(req.debug)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-query-source-authorization", distilled.told_secret(req.x_ms_query_source_authorization is .Some(_))), ("x-ms-enable-elevated-read", distilled.told(req.x_ms_enable_elevated_read))], ["x-ms-query-source-authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchDocumentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -824,6 +845,7 @@ pub fn documents_search_post(req: DocumentsSearchPostRequest) -> SearchDocuments
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.DocumentsSearchPost", method: "SearchData/DocumentsSearchPost", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/search.post.search")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-query-source-authorization", distilled.told_secret(req.x_ms_query_source_authorization is .Some(_))), ("x-ms-enable-elevated-read", distilled.told(req.x_ms_enable_elevated_read))], ["x-ms-query-source-authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchDocumentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -847,6 +869,7 @@ pub fn get_alias(req: GetAliasRequest) -> SearchAlias
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetAlias", method: "SearchData/GetAlias", system: "azure-api", attributes: [("url.template", .Str("/aliases('{aliasName}')")), ("azure.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("aliasName", distilled.to_value(req.alias_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -870,6 +893,7 @@ pub fn get_data_source(req: GetDataSourceRequest) -> SearchIndexerDataSource
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetDataSource", method: "SearchData/GetDataSource", system: "azure-api", attributes: [("url.template", .Str("/datasources('{dataSourceName}')")), ("azure.data_source_name", .Str(req.data_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("dataSourceName", distilled.to_value(req.data_source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerDataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -906,6 +930,7 @@ pub fn get_document(req: GetDocumentRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetDocument", method: "SearchData/GetDocument", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs('{key}')")), ("azure.index_name", .Str(req.index_name.clone())), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("key", distilled.to_value(req.key)), ("$$select", distilled.told(req.select)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-query-source-authorization", distilled.told_secret(req.x_ms_query_source_authorization is .Some(_))), ("x-ms-enable-elevated-read", distilled.told(req.x_ms_enable_elevated_read))], ["x-ms-query-source-authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -957,6 +982,7 @@ pub fn get_documents_autocomplete(req: GetDocumentsAutocompleteRequest) -> Autoc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetDocumentsAutocomplete", method: "SearchData/GetDocumentsAutocomplete", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/search.autocomplete")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("search", distilled.to_value(req.search)), ("suggesterName", distilled.to_value(req.suggester_name)), ("autocompleteMode", distilled.told(req.autocomplete_mode)), ("$$filter", distilled.told(req.filter)), ("fuzzy", distilled.told(req.fuzzy)), ("highlightPostTag", distilled.told(req.highlight_post_tag)), ("highlightPreTag", distilled.told(req.highlight_pre_tag)), ("minimumCoverage", distilled.told(req.minimum_coverage)), ("searchFields", distilled.told(req.search_fields)), ("$$top", distilled.told(req.top)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutocompleteResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1015,6 +1041,7 @@ pub fn get_documents_suggest(req: GetDocumentsSuggestRequest) -> SuggestDocument
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetDocumentsSuggest", method: "SearchData/GetDocumentsSuggest", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/search.suggest")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("search", distilled.to_value(req.search)), ("suggesterName", distilled.to_value(req.suggester_name)), ("$$filter", distilled.told(req.filter)), ("fuzzy", distilled.told(req.fuzzy)), ("highlightPostTag", distilled.told(req.highlight_post_tag)), ("highlightPreTag", distilled.told(req.highlight_pre_tag)), ("minimumCoverage", distilled.told(req.minimum_coverage)), ("$$orderby", distilled.told(req.orderby)), ("searchFields", distilled.told(req.search_fields)), ("$$select", distilled.told(req.select)), ("$$top", distilled.told(req.top)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuggestDocumentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1038,6 +1065,7 @@ pub fn get_index(req: GetIndexRequest) -> SearchIndex
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetIndex", method: "SearchData/GetIndex", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["apiKey", "applicationSecret", "filterToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1061,6 +1089,7 @@ pub fn get_indexer(req: GetIndexerRequest) -> SearchIndexer
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetIndexer", method: "SearchData/GetIndexer", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1084,6 +1113,7 @@ pub fn get_indexer_status(req: GetIndexerStatusRequest) -> SearchIndexerStatus
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetIndexerStatus", method: "SearchData/GetIndexerStatus", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')/search.status")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1107,6 +1137,7 @@ pub fn get_index_statistics(req: GetIndexStatisticsRequest) -> GetIndexStatistic
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetIndexStatistics", method: "SearchData/GetIndexStatistics", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/search.stats")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIndexStatisticsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1138,6 +1169,7 @@ pub fn get_index_stats_summary(req: GetIndexStatsSummaryRequest) -> ListIndexSta
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.GetIndexStatsSummary", method: "SearchData/GetIndexStatsSummary", system: "azure-api", attributes: [("url.template", .Str("/indexstats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListIndexStatsSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1195,6 +1227,7 @@ pub fn get_knowledge_base(req: GetKnowledgeBaseRequest) -> KnowledgeBase
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetKnowledgeBase", method: "SearchData/GetKnowledgeBase", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases('{knowledgeBaseName}')")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["apiKey", "applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1235,6 +1268,7 @@ pub fn get_knowledge_retrieval(req: GetKnowledgeRetrievalRequest) -> KnowledgeBa
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.GetKnowledgeRetrieval", method: "SearchData/GetKnowledgeRetrieval", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases('{knowledgeBaseName}')/retrieve")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("x-ms-query-source-authorization", distilled.told_secret(req.x_ms_query_source_authorization is .Some(_))), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["x-ms-query-source-authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeBaseRetrievalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1281,6 +1315,7 @@ pub fn get_knowledge_retrieval_stream(req: GetKnowledgeRetrievalStreamRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.GetKnowledgeRetrievalStream", method: "SearchData/GetKnowledgeRetrievalStream", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases('{knowledgeBaseName}')/retrieve")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("x-ms-query-source-authorization", distilled.told_secret(req.x_ms_query_source_authorization is .Some(_))), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["x-ms-query-source-authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1304,6 +1339,7 @@ pub fn get_knowledge_source(req: GetKnowledgeSourceRequest) -> KnowledgeSource
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetKnowledgeSource", method: "SearchData/GetKnowledgeSource", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')")), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["apiKey", "applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1327,6 +1363,7 @@ pub fn get_knowledge_source_status(req: GetKnowledgeSourceStatusRequest) -> Know
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetKnowledgeSourceStatus", method: "SearchData/GetKnowledgeSourceStatus", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')/status")), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSourceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1348,6 +1385,7 @@ pub fn get_service_statistics(req: GetServiceStatisticsRequest) -> SearchService
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetServiceStatistics", method: "SearchData/GetServiceStatistics", system: "azure-api", attributes: [("url.template", .Str("/servicestats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchServiceStatistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1371,6 +1409,7 @@ pub fn get_skillset(req: GetSkillsetRequest) -> SearchIndexerSkillset
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetSkillset", method: "SearchData/GetSkillset", system: "azure-api", attributes: [("url.template", .Str("/skillsets('{skillsetName}')")), ("azure.skillset_name", .Str(req.skillset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skillsetName", distilled.to_value(req.skillset_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["apiKey", "applicationSecret", "storageConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerSkillset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1394,6 +1433,7 @@ pub fn get_synonym_map(req: GetSynonymMapRequest) -> SynonymMap
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SearchData.GetSynonymMap", method: "SearchData/GetSynonymMap", system: "azure-api", attributes: [("url.template", .Str("/synonymmaps('{synonymMapName}')")), ("azure.synonym_map_name", .Str(req.synonym_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("synonymMapName", distilled.to_value(req.synonym_map_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SynonymMap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1441,6 +1481,7 @@ pub fn indexers_create_or_update(req: IndexersCreateOrUpdateRequest) -> SearchIn
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.IndexersCreateOrUpdate", method: "SearchData/IndexersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["applicationSecret"], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1470,6 +1511,7 @@ pub fn indexers_resync(req: IndexersResyncRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.IndexersResync", method: "SearchData/IndexersResync", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')/search.resync")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1504,6 +1546,7 @@ pub fn indexes_analyze(req: IndexesAnalyzeRequest) -> AnalyzeResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.IndexesAnalyze", method: "SearchData/IndexesAnalyze", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/search.analyze")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1561,6 +1604,7 @@ pub fn indexes_create_or_update(req: IndexesCreateOrUpdateRequest) -> SearchInde
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.IndexesCreateOrUpdate", method: "SearchData/IndexesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("allowIndexDowntime", distilled.told(req.allow_index_downtime)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["apiKey", "applicationSecret", "filterToken"], ["apiKey", "applicationSecret", "filterToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1607,6 +1651,7 @@ pub fn knowledge_bases_create_or_update(req: KnowledgeBasesCreateOrUpdateRequest
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.KnowledgeBasesCreateOrUpdate", method: "SearchData/KnowledgeBasesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases('{knowledgeBaseName}')")), ("azure.knowledge_base_name", .Str(req.knowledge_base_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("knowledgeBaseName", distilled.to_value(req.knowledge_base_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["apiKey", "applicationSecret"], ["apiKey", "applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeBase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1640,6 +1685,7 @@ pub fn knowledge_sources_create_or_update(req: KnowledgeSourcesCreateOrUpdateReq
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.KnowledgeSourcesCreateOrUpdate", method: "SearchData/KnowledgeSourcesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')")), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["apiKey", "applicationSecret", "connectionString"], ["apiKey", "applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1671,6 +1717,7 @@ pub fn list_aliases(req: ListAliasesRequest) -> ListAliasesResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListAliases", method: "SearchData/ListAliases", system: "azure-api", attributes: [("url.template", .Str("/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListAliasesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1741,6 +1788,7 @@ pub fn list_data_sources(req: ListDataSourcesRequest) -> ListDataSourcesResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListDataSources", method: "SearchData/ListDataSources", system: "azure-api", attributes: [("url.template", .Str("/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("$$select", distilled.told(req.select)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1804,6 +1852,7 @@ pub fn list_documents(req: ListDocumentsRequest) -> IndexDocumentsResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.ListDocuments", method: "SearchData/ListDocuments", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/search.index")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IndexDocumentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1840,6 +1889,7 @@ pub fn list_indexers(req: ListIndexersRequest) -> ListIndexersResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListIndexers", method: "SearchData/ListIndexers", system: "azure-api", attributes: [("url.template", .Str("/indexers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("$$select", distilled.told(req.select)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListIndexersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1905,6 +1955,7 @@ pub fn list_indexes(req: ListIndexesRequest) -> ListIndexesResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListIndexes", method: "SearchData/ListIndexes", system: "azure-api", attributes: [("url.template", .Str("/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationSecret", "filterToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListIndexesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1975,6 +2026,7 @@ pub fn list_index_with_selected_properties(req: ListIndexWithSelectedPropertiesR
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListIndexWithSelectedProperties", method: "SearchData/ListIndexWithSelectedProperties", system: "azure-api", attributes: [("url.template", .Str("/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("$$select", distilled.told(req.select)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationSecret", "filterToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListIndexesSelectedResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2040,6 +2092,7 @@ pub fn list_knowledge_bases(req: ListKnowledgeBasesRequest) -> ListKnowledgeBase
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListKnowledgeBases", method: "SearchData/ListKnowledgeBases", system: "azure-api", attributes: [("url.template", .Str("/knowledgebases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListKnowledgeBasesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2110,6 +2163,7 @@ pub fn list_knowledge_source_files(req: ListKnowledgeSourceFilesRequest) -> List
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListKnowledgeSourceFiles", method: "SearchData/ListKnowledgeSourceFiles", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')/files")), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("prefix", distilled.told(req.prefix)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListKnowledgeSourceFilesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2175,6 +2229,7 @@ pub fn list_knowledge_sources(req: ListKnowledgeSourcesRequest) -> ListKnowledge
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListKnowledgeSources", method: "SearchData/ListKnowledgeSources", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationSecret", "connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListKnowledgeSourcesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2245,6 +2300,7 @@ pub fn list_skillsets(req: ListSkillsetsRequest) -> ListSkillsetsResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListSkillsets", method: "SearchData/ListSkillsets", system: "azure-api", attributes: [("url.template", .Str("/skillsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("$$select", distilled.told(req.select)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationSecret", "storageConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSkillsetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2315,6 +2371,7 @@ pub fn list_synonym_maps(req: ListSynonymMapsRequest) -> ListSynonymMapsResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "SearchData.ListSynonymMaps", method: "SearchData/ListSynonymMaps", system: "azure-api", attributes: [("url.template", .Str("/synonymmaps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("$$select", distilled.told(req.select)), ("search", distilled.told(req.search)), ("pageSize", distilled.told(req.page_size)), ("searchType", distilled.told(req.search_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListSynonymMapsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2387,6 +2444,7 @@ pub fn post_documents_autocomplete(req: PostDocumentsAutocompleteRequest) -> Aut
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.PostDocumentsAutocomplete", method: "SearchData/PostDocumentsAutocomplete", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/search.post.autocomplete")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutocompleteResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2426,6 +2484,7 @@ pub fn post_documents_suggest(req: PostDocumentsSuggestRequest) -> SuggestDocume
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.PostDocumentsSuggest", method: "SearchData/PostDocumentsSuggest", system: "azure-api", attributes: [("url.template", .Str("/indexes('{indexName}')/docs/search.post.suggest")), ("azure.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexName", distilled.to_value(req.index_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuggestDocumentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2450,6 +2509,7 @@ pub fn reset_indexer(req: ResetIndexerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.ResetIndexer", method: "SearchData/ResetIndexer", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')/search.reset")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2474,6 +2534,7 @@ pub fn run_indexer(req: RunIndexerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.RunIndexer", method: "SearchData/RunIndexer", system: "azure-api", attributes: [("url.template", .Str("/indexers('{indexerName}')/search.run")), ("azure.indexer_name", .Str(req.indexer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("indexerName", distilled.to_value(req.indexer_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2517,6 +2578,7 @@ pub fn skillsets_create_or_update(req: SkillsetsCreateOrUpdateRequest) -> Search
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.SkillsetsCreateOrUpdate", method: "SearchData/SkillsetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/skillsets('{skillsetName}')")), ("azure.skillset_name", .Str(req.skillset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skillsetName", distilled.to_value(req.skillset_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["apiKey", "applicationSecret", "storageConnectionString"], ["apiKey", "applicationSecret", "storageConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SearchIndexerSkillset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2557,6 +2619,7 @@ pub fn synonym_maps_create_or_update(req: SynonymMapsCreateOrUpdateRequest) -> S
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.SynonymMapsCreateOrUpdate", method: "SearchData/SynonymMapsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/synonymmaps('{synonymMapName}')")), ("azure.synonym_map_name", .Str(req.synonym_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("synonymMapName", distilled.to_value(req.synonym_map_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["applicationSecret"], ["applicationSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SynonymMap>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2585,6 +2648,7 @@ pub fn update_knowledge_source_file(req: UpdateKnowledgeSourceFileRequest) -> Kn
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.UpdateKnowledgeSourceFile", method: "SearchData/UpdateKnowledgeSourceFile", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')/files('{fileId}')")), ("azure.source_name", .Str(req.source_name.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("fileId", distilled.to_value(req.file_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSourceFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2610,6 +2674,7 @@ pub fn upload_knowledge_source_file_multipart(req: UploadKnowledgeSourceFileMult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SearchData.UploadKnowledgeSourceFileMultipart", method: "SearchData/UploadKnowledgeSourceFileMultipart", system: "azure-api", attributes: [("url.template", .Str("/knowledgesources('{sourceName}')/files")), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("sourceName", distilled.to_value(req.source_name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSourceFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

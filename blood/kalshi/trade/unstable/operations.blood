@@ -31,6 +31,7 @@ pub fn accept_rfq_batch(req: AcceptRFQBatchRequest) -> AcceptRFQBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.AcceptRFQBatch", method: "Trade/AcceptRFQBatch", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}/accept")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<AcceptRFQBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn confirm_rfq_batch_quote(req: ConfirmRFQBatchQuoteRequest) -> ()
     target.push("/confirm")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Kalshi.ConfirmRFQBatchQuote", method: "Trade/ConfirmRFQBatchQuote", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}/quotes/{batch_quote_id}/confirm")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone())), ("kalshi.batch_quote_id", .Str(req.batch_quote_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id)), ("batch_quote_id", distilled.to_value(req.batch_quote_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn create_flight_disruption_market(req: CreateFlightDisruptionMarketRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateFlightDisruptionMarket", method: "Trade/CreateFlightDisruptionMarket", system: "kalshi-api", attributes: [("url.template", .Str("/flight_disruption_markets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateFlightDisruptionMarketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -132,6 +135,7 @@ pub fn create_order_with_exit_trigger(req: CreateOrderWithExitTriggerRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateOrderWithExitTrigger", method: "Trade/CreateOrderWithExitTrigger", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/events/orders/with_exit_trigger"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateOrderV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -175,6 +179,7 @@ pub fn create_rfq_batch(req: CreateRFQBatchRequest) -> CreateRFQBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateRFQBatch", method: "Trade/CreateRFQBatch", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateRFQBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -206,6 +211,7 @@ pub fn create_rfq_batch_quote(req: CreateRFQBatchQuoteRequest) -> CreateRFQBatch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateRFQBatchQuote", method: "Trade/CreateRFQBatchQuote", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}/quotes")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateRFQBatchQuoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -229,6 +235,7 @@ pub fn delete_event_contract_exit_trigger(req: DeleteEventContractExitTriggerReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteEventContractExitTrigger", method: "Trade/DeleteEventContractExitTrigger", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("subaccount", distilled.told(req.subaccount)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn delete_rfq_batch(req: DeleteRFQBatchRequest) -> ()
     distilled.push_label(mut target, "rfq_batch_id", req.rfq_batch_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteRFQBatch", method: "Trade/DeleteRFQBatch", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -263,6 +271,7 @@ pub fn delete_rfq_batch_quote(req: DeleteRFQBatchQuoteRequest) -> ()
     distilled.push_label(mut target, "batch_quote_id", req.batch_quote_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteRFQBatchQuote", method: "Trade/DeleteRFQBatchQuote", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}/quotes/{batch_quote_id}")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone())), ("kalshi.batch_quote_id", .Str(req.batch_quote_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id)), ("batch_quote_id", distilled.to_value(req.batch_quote_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -287,6 +296,7 @@ pub fn get_event_contract_exit_triggers(req: GetEventContractExitTriggersRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetEventContractExitTriggers", method: "Trade/GetEventContractExitTriggers", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("subaccount", distilled.told(req.subaccount)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetEventContractExitTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn get_flight_disruption_availability(req: GetFlightDisruptionAvailabilityRe
     let target: str = "/flight_disruption_markets/availability"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetFlightDisruptionAvailability", method: "Trade/GetFlightDisruptionAvailability", system: "kalshi-api", attributes: [("url.template", .Str("/flight_disruption_markets/availability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetFlightDisruptionAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -330,6 +341,7 @@ pub fn get_flights(req: GetFlightsRequest) -> GetFlightsResponse
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetFlights", method: "Trade/GetFlights", system: "kalshi-api", attributes: [("url.template", .Str("/flight_disruption_markets/flights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("carrier", distilled.to_value(req.carrier)), ("flight_number", distilled.to_value(req.flight_number)), ("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetFlightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -345,6 +357,7 @@ pub fn get_rfq_batch(req: GetRFQBatchRequest) -> GetRFQBatchResponse
     distilled.push_label(mut target, "rfq_batch_id", req.rfq_batch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetRFQBatch", method: "Trade/GetRFQBatch", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetRFQBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -363,6 +376,7 @@ pub fn get_rfq_batch_best_quotes(req: GetRFQBatchBestQuotesRequest) -> GetRFQBat
     target.push("/best_quotes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetRFQBatchBestQuotes", method: "Trade/GetRFQBatchBestQuotes", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}/best_quotes")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetRFQBatchBestQuotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -395,6 +409,7 @@ pub fn get_rfq_batches(req: GetRFQBatchesRequest) -> GetRFQBatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetRFQBatches", method: "Trade/GetRFQBatches", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("subaccount", distilled.told(req.subaccount)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("user_filter", distilled.told(req.user_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetRFQBatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -449,6 +464,7 @@ pub fn get_rfq_batch_quotes(req: GetRFQBatchQuotesRequest) -> GetRFQBatchQuotesR
     target.push("/quotes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetRFQBatchQuotes", method: "Trade/GetRFQBatchQuotes", system: "kalshi-api", attributes: [("url.template", .Str("/communications/rfq_batches/{rfq_batch_id}/quotes")), ("kalshi.rfq_batch_id", .Str(req.rfq_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rfq_batch_id", distilled.to_value(req.rfq_batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetRFQBatchQuotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -481,6 +497,7 @@ pub fn trigger_set_event_contract_exit(req: TriggerSetEventContractExitRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.TriggerSetEventContractExit", method: "Trade/TriggerSetEventContractExit", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<EventContractExitTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)

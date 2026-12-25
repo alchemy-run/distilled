@@ -29,6 +29,7 @@ pub fn schema_advisor_generate_plan(req: SchemaAdvisorGeneratePlanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGeneratePlan", method: "SchemaAdvisor/SchemaAdvisorGeneratePlan", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn schema_advisor_generate_plan_from_recommendation(req: SchemaAdvisorGenera
     target.push("/plans")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGeneratePlanFromRecommendation", method: "SchemaAdvisor/SchemaAdvisorGeneratePlanFromRecommendation", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/recommendations/{recommendationId}/plans")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn schema_advisor_get_benchmark(req: SchemaAdvisorGetBenchmarkRequest) -> Sc
     distilled.push_label(mut target, "benchmarkId", req.benchmark_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGetBenchmark", method: "SchemaAdvisor/SchemaAdvisorGetBenchmark", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks/{benchmarkId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone())), ("clickhouse_cloud.benchmark_id", .Str(req.benchmark_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id)), ("benchmarkId", distilled.to_value(req.benchmark_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorBenchmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn schema_advisor_get_finalization(req: SchemaAdvisorGetFinalizationRequest)
     target.push("/finalization")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGetFinalization", method: "SchemaAdvisor/SchemaAdvisorGetFinalization", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/finalization")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorFinalization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn schema_advisor_get_plan(req: SchemaAdvisorGetPlanRequest) -> SchemaAdviso
     distilled.push_label(mut target, "planId", req.plan_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGetPlan", method: "SchemaAdvisor/SchemaAdvisorGetPlan", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorGetPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn schema_advisor_get_promotion(req: SchemaAdvisorGetPromotionRequest) -> Sc
     target.push("/promotion")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGetPromotion", method: "SchemaAdvisor/SchemaAdvisorGetPromotion", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/promotion")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorPromotionRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn schema_advisor_get_table_recommendation(req: SchemaAdvisorGetTableRecomme
     distilled.push_label(mut target, "recommendationId", req.recommendation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorGetTableRecommendation", method: "SchemaAdvisor/SchemaAdvisorGetTableRecommendation", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/recommendations/{recommendationId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorTableRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -190,6 +197,7 @@ pub fn schema_advisor_list_benchmarks(req: SchemaAdvisorListBenchmarksRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorListBenchmarks", method: "SchemaAdvisor/SchemaAdvisorListBenchmarks", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorListBenchmarksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -250,6 +258,7 @@ pub fn schema_advisor_list_plans(req: SchemaAdvisorListPlansRequest) -> SchemaAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorListPlans", method: "SchemaAdvisor/SchemaAdvisorListPlans", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorListPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -314,6 +323,7 @@ pub fn schema_advisor_list_table_recommendations(req: SchemaAdvisorListTableReco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorListTableRecommendations", method: "SchemaAdvisor/SchemaAdvisorListTableRecommendations", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/recommendations")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("tableName", distilled.told(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorListTableRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -379,6 +389,7 @@ pub fn schema_advisor_start_benchmark(req: SchemaAdvisorStartBenchmarkRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorStartBenchmark", method: "SchemaAdvisor/SchemaAdvisorStartBenchmark", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -410,6 +421,7 @@ pub fn schema_advisor_start_promotion(req: SchemaAdvisorStartPromotionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorStartPromotion", method: "SchemaAdvisor/SchemaAdvisorStartPromotion", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/promotion")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorPromotionRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -440,6 +452,7 @@ pub fn schema_advisor_update_benchmark_status(req: SchemaAdvisorUpdateBenchmarkS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.SchemaAdvisorUpdateBenchmarkStatus", method: "SchemaAdvisor/SchemaAdvisorUpdateBenchmarkStatus", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/benchmarks/{benchmarkId}/status")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone())), ("clickhouse_cloud.benchmark_id", .Str(req.benchmark_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id)), ("benchmarkId", distilled.to_value(req.benchmark_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorBenchmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -475,6 +488,7 @@ pub fn update_schema_advisor_finalization_status(req: UpdateSchemaAdvisorFinaliz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateSchemaAdvisorFinalizationStatus", method: "SchemaAdvisor/UpdateSchemaAdvisorFinalizationStatus", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/finalization/status")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorFinalization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -504,6 +518,7 @@ pub fn update_schema_advisor_plan_status(req: UpdateSchemaAdvisorPlanStatusReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateSchemaAdvisorPlanStatus", method: "SchemaAdvisor/UpdateSchemaAdvisorPlanStatus", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/status")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorGetPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -534,6 +549,7 @@ pub fn update_schema_advisor_promotion_status(req: UpdateSchemaAdvisorPromotionS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateSchemaAdvisorPromotionStatus", method: "SchemaAdvisor/UpdateSchemaAdvisorPromotionStatus", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/plans/{planId}/promotion/status")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorPromotionRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -563,6 +579,7 @@ pub fn update_schema_advisor_recommendation_status(req: UpdateSchemaAdvisorRecom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateSchemaAdvisorRecommendationStatus", method: "SchemaAdvisor/UpdateSchemaAdvisorRecommendationStatus", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/schemaAdvisor/recommendations/{recommendationId}/status")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<SchemaAdvisorTableRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

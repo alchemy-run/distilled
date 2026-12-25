@@ -17,6 +17,7 @@ pub fn get_public_connection(req: GetPublicConnectionRequest) -> GetPublicConnec
     distilled.push_label(mut target, "publicConnectionId", req.public_connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPublicConnection", method: "PublicConnectionService/GetPublicConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/publicConnections/{publicConnectionId}")), ("yandex_cloud.public_connection_id", .Str(req.public_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("publicConnectionId", distilled.to_value(req.public_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPublicConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "PublicConnectionService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/publicConnections/{publicConnectionId}/operations")), ("yandex_cloud.public_connection_id", .Str(req.public_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("publicConnectionId", distilled.to_value(req.public_connection_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -98,6 +100,7 @@ pub fn list_public_connections(req: ListPublicConnectionsRequest) -> ListPublicC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPublicConnections", method: "PublicConnectionService/ListPublicConnections", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/publicConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPublicConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -154,6 +157,7 @@ pub fn move_public_connection(req: MovePublicConnectionRequest) -> MovePublicCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MovePublicConnection", method: "PublicConnectionService/MovePublicConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/publicConnections/{publicConnectionId}:move")), ("yandex_cloud.public_connection_id", .Str(req.public_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("publicConnectionId", distilled.to_value(req.public_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MovePublicConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

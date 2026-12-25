@@ -33,6 +33,7 @@ pub fn connect_external_account(req: ConnectExternalAccountRequest) -> ConnectEx
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ConnectExternalAccount", method: "ExternalAccounts/ConnectExternalAccount", system: "whop-api", attributes: [("url.template", .Str("/external_accounts/connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_external_account_match(f) }, { res, mode => distilled.json_body<ConnectExternalAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn create_external_account(req: CreateExternalAccountRequest) -> ExternalAcc
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateExternalAccount", method: "ExternalAccounts/CreateExternalAccount", system: "whop-api", attributes: [("url.template", .Str("/external_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["api_key", "client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_external_account_match(f) }, { res, mode => distilled.json_body<ExternalAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn delete_external_account(req: DeleteExternalAccountRequest) -> DeleteExter
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteExternalAccount", method: "ExternalAccounts/DeleteExternalAccount", system: "whop-api", attributes: [("url.template", .Str("/external_accounts/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_external_account_match(f) }, { res, mode => distilled.json_body<DeleteExternalAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +140,7 @@ pub fn list_external_account_resources(req: ListExternalAccountResourcesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListExternalAccountResources", method: "ExternalAccounts/ListExternalAccountResources", system: "whop-api", attributes: [("url.template", .Str("/external_accounts/{id}/resources")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.to_value(req.account_id)), ("type", distilled.told(req.r#type)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_external_account_resources_match(f) }, { res, mode => distilled.json_body<ListExternalAccountResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn list_external_accounts(req: ListExternalAccountsRequest) -> ListExternalA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListExternalAccounts", method: "ExternalAccounts/ListExternalAccounts", system: "whop-api", attributes: [("url.template", .Str("/external_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id)), ("platform", distilled.told(req.platform)), ("trust_level", distilled.told(req.trust_level)), ("verified", distilled.told(req.verified)), ("scopes", distilled.told(req.scopes)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_external_accounts_match(f) }, { res, mode => distilled.json_body<ListExternalAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn get_deployments(req: GetDeploymentsRequest) -> GetDeploymentsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerEdge.GetDeployments", method: "SagemakerEdge/GetDeployments", system: "aws-api", attributes: [("url.template", .Str("/GetDeployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployments_match(f) }, { res, mode => distilled.json_body<GetDeploymentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn get_device_registration(req: GetDeviceRegistrationRequest) -> GetDeviceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerEdge.GetDeviceRegistration", method: "SagemakerEdge/GetDeviceRegistration", system: "aws-api", attributes: [("url.template", .Str("/GetDeviceRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_registration_match(f) }, { res, mode => distilled.json_body<GetDeviceRegistrationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn send_heartbeat(req: SendHeartbeatRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerEdge.SendHeartbeat", method: "SagemakerEdge/SendHeartbeat", system: "aws-api", attributes: [("url.template", .Str("/SendHeartbeat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_heartbeat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

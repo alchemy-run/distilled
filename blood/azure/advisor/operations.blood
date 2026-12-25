@@ -29,6 +29,7 @@ pub fn create_configuration_in_resource_group(req: CreateConfigurationInResource
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone()))]
     distilled.set_fact(mut facts, "azure.configuration_name", .Str(req.configuration_name.to_str()))
     let op = described(distilled.Operation { name: "Advisor.CreateConfigurationInResourceGroup", method: "Advisor/CreateConfigurationInResourceGroup", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateConfigurationInResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_configuration_in_subscription(req: CreateConfigurationInSubscripti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))]
     distilled.set_fact(mut facts, "azure.configuration_name", .Str(req.configuration_name.to_str()))
     let op = described(distilled.Operation { name: "Advisor.CreateConfigurationInSubscription", method: "Advisor/CreateConfigurationInSubscription", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateConfigurationInSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn create_suppression(req: CreateSuppressionRequest) -> CreateSuppressionRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Advisor.CreateSuppression", method: "Advisor/CreateSuppression", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}/suppressions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.recommendation_id", .Str(req.recommendation_id.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("recommendationId", distilled.to_value(req.recommendation_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSuppressionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn delete_suppression(req: DeleteSuppressionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Advisor.DeleteSuppression", method: "Advisor/DeleteSuppression", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}/suppressions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.recommendation_id", .Str(req.recommendation_id.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("recommendationId", distilled.to_value(req.recommendation_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn generate_recommendation(req: GenerateRecommendationRequest) -> GenerateRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Advisor.GenerateRecommendation", method: "Advisor/GenerateRecommendation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_recommendation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn get_advisor_score(req: GetAdvisorScoreRequest) -> GetAdvisorScoreResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.GetAdvisorScore", method: "Advisor/GetAdvisorScore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/advisorScore/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAdvisorScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -169,6 +175,7 @@ pub fn get_recommendation(req: GetRecommendationRequest) -> GetRecommendationRes
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.GetRecommendation", method: "Advisor/GetRecommendation", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -185,6 +192,7 @@ pub fn get_recommendation_metadata(req: GetRecommendationMetadataRequest) -> Get
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.GetRecommendationMetadata", method: "Advisor/GetRecommendationMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Advisor/metadata/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecommendationMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -203,6 +211,7 @@ pub fn get_resiliency_review(req: GetResiliencyReviewRequest) -> GetResiliencyRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.GetResiliencyReview", method: "Advisor/GetResiliencyReview", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews/{reviewId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("reviewId", distilled.to_value(req.review_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetResiliencyReviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +232,7 @@ pub fn get_suppression(req: GetSuppressionRequest) -> GetSuppressionResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.GetSuppression", method: "Advisor/GetSuppression", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Advisor/recommendations/{recommendationId}/suppressions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.recommendation_id", .Str(req.recommendation_id.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("recommendationId", distilled.to_value(req.recommendation_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSuppressionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +250,7 @@ pub fn list_advisor_scores(req: ListAdvisorScoresRequest) -> AdvisorScoreRespons
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.ListAdvisorScores", method: "Advisor/ListAdvisorScores", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/advisorScore")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AdvisorScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -260,6 +271,7 @@ pub fn list_configuration_by_resource_group(req: ListConfigurationByResourceGrou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListConfigurationByResourceGroup", method: "Advisor/ListConfigurationByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Advisor/configurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -313,6 +325,7 @@ pub fn list_configuration_by_subscription(req: ListConfigurationBySubscriptionRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListConfigurationBySubscription", method: "Advisor/ListConfigurationBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/configurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -363,6 +376,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationEntityListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListOperations", method: "Advisor/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Advisor/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -416,6 +430,7 @@ pub fn list_recommendation_metadata(req: ListRecommendationMetadataRequest) -> M
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListRecommendationMetadata", method: "Advisor/ListRecommendationMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Advisor/metadata")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -478,6 +493,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ResourceRecommen
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListRecommendations", method: "Advisor/ListRecommendations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/recommendations")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceRecommendationBaseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -539,6 +555,7 @@ pub fn list_resiliency_reviews(req: ListResiliencyReviewsRequest) -> ResiliencyR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListResiliencyReviews", method: "Advisor/ListResiliencyReviews", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/resiliencyReviews")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResiliencyReviewCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -598,6 +615,7 @@ pub fn list_suppressions(req: ListSuppressionsRequest) -> SuppressionContractLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Advisor.ListSuppressions", method: "Advisor/ListSuppressions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/suppressions")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuppressionContractListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -655,6 +673,7 @@ pub fn predict(req: PredictRequest) -> PredictionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Advisor.Predict", method: "Advisor/Predict", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/predict")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PredictionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -683,6 +702,7 @@ pub fn recommendations_get_generate_status(req: RecommendationsGetGenerateStatus
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisor.RecommendationsGetGenerateStatus", method: "Advisor/RecommendationsGetGenerateStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/generateRecommendations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => recommendations_get_generate_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -707,6 +727,7 @@ pub fn update_recommendation(req: UpdateRecommendationRequest) -> UpdateRecommen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Advisor.UpdateRecommendation", method: "Advisor/UpdateRecommendation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Advisor/recommendations/{recommendationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Advisor")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.recommendation_id", .Str(req.recommendation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

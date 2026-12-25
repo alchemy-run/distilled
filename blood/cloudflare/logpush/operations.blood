@@ -23,6 +23,7 @@ pub fn check_destination_exists_for_account(req: CheckDestinationExistsForAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CheckDestinationExistsForAccount", method: "Logpush/CheckDestinationExistsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/validate/destination/exists")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["destination_conf"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CheckDestinationExistsForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn check_destination_exists_for_zone(req: CheckDestinationExistsForZoneReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CheckDestinationExistsForZone", method: "Logpush/CheckDestinationExistsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/validate/destination/exists")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["destination_conf"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CheckDestinationExistsForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn create_edge(req: CreateEdgeRequest) -> CreateEdgeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEdge", method: "Logpush/CreateEdge", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/edge/jobs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateEdgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn create_job_for_account(req: CreateJobForAccountRequest) -> CreateJobForAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateJobForAccount", method: "Logpush/CreateJobForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["destination_conf", "ownership_challenge"], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => create_job_for_account_match(f) }, { res, mode => distilled.json_body<CreateJobForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn create_job_for_zone(req: CreateJobForZoneRequest) -> CreateJobForZoneResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateJobForZone", method: "Logpush/CreateJobForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/jobs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["destination_conf", "ownership_challenge"], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => create_job_for_zone_match(f) }, { res, mode => distilled.json_body<CreateJobForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +182,7 @@ pub fn create_ownership_challenge_for_account(req: CreateOwnershipChallengeForAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOwnershipChallengeForAccount", method: "Logpush/CreateOwnershipChallengeForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/ownership")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["destination_conf"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOwnershipChallengeForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -199,6 +205,7 @@ pub fn create_ownership_challenge_for_zone(req: CreateOwnershipChallengeForZoneR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOwnershipChallengeForZone", method: "Logpush/CreateOwnershipChallengeForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/ownership")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["destination_conf"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOwnershipChallengeForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -223,6 +230,7 @@ pub fn create_transformer(req: CreateTransformerRequest) -> CreateTransformerRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTransformer", method: "Logpush/CreateTransformer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/transformers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -248,6 +256,7 @@ pub fn delete_job_for_account(req: DeleteJobForAccountRequest) -> DeleteJobForAc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/jobs/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Cloudflare.DeleteJobForAccount", method: "Logpush/DeleteJobForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_for_account_match(f) }, { res, mode => distilled.json_body<DeleteJobForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +285,7 @@ pub fn delete_job_for_zone(req: DeleteJobForZoneRequest) -> DeleteJobForZoneResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/logpush/jobs/{job_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Cloudflare.DeleteJobForZone", method: "Logpush/DeleteJobForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_for_zone_match(f) }, { res, mode => distilled.json_body<DeleteJobForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +309,7 @@ pub fn delete_transformer(req: DeleteTransformerRequest) -> DeleteTransformerRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/transformers/{transformer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.transformer_id", .Int(req.transformer_id))
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTransformer", method: "Logpush/DeleteTransformer", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("transformer_id", distilled.to_value(req.transformer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn get_edge(req: GetEdgeRequest) -> Option<Vec<Option<InstantLogsJob>>>
     target.push("/logpush/edge/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEdge", method: "Logpush/GetEdge", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/edge/jobs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<InstantLogsJob>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -341,6 +353,7 @@ pub fn get_job_for_account(req: GetJobForAccountRequest) -> GetJobForAccountResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/jobs/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetJobForAccount", method: "Logpush/GetJobForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => get_job_for_account_match(f) }, { res, mode => distilled.json_body<GetJobForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +384,7 @@ pub fn get_job_for_zone(req: GetJobForZoneRequest) -> GetJobForZoneResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/logpush/jobs/{job_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetJobForZone", method: "Logpush/GetJobForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("job_id", distilled.to_value(req.job_id))], [], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => get_job_for_zone_match(f) }, { res, mode => distilled.json_body<GetJobForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +408,7 @@ pub fn get_transformer(req: GetTransformerRequest) -> GetTransformerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/transformers/{transformer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.transformer_id", .Int(req.transformer_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetTransformer", method: "Logpush/GetTransformer", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("transformer_id", distilled.to_value(req.transformer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -418,6 +433,7 @@ pub fn get_transformer_content(req: GetTransformerContentRequest) -> GetTransfor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/transformers/{transformer_id}/content")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.transformer_id", .Int(req.transformer_id))
     let op = described(distilled.Operation { name: "Cloudflare.GetTransformerContent", method: "Logpush/GetTransformerContent", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("transformer_id", distilled.to_value(req.transformer_id)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTransformerContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -439,6 +455,7 @@ pub fn list_dataset_fields_for_account(req: ListDatasetFieldsForAccountRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/datasets/{dataset_id}/fields")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.dataset_id", .Str(req.dataset_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListDatasetFieldsForAccount", method: "Logpush/ListDatasetFieldsForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -460,6 +477,7 @@ pub fn list_dataset_fields_for_zone(req: ListDatasetFieldsForZoneRequest) -> Opt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/logpush/datasets/{dataset_id}/fields")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.dataset_id", .Str(req.dataset_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListDatasetFieldsForZone", method: "Logpush/ListDatasetFieldsForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -480,6 +498,7 @@ pub fn list_dataset_jobs_for_account(req: ListDatasetJobsForAccountRequest) -> O
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/datasets/{dataset_id}/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.dataset_id", .Str(req.dataset_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListDatasetJobsForAccount", method: "Logpush/ListDatasetJobsForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dataset_id", distilled.to_value(req.dataset_id))], [], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<LogpushJob>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -500,6 +519,7 @@ pub fn list_dataset_jobs_for_zone(req: ListDatasetJobsForZoneRequest) -> Option<
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/logpush/datasets/{dataset_id}/jobs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.dataset_id", .Str(req.dataset_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListDatasetJobsForZone", method: "Logpush/ListDatasetJobsForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dataset_id", distilled.to_value(req.dataset_id))], [], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<LogpushJob>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -522,6 +542,7 @@ pub fn list_jobs_for_account(req: ListJobsForAccountRequest) -> Option<Vec<Optio
     target.push("/logpush/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListJobsForAccount", method: "Logpush/ListJobsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_for_account_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<LogpushJob>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +569,7 @@ pub fn list_jobs_for_zone(req: ListJobsForZoneRequest) -> Option<Vec<Option<Logp
     target.push("/logpush/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListJobsForZone", method: "Logpush/ListJobsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/jobs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_for_zone_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<LogpushJob>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +590,7 @@ pub fn list_transformers(req: ListTransformersRequest) -> Option<Vec<LogpushTran
     target.push("/logpush/transformers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListTransformers", method: "Logpush/ListTransformers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/transformers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LogpushTransformer>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -592,6 +615,7 @@ pub fn list_transformer_versions(req: ListTransformerVersionsRequest) -> Option<
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/transformers/{transformer_id}/versions")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.transformer_id", .Int(req.transformer_id))
     let op = described(distilled.Operation { name: "Cloudflare.ListTransformerVersions", method: "Logpush/ListTransformerVersions", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("transformer_id", distilled.to_value(req.transformer_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TransformerVersion>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -616,6 +640,7 @@ pub fn preview_transformer(req: PreviewTransformerRequest) -> Option<Vec<Map<str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PreviewTransformer", method: "Logpush/PreviewTransformer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/transformers/preview")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Map<str, std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -658,6 +683,7 @@ pub fn update_job_for_account(req: UpdateJobForAccountRequest) -> UpdateJobForAc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/jobs/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateJobForAccount", method: "Logpush/UpdateJobForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], ["destination_conf", "ownership_challenge"], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => update_job_for_account_match(f) }, { res, mode => distilled.json_body<UpdateJobForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +729,7 @@ pub fn update_job_for_zone(req: UpdateJobForZoneRequest) -> UpdateJobForZoneResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/logpush/jobs/{job_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateJobForZone", method: "Logpush/UpdateJobForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("job_id", distilled.to_value(req.job_id))], ["destination_conf", "ownership_challenge"], ["destination_conf"], []) }
     match move distilled.execute(op, to, call, { f => update_job_for_zone_match(f) }, { res, mode => distilled.json_body<UpdateJobForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +762,7 @@ pub fn update_transformer(req: UpdateTransformerRequest) -> UpdateTransformerRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/logpush/transformers/{transformer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.transformer_id", .Int(req.transformer_id))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateTransformer", method: "Logpush/UpdateTransformer", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("transformer_id", distilled.to_value(req.transformer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -757,6 +785,7 @@ pub fn validate_destination_for_account(req: ValidateDestinationForAccountReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidateDestinationForAccount", method: "Logpush/ValidateDestinationForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/validate/destination")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["destination_conf"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidateDestinationForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -779,6 +808,7 @@ pub fn validate_destination_for_zone(req: ValidateDestinationForZoneRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidateDestinationForZone", method: "Logpush/ValidateDestinationForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/validate/destination")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["destination_conf"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidateDestinationForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -801,6 +831,7 @@ pub fn validate_origin_for_account(req: ValidateOriginForAccountRequest) -> Vali
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidateOriginForAccount", method: "Logpush/ValidateOriginForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/validate/origin")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidateOriginForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -823,6 +854,7 @@ pub fn validate_origin_for_zone(req: ValidateOriginForZoneRequest) -> ValidateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidateOriginForZone", method: "Logpush/ValidateOriginForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/validate/origin")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidateOriginForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -846,6 +878,7 @@ pub fn validate_ownership_challenge_for_account(req: ValidateOwnershipChallengeF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidateOwnershipChallengeForAccount", method: "Logpush/ValidateOwnershipChallengeForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/logpush/ownership/validate")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["destination_conf", "ownership_challenge"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidateOwnershipChallengeForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -869,6 +902,7 @@ pub fn validate_ownership_challenge_for_zone(req: ValidateOwnershipChallengeForZ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidateOwnershipChallengeForZone", method: "Logpush/ValidateOwnershipChallengeForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/logpush/ownership/validate")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["destination_conf", "ownership_challenge"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidateOwnershipChallengeForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

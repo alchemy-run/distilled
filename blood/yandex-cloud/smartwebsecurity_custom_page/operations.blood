@@ -28,6 +28,7 @@ pub fn create_custom_page(req: CreateCustomPageRequest) -> CreateCustomPageRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateCustomPage", method: "CustomPageService/CreateCustomPage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/customPages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateCustomPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_custom_page(req: DeleteCustomPageRequest) -> DeleteCustomPageRespo
     distilled.push_label(mut target, "customPageId", req.custom_page_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCustomPage", method: "CustomPageService/DeleteCustomPage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/customPages/{customPageId}")), ("yandex_cloud.custom_page_id", .Str(req.custom_page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customPageId", distilled.to_value(req.custom_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_custom_page(req: GetCustomPageRequest) -> GetCustomPageResponse
     distilled.push_label(mut target, "customPageId", req.custom_page_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCustomPage", method: "CustomPageService/GetCustomPage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/customPages/{customPageId}")), ("yandex_cloud.custom_page_id", .Str(req.custom_page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customPageId", distilled.to_value(req.custom_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetCustomPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn list_custom_pages(req: ListCustomPagesRequest) -> ListCustomPagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCustomPages", method: "CustomPageService/ListCustomPages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/customPages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCustomPagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn update_custom_page(req: UpdateCustomPageRequest) -> UpdateCustomPageRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateCustomPage", method: "CustomPageService/UpdateCustomPage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/customPages/{customPageId}")), ("yandex_cloud.custom_page_id", .Str(req.custom_page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customPageId", distilled.to_value(req.custom_page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

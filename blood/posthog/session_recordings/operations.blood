@@ -35,6 +35,7 @@ pub fn create_session_recordings_sharing_password(req: CreateSessionRecordingsSh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSessionRecordingsSharingPassword", method: "SessionRecordings/CreateSessionRecordingsSharingPassword", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/session_recordings/{recording_id}/sharing/passwords/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("recording_id", distilled.to_value(req.recording_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_session_recordings_sharing_password_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn list_session_recordings_sharing(req: ListSessionRecordingsSharingRequest)
     target.push("/sharing/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSessionRecordingsSharing", method: "SessionRecordings/ListSessionRecordingsSharing", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/session_recordings/{recording_id}/sharing/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("recording_id", distilled.to_value(req.recording_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => list_session_recordings_sharing_match(f) }, { res, mode => distilled.json_body<Vec<SharingConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn session_recordings_sharing_passwords_destroy(req: SessionRecordingsSharin
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SessionRecordingsSharingPasswordsDestroy", method: "SessionRecordings/SessionRecordingsSharingPasswordsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/session_recordings/{recording_id}/sharing/passwords/{password_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.recording_id", .Str(req.recording_id.clone())), ("posthog.password_id", .Str(req.password_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("recording_id", distilled.to_value(req.recording_id)), ("password_id", distilled.to_value(req.password_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => session_recordings_sharing_passwords_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +133,7 @@ pub fn session_recordings_sharing_refresh_create(req: SessionRecordingsSharingRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SessionRecordingsSharingRefreshCreate", method: "SessionRecordings/SessionRecordingsSharingRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/session_recordings/{recording_id}/sharing/refresh/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("recording_id", distilled.to_value(req.recording_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => session_recordings_sharing_refresh_create_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -25,6 +25,7 @@ pub fn add_policy_certificate(req: AddPolicyCertificateRequest) -> PolicyCertifi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AddPolicyCertificate", method: "AttestationData/AddPolicyCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates:add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyCertificatesModifyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn attestation_attest_azure_guest(req: AttestationAttestAzureGuestRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AttestationAttestAzureGuest", method: "AttestationData/AttestationAttestAzureGuest", system: "azure-api", attributes: [("url.template", .Str("/attest/AzureGuest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SealedAttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn attestation_attest_open_enclave(req: AttestationAttestOpenEnclaveRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AttestationAttestOpenEnclave", method: "AttestationData/AttestationAttestOpenEnclave", system: "azure-api", attributes: [("url.template", .Str("/attest/OpenEnclave"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn attestation_attest_sev_snp_vm(req: AttestationAttestSevSnpVmRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AttestationAttestSevSnpVm", method: "AttestationData/AttestationAttestSevSnpVm", system: "azure-api", attributes: [("url.template", .Str("/attest/SevSnpVm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn attestation_attest_sgx_enclave(req: AttestationAttestSgxEnclaveRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AttestationAttestSgxEnclave", method: "AttestationData/AttestationAttestSgxEnclave", system: "azure-api", attributes: [("url.template", .Str("/attest/SgxEnclave"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn attestation_attest_tdx_vm(req: AttestationAttestTdxVmRequest) -> Attestat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AttestationAttestTdxVm", method: "AttestationData/AttestationAttestTdxVm", system: "azure-api", attributes: [("url.template", .Str("/attest/TdxVm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn attestation_attest_tpm(req: AttestationAttestTpmRequest) -> TpmAttestatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.AttestationAttestTpm", method: "AttestationData/AttestationAttestTpm", system: "azure-api", attributes: [("url.template", .Str("/attest/Tpm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TpmAttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -203,6 +210,7 @@ pub fn get_metadata_configuration(req: GetMetadataConfigurationRequest) -> OpenI
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AttestationData.GetMetadataConfiguration", method: "AttestationData/GetMetadataConfiguration", system: "azure-api", attributes: [("url.template", .Str("/.well-known/openid-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenIDConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -224,6 +232,7 @@ pub fn get_policy(req: GetPolicyRequest) -> PolicyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/policies/{attestationType}"))]
     distilled.set_fact(mut facts, "azure.attestation_type", .Str(req.attestation_type.to_str()))
     let op = described(distilled.Operation { name: "AttestationData.GetPolicy", method: "AttestationData/GetPolicy", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("attestationType", distilled.to_value(req.attestation_type))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn get_policy_certificate(req: GetPolicyCertificateRequest) -> PolicyCertifi
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AttestationData.GetPolicyCertificate", method: "AttestationData/GetPolicyCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -260,6 +270,7 @@ pub fn get_signing_certificate(req: GetSigningCertificateRequest) -> JsonWebKeyS
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AttestationData.GetSigningCertificate", method: "AttestationData/GetSigningCertificate", system: "azure-api", attributes: [("url.template", .Str("/certs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JsonWebKeySet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +294,7 @@ pub fn get_tcb_baseline(req: GetTcbBaselineRequest) -> TcbBaselineResult
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tcbbaselines/{attestationType}"))]
     distilled.set_fact(mut facts, "azure.attestation_type", .Str(req.attestation_type.to_str()))
     let op = described(distilled.Operation { name: "AttestationData.GetTcbBaseline", method: "AttestationData/GetTcbBaseline", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("attestationType", distilled.to_value(req.attestation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TcbBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -308,6 +320,7 @@ pub fn remove_policy_certificate(req: RemovePolicyCertificateRequest) -> PolicyC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AttestationData.RemovePolicyCertificate", method: "AttestationData/RemovePolicyCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates:remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyCertificatesModifyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -333,6 +346,7 @@ pub fn reset_policy(req: ResetPolicyRequest) -> PolicyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/policies/{attestationType}:reset"))]
     distilled.set_fact(mut facts, "azure.attestation_type", .Str(req.attestation_type.to_str()))
     let op = described(distilled.Operation { name: "AttestationData.ResetPolicy", method: "AttestationData/ResetPolicy", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("attestationType", distilled.to_value(req.attestation_type))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -356,6 +370,7 @@ pub fn set_policy(req: SetPolicyRequest) -> PolicyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/policies/{attestationType}"))]
     distilled.set_fact(mut facts, "azure.attestation_type", .Str(req.attestation_type.to_str()))
     let op = described(distilled.Operation { name: "AttestationData.SetPolicy", method: "AttestationData/SetPolicy", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("attestationType", distilled.to_value(req.attestation_type))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

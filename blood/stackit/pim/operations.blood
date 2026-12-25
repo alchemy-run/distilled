@@ -26,6 +26,7 @@ pub fn get_category(req: GetCategoryRequest) -> PublicCategory
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCategory", method: "Pim/GetCategory", system: "stackit-api", attributes: [("url.template", .Str("/v2/categories/{categoryId}")), ("stackit.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("categoryId", distilled.to_value(req.category_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_category_match(f) }, { res, mode => distilled.json_body<PublicCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_product(req: GetProductRequest) -> PublicProduct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetProduct", method: "Pim/GetProduct", system: "stackit-api", attributes: [("url.template", .Str("/v2/products/{productId}")), ("stackit.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_match(f) }, { res, mode => distilled.json_body<PublicProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn get_product_marketing_data(req: GetProductMarketingDataRequest) -> Public
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetProductMarketingData", method: "Pim/GetProductMarketingData", system: "stackit-api", attributes: [("url.template", .Str("/v2/products/{productId}/marketing")), ("stackit.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_product_marketing_data_match(f) }, { res, mode => distilled.json_body<PublicMarketingData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn get_sku(req: GetSKURequest) -> GetSKUResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSKU", method: "Pim/GetSKU", system: "stackit-api", attributes: [("url.template", .Str("/v2/skus/{skuId}")), ("stackit.sku_id", .Str(req.sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skuId", distilled.to_value(req.sku_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sku_match(f) }, { res, mode => distilled.json_body<GetSKUResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +153,7 @@ pub fn get_staxsku(req: GetSTAXSKURequest) -> GetSTAXSKUResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSTAXSKU", method: "Pim/GetSTAXSKU", system: "stackit-api", attributes: [("url.template", .Str("/v2/stackitx/skus/{skuId}")), ("stackit.sku_id", .Str(req.sku_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skuId", distilled.to_value(req.sku_id)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_staxsku_match(f) }, { res, mode => distilled.json_body<GetSTAXSKUResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +191,7 @@ pub fn list_categories(req: ListCategoriesRequest) -> ListCategoriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCategories", method: "Pim/ListCategories", system: "stackit-api", attributes: [("url.template", .Str("/v2/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor)), ("categoryName", distilled.told(req.category_name)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_match(f) }, { res, mode => distilled.json_body<ListCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +232,7 @@ pub fn list_category_products(req: ListCategoryProductsRequest) -> ListCategoryP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCategoryProducts", method: "Pim/ListCategoryProducts", system: "stackit-api", attributes: [("url.template", .Str("/v2/categories/{categoryId}/products")), ("stackit.category_id", .Str(req.category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("categoryId", distilled.to_value(req.category_id)), ("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor)), ("productName", distilled.told(req.product_name)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_category_products_match(f) }, { res, mode => distilled.json_body<ListCategoryProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +271,7 @@ pub fn list_marketing_data(req: ListMarketingDataRequest) -> ListMarketingDataRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListMarketingData", method: "Pim/ListMarketingData", system: "stackit-api", attributes: [("url.template", .Str("/v2/marketing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor)), ("language", distilled.told(req.language)), ("productName", distilled.told(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_marketing_data_match(f) }, { res, mode => distilled.json_body<ListMarketingDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +311,7 @@ pub fn list_products(req: ListProductsRequest) -> ListProductsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListProducts", method: "Pim/ListProducts", system: "stackit-api", attributes: [("url.template", .Str("/v2/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor)), ("categoryName", distilled.told(req.category_name)), ("productName", distilled.told(req.product_name)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +354,7 @@ pub fn list_product_sk_us(req: ListProductSKUsRequest) -> ListProductSKUsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListProductSKUs", method: "Pim/ListProductSKUs", system: "stackit-api", attributes: [("url.template", .Str("/v2/products/{productId}/skus")), ("stackit.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("language", distilled.told(req.language)), ("skuName", distilled.told(req.sku_name)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_sk_us_match(f) }, { res, mode => distilled.json_body<ListProductSKUsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +399,7 @@ pub fn list_product_staxsk_us(req: ListProductSTAXSKUsRequest) -> ListProductSTA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListProductSTAXSKUs", method: "Pim/ListProductSTAXSKUs", system: "stackit-api", attributes: [("url.template", .Str("/v2/products/{productId}/stackitx/skus")), ("stackit.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("language", distilled.told(req.language)), ("skuName", distilled.told(req.sku_name)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_staxsk_us_match(f) }, { res, mode => distilled.json_body<ListProductSTAXSKUsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +446,7 @@ pub fn list_sk_us(req: ListSKUsRequest) -> ListSKUsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSKUs", method: "Pim/ListSKUs", system: "stackit-api", attributes: [("url.template", .Str("/v2/skus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("language", distilled.told(req.language)), ("categoryName", distilled.told(req.category_name)), ("productName", distilled.told(req.product_name)), ("skuName", distilled.told(req.sku_name)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sk_us_match(f) }, { res, mode => distilled.json_body<ListSKUsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +493,7 @@ pub fn list_staxsk_us(req: ListSTAXSKUsRequest) -> ListSTAXSKUsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSTAXSKUs", method: "Pim/ListSTAXSKUs", system: "stackit-api", attributes: [("url.template", .Str("/v2/stackitx/skus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("language", distilled.told(req.language)), ("categoryName", distilled.told(req.category_name)), ("productName", distilled.told(req.product_name)), ("skuName", distilled.told(req.sku_name)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_staxsk_us_match(f) }, { res, mode => distilled.json_body<ListSTAXSKUsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +600,7 @@ pub fn search_sk_us(req: SearchSKUsRequest) -> SearchSKUsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.SearchSKUs", method: "Pim/SearchSKUs", system: "stackit-api", attributes: [("url.template", .Str("/v2/skus/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("language", distilled.told(req.language)), ("pageSize", distilled.told(req.page_size)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_sk_us_match(f) }, { res, mode => distilled.json_body<SearchSKUsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

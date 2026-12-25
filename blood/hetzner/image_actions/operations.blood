@@ -26,6 +26,7 @@ pub fn change_image_protection(req: ChangeImageProtectionRequest) -> ChangeImage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/images/{id}/actions/change_protection"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeImageProtection", method: "ImageActions/ChangeImageProtection", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeImageProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn get_images_action(req: GetImagesActionRequest) -> GetImagesActionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/images/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetImagesAction", method: "ImageActions/GetImagesAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetImagesActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn list_image_actions(req: ListImageActionsRequest) -> ListImageActionsRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/images/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListImageActions", method: "ImageActions/ListImageActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListImageActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -138,6 +141,7 @@ pub fn list_images_actions(req: ListImagesActionsRequest) -> ListImagesActionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListImagesActions", method: "ImageActions/ListImagesActions", system: "hetzner-api", attributes: [("url.template", .Str("/images/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListImagesActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

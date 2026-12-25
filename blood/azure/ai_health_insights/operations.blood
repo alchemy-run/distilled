@@ -37,6 +37,7 @@ pub fn create_radiology_insight_job(req: CreateRadiologyInsightJobRequest) -> Ra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "AiHealthInsights.CreateRadiologyInsightJob", method: "AiHealthInsights/CreateRadiologyInsightJob", system: "azure-api", attributes: [("url.template", .Str("/radiology-insights/jobs/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("expand", distilled.told(req.expand))], [], [], [("Retry-After", "retry-after"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_radiology_insight_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn get_radiology_insight_job(req: GetRadiologyInsightJobRequest) -> Radiolog
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiHealthInsights.GetRadiologyInsightJob", method: "AiHealthInsights/GetRadiologyInsightJob", system: "azure-api", attributes: [("url.template", .Str("/radiology-insights/jobs/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("expand", distilled.told(req.expand))], [], [], [("Retry-After", "retry-after"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_radiology_insight_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -22,6 +22,7 @@ pub fn analyze_conversations(req: AnalyzeConversationsRequest) -> Conversational
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeConversations.AnalyzeConversations", method: "CognitiveservicesLanguageAnalyzeConversations/AnalyzeConversations", system: "azure-api", attributes: [("url.template", .Str("/:analyze-conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConversationalTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn analyze_conversations_cancel_job(req: AnalyzeConversationsCancelJobReques
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeConversations.AnalyzeConversationsCancelJob", method: "CognitiveservicesLanguageAnalyzeConversations/AnalyzeConversationsCancelJob", system: "azure-api", attributes: [("url.template", .Str("/analyze-conversations/jobs/{jobId}:cancel")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => analyze_conversations_cancel_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn analyze_conversations_job_status(req: AnalyzeConversationsJobStatusReques
     distilled.push_query(mut target, "api-version", "2024-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeConversations.AnalyzeConversationsJobStatus", method: "CognitiveservicesLanguageAnalyzeConversations/AnalyzeConversationsJobStatus", system: "azure-api", attributes: [("url.template", .Str("/analyze-conversations/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("showStats", distilled.told(req.show_stats))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeConversationJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn analyze_conversations_submit_job(req: AnalyzeConversationsSubmitJobReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeConversations.AnalyzeConversationsSubmitJob", method: "CognitiveservicesLanguageAnalyzeConversations/AnalyzeConversationsSubmitJob", system: "azure-api", attributes: [("url.template", .Str("/analyze-conversations/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => analyze_conversations_submit_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

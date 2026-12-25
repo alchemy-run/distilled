@@ -39,6 +39,7 @@ pub fn create_account_types_accounts_partner_links(req: CreateAccountTypesAccoun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.CreateAccountTypesAccountsPartnerLinks", method: "datamanager/CreateAccountTypesAccountsPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/partnerLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_types_accounts_partner_links_match(f) }, { res, mode => distilled.json_body<PartnerLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_account_types_accounts_user_list_direct_licenses(req: CreateAccoun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.CreateAccountTypesAccountsUserListDirectLicenses", method: "datamanager/CreateAccountTypesAccountsUserListDirectLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userListDirectLicenses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_types_accounts_user_list_direct_licenses_match(f) }, { res, mode => distilled.json_body<UserListDirectLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn create_account_types_accounts_user_list_global_licenses(req: CreateAccoun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.CreateAccountTypesAccountsUserListGlobalLicenses", method: "datamanager/CreateAccountTypesAccountsUserListGlobalLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userListGlobalLicenses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_types_accounts_user_list_global_licenses_match(f) }, { res, mode => distilled.json_body<UserListGlobalLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn create_account_types_accounts_user_lists(req: CreateAccountTypesAccountsU
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.CreateAccountTypesAccountsUserLists", method: "datamanager/CreateAccountTypesAccountsUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userLists")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_types_accounts_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn delete_account_types_accounts_partner_links(req: DeleteAccountTypesAccoun
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamanager.DeleteAccountTypesAccountsPartnerLinks", method: "datamanager/DeleteAccountTypesAccountsPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_types_accounts_partner_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn delete_account_types_accounts_user_lists(req: DeleteAccountTypesAccountsU
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datamanager.DeleteAccountTypesAccountsUserLists", method: "datamanager/DeleteAccountTypesAccountsUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_types_accounts_user_lists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn get_account_types_accounts_insights(req: GetAccountTypesAccountsInsightsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.GetAccountTypesAccountsInsights", method: "datamanager/GetAccountTypesAccountsInsights", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/insights:retrieve")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_types_accounts_insights_match(f) }, { res, mode => distilled.json_body<RetrieveInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn get_account_types_accounts_user_list_direct_licenses(req: GetAccountTypes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.GetAccountTypesAccountsUserListDirectLicenses", method: "datamanager/GetAccountTypesAccountsUserListDirectLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_types_accounts_user_list_direct_licenses_match(f) }, { res, mode => distilled.json_body<UserListDirectLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +357,7 @@ pub fn get_account_types_accounts_user_list_global_licenses(req: GetAccountTypes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.GetAccountTypesAccountsUserListGlobalLicenses", method: "datamanager/GetAccountTypesAccountsUserListGlobalLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_types_accounts_user_list_global_licenses_match(f) }, { res, mode => distilled.json_body<UserListGlobalLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +386,7 @@ pub fn get_account_types_accounts_user_lists(req: GetAccountTypesAccountsUserLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.GetAccountTypesAccountsUserLists", method: "datamanager/GetAccountTypesAccountsUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_types_accounts_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +434,7 @@ pub fn get_partner_match_report_account_types_accounts_reports(req: GetPartnerMa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.GetPartnerMatchReportAccountTypesAccountsReports", method: "datamanager/GetPartnerMatchReportAccountTypesAccountsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/reports:retrievePartnerMatchReport")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("currencyCode", distilled.told(req.currency_code)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partner_match_report_account_types_accounts_reports_match(f) }, { res, mode => distilled.json_body<RetrievePartnerMatchReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +480,7 @@ pub fn get_request_status(req: GetRequestStatusRequest) -> GetRequestStatusRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.GetRequestStatus", method: "datamanager/GetRequestStatus", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/requestStatus:retrieve"))], retry: distilled.RetryOverride { base_ms: .Some(5000), cap_ms: .Some(60000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_request_status_match(f) }, { res, mode => distilled.json_body<GetRequestStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +517,7 @@ pub fn ingest_ad_events(req: IngestAdEventsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.IngestAdEvents", method: "datamanager/IngestAdEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/adEvents:ingest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_ad_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +560,7 @@ pub fn ingest_audience_members(req: IngestAudienceMembersRequest) -> IngestAudie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.IngestAudienceMembers", method: "datamanager/IngestAudienceMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/audienceMembers:ingest"))], retry: distilled.RetryOverride { base_ms: .Some(5000), cap_ms: .Some(60000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_audience_members_match(f) }, { res, mode => distilled.json_body<IngestAudienceMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +602,7 @@ pub fn ingest_events(req: IngestEventsRequest) -> IngestEventsResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.IngestEvents", method: "datamanager/IngestEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/events:ingest"))], retry: distilled.RetryOverride { base_ms: .Some(5000), cap_ms: .Some(60000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_events_match(f) }, { res, mode => distilled.json_body<IngestEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +643,7 @@ pub fn ingest_users(req: IngestUsersRequest) -> IngestUsersResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.IngestUsers", method: "datamanager/IngestUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/users:ingest"))], retry: distilled.RetryOverride { base_ms: .Some(5000), cap_ms: .Some(60000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_users_match(f) }, { res, mode => distilled.json_body<IngestUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +683,7 @@ pub fn list_account_types_accounts_user_list_direct_licenses(req: ListAccountTyp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.ListAccountTypesAccountsUserListDirectLicenses", method: "datamanager/ListAccountTypesAccountsUserListDirectLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userListDirectLicenses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_types_accounts_user_list_direct_licenses_match(f) }, { res, mode => distilled.json_body<ListUserListDirectLicensesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +737,7 @@ pub fn list_account_types_accounts_user_list_global_licenses(req: ListAccountTyp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.ListAccountTypesAccountsUserListGlobalLicenses", method: "datamanager/ListAccountTypesAccountsUserListGlobalLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userListGlobalLicenses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_types_accounts_user_list_global_licenses_match(f) }, { res, mode => distilled.json_body<ListUserListGlobalLicensesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +791,7 @@ pub fn list_account_types_accounts_user_list_global_licenses_user_list_global_li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfos", method: "datamanager/ListAccountTypesAccountsUserListGlobalLicensesUserListGlobalLicenseCustomerInfos", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userListGlobalLicenseCustomerInfos")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_types_accounts_user_list_global_licenses_user_list_global_license_customer_infos_match(f) }, { res, mode => distilled.json_body<ListUserListGlobalLicenseCustomerInfosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +846,7 @@ pub fn list_account_types_accounts_user_lists(req: ListAccountTypesAccountsUserL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.ListAccountTypesAccountsUserLists", method: "datamanager/ListAccountTypesAccountsUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/userLists")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_types_accounts_user_lists_match(f) }, { res, mode => distilled.json_body<ListUserListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +910,7 @@ pub fn patch_account_types_accounts_user_list_direct_licenses(req: PatchAccountT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.PatchAccountTypesAccountsUserListDirectLicenses", method: "datamanager/PatchAccountTypesAccountsUserListDirectLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_account_types_accounts_user_list_direct_licenses_match(f) }, { res, mode => distilled.json_body<UserListDirectLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +957,7 @@ pub fn patch_account_types_accounts_user_list_global_licenses(req: PatchAccountT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.PatchAccountTypesAccountsUserListGlobalLicenses", method: "datamanager/PatchAccountTypesAccountsUserListGlobalLicenses", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_account_types_accounts_user_list_global_licenses_match(f) }, { res, mode => distilled.json_body<UserListGlobalLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1014,7 @@ pub fn patch_account_types_accounts_user_lists(req: PatchAccountTypesAccountsUse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.PatchAccountTypesAccountsUserLists", method: "datamanager/PatchAccountTypesAccountsUserLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_account_types_accounts_user_lists_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1054,7 @@ pub fn remove_all_audience_members(req: RemoveAllAudienceMembersRequest) -> Remo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.RemoveAllAudienceMembers", method: "datamanager/RemoveAllAudienceMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/audienceMembers:removeAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_all_audience_members_match(f) }, { res, mode => distilled.json_body<RemoveAllAudienceMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1095,7 @@ pub fn remove_audience_members(req: RemoveAudienceMembersRequest) -> RemoveAudie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.RemoveAudienceMembers", method: "datamanager/RemoveAudienceMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/audienceMembers:remove"))], retry: distilled.RetryOverride { base_ms: .Some(5000), cap_ms: .Some(60000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_audience_members_match(f) }, { res, mode => distilled.json_body<RemoveAudienceMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1136,7 @@ pub fn remove_users(req: RemoveUsersRequest) -> RemoveUsersResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datamanager.RemoveUsers", method: "datamanager/RemoveUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/users:remove"))], retry: distilled.RetryOverride { base_ms: .Some(5000), cap_ms: .Some(60000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_users_match(f) }, { res, mode => distilled.json_body<RemoveUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1176,7 @@ pub fn search_account_types_accounts_partner_links(req: SearchAccountTypesAccoun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datamanager.SearchAccountTypesAccountsPartnerLinks", method: "datamanager/SearchAccountTypesAccountsPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("datamanager")), ("url.template", .Str("v1/{+parent}/partnerLinks:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_account_types_accounts_partner_links_match(f) }, { res, mode => distilled.json_body<SearchPartnerLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

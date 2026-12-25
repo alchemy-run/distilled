@@ -34,6 +34,7 @@ pub fn add_security_monitoring_signal_to_incident(req: AddSecurityMonitoringSign
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.AddSecurityMonitoringSignalToIncident", method: "DatadogV1/AddSecurityMonitoringSignalToIncident", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/security_analytics/signals/{signal_id}/add_to_incident")), ("datadog.signal_id", .Str(req.signal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("signal_id", distilled.to_value(req.signal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_security_monitoring_signal_to_incident_match(f) }, { res, mode => distilled.json_body<SuccessfulSignalUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn check_can_delete_monitor(req: CheckCanDeleteMonitorRequest) -> CheckCanDe
     if parts.len() > 0 { distilled.push_query(mut target, "monitor_ids", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.CheckCanDeleteMonitor", method: "DatadogV1/CheckCanDeleteMonitor", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/monitor/can_delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitor_ids", distilled.to_value(req.monitor_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_can_delete_monitor_match(f) }, { res, mode => distilled.json_body<CheckCanDeleteMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn check_can_delete_slo(req: CheckCanDeleteSLORequest) -> CheckCanDeleteSLOR
     distilled.push_query(mut target, "ids", req.ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.CheckCanDeleteSLO", method: "DatadogV1/CheckCanDeleteSLO", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/can_delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_can_delete_slo_match(f) }, { res, mode => distilled.json_body<CheckCanDeleteSLOResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn create_azure_integration(req: CreateAzureIntegrationRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateAzureIntegration", method: "DatadogV1/CreateAzureIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/azure"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_azure_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn create_child_org(req: CreateChildOrgRequest) -> OrganizationCreateRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateChildOrg", method: "DatadogV1/CreateChildOrg", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/org"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_child_org_match(f) }, { res, mode => distilled.json_body<OrganizationCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> Dashboard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateDashboard", method: "DatadogV1/CreateDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +260,7 @@ pub fn create_dashboard_list(req: CreateDashboardListRequest) -> DashboardList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateDashboardList", method: "DatadogV1/CreateDashboardList", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/lists/manual"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_list_match(f) }, { res, mode => distilled.json_body<DashboardList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +300,7 @@ pub fn create_global_variable(req: CreateGlobalVariableRequest) -> SyntheticsGlo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateGlobalVariable", method: "DatadogV1/CreateGlobalVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_variable_match(f) }, { res, mode => distilled.json_body<SyntheticsGlobalVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +339,7 @@ pub fn create_host_tags(req: CreateHostTagsRequest) -> HostTags
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateHostTags", method: "DatadogV1/CreateHostTags", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/tags/hosts/{host_name}")), ("datadog.host_name", .Str(req.host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host_name", distilled.to_value(req.host_name)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_host_tags_match(f) }, { res, mode => distilled.json_body<HostTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +380,7 @@ pub fn create_logs_index(req: CreateLogsIndexRequest) -> LogsIndex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateLogsIndex", method: "DatadogV1/CreateLogsIndex", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_logs_index_match(f) }, { res, mode => distilled.json_body<LogsIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +418,7 @@ pub fn create_logs_pipeline(req: CreateLogsPipelineRequest) -> LogsPipeline
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateLogsPipeline", method: "DatadogV1/CreateLogsPipeline", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_logs_pipeline_match(f) }, { res, mode => distilled.json_body<LogsPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +612,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> Monitor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateMonitor", method: "DatadogV1/CreateMonitor", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/monitor"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +643,7 @@ pub fn create_notebook(req: CreateNotebookRequest) -> NotebookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateNotebook", method: "DatadogV1/CreateNotebook", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/notebooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebook_match(f) }, { res, mode => distilled.json_body<NotebookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +675,7 @@ pub fn create_pager_duty_integration_service(req: CreatePagerDutyIntegrationServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreatePagerDutyIntegrationService", method: "DatadogV1/CreatePagerDutyIntegrationService", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/pagerduty/configuration/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pager_duty_integration_service_match(f) }, { res, mode => distilled.json_body<PagerDutyServiceName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +708,7 @@ pub fn create_private_location(req: CreatePrivateLocationRequest) -> SyntheticsP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreatePrivateLocation", method: "DatadogV1/CreatePrivateLocation", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/private-locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_location_match(f) }, { res, mode => distilled.json_body<SyntheticsPrivateLocationCreationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +752,7 @@ pub fn create_public_dashboard(req: CreatePublicDashboardRequest) -> SharedDashb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreatePublicDashboard", method: "DatadogV1/CreatePublicDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_public_dashboard_match(f) }, { res, mode => distilled.json_body<SharedDashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -772,6 +788,7 @@ pub fn create_slack_integration_channel(req: CreateSlackIntegrationChannelReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateSlackIntegrationChannel", method: "DatadogV1/CreateSlackIntegrationChannel", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/slack/configuration/accounts/{account_name}/channels")), ("datadog.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_name", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slack_integration_channel_match(f) }, { res, mode => distilled.json_body<SlackIntegrationChannel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +831,7 @@ pub fn create_slo(req: CreateSLORequest) -> SLOListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateSLO", method: "DatadogV1/CreateSLO", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slo_match(f) }, { res, mode => distilled.json_body<SLOListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +865,7 @@ pub fn create_slo_correction(req: CreateSLOCorrectionRequest) -> SLOCorrectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateSLOCorrection", method: "DatadogV1/CreateSLOCorrection", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/correction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slo_correction_match(f) }, { res, mode => distilled.json_body<SLOCorrectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +907,7 @@ pub fn create_synthetics_api_test(req: CreateSyntheticsAPITestRequest) -> Synthe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateSyntheticsAPITest", method: "DatadogV1/CreateSyntheticsAPITest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/api"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => create_synthetics_api_test_match(f) }, { res, mode => distilled.json_body<SyntheticsAPITest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +950,7 @@ pub fn create_synthetics_browser_test(req: CreateSyntheticsBrowserTestRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateSyntheticsBrowserTest", method: "DatadogV1/CreateSyntheticsBrowserTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/browser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => create_synthetics_browser_test_match(f) }, { res, mode => distilled.json_body<SyntheticsBrowserTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +989,7 @@ pub fn create_synthetics_mobile_test(req: CreateSyntheticsMobileTestRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateSyntheticsMobileTest", method: "DatadogV1/CreateSyntheticsMobileTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/mobile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_synthetics_mobile_test_match(f) }, { res, mode => distilled.json_body<SyntheticsMobileTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1026,7 @@ pub fn create_user(req: CreateUserRequest) -> UserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateUser", method: "DatadogV1/CreateUser", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<UserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1039,6 +1062,7 @@ pub fn create_webhooks_integration(req: CreateWebhooksIntegrationRequest) -> Web
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateWebhooksIntegration", method: "DatadogV1/CreateWebhooksIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhooks_integration_match(f) }, { res, mode => distilled.json_body<WebhooksIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1095,7 @@ pub fn create_webhooks_integration_custom_variable(req: CreateWebhooksIntegratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateWebhooksIntegrationCustomVariable", method: "DatadogV1/CreateWebhooksIntegrationCustomVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/custom-variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhooks_integration_custom_variable_match(f) }, { res, mode => distilled.json_body<WebhooksIntegrationCustomVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1143,7 @@ pub fn delete_azure_integration(req: DeleteAzureIntegrationRequest) -> std.json.
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.DeleteAzureIntegration", method: "DatadogV1/DeleteAzureIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/azure"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_azure_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1169,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> DashboardDeleteResponse
     distilled.push_label(mut target, "dashboard_id", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteDashboard", method: "DatadogV1/DeleteDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/{dashboard_id}")), ("datadog.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboard_id", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1197,7 @@ pub fn delete_dashboard_list(req: DeleteDashboardListRequest) -> DashboardListDe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/dashboard/lists/manual/{list_id}"))]
     distilled.set_fact(mut facts, "datadog.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Datadog.DeleteDashboardList", method: "DatadogV1/DeleteDashboardList", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_list_match(f) }, { res, mode => distilled.json_body<DashboardListDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1230,7 @@ pub fn delete_dashboards(req: DeleteDashboardsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.DeleteDashboards", method: "DatadogV1/DeleteDashboards", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboards_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1229,6 +1258,7 @@ pub fn delete_global_variable(req: DeleteGlobalVariableRequest) -> ()
     distilled.push_label(mut target, "variable_id", req.variable_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteGlobalVariable", method: "DatadogV1/DeleteGlobalVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/variables/{variable_id}")), ("datadog.variable_id", .Str(req.variable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variable_id", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1289,7 @@ pub fn delete_host_tags(req: DeleteHostTagsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteHostTags", method: "DatadogV1/DeleteHostTags", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/tags/hosts/{host_name}")), ("datadog.host_name", .Str(req.host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host_name", distilled.to_value(req.host_name)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_host_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1316,7 @@ pub fn delete_logs_index(req: DeleteLogsIndexRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteLogsIndex", method: "DatadogV1/DeleteLogsIndex", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/indexes/{name}")), ("datadog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logs_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1312,6 +1344,7 @@ pub fn delete_logs_pipeline(req: DeleteLogsPipelineRequest) -> ()
     distilled.push_label(mut target, "pipeline_id", req.pipeline_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteLogsPipeline", method: "DatadogV1/DeleteLogsPipeline", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipelines/{pipeline_id}")), ("datadog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logs_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1377,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> DeletedMonitor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/monitor/{monitor_id}"))]
     distilled.set_fact(mut facts, "datadog.monitor_id", .Int(req.monitor_id))
     let op = described(distilled.Operation { name: "Datadog.DeleteMonitor", method: "DatadogV1/DeleteMonitor", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("monitor_id", distilled.to_value(req.monitor_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { res, mode => distilled.json_body<DeletedMonitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1373,6 +1407,7 @@ pub fn delete_notebook(req: DeleteNotebookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/notebooks/{notebook_id}"))]
     distilled.set_fact(mut facts, "datadog.notebook_id", .Int(req.notebook_id))
     let op = described(distilled.Operation { name: "Datadog.DeleteNotebook", method: "DatadogV1/DeleteNotebook", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("notebook_id", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notebook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1435,7 @@ pub fn delete_pager_duty_integration_service(req: DeletePagerDutyIntegrationServ
     distilled.push_label(mut target, "service_name", req.service_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeletePagerDutyIntegrationService", method: "DatadogV1/DeletePagerDutyIntegrationService", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/pagerduty/configuration/services/{service_name}")), ("datadog.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_name", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pager_duty_integration_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1460,7 @@ pub fn delete_private_location(req: DeletePrivateLocationRequest) -> ()
     distilled.push_label(mut target, "location_id", req.location_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeletePrivateLocation", method: "DatadogV1/DeletePrivateLocation", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/private-locations/{location_id}")), ("datadog.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location_id", distilled.to_value(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_location_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1449,6 +1486,7 @@ pub fn delete_public_dashboard(req: DeletePublicDashboardRequest) -> DeleteShare
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeletePublicDashboard", method: "DatadogV1/DeletePublicDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public/{token}")), ("datadog.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_public_dashboard_match(f) }, { res, mode => distilled.json_body<DeleteSharedDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1520,7 @@ pub fn delete_public_dashboard_invitation(req: DeletePublicDashboardInvitationRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.DeletePublicDashboardInvitation", method: "DatadogV1/DeletePublicDashboardInvitation", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public/{token}/invitation")), ("datadog.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_public_dashboard_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1513,6 +1552,7 @@ pub fn delete_slo(req: DeleteSLORequest) -> SLODeleteResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteSLO", method: "DatadogV1/DeleteSLO", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/{slo_id}")), ("datadog.slo_id", .Str(req.slo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_id", distilled.to_value(req.slo_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slo_match(f) }, { res, mode => distilled.json_body<SLODeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1539,6 +1579,7 @@ pub fn delete_slo_correction(req: DeleteSLOCorrectionRequest) -> ()
     distilled.push_label(mut target, "slo_correction_id", req.slo_correction_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteSLOCorrection", method: "DatadogV1/DeleteSLOCorrection", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/correction/{slo_correction_id}")), ("datadog.slo_correction_id", .Str(req.slo_correction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_correction_id", distilled.to_value(req.slo_correction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slo_correction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1610,7 @@ pub fn delete_slo_timeframe_in_bulk(req: DeleteSLOTimeframeInBulkRequest) -> SLO
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.DeleteSLOTimeframeInBulk", method: "DatadogV1/DeleteSLOTimeframeInBulk", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/bulk_delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slo_timeframe_in_bulk_match(f) }, { res, mode => distilled.json_body<SLOBulkDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1643,7 @@ pub fn delete_tests(req: DeleteTestsRequest) -> SyntheticsDeleteTestsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.DeleteTests", method: "DatadogV1/DeleteTests", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tests_match(f) }, { res, mode => distilled.json_body<SyntheticsDeleteTestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1671,7 @@ pub fn delete_webhooks_integration(req: DeleteWebhooksIntegrationRequest) -> ()
     distilled.push_label(mut target, "webhook_name", req.webhook_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteWebhooksIntegration", method: "DatadogV1/DeleteWebhooksIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/webhooks/{webhook_name}")), ("datadog.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_name", distilled.to_value(req.webhook_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhooks_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1653,6 +1697,7 @@ pub fn delete_webhooks_integration_custom_variable(req: DeleteWebhooksIntegratio
     distilled.push_label(mut target, "custom_variable_name", req.custom_variable_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteWebhooksIntegrationCustomVariable", method: "DatadogV1/DeleteWebhooksIntegrationCustomVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/custom-variables/{custom_variable_name}")), ("datadog.custom_variable_name", .Str(req.custom_variable_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_variable_name", distilled.to_value(req.custom_variable_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhooks_integration_custom_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1725,7 @@ pub fn disable_user(req: DisableUserRequest) -> UserDisableResponse
     distilled.push_label(mut target, "user_handle", req.user_handle)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DisableUser", method: "DatadogV1/DisableUser", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/user/{user_handle}")), ("datadog.user_handle", .Str(req.user_handle.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_handle", distilled.to_value(req.user_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_user_match(f) }, { res, mode => distilled.json_body<UserDisableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1754,7 @@ pub fn downgrade_org(req: DowngradeOrgRequest) -> OrgDowngradedResponse
     target.push("/downgrade")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.DowngradeOrg", method: "DatadogV1/DowngradeOrg", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/org/{public_id}/downgrade")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => downgrade_org_match(f) }, { res, mode => distilled.json_body<OrgDowngradedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1794,7 @@ pub fn edit_global_variable(req: EditGlobalVariableRequest) -> SyntheticsGlobalV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.EditGlobalVariable", method: "DatadogV1/EditGlobalVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/variables/{variable_id}")), ("datadog.variable_id", .Str(req.variable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variable_id", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_global_variable_match(f) }, { res, mode => distilled.json_body<SyntheticsGlobalVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1829,7 @@ pub fn fetch_uptimes(req: FetchUptimesRequest) -> Vec<SyntheticsTestUptime>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.FetchUptimes", method: "DatadogV1/FetchUptimes", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/uptimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_uptimes_match(f) }, { res, mode => distilled.json_body<Vec<SyntheticsTestUptime>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1856,7 @@ pub fn get_api_test(req: GetAPITestRequest) -> SyntheticsAPITest
     distilled.push_label(mut target, "public_id", req.public_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetAPITest", method: "DatadogV1/GetAPITest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/api/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_api_test_match(f) }, { res, mode => distilled.json_body<SyntheticsAPITest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1844,6 +1894,7 @@ pub fn get_api_test_latest_results(req: GetAPITestLatestResultsRequest) -> Synth
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetAPITestLatestResults", method: "DatadogV1/GetAPITestLatestResults", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/{public_id}/results")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id)), ("from_ts", distilled.told(req.from_ts)), ("to_ts", distilled.told(req.to_ts)), ("probe_dc", distilled.told(req.probe_dc))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_test_latest_results_match(f) }, { res, mode => distilled.json_body<SyntheticsGetAPITestLatestResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1871,6 +1922,7 @@ pub fn get_api_test_result(req: GetAPITestResultRequest) -> SyntheticsAPITestRes
     distilled.push_label(mut target, "result_id", req.result_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetAPITestResult", method: "DatadogV1/GetAPITestResult", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/{public_id}/results/{result_id}")), ("datadog.public_id", .Str(req.public_id.clone())), ("datadog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id)), ("result_id", distilled.to_value(req.result_id))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_api_test_result_match(f) }, { res, mode => distilled.json_body<SyntheticsAPITestResultFull>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1897,6 +1949,7 @@ pub fn get_browser_test(req: GetBrowserTestRequest) -> SyntheticsBrowserTest
     distilled.push_label(mut target, "public_id", req.public_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetBrowserTest", method: "DatadogV1/GetBrowserTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/browser/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_browser_test_match(f) }, { res, mode => distilled.json_body<SyntheticsBrowserTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +1987,7 @@ pub fn get_browser_test_latest_results(req: GetBrowserTestLatestResultsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetBrowserTestLatestResults", method: "DatadogV1/GetBrowserTestLatestResults", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/browser/{public_id}/results")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id)), ("from_ts", distilled.told(req.from_ts)), ("to_ts", distilled.told(req.to_ts)), ("probe_dc", distilled.told(req.probe_dc))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_browser_test_latest_results_match(f) }, { res, mode => distilled.json_body<SyntheticsGetBrowserTestLatestResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +2015,7 @@ pub fn get_browser_test_result(req: GetBrowserTestResultRequest) -> SyntheticsBr
     distilled.push_label(mut target, "result_id", req.result_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetBrowserTestResult", method: "DatadogV1/GetBrowserTestResult", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/browser/{public_id}/results/{result_id}")), ("datadog.public_id", .Str(req.public_id.clone())), ("datadog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id)), ("result_id", distilled.to_value(req.result_id))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_browser_test_result_match(f) }, { res, mode => distilled.json_body<SyntheticsBrowserTestResultFull>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2041,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> Dashboard
     distilled.push_label(mut target, "dashboard_id", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetDashboard", method: "DatadogV1/GetDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/{dashboard_id}")), ("datadog.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboard_id", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2069,7 @@ pub fn get_dashboard_list(req: GetDashboardListRequest) -> DashboardList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/dashboard/lists/manual/{list_id}"))]
     distilled.set_fact(mut facts, "datadog.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Datadog.GetDashboardList", method: "DatadogV1/GetDashboardList", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_list_match(f) }, { res, mode => distilled.json_body<DashboardList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2099,7 @@ pub fn get_event(req: GetEventRequest) -> EventResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/events/{event_id}"))]
     distilled.set_fact(mut facts, "datadog.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "Datadog.GetEvent", method: "DatadogV1/GetEvent", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<EventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2125,7 @@ pub fn get_global_variable(req: GetGlobalVariableRequest) -> SyntheticsGlobalVar
     distilled.push_label(mut target, "variable_id", req.variable_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetGlobalVariable", method: "DatadogV1/GetGlobalVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/variables/{variable_id}")), ("datadog.variable_id", .Str(req.variable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("variable_id", distilled.to_value(req.variable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_global_variable_match(f) }, { res, mode => distilled.json_body<SyntheticsGlobalVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2173,7 @@ pub fn get_graph_snapshot(req: GetGraphSnapshotRequest) -> GraphSnapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetGraphSnapshot", method: "DatadogV1/GetGraphSnapshot", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/graph/snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metric_query", distilled.told(req.metric_query)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("event_query", distilled.told(req.event_query)), ("graph_def", distilled.told(req.graph_def)), ("title", distilled.told(req.title)), ("height", distilled.told(req.height)), ("width", distilled.told(req.width))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_graph_snapshot_match(f) }, { res, mode => distilled.json_body<GraphSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2142,6 +2202,7 @@ pub fn get_host_tags(req: GetHostTagsRequest) -> HostTags
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetHostTags", method: "DatadogV1/GetHostTags", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/tags/hosts/{host_name}")), ("datadog.host_name", .Str(req.host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host_name", distilled.to_value(req.host_name)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_host_tags_match(f) }, { res, mode => distilled.json_body<HostTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2171,6 +2232,7 @@ pub fn get_host_totals(req: GetHostTotalsRequest) -> HostTotals
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetHostTotals", method: "DatadogV1/GetHostTotals", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/hosts/totals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_host_totals_match(f) }, { res, mode => distilled.json_body<HostTotals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2216,6 +2278,7 @@ pub fn get_hourly_usage_attribution(req: GetHourlyUsageAttributionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetHourlyUsageAttribution", method: "DatadogV1/GetHourlyUsageAttribution", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/usage/hourly-attribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_hr", distilled.to_value(req.start_hr)), ("end_hr", distilled.told(req.end_hr)), ("usage_type", distilled.to_value(req.usage_type)), ("next_record_id", distilled.told(req.next_record_id)), ("tag_breakdown_keys", distilled.told(req.tag_breakdown_keys)), ("include_descendants", distilled.told(req.include_descendants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hourly_usage_attribution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2233,6 +2296,7 @@ pub fn get_ip_ranges(req: GetIPRangesRequest) -> IPRanges
     let target: str = "/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetIPRanges", method: "DatadogV1/GetIPRanges", system: "datadog-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => datadog.api_match(f) }, { res, mode => distilled.json_body<IPRanges>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail datadog.api_error(found.id, failure)
@@ -2254,6 +2318,7 @@ pub fn get_logs_index(req: GetLogsIndexRequest) -> LogsIndex
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetLogsIndex", method: "DatadogV1/GetLogsIndex", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/indexes/{name}")), ("datadog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_index_match(f) }, { res, mode => distilled.json_body<LogsIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2343,7 @@ pub fn get_logs_index_order(req: GetLogsIndexOrderRequest) -> LogsIndexesOrder
     let target: str = "/api/v1/logs/config/index-order"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetLogsIndexOrder", method: "DatadogV1/GetLogsIndexOrder", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/index-order"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_index_order_match(f) }, { res, mode => distilled.json_body<LogsIndexesOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2303,6 +2369,7 @@ pub fn get_logs_pipeline(req: GetLogsPipelineRequest) -> LogsPipeline
     distilled.push_label(mut target, "pipeline_id", req.pipeline_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetLogsPipeline", method: "DatadogV1/GetLogsPipeline", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipelines/{pipeline_id}")), ("datadog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_pipeline_match(f) }, { res, mode => distilled.json_body<LogsPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2327,6 +2394,7 @@ pub fn get_logs_pipeline_order(req: GetLogsPipelineOrderRequest) -> LogsPipeline
     let target: str = "/api/v1/logs/config/pipeline-order"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetLogsPipelineOrder", method: "DatadogV1/GetLogsPipelineOrder", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipeline-order"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_pipeline_order_match(f) }, { res, mode => distilled.json_body<LogsPipelinesOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2351,6 +2419,7 @@ pub fn get_metric_metadata(req: GetMetricMetadataRequest) -> MetricMetadata
     distilled.push_label(mut target, "metric_name", req.metric_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetMetricMetadata", method: "DatadogV1/GetMetricMetadata", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/metrics/{metric_name}")), ("datadog.metric_name", .Str(req.metric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("metric_name", distilled.to_value(req.metric_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_metadata_match(f) }, { res, mode => distilled.json_body<MetricMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2376,6 +2445,7 @@ pub fn get_mobile_test(req: GetMobileTestRequest) -> SyntheticsMobileTest
     distilled.push_label(mut target, "public_id", req.public_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetMobileTest", method: "DatadogV1/GetMobileTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/mobile/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mobile_test_match(f) }, { res, mode => distilled.json_body<SyntheticsMobileTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2485,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> Monitor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/monitor/{monitor_id}"))]
     distilled.set_fact(mut facts, "datadog.monitor_id", .Int(req.monitor_id))
     let op = described(distilled.Operation { name: "Datadog.GetMonitor", method: "DatadogV1/GetMonitor", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("monitor_id", distilled.to_value(req.monitor_id)), ("group_states", distilled.told(req.group_states)), ("with_downtimes", distilled.told(req.with_downtimes)), ("with_assets", distilled.told(req.with_assets))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2469,6 +2540,7 @@ pub fn get_monthly_usage_attribution(req: GetMonthlyUsageAttributionRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetMonthlyUsageAttribution", method: "DatadogV1/GetMonthlyUsageAttribution", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/usage/monthly-attribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_month", distilled.to_value(req.start_month)), ("end_month", distilled.told(req.end_month)), ("fields", distilled.to_value(req.fields)), ("sort_direction", distilled.told(req.sort_direction)), ("sort_name", distilled.told(req.sort_name)), ("tag_breakdown_keys", distilled.told(req.tag_breakdown_keys)), ("next_record_id", distilled.told(req.next_record_id)), ("include_descendants", distilled.told(req.include_descendants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monthly_usage_attribution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2496,6 +2568,7 @@ pub fn get_notebook(req: GetNotebookRequest) -> NotebookResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/notebooks/{notebook_id}"))]
     distilled.set_fact(mut facts, "datadog.notebook_id", .Int(req.notebook_id))
     let op = described(distilled.Operation { name: "Datadog.GetNotebook", method: "DatadogV1/GetNotebook", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("notebook_id", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebook_match(f) }, { res, mode => distilled.json_body<NotebookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2595,7 @@ pub fn get_org(req: GetOrgRequest) -> OrganizationResponse
     distilled.push_label(mut target, "public_id", req.public_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetOrg", method: "DatadogV1/GetOrg", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/org/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_match(f) }, { res, mode => distilled.json_body<OrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2621,7 @@ pub fn get_pager_duty_integration_service(req: GetPagerDutyIntegrationServiceReq
     distilled.push_label(mut target, "service_name", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetPagerDutyIntegrationService", method: "DatadogV1/GetPagerDutyIntegrationService", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/pagerduty/configuration/services/{service_name}")), ("datadog.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_name", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pager_duty_integration_service_match(f) }, { res, mode => distilled.json_body<PagerDutyServiceName>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2571,6 +2646,7 @@ pub fn get_private_location(req: GetPrivateLocationRequest) -> SyntheticsPrivate
     distilled.push_label(mut target, "location_id", req.location_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetPrivateLocation", method: "DatadogV1/GetPrivateLocation", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/private-locations/{location_id}")), ("datadog.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location_id", distilled.to_value(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_private_location_match(f) }, { res, mode => distilled.json_body<SyntheticsPrivateLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2672,7 @@ pub fn get_public_dashboard(req: GetPublicDashboardRequest) -> SharedDashboard
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetPublicDashboard", method: "DatadogV1/GetPublicDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public/{token}")), ("datadog.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_public_dashboard_match(f) }, { res, mode => distilled.json_body<SharedDashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2629,6 +2706,7 @@ pub fn get_public_dashboard_invitations(req: GetPublicDashboardInvitationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetPublicDashboardInvitations", method: "DatadogV1/GetPublicDashboardInvitations", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public/{token}/invitation")), ("datadog.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token)), ("page_size", distilled.told(req.page_size)), ("page_number", distilled.told(req.page_number))], [], ["share_token"], []) }
     match move distilled.execute(op, to, call, { f => get_public_dashboard_invitations_match(f) }, { res, mode => distilled.json_body<SharedDashboardInvites>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2657,6 +2735,7 @@ pub fn get_slack_integration_channel(req: GetSlackIntegrationChannelRequest) -> 
     distilled.push_label(mut target, "channel_name", req.channel_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSlackIntegrationChannel", method: "DatadogV1/GetSlackIntegrationChannel", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/slack/configuration/accounts/{account_name}/channels/{channel_name}")), ("datadog.account_name", .Str(req.account_name.clone())), ("datadog.channel_name", .Str(req.channel_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_name", distilled.to_value(req.account_name)), ("channel_name", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slack_integration_channel_match(f) }, { res, mode => distilled.json_body<SlackIntegrationChannel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2686,6 +2765,7 @@ pub fn get_slack_integration_channels(req: GetSlackIntegrationChannelsRequest) -
     target.push("/channels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSlackIntegrationChannels", method: "DatadogV1/GetSlackIntegrationChannels", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/slack/configuration/accounts/{account_name}/channels")), ("datadog.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_name", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slack_integration_channels_match(f) }, { res, mode => distilled.json_body<Vec<SlackIntegrationChannel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2715,6 +2795,7 @@ pub fn get_slo(req: GetSLORequest) -> SLOResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSLO", method: "DatadogV1/GetSLO", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/{slo_id}")), ("datadog.slo_id", .Str(req.slo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_id", distilled.to_value(req.slo_id)), ("with_configured_alert_ids", distilled.told(req.with_configured_alert_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slo_match(f) }, { res, mode => distilled.json_body<SLOResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2740,6 +2821,7 @@ pub fn get_slo_correction(req: GetSLOCorrectionRequest) -> SLOCorrectionResponse
     distilled.push_label(mut target, "slo_correction_id", req.slo_correction_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSLOCorrection", method: "DatadogV1/GetSLOCorrection", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/correction/{slo_correction_id}")), ("datadog.slo_correction_id", .Str(req.slo_correction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_correction_id", distilled.to_value(req.slo_correction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slo_correction_match(f) }, { res, mode => distilled.json_body<SLOCorrectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2767,6 +2849,7 @@ pub fn get_slo_corrections(req: GetSLOCorrectionsRequest) -> SLOCorrectionListRe
     target.push("/corrections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSLOCorrections", method: "DatadogV1/GetSLOCorrections", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/{slo_id}/corrections")), ("datadog.slo_id", .Str(req.slo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_id", distilled.to_value(req.slo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slo_corrections_match(f) }, { res, mode => distilled.json_body<SLOCorrectionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2807,6 +2890,7 @@ pub fn get_slo_history(req: GetSLOHistoryRequest) -> SLOHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSLOHistory", method: "DatadogV1/GetSLOHistory", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/{slo_id}/history")), ("datadog.slo_id", .Str(req.slo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_id", distilled.to_value(req.slo_id)), ("from_ts", distilled.to_value(req.from_ts)), ("to_ts", distilled.to_value(req.to_ts)), ("target", distilled.told(req.target)), ("apply_correction", distilled.told(req.apply_correction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slo_history_match(f) }, { res, mode => distilled.json_body<SLOHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2835,6 +2919,7 @@ pub fn get_synthetics_ci_batch(req: GetSyntheticsCIBatchRequest) -> SyntheticsBa
     distilled.push_label(mut target, "batch_id", req.batch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSyntheticsCIBatch", method: "DatadogV1/GetSyntheticsCIBatch", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/ci/batch/{batch_id}")), ("datadog.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("batch_id", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_synthetics_ci_batch_match(f) }, { res, mode => distilled.json_body<SyntheticsBatchDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2937,7 @@ pub fn get_synthetics_default_locations(req: GetSyntheticsDefaultLocationsReques
     let target: str = "/api/v1/synthetics/settings/default_locations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSyntheticsDefaultLocations", method: "DatadogV1/GetSyntheticsDefaultLocations", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/settings/default_locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => datadog.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail datadog.api_error(found.id, failure)
@@ -2873,6 +2959,7 @@ pub fn get_test(req: GetTestRequest) -> SyntheticsTestDetailsWithoutSteps
     distilled.push_label(mut target, "public_id", req.public_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetTest", method: "DatadogV1/GetTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_test_match(f) }, { res, mode => distilled.json_body<SyntheticsTestDetailsWithoutSteps>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2905,6 +2992,7 @@ pub fn get_usage_billable_summary(req: GetUsageBillableSummaryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetUsageBillableSummary", method: "DatadogV1/GetUsageBillableSummary", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/usage/billable-summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("month", distilled.told(req.month)), ("include_connected_accounts", distilled.told(req.include_connected_accounts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_billable_summary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2936,6 +3024,7 @@ pub fn get_usage_logs_by_index(req: GetUsageLogsByIndexRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetUsageLogsByIndex", method: "DatadogV1/GetUsageLogsByIndex", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/usage/logs_by_index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_hr", distilled.to_value(req.start_hr)), ("end_hr", distilled.told(req.end_hr)), ("index_name", distilled.told(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_logs_by_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2976,6 +3065,7 @@ pub fn get_usage_summary(req: GetUsageSummaryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetUsageSummary", method: "DatadogV1/GetUsageSummary", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/usage/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_month", distilled.to_value(req.start_month)), ("end_month", distilled.told(req.end_month)), ("include_org_details", distilled.told(req.include_org_details)), ("include_connected_accounts", distilled.told(req.include_connected_accounts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_summary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3018,6 +3108,7 @@ pub fn get_usage_top_avg_metrics(req: GetUsageTopAvgMetricsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetUsageTopAvgMetrics", method: "DatadogV1/GetUsageTopAvgMetrics", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/usage/top_avg_metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("names", distilled.told(req.names)), ("limit", distilled.told(req.limit)), ("next_record_id", distilled.told(req.next_record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_top_avg_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3043,6 +3134,7 @@ pub fn get_user(req: GetUserRequest) -> UserResponse
     distilled.push_label(mut target, "user_handle", req.user_handle)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetUser", method: "DatadogV1/GetUser", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/user/{user_handle}")), ("datadog.user_handle", .Str(req.user_handle.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_handle", distilled.to_value(req.user_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<UserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3161,7 @@ pub fn get_webhooks_integration(req: GetWebhooksIntegrationRequest) -> WebhooksI
     distilled.push_label(mut target, "webhook_name", req.webhook_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetWebhooksIntegration", method: "DatadogV1/GetWebhooksIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/webhooks/{webhook_name}")), ("datadog.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_name", distilled.to_value(req.webhook_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhooks_integration_match(f) }, { res, mode => distilled.json_body<WebhooksIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3098,6 +3191,7 @@ pub fn get_webhooks_integration_custom_variable(req: GetWebhooksIntegrationCusto
     distilled.push_label(mut target, "custom_variable_name", req.custom_variable_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetWebhooksIntegrationCustomVariable", method: "DatadogV1/GetWebhooksIntegrationCustomVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/custom-variables/{custom_variable_name}")), ("datadog.custom_variable_name", .Str(req.custom_variable_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_variable_name", distilled.to_value(req.custom_variable_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhooks_integration_custom_variable_match(f) }, { res, mode => distilled.json_body<WebhooksIntegrationCustomVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3130,6 +3224,7 @@ pub fn list_active_metrics(req: ListActiveMetricsRequest) -> MetricsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListActiveMetrics", method: "DatadogV1/ListActiveMetrics", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.to_value(req.r#from)), ("host", distilled.told(req.host)), ("tag_filter", distilled.told(req.tag_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_active_metrics_match(f) }, { res, mode => distilled.json_body<MetricsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3155,6 +3250,7 @@ pub fn list_azure_integration(req: ListAzureIntegrationRequest) -> Vec<AzureAcco
     let target: str = "/api/v1/integration/azure"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListAzureIntegration", method: "DatadogV1/ListAzureIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/azure"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => list_azure_integration_match(f) }, { res, mode => distilled.json_body<Vec<AzureAccount>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3178,6 +3274,7 @@ pub fn list_dashboard_lists(req: ListDashboardListsRequest) -> DashboardListList
     let target: str = "/api/v1/dashboard/lists/manual"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListDashboardLists", method: "DatadogV1/ListDashboardLists", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/lists/manual"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dashboard_lists_match(f) }, { res, mode => distilled.json_body<DashboardListListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3213,6 +3310,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> DashboardSummary
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListDashboards", method: "DatadogV1/ListDashboards", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[shared]", distilled.told(req.filter_shared_)), ("filter[deleted]", distilled.told(req.filter_deleted_)), ("count", distilled.told(req.count)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dashboards_match(f) }, { res, mode => distilled.json_body<DashboardSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3261,6 +3359,7 @@ pub fn list_events(req: ListEventsRequest) -> EventListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListEvents", method: "DatadogV1/ListEvents", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("priority", distilled.told(req.priority)), ("sources", distilled.told(req.sources)), ("tags", distilled.told(req.tags)), ("unaggregated", distilled.told(req.unaggregated)), ("exclude_aggregate", distilled.told(req.exclude_aggregate)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_events_match(f) }, { res, mode => distilled.json_body<EventListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3383,7 @@ pub fn list_global_variables(req: ListGlobalVariablesRequest) -> SyntheticsListG
     let target: str = "/api/v1/synthetics/variables"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListGlobalVariables", method: "DatadogV1/ListGlobalVariables", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_global_variables_match(f) }, { res, mode => distilled.json_body<SyntheticsListGlobalVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3337,6 +3437,7 @@ pub fn list_hosts(req: ListHostsRequest) -> HostListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListHosts", method: "DatadogV1/ListHosts", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/hosts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter)), ("sort_field", distilled.told(req.sort_field)), ("sort_dir", distilled.told(req.sort_dir)), ("start", distilled.told(req.start)), ("count", distilled.told(req.count)), ("from", distilled.told(req.r#from)), ("include_muted_hosts_data", distilled.told(req.include_muted_hosts_data)), ("include_hosts_metadata", distilled.told(req.include_hosts_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hosts_match(f) }, { res, mode => distilled.json_body<HostListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3366,6 +3467,7 @@ pub fn list_host_tags(req: ListHostTagsRequest) -> TagToHosts
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListHostTags", method: "DatadogV1/ListHostTags", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/tags/hosts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_host_tags_match(f) }, { res, mode => distilled.json_body<TagToHosts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3385,6 +3487,7 @@ pub fn list_locations(req: ListLocationsRequest) -> SyntheticsLocations
     let target: str = "/api/v1/synthetics/locations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListLocations", method: "DatadogV1/ListLocations", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => datadog.api_match(f) }, { res, mode => distilled.json_body<SyntheticsLocations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail datadog.api_error(found.id, failure)
@@ -3405,6 +3508,7 @@ pub fn list_log_indexes(req: ListLogIndexesRequest) -> LogsIndexListResponse
     let target: str = "/api/v1/logs/config/indexes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListLogIndexes", method: "DatadogV1/ListLogIndexes", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_log_indexes_match(f) }, { res, mode => distilled.json_body<LogsIndexListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3444,6 +3548,7 @@ pub fn list_logs(req: ListLogsRequest) -> LogsListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.ListLogs", method: "DatadogV1/ListLogs", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs-queries/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logs_match(f) }, { res, mode => distilled.json_body<LogsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3468,6 +3573,7 @@ pub fn list_logs_pipelines(req: ListLogsPipelinesRequest) -> Vec<LogsPipeline>
     let target: str = "/api/v1/logs/config/pipelines"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListLogsPipelines", method: "DatadogV1/ListLogsPipelines", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logs_pipelines_match(f) }, { res, mode => distilled.json_body<Vec<LogsPipeline>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3515,6 +3621,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> Vec<Monitor>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListMonitors", method: "DatadogV1/ListMonitors", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/monitor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_states", distilled.told(req.group_states)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("monitor_tags", distilled.told(req.monitor_tags)), ("with_downtimes", distilled.told(req.with_downtimes)), ("id_offset", distilled.told(req.id_offset)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitors_match(f) }, { res, mode => distilled.json_body<Vec<Monitor>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3570,6 +3677,7 @@ pub fn list_notebooks(req: ListNotebooksRequest) -> NotebooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListNotebooks", method: "DatadogV1/ListNotebooks", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/notebooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("author_handle", distilled.told(req.author_handle)), ("exclude_author_handle", distilled.told(req.exclude_author_handle)), ("start", distilled.told(req.start)), ("count", distilled.told(req.count)), ("sort_field", distilled.told(req.sort_field)), ("sort_dir", distilled.told(req.sort_dir)), ("query", distilled.told(req.query)), ("include_cells", distilled.told(req.include_cells)), ("is_template", distilled.told(req.is_template)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notebooks_match(f) }, { res, mode => distilled.json_body<NotebooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3593,6 +3701,7 @@ pub fn list_orgs(req: ListOrgsRequest) -> OrganizationListResponse
     let target: str = "/api/v1/org"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListOrgs", method: "DatadogV1/ListOrgs", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/org"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_orgs_match(f) }, { res, mode => distilled.json_body<OrganizationListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3730,7 @@ pub fn list_slo_correction(req: ListSLOCorrectionRequest) -> SLOCorrectionListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListSLOCorrection", method: "DatadogV1/ListSLOCorrection", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/correction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_slo_correction_match(f) }, { res, mode => distilled.json_body<SLOCorrectionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3666,6 +3776,7 @@ pub fn list_sl_os(req: ListSLOsRequest) -> SLOListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListSLOs", method: "DatadogV1/ListSLOs", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.told(req.ids)), ("query", distilled.told(req.query)), ("tags_query", distilled.told(req.tags_query)), ("metrics_query", distilled.told(req.metrics_query)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("is_deleted", distilled.told(req.is_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sl_os_match(f) }, { res, mode => distilled.json_body<SLOListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3702,6 +3813,7 @@ pub fn list_tests(req: ListTestsRequest) -> SyntheticsListTestsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListTests", method: "DatadogV1/ListTests", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page_number", distilled.told(req.page_number))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => list_tests_match(f) }, { res, mode => distilled.json_body<SyntheticsListTestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3725,6 +3837,7 @@ pub fn list_users(req: ListUsersRequest) -> UserListResponse
     let target: str = "/api/v1/user"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.ListUsers", method: "DatadogV1/ListUsers", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<UserListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3759,6 +3872,7 @@ pub fn mute_host(req: MuteHostRequest) -> HostMuteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.MuteHost", method: "DatadogV1/MuteHost", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/host/{host_name}/mute")), ("datadog.host_name", .Str(req.host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host_name", distilled.to_value(req.host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mute_host_match(f) }, { res, mode => distilled.json_body<HostMuteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3800,6 +3914,7 @@ pub fn patch_test(req: PatchTestRequest) -> SyntheticsTestDetails
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.PatchTest", method: "DatadogV1/PatchTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => patch_test_match(f) }, { res, mode => distilled.json_body<SyntheticsTestDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3829,6 +3944,7 @@ pub fn query_metrics(req: QueryMetricsRequest) -> MetricsQueryResponse
     distilled.push_query(mut target, "query", req.query)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.QueryMetrics", method: "DatadogV1/QueryMetrics", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("query", distilled.to_value(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_metrics_match(f) }, { res, mode => distilled.json_body<MetricsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3857,6 +3973,7 @@ pub fn remove_slack_integration_channel(req: RemoveSlackIntegrationChannelReques
     distilled.push_label(mut target, "channel_name", req.channel_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.RemoveSlackIntegrationChannel", method: "DatadogV1/RemoveSlackIntegrationChannel", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/slack/configuration/accounts/{account_name}/channels/{channel_name}")), ("datadog.account_name", .Str(req.account_name.clone())), ("datadog.channel_name", .Str(req.channel_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_name", distilled.to_value(req.account_name)), ("channel_name", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_slack_integration_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3890,6 +4007,7 @@ pub fn restore_dashboards(req: RestoreDashboardsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.RestoreDashboards", method: "DatadogV1/RestoreDashboards", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_dashboards_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3927,6 +4045,7 @@ pub fn search_monitor_groups(req: SearchMonitorGroupsRequest) -> MonitorGroupSea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.SearchMonitorGroups", method: "DatadogV1/SearchMonitorGroups", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/monitor/groups/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_monitor_groups_match(f) }, { res, mode => distilled.json_body<MonitorGroupSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3963,6 +4082,7 @@ pub fn search_monitors(req: SearchMonitorsRequest) -> MonitorSearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.SearchMonitors", method: "DatadogV1/SearchMonitors", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/monitor/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_monitors_match(f) }, { res, mode => distilled.json_body<MonitorSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3999,6 +4119,7 @@ pub fn search_slo(req: SearchSLORequest) -> SearchSLOResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.SearchSLO", method: "DatadogV1/SearchSLO", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("page[size]", distilled.told(req.page_size_)), ("page[number]", distilled.told(req.page_number_)), ("include_facets", distilled.told(req.include_facets))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_slo_match(f) }, { res, mode => distilled.json_body<SearchSLOResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4047,6 +4168,7 @@ pub fn search_tests(req: SearchTestsRequest) -> SyntheticsListTestsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.SearchTests", method: "DatadogV1/SearchTests", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("text", distilled.told(req.text)), ("include_full_config", distilled.told(req.include_full_config)), ("facets_only", distilled.told(req.facets_only)), ("start", distilled.told(req.start)), ("count", distilled.told(req.count)), ("sort", distilled.told(req.sort))], [], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => search_tests_match(f) }, { res, mode => distilled.json_body<SyntheticsListTestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4082,6 +4204,7 @@ pub fn send_public_dashboard_invitation(req: SendPublicDashboardInvitationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.SendPublicDashboardInvitation", method: "DatadogV1/SendPublicDashboardInvitation", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public/{token}/invitation")), ("datadog.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token))], [], ["share_token"], []) }
     match move distilled.execute(op, to, call, { f => send_public_dashboard_invitation_match(f) }, { res, mode => distilled.json_body<SharedDashboardInvites>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4108,6 +4231,7 @@ pub fn submit_distribution_points(req: SubmitDistributionPointsRequest) -> ()
     let target: str = "/api/v1/distribution_points"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.SubmitDistributionPoints", method: "DatadogV1/SubmitDistributionPoints", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/distribution_points"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_distribution_points_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4138,6 +4262,7 @@ pub fn submit_metrics(req: SubmitMetricsRequest) -> ()
     let target: str = "/api/v1/series"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.SubmitMetrics", method: "DatadogV1/SubmitMetrics", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4166,6 +4291,7 @@ pub fn submit_service_check(req: SubmitServiceCheckRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.SubmitServiceCheck", method: "DatadogV1/SubmitServiceCheck", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/check_run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_service_check_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4198,6 +4324,7 @@ pub fn trigger_ci_tests(req: TriggerCITestsRequest) -> SyntheticsTriggerCITestsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.TriggerCITests", method: "DatadogV1/TriggerCITests", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/trigger/ci"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_ci_tests_match(f) }, { res, mode => distilled.json_body<SyntheticsTriggerCITestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4230,6 +4357,7 @@ pub fn trigger_tests(req: TriggerTestsRequest) -> SyntheticsTriggerCITestsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.TriggerTests", method: "DatadogV1/TriggerTests", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/trigger"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_tests_match(f) }, { res, mode => distilled.json_body<SyntheticsTriggerCITestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4255,6 +4383,7 @@ pub fn unmute_host(req: UnmuteHostRequest) -> HostMuteResponse
     target.push("/unmute")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.UnmuteHost", method: "DatadogV1/UnmuteHost", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/host/{host_name}/unmute")), ("datadog.host_name", .Str(req.host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host_name", distilled.to_value(req.host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unmute_host_match(f) }, { res, mode => distilled.json_body<HostMuteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4298,6 +4427,7 @@ pub fn update_api_test(req: UpdateAPITestRequest) -> SyntheticsAPITest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateAPITest", method: "DatadogV1/UpdateAPITest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/api/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => update_api_test_match(f) }, { res, mode => distilled.json_body<SyntheticsAPITest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4347,6 +4477,7 @@ pub fn update_azure_host_filters(req: UpdateAzureHostFiltersRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateAzureHostFilters", method: "DatadogV1/UpdateAzureHostFilters", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/azure/host_filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_azure_host_filters_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4397,6 +4528,7 @@ pub fn update_azure_integration(req: UpdateAzureIntegrationRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateAzureIntegration", method: "DatadogV1/UpdateAzureIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/azure"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_azure_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4441,6 +4573,7 @@ pub fn update_browser_test(req: UpdateBrowserTestRequest) -> SyntheticsBrowserTe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateBrowserTest", method: "DatadogV1/UpdateBrowserTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/browser/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], ["clientSecret", "password", "secret", "secretKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => update_browser_test_match(f) }, { res, mode => distilled.json_body<SyntheticsBrowserTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4486,6 +4619,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> Dashboard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateDashboard", method: "DatadogV1/UpdateDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/{dashboard_id}")), ("datadog.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboard_id", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4521,6 +4655,7 @@ pub fn update_dashboard_list(req: UpdateDashboardListRequest) -> DashboardList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/dashboard/lists/manual/{list_id}"))]
     distilled.set_fact(mut facts, "datadog.list_id", .Int(req.list_id))
     let op = described(distilled.Operation { name: "Datadog.UpdateDashboardList", method: "DatadogV1/UpdateDashboardList", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("list_id", distilled.to_value(req.list_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_list_match(f) }, { res, mode => distilled.json_body<DashboardList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4558,6 +4693,7 @@ pub fn update_host_tags(req: UpdateHostTagsRequest) -> HostTags
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateHostTags", method: "DatadogV1/UpdateHostTags", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/tags/hosts/{host_name}")), ("datadog.host_name", .Str(req.host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host_name", distilled.to_value(req.host_name)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_host_tags_match(f) }, { res, mode => distilled.json_body<HostTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4600,6 +4736,7 @@ pub fn update_logs_index(req: UpdateLogsIndexRequest) -> LogsIndex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateLogsIndex", method: "DatadogV1/UpdateLogsIndex", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/indexes/{name}")), ("datadog.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_index_match(f) }, { res, mode => distilled.json_body<LogsIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4631,6 +4768,7 @@ pub fn update_logs_index_order(req: UpdateLogsIndexOrderRequest) -> LogsIndexesO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateLogsIndexOrder", method: "DatadogV1/UpdateLogsIndexOrder", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/index-order"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_index_order_match(f) }, { res, mode => distilled.json_body<LogsIndexesOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4670,6 +4808,7 @@ pub fn update_logs_pipeline(req: UpdateLogsPipelineRequest) -> LogsPipeline
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateLogsPipeline", method: "DatadogV1/UpdateLogsPipeline", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipelines/{pipeline_id}")), ("datadog.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_pipeline_match(f) }, { res, mode => distilled.json_body<LogsPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4706,6 +4845,7 @@ pub fn update_logs_pipeline_order(req: UpdateLogsPipelineOrderRequest) -> LogsPi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateLogsPipelineOrder", method: "DatadogV1/UpdateLogsPipelineOrder", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/logs/config/pipeline-order"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_pipeline_order_match(f) }, { res, mode => distilled.json_body<LogsPipelinesOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4746,6 +4886,7 @@ pub fn update_metric_metadata(req: UpdateMetricMetadataRequest) -> MetricMetadat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateMetricMetadata", method: "DatadogV1/UpdateMetricMetadata", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/metrics/{metric_name}")), ("datadog.metric_name", .Str(req.metric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("metric_name", distilled.to_value(req.metric_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metric_metadata_match(f) }, { res, mode => distilled.json_body<MetricMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4787,6 +4928,7 @@ pub fn update_mobile_test(req: UpdateMobileTestRequest) -> SyntheticsMobileTest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateMobileTest", method: "DatadogV1/UpdateMobileTest", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/mobile/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mobile_test_match(f) }, { res, mode => distilled.json_body<SyntheticsMobileTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4831,6 +4973,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> Monitor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/monitor/{monitor_id}"))]
     distilled.set_fact(mut facts, "datadog.monitor_id", .Int(req.monitor_id))
     let op = described(distilled.Operation { name: "Datadog.UpdateMonitor", method: "DatadogV1/UpdateMonitor", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { res, mode => distilled.json_body<Monitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4867,6 +5010,7 @@ pub fn update_notebook(req: UpdateNotebookRequest) -> NotebookResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/notebooks/{notebook_id}"))]
     distilled.set_fact(mut facts, "datadog.notebook_id", .Int(req.notebook_id))
     let op = described(distilled.Operation { name: "Datadog.UpdateNotebook", method: "DatadogV1/UpdateNotebook", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("notebook_id", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notebook_match(f) }, { res, mode => distilled.json_body<NotebookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4905,6 +5049,7 @@ pub fn update_org(req: UpdateOrgRequest) -> OrganizationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateOrg", method: "DatadogV1/UpdateOrg", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/org/{public_id}")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_match(f) }, { res, mode => distilled.json_body<OrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4938,6 +5083,7 @@ pub fn update_pager_duty_integration_service(req: UpdatePagerDutyIntegrationServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdatePagerDutyIntegrationService", method: "DatadogV1/UpdatePagerDutyIntegrationService", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/pagerduty/configuration/services/{service_name}")), ("datadog.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_name", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pager_duty_integration_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4972,6 +5118,7 @@ pub fn update_private_location(req: UpdatePrivateLocationRequest) -> SyntheticsP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdatePrivateLocation", method: "DatadogV1/UpdatePrivateLocation", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/private-locations/{location_id}")), ("datadog.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location_id", distilled.to_value(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_private_location_match(f) }, { res, mode => distilled.json_body<SyntheticsPrivateLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5013,6 +5160,7 @@ pub fn update_public_dashboard(req: UpdatePublicDashboardRequest) -> SharedDashb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdatePublicDashboard", method: "DatadogV1/UpdatePublicDashboard", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/dashboard/public/{token}")), ("datadog.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.to_value(req.token))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_public_dashboard_match(f) }, { res, mode => distilled.json_body<SharedDashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5049,6 +5197,7 @@ pub fn update_slack_integration_channel(req: UpdateSlackIntegrationChannelReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateSlackIntegrationChannel", method: "DatadogV1/UpdateSlackIntegrationChannel", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/slack/configuration/accounts/{account_name}/channels/{channel_name}")), ("datadog.account_name", .Str(req.account_name.clone())), ("datadog.channel_name", .Str(req.channel_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_name", distilled.to_value(req.account_name)), ("channel_name", distilled.to_value(req.channel_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slack_integration_channel_match(f) }, { res, mode => distilled.json_body<SlackIntegrationChannel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5094,6 +5243,7 @@ pub fn update_slo(req: UpdateSLORequest) -> SLOListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateSLO", method: "DatadogV1/UpdateSLO", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/{slo_id}")), ("datadog.slo_id", .Str(req.slo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_id", distilled.to_value(req.slo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slo_match(f) }, { res, mode => distilled.json_body<SLOListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5127,6 +5277,7 @@ pub fn update_slo_correction(req: UpdateSLOCorrectionRequest) -> SLOCorrectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateSLOCorrection", method: "DatadogV1/UpdateSLOCorrection", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/slo/correction/{slo_correction_id}")), ("datadog.slo_correction_id", .Str(req.slo_correction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slo_correction_id", distilled.to_value(req.slo_correction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slo_correction_match(f) }, { res, mode => distilled.json_body<SLOCorrectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5163,6 +5314,7 @@ pub fn update_test_pause_status(req: UpdateTestPauseStatusRequest) -> bool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateTestPauseStatus", method: "DatadogV1/UpdateTestPauseStatus", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/synthetics/tests/{public_id}/status")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_test_pause_status_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5201,6 +5353,7 @@ pub fn update_user(req: UpdateUserRequest) -> UserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateUser", method: "DatadogV1/UpdateUser", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/user/{user_handle}")), ("datadog.user_handle", .Str(req.user_handle.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_handle", distilled.to_value(req.user_handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5238,6 +5391,7 @@ pub fn update_webhooks_integration(req: UpdateWebhooksIntegrationRequest) -> Web
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateWebhooksIntegration", method: "DatadogV1/UpdateWebhooksIntegration", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/webhooks/{webhook_name}")), ("datadog.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_name", distilled.to_value(req.webhook_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhooks_integration_match(f) }, { res, mode => distilled.json_body<WebhooksIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5273,6 +5427,7 @@ pub fn update_webhooks_integration_custom_variable(req: UpdateWebhooksIntegratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateWebhooksIntegrationCustomVariable", method: "DatadogV1/UpdateWebhooksIntegrationCustomVariable", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/integration/webhooks/configuration/custom-variables/{custom_variable_name}")), ("datadog.custom_variable_name", .Str(req.custom_variable_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_variable_name", distilled.to_value(req.custom_variable_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhooks_integration_custom_variable_match(f) }, { res, mode => distilled.json_body<WebhooksIntegrationCustomVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5308,6 +5463,7 @@ pub fn upload_id_p_for_org(req: UploadIdPForOrgRequest) -> IdpResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datadog.UploadIdPForOrg", method: "DatadogV1/UploadIdPForOrg", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/org/{public_id}/idp_metadata")), ("datadog.public_id", .Str(req.public_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("public_id", distilled.to_value(req.public_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_id_p_for_org_match(f) }, { res, mode => distilled.json_body<IdpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5331,6 +5487,7 @@ pub fn validate(req: ValidateRequest) -> AuthenticationValidationResponse
     let target: str = "/api/v1/validate"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.Validate", method: "DatadogV1/Validate", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_match(f) }, { res, mode => distilled.json_body<AuthenticationValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5375,6 +5532,7 @@ pub fn validate_existing_monitor(req: ValidateExistingMonitorRequest) -> std.jso
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/monitor/{monitor_id}/validate"))]
     distilled.set_fact(mut facts, "datadog.monitor_id", .Int(req.monitor_id))
     let op = described(distilled.Operation { name: "Datadog.ValidateExistingMonitor", method: "DatadogV1/ValidateExistingMonitor", system: "datadog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_existing_monitor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5416,6 +5574,7 @@ pub fn validate_monitor(req: ValidateMonitorRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.ValidateMonitor", method: "DatadogV1/ValidateMonitor", system: "datadog-api", attributes: [("url.template", .Str("/api/v1/monitor/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_monitor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

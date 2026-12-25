@@ -27,6 +27,7 @@ pub fn create_group_setting(req: CreateGroupSettingRequest) -> CreateGroupSettin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateGroupSetting", method: "GroupSettings/CreateGroupSetting", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateGroupSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_group_setting(req: DeleteGroupSettingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteGroupSetting", method: "GroupSettings/DeleteGroupSetting", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettings/{groupSettingId}")), ("microsoft_graph.group_setting_id", .Str(req.group_setting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingId", distilled.to_value(req.group_setting_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "GroupSettings/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettings/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn get_group_setting(req: GetGroupSettingRequest) -> GetGroupSettingResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroupSetting", method: "GroupSettings/GetGroupSetting", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettings/{groupSettingId}")), ("microsoft_graph.group_setting_id", .Str(req.group_setting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingId", distilled.to_value(req.group_setting_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetGroupSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn list_group_setting(req: ListGroupSettingRequest) -> ListGroupSettingRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListGroupSetting", method: "GroupSettings/ListGroupSetting", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListGroupSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -197,6 +202,7 @@ pub fn update_group_setting(req: UpdateGroupSettingRequest) -> UpdateGroupSettin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateGroupSetting", method: "GroupSettings/UpdateGroupSetting", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettings/{groupSettingId}")), ("microsoft_graph.group_setting_id", .Str(req.group_setting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingId", distilled.to_value(req.group_setting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateGroupSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

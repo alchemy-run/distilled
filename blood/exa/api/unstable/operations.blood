@@ -31,6 +31,7 @@ pub fn cancel_batch(req: CancelBatchRequest) -> Batch
     headers.push(("Exa-Beta", req.exa_beta.to_str()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Exa.CancelBatch", method: "Api/CancelBatch", system: "exa-api", attributes: [("url.template", .Str("/batches/{id}/cancel")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Exa-Beta", distilled.to_value(req.exa_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_batch_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn create_batch(req: CreateBatchRequest) -> Batch
     headers.push(("Exa-Beta", req.exa_beta.to_str()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Exa.CreateBatch", method: "Api/CreateBatch", system: "exa-api", attributes: [("url.template", .Str("/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Exa-Beta", distilled.to_value(req.exa_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> DeletedBatch
     headers.push(("Exa-Beta", req.exa_beta.to_str()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Exa.DeleteBatch", method: "Api/DeleteBatch", system: "exa-api", attributes: [("url.template", .Str("/batches/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Exa-Beta", distilled.to_value(req.exa_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_match(f) }, { res, mode => distilled.json_body<DeletedBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn get_batch(req: GetBatchRequest) -> Batch
     headers.push(("Exa-Beta", req.exa_beta.to_str()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Exa.GetBatch", method: "Api/GetBatch", system: "exa-api", attributes: [("url.template", .Str("/batches/{id}")), ("exa.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Exa-Beta", distilled.to_value(req.exa_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +166,7 @@ pub fn list_batches(req: ListBatchesRequest) -> BatchList
     headers.push(("Exa-Beta", req.exa_beta.to_str()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Exa.ListBatches", method: "Api/ListBatches", system: "exa-api", attributes: [("url.template", .Str("/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("Exa-Beta", distilled.to_value(req.exa_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batches_match(f) }, { res, mode => distilled.json_body<BatchList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

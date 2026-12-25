@@ -34,6 +34,7 @@ pub fn create_billing_spending_limit(req: CreateBillingSpendingLimitRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBillingSpendingLimit", method: "AiGateway/CreateBillingSpendingLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/spending-limit")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_billing_spending_limit_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn create_billing_topup(req: CreateBillingTopupRequest) -> CreateBillingTopu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBillingTopup", method: "AiGateway/CreateBillingTopup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateBillingTopupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn create_billing_topup_config(req: CreateBillingTopupConfigRequest) -> Opti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBillingTopupConfig", method: "AiGateway/CreateBillingTopupConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<SetTopupConfigResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn create_billing_topup_eligibility(req: CreateBillingTopupEligibilityReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBillingTopupEligibility", method: "AiGateway/CreateBillingTopupEligibility", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/eligibility")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateBillingTopupEligibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn create_billing_topup_status(req: CreateBillingTopupStatusRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBillingTopupStatus", method: "AiGateway/CreateBillingTopupStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/status")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateBillingTopupStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn create_custom_domain(req: CreateCustomDomainRequest) -> CreateCustomDomai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomDomain", method: "AiGateway/CreateCustomDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -202,6 +208,7 @@ pub fn create_custom_provider(req: CreateCustomProviderRequest) -> CreateCustomP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomProvider", method: "AiGateway/CreateCustomProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["headers"], ["headers"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCustomProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -232,6 +239,7 @@ pub fn create_custom_provider_cost(req: CreateCustomProviderCostRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomProviderCost", method: "AiGateway/CreateCustomProviderCost", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/costs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCustomProviderCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -266,6 +274,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDataset", method: "AiGateway/CreateDataset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +313,7 @@ pub fn create_evaluation(req: CreateEvaluationRequest) -> CreateEvaluationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEvaluation", method: "AiGateway/CreateEvaluation", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_evaluation_match(f) }, { res, mode => distilled.json_body<CreateEvaluationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +374,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateGateway", method: "AiGateway/CreateGateway", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_match(f) }, { res, mode => distilled.json_body<CreateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +420,7 @@ pub fn create_gateway_provider(req: CreateGatewayProviderRequest) -> CreateGatew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateGatewayProvider", method: "AiGateway/CreateGatewayProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_provider_match(f) }, { res, mode => distilled.json_body<CreateGatewayProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +442,7 @@ pub fn delete_billing_spending_limit(req: DeleteBillingSpendingLimitRequest) -> 
     target.push("/ai-gateway/billing/spending-limit")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBillingSpendingLimit", method: "AiGateway/DeleteBillingSpendingLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/spending-limit")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -447,6 +460,7 @@ pub fn delete_billing_topup_config(req: DeleteBillingTopupConfigRequest) -> Opti
     target.push("/ai-gateway/billing/topup/config")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBillingTopupConfig", method: "AiGateway/DeleteBillingTopupConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -467,6 +481,7 @@ pub fn delete_custom_domain(req: DeleteCustomDomainRequest) -> DeleteCustomDomai
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomDomain", method: "AiGateway/DeleteCustomDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains/{hostname}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -484,6 +499,7 @@ pub fn delete_custom_provider(req: DeleteCustomProviderRequest) -> DeleteCustomP
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomProvider", method: "AiGateway/DeleteCustomProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], ["headers"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -502,6 +518,7 @@ pub fn delete_custom_provider_cost(req: DeleteCustomProviderCostRequest) -> Dele
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomProviderCost", method: "AiGateway/DeleteCustomProviderCost", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/costs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomProviderCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -527,6 +544,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> DeleteDatasetResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDataset", method: "AiGateway/DeleteDataset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { res, mode => distilled.json_body<DeleteDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +573,7 @@ pub fn delete_evaluation(req: DeleteEvaluationRequest) -> DeleteEvaluationRespon
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteEvaluation", method: "AiGateway/DeleteEvaluation", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_evaluation_match(f) }, { res, mode => distilled.json_body<DeleteEvaluationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +599,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> DeleteGatewayResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteGateway", method: "AiGateway/DeleteGateway", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { res, mode => distilled.json_body<DeleteGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +628,7 @@ pub fn delete_gateway_provider(req: DeleteGatewayProviderRequest) -> DeleteGatew
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteGatewayProvider", method: "AiGateway/DeleteGatewayProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_provider_match(f) }, { res, mode => distilled.json_body<DeleteGatewayProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +662,7 @@ pub fn delete_log(req: DeleteLogRequest) -> DeleteLogResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLog", method: "AiGateway/DeleteLog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("order_by", distilled.told(req.order_by)), ("order_by_direction", distilled.told(req.order_by_direction)), ("filters", distilled.told(req.filters)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -658,6 +680,7 @@ pub fn get_billing_credit_balance(req: GetBillingCreditBalanceRequest) -> GetBil
     target.push("/ai-gateway/billing/credit-balance")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingCreditBalance", method: "AiGateway/GetBillingCreditBalance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/credit-balance")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingCreditBalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -678,6 +701,7 @@ pub fn get_billing_invoice_history(req: GetBillingInvoiceHistoryRequest) -> GetB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingInvoiceHistory", method: "AiGateway/GetBillingInvoiceHistory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/invoice-history")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingInvoiceHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -695,6 +719,7 @@ pub fn get_billing_spending_limit(req: GetBillingSpendingLimitRequest) -> GetBil
     target.push("/ai-gateway/billing/spending-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingSpendingLimit", method: "AiGateway/GetBillingSpendingLimit", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/spending-limit")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingSpendingLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -712,6 +737,7 @@ pub fn get_billing_topup_config(req: GetBillingTopupConfigRequest) -> GetBilling
     target.push("/ai-gateway/billing/topup/config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingTopupConfig", method: "AiGateway/GetBillingTopupConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingTopupConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -730,6 +756,7 @@ pub fn get_billing_topup_eligibility(req: GetBillingTopupEligibilityRequest) -> 
     target.push("/ai-gateway/billing/topup/eligibility")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingTopupEligibility", method: "AiGateway/GetBillingTopupEligibility", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/eligibility")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingTopupEligibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -748,6 +775,7 @@ pub fn get_billing_topup_limits(req: GetBillingTopupLimitsRequest) -> GetBilling
     target.push("/ai-gateway/billing/topup/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingTopupLimits", method: "AiGateway/GetBillingTopupLimits", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/topup/limits")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingTopupLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -772,6 +800,7 @@ pub fn get_billing_usage_history(req: GetBillingUsageHistoryRequest) -> GetBilli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBillingUsageHistory", method: "AiGateway/GetBillingUsageHistory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/usage-history")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("value_grouping_window", distilled.to_value(req.value_grouping_window)), ("start_time", distilled.told(req.start_time)), ("end_time", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBillingUsageHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -790,6 +819,7 @@ pub fn get_catalog_model(req: GetCatalogModelRequest) -> GetCatalogModelResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCatalogModel", method: "AiGateway/GetCatalogModel", system: "cloudflare-api", attributes: [("url.template", .Str("/ai/catalog/models/{author}/{name}")), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCatalogModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -810,6 +840,7 @@ pub fn get_catalog_model_schema(req: GetCatalogModelSchemaRequest) -> GetCatalog
     target.push("/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCatalogModelSchema", method: "AiGateway/GetCatalogModelSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/ai/catalog/models/{author}/{name}/schema")), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCatalogModelSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -829,6 +860,7 @@ pub fn get_catalog_model_workers_ai(req: GetCatalogModelWorkersAiRequest) -> Get
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCatalogModelWorkersAi", method: "AiGateway/GetCatalogModelWorkersAi", system: "cloudflare-api", attributes: [("url.template", .Str("/ai/catalog/models/@cf/{author}/{name}")), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCatalogModelWorkersAiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -849,6 +881,7 @@ pub fn get_catalog_model_workers_ai_schema(req: GetCatalogModelWorkersAiSchemaRe
     target.push("/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCatalogModelWorkersAiSchema", method: "AiGateway/GetCatalogModelWorkersAiSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/ai/catalog/models/@cf/{author}/{name}/schema")), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCatalogModelWorkersAiSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -869,6 +902,7 @@ pub fn get_custom_domain(req: GetCustomDomainRequest) -> GetCustomDomainResponse
     distilled.push_label(mut target, "hostname", req.hostname)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomDomain", method: "AiGateway/GetCustomDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains/{hostname}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -887,6 +921,7 @@ pub fn get_custom_provider(req: GetCustomProviderRequest) -> GetCustomProviderRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomProvider", method: "AiGateway/GetCustomProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], ["headers"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -905,6 +940,7 @@ pub fn get_custom_provider_cost(req: GetCustomProviderCostRequest) -> GetCustomP
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomProviderCost", method: "AiGateway/GetCustomProviderCost", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/costs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomProviderCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -930,6 +966,7 @@ pub fn get_dataset(req: GetDatasetRequest) -> GetDatasetResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDataset", method: "AiGateway/GetDataset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_match(f) }, { res, mode => distilled.json_body<GetDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +995,7 @@ pub fn get_evaluation(req: GetEvaluationRequest) -> GetEvaluationResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEvaluation", method: "AiGateway/GetEvaluation", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluation_match(f) }, { res, mode => distilled.json_body<GetEvaluationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1021,7 @@ pub fn get_gateway(req: GetGatewayRequest) -> GetGatewayResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetGateway", method: "AiGateway/GetGateway", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_match(f) }, { res, mode => distilled.json_body<GetGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1045,7 @@ pub fn get_gateway_provider(req: GetGatewayProviderRequest) -> GetGatewayProvide
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetGatewayProvider", method: "AiGateway/GetGatewayProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetGatewayProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1025,6 +1065,7 @@ pub fn get_log(req: GetLogInput) -> GetLogOutput
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLog", method: "AiGateway/GetLog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetLogOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1042,6 +1083,7 @@ pub fn get_logging_state(req: GetLoggingStateRequest) -> GetLoggingStateResponse
     target.push("/ai-gateway/logging-state")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLoggingState", method: "AiGateway/GetLoggingState", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/logging-state")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetLoggingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1062,6 +1104,7 @@ pub fn get_log_request(req: GetLogRequestInput) -> Option<std.json.Value>
     target.push("/request")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLogRequest", method: "AiGateway/GetLogRequest", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}/request")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1082,6 +1125,7 @@ pub fn get_log_response(req: GetLogResponseRequest) -> Option<std.json.Value>
     target.push("/response")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLogResponse", method: "AiGateway/GetLogResponse", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}/response")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1102,6 +1146,7 @@ pub fn get_model(req: GetModelRequest) -> GetModelResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetModel", method: "AiGateway/GetModel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models/{author}/{name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1124,6 +1169,7 @@ pub fn get_model_schema(req: GetModelSchemaRequest) -> GetModelSchemaResponse
     target.push("/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetModelSchema", method: "AiGateway/GetModelSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models/{author}/{name}/schema")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetModelSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1145,6 +1191,7 @@ pub fn get_model_workers_ai(req: GetModelWorkersAiRequest) -> GetModelWorkersAiR
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetModelWorkersAi", method: "AiGateway/GetModelWorkersAi", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models/@cf/{author}/{name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetModelWorkersAiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1167,6 +1214,7 @@ pub fn get_model_workers_ai_schema(req: GetModelWorkersAiSchemaRequest) -> GetMo
     target.push("/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetModelWorkersAiSchema", method: "AiGateway/GetModelWorkersAiSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models/@cf/{author}/{name}/schema")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.author", .Str(req.author.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("author", distilled.to_value(req.author)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetModelWorkersAiSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1218,6 +1266,7 @@ priv fn list_catalog_models_linked(req: ListCatalogModelsRequest) -> (Option<Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCatalogModels", method: "AiGateway/ListCatalogModels", system: "cloudflare-api", attributes: [("url.template", .Str("/ai/catalog/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("author", distilled.told(req.author)), ("modality", distilled.told(req.modality)), ("task", distilled.told(req.task)), ("provider_id", distilled.told(req.provider_id)), ("tags", distilled.told(req.tags)), ("order_by", distilled.told(req.order_by)), ("order_by_direction", distilled.told(req.order_by_direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("examples", distilled.told(req.examples))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_catalog_models_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1291,6 +1340,7 @@ pub fn list_custom_domains(req: ListCustomDomainsRequest) -> Option<Vec<ListCust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomDomains", method: "AiGateway/ListCustomDomains", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListCustomDomainsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1329,6 +1379,7 @@ pub fn list_custom_provider_costs(req: ListCustomProviderCostsRequest) -> Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomProviderCosts", method: "AiGateway/ListCustomProviderCosts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/costs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("enable", distilled.told(req.enable)), ("account_provider_id", distilled.told(req.account_provider_id)), ("model_rule", distilled.told(req.model_rule)), ("cost_type", distilled.told(req.cost_type)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListCustomProviderCostsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1364,6 +1415,7 @@ priv fn list_custom_providers_linked(req: ListCustomProvidersRequest) -> (Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomProviders", method: "AiGateway/ListCustomProviders", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("beta", distilled.told(req.beta)), ("enable", distilled.told(req.enable)), ("search", distilled.told(req.search))], [], ["headers"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_custom_providers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1448,6 +1500,7 @@ priv fn list_datasets_linked(req: ListDatasetsRequest) -> (Option<Vec<ListDatase
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDatasets", method: "AiGateway/ListDatasets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name)), ("enable", distilled.told(req.enable)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => list_datasets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1583,7 @@ priv fn list_evaluations_linked(req: ListEvaluationsRequest) -> (Option<Vec<List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEvaluations", method: "AiGateway/ListEvaluations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/evaluations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name)), ("processed", distilled.told(req.processed)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_evaluations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1604,6 +1658,7 @@ priv fn list_evaluation_types_linked(req: ListEvaluationTypesRequest) -> (Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEvaluationTypes", method: "AiGateway/ListEvaluationTypes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/evaluation-types")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("order_by_direction", distilled.told(req.order_by_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_evaluation_types_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1674,6 +1729,7 @@ priv fn list_gateway_providers_linked(req: ListGatewayProvidersRequest) -> (Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListGatewayProviders", method: "AiGateway/ListGatewayProviders", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_gateway_providers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1745,6 +1801,7 @@ priv fn list_gateways_linked(req: ListGatewaysRequest) -> (Option<Vec<ListGatewa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListGateways", method: "AiGateway/ListGateways", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_gateways_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1892,6 +1949,7 @@ priv fn list_logs_linked(req: ListLogsRequest) -> (Option<Vec<ListLogsResponseRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLogs", method: "AiGateway/ListLogs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("order_by_direction", distilled.told(req.order_by_direction)), ("filters", distilled.told(req.filters)), ("meta_info", distilled.told(req.meta_info)), ("direction", distilled.told(req.direction)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("min_cost", distilled.told(req.min_cost)), ("max_cost", distilled.told(req.max_cost)), ("min_tokens_in", distilled.told(req.min_tokens_in)), ("max_tokens_in", distilled.told(req.max_tokens_in)), ("min_tokens_out", distilled.told(req.min_tokens_out)), ("max_tokens_out", distilled.told(req.max_tokens_out)), ("min_total_tokens", distilled.told(req.min_total_tokens)), ("max_total_tokens", distilled.told(req.max_total_tokens)), ("min_duration", distilled.told(req.min_duration)), ("max_duration", distilled.told(req.max_duration)), ("feedback", distilled.told(req.feedback)), ("success", distilled.told(req.success)), ("cached", distilled.told(req.cached)), ("model", distilled.told(req.model)), ("model_type", distilled.told(req.model_type)), ("provider", distilled.told(req.provider)), ("request_content_type", distilled.told(req.request_content_type)), ("response_content_type", distilled.told(req.response_content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_logs_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1987,6 +2045,7 @@ priv fn list_models_linked(req: ListModelsRequest) -> (Option<Vec<AiModelCatalog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListModels", method: "AiGateway/ListModels", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("search", distilled.told(req.search)), ("author", distilled.told(req.author)), ("modality", distilled.told(req.modality)), ("task", distilled.told(req.task)), ("provider_id", distilled.told(req.provider_id)), ("tags", distilled.told(req.tags)), ("order_by", distilled.told(req.order_by)), ("order_by_direction", distilled.told(req.order_by_direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("examples", distilled.told(req.examples))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_models_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2045,6 +2104,7 @@ pub fn preview_billing_invoice(req: PreviewBillingInvoiceRequest) -> PreviewBill
     target.push("/ai-gateway/billing/invoice-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.PreviewBillingInvoice", method: "AiGateway/PreviewBillingInvoice", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/billing/invoice-preview")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PreviewBillingInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2071,6 +2131,7 @@ pub fn test_gateway_provider(req: TestGatewayProviderRequest) -> TestGatewayProv
     target.push("/test")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.TestGatewayProvider", method: "AiGateway/TestGatewayProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}/test")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<TestGatewayProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2106,6 +2167,7 @@ pub fn update_custom_provider(req: UpdateCustomProviderRequest) -> UpdateCustomP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomProvider", method: "AiGateway/UpdateCustomProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], ["headers"], ["headers"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2136,6 +2198,7 @@ pub fn update_custom_provider_cost(req: UpdateCustomProviderCostRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomProviderCost", method: "AiGateway/UpdateCustomProviderCost", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/custom-providers/costs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomProviderCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2169,6 +2232,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDataset", method: "AiGateway/UpdateDataset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/datasets/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_match(f) }, { res, mode => distilled.json_body<UpdateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2225,6 +2289,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> UpdateGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateGateway", method: "AiGateway/UpdateGateway", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_match(f) }, { res, mode => distilled.json_body<UpdateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2320,7 @@ pub fn update_gateway_provider(req: UpdateGatewayProviderRequest) -> UpdateGatew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateGatewayProvider", method: "AiGateway/UpdateGatewayProvider", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateGatewayProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2282,6 +2348,7 @@ pub fn update_log(req: UpdateLogRequest) -> Option<std.json.Value>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLog", method: "AiGateway/UpdateLog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2299,6 +2366,7 @@ pub fn update_logging_state(req: UpdateLoggingStateRequest) -> UpdateLoggingStat
     target.push("/ai-gateway/logging-state")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLoggingState", method: "AiGateway/UpdateLoggingState", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/logging-state")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateLoggingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

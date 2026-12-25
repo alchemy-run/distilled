@@ -28,6 +28,7 @@ pub fn list_sandbox_events(req: ListSandboxEventsRequest) -> Vec<SandboxEvent>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListSandboxEvents", method: "Events/ListSandboxEvents", system: "e2b-api", attributes: [("url.template", .Str("/events/sandboxes/{sandboxID}")), ("e2b.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxID", distilled.to_value(req.sandbox_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("orderAsc", distilled.told(req.order_asc)), ("types", distilled.told(req.types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<SandboxEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn list_team_sandbox_events(req: ListTeamSandboxEventsRequest) -> Vec<Sandbo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTeamSandboxEvents", method: "Events/ListTeamSandboxEvents", system: "e2b-api", attributes: [("url.template", .Str("/events/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("orderAsc", distilled.told(req.order_asc)), ("types", distilled.told(req.types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<SandboxEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

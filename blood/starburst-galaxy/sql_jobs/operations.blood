@@ -34,6 +34,7 @@ pub fn create_sql_job(req: CreateSqlJobRequest) -> SqlJob
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateSqlJob", method: "SqlJobsService/CreateSqlJob", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sql_job_match(f) }, { res, mode => distilled.json_body<SqlJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_sql_job(req: DeleteSqlJobRequest) -> SqlJob
     distilled.push_label(mut target, "sqlJobId", req.sql_job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteSqlJob", method: "SqlJobsService/DeleteSqlJob", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob/{sqlJobId}")), ("starburst_galaxy.sql_job_id", .Str(req.sql_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sqlJobId", distilled.to_value(req.sql_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sql_job_match(f) }, { res, mode => distilled.json_body<SqlJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn execute_sql_job(req: ExecuteSqlJobRequest) -> ()
     target.push(":execute")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ExecuteSqlJob", method: "SqlJobsService/ExecuteSqlJob", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob/{sqlJobId}:execute")), ("starburst_galaxy.sql_job_id", .Str(req.sql_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sqlJobId", distilled.to_value(req.sql_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sql_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn get_sql_job(req: GetSqlJobRequest) -> SqlJob
     distilled.push_label(mut target, "sqlJobId", req.sql_job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetSqlJob", method: "SqlJobsService/GetSqlJob", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob/{sqlJobId}")), ("starburst_galaxy.sql_job_id", .Str(req.sql_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sqlJobId", distilled.to_value(req.sql_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sql_job_match(f) }, { res, mode => distilled.json_body<SqlJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn get_sql_job_status(req: GetSqlJobStatusRequest) -> SqlJobStatus
     target.push("/sqlJobStatus")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetSqlJobStatus", method: "SqlJobsService/GetSqlJobStatus", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob/{sqlJobId}/sqlJobStatus")), ("starburst_galaxy.sql_job_id", .Str(req.sql_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sqlJobId", distilled.to_value(req.sql_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sql_job_status_match(f) }, { res, mode => distilled.json_body<SqlJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +179,7 @@ pub fn list_sql_job_history(req: ListSqlJobHistoryRequest) -> PaginatedSqlJobHis
     target.push("/sqlJobHistory")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSqlJobHistory", method: "SqlJobsService/ListSqlJobHistory", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob/{sqlJobId}/sqlJobHistory")), ("starburst_galaxy.sql_job_id", .Str(req.sql_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sqlJobId", distilled.to_value(req.sql_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sql_job_history_match(f) }, { res, mode => distilled.json_body<PaginatedSqlJobHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +212,7 @@ pub fn list_sql_jobs(req: ListSqlJobsRequest) -> PaginatedSqlJobListItem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSqlJobs", method: "SqlJobsService/ListSqlJobs", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sql_jobs_match(f) }, { res, mode => distilled.json_body<PaginatedSqlJobListItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +288,7 @@ pub fn update_sql_job(req: UpdateSqlJobRequest) -> SqlJob
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateSqlJob", method: "SqlJobsService/UpdateSqlJob", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/sqlJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sql_job_match(f) }, { res, mode => distilled.json_body<SqlJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

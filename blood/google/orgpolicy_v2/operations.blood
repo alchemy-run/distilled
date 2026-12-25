@@ -40,6 +40,7 @@ pub fn create_folders_policies(req: CreateFoldersPoliciesRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.CreateFoldersPolicies", method: "orgpolicy/CreateFoldersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/policies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folders_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_organizations_custom_constraints(req: CreateOrganizationsCustomCon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.CreateOrganizationsCustomConstraints", method: "orgpolicy/CreateOrganizationsCustomConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/customConstraints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_custom_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2CustomConstraint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn create_organizations_policies(req: CreateOrganizationsPoliciesRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.CreateOrganizationsPolicies", method: "orgpolicy/CreateOrganizationsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/policies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn create_projects_policies(req: CreateProjectsPoliciesRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.CreateProjectsPolicies", method: "orgpolicy/CreateProjectsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/policies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn delete_folders_policies(req: DeleteFoldersPoliciesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Orgpolicy.DeleteFoldersPolicies", method: "orgpolicy/DeleteFoldersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folders_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn delete_organizations_custom_constraints(req: DeleteOrganizationsCustomCon
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Orgpolicy.DeleteOrganizationsCustomConstraints", method: "orgpolicy/DeleteOrganizationsCustomConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_custom_constraints_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn delete_organizations_policies(req: DeleteOrganizationsPoliciesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Orgpolicy.DeleteOrganizationsPolicies", method: "orgpolicy/DeleteOrganizationsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn delete_projects_policies(req: DeleteProjectsPoliciesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Orgpolicy.DeleteProjectsPolicies", method: "orgpolicy/DeleteProjectsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +361,7 @@ pub fn get_effective_policy_folders_policies(req: GetEffectivePolicyFoldersPolic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetEffectivePolicyFoldersPolicies", method: "orgpolicy/GetEffectivePolicyFoldersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}:getEffectivePolicy")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_policy_folders_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +394,7 @@ pub fn get_effective_policy_organizations_policies(req: GetEffectivePolicyOrgani
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetEffectivePolicyOrganizationsPolicies", method: "orgpolicy/GetEffectivePolicyOrganizationsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}:getEffectivePolicy")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_policy_organizations_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +427,7 @@ pub fn get_effective_policy_projects_policies(req: GetEffectivePolicyProjectsPol
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetEffectivePolicyProjectsPolicies", method: "orgpolicy/GetEffectivePolicyProjectsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}:getEffectivePolicy")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_policy_projects_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +457,7 @@ pub fn get_folders_policies(req: GetFoldersPoliciesRequest) -> GoogleCloudOrgpol
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetFoldersPolicies", method: "orgpolicy/GetFoldersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +487,7 @@ pub fn get_organizations_custom_constraints(req: GetOrganizationsCustomConstrain
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetOrganizationsCustomConstraints", method: "orgpolicy/GetOrganizationsCustomConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_custom_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2CustomConstraint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +517,7 @@ pub fn get_organizations_policies(req: GetOrganizationsPoliciesRequest) -> Googl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetOrganizationsPolicies", method: "orgpolicy/GetOrganizationsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +547,7 @@ pub fn get_projects_policies(req: GetProjectsPoliciesRequest) -> GoogleCloudOrgp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.GetProjectsPolicies", method: "orgpolicy/GetProjectsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +583,7 @@ pub fn list_folders_constraints(req: ListFoldersConstraintsRequest) -> GoogleClo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListFoldersConstraints", method: "orgpolicy/ListFoldersConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/constraints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListConstraintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +635,7 @@ pub fn list_folders_policies(req: ListFoldersPoliciesRequest) -> GoogleCloudOrgp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListFoldersPolicies", method: "orgpolicy/ListFoldersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/policies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +687,7 @@ pub fn list_organizations_constraints(req: ListOrganizationsConstraintsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListOrganizationsConstraints", method: "orgpolicy/ListOrganizationsConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/constraints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListConstraintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +739,7 @@ pub fn list_organizations_custom_constraints(req: ListOrganizationsCustomConstra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListOrganizationsCustomConstraints", method: "orgpolicy/ListOrganizationsCustomConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/customConstraints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_custom_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListCustomConstraintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -772,6 +791,7 @@ pub fn list_organizations_policies(req: ListOrganizationsPoliciesRequest) -> Goo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListOrganizationsPolicies", method: "orgpolicy/ListOrganizationsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/policies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +843,7 @@ pub fn list_projects_constraints(req: ListProjectsConstraintsRequest) -> GoogleC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListProjectsConstraints", method: "orgpolicy/ListProjectsConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/constraints")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListConstraintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +895,7 @@ pub fn list_projects_policies(req: ListProjectsPoliciesRequest) -> GoogleCloudOr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orgpolicy.ListProjectsPolicies", method: "orgpolicy/ListProjectsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+parent}/policies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +957,7 @@ pub fn patch_folders_policies(req: PatchFoldersPoliciesRequest) -> GoogleCloudOr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.PatchFoldersPolicies", method: "orgpolicy/PatchFoldersPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_folders_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1004,7 @@ pub fn patch_organizations_custom_constraints(req: PatchOrganizationsCustomConst
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.PatchOrganizationsCustomConstraints", method: "orgpolicy/PatchOrganizationsCustomConstraints", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_custom_constraints_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2CustomConstraint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1052,7 @@ pub fn patch_organizations_policies(req: PatchOrganizationsPoliciesRequest) -> G
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.PatchOrganizationsPolicies", method: "orgpolicy/PatchOrganizationsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1100,7 @@ pub fn patch_projects_policies(req: PatchProjectsPoliciesRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Orgpolicy.PatchProjectsPolicies", method: "orgpolicy/PatchProjectsPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("orgpolicy")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_policies_match(f) }, { res, mode => distilled.json_body<GoogleCloudOrgpolicyV2Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

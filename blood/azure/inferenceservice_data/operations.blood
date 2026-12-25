@@ -33,6 +33,7 @@ pub fn semantic_rerank(req: SemanticRerankRequest) -> SemanticRerankingInference
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "InferenceserviceData.SemanticRerank", method: "InferenceserviceData/SemanticRerank", system: "azure-api", attributes: [("url.template", .Str("/inference/semanticReranking"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SemanticRerankingInferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

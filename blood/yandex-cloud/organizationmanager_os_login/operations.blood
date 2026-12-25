@@ -25,6 +25,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateProfile", method: "OsLoginService/CreateProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/osLoginProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> DeleteProfileResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteProfile", method: "OsLoginService/DeleteProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/osLoginProfiles/{id}")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     distilled.push_label(mut target, "osLoginProfileId", req.os_login_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetProfile", method: "OsLoginService/GetProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/osLoginProfiles/{osLoginProfileId}")), ("yandex_cloud.os_login_profile_id", .Str(req.os_login_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("osLoginProfileId", distilled.to_value(req.os_login_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -70,6 +73,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     target.push("/osLoginSettings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSettings", method: "OsLoginService/GetSettings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/organizations/{organizationId}/osLoginSettings")), ("yandex_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -95,6 +99,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListProfiles", method: "OsLoginService/ListProfiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/osLoginProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.told(req.organization_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn set_default_profile(req: SetDefaultProfileRequest) -> SetDefaultProfileRe
     target.push(":setDefault")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.SetDefaultProfile", method: "OsLoginService/SetDefaultProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/osLoginProfiles/{osLoginProfileId}:setDefault")), ("yandex_cloud.os_login_profile_id", .Str(req.os_login_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("osLoginProfileId", distilled.to_value(req.os_login_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetDefaultProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -169,6 +175,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateProfile", method: "OsLoginService/UpdateProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/osLoginProfiles/{osLoginProfileId}")), ("yandex_cloud.os_login_profile_id", .Str(req.os_login_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("osLoginProfileId", distilled.to_value(req.os_login_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSettings", method: "OsLoginService/UpdateSettings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/organizations/{organizationId}/osLoginSettings")), ("yandex_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

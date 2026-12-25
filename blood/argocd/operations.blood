@@ -20,6 +20,7 @@ pub fn account_service_can_i(req: AccountServiceCanIRequest) -> AccountCanIRespo
     distilled.push_label(mut target, "subresource", req.subresource)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.AccountServiceCanI", method: "Argocd/AccountServiceCanI", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/account/can-i/{resource}/{action}/{subresource}")), ("argocd.resource", .Str(req.resource.clone())), ("argocd.action", .Str(req.action.clone())), ("argocd.subresource", .Str(req.subresource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.to_value(req.resource)), ("action", distilled.to_value(req.action)), ("subresource", distilled.to_value(req.subresource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<AccountCanIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn application_service_inspect_git_source_integrity(req: ApplicationServiceI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceInspectGitSourceIntegrity", method: "Argocd/ApplicationServiceInspectGitSourceIntegrity", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/source-integrity/git/inspect")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("project", distilled.told(req.project)), ("appNamespace", distilled.told(req.app_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationInspectGitSourceIntegrityListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn application_service_managed_resources(req: ApplicationServiceManagedResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceManagedResources", method: "Argocd/ApplicationServiceManagedResources", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{applicationName}/managed-resources")), ("argocd.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationName", distilled.to_value(req.application_name)), ("namespace", distilled.told(req.r#namespace)), ("name", distilled.told(req.name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationManagedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -145,6 +148,7 @@ pub fn application_service_pod_logs(req: ApplicationServicePodLogsRequest) -> Ap
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServicePodLogs", method: "Argocd/ApplicationServicePodLogs", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/pods/{podName}/logs")), ("argocd.name", .Str(req.name.clone())), ("argocd.pod_name", .Str(req.pod_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("podName", distilled.to_value(req.pod_name)), ("namespace", distilled.told(req.r#namespace)), ("container", distilled.told(req.container)), ("sinceSeconds", distilled.told(req.since_seconds)), ("sinceTime.seconds", distilled.told(req.since_time_seconds)), ("sinceTime.nanos", distilled.told(req.since_time_nanos)), ("tailLines", distilled.told(req.tail_lines)), ("follow", distilled.told(req.follow)), ("untilTime", distilled.told(req.until_time)), ("filter", distilled.told(req.filter)), ("kind", distilled.told(req.kind)), ("group", distilled.told(req.group)), ("resourceName", distilled.told(req.resource_name)), ("previous", distilled.told(req.previous)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("matchCase", distilled.told(req.match_case))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationServicePodLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -212,6 +216,7 @@ pub fn application_service_pod_logs2(req: ApplicationServicePodLogs2Request) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServicePodLogs2", method: "Argocd/ApplicationServicePodLogs2", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/logs")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("podName", distilled.told(req.pod_name)), ("container", distilled.told(req.container)), ("sinceSeconds", distilled.told(req.since_seconds)), ("sinceTime.seconds", distilled.told(req.since_time_seconds)), ("sinceTime.nanos", distilled.told(req.since_time_nanos)), ("tailLines", distilled.told(req.tail_lines)), ("follow", distilled.told(req.follow)), ("untilTime", distilled.told(req.until_time)), ("filter", distilled.told(req.filter)), ("kind", distilled.told(req.kind)), ("group", distilled.told(req.group)), ("resourceName", distilled.told(req.resource_name)), ("previous", distilled.told(req.previous)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("matchCase", distilled.told(req.match_case))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationServicePodLogs2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -249,6 +254,7 @@ pub fn application_service_resource_tree(req: ApplicationServiceResourceTreeRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceResourceTree", method: "Argocd/ApplicationServiceResourceTree", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{applicationName}/resource-tree")), ("argocd.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationName", distilled.to_value(req.application_name)), ("namespace", distilled.told(req.r#namespace)), ("name", distilled.told(req.name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationTree>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -280,6 +286,7 @@ pub fn application_service_revision_chart_details(req: ApplicationServiceRevisio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceRevisionChartDetails", method: "Argocd/ApplicationServiceRevisionChartDetails", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/revisions/{revision}/chartdetails")), ("argocd.name", .Str(req.name.clone())), ("argocd.revision", .Str(req.revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("revision", distilled.to_value(req.revision)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("sourceIndex", distilled.told(req.source_index)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ChartDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -310,6 +317,7 @@ pub fn application_service_revision_metadata(req: ApplicationServiceRevisionMeta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceRevisionMetadata", method: "Argocd/ApplicationServiceRevisionMetadata", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/revisions/{revision}/metadata")), ("argocd.name", .Str(req.name.clone())), ("argocd.revision", .Str(req.revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("revision", distilled.to_value(req.revision)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("sourceIndex", distilled.told(req.source_index)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RevisionMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -336,6 +344,7 @@ pub fn application_service_rollback(req: ApplicationServiceRollbackRequest) -> V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceRollback", method: "Argocd/ApplicationServiceRollback", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/rollback")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -361,6 +370,7 @@ pub fn application_service_server_side_diff(req: ApplicationServiceServerSideDif
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationServiceServerSideDiff", method: "Argocd/ApplicationServiceServerSideDiff", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{appName}/server-side-diff")), ("argocd.app_name", .Str(req.app_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appName", distilled.to_value(req.app_name)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("targetManifests", distilled.told(req.target_manifests))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationApplicationServerSideDiffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -380,6 +390,7 @@ pub fn application_set_service_resource_tree(req: ApplicationSetServiceResourceT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ApplicationSetServiceResourceTree", method: "Argocd/ApplicationSetServiceResourceTree", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets/{name}/resource-tree")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appsetNamespace", distilled.told(req.appset_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationSetTree>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -403,6 +414,7 @@ pub fn create_account_service_token(req: CreateAccountServiceTokenRequest) -> Ac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateAccountServiceToken", method: "Argocd/CreateAccountServiceToken", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/account/{name}/token")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<AccountCreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -432,6 +444,7 @@ pub fn create_application_service(req: CreateApplicationServiceRequest) -> V1alp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateApplicationService", method: "Argocd/CreateApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert)), ("validate", distilled.told(req.validate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -460,6 +473,7 @@ pub fn create_application_set_service(req: CreateApplicationSetServiceRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateApplicationSetService", method: "Argocd/CreateApplicationSetService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert)), ("dryRun", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -484,6 +498,7 @@ pub fn create_certificate_service_certificate(req: CreateCertificateServiceCerti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateCertificateServiceCertificate", method: "Argocd/CreateCertificateServiceCertificate", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepositoryCertificateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -520,6 +535,7 @@ pub fn create_cluster_service(req: CreateClusterServiceRequest) -> V1alpha1Clust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateClusterService", method: "Argocd/CreateClusterService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert))], ["bearerToken", "password"], ["bearerToken", "password"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -548,6 +564,7 @@ pub fn create_gpg_key_service(req: CreateGPGKeyServiceRequest) -> GpgkeyGnuPGPub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateGPGKeyService", method: "Argocd/CreateGPGKeyService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/gpgkeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<GpgkeyGnuPGPublicKeyCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -569,6 +586,7 @@ pub fn create_project_service(req: CreateProjectServiceRequest) -> V1alpha1AppPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateProjectService", method: "Argocd/CreateProjectService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1AppProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -595,6 +613,7 @@ pub fn create_project_service_token(req: CreateProjectServiceTokenRequest) -> Pr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateProjectServiceToken", method: "Argocd/CreateProjectServiceToken", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{project}/roles/{role}/token")), ("argocd.project", .Str(req.project.clone())), ("argocd.role", .Str(req.role.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("role", distilled.to_value(req.role))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ProjectProjectTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -640,6 +659,7 @@ pub fn create_repo_creds_service_repository_credentials(req: CreateRepoCredsServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateRepoCredsServiceRepositoryCredentials", method: "Argocd/CreateRepoCredsServiceRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repocreds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepoCreds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -685,6 +705,7 @@ pub fn create_repo_creds_service_write_repository_credentials(req: CreateRepoCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateRepoCredsServiceWriteRepositoryCredentials", method: "Argocd/CreateRepoCredsServiceWriteRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repocreds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepoCreds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -743,6 +764,7 @@ pub fn create_repository_service_repository(req: CreateRepositoryServiceReposito
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateRepositoryServiceRepository", method: "Argocd/CreateRepositoryServiceRepository", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert)), ("credsOnly", distilled.told(req.creds_only))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -801,6 +823,7 @@ pub fn create_repository_service_write_repository(req: CreateRepositoryServiceWr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateRepositoryServiceWriteRepository", method: "Argocd/CreateRepositoryServiceWriteRepository", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("upsert", distilled.told(req.upsert)), ("credsOnly", distilled.told(req.creds_only))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -823,6 +846,7 @@ pub fn create_session_service(req: CreateSessionServiceRequest) -> SessionSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.CreateSessionService", method: "Argocd/CreateSessionService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<SessionSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -840,6 +864,7 @@ pub fn delete_account_service_token(req: DeleteAccountServiceTokenRequest) -> st
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteAccountServiceToken", method: "Argocd/DeleteAccountServiceToken", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/account/{name}/token/{id}")), ("argocd.name", .Str(req.name.clone())), ("argocd.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -867,6 +892,7 @@ pub fn delete_application_service(req: DeleteApplicationServiceRequest) -> std.j
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteApplicationService", method: "Argocd/DeleteApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("cascade", distilled.told(req.cascade)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -910,6 +936,7 @@ pub fn delete_application_service_resource(req: DeleteApplicationServiceResource
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteApplicationServiceResource", method: "Argocd/DeleteApplicationServiceResource", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("resourceName", distilled.told(req.resource_name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("force", distilled.told(req.force)), ("orphan", distilled.told(req.orphan)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -928,6 +955,7 @@ pub fn delete_application_set_service(req: DeleteApplicationSetServiceRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteApplicationSetService", method: "Argocd/DeleteApplicationSetService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appsetNamespace", distilled.told(req.appset_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationsetApplicationSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -951,6 +979,7 @@ pub fn delete_certificate_service_certificate(req: DeleteCertificateServiceCerti
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteCertificateServiceCertificate", method: "Argocd/DeleteCertificateServiceCertificate", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostNamePattern", distilled.told(req.host_name_pattern)), ("certType", distilled.told(req.cert_type)), ("certSubType", distilled.told(req.cert_sub_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepositoryCertificateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -975,6 +1004,7 @@ pub fn delete_cluster_service(req: DeleteClusterServiceRequest) -> std.json.Valu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteClusterService", method: "Argocd/DeleteClusterService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters/{id_value}")), ("argocd.id_value", .Str(req.id_value.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_value", distilled.to_value(req.id_value)), ("server", distilled.told(req.server)), ("name", distilled.told(req.name)), ("id.type", distilled.told(req.id_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -992,6 +1022,7 @@ pub fn delete_gpg_key_service(req: DeleteGPGKeyServiceRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteGPGKeyService", method: "Argocd/DeleteGPGKeyService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/gpgkeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyID", distilled.told(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1007,6 +1038,7 @@ pub fn delete_project_service(req: DeleteProjectServiceRequest) -> std.json.Valu
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteProjectService", method: "Argocd/DeleteProjectService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1029,6 +1061,7 @@ pub fn delete_project_service_token(req: DeleteProjectServiceTokenRequest) -> st
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteProjectServiceToken", method: "Argocd/DeleteProjectServiceToken", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{project}/roles/{role}/token/{iat}")), ("argocd.project", .Str(req.project.clone())), ("argocd.role", .Str(req.role.clone())), ("argocd.iat", .Str(req.iat.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("role", distilled.to_value(req.role)), ("iat", distilled.to_value(req.iat)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1044,6 +1077,7 @@ pub fn delete_repo_creds_service_repository_credentials(req: DeleteRepoCredsServ
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteRepoCredsServiceRepositoryCredentials", method: "Argocd/DeleteRepoCredsServiceRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repocreds/{url}")), ("argocd.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1060,6 +1094,7 @@ pub fn delete_repo_creds_service_write_repository_credentials(req: DeleteRepoCre
     distilled.push_label(mut target, "url", req.url)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteRepoCredsServiceWriteRepositoryCredentials", method: "Argocd/DeleteRepoCredsServiceWriteRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repocreds/{url}")), ("argocd.url", .Str(req.url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1081,6 +1116,7 @@ pub fn delete_repository_service_repository(req: DeleteRepositoryServiceReposito
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteRepositoryServiceRepository", method: "Argocd/DeleteRepositoryServiceRepository", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1102,6 +1138,7 @@ pub fn delete_repository_service_write_repository(req: DeleteRepositoryServiceWr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteRepositoryServiceWriteRepository", method: "Argocd/DeleteRepositoryServiceWriteRepository", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repositories/{repo}")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1116,6 +1153,7 @@ pub fn delete_session_service(req: DeleteSessionServiceRequest) -> SessionSessio
     let target: str = "/api/v1/session"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.DeleteSessionService", method: "Argocd/DeleteSessionService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<SessionSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1136,6 +1174,7 @@ pub fn generate_application_set_service(req: GenerateApplicationSetServiceReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.GenerateApplicationSetService", method: "Argocd/GenerateApplicationSetService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationsetApplicationSetGenerateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1151,6 +1190,7 @@ pub fn get_account_service_account(req: GetAccountServiceAccountRequest) -> Acco
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetAccountServiceAccount", method: "Argocd/GetAccountServiceAccount", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/account/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<AccountAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1193,6 +1233,7 @@ pub fn get_application_service(req: GetApplicationServiceRequest) -> V1alpha1App
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationService", method: "Argocd/GetApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("refresh", distilled.told(req.refresh)), ("projects", distilled.told(req.projects)), ("resourceVersion", distilled.told(req.resource_version)), ("selector", distilled.told(req.selector)), ("repo", distilled.told(req.repo)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("names", distilled.told(req.names)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1215,6 +1256,7 @@ pub fn get_application_service_application_sync_windows(req: GetApplicationServi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationServiceApplicationSyncWindows", method: "Argocd/GetApplicationServiceApplicationSyncWindows", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/syncwindows")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationApplicationSyncWindowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1249,6 +1291,7 @@ pub fn get_application_service_manifests(req: GetApplicationServiceManifestsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationServiceManifests", method: "Argocd/GetApplicationServiceManifests", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/manifests")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("revision", distilled.told(req.revision)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("sourcePositions", distilled.told(req.source_positions)), ("revisions", distilled.told(req.revisions)), ("noCache", distilled.told(req.no_cache))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1270,6 +1313,7 @@ pub fn get_application_service_manifests_with_files(req: GetApplicationServiceMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationServiceManifestsWithFiles", method: "Argocd/GetApplicationServiceManifestsWithFiles", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/manifestsWithFiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1301,6 +1345,7 @@ pub fn get_application_service_oci_metadata(req: GetApplicationServiceOCIMetadat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationServiceOCIMetadata", method: "Argocd/GetApplicationServiceOCIMetadata", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/revisions/{revision}/ocimetadata")), ("argocd.name", .Str(req.name.clone())), ("argocd.revision", .Str(req.revision.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("revision", distilled.to_value(req.revision)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("sourceIndex", distilled.told(req.source_index)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1OCIMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1338,6 +1383,7 @@ pub fn get_application_service_resource(req: GetApplicationServiceResourceReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationServiceResource", method: "Argocd/GetApplicationServiceResource", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("resourceName", distilled.told(req.resource_name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationApplicationResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1356,6 +1402,7 @@ pub fn get_application_set_service(req: GetApplicationSetServiceRequest) -> V1al
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetApplicationSetService", method: "Argocd/GetApplicationSetService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appsetNamespace", distilled.told(req.appset_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1380,6 +1427,7 @@ pub fn get_cluster_service(req: GetClusterServiceRequest) -> V1alpha1Cluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetClusterService", method: "Argocd/GetClusterService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters/{id_value}")), ("argocd.id_value", .Str(req.id_value.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_value", distilled.to_value(req.id_value)), ("server", distilled.told(req.server)), ("name", distilled.told(req.name)), ("id.type", distilled.told(req.id_type))], [], ["bearerToken", "password"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1395,6 +1443,7 @@ pub fn get_gpg_key_service(req: GetGPGKeyServiceRequest) -> V1alpha1GnuPGPublicK
     distilled.push_label(mut target, "keyID", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetGPGKeyService", method: "Argocd/GetGPGKeyService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/gpgkeys/{keyID}")), ("argocd.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyID", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1GnuPGPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1410,6 +1459,7 @@ pub fn get_project_service(req: GetProjectServiceRequest) -> V1alpha1AppProject
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetProjectService", method: "Argocd/GetProjectService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1AppProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1427,6 +1477,7 @@ pub fn get_project_service_detailed_project(req: GetProjectServiceDetailedProjec
     target.push("/detailed")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetProjectServiceDetailedProject", method: "Argocd/GetProjectServiceDetailedProject", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}/detailed")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ProjectDetailedProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1443,6 +1494,7 @@ pub fn get_project_service_global_projects(req: GetProjectServiceGlobalProjectsR
     target.push("/globalprojects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetProjectServiceGlobalProjects", method: "Argocd/GetProjectServiceGlobalProjects", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}/globalprojects")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ProjectGlobalProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1459,6 +1511,7 @@ pub fn get_project_service_sync_windows_state(req: GetProjectServiceSyncWindowsS
     target.push("/syncwindows")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetProjectServiceSyncWindowsState", method: "Argocd/GetProjectServiceSyncWindowsState", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}/syncwindows")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ProjectSyncWindowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1480,6 +1533,7 @@ pub fn get_repository_service(req: GetRepositoryServiceRequest) -> V1alpha1Repos
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetRepositoryService", method: "Argocd/GetRepositoryService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1506,6 +1560,7 @@ pub fn get_repository_service_app_details(req: GetRepositoryServiceAppDetailsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.GetRepositoryServiceAppDetails", method: "Argocd/GetRepositoryServiceAppDetails", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{source_repoURL}/appdetails")), ("argocd.source_repo_url", .Str(req.source_repo_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_repoURL", distilled.to_value(req.source_repo_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryRepoAppDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1528,6 +1583,7 @@ pub fn get_repository_service_helm_charts(req: GetRepositoryServiceHelmChartsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetRepositoryServiceHelmCharts", method: "Argocd/GetRepositoryServiceHelmCharts", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}/helmcharts")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryHelmChartsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1549,6 +1605,7 @@ pub fn get_repository_service_write(req: GetRepositoryServiceWriteRequest) -> V1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetRepositoryServiceWrite", method: "Argocd/GetRepositoryServiceWrite", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repositories/{repo}")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1563,6 +1620,7 @@ pub fn get_session_service_user_info(req: GetSessionServiceUserInfoRequest) -> S
     let target: str = "/api/v1/session/userinfo"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetSessionServiceUserInfo", method: "Argocd/GetSessionServiceUserInfo", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/session/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<SessionGetUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1577,6 +1635,7 @@ pub fn get_settings_service(req: GetSettingsServiceRequest) -> ClusterSettings
     let target: str = "/api/v1/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetSettingsService", method: "Argocd/GetSettingsService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passwordPattern"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ClusterSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1591,6 +1650,7 @@ pub fn get_settings_service_plugins(req: GetSettingsServicePluginsRequest) -> Cl
     let target: str = "/api/v1/settings/plugins"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.GetSettingsServicePlugins", method: "Argocd/GetSettingsServicePlugins", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/settings/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ClusterSettingsPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1607,6 +1667,7 @@ pub fn invalidate_cluster_service_cache(req: InvalidateClusterServiceCacheReques
     target.push("/invalidate-cache")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ArgoCD.InvalidateClusterServiceCache", method: "Argocd/InvalidateClusterServiceCache", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters/{id_value}/invalidate-cache")), ("argocd.id_value", .Str(req.id_value.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_value", distilled.to_value(req.id_value))], [], ["bearerToken", "password"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1621,6 +1682,7 @@ pub fn list_account_service_accounts(req: ListAccountServiceAccountsRequest) -> 
     let target: str = "/api/v1/account"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListAccountServiceAccounts", method: "Argocd/ListAccountServiceAccounts", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<AccountAccountsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1665,6 +1727,7 @@ pub fn list_application_service(req: ListApplicationServiceRequest) -> V1alpha1A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationService", method: "Argocd/ListApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("refresh", distilled.told(req.refresh)), ("projects", distilled.told(req.projects)), ("resourceVersion", distilled.told(req.resource_version)), ("selector", distilled.told(req.selector)), ("repo", distilled.told(req.repo)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("names", distilled.told(req.names)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1687,6 +1750,7 @@ pub fn list_application_service_links(req: ListApplicationServiceLinksRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationServiceLinks", method: "Argocd/ListApplicationServiceLinks", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/links")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1724,6 +1788,7 @@ pub fn list_application_service_resource_actions(req: ListApplicationServiceReso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationServiceResourceActions", method: "Argocd/ListApplicationServiceResourceActions", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource/actions")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("resourceName", distilled.told(req.resource_name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationResourceActionsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1755,6 +1820,7 @@ pub fn list_application_service_resource_events(req: ListApplicationServiceResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationServiceResourceEvents", method: "Argocd/ListApplicationServiceResourceEvents", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/events")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceNamespace", distilled.told(req.resource_namespace)), ("resourceName", distilled.told(req.resource_name)), ("resourceUID", distilled.told(req.resource_uid)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<EventsEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1792,6 +1858,7 @@ pub fn list_application_service_resource_links(req: ListApplicationServiceResour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationServiceResourceLinks", method: "Argocd/ListApplicationServiceResourceLinks", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource/links")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("resourceName", distilled.told(req.resource_name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1815,6 +1882,7 @@ pub fn list_application_set_service(req: ListApplicationSetServiceRequest) -> V1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationSetService", method: "Argocd/ListApplicationSetService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projects", distilled.told(req.projects)), ("selector", distilled.told(req.selector)), ("appsetNamespace", distilled.told(req.appset_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1834,6 +1902,7 @@ pub fn list_application_set_service_resource_events(req: ListApplicationSetServi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListApplicationSetServiceResourceEvents", method: "Argocd/ListApplicationSetServiceResourceEvents", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applicationsets/{name}/events")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appsetNamespace", distilled.told(req.appset_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<EventsEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1857,6 +1926,7 @@ pub fn list_certificate_service_certificates(req: ListCertificateServiceCertific
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListCertificateServiceCertificates", method: "Argocd/ListCertificateServiceCertificates", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostNamePattern", distilled.told(req.host_name_pattern)), ("certType", distilled.told(req.cert_type)), ("certSubType", distilled.told(req.cert_sub_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepositoryCertificateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1883,6 +1953,7 @@ pub fn list_cluster_service(req: ListClusterServiceRequest) -> V1alpha1ClusterLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListClusterService", method: "Argocd/ListClusterService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.told(req.server)), ("name", distilled.told(req.name)), ("id.type", distilled.told(req.id_type)), ("id.value", distilled.told(req.id_value))], [], ["bearerToken", "password"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ClusterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1900,6 +1971,7 @@ pub fn list_gpg_key_service(req: ListGPGKeyServiceRequest) -> V1alpha1GnuPGPubli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListGPGKeyService", method: "Argocd/ListGPGKeyService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/gpgkeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyID", distilled.told(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1GnuPGPublicKeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1914,6 +1986,7 @@ pub fn list_notification_service_services(req: ListNotificationServiceServicesRe
     let target: str = "/api/v1/notifications/services"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListNotificationServiceServices", method: "Argocd/ListNotificationServiceServices", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/notifications/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<NotificationServiceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1928,6 +2001,7 @@ pub fn list_notification_service_templates(req: ListNotificationServiceTemplates
     let target: str = "/api/v1/notifications/templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListNotificationServiceTemplates", method: "Argocd/ListNotificationServiceTemplates", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/notifications/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<NotificationTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1942,6 +2016,7 @@ pub fn list_notification_service_triggers(req: ListNotificationServiceTriggersRe
     let target: str = "/api/v1/notifications/triggers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListNotificationServiceTriggers", method: "Argocd/ListNotificationServiceTriggers", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/notifications/triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<NotificationTriggerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1959,6 +2034,7 @@ pub fn list_project_service(req: ListProjectServiceRequest) -> V1alpha1AppProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListProjectService", method: "Argocd/ListProjectService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1AppProjectList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1975,6 +2051,7 @@ pub fn list_project_service_events(req: ListProjectServiceEventsRequest) -> Even
     target.push("/events")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListProjectServiceEvents", method: "Argocd/ListProjectServiceEvents", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}/events")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<EventsEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -1991,6 +2068,7 @@ pub fn list_project_service_links(req: ListProjectServiceLinksRequest) -> Applic
     target.push("/links")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListProjectServiceLinks", method: "Argocd/ListProjectServiceLinks", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{name}/links")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2008,6 +2086,7 @@ pub fn list_repo_creds_service_repository_credentials(req: ListRepoCredsServiceR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepoCredsServiceRepositoryCredentials", method: "Argocd/ListRepoCredsServiceRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repocreds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.told(req.url))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepoCredsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2026,6 +2105,7 @@ pub fn list_repo_creds_service_write_repository_credentials(req: ListRepoCredsSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepoCredsServiceWriteRepositoryCredentials", method: "Argocd/ListRepoCredsServiceWriteRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repocreds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.told(req.url))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepoCredsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2051,6 +2131,7 @@ pub fn list_repository_service_apps(req: ListRepositoryServiceAppsRequest) -> Re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepositoryServiceApps", method: "Argocd/ListRepositoryServiceApps", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}/apps")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("revision", distilled.told(req.revision)), ("appName", distilled.told(req.app_name)), ("appProject", distilled.told(req.app_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryRepoAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2072,6 +2153,7 @@ pub fn list_repository_service_oci_tags(req: ListRepositoryServiceOCITagsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepositoryServiceOCITags", method: "Argocd/ListRepositoryServiceOCITags", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}/oci-tags")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryRefs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2093,6 +2175,7 @@ pub fn list_repository_service_refs(req: ListRepositoryServiceRefsRequest) -> Re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepositoryServiceRefs", method: "Argocd/ListRepositoryServiceRefs", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}/refs")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<RepositoryRefs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2116,6 +2199,7 @@ pub fn list_repository_service_repositories(req: ListRepositoryServiceRepositori
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepositoryServiceRepositories", method: "Argocd/ListRepositoryServiceRepositories", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.told(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepositoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2139,6 +2223,7 @@ pub fn list_repository_service_write_repositories(req: ListRepositoryServiceWrit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.ListRepositoryServiceWriteRepositories", method: "Argocd/ListRepositoryServiceWriteRepositories", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.told(req.repo)), ("forceRefresh", distilled.told(req.force_refresh)), ("appProject", distilled.told(req.app_project))], [], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepositoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2163,6 +2248,7 @@ pub fn patch_application_service(req: PatchApplicationServiceRequest) -> V1alpha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.PatchApplicationService", method: "Argocd/PatchApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2206,6 +2292,7 @@ pub fn patch_application_service_resource(req: PatchApplicationServiceResourceRe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.PatchApplicationServiceResource", method: "Argocd/PatchApplicationServiceResource", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("resourceName", distilled.told(req.resource_name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("patchType", distilled.told(req.patch_type)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<ApplicationApplicationResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2222,6 +2309,7 @@ pub fn rotate_cluster_service_auth(req: RotateClusterServiceAuthRequest) -> std.
     target.push("/rotate-auth")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ArgoCD.RotateClusterServiceAuth", method: "Argocd/RotateClusterServiceAuth", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters/{id_value}/rotate-auth")), ("argocd.id_value", .Str(req.id_value.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_value", distilled.to_value(req.id_value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2264,6 +2352,7 @@ pub fn run_application_service_resource_action(req: RunApplicationServiceResourc
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.RunApplicationServiceResourceAction", method: "Argocd/RunApplicationServiceResourceAction", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource/actions")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("namespace", distilled.told(req.r#namespace)), ("resourceName", distilled.told(req.resource_name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2294,6 +2383,7 @@ pub fn run_application_service_resource_action_v2(req: RunApplicationServiceReso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.RunApplicationServiceResourceActionV2", method: "Argocd/RunApplicationServiceResourceActionV2", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/resource/actions/v2")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2328,6 +2418,7 @@ pub fn sync_application_service(req: SyncApplicationServiceRequest) -> V1alpha1A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.SyncApplicationService", method: "Argocd/SyncApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/sync")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2350,6 +2441,7 @@ pub fn terminate_application_service_operation(req: TerminateApplicationServiceO
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ArgoCD.TerminateApplicationServiceOperation", method: "Argocd/TerminateApplicationServiceOperation", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/operation")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2372,6 +2464,7 @@ pub fn update_account_service_password(req: UpdateAccountServicePasswordRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateAccountServicePassword", method: "Argocd/UpdateAccountServicePassword", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/account/password"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["currentPassword", "newPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2402,6 +2495,7 @@ pub fn update_application_service(req: UpdateApplicationServiceRequest) -> V1alp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateApplicationService", method: "Argocd/UpdateApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{application_metadata_name}")), ("argocd.application_metadata_name", .Str(req.application_metadata_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_metadata_name", distilled.to_value(req.application_metadata_name)), ("validate", distilled.told(req.validate)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2440,6 +2534,7 @@ pub fn update_application_service_spec(req: UpdateApplicationServiceSpecRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateApplicationServiceSpec", method: "Argocd/UpdateApplicationServiceSpec", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/applications/{name}/spec")), ("argocd.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("validate", distilled.told(req.validate)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1ApplicationSpec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2480,6 +2575,7 @@ pub fn update_cluster_service(req: UpdateClusterServiceRequest) -> V1alpha1Clust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateClusterService", method: "Argocd/UpdateClusterService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/clusters/{id_value}")), ("argocd.id_value", .Str(req.id_value.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_value", distilled.to_value(req.id_value)), ("updatedFields", distilled.told(req.updated_fields)), ("id.type", distilled.told(req.id_type))], ["bearerToken", "password"], ["bearerToken", "password"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2501,6 +2597,7 @@ pub fn update_project_service(req: UpdateProjectServiceRequest) -> V1alpha1AppPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateProjectService", method: "Argocd/UpdateProjectService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/projects/{project_metadata_name}")), ("argocd.project_metadata_name", .Str(req.project_metadata_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_metadata_name", distilled.to_value(req.project_metadata_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1AppProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2544,6 +2641,7 @@ pub fn update_repo_creds_service_repository_credentials(req: UpdateRepoCredsServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateRepoCredsServiceRepositoryCredentials", method: "Argocd/UpdateRepoCredsServiceRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repocreds/{creds_url}")), ("argocd.creds_url", .Str(req.creds_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creds_url", distilled.to_value(req.creds_url))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepoCreds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2587,6 +2685,7 @@ pub fn update_repo_creds_service_write_repository_credentials(req: UpdateRepoCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateRepoCredsServiceWriteRepositoryCredentials", method: "Argocd/UpdateRepoCredsServiceWriteRepositoryCredentials", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repocreds/{creds_url}")), ("argocd.creds_url", .Str(req.creds_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("creds_url", distilled.to_value(req.creds_url))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1RepoCreds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2640,6 +2739,7 @@ pub fn update_repository_service_repository(req: UpdateRepositoryServiceReposito
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateRepositoryServiceRepository", method: "Argocd/UpdateRepositoryServiceRepository", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo_repo}")), ("argocd.repo_repo", .Str(req.repo_repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_repo", distilled.to_value(req.repo_repo))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2693,6 +2793,7 @@ pub fn update_repository_service_write_repository(req: UpdateRepositoryServiceWr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.UpdateRepositoryServiceWriteRepository", method: "Argocd/UpdateRepositoryServiceWriteRepository", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repositories/{repo_repo}")), ("argocd.repo_repo", .Str(req.repo_repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_repo", distilled.to_value(req.repo_repo))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<V1alpha1Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2784,6 +2885,7 @@ pub fn validate_repository_service_access(req: ValidateRepositoryServiceAccessRe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.ValidateRepositoryServiceAccess", method: "Argocd/ValidateRepositoryServiceAccess", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/repositories/{repo}/validate")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("username", distilled.told(req.username)), ("password", distilled.told_secret(req.password is .Some(_))), ("sshPrivateKey", distilled.told_secret(req.ssh_private_key is .Some(_))), ("insecure", distilled.told(req.insecure)), ("tlsClientCertData", distilled.told(req.tls_client_cert_data)), ("tlsClientCertKey", distilled.told(req.tls_client_cert_key)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name)), ("enableOci", distilled.told(req.enable_oci)), ("githubAppPrivateKey", distilled.told_secret(req.github_app_private_key is .Some(_))), ("githubAppID", distilled.told(req.github_app_id)), ("githubAppInstallationID", distilled.told(req.github_app_installation_id)), ("githubAppEnterpriseBaseUrl", distilled.told(req.github_app_enterprise_base_url)), ("proxy", distilled.told(req.proxy)), ("project", distilled.told(req.project)), ("gcpServiceAccountKey", distilled.told_secret(req.gcp_service_account_key is .Some(_))), ("forceHttpBasicAuth", distilled.told(req.force_http_basic_auth)), ("useAzureWorkloadIdentity", distilled.told(req.use_azure_workload_identity)), ("bearerToken", distilled.told_secret(req.bearer_token is .Some(_))), ("insecureOciForceHttp", distilled.told(req.insecure_oci_force_http)), ("azureServicePrincipalClientId", distilled.told(req.azure_service_principal_client_id)), ("azureServicePrincipalClientSecret", distilled.told_secret(req.azure_service_principal_client_secret is .Some(_))), ("azureServicePrincipalTenantId", distilled.told(req.azure_service_principal_tenant_id)), ("azureActiveDirectoryEndpoint", distilled.told(req.azure_active_directory_endpoint))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2875,6 +2977,7 @@ pub fn validate_repository_service_write_access(req: ValidateRepositoryServiceWr
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ArgoCD.ValidateRepositoryServiceWriteAccess", method: "Argocd/ValidateRepositoryServiceWriteAccess", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/write-repositories/{repo}/validate")), ("argocd.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("username", distilled.told(req.username)), ("password", distilled.told_secret(req.password is .Some(_))), ("sshPrivateKey", distilled.told_secret(req.ssh_private_key is .Some(_))), ("insecure", distilled.told(req.insecure)), ("tlsClientCertData", distilled.told(req.tls_client_cert_data)), ("tlsClientCertKey", distilled.told(req.tls_client_cert_key)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name)), ("enableOci", distilled.told(req.enable_oci)), ("githubAppPrivateKey", distilled.told_secret(req.github_app_private_key is .Some(_))), ("githubAppID", distilled.told(req.github_app_id)), ("githubAppInstallationID", distilled.told(req.github_app_installation_id)), ("githubAppEnterpriseBaseUrl", distilled.told(req.github_app_enterprise_base_url)), ("proxy", distilled.told(req.proxy)), ("project", distilled.told(req.project)), ("gcpServiceAccountKey", distilled.told_secret(req.gcp_service_account_key is .Some(_))), ("forceHttpBasicAuth", distilled.told(req.force_http_basic_auth)), ("useAzureWorkloadIdentity", distilled.told(req.use_azure_workload_identity)), ("bearerToken", distilled.told_secret(req.bearer_token is .Some(_))), ("insecureOciForceHttp", distilled.told(req.insecure_oci_force_http)), ("azureServicePrincipalClientId", distilled.told(req.azure_service_principal_client_id)), ("azureServicePrincipalClientSecret", distilled.told_secret(req.azure_service_principal_client_secret is .Some(_))), ("azureServicePrincipalTenantId", distilled.told(req.azure_service_principal_tenant_id)), ("azureActiveDirectoryEndpoint", distilled.told(req.azure_active_directory_endpoint))], ["azureServicePrincipalClientSecret", "bearerToken", "gcpServiceAccountKey", "githubAppPrivateKey", "password", "sshPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2889,6 +2992,7 @@ pub fn version_service_version(req: VersionServiceVersionRequest) -> VersionVers
     let target: str = "/api/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.VersionServiceVersion", method: "Argocd/VersionServiceVersion", system: "argocd-api", attributes: [("url.template", .Str("/api/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<VersionVersionMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2933,6 +3037,7 @@ pub fn watch_application_service(req: WatchApplicationServiceRequest) -> WatchAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.WatchApplicationService", method: "Argocd/WatchApplicationService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/stream/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("refresh", distilled.told(req.refresh)), ("projects", distilled.told(req.projects)), ("resourceVersion", distilled.told(req.resource_version)), ("selector", distilled.told(req.selector)), ("repo", distilled.told(req.repo)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project)), ("names", distilled.told(req.names)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<WatchApplicationServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2970,6 +3075,7 @@ pub fn watch_application_service_resource_tree(req: WatchApplicationServiceResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.WatchApplicationServiceResourceTree", method: "Argocd/WatchApplicationServiceResourceTree", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/stream/applications/{applicationName}/resource-tree")), ("argocd.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationName", distilled.to_value(req.application_name)), ("namespace", distilled.told(req.r#namespace)), ("name", distilled.told(req.name)), ("version", distilled.told(req.version)), ("group", distilled.told(req.group)), ("kind", distilled.told(req.kind)), ("appNamespace", distilled.told(req.app_namespace)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<WatchApplicationServiceResourceTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)
@@ -2998,6 +3104,7 @@ pub fn watch_application_set_service(req: WatchApplicationSetServiceRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ArgoCD.WatchApplicationSetService", method: "Argocd/WatchApplicationSetService", system: "argocd-api", attributes: [("url.template", .Str("/api/v1/stream/applicationsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("projects", distilled.told(req.projects)), ("selector", distilled.told(req.selector)), ("appSetNamespace", distilled.told(req.app_set_namespace)), ("resourceVersion", distilled.told(req.resource_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => argocd.api_match(f) }, { res, mode => distilled.json_body<WatchApplicationSetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail argocd.api_error(found.id, failure)

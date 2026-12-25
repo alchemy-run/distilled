@@ -35,6 +35,7 @@ pub fn associate_service_quota_template(req: AssociateServiceQuotaTemplateReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.AssociateServiceQuotaTemplate", method: "ServiceQuotas/AssociateServiceQuotaTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_service_quota_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn create_support_case(req: CreateSupportCaseRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.CreateSupportCase", method: "ServiceQuotas/CreateSupportCase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_support_case_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn delete_service_quota_increase_request_from_template(req: DeleteServiceQuo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.DeleteServiceQuotaIncreaseRequestFromTemplate", method: "ServiceQuotas/DeleteServiceQuotaIncreaseRequestFromTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_quota_increase_request_from_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +176,7 @@ pub fn disassociate_service_quota_template(req: DisassociateServiceQuotaTemplate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.DisassociateServiceQuotaTemplate", method: "ServiceQuotas/DisassociateServiceQuotaTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_service_quota_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn get_association_for_service_quota_template(req: GetAssociationForServiceQ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetAssociationForServiceQuotaTemplate", method: "ServiceQuotas/GetAssociationForServiceQuotaTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_association_for_service_quota_template_match(f) }, { res, mode => distilled.json_body<GetAssociationForServiceQuotaTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn get_auto_management_configuration(req: GetAutoManagementConfigurationRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetAutoManagementConfiguration", method: "ServiceQuotas/GetAutoManagementConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auto_management_configuration_match(f) }, { res, mode => distilled.json_body<GetAutoManagementConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +300,7 @@ pub fn get_aws_default_service_quota(req: GetAWSDefaultServiceQuotaRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetAWSDefaultServiceQuota", method: "ServiceQuotas/GetAWSDefaultServiceQuota", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aws_default_service_quota_match(f) }, { res, mode => distilled.json_body<GetAWSDefaultServiceQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +351,7 @@ pub fn get_quota_utilization_report(req: GetQuotaUtilizationReportRequest) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetQuotaUtilizationReport", method: "ServiceQuotas/GetQuotaUtilizationReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quota_utilization_report_match(f) }, { res, mode => distilled.json_body<GetQuotaUtilizationReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +392,7 @@ pub fn get_requested_service_quota_change(req: GetRequestedServiceQuotaChangeReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetRequestedServiceQuotaChange", method: "ServiceQuotas/GetRequestedServiceQuotaChange", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_requested_service_quota_change_match(f) }, { res, mode => distilled.json_body<GetRequestedServiceQuotaChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +436,7 @@ pub fn get_service_quota(req: GetServiceQuotaRequest) -> GetServiceQuotaResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetServiceQuota", method: "ServiceQuotas/GetServiceQuota", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_quota_match(f) }, { res, mode => distilled.json_body<GetServiceQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +483,7 @@ pub fn get_service_quota_increase_request_from_template(req: GetServiceQuotaIncr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.GetServiceQuotaIncreaseRequestFromTemplate", method: "ServiceQuotas/GetServiceQuotaIncreaseRequestFromTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_quota_increase_request_from_template_match(f) }, { res, mode => distilled.json_body<GetServiceQuotaIncreaseRequestFromTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +531,7 @@ pub fn list_aws_default_service_quotas(req: ListAWSDefaultServiceQuotasRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListAWSDefaultServiceQuotas", method: "ServiceQuotas/ListAWSDefaultServiceQuotas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aws_default_service_quotas_match(f) }, { res, mode => distilled.json_body<ListAWSDefaultServiceQuotasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +613,7 @@ pub fn list_requested_service_quota_change_history(req: ListRequestedServiceQuot
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListRequestedServiceQuotaChangeHistory", method: "ServiceQuotas/ListRequestedServiceQuotaChangeHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_requested_service_quota_change_history_match(f) }, { res, mode => distilled.json_body<ListRequestedServiceQuotaChangeHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +695,7 @@ pub fn list_requested_service_quota_change_history_by_quota(req: ListRequestedSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListRequestedServiceQuotaChangeHistoryByQuota", method: "ServiceQuotas/ListRequestedServiceQuotaChangeHistoryByQuota", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_requested_service_quota_change_history_by_quota_match(f) }, { res, mode => distilled.json_body<ListRequestedServiceQuotaChangeHistoryByQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +776,7 @@ pub fn list_service_quota_increase_requests_in_template(req: ListServiceQuotaInc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListServiceQuotaIncreaseRequestsInTemplate", method: "ServiceQuotas/ListServiceQuotaIncreaseRequestsInTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_quota_increase_requests_in_template_match(f) }, { res, mode => distilled.json_body<ListServiceQuotaIncreaseRequestsInTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +861,7 @@ pub fn list_service_quotas(req: ListServiceQuotasRequest) -> ListServiceQuotasRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListServiceQuotas", method: "ServiceQuotas/ListServiceQuotas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_quotas_match(f) }, { res, mode => distilled.json_body<ListServiceQuotasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +938,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListServices", method: "ServiceQuotas/ListServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1012,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.ListTagsForResource", method: "ServiceQuotas/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1060,7 @@ pub fn put_service_quota_increase_request_into_template(req: PutServiceQuotaIncr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.PutServiceQuotaIncreaseRequestIntoTemplate", method: "ServiceQuotas/PutServiceQuotaIncreaseRequestIntoTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_service_quota_increase_request_into_template_match(f) }, { res, mode => distilled.json_body<PutServiceQuotaIncreaseRequestIntoTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1095,6 +1114,7 @@ pub fn request_service_quota_increase(req: RequestServiceQuotaIncreaseRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.RequestServiceQuotaIncrease", method: "ServiceQuotas/RequestServiceQuotaIncrease", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_service_quota_increase_match(f) }, { res, mode => distilled.json_body<RequestServiceQuotaIncreaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1165,7 @@ pub fn start_auto_management(req: StartAutoManagementRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.StartAutoManagement", method: "ServiceQuotas/StartAutoManagement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_auto_management_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1206,7 @@ pub fn start_quota_utilization_report(req: StartQuotaUtilizationReportRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.StartQuotaUtilizationReport", method: "ServiceQuotas/StartQuotaUtilizationReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_quota_utilization_report_match(f) }, { res, mode => distilled.json_body<StartQuotaUtilizationReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1224,6 +1246,7 @@ pub fn stop_auto_management(req: StopAutoManagementRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.StopAutoManagement", method: "ServiceQuotas/StopAutoManagement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_auto_management_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1290,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.TagResource", method: "ServiceQuotas/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1334,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.UntagResource", method: "ServiceQuotas/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1380,7 @@ pub fn update_auto_management(req: UpdateAutoManagementRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceQuotas.UpdateAutoManagement", method: "ServiceQuotas/UpdateAutoManagement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_auto_management_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

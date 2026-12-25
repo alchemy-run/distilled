@@ -31,6 +31,7 @@ pub fn create_llm_skill(req: CreateLlmSkillRequest) -> LLMSkill
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmSkill", method: "LlmSkills/CreateLlmSkill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_llm_skills_by_name(req: CreateLlmSkillsByNameRequest) -> LLMSkillN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmSkillsByName", method: "LlmSkills/CreateLlmSkillsByName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/by_names/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillNamedLookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn create_llm_skills_name_file(req: CreateLlmSkillsNameFileRequest) -> LLMSk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmSkillsNameFile", method: "LlmSkills/CreateLlmSkillsNameFile", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/files/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn get_llm_skills_bundle(req: GetLlmSkillsBundleRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmSkillsBundle", method: "LlmSkills/GetLlmSkillsBundle", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/bundle/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("content", distilled.told(req.content)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn get_llm_skills_name(req: GetLlmSkillsNameRequest) -> LLMSkill
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmSkillsName", method: "LlmSkills/GetLlmSkillsName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("body_length", distilled.told(req.body_length)), ("body_offset", distilled.told(req.body_offset)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -155,6 +160,7 @@ pub fn get_llm_skills_name_file(req: GetLlmSkillsNameFileRequest) -> LLMSkillFil
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmSkillsNameFile", method: "LlmSkills/GetLlmSkillsNameFile", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/files/{file_path}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone())), ("posthog.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("file_path", distilled.to_value(req.file_path)), ("content_length", distilled.told(req.content_length)), ("content_offset", distilled.told(req.content_offset)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -177,6 +183,7 @@ pub fn get_llm_skills_name_manifest(req: GetLlmSkillsNameManifestRequest) -> LLM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmSkillsNameManifest", method: "LlmSkills/GetLlmSkillsNameManifest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/manifest/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +207,7 @@ pub fn get_llm_skills_name_skill_md(req: GetLlmSkillsNameSkillMdRequest) -> LLMS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmSkillsNameSkillMd", method: "LlmSkills/GetLlmSkillsNameSkillMd", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/skill-md/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillMarkdown>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -232,6 +240,7 @@ pub fn get_llm_skills_resolve_name(req: GetLlmSkillsResolveNameRequest) -> LLMSk
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmSkillsResolveName", method: "LlmSkills/GetLlmSkillsResolveName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/resolve/name/{skill_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("before_version", distilled.told(req.before_version)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("version", distilled.told(req.version)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn list_llm_skills(req: ListLlmSkillsRequest) -> PaginatedLLMSkillListList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmSkills", method: "LlmSkills/ListLlmSkills", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("category", distilled.told(req.category)), ("created_by_id", distilled.told(req.created_by_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("owner_id", distilled.told(req.owner_id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedLLMSkillListList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -302,6 +312,7 @@ pub fn list_llm_skills_manifests(req: ListLlmSkillsManifestsRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmSkillsManifests", method: "LlmSkills/ListLlmSkillsManifests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/manifests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("category", distilled.told(req.category)), ("created_by_id", distilled.told(req.created_by_id)), ("exclude_category", distilled.told(req.exclude_category)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("owner_id", distilled.told(req.owner_id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedLLMSkillManifestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -325,6 +336,7 @@ pub fn llm_skills_import_create(req: LlmSkillsImportCreateRequest) -> LLMSkill
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsImportCreate", method: "LlmSkills/LlmSkillsImportCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/import/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -348,6 +360,7 @@ pub fn llm_skills_marketplace_install_command_create(req: LlmSkillsMarketplaceIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsMarketplaceInstallCommandCreate", method: "LlmSkills/LlmSkillsMarketplaceInstallCommandCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/marketplace/install-command/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillMarketplaceCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -366,6 +379,7 @@ pub fn llm_skills_marketplace_install_command_retrieve(req: LlmSkillsMarketplace
     target.push("/llm_skills/marketplace/install-command/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsMarketplaceInstallCommandRetrieve", method: "LlmSkills/LlmSkillsMarketplaceInstallCommandRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/marketplace/install-command/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillMarketplaceCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -388,6 +402,7 @@ pub fn llm_skills_name_archive_create(req: LlmSkillsNameArchiveCreateRequest) ->
     target.push("/archive/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNameArchiveCreate", method: "LlmSkills/LlmSkillsNameArchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_skills_name_archive_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +429,7 @@ pub fn llm_skills_name_duplicate_create(req: LlmSkillsNameDuplicateCreateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNameDuplicateCreate", method: "LlmSkills/LlmSkillsNameDuplicateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/duplicate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -434,6 +450,7 @@ pub fn llm_skills_name_export_retrieve(req: LlmSkillsNameExportRetrieveRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNameExportRetrieve", method: "LlmSkills/LlmSkillsNameExportRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/export/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -456,6 +473,7 @@ pub fn llm_skills_name_files_destroy(req: LlmSkillsNameFilesDestroyRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNameFilesDestroy", method: "LlmSkills/LlmSkillsNameFilesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/files/{file_path}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone())), ("posthog.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name)), ("file_path", distilled.to_value(req.file_path)), ("base_version", distilled.told(req.base_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -481,6 +499,7 @@ pub fn llm_skills_name_files_rename_create(req: LlmSkillsNameFilesRenameCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNameFilesRenameCreate", method: "LlmSkills/LlmSkillsNameFilesRenameCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/files-rename/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -515,6 +534,7 @@ pub fn llm_skills_name_publish_community_create(req: LlmSkillsNamePublishCommuni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNamePublishCommunityCreate", method: "LlmSkills/LlmSkillsNamePublishCommunityCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/publish-community/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_skills_name_publish_community_create_match(f) }, { res, mode => distilled.json_body<CommunitySkillPublishResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +566,7 @@ pub fn llm_skills_name_rename_create(req: LlmSkillsNameRenameCreateRequest) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsNameRenameCreate", method: "LlmSkills/LlmSkillsNameRenameCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/rename/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_skills_name_rename_create_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +586,7 @@ pub fn llm_skills_search_retrieve(req: LlmSkillsSearchRetrieveRequest) -> LLMSki
     distilled.push_query(mut target, "query", req.query)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.LlmSkillsSearchRetrieve", method: "LlmSkills/LlmSkillsSearchRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("query", distilled.to_value(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkillSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -599,6 +621,7 @@ pub fn update_llm_skills_name_partial(req: UpdateLlmSkillsNamePartialRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmSkillsNamePartial", method: "LlmSkills/UpdateLlmSkillsNamePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_skills/name/{skill_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.skill_name", .Str(req.skill_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_name", distilled.to_value(req.skill_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

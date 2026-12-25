@@ -23,6 +23,7 @@ pub fn create_cluster_extension(req: CreateClusterExtensionRequest) -> CreateClu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateClusterExtension", method: "ClusterExtensionService/CreateClusterExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/extensions")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateClusterExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_cluster_extension(req: DeleteClusterExtensionRequest) -> DeleteClu
     distilled.push_label(mut target, "extensionName", req.extension_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteClusterExtension", method: "ClusterExtensionService/DeleteClusterExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/extensions/{extensionName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.extension_name", .Str(req.extension_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extensionName", distilled.to_value(req.extension_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteClusterExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_cluster_extension(req: GetClusterExtensionRequest) -> GetClusterExten
     distilled.push_label(mut target, "extensionName", req.extension_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetClusterExtension", method: "ClusterExtensionService/GetClusterExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/extensions/{extensionName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.extension_name", .Str(req.extension_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("extensionName", distilled.to_value(req.extension_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetClusterExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_cluster_extensions(req: ListClusterExtensionsRequest) -> ListCluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListClusterExtensions", method: "ClusterExtensionService/ListClusterExtensions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/extensions")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListClusterExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn set_extensions(req: SetExtensionsRequest) -> SetExtensionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetExtensions", method: "ClusterExtensionService/SetExtensions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/clusters/{clusterId}/extensions:batchSet")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

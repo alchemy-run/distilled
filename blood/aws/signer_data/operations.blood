@@ -35,6 +35,7 @@ pub fn get_revocation_status(req: GetRevocationStatusRequest) -> GetRevocationSt
     for item in req.certificate_hashes { distilled.push_query(mut target, "certificateHashes", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SignerData.GetRevocationStatus", method: "SignerData/GetRevocationStatus", system: "aws-api", attributes: [("url.template", .Str("/revocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("signatureTimestamp", distilled.to_value(req.signature_timestamp)), ("platformId", distilled.to_value(req.platform_id)), ("profileVersionArn", distilled.to_value(req.profile_version_arn)), ("jobArn", distilled.to_value(req.job_arn)), ("certificateHashes", distilled.to_value(req.certificate_hashes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_revocation_status_match(f) }, { res, mode => distilled.json_body<GetRevocationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

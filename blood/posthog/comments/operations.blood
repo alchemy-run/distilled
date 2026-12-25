@@ -25,6 +25,7 @@ pub fn comments_destroy(req: CommentsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.CommentsDestroy", method: "Comments/CommentsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => comments_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn comments_send_to_slack_create(req: CommentsSendToSlackCreateRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CommentsSendToSlackCreate", method: "Comments/CommentsSendToSlackCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/send_to_slack/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CommentSlackThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn comments_unlink_slack_thread_create(req: CommentsUnlinkSlackThreadCreateR
     target.push("/unlink_slack_thread/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CommentsUnlinkSlackThreadCreate", method: "Comments/CommentsUnlinkSlackThreadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/unlink_slack_thread/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CommentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateComment", method: "Comments/CreateComment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_comment_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +152,7 @@ pub fn create_comments_complete(req: CreateCommentsCompleteRequest) -> CommentOu
     target.push("/complete/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateCommentsComplete", method: "Comments/CreateCommentsComplete", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/complete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -177,6 +182,7 @@ pub fn create_comments_link_slack_thread(req: CreateCommentsLinkSlackThreadReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCommentsLinkSlackThread", method: "Comments/CreateCommentsLinkSlackThread", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/link_slack_thread/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn create_comments_reopen(req: CreateCommentsReopenRequest) -> CommentOutput
     target.push("/reopen/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateCommentsReopen", method: "Comments/CreateCommentsReopen", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/reopen/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -219,6 +226,7 @@ pub fn get_comment(req: GetCommentRequest) -> CommentOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetComment", method: "Comments/GetComment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comment_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +252,7 @@ pub fn get_comments_count(req: GetCommentsCountRequest) -> ()
     target.push("/comments/count/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCommentsCount", method: "Comments/GetCommentsCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_count_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +280,7 @@ pub fn get_comments_thread(req: GetCommentsThreadRequest) -> ()
     target.push("/thread/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCommentsThread", method: "Comments/GetCommentsThread", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/thread/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_thread_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +334,7 @@ pub fn list_comments(req: ListCommentsRequest) -> PaginatedCommentListOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListComments", method: "Comments/ListComments", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("completed", distilled.told(req.completed)), ("created_by", distilled.told(req.created_by)), ("cursor", distilled.told(req.cursor)), ("item_id", distilled.told(req.item_id)), ("kind", distilled.told(req.kind)), ("scope", distilled.told(req.r#scope)), ("search", distilled.told(req.search)), ("source_comment", distilled.told(req.source_comment)), ("task_id", distilled.told(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_comments_match(f) }, { res, mode => distilled.json_body<PaginatedCommentListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +379,7 @@ pub fn update_comment(req: UpdateCommentRequest) -> CommentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateComment", method: "Comments/UpdateComment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_comment_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +424,7 @@ pub fn update_comments_partial(req: UpdateCommentsPartialRequest) -> CommentOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCommentsPartial", method: "Comments/UpdateCommentsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/comments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_comments_partial_match(f) }, { res, mode => distilled.json_body<CommentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

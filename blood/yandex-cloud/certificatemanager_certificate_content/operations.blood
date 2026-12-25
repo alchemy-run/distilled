@@ -23,6 +23,7 @@ pub fn get_certificate_content(req: GetCertificateContentRequest) -> GetCertific
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCertificateContent", method: "CertificateContentService/GetCertificateContent", system: "yandex-cloud-api", attributes: [("url.template", .Str("/certificate-manager/v1/certificates/{certificateId}:getContent")), ("yandex_cloud.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.to_value(req.certificate_id)), ("versionId", distilled.told(req.version_id)), ("privateKeyFormat", distilled.told(req.private_key_format))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetCertificateContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn get_ex(req: GetExRequest) -> GetExResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetEx", method: "CertificateContentService/GetEx", system: "yandex-cloud-api", attributes: [("url.template", .Str("/certificate-manager/v1/certificates:getEx"))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.told(req.certificate_id)), ("folderAndName", distilled.told(req.folder_and_name)), ("versionId", distilled.told(req.version_id)), ("privateKeyFormat", distilled.told(req.private_key_format))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetExResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

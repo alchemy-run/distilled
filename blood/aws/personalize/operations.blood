@@ -59,6 +59,7 @@ pub fn create_batch_inference_job(req: CreateBatchInferenceJobRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateBatchInferenceJob", method: "Personalize/CreateBatchInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_inference_job_match(f) }, { res, mode => distilled.json_body<CreateBatchInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_batch_segment_job(req: CreateBatchSegmentJobRequest) -> CreateBatc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateBatchSegmentJob", method: "Personalize/CreateBatchSegmentJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_segment_job_match(f) }, { res, mode => distilled.json_body<CreateBatchSegmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +197,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateCampaign", method: "Personalize/CreateCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_campaign_match(f) }, { res, mode => distilled.json_body<CreateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +272,7 @@ pub fn create_data_deletion_job(req: CreateDataDeletionJobRequest) -> CreateData
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateDataDeletionJob", method: "Personalize/CreateDataDeletionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_deletion_job_match(f) }, { res, mode => distilled.json_body<CreateDataDeletionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +337,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateDataset", method: "Personalize/CreateDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +396,7 @@ pub fn create_dataset_export_job(req: CreateDatasetExportJobRequest) -> CreateDa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateDatasetExportJob", method: "Personalize/CreateDatasetExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_export_job_match(f) }, { res, mode => distilled.json_body<CreateDatasetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +471,7 @@ pub fn create_dataset_group(req: CreateDatasetGroupRequest) -> CreateDatasetGrou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateDatasetGroup", method: "Personalize/CreateDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_group_match(f) }, { res, mode => distilled.json_body<CreateDatasetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +543,7 @@ pub fn create_dataset_import_job(req: CreateDatasetImportJobRequest) -> CreateDa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateDatasetImportJob", method: "Personalize/CreateDatasetImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_import_job_match(f) }, { res, mode => distilled.json_body<CreateDatasetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +608,7 @@ pub fn create_event_tracker(req: CreateEventTrackerRequest) -> CreateEventTracke
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateEventTracker", method: "Personalize/CreateEventTracker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_tracker_match(f) }, { res, mode => distilled.json_body<CreateEventTrackerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +654,7 @@ pub fn create_filter(req: CreateFilterRequest) -> CreateFilterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateFilter", method: "Personalize/CreateFilter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filterExpression", "tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_filter_match(f) }, { res, mode => distilled.json_body<CreateFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +701,7 @@ pub fn create_metric_attribution(req: CreateMetricAttributionRequest) -> CreateM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateMetricAttribution", method: "Personalize/CreateMetricAttribution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_metric_attribution_match(f) }, { res, mode => distilled.json_body<CreateMetricAttributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +786,7 @@ pub fn create_recommender(req: CreateRecommenderRequest) -> CreateRecommenderRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateRecommender", method: "Personalize/CreateRecommender", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_recommender_match(f) }, { res, mode => distilled.json_body<CreateRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +839,7 @@ pub fn create_schema(req: CreateSchemaRequest) -> CreateSchemaResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateSchema", method: "Personalize/CreateSchema", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_match(f) }, { res, mode => distilled.json_body<CreateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +941,7 @@ pub fn create_solution(req: CreateSolutionRequest) -> CreateSolutionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateSolution", method: "Personalize/CreateSolution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_solution_match(f) }, { res, mode => distilled.json_body<CreateSolutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1010,7 @@ pub fn create_solution_version(req: CreateSolutionVersionRequest) -> CreateSolut
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.CreateSolutionVersion", method: "Personalize/CreateSolutionVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_solution_version_match(f) }, { res, mode => distilled.json_body<CreateSolutionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1039,6 +1054,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteCampaign", method: "Personalize/DeleteCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1094,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteDataset", method: "Personalize/DeleteDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1132,7 @@ pub fn delete_dataset_group(req: DeleteDatasetGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteDatasetGroup", method: "Personalize/DeleteDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1152,6 +1170,7 @@ pub fn delete_event_tracker(req: DeleteEventTrackerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteEventTracker", method: "Personalize/DeleteEventTracker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_tracker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1187,6 +1206,7 @@ pub fn delete_filter(req: DeleteFilterRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteFilter", method: "Personalize/DeleteFilter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1242,7 @@ pub fn delete_metric_attribution(req: DeleteMetricAttributionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteMetricAttribution", method: "Personalize/DeleteMetricAttribution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_metric_attribution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1260,6 +1281,7 @@ pub fn delete_recommender(req: DeleteRecommenderRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteRecommender", method: "Personalize/DeleteRecommender", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommender_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1319,7 @@ pub fn delete_schema(req: DeleteSchemaRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteSchema", method: "Personalize/DeleteSchema", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1362,7 @@ pub fn delete_solution(req: DeleteSolutionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DeleteSolution", method: "Personalize/DeleteSolution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_solution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1373,6 +1397,7 @@ pub fn describe_algorithm(req: DescribeAlgorithmRequest) -> DescribeAlgorithmRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeAlgorithm", method: "Personalize/DescribeAlgorithm", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_algorithm_match(f) }, { res, mode => distilled.json_body<DescribeAlgorithmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1408,6 +1433,7 @@ pub fn describe_batch_inference_job(req: DescribeBatchInferenceJobRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeBatchInferenceJob", method: "Personalize/DescribeBatchInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_batch_inference_job_match(f) }, { res, mode => distilled.json_body<DescribeBatchInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1469,7 @@ pub fn describe_batch_segment_job(req: DescribeBatchSegmentJobRequest) -> Descri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeBatchSegmentJob", method: "Personalize/DescribeBatchSegmentJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_batch_segment_job_match(f) }, { res, mode => distilled.json_body<DescribeBatchSegmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1509,7 @@ pub fn describe_campaign(req: DescribeCampaignRequest) -> DescribeCampaignRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeCampaign", method: "Personalize/DescribeCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_campaign_match(f) }, { res, mode => distilled.json_body<DescribeCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1517,6 +1545,7 @@ pub fn describe_data_deletion_job(req: DescribeDataDeletionJobRequest) -> Descri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeDataDeletionJob", method: "Personalize/DescribeDataDeletionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_deletion_job_match(f) }, { res, mode => distilled.json_body<DescribeDataDeletionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1551,6 +1580,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeDataset", method: "Personalize/DescribeDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1586,6 +1616,7 @@ pub fn describe_dataset_export_job(req: DescribeDatasetExportJobRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeDatasetExportJob", method: "Personalize/DescribeDatasetExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_export_job_match(f) }, { res, mode => distilled.json_body<DescribeDatasetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1651,7 @@ pub fn describe_dataset_group(req: DescribeDatasetGroupRequest) -> DescribeDatas
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeDatasetGroup", method: "Personalize/DescribeDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_group_match(f) }, { res, mode => distilled.json_body<DescribeDatasetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1687,7 @@ pub fn describe_dataset_import_job(req: DescribeDatasetImportJobRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeDatasetImportJob", method: "Personalize/DescribeDatasetImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_import_job_match(f) }, { res, mode => distilled.json_body<DescribeDatasetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1723,7 @@ pub fn describe_event_tracker(req: DescribeEventTrackerRequest) -> DescribeEvent
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeEventTracker", method: "Personalize/DescribeEventTracker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_tracker_match(f) }, { res, mode => distilled.json_body<DescribeEventTrackerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1723,6 +1757,7 @@ pub fn describe_feature_transformation(req: DescribeFeatureTransformationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeFeatureTransformation", method: "Personalize/DescribeFeatureTransformation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_feature_transformation_match(f) }, { res, mode => distilled.json_body<DescribeFeatureTransformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1756,6 +1791,7 @@ pub fn describe_filter(req: DescribeFilterRequest) -> DescribeFilterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeFilter", method: "Personalize/DescribeFilter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["filterExpression"], []) }
     match move distilled.execute(op, to, call, { f => describe_filter_match(f) }, { res, mode => distilled.json_body<DescribeFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1825,7 @@ pub fn describe_metric_attribution(req: DescribeMetricAttributionRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeMetricAttribution", method: "Personalize/DescribeMetricAttribution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metric_attribution_match(f) }, { res, mode => distilled.json_body<DescribeMetricAttributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1869,7 @@ pub fn describe_recipe(req: DescribeRecipeRequest) -> DescribeRecipeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeRecipe", method: "Personalize/DescribeRecipe", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recipe_match(f) }, { res, mode => distilled.json_body<DescribeRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1873,6 +1911,7 @@ pub fn describe_recommender(req: DescribeRecommenderRequest) -> DescribeRecommen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeRecommender", method: "Personalize/DescribeRecommender", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recommender_match(f) }, { res, mode => distilled.json_body<DescribeRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1907,6 +1946,7 @@ pub fn describe_schema(req: DescribeSchemaRequest) -> DescribeSchemaResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeSchema", method: "Personalize/DescribeSchema", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_schema_match(f) }, { res, mode => distilled.json_body<DescribeSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1941,6 +1981,7 @@ pub fn describe_solution(req: DescribeSolutionRequest) -> DescribeSolutionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeSolution", method: "Personalize/DescribeSolution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_solution_match(f) }, { res, mode => distilled.json_body<DescribeSolutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2017,7 @@ pub fn describe_solution_version(req: DescribeSolutionVersionRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.DescribeSolutionVersion", method: "Personalize/DescribeSolutionVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_solution_version_match(f) }, { res, mode => distilled.json_body<DescribeSolutionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2010,6 +2052,7 @@ pub fn get_solution_metrics(req: GetSolutionMetricsRequest) -> GetSolutionMetric
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.GetSolutionMetrics", method: "Personalize/GetSolutionMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_solution_metrics_match(f) }, { res, mode => distilled.json_body<GetSolutionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2047,6 +2090,7 @@ pub fn list_batch_inference_jobs(req: ListBatchInferenceJobsRequest) -> ListBatc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListBatchInferenceJobs", method: "Personalize/ListBatchInferenceJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_inference_jobs_match(f) }, { res, mode => distilled.json_body<ListBatchInferenceJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2117,6 +2161,7 @@ pub fn list_batch_segment_jobs(req: ListBatchSegmentJobsRequest) -> ListBatchSeg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListBatchSegmentJobs", method: "Personalize/ListBatchSegmentJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_segment_jobs_match(f) }, { res, mode => distilled.json_body<ListBatchSegmentJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2235,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListCampaigns", method: "Personalize/ListCampaigns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_campaigns_match(f) }, { res, mode => distilled.json_body<ListCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2310,7 @@ pub fn list_data_deletion_jobs(req: ListDataDeletionJobsRequest) -> ListDataDele
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListDataDeletionJobs", method: "Personalize/ListDataDeletionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_deletion_jobs_match(f) }, { res, mode => distilled.json_body<ListDataDeletionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2305,6 +2352,7 @@ pub fn list_dataset_export_jobs(req: ListDatasetExportJobsRequest) -> ListDatase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListDatasetExportJobs", method: "Personalize/ListDatasetExportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_export_jobs_match(f) }, { res, mode => distilled.json_body<ListDatasetExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2374,6 +2422,7 @@ pub fn list_dataset_groups(req: ListDatasetGroupsRequest) -> ListDatasetGroupsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListDatasetGroups", method: "Personalize/ListDatasetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_groups_match(f) }, { res, mode => distilled.json_body<ListDatasetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2448,6 +2497,7 @@ pub fn list_dataset_import_jobs(req: ListDatasetImportJobsRequest) -> ListDatase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListDatasetImportJobs", method: "Personalize/ListDatasetImportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_import_jobs_match(f) }, { res, mode => distilled.json_body<ListDatasetImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2520,6 +2570,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListDatasets", method: "Personalize/ListDatasets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2592,6 +2643,7 @@ pub fn list_event_trackers(req: ListEventTrackersRequest) -> ListEventTrackersRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListEventTrackers", method: "Personalize/ListEventTrackers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_trackers_match(f) }, { res, mode => distilled.json_body<ListEventTrackersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2661,6 +2713,7 @@ pub fn list_filters(req: ListFiltersRequest) -> ListFiltersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListFilters", method: "Personalize/ListFilters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_filters_match(f) }, { res, mode => distilled.json_body<ListFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2730,6 +2783,7 @@ pub fn list_metric_attribution_metrics(req: ListMetricAttributionMetricsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListMetricAttributionMetrics", method: "Personalize/ListMetricAttributionMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metric_attribution_metrics_match(f) }, { res, mode => distilled.json_body<ListMetricAttributionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2799,6 +2853,7 @@ pub fn list_metric_attributions(req: ListMetricAttributionsRequest) -> ListMetri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListMetricAttributions", method: "Personalize/ListMetricAttributions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metric_attributions_match(f) }, { res, mode => distilled.json_body<ListMetricAttributionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2870,6 +2925,7 @@ pub fn list_recipes(req: ListRecipesRequest) -> ListRecipesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListRecipes", method: "Personalize/ListRecipes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipes_match(f) }, { res, mode => distilled.json_body<ListRecipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2943,6 +2999,7 @@ pub fn list_recommenders(req: ListRecommendersRequest) -> ListRecommendersRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListRecommenders", method: "Personalize/ListRecommenders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommenders_match(f) }, { res, mode => distilled.json_body<ListRecommendersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3013,6 +3070,7 @@ pub fn list_schemas(req: ListSchemasRequest) -> ListSchemasResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListSchemas", method: "Personalize/ListSchemas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schemas_match(f) }, { res, mode => distilled.json_body<ListSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3085,6 +3143,7 @@ pub fn list_solutions(req: ListSolutionsRequest) -> ListSolutionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListSolutions", method: "Personalize/ListSolutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_solutions_match(f) }, { res, mode => distilled.json_body<ListSolutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3157,6 +3216,7 @@ pub fn list_solution_versions(req: ListSolutionVersionsRequest) -> ListSolutionV
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListSolutionVersions", method: "Personalize/ListSolutionVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_solution_versions_match(f) }, { res, mode => distilled.json_body<ListSolutionVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3228,6 +3288,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.ListTagsForResource", method: "Personalize/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tagKey", "tagValue"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3264,6 +3325,7 @@ pub fn start_recommender(req: StartRecommenderRequest) -> StartRecommenderRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.StartRecommender", method: "Personalize/StartRecommender", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_recommender_match(f) }, { res, mode => distilled.json_body<StartRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3300,6 +3362,7 @@ pub fn stop_recommender(req: StopRecommenderRequest) -> StopRecommenderResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.StopRecommender", method: "Personalize/StopRecommender", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_recommender_match(f) }, { res, mode => distilled.json_body<StopRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3403,7 @@ pub fn stop_solution_version_creation(req: StopSolutionVersionCreationRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.StopSolutionVersionCreation", method: "Personalize/StopSolutionVersionCreation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_solution_version_creation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3378,6 +3442,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.TagResource", method: "Personalize/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKey", "tagValue"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3419,6 +3484,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.UntagResource", method: "Personalize/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3476,6 +3542,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.UpdateCampaign", method: "Personalize/UpdateCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_match(f) }, { res, mode => distilled.json_body<UpdateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3515,6 +3582,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.UpdateDataset", method: "Personalize/UpdateDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_match(f) }, { res, mode => distilled.json_body<UpdateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3554,6 +3622,7 @@ pub fn update_metric_attribution(req: UpdateMetricAttributionRequest) -> UpdateM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.UpdateMetricAttribution", method: "Personalize/UpdateMetricAttribution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metric_attribution_match(f) }, { res, mode => distilled.json_body<UpdateMetricAttributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3598,6 +3667,7 @@ pub fn update_recommender(req: UpdateRecommenderRequest) -> UpdateRecommenderRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.UpdateRecommender", method: "Personalize/UpdateRecommender", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recommender_match(f) }, { res, mode => distilled.json_body<UpdateRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3645,6 +3715,7 @@ pub fn update_solution(req: UpdateSolutionRequest) -> UpdateSolutionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Personalize.UpdateSolution", method: "Personalize/UpdateSolution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_solution_match(f) }, { res, mode => distilled.json_body<UpdateSolutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

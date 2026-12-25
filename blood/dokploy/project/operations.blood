@@ -20,6 +20,7 @@ pub fn complete_project_onboarding(req: CompleteProjectOnboardingRequest) -> std
     let target: str = "/project.completeOnboarding"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.CompleteProjectOnboarding", method: "Project/CompleteProjectOnboarding", system: "dokploy-api", attributes: [("url.template", .Str("/project.completeOnboarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_project_onboarding_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -51,6 +52,7 @@ pub fn create_project(req: CreateProjectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateProject", method: "Project/CreateProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteProject", method: "Project/DeleteProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn duplicate_project(req: DuplicateProjectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DuplicateProject", method: "Project/DuplicateProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.duplicate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn get_project(req: GetProjectRequest) -> std.json.Value
     distilled.push_query(mut target, "projectId", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetProject", method: "Project/GetProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +169,7 @@ pub fn get_project_home_stats(req: GetProjectHomeStatsRequest) -> std.json.Value
     let target: str = "/project.homeStats"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetProjectHomeStats", method: "Project/GetProjectHomeStats", system: "dokploy-api", attributes: [("url.template", .Str("/project.homeStats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_home_stats_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +195,7 @@ pub fn get_project_onboarding_status(req: GetProjectOnboardingStatusRequest) -> 
     let target: str = "/project.onboardingStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetProjectOnboardingStatus", method: "Project/GetProjectOnboardingStatus", system: "dokploy-api", attributes: [("url.template", .Str("/project.onboardingStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_onboarding_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +221,7 @@ pub fn list_projects(req: ListProjectsRequest) -> std.json.Value
     let target: str = "/project.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListProjects", method: "Project/ListProjects", system: "dokploy-api", attributes: [("url.template", .Str("/project.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +247,7 @@ pub fn list_projects_for_permissions(req: ListProjectsForPermissionsRequest) -> 
     let target: str = "/project.allForPermissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListProjectsForPermissions", method: "Project/ListProjectsForPermissions", system: "dokploy-api", attributes: [("url.template", .Str("/project.allForPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_for_permissions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +281,7 @@ pub fn reassign_project(req: ReassignProjectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReassignProject", method: "Project/ReassignProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.reassign"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reassign_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +311,7 @@ pub fn save_project_onboarding_step(req: SaveProjectOnboardingStepRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveProjectOnboardingStep", method: "Project/SaveProjectOnboardingStep", system: "dokploy-api", attributes: [("url.template", .Str("/project.saveOnboardingStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_project_onboarding_step_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +351,7 @@ pub fn search_project(req: SearchProjectRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchProject", method: "Project/SearchProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +385,7 @@ pub fn update_project(req: UpdateProjectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateProject", method: "Project/UpdateProject", system: "dokploy-api", attributes: [("url.template", .Str("/project.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

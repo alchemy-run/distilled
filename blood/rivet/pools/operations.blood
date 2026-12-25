@@ -30,6 +30,7 @@ pub fn delete_pool(req: DeletePoolRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Rivet.DeletePool", method: "Pools/DeletePool", system: "rivet-api", attributes: [("url.template", .Str("/pools/{pool}")), ("rivet.pool", .Str(req.pool.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pool", distilled.to_value(req.pool)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pool_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn get_pool(req: GetPoolRequest) -> PoolResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.GetPool", method: "Pools/GetPool", system: "rivet-api", attributes: [("url.template", .Str("/pools/{pool}")), ("rivet.pool", .Str(req.pool.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pool", distilled.to_value(req.pool)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pool_match(f) }, { res, mode => distilled.json_body<PoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn list_pool_nodes(req: ListPoolNodesRequest) -> PoolsListNodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.ListPoolNodes", method: "Pools/ListPoolNodes", system: "rivet-api", attributes: [("url.template", .Str("/pools/{pool}/nodes")), ("rivet.pool", .Str(req.pool.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pool", distilled.to_value(req.pool)), ("namespace", distilled.told(req.r#namespace)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pool_nodes_match(f) }, { res, mode => distilled.json_body<PoolsListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn list_pools(req: ListPoolsRequest) -> PoolsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.ListPools", method: "Pools/ListPools", system: "rivet-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.told(req.r#namespace)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pools_match(f) }, { res, mode => distilled.json_body<PoolsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +265,7 @@ pub fn upsert_pool(req: UpsertPoolRequest) -> PoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Rivet.UpsertPool", method: "Pools/UpsertPool", system: "rivet-api", attributes: [("url.template", .Str("/pools/{pool}")), ("rivet.pool", .Str(req.pool.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pool", distilled.to_value(req.pool)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_pool_match(f) }, { res, mode => distilled.json_body<PoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

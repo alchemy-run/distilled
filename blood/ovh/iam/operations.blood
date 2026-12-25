@@ -29,6 +29,7 @@ pub fn check_iam_authorization(req: CheckIamAuthorizationRequest) -> Vec<IamAuth
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "OVH.CheckIamAuthorization", method: "Iam/CheckIamAuthorization", system: "ovh-api", attributes: [("url.template", .Str("/iam/authorization/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IamAuthorizeBatchResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn check_iam_resource_authorization(req: CheckIamResourceAuthorizationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CheckIamResourceAuthorization", method: "Iam/CheckIamResourceAuthorization", system: "ovh-api", attributes: [("url.template", .Str("/iam/resource/{resourceURN}/authorization/check")), ("ovh.resource_urn", .Str(req.resource_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceURN", distilled.to_value(req.resource_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamAuthorizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn create_iam_log_subscription(req: CreateIamLogSubscriptionRequest) -> Dbaa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIamLogSubscription", method: "Iam/CreateIamLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn create_iam_log_url(req: CreateIamLogUrlRequest) -> DbaasLogsTemporaryLogs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIamLogUrl", method: "Iam/CreateIamLogUrl", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/url"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsTemporaryLogsLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn create_iam_permissions_group(req: CreateIamPermissionsGroupRequest) -> Ia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIamPermissionsGroup", method: "Iam/CreateIamPermissionsGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/permissionsGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamPermissionsGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn create_iam_policy(req: CreateIamPolicyRequest) -> IamPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIamPolicy", method: "Iam/CreateIamPolicy", system: "ovh-api", attributes: [("url.template", .Str("/iam/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn create_iam_resource_group(req: CreateIamResourceGroupRequest) -> IamGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIamResourceGroup", method: "Iam/CreateIamResourceGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/resourceGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn create_iam_resource_tag(req: CreateIamResourceTagRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIamResourceTag", method: "Iam/CreateIamResourceTag", system: "ovh-api", attributes: [("url.template", .Str("/iam/resource/{resourceURN}/tag")), ("ovh.resource_urn", .Str(req.resource_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceURN", distilled.to_value(req.resource_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -202,6 +210,7 @@ pub fn delete_iam_log_subscription(req: DeleteIamLogSubscriptionRequest) -> Dbaa
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIamLogSubscription", method: "Iam/DeleteIamLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/subscription/{subscriptionId}")), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -217,6 +226,7 @@ pub fn delete_iam_permissions_group(req: DeleteIamPermissionsGroupRequest) -> ()
     distilled.push_label(mut target, "permissionsGroupURN", req.permissions_group_urn)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIamPermissionsGroup", method: "Iam/DeleteIamPermissionsGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/permissionsGroup/{permissionsGroupURN}")), ("ovh.permissions_group_urn", .Str(req.permissions_group_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("permissionsGroupURN", distilled.to_value(req.permissions_group_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -232,6 +242,7 @@ pub fn delete_iam_policy(req: DeleteIamPolicyRequest) -> ()
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIamPolicy", method: "Iam/DeleteIamPolicy", system: "ovh-api", attributes: [("url.template", .Str("/iam/policy/{policyId}")), ("ovh.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -247,6 +258,7 @@ pub fn delete_iam_resource_group(req: DeleteIamResourceGroupRequest) -> ()
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIamResourceGroup", method: "Iam/DeleteIamResourceGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/resourceGroup/{groupId}")), ("ovh.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -266,6 +278,7 @@ pub fn delete_iam_resource_tag(req: DeleteIamResourceTagRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIamResourceTag", method: "Iam/DeleteIamResourceTag", system: "ovh-api", attributes: [("url.template", .Str("/iam/resource/{resourceURN}/tag/{key}")), ("ovh.resource_urn", .Str(req.resource_urn.clone())), ("ovh.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceURN", distilled.to_value(req.resource_urn)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -281,6 +294,7 @@ pub fn get_iam_log_kind(req: GetIamLogKindRequest) -> DbaasLogsLogKind
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIamLogKind", method: "Iam/GetIamLogKind", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/kind/{name}")), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -296,6 +310,7 @@ pub fn get_iam_log_subscription(req: GetIamLogSubscriptionRequest) -> DbaasLogsL
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIamLogSubscription", method: "Iam/GetIamLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/subscription/{subscriptionId}")), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -311,6 +326,7 @@ pub fn get_iam_permissions_group(req: GetIamPermissionsGroupRequest) -> IamPermi
     distilled.push_label(mut target, "permissionsGroupURN", req.permissions_group_urn)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIamPermissionsGroup", method: "Iam/GetIamPermissionsGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/permissionsGroup/{permissionsGroupURN}")), ("ovh.permissions_group_urn", .Str(req.permissions_group_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("permissionsGroupURN", distilled.to_value(req.permissions_group_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamPermissionsGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -329,6 +345,7 @@ pub fn get_iam_policy(req: GetIamPolicyRequest) -> IamPolicyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIamPolicy", method: "Iam/GetIamPolicy", system: "ovh-api", attributes: [("url.template", .Str("/iam/policy/{policyId}")), ("ovh.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("details", distilled.told(req.details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -344,6 +361,7 @@ pub fn get_iam_resource(req: GetIamResourceRequest) -> IamResourceResource
     distilled.push_label(mut target, "resourceURN", req.resource_urn)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIamResource", method: "Iam/GetIamResource", system: "ovh-api", attributes: [("url.template", .Str("/iam/resource/{resourceURN}")), ("ovh.resource_urn", .Str(req.resource_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceURN", distilled.to_value(req.resource_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamResourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -362,6 +380,7 @@ pub fn get_iam_resource_group(req: GetIamResourceGroupRequest) -> IamGroupRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIamResourceGroup", method: "Iam/GetIamResourceGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/resourceGroup/{groupId}")), ("ovh.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("details", distilled.told(req.details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -383,6 +402,7 @@ pub fn list_iam_log_kind(req: ListIamLogKindRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamLogKind", method: "Iam/ListIamLogKind", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/kind"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -407,6 +427,7 @@ pub fn list_iam_log_subscription(req: ListIamLogSubscriptionRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamLogSubscription", method: "Iam/ListIamLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/iam/log/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("kind", distilled.told(req.kind)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -428,6 +449,7 @@ pub fn list_iam_permissions_group(req: ListIamPermissionsGroupRequest) -> Vec<Ia
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamPermissionsGroup", method: "Iam/ListIamPermissionsGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/permissionsGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IamPermissionsGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -464,6 +486,7 @@ pub fn list_iam_policy(req: ListIamPolicyRequest) -> Vec<IamPolicyResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamPolicy", method: "Iam/ListIamPolicy", system: "ovh-api", attributes: [("url.template", .Str("/iam/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("action", distilled.told(req.action)), ("details", distilled.told(req.details)), ("identity", distilled.told(req.identity)), ("readOnly", distilled.told(req.read_only)), ("resourceURN", distilled.told(req.resource_urn)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IamPolicyResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -488,6 +511,7 @@ pub fn list_iam_reference_action(req: ListIamReferenceActionRequest) -> Vec<IamR
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamReferenceAction", method: "Iam/ListIamReferenceAction", system: "ovh-api", attributes: [("url.template", .Str("/iam/reference/action"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.told(req.resource_type)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IamReferenceAction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -509,6 +533,7 @@ pub fn list_iam_reference_resource_type(req: ListIamReferenceResourceTypeRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamReferenceResourceType", method: "Iam/ListIamReferenceResourceType", system: "ovh-api", attributes: [("url.template", .Str("/iam/reference/resource/type"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -542,6 +567,7 @@ pub fn list_iam_resource(req: ListIamResourceRequest) -> Vec<IamResourceResource
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamResource", method: "Iam/ListIamResource", system: "ovh-api", attributes: [("url.template", .Str("/iam/resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceName", distilled.told(req.resource_name)), ("resourceType", distilled.told(req.resource_type)), ("resourceURN", distilled.told(req.resource_urn)), ("tags", distilled.told(req.tags)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IamResourceResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -566,6 +592,7 @@ pub fn list_iam_resource_group(req: ListIamResourceGroupRequest) -> Vec<IamGroup
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListIamResourceGroup", method: "Iam/ListIamResourceGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/resourceGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("details", distilled.told(req.details)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IamGroupResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -589,6 +616,7 @@ pub fn put_iam_permissions_group(req: PutIamPermissionsGroupRequest) -> IamPermi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIamPermissionsGroup", method: "Iam/PutIamPermissionsGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/permissionsGroup/{permissionsGroupURN}")), ("ovh.permissions_group_urn", .Str(req.permissions_group_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("permissionsGroupURN", distilled.to_value(req.permissions_group_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamPermissionsGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -617,6 +645,7 @@ pub fn put_iam_policy(req: PutIamPolicyRequest) -> IamPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIamPolicy", method: "Iam/PutIamPolicy", system: "ovh-api", attributes: [("url.template", .Str("/iam/policy/{policyId}")), ("ovh.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -642,6 +671,7 @@ pub fn put_iam_resource(req: PutIamResourceRequest) -> IamResourceResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIamResource", method: "Iam/PutIamResource", system: "ovh-api", attributes: [("url.template", .Str("/iam/resource/{resourceURN}")), ("ovh.resource_urn", .Str(req.resource_urn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceURN", distilled.to_value(req.resource_urn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamResourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -664,6 +694,7 @@ pub fn put_iam_resource_group(req: PutIamResourceGroupRequest) -> IamGroupRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIamResourceGroup", method: "Iam/PutIamResourceGroup", system: "ovh-api", attributes: [("url.template", .Str("/iam/resourceGroup/{groupId}")), ("ovh.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IamGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

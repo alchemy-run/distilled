@@ -30,6 +30,7 @@ pub fn create_widget(req: CreateWidgetRequest) -> CreateWidgetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateWidget", method: "Turnstile/CreateWidget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/challenges/widgets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateWidgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_widget(req: DeleteWidgetRequest) -> DeleteWidgetResponse
     distilled.push_label(mut target, "sitekey", req.sitekey)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteWidget", method: "Turnstile/DeleteWidget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/challenges/widgets/{sitekey}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sitekey", .Str(req.sitekey.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sitekey", distilled.to_value(req.sitekey))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => delete_widget_match(f) }, { res, mode => distilled.json_body<DeleteWidgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn get_widget(req: GetWidgetRequest) -> GetWidgetResponse
     distilled.push_label(mut target, "sitekey", req.sitekey)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWidget", method: "Turnstile/GetWidget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/challenges/widgets/{sitekey}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sitekey", .Str(req.sitekey.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sitekey", distilled.to_value(req.sitekey))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_widget_match(f) }, { res, mode => distilled.json_body<GetWidgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ priv fn list_widgets_linked(req: ListWidgetsRequest) -> (Option<Vec<WidgetList>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListWidgets", method: "Turnstile/ListWidgets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/challenges/widgets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_widgets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -199,6 +203,7 @@ pub fn rotate_widget_secret(req: RotateWidgetSecretRequest) -> RotateWidgetSecre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RotateWidgetSecret", method: "Turnstile/RotateWidgetSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/challenges/widgets/{sitekey}/rotate_secret")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sitekey", .Str(req.sitekey.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sitekey", distilled.to_value(req.sitekey))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_widget_secret_match(f) }, { res, mode => distilled.json_body<RotateWidgetSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn update_widget(req: UpdateWidgetRequest) -> UpdateWidgetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateWidget", method: "Turnstile/UpdateWidget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/challenges/widgets/{sitekey}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sitekey", .Str(req.sitekey.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sitekey", distilled.to_value(req.sitekey))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateWidgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -52,6 +52,7 @@ pub fn add_notification_channel(req: AddNotificationChannelRequest) -> AddNotifi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.AddNotificationChannel", method: "DevOpsGuru/AddNotificationChannel", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_notification_channel_match(f) }, { res, mode => distilled.json_body<AddNotificationChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn delete_insight(req: DeleteInsightRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DeleteInsight", method: "DevOpsGuru/DeleteInsight", system: "aws-api", attributes: [("url.template", .Str("/insights/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_insight_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn describe_account_health(req: DescribeAccountHealthRequest) -> DescribeAcc
     let target: str = "/accounts/health"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeAccountHealth", method: "DevOpsGuru/DescribeAccountHealth", system: "aws-api", attributes: [("url.template", .Str("/accounts/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_health_match(f) }, { res, mode => distilled.json_body<DescribeAccountHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn describe_account_overview(req: DescribeAccountOverviewRequest) -> Describ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeAccountOverview", method: "DevOpsGuru/DescribeAccountOverview", system: "aws-api", attributes: [("url.template", .Str("/accounts/overview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_overview_match(f) }, { res, mode => distilled.json_body<DescribeAccountOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn describe_anomaly(req: DescribeAnomalyRequest) -> DescribeAnomalyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeAnomaly", method: "DevOpsGuru/DescribeAnomaly", system: "aws-api", attributes: [("url.template", .Str("/anomalies/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("AccountId", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_anomaly_match(f) }, { res, mode => distilled.json_body<DescribeAnomalyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +253,7 @@ pub fn describe_event_sources_config(req: DescribeEventSourcesConfigRequest) -> 
     let target: str = "/event-sources"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeEventSourcesConfig", method: "DevOpsGuru/DescribeEventSourcesConfig", system: "aws-api", attributes: [("url.template", .Str("/event-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_sources_config_match(f) }, { res, mode => distilled.json_body<DescribeEventSourcesConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +296,7 @@ pub fn describe_feedback(req: DescribeFeedbackRequest) -> DescribeFeedbackRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeFeedback", method: "DevOpsGuru/DescribeFeedback", system: "aws-api", attributes: [("url.template", .Str("/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_feedback_match(f) }, { res, mode => distilled.json_body<DescribeFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn describe_insight(req: DescribeInsightRequest) -> DescribeInsightResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeInsight", method: "DevOpsGuru/DescribeInsight", system: "aws-api", attributes: [("url.template", .Str("/insights/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("AccountId", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_insight_match(f) }, { res, mode => distilled.json_body<DescribeInsightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +379,7 @@ pub fn describe_organization_health(req: DescribeOrganizationHealthRequest) -> D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeOrganizationHealth", method: "DevOpsGuru/DescribeOrganizationHealth", system: "aws-api", attributes: [("url.template", .Str("/organization/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_health_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +423,7 @@ pub fn describe_organization_overview(req: DescribeOrganizationOverviewRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeOrganizationOverview", method: "DevOpsGuru/DescribeOrganizationOverview", system: "aws-api", attributes: [("url.template", .Str("/organization/overview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_overview_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +468,7 @@ pub fn describe_organization_resource_collection_health(req: DescribeOrganizatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeOrganizationResourceCollectionHealth", method: "DevOpsGuru/DescribeOrganizationResourceCollectionHealth", system: "aws-api", attributes: [("url.template", .Str("/organization/health/resource-collection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_resource_collection_health_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationResourceCollectionHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +529,7 @@ pub fn describe_resource_collection_health(req: DescribeResourceCollectionHealth
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeResourceCollectionHealth", method: "DevOpsGuru/DescribeResourceCollectionHealth", system: "aws-api", attributes: [("url.template", .Str("/accounts/health/resource-collection/{ResourceCollectionType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceCollectionType", distilled.to_value(req.resource_collection_type)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_collection_health_match(f) }, { res, mode => distilled.json_body<DescribeResourceCollectionHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +583,7 @@ pub fn describe_service_integration(req: DescribeServiceIntegrationRequest) -> D
     let target: str = "/service-integrations"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.DescribeServiceIntegration", method: "DevOpsGuru/DescribeServiceIntegration", system: "aws-api", attributes: [("url.template", .Str("/service-integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_integration_match(f) }, { res, mode => distilled.json_body<DescribeServiceIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +627,7 @@ pub fn get_cost_estimation(req: GetCostEstimationRequest) -> GetCostEstimationRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.GetCostEstimation", method: "DevOpsGuru/GetCostEstimation", system: "aws-api", attributes: [("url.template", .Str("/cost-estimation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_estimation_match(f) }, { res, mode => distilled.json_body<GetCostEstimationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +689,7 @@ pub fn get_resource_collection(req: GetResourceCollectionRequest) -> GetResource
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.GetResourceCollection", method: "DevOpsGuru/GetResourceCollection", system: "aws-api", attributes: [("url.template", .Str("/resource-collections/{ResourceCollectionType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceCollectionType", distilled.to_value(req.resource_collection_type)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_collection_match(f) }, { res, mode => distilled.json_body<GetResourceCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +754,7 @@ pub fn list_anomalies_for_insight(req: ListAnomaliesForInsightRequest) -> ListAn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListAnomaliesForInsight", method: "DevOpsGuru/ListAnomaliesForInsight", system: "aws-api", attributes: [("url.template", .Str("/anomalies/insight/{InsightId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InsightId", distilled.to_value(req.insight_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_anomalies_for_insight_match(f) }, { res, mode => distilled.json_body<ListAnomaliesForInsightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +815,7 @@ pub fn list_anomalous_log_groups(req: ListAnomalousLogGroupsRequest) -> ListAnom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListAnomalousLogGroups", method: "DevOpsGuru/ListAnomalousLogGroups", system: "aws-api", attributes: [("url.template", .Str("/list-log-anomalies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_anomalous_log_groups_match(f) }, { res, mode => distilled.json_body<ListAnomalousLogGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +878,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListEvents", method: "DevOpsGuru/ListEvents", system: "aws-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_events_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +957,7 @@ pub fn list_insights(req: ListInsightsRequest) -> ListInsightsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListInsights", method: "DevOpsGuru/ListInsights", system: "aws-api", attributes: [("url.template", .Str("/insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_match(f) }, { res, mode => distilled.json_body<ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1015,7 @@ pub fn list_monitored_resources(req: ListMonitoredResourcesRequest) -> ListMonit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListMonitoredResources", method: "DevOpsGuru/ListMonitoredResources", system: "aws-api", attributes: [("url.template", .Str("/monitoredResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitored_resources_match(f) }, { res, mode => distilled.json_body<ListMonitoredResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1074,7 @@ pub fn list_notification_channels(req: ListNotificationChannelsRequest) -> ListN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListNotificationChannels", method: "DevOpsGuru/ListNotificationChannels", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_channels_match(f) }, { res, mode => distilled.json_body<ListNotificationChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1152,7 @@ pub fn list_organization_insights(req: ListOrganizationInsightsRequest) -> ListO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListOrganizationInsights", method: "DevOpsGuru/ListOrganizationInsights", system: "aws-api", attributes: [("url.template", .Str("/organization/insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_insights_match(f) }, { res, mode => distilled.json_body<ListOrganizationInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1214,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.ListRecommendations", method: "DevOpsGuru/ListRecommendations", system: "aws-api", attributes: [("url.template", .Str("/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => distilled.json_body<ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1270,6 +1293,7 @@ pub fn put_feedback(req: PutFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.PutFeedback", method: "DevOpsGuru/PutFeedback", system: "aws-api", attributes: [("url.template", .Str("/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1312,6 +1336,7 @@ pub fn remove_notification_channel(req: RemoveNotificationChannelRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.RemoveNotificationChannel", method: "DevOpsGuru/RemoveNotificationChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_notification_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1363,6 +1388,7 @@ pub fn search_insights(req: SearchInsightsRequest) -> SearchInsightsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.SearchInsights", method: "DevOpsGuru/SearchInsights", system: "aws-api", attributes: [("url.template", .Str("/insights/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_insights_match(f) }, { res, mode => distilled.json_body<SearchInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1455,7 @@ pub fn search_organization_insights(req: SearchOrganizationInsightsRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.SearchOrganizationInsights", method: "DevOpsGuru/SearchOrganizationInsights", system: "aws-api", attributes: [("url.template", .Str("/organization/insights/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_organization_insights_match(f) }, { res, mode => distilled.json_body<SearchOrganizationInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1518,7 @@ pub fn start_cost_estimation(req: StartCostEstimationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.StartCostEstimation", method: "DevOpsGuru/StartCostEstimation", system: "aws-api", attributes: [("url.template", .Str("/cost-estimation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_cost_estimation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1534,6 +1562,7 @@ pub fn update_event_sources_config(req: UpdateEventSourcesConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.UpdateEventSourcesConfig", method: "DevOpsGuru/UpdateEventSourcesConfig", system: "aws-api", attributes: [("url.template", .Str("/event-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_sources_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1582,6 +1611,7 @@ pub fn update_resource_collection(req: UpdateResourceCollectionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.UpdateResourceCollection", method: "DevOpsGuru/UpdateResourceCollection", system: "aws-api", attributes: [("url.template", .Str("/resource-collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_collection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1626,6 +1656,7 @@ pub fn update_service_integration(req: UpdateServiceIntegrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsGuru.UpdateServiceIntegration", method: "DevOpsGuru/UpdateServiceIntegration", system: "aws-api", attributes: [("url.template", .Str("/service-integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

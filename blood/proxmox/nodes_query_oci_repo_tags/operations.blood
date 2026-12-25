@@ -18,6 +18,7 @@ pub fn get_nodes_by_node_query_oci_repo_tags(req: GetNodesByNodeQueryOciRepoTags
     distilled.push_query(mut target, "reference", req.reference)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeQueryOciRepoTags", method: "NodesQueryOciRepoTags/GetNodesByNodeQueryOciRepoTags", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/query-oci-repo-tags")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

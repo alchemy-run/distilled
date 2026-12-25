@@ -18,6 +18,7 @@ pub fn cancel_logs(req: CancelLogsRequest) -> ()
     let target: str = "/logs/stream"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.CancelLogs", method: "Meilisearch/CancelLogs", system: "meilisearch-api", attributes: [("url.template", .Str("/logs/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -81,6 +82,7 @@ pub fn cancel_tasks(req: CancelTasksRequest) -> SummarizedTaskView
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meilisearch.CancelTasks", method: "Meilisearch/CancelTasks", system: "meilisearch-api", attributes: [("url.template", .Str("/tasks/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("uids", distilled.told(req.uids)), ("batchUids", distilled.told(req.batch_uids)), ("canceledBy", distilled.told(req.canceled_by)), ("types", distilled.told(req.types)), ("statuses", distilled.told(req.statuses)), ("indexUids", distilled.told(req.index_uids)), ("afterEnqueuedAt", distilled.told(req.after_enqueued_at)), ("beforeEnqueuedAt", distilled.told(req.before_enqueued_at)), ("afterStartedAt", distilled.told(req.after_started_at)), ("beforeStartedAt", distilled.told(req.before_started_at)), ("afterFinishedAt", distilled.told(req.after_finished_at)), ("beforeFinishedAt", distilled.told(req.before_finished_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_tasks_match(f) }, { res, mode => distilled.json_body<SummarizedTaskView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn chat(req: ChatRequest) -> CreateChatCompletionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Chat", method: "Meilisearch/Chat", system: "meilisearch-api", attributes: [("url.template", .Str("/chats/{workspace_uid}/chat/completions")), ("meilisearch.workspace_uid", .Str(req.workspace_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_uid", distilled.to_value(req.workspace_uid))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => chat_match(f) }, { res, mode => distilled.json_body<CreateChatCompletionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn clear_all_documents(req: ClearAllDocumentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.ClearAllDocuments", method: "Meilisearch/ClearAllDocuments", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("customMetadata", distilled.told(req.custom_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_all_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +195,7 @@ pub fn clear_rules(req: ClearRulesRequest) -> ()
     let target: str = "/dynamic-search-rules"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.ClearRules", method: "Meilisearch/ClearRules", system: "meilisearch-api", attributes: [("url.template", .Str("/dynamic-search-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -214,6 +219,7 @@ pub fn compact(req: CompactRequest) -> ()
     target.push("/compact")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meilisearch.Compact", method: "Meilisearch/Compact", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/compact")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +244,7 @@ pub fn compact_task_queue(req: CompactTaskQueueRequest) -> TaskCompactionSummary
     let target: str = "/tasks/compact"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meilisearch.CompactTaskQueue", method: "Meilisearch/CompactTaskQueue", system: "meilisearch-api", attributes: [("url.template", .Str("/tasks/compact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<TaskCompactionSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -266,6 +273,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> KeyView
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.CreateApiKey", method: "Meilisearch/CreateApiKey", system: "meilisearch-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<KeyView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -283,6 +291,7 @@ pub fn create_dump(req: CreateDumpRequest) -> ()
     let target: str = "/dumps"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meilisearch.CreateDump", method: "Meilisearch/CreateDump", system: "meilisearch-api", attributes: [("url.template", .Str("/dumps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -309,6 +318,7 @@ pub fn create_index(req: CreateIndexRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.CreateIndex", method: "Meilisearch/CreateIndex", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -340,6 +350,7 @@ pub fn create_index_field(req: CreateIndexFieldRequest) -> PaginationViewField
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.CreateIndexField", method: "Meilisearch/CreateIndexField", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/fields")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_field_match(f) }, { res, mode => distilled.json_body<PaginationViewField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +371,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> ()
     let target: str = "/snapshots"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meilisearch.CreateSnapshot", method: "Meilisearch/CreateSnapshot", system: "meilisearch-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -389,6 +401,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.CreateWebhook", method: "Meilisearch/CreateWebhook", system: "meilisearch-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +426,7 @@ pub fn delete_all(req: DeleteAllRequest) -> ()
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteAll", method: "Meilisearch/DeleteAll", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_all_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +451,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteApiKey", method: "Meilisearch/DeleteApiKey", system: "meilisearch-api", attributes: [("url.template", .Str("/keys/{key}")), ("meilisearch.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +476,7 @@ pub fn deletechat(req: DeletechatRequest) -> ()
     target.push("/settings/chat")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.Deletechat", method: "Meilisearch/Deletechat", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/chat")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletechat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +503,7 @@ pub fn delete_chat(req: DeleteChatRequest) -> ()
     target.push("/settings/chat")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteChat", method: "Meilisearch/DeleteChat", system: "meilisearch-api", attributes: [("url.template", .Str("/chats/{workspace_uid}")), ("meilisearch.workspace_uid", .Str(req.workspace_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_uid", distilled.to_value(req.workspace_uid)), ("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_chat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +528,7 @@ pub fn deletedictionary(req: DeletedictionaryRequest) -> ()
     target.push("/settings/dictionary")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.Deletedictionary", method: "Meilisearch/Deletedictionary", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/dictionary")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletedictionary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +553,7 @@ pub fn deletedisplayed_attributes(req: DeletedisplayedAttributesRequest) -> ()
     target.push("/settings/displayed-attributes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletedisplayedAttributes", method: "Meilisearch/DeletedisplayedAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/displayed-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletedisplayed_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +578,7 @@ pub fn deletedistinct_attribute(req: DeletedistinctAttributeRequest) -> ()
     target.push("/settings/distinct-attribute")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletedistinctAttribute", method: "Meilisearch/DeletedistinctAttribute", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/distinct-attribute")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletedistinct_attribute_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +608,7 @@ pub fn delete_document(req: DeleteDocumentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteDocument", method: "Meilisearch/DeleteDocument", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents/{document_id}")), ("meilisearch.index_uid", .Str(req.index_uid.clone())), ("meilisearch.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("document_id", distilled.to_value(req.document_id)), ("customMetadata", distilled.told(req.custom_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +641,7 @@ pub fn delete_documents_batch(req: DeleteDocumentsBatchRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteDocumentsBatch", method: "Meilisearch/DeleteDocumentsBatch", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents/delete-batch")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("customMetadata", distilled.told(req.custom_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_documents_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +676,7 @@ pub fn delete_documents_by_filter(req: DeleteDocumentsByFilterRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteDocumentsByFilter", method: "Meilisearch/DeleteDocumentsByFilter", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents/delete")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("customMetadata", distilled.told(req.custom_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_documents_by_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +701,7 @@ pub fn deleteembedders(req: DeleteembeddersRequest) -> ()
     target.push("/settings/embedders")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.Deleteembedders", method: "Meilisearch/Deleteembedders", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/embedders")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteembedders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +726,7 @@ pub fn deletefaceting(req: DeletefacetingRequest) -> ()
     target.push("/settings/faceting")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.Deletefaceting", method: "Meilisearch/Deletefaceting", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/faceting")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletefaceting_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +751,7 @@ pub fn deletefilterable_attributes(req: DeletefilterableAttributesRequest) -> ()
     target.push("/settings/filterable-attributes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletefilterableAttributes", method: "Meilisearch/DeletefilterableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/filterable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletefilterable_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +776,7 @@ pub fn deleteforeign_keys(req: DeleteforeignKeysRequest) -> ()
     target.push("/settings/foreign-keys")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteforeignKeys", method: "Meilisearch/DeleteforeignKeys", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/foreign-keys")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteforeign_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +800,7 @@ pub fn delete_index(req: DeleteIndexRequest) -> ()
     distilled.push_label(mut target, "index_uid", req.index_uid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteIndex", method: "Meilisearch/DeleteIndex", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +825,7 @@ pub fn deletelocalized_attributes(req: DeletelocalizedAttributesRequest) -> ()
     target.push("/settings/localized-attributes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletelocalizedAttributes", method: "Meilisearch/DeletelocalizedAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/localized-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletelocalized_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +850,7 @@ pub fn deletenon_separator_tokens(req: DeletenonSeparatorTokensRequest) -> ()
     target.push("/settings/non-separator-tokens")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletenonSeparatorTokens", method: "Meilisearch/DeletenonSeparatorTokens", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/non-separator-tokens")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletenon_separator_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +875,7 @@ pub fn deletepagination(req: DeletepaginationRequest) -> ()
     target.push("/settings/pagination")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.Deletepagination", method: "Meilisearch/Deletepagination", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/pagination")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletepagination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +900,7 @@ pub fn deleteproximity_precision(req: DeleteproximityPrecisionRequest) -> ()
     target.push("/settings/proximity-precision")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteproximityPrecision", method: "Meilisearch/DeleteproximityPrecision", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/proximity-precision")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteproximity_precision_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +925,7 @@ pub fn deleteranking_rules(req: DeleterankingRulesRequest) -> ()
     target.push("/settings/ranking-rules")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleterankingRules", method: "Meilisearch/DeleterankingRules", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/ranking-rules")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteranking_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +946,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> ()
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteRule", method: "Meilisearch/DeleteRule", system: "meilisearch-api", attributes: [("url.template", .Str("/dynamic-search-rules/{uid}")), ("meilisearch.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -934,6 +968,7 @@ pub fn deletesearchable_attributes(req: DeletesearchableAttributesRequest) -> ()
     target.push("/settings/searchable-attributes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletesearchableAttributes", method: "Meilisearch/DeletesearchableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/searchable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletesearchable_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +993,7 @@ pub fn deletesearch_cutoff_ms(req: DeletesearchCutoffMsRequest) -> ()
     target.push("/settings/search-cutoff-ms")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletesearchCutoffMs", method: "Meilisearch/DeletesearchCutoffMs", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/search-cutoff-ms")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletesearch_cutoff_ms_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1018,7 @@ pub fn deleteseparator_tokens(req: DeleteseparatorTokensRequest) -> ()
     target.push("/settings/separator-tokens")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteseparatorTokens", method: "Meilisearch/DeleteseparatorTokens", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/separator-tokens")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteseparator_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1043,7 @@ pub fn deletesortable_attributes(req: DeletesortableAttributesRequest) -> ()
     target.push("/settings/sortable-attributes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletesortableAttributes", method: "Meilisearch/DeletesortableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/sortable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletesortable_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1068,7 @@ pub fn deletestop_words(req: DeletestopWordsRequest) -> ()
     target.push("/settings/stop-words")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletestopWords", method: "Meilisearch/DeletestopWords", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/stop-words")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletestop_words_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1093,7 @@ pub fn deletesynonyms(req: DeletesynonymsRequest) -> ()
     target.push("/settings/synonyms")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.Deletesynonyms", method: "Meilisearch/Deletesynonyms", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/synonyms")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletesynonyms_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1119,6 +1159,7 @@ pub fn delete_tasks(req: DeleteTasksRequest) -> SummarizedTaskView
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteTasks", method: "Meilisearch/DeleteTasks", system: "meilisearch-api", attributes: [("url.template", .Str("/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("uids", distilled.told(req.uids)), ("batchUids", distilled.told(req.batch_uids)), ("canceledBy", distilled.told(req.canceled_by)), ("types", distilled.told(req.types)), ("statuses", distilled.told(req.statuses)), ("indexUids", distilled.told(req.index_uids)), ("afterEnqueuedAt", distilled.told(req.after_enqueued_at)), ("beforeEnqueuedAt", distilled.told(req.before_enqueued_at)), ("afterStartedAt", distilled.told(req.after_started_at)), ("beforeStartedAt", distilled.told(req.before_started_at)), ("afterFinishedAt", distilled.told(req.after_finished_at)), ("beforeFinishedAt", distilled.told(req.before_finished_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tasks_match(f) }, { res, mode => distilled.json_body<SummarizedTaskView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1185,7 @@ pub fn deletetypo_tolerance(req: DeletetypoToleranceRequest) -> ()
     target.push("/settings/typo-tolerance")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletetypoTolerance", method: "Meilisearch/DeletetypoTolerance", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/typo-tolerance")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deletetypo_tolerance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1210,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeleteWebhook", method: "Meilisearch/DeleteWebhook", system: "meilisearch-api", attributes: [("url.template", .Str("/webhooks/{uuid}")), ("meilisearch.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1235,7 @@ pub fn deleteword_position(req: DeletewordPositionRequest) -> ()
     target.push("/settings/word-position")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.DeletewordPosition", method: "Meilisearch/DeletewordPosition", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/word-position")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteword_position_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1233,6 +1277,7 @@ pub fn edit_documents_by_function(req: EditDocumentsByFunctionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.EditDocumentsByFunction", method: "Meilisearch/EditDocumentsByFunction", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents/edit")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("customMetadata", distilled.told(req.custom_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_documents_by_function_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1307,7 @@ pub fn export(req: ExportRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Export", method: "Meilisearch/Export", system: "meilisearch-api", attributes: [("url.template", .Str("/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1284,6 +1330,7 @@ pub fn get_all(req: GetAllRequest) -> SettingsUnchecked
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetAll", method: "Meilisearch/GetAll", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_all_match(f) }, { res, mode => distilled.json_body<SettingsUnchecked>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1354,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> KeyView
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetApiKey", method: "Meilisearch/GetApiKey", system: "meilisearch-api", attributes: [("url.template", .Str("/keys/{key}")), ("meilisearch.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<KeyView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1382,7 @@ pub fn get_batch(req: GetBatchRequest) -> BatchView
     distilled.push_label(mut target, "batch_id", req.batch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetBatch", method: "Meilisearch/GetBatch", system: "meilisearch-api", attributes: [("url.template", .Str("/batches/{batch_id}")), ("meilisearch.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("batch_id", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_match(f) }, { res, mode => distilled.json_body<BatchView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1450,7 @@ pub fn get_batches(req: GetBatchesRequest) -> AllBatches
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetBatches", method: "Meilisearch/GetBatches", system: "meilisearch-api", attributes: [("url.template", .Str("/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("reverse", distilled.told(req.reverse)), ("batchUids", distilled.told(req.batch_uids)), ("uids", distilled.told(req.uids)), ("canceledBy", distilled.told(req.canceled_by)), ("types", distilled.told(req.types)), ("statuses", distilled.told(req.statuses)), ("indexUids", distilled.told(req.index_uids)), ("afterEnqueuedAt", distilled.told(req.after_enqueued_at)), ("beforeEnqueuedAt", distilled.told(req.before_enqueued_at)), ("afterStartedAt", distilled.told(req.after_started_at)), ("beforeStartedAt", distilled.told(req.before_started_at)), ("afterFinishedAt", distilled.told(req.after_finished_at)), ("beforeFinishedAt", distilled.told(req.before_finished_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<AllBatches>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1420,6 +1470,7 @@ pub fn get_batches_stream(req: GetBatchesStreamRequest) -> ()
     let target: str = "/batches/stream"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetBatchesStream", method: "Meilisearch/GetBatchesStream", system: "meilisearch-api", attributes: [("url.template", .Str("/batches/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1441,6 +1492,7 @@ pub fn getchat(req: GetchatRequest) -> ChatSettings
     target.push("/settings/chat")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.Getchat", method: "Meilisearch/Getchat", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/chat")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getchat_match(f) }, { res, mode => distilled.json_body<ChatSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1467,6 +1519,7 @@ pub fn get_chat(req: GetChatRequest) -> ()
     target.push("/settings/chat")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetChat", method: "Meilisearch/GetChat", system: "meilisearch-api", attributes: [("url.template", .Str("/chats/{workspace_uid}")), ("meilisearch.workspace_uid", .Str(req.workspace_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_uid", distilled.to_value(req.workspace_uid)), ("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1544,7 @@ pub fn getdictionary(req: GetdictionaryRequest) -> Vec<str>
     target.push("/settings/dictionary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.Getdictionary", method: "Meilisearch/Getdictionary", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/dictionary")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getdictionary_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1570,7 @@ pub fn getdisplayed_attributes(req: GetdisplayedAttributesRequest) -> Vec<str>
     target.push("/settings/displayed-attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetdisplayedAttributes", method: "Meilisearch/GetdisplayedAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/displayed-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getdisplayed_attributes_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1541,6 +1596,7 @@ pub fn getdistinct_attribute(req: GetdistinctAttributeRequest) -> str
     target.push("/settings/distinct-attribute")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Meilisearch.GetdistinctAttribute", method: "Meilisearch/GetdistinctAttribute", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/distinct-attribute")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getdistinct_attribute_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1632,7 @@ pub fn get_document(req: GetDocumentRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetDocument", method: "Meilisearch/GetDocument", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents/{document_id}")), ("meilisearch.index_uid", .Str(req.index_uid.clone())), ("meilisearch.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("document_id", distilled.to_value(req.document_id)), ("fields", distilled.told(req.fields)), ("retrieveVectors", distilled.told(req.retrieve_vectors)), ("useNetwork", distilled.told(req.use_network))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_document_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1685,7 @@ pub fn get_documents(req: GetDocumentsRequest) -> PaginationViewValue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetDocuments", method: "Meilisearch/GetDocuments", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("fields", distilled.told(req.fields)), ("retrieveVectors", distilled.told(req.retrieve_vectors)), ("ids", distilled.told(req.ids)), ("filter", distilled.told(req.filter)), ("sort", distilled.told(req.sort)), ("useNetwork", distilled.told(req.use_network))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documents_match(f) }, { res, mode => distilled.json_body<PaginationViewValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1652,6 +1710,7 @@ pub fn getembedders(req: GetembeddersRequest) -> Map<str, SettingEmbeddingSettin
     target.push("/settings/embedders")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.Getembedders", method: "Meilisearch/Getembedders", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/embedders")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => getembedders_match(f) }, { res, mode => distilled.json_body<Map<str, SettingEmbeddingSettings>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1676,6 +1735,7 @@ pub fn getfaceting(req: GetfacetingRequest) -> FacetingSettings
     target.push("/settings/faceting")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.Getfaceting", method: "Meilisearch/Getfaceting", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/faceting")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getfaceting_match(f) }, { res, mode => distilled.json_body<FacetingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1754,7 @@ pub fn get_features(req: GetFeaturesRequest) -> RuntimeTogglableFeatures
     let target: str = "/experimental-features"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetFeatures", method: "Meilisearch/GetFeatures", system: "meilisearch-api", attributes: [("url.template", .Str("/experimental-features"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<RuntimeTogglableFeatures>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1716,6 +1777,7 @@ pub fn getfilterable_attributes(req: GetfilterableAttributesRequest) -> Vec<Filt
     target.push("/settings/filterable-attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetfilterableAttributes", method: "Meilisearch/GetfilterableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/filterable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getfilterable_attributes_match(f) }, { res, mode => distilled.json_body<Vec<FilterableAttributesRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1802,7 @@ pub fn getforeign_keys(req: GetforeignKeysRequest) -> Vec<ForeignKey>
     target.push("/settings/foreign-keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetforeignKeys", method: "Meilisearch/GetforeignKeys", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/foreign-keys")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getforeign_keys_match(f) }, { res, mode => distilled.json_body<Vec<ForeignKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1758,6 +1821,7 @@ pub fn get_health(req: GetHealthRequest) -> HealthResponse
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetHealth", method: "Meilisearch/GetHealth", system: "meilisearch-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<HealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1780,6 +1844,7 @@ pub fn get_index(req: GetIndexRequest) -> IndexView
     distilled.push_label(mut target, "index_uid", req.index_uid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetIndex", method: "Meilisearch/GetIndex", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { res, mode => distilled.json_body<IndexView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1876,7 @@ pub fn get_index_stats(req: GetIndexStatsRequest) -> IndexStats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetIndexStats", method: "Meilisearch/GetIndexStats", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/stats")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("showInternalDatabaseSizes", distilled.told(req.show_internal_database_sizes)), ("sizeFormat", distilled.told(req.size_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_stats_match(f) }, { res, mode => distilled.json_body<IndexStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1902,7 @@ pub fn getlocalized_attributes(req: GetlocalizedAttributesRequest) -> Vec<Locali
     target.push("/settings/localized-attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetlocalizedAttributes", method: "Meilisearch/GetlocalizedAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/localized-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getlocalized_attributes_match(f) }, { res, mode => distilled.json_body<Vec<LocalizedAttributesRuleView>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1872,6 +1939,7 @@ pub fn get_logs(req: GetLogsRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Meilisearch.GetLogs", method: "Meilisearch/GetLogs", system: "meilisearch-api", attributes: [("url.template", .Str("/logs/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1891,6 +1959,7 @@ pub fn get_metrics(req: GetMetricsRequest) -> ()
     let target: str = "/metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetMetrics", method: "Meilisearch/GetMetrics", system: "meilisearch-api", attributes: [("url.template", .Str("/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1908,6 +1977,7 @@ pub fn get_network(req: GetNetworkRequest) -> Network
     let target: str = "/network"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetNetwork", method: "Meilisearch/GetNetwork", system: "meilisearch-api", attributes: [("url.template", .Str("/network"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["searchApiKey", "writeApiKey"], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -1930,6 +2000,7 @@ pub fn getnon_separator_tokens(req: GetnonSeparatorTokensRequest) -> Vec<str>
     target.push("/settings/non-separator-tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetnonSeparatorTokens", method: "Meilisearch/GetnonSeparatorTokens", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/non-separator-tokens")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getnon_separator_tokens_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1954,6 +2025,7 @@ pub fn getpagination(req: GetpaginationRequest) -> PaginationSettings
     target.push("/settings/pagination")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.Getpagination", method: "Meilisearch/Getpagination", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/pagination")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getpagination_match(f) }, { res, mode => distilled.json_body<PaginationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1979,6 +2051,7 @@ pub fn getproximity_precision(req: GetproximityPrecisionRequest) -> ProximityPre
     target.push("/settings/proximity-precision")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetproximityPrecision", method: "Meilisearch/GetproximityPrecision", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/proximity-precision")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getproximity_precision_match(f) }, { res, mode => distilled.json_body<ProximityPrecisionView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2003,6 +2076,7 @@ pub fn getranking_rules(req: GetrankingRulesRequest) -> Vec<RankingRuleView>
     target.push("/settings/ranking-rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetrankingRules", method: "Meilisearch/GetrankingRules", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/ranking-rules")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getranking_rules_match(f) }, { res, mode => distilled.json_body<Vec<RankingRuleView>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2102,7 @@ pub fn get_rule(req: GetRuleRequest) -> DynamicSearchRule
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetRule", method: "Meilisearch/GetRule", system: "meilisearch-api", attributes: [("url.template", .Str("/dynamic-search-rules/{uid}")), ("meilisearch.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<DynamicSearchRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2128,7 @@ pub fn getsearchable_attributes(req: GetsearchableAttributesRequest) -> Vec<str>
     target.push("/settings/searchable-attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetsearchableAttributes", method: "Meilisearch/GetsearchableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/searchable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getsearchable_attributes_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2077,6 +2153,7 @@ pub fn getsearch_cutoff_ms(req: GetsearchCutoffMsRequest) -> i64
     target.push("/settings/search-cutoff-ms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetsearchCutoffMs", method: "Meilisearch/GetsearchCutoffMs", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/search-cutoff-ms")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getsearch_cutoff_ms_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2101,6 +2178,7 @@ pub fn getseparator_tokens(req: GetseparatorTokensRequest) -> Vec<str>
     target.push("/settings/separator-tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetseparatorTokens", method: "Meilisearch/GetseparatorTokens", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/separator-tokens")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getseparator_tokens_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2206,7 @@ pub fn get_settings(req: GetSettingsRequest) -> ()
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetSettings", method: "Meilisearch/GetSettings", system: "meilisearch-api", attributes: [("url.template", .Str("/chats/{workspace_uid}/settings")), ("meilisearch.workspace_uid", .Str(req.workspace_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_uid", distilled.to_value(req.workspace_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2182,6 +2261,7 @@ pub fn get_similar(req: GetSimilarRequest) -> GetSimilarResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetSimilar", method: "Meilisearch/GetSimilar", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/similar")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("id", distilled.to_value(req.id)), ("embedder", distilled.to_value(req.embedder)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("attributes_to_retrieve", distilled.told(req.attributes_to_retrieve)), ("retrieve_vectors", distilled.told(req.retrieve_vectors)), ("filter", distilled.told(req.filter)), ("show_ranking_score", distilled.told(req.show_ranking_score)), ("show_ranking_score_details", distilled.told(req.show_ranking_score_details)), ("show_performance_details", distilled.told(req.show_performance_details)), ("ranking_score_threshold", distilled.told(req.ranking_score_threshold))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_similar_match(f) }, { res, mode => distilled.json_body<GetSimilarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2207,6 +2287,7 @@ pub fn getsortable_attributes(req: GetsortableAttributesRequest) -> Vec<str>
     target.push("/settings/sortable-attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetsortableAttributes", method: "Meilisearch/GetsortableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/sortable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getsortable_attributes_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2231,6 +2312,7 @@ pub fn get_stats(req: GetStatsRequest) -> Stats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetStats", method: "Meilisearch/GetStats", system: "meilisearch-api", attributes: [("url.template", .Str("/stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("showInternalDatabaseSizes", distilled.told(req.show_internal_database_sizes)), ("sizeFormat", distilled.told(req.size_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<Stats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2252,6 +2334,7 @@ pub fn getstop_words(req: GetstopWordsRequest) -> Vec<str>
     target.push("/settings/stop-words")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetstopWords", method: "Meilisearch/GetstopWords", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/stop-words")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getstop_words_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2276,6 +2359,7 @@ pub fn getsynonyms(req: GetsynonymsRequest) -> Map<str, Vec<str>>
     target.push("/settings/synonyms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.Getsynonyms", method: "Meilisearch/Getsynonyms", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/synonyms")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getsynonyms_match(f) }, { res, mode => distilled.json_body<Map<str, Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2303,6 +2387,7 @@ pub fn get_target_rule(req: GetTargetRuleRequest) -> DynamicSearchRuleTarget
     target.push("/target")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetTargetRule", method: "Meilisearch/GetTargetRule", system: "meilisearch-api", attributes: [("url.template", .Str("/dynamic-search-rules/{uid}/target")), ("meilisearch.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_target_rule_match(f) }, { res, mode => distilled.json_body<DynamicSearchRuleTarget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2329,6 +2414,7 @@ pub fn get_task(req: GetTaskRequest) -> TaskView
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tasks/{task_id}"))]
     distilled.set_fact(mut facts, "meilisearch.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "Meilisearch.GetTask", method: "Meilisearch/GetTask", system: "meilisearch-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_match(f) }, { res, mode => distilled.json_body<TaskView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2445,7 @@ pub fn get_task_documents_file(req: GetTaskDocumentsFileRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tasks/{task_id}/documents"))]
     distilled.set_fact(mut facts, "meilisearch.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "Meilisearch.GetTaskDocumentsFile", method: "Meilisearch/GetTaskDocumentsFile", system: "meilisearch-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_documents_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2424,6 +2511,7 @@ pub fn get_tasks(req: GetTasksRequest) -> AllTasks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetTasks", method: "Meilisearch/GetTasks", system: "meilisearch-api", attributes: [("url.template", .Str("/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("reverse", distilled.told(req.reverse)), ("batchUids", distilled.told(req.batch_uids)), ("uids", distilled.told(req.uids)), ("canceledBy", distilled.told(req.canceled_by)), ("types", distilled.told(req.types)), ("statuses", distilled.told(req.statuses)), ("indexUids", distilled.told(req.index_uids)), ("afterEnqueuedAt", distilled.told(req.after_enqueued_at)), ("beforeEnqueuedAt", distilled.told(req.before_enqueued_at)), ("afterStartedAt", distilled.told(req.after_started_at)), ("beforeStartedAt", distilled.told(req.before_started_at)), ("afterFinishedAt", distilled.told(req.after_finished_at)), ("beforeFinishedAt", distilled.told(req.before_finished_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<AllTasks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2443,6 +2531,7 @@ pub fn get_tasks_stream(req: GetTasksStreamRequest) -> ()
     let target: str = "/tasks/stream"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetTasksStream", method: "Meilisearch/GetTasksStream", system: "meilisearch-api", attributes: [("url.template", .Str("/tasks/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2464,6 +2553,7 @@ pub fn gettypo_tolerance(req: GettypoToleranceRequest) -> TypoSettings
     target.push("/settings/typo-tolerance")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GettypoTolerance", method: "Meilisearch/GettypoTolerance", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/typo-tolerance")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gettypo_tolerance_match(f) }, { res, mode => distilled.json_body<TypoSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2481,6 +2571,7 @@ pub fn get_version(req: GetVersionRequest) -> VersionResponse
     let target: str = "/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetVersion", method: "Meilisearch/GetVersion", system: "meilisearch-api", attributes: [("url.template", .Str("/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<VersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2501,6 +2592,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetWebhook", method: "Meilisearch/GetWebhook", system: "meilisearch-api", attributes: [("url.template", .Str("/webhooks/{uuid}")), ("meilisearch.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2519,6 +2611,7 @@ pub fn get_webhooks(req: GetWebhooksRequest) -> WebhookResults
     let target: str = "/webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetWebhooks", method: "Meilisearch/GetWebhooks", system: "meilisearch-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<WebhookResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2540,6 +2633,7 @@ pub fn getword_position(req: GetwordPositionRequest) -> WordPositionSettings
     target.push("/settings/word-position")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.GetwordPosition", method: "Meilisearch/GetwordPosition", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/word-position")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => getword_position_match(f) }, { res, mode => distilled.json_body<WordPositionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2565,6 +2659,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> PaginationViewKeyView
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.ListApiKeys", method: "Meilisearch/ListApiKeys", system: "meilisearch-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<PaginationViewKeyView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2586,6 +2681,7 @@ pub fn list_indexes(req: ListIndexesRequest) -> PaginationViewIndexView
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.ListIndexes", method: "Meilisearch/ListIndexes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<PaginationViewIndexView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2611,6 +2707,7 @@ pub fn list_rules(req: ListRulesRequest) -> DynamicSearchRules
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.ListRules", method: "Meilisearch/ListRules", system: "meilisearch-api", attributes: [("url.template", .Str("/dynamic-search-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<DynamicSearchRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2627,6 +2724,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ()
     let target: str = "/chats"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.ListWorkspaces", method: "Meilisearch/ListWorkspaces", system: "meilisearch-api", attributes: [("url.template", .Str("/chats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2654,6 +2752,7 @@ pub fn mcp(req: McpRequest) -> McpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Mcp", method: "Meilisearch/Mcp", system: "meilisearch-api", attributes: [("url.template", .Str("/mcp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<McpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2679,6 +2778,7 @@ pub fn multi_search_with_post(req: MultiSearchWithPostRequest) -> MultiSearchWit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.MultiSearchWithPost", method: "Meilisearch/MultiSearchWithPost", system: "meilisearch-api", attributes: [("url.template", .Str("/multi-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<MultiSearchWithPostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2710,6 +2810,7 @@ pub fn patch_api_key(req: PatchApiKeyRequest) -> KeyView
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PatchApiKey", method: "Meilisearch/PatchApiKey", system: "meilisearch-api", attributes: [("url.template", .Str("/keys/{key}")), ("meilisearch.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_api_key_match(f) }, { res, mode => distilled.json_body<KeyView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2743,6 +2844,7 @@ pub fn patchchat(req: PatchchatRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Patchchat", method: "Meilisearch/Patchchat", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/chat")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patchchat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2872,7 @@ pub fn patchembedders(req: PatchembeddersRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Patchembedders", method: "Meilisearch/Patchembedders", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/embedders")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => patchembedders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2801,6 +2904,7 @@ pub fn patchfaceting(req: PatchfacetingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Patchfaceting", method: "Meilisearch/Patchfaceting", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/faceting")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patchfaceting_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2840,6 +2944,7 @@ pub fn patch_features(req: PatchFeaturesRequest) -> RuntimeTogglableFeatures
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PatchFeatures", method: "Meilisearch/PatchFeatures", system: "meilisearch-api", attributes: [("url.template", .Str("/experimental-features"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<RuntimeTogglableFeatures>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -2867,6 +2972,7 @@ pub fn patchpagination(req: PatchpaginationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Patchpagination", method: "Meilisearch/Patchpagination", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/pagination")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patchpagination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2909,6 +3015,7 @@ pub fn patch_settings(req: PatchSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PatchSettings", method: "Meilisearch/PatchSettings", system: "meilisearch-api", attributes: [("url.template", .Str("/chats/{workspace_uid}/settings")), ("meilisearch.workspace_uid", .Str(req.workspace_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_uid", distilled.to_value(req.workspace_uid))], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2943,6 +3050,7 @@ pub fn patchtypo_tolerance(req: PatchtypoToleranceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PatchtypoTolerance", method: "Meilisearch/PatchtypoTolerance", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/typo-tolerance")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patchtypo_tolerance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2973,6 +3081,7 @@ pub fn patchword_position(req: PatchwordPositionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PatchwordPosition", method: "Meilisearch/PatchwordPosition", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/word-position")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patchword_position_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3012,6 +3121,7 @@ pub fn post_documents_by_query(req: PostDocumentsByQueryRequest) -> PaginationVi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PostDocumentsByQuery", method: "Meilisearch/PostDocumentsByQuery", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents/fetch")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_documents_by_query_match(f) }, { res, mode => distilled.json_body<PaginationViewValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3041,6 +3151,7 @@ pub fn post_network_change(req: PostNetworkChangeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PostNetworkChange", method: "Meilisearch/PostNetworkChange", system: "meilisearch-api", attributes: [("url.template", .Str("/network/control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -3072,6 +3183,7 @@ pub fn post_render(req: PostRenderRequest) -> RenderResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PostRender", method: "Meilisearch/PostRender", system: "meilisearch-api", attributes: [("url.template", .Str("/render-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_render_match(f) }, { res, mode => distilled.json_body<RenderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3114,6 +3226,7 @@ pub fn post_similar(req: PostSimilarRequest) -> PostSimilarResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PostSimilar", method: "Meilisearch/PostSimilar", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/similar")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_similar_match(f) }, { res, mode => distilled.json_body<PostSimilarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3141,6 +3254,7 @@ pub fn putdictionary(req: PutdictionaryRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Putdictionary", method: "Meilisearch/Putdictionary", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/dictionary")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putdictionary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3168,6 +3282,7 @@ pub fn putdisplayed_attributes(req: PutdisplayedAttributesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutdisplayedAttributes", method: "Meilisearch/PutdisplayedAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/displayed-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putdisplayed_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3192,6 +3307,7 @@ pub fn putdistinct_attribute(req: PutdistinctAttributeRequest) -> ()
     target.push("/settings/distinct-attribute")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Meilisearch.PutdistinctAttribute", method: "Meilisearch/PutdistinctAttribute", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/distinct-attribute")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putdistinct_attribute_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3219,6 +3335,7 @@ pub fn putfilterable_attributes(req: PutfilterableAttributesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutfilterableAttributes", method: "Meilisearch/PutfilterableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/filterable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putfilterable_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3246,6 +3363,7 @@ pub fn putforeign_keys(req: PutforeignKeysRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutforeignKeys", method: "Meilisearch/PutforeignKeys", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/foreign-keys")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putforeign_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3273,6 +3391,7 @@ pub fn putlocalized_attributes(req: PutlocalizedAttributesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutlocalizedAttributes", method: "Meilisearch/PutlocalizedAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/localized-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putlocalized_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3300,6 +3419,7 @@ pub fn putnon_separator_tokens(req: PutnonSeparatorTokensRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutnonSeparatorTokens", method: "Meilisearch/PutnonSeparatorTokens", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/non-separator-tokens")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putnon_separator_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3327,6 +3447,7 @@ pub fn putproximity_precision(req: PutproximityPrecisionRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutproximityPrecision", method: "Meilisearch/PutproximityPrecision", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/proximity-precision")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putproximity_precision_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3354,6 +3475,7 @@ pub fn putranking_rules(req: PutrankingRulesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutrankingRules", method: "Meilisearch/PutrankingRules", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/ranking-rules")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putranking_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3381,6 +3503,7 @@ pub fn putsearchable_attributes(req: PutsearchableAttributesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutsearchableAttributes", method: "Meilisearch/PutsearchableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/searchable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putsearchable_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3405,6 +3528,7 @@ pub fn putsearch_cutoff_ms(req: PutsearchCutoffMsRequest) -> ()
     target.push("/settings/search-cutoff-ms")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Meilisearch.PutsearchCutoffMs", method: "Meilisearch/PutsearchCutoffMs", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/search-cutoff-ms")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putsearch_cutoff_ms_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3432,6 +3556,7 @@ pub fn putseparator_tokens(req: PutseparatorTokensRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutseparatorTokens", method: "Meilisearch/PutseparatorTokens", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/separator-tokens")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putseparator_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3459,6 +3584,7 @@ pub fn putsortable_attributes(req: PutsortableAttributesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutsortableAttributes", method: "Meilisearch/PutsortableAttributes", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/sortable-attributes")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putsortable_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3486,6 +3612,7 @@ pub fn putstop_words(req: PutstopWordsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.PutstopWords", method: "Meilisearch/PutstopWords", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/stop-words")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putstop_words_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3513,6 +3640,7 @@ pub fn putsynonyms(req: PutsynonymsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Putsynonyms", method: "Meilisearch/Putsynonyms", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/synonyms")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => putsynonyms_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3558,6 +3686,7 @@ pub fn replace_documents(req: ReplaceDocumentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meilisearch.ReplaceDocuments", method: "Meilisearch/ReplaceDocuments", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("primaryKey", distilled.told(req.primary_key)), ("csvDelimiter", distilled.told(req.csv_delimiter)), ("customMetadata", distilled.told(req.custom_metadata)), ("skipCreation", distilled.told(req.skip_creation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3585,6 +3714,7 @@ pub fn reset_settings(req: ResetSettingsRequest) -> ()
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.ResetSettings", method: "Meilisearch/ResetSettings", system: "meilisearch-api", attributes: [("url.template", .Str("/chats/{workspace_uid}/settings")), ("meilisearch.workspace_uid", .Str(req.workspace_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_uid", distilled.to_value(req.workspace_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3633,6 +3763,7 @@ pub fn search(req: SearchRequest) -> FacetSearchResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.Search", method: "Meilisearch/Search", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/facet-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_match(f) }, { res, mode => distilled.json_body<FacetSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3657,6 +3788,7 @@ pub fn search_deletefacet(req: SearchDeletefacetRequest) -> ()
     target.push("/settings/facet-search")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.SearchDeletefacet", method: "Meilisearch/SearchDeletefacet", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/facet-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_deletefacet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3681,6 +3813,7 @@ pub fn search_deleteprefix(req: SearchDeleteprefixRequest) -> ()
     target.push("/settings/prefix-search")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meilisearch.SearchDeleteprefix", method: "Meilisearch/SearchDeleteprefix", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/prefix-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_deleteprefix_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3705,6 +3838,7 @@ pub fn search_getfacet(req: SearchGetfacetRequest) -> bool
     target.push("/settings/facet-search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.SearchGetfacet", method: "Meilisearch/SearchGetfacet", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/facet-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_getfacet_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3729,6 +3863,7 @@ pub fn search_getprefix(req: SearchGetprefixRequest) -> PrefixSearchSettings
     target.push("/settings/prefix-search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.SearchGetprefix", method: "Meilisearch/SearchGetprefix", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/prefix-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_getprefix_match(f) }, { res, mode => distilled.json_body<PrefixSearchSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3753,6 +3888,7 @@ pub fn search_putfacet(req: SearchPutfacetRequest) -> ()
     target.push("/settings/facet-search")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Meilisearch.SearchPutfacet", method: "Meilisearch/SearchPutfacet", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/facet-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_putfacet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3780,6 +3916,7 @@ pub fn search_putprefix(req: SearchPutprefixRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.SearchPutprefix", method: "Meilisearch/SearchPutprefix", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings/prefix-search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_putprefix_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3843,6 +3980,7 @@ pub fn search_with_post(req: SearchWithPostRequest) -> SearchWithPostResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.SearchWithPost", method: "Meilisearch/SearchWithPost", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_with_post_match(f) }, { res, mode => distilled.json_body<SearchWithPostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3975,6 +4113,7 @@ pub fn search_with_url_query(req: SearchWithUrlQueryRequest) -> SearchWithUrlQue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meilisearch.SearchWithUrlQuery", method: "Meilisearch/SearchWithUrlQuery", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/search")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("q", distilled.told(req.q)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("hitsPerPage", distilled.told(req.hits_per_page)), ("attributesToRetrieve", distilled.told(req.attributes_to_retrieve)), ("attributesToCrop", distilled.told(req.attributes_to_crop)), ("cropLength", distilled.told(req.crop_length)), ("cropMarker", distilled.told(req.crop_marker)), ("attributesToHighlight", distilled.told(req.attributes_to_highlight)), ("highlightPreTag", distilled.told(req.highlight_pre_tag)), ("highlightPostTag", distilled.told(req.highlight_post_tag)), ("showMatchesPosition", distilled.told(req.show_matches_position)), ("filter", distilled.told(req.filter)), ("sort", distilled.told(req.sort)), ("distinct", distilled.told(req.distinct)), ("facets", distilled.told(req.facets)), ("matchingStrategy", distilled.told(req.matching_strategy)), ("attributesToSearchOn", distilled.told(req.attributes_to_search_on)), ("rankingScoreThreshold", distilled.told(req.ranking_score_threshold)), ("locales", distilled.told(req.locales)), ("hybridEmbedder", distilled.told(req.hybrid_embedder)), ("hybridSemanticRatio", distilled.told(req.hybrid_semantic_ratio)), ("vector", distilled.told(req.vector)), ("retrieveVectors", distilled.told(req.retrieve_vectors)), ("personalizeUserContext", distilled.told(req.personalize_user_context)), ("useNetwork", distilled.told(req.use_network)), ("showRankingScore", distilled.told(req.show_ranking_score)), ("showRankingScoreDetails", distilled.told(req.show_ranking_score_details)), ("showPerformanceDetails", distilled.told(req.show_performance_details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_with_url_query_match(f) }, { res, mode => distilled.json_body<SearchWithUrlQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4001,6 +4140,7 @@ pub fn swap_indexes(req: SwapIndexesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.SwapIndexes", method: "Meilisearch/SwapIndexes", system: "meilisearch-api", attributes: [("url.template", .Str("/swap-indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -4053,6 +4193,7 @@ pub fn update_all(req: UpdateAllRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateAll", method: "Meilisearch/UpdateAll", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/settings")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_all_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4102,6 +4243,7 @@ pub fn update_documents(req: UpdateDocumentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateDocuments", method: "Meilisearch/UpdateDocuments", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}/documents")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid)), ("primaryKey", distilled.told(req.primary_key)), ("csvDelimiter", distilled.told(req.csv_delimiter)), ("customMetadata", distilled.told(req.custom_metadata)), ("skipCreation", distilled.told(req.skip_creation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4138,6 +4280,7 @@ pub fn update_index(req: UpdateIndexRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateIndex", method: "Meilisearch/UpdateIndex", system: "meilisearch-api", attributes: [("url.template", .Str("/indexes/{index_uid}")), ("meilisearch.index_uid", .Str(req.index_uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("index_uid", distilled.to_value(req.index_uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4172,6 +4315,7 @@ pub fn update_network(req: UpdateNetworkRequest) -> Network
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateNetwork", method: "Meilisearch/UpdateNetwork", system: "meilisearch-api", attributes: [("url.template", .Str("/network"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["searchApiKey", "writeApiKey"], ["searchApiKey", "writeApiKey"], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -4201,6 +4345,7 @@ pub fn update_or_create_rule(req: UpdateOrCreateRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateOrCreateRule", method: "Meilisearch/UpdateOrCreateRule", system: "meilisearch-api", attributes: [("url.template", .Str("/dynamic-search-rules/{uid}")), ("meilisearch.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -4225,6 +4370,7 @@ pub fn update_stderr_target(req: UpdateStderrTargetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateStderrTarget", method: "Meilisearch/UpdateStderrTarget", system: "meilisearch-api", attributes: [("url.template", .Str("/logs/stderr"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meilisearch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meilisearch.api_error(found.id, failure)
@@ -4254,6 +4400,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Meilisearch.UpdateWebhook", method: "Meilisearch/UpdateWebhook", system: "meilisearch-api", attributes: [("url.template", .Str("/webhooks/{uuid}")), ("meilisearch.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

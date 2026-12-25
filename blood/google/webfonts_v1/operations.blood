@@ -39,6 +39,7 @@ pub fn list_webfonts(req: ListWebfontsRequest) -> WebfontList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webfonts.ListWebfonts", method: "webfonts/ListWebfonts", system: "gcp-api", attributes: [("gcp.client.service", .Str("webfonts")), ("url.template", .Str("v1/webfonts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("family", distilled.told(req.family)), ("capability", distilled.told(req.capability)), ("sort", distilled.told(req.sort)), ("category", distilled.told(req.category)), ("subset", distilled.told(req.subset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webfonts_match(f) }, { res, mode => distilled.json_body<WebfontList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

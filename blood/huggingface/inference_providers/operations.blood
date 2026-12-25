@@ -25,6 +25,7 @@ pub fn create_provider_mapping(req: CreateProviderMappingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/partners/{provider}/models"))]
     distilled.set_fact(mut facts, "huggingface.provider", .Str(req.provider.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CreateProviderMapping", method: "InferenceProviders/CreateProviderMapping", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn default_billing_entity(req: DefaultBillingEntityRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DefaultBillingEntity", method: "InferenceProviders/DefaultBillingEntity", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/inference-providers/default-billing-entity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn reorder_inference_providers(req: ReorderInferenceProvidersRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReorderInferenceProviders", method: "InferenceProviders/ReorderInferenceProviders", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/inference-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn set_provider_key(req: SetProviderKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetProviderKey", method: "InferenceProviders/SetProviderKey", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/inference-providers/api-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn set_spending_limit(req: SetSpendingLimitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetSpendingLimit", method: "InferenceProviders/SetSpendingLimit", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/inference-providers/usage-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -131,6 +136,7 @@ pub fn update_mapping_status(req: UpdateMappingStatusRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/partners/{provider}/models/{mappingId}/status")), ("huggingface.mapping_id", .Str(req.mapping_id.clone()))]
     distilled.set_fact(mut facts, "huggingface.provider", .Str(req.provider.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.UpdateMappingStatus", method: "InferenceProviders/UpdateMappingStatus", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("mappingId", distilled.to_value(req.mapping_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

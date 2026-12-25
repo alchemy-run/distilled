@@ -34,6 +34,7 @@ pub fn delete_nodes_by_node_lxc_by_vmid(req: DeleteNodesByNodeLxcByVmidRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeLxcByVmid", method: "NodesLxc/DeleteNodesByNodeLxcByVmid", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("destroy-unreferenced-disks", distilled.told(req.destroy_unreferenced_disks)), ("force", distilled.told(req.force)), ("node", distilled.to_value(req.node)), ("purge", distilled.told(req.purge)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodes_by_node_lxc_by_vmid_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn delete_nodes_by_node_lxc_by_vmid_firewall_aliases_by_name(req: DeleteNode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/aliases/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeLxcByVmidFirewallAliasesByName", method: "NodesLxc/DeleteNodesByNodeLxcByVmidFirewallAliasesByName", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("digest", distilled.told(req.digest)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodes_by_node_lxc_by_vmid_firewall_aliases_by_name_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn delete_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name(req: DeleteNodesB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeLxcByVmidFirewallIpsetByName", method: "NodesLxc/DeleteNodesByNodeLxcByVmidFirewallIpsetByName", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("force", distilled.told(req.force)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn delete_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_by_cidr(req: Dele
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}/{cidr}")), ("proxmox.cidr", .Str(req.cidr.clone())), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeLxcByVmidFirewallIpsetByNameByCidr", method: "NodesLxc/DeleteNodesByNodeLxcByVmidFirewallIpsetByNameByCidr", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cidr", distilled.to_value(req.cidr)), ("digest", distilled.told(req.digest)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_by_cidr_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +169,7 @@ pub fn delete_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos(req: DeleteNodesBy
     distilled.set_fact(mut facts, "proxmox.pos", .Int(req.pos))
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeLxcByVmidFirewallRulesByPos", method: "NodesLxc/DeleteNodesByNodeLxcByVmidFirewallRulesByPos", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("digest", distilled.told(req.digest)), ("node", distilled.to_value(req.node)), ("pos", distilled.to_value(req.pos)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +202,7 @@ pub fn delete_nodes_by_node_lxc_by_vmid_snapshot_by_snapname(req: DeleteNodesByN
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot/{snapname}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.snapname", .Str(req.snapname.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeLxcByVmidSnapshotBySnapname", method: "NodesLxc/DeleteNodesByNodeLxcByVmidSnapshotBySnapname", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("force", distilled.told(req.force)), ("node", distilled.to_value(req.node)), ("snapname", distilled.to_value(req.snapname)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +222,7 @@ pub fn get_nodes_by_node_lxc(req: GetNodesByNodeLxcRequest) -> Vec<GetNodesByNod
     target.push("/lxc")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxc", method: "NodesLxc/GetNodesByNodeLxc", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/lxc")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -240,6 +247,7 @@ pub fn get_nodes_by_node_lxc_by_vmid(req: GetNodesByNodeLxcByVmidRequest) -> Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmid", method: "NodesLxc/GetNodesByNodeLxcByVmid", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +282,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_config(req: GetNodesByNodeLxcByVmidConfigRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/config")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidConfig", method: "NodesLxc/GetNodesByNodeLxcByVmidConfig", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("current", distilled.told(req.current)), ("node", distilled.to_value(req.node)), ("snapshot", distilled.told(req.snapshot)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_config_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +315,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_feature(req: GetNodesByNodeLxcByVmidFeature
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/feature")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFeature", method: "NodesLxc/GetNodesByNodeLxcByVmidFeature", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("feature", distilled.to_value(req.feature)), ("node", distilled.to_value(req.node)), ("snapname", distilled.told(req.snapname)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_feature_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidFeatureResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +344,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall(req: GetNodesByNodeLxcByVmidFirewa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewall", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewall", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +373,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_aliases(req: GetNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/aliases")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallAliases", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallAliases", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_aliases_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidFirewallAliasesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +403,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_aliases_by_name(req: GetNodesByNod
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/aliases/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallAliasesByName", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallAliasesByName", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_aliases_by_name_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +432,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_ipset(req: GetNodesByNodeLxcByVmid
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallIpset", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallIpset", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_ipset_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidFirewallIpsetResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +462,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name(req: GetNodesByNodeL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallIpsetByName", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallIpsetByName", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidFirewallIpsetByNameResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +494,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_by_cidr(req: GetNode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}/{cidr}")), ("proxmox.cidr", .Str(req.cidr.clone())), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallIpsetByNameByCidr", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallIpsetByNameByCidr", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cidr", distilled.to_value(req.cidr)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_by_cidr_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +535,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_log(req: GetNodesByNodeLxcByVmidFi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/log")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallLog", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallLog", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("since", distilled.told(req.since)), ("start", distilled.told(req.start)), ("until", distilled.told(req.until)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_log_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidFirewallLogResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +564,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_options(req: GetNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/options")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallOptions", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallOptions", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_options_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidFirewallOptionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +596,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_refs(req: GetNodesByNodeLxcByVmidF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/refs")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallRefs", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallRefs", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("type", distilled.told(req.r#type)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_refs_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidFirewallRefsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +625,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_rules(req: GetNodesByNodeLxcByVmid
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/rules")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallRules", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallRules", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_rules_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidFirewallRulesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +656,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos(req: GetNodesByNodeLx
     distilled.set_fact(mut facts, "proxmox.pos", .Int(req.pos))
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidFirewallRulesByPos", method: "NodesLxc/GetNodesByNodeLxcByVmidFirewallRulesByPos", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("pos", distilled.to_value(req.pos)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidFirewallRulesByPosResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +685,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_interfaces(req: GetNodesByNodeLxcByVmidInte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/interfaces")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidInterfaces", method: "NodesLxc/GetNodesByNodeLxcByVmidInterfaces", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_interfaces_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidInterfacesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +717,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_migrate(req: GetNodesByNodeLxcByVmidMigrate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/migrate")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidMigrate", method: "NodesLxc/GetNodesByNodeLxcByVmidMigrate", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("target", distilled.told(req.target)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_migrate_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidMigrateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +748,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_mtunnelwebsocket(req: GetNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/mtunnelwebsocket")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidMtunnelwebsocket", method: "NodesLxc/GetNodesByNodeLxcByVmidMtunnelwebsocket", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("socket", distilled.to_value(req.socket)), ("ticket", distilled.told_secret(true)), ("vmid", distilled.to_value(req.vmid))], ["ticket"], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_mtunnelwebsocket_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidMtunnelwebsocketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +777,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_pending(req: GetNodesByNodeLxcByVmidPending
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/pending")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidPending", method: "NodesLxc/GetNodesByNodeLxcByVmidPending", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_pending_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidPendingResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +811,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_rrd(req: GetNodesByNodeLxcByVmidRrdRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/rrd")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidRrd", method: "NodesLxc/GetNodesByNodeLxcByVmidRrd", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cf", distilled.told(req.cf)), ("ds", distilled.to_value(req.ds)), ("node", distilled.to_value(req.node)), ("timeframe", distilled.to_value(req.timeframe)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_rrd_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidRrdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +844,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_rrddata(req: GetNodesByNodeLxcByVmidRrddata
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/rrddata")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidRrddata", method: "NodesLxc/GetNodesByNodeLxcByVmidRrddata", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cf", distilled.told(req.cf)), ("node", distilled.to_value(req.node)), ("timeframe", distilled.to_value(req.timeframe)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_rrddata_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +873,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_snapshot(req: GetNodesByNodeLxcByVmidSnapsh
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidSnapshot", method: "NodesLxc/GetNodesByNodeLxcByVmidSnapshot", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_snapshot_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidSnapshotResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +903,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_snapshot_by_snapname(req: GetNodesByNodeLxc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot/{snapname}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.snapname", .Str(req.snapname.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidSnapshotBySnapname", method: "NodesLxc/GetNodesByNodeLxcByVmidSnapshotBySnapname", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("snapname", distilled.to_value(req.snapname)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -905,6 +934,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_config(req: GetNodesBy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/config")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.snapname", .Str(req.snapname.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidSnapshotBySnapnameConfig", method: "NodesLxc/GetNodesByNodeLxcByVmidSnapshotBySnapnameConfig", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("snapname", distilled.to_value(req.snapname)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_config_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -933,6 +963,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_status(req: GetNodesByNodeLxcByVmidStatusRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidStatus", method: "NodesLxc/GetNodesByNodeLxcByVmidStatus", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_status_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeLxcByVmidStatusResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +992,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_status_current(req: GetNodesByNodeLxcByVmid
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/current")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidStatusCurrent", method: "NodesLxc/GetNodesByNodeLxcByVmidStatusCurrent", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_status_current_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidStatusCurrentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1023,7 @@ pub fn get_nodes_by_node_lxc_by_vmid_vncwebsocket(req: GetNodesByNodeLxcByVmidVn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/vncwebsocket")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeLxcByVmidVncwebsocket", method: "NodesLxc/GetNodesByNodeLxcByVmidVncwebsocket", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("port", distilled.to_value(req.port)), ("vmid", distilled.to_value(req.vmid)), ("vncticket", distilled.told_secret(true))], ["vncticket"], [], []) }
     match move distilled.execute(op, to, call, { f => get_nodes_by_node_lxc_by_vmid_vncwebsocket_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeLxcByVmidVncwebsocketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1095,6 +1128,7 @@ pub fn post_nodes_by_node_lxc(req: PostNodesByNodeLxcRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxc", method: "NodesLxc/PostNodesByNodeLxc", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/lxc")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -1136,6 +1170,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_clone(req: PostNodesByNodeLxcByVmidCloneRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/clone")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidClone", method: "NodesLxc/PostNodesByNodeLxcByVmidClone", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_clone_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1172,6 +1207,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_firewall_aliases(req: PostNodesByNodeLxcBy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/aliases")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidFirewallAliases", method: "NodesLxc/PostNodesByNodeLxcByVmidFirewallAliases", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_firewall_aliases_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1245,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_firewall_ipset(req: PostNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidFirewallIpset", method: "NodesLxc/PostNodesByNodeLxcByVmidFirewallIpset", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_firewall_ipset_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1285,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name(req: PostNodesByNod
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidFirewallIpsetByName", method: "NodesLxc/PostNodesByNodeLxcByVmidFirewallIpsetByName", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1334,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_firewall_rules(req: PostNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/rules")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidFirewallRules", method: "NodesLxc/PostNodesByNodeLxcByVmidFirewallRules", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_firewall_rules_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1381,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_migrate(req: PostNodesByNodeLxcByVmidMigra
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/migrate")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidMigrate", method: "NodesLxc/PostNodesByNodeLxcByVmidMigrate", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_migrate_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1385,6 +1425,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_move_volume(req: PostNodesByNodeLxcByVmidM
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/move_volume")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidMoveVolume", method: "NodesLxc/PostNodesByNodeLxcByVmidMoveVolume", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_move_volume_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1461,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_mtunnel(req: PostNodesByNodeLxcByVmidMtunn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/mtunnel")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidMtunnel", method: "NodesLxc/PostNodesByNodeLxcByVmidMtunnel", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], ["ticket"], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_mtunnel_match(f) }, { res, mode => distilled.json_body<PostNodesByNodeLxcByVmidMtunnelResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1513,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_remote_migrate(req: PostNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/remote_migrate")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidRemoteMigrate", method: "NodesLxc/PostNodesByNodeLxcByVmidRemoteMigrate", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_remote_migrate_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1549,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_snapshot(req: PostNodesByNodeLxcByVmidSnap
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidSnapshot", method: "NodesLxc/PostNodesByNodeLxcByVmidSnapshot", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_snapshot_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1588,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_rollback(req: PostNod
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/rollback")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.snapname", .Str(req.snapname.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidSnapshotBySnapnameRollback", method: "NodesLxc/PostNodesByNodeLxcByVmidSnapshotBySnapnameRollback", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("snapname", distilled.to_value(req.snapname)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_rollback_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1578,6 +1623,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_spiceproxy(req: PostNodesByNodeLxcByVmidSp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/spiceproxy")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidSpiceproxy", method: "NodesLxc/PostNodesByNodeLxcByVmidSpiceproxy", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_spiceproxy_match(f) }, { res, mode => distilled.json_body<PostNodesByNodeLxcByVmidSpiceproxyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1612,6 +1658,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_status_reboot(req: PostNodesByNodeLxcByVmi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/reboot")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidStatusReboot", method: "NodesLxc/PostNodesByNodeLxcByVmidStatusReboot", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_status_reboot_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1640,6 +1687,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_status_resume(req: PostNodesByNodeLxcByVmi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/resume")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidStatusResume", method: "NodesLxc/PostNodesByNodeLxcByVmidStatusResume", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_status_resume_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1725,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_status_shutdown(req: PostNodesByNodeLxcByV
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/shutdown")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidStatusShutdown", method: "NodesLxc/PostNodesByNodeLxcByVmidStatusShutdown", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_status_shutdown_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1765,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_status_start(req: PostNodesByNodeLxcByVmid
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/start")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidStatusStart", method: "NodesLxc/PostNodesByNodeLxcByVmidStatusStart", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_status_start_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1755,6 +1805,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_status_stop(req: PostNodesByNodeLxcByVmidS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/stop")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidStatusStop", method: "NodesLxc/PostNodesByNodeLxcByVmidStatusStop", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_status_stop_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1783,6 +1834,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_status_suspend(req: PostNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/status/suspend")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidStatusSuspend", method: "NodesLxc/PostNodesByNodeLxcByVmidStatusSuspend", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_status_suspend_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1863,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_template(req: PostNodesByNodeLxcByVmidTemp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/template")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidTemplate", method: "NodesLxc/PostNodesByNodeLxcByVmidTemplate", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_template_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1839,6 +1892,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_termproxy(req: PostNodesByNodeLxcByVmidTer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/termproxy")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidTermproxy", method: "NodesLxc/PostNodesByNodeLxcByVmidTermproxy", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], ["ticket"], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_termproxy_match(f) }, { res, mode => distilled.json_body<PostNodesByNodeLxcByVmidTermproxyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1931,7 @@ pub fn post_nodes_by_node_lxc_by_vmid_vncproxy(req: PostNodesByNodeLxcByVmidVncp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/vncproxy")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeLxcByVmidVncproxy", method: "NodesLxc/PostNodesByNodeLxcByVmidVncproxy", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], ["password", "ticket"], []) }
     match move distilled.execute(op, to, call, { f => post_nodes_by_node_lxc_by_vmid_vncproxy_match(f) }, { res, mode => distilled.json_body<PostNodesByNodeLxcByVmidVncproxyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1965,6 +2020,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_config(req: PutNodesByNodeLxcByVmidConfigRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/config")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidConfig", method: "NodesLxc/PutNodesByNodeLxcByVmidConfig", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2003,6 +2059,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_firewall_aliases_by_name(req: PutNodesByNod
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/aliases/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidFirewallAliasesByName", method: "NodesLxc/PutNodesByNodeLxcByVmidFirewallAliasesByName", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_firewall_aliases_by_name_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2101,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_by_cidr(req: PutNode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/ipset/{name}/{cidr}")), ("proxmox.cidr", .Str(req.cidr.clone())), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidFirewallIpsetByNameByCidr", method: "NodesLxc/PutNodesByNodeLxcByVmidFirewallIpsetByNameByCidr", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cidr", distilled.to_value(req.cidr)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_firewall_ipset_by_name_by_cidr_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2101,6 +2159,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_firewall_options(req: PutNodesByNodeLxcByVm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/firewall/options")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidFirewallOptions", method: "NodesLxc/PutNodesByNodeLxcByVmidFirewallOptions", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_firewall_options_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2152,6 +2211,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos(req: PutNodesByNodeLx
     distilled.set_fact(mut facts, "proxmox.pos", .Int(req.pos))
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidFirewallRulesByPos", method: "NodesLxc/PutNodesByNodeLxcByVmidFirewallRulesByPos", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("pos", distilled.to_value(req.pos)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_firewall_rules_by_pos_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2188,6 +2248,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_resize(req: PutNodesByNodeLxcByVmidResizeRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/resize")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidResize", method: "NodesLxc/PutNodesByNodeLxcByVmidResize", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_resize_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2224,6 +2285,7 @@ pub fn put_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_config(req: PutNodesBy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/lxc/{vmid}/snapshot/{snapname}/config")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.snapname", .Str(req.snapname.clone()))]
     distilled.set_fact(mut facts, "proxmox.vmid", .Int(req.vmid))
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeLxcByVmidSnapshotBySnapnameConfig", method: "NodesLxc/PutNodesByNodeLxcByVmidSnapshotBySnapnameConfig", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("snapname", distilled.to_value(req.snapname)), ("vmid", distilled.to_value(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_nodes_by_node_lxc_by_vmid_snapshot_by_snapname_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

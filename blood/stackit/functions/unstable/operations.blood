@@ -31,6 +31,7 @@ pub fn create_function(req: CreateFunctionRequest) -> Function
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateFunction", method: "Functions/CreateFunction", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_pull_credential(req: CreatePullCredentialRequest) -> PullCredentia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreatePullCredential", method: "Functions/CreatePullCredential", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/pull-credentials")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<PullCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn create_revision(req: CreateRevisionRequest) -> Revision
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateRevision", method: "Functions/CreateRevision", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}/revisions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -114,6 +117,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> ()
     distilled.push_label(mut target, "functionId", req.function_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteFunction", method: "Functions/DeleteFunction", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn delete_pull_credential(req: DeletePullCredentialRequest) -> ()
     distilled.push_label(mut target, "pullCredentialId", req.pull_credential_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeletePullCredential", method: "Functions/DeletePullCredential", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/pull-credentials/{pullCredentialId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.pull_credential_id", .Str(req.pull_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("pullCredentialId", distilled.to_value(req.pull_credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn delete_revision(req: DeleteRevisionRequest) -> ()
     distilled.push_label(mut target, "revisionId", req.revision_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRevision", method: "Functions/DeleteRevision", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}/revisions/{revisionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone())), ("stackit.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn get_function(req: GetFunctionRequest) -> Function
     distilled.push_label(mut target, "functionId", req.function_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetFunction", method: "Functions/GetFunction", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn get_pull_credential(req: GetPullCredentialRequest) -> PullCredential
     distilled.push_label(mut target, "pullCredentialId", req.pull_credential_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetPullCredential", method: "Functions/GetPullCredential", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/pull-credentials/{pullCredentialId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.pull_credential_id", .Str(req.pull_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("pullCredentialId", distilled.to_value(req.pull_credential_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<PullCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -205,6 +213,7 @@ pub fn get_revision(req: GetRevisionRequest) -> Revision
     distilled.push_label(mut target, "revisionId", req.revision_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetRevision", method: "Functions/GetRevision", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}/revisions/{revisionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone())), ("stackit.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -221,6 +230,7 @@ pub fn list_functions2(req: ListFunctionsRequest) -> ListFunctions
     target.push("/functions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListFunctions2", method: "Functions/ListFunctions2", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListFunctions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -238,6 +248,7 @@ pub fn list_pull_credentials2(req: ListPullCredentialsRequest) -> ListPullCreden
     target.push("/pull-credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPullCredentials2", method: "Functions/ListPullCredentials2", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/pull-credentials")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListPullCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -256,6 +267,7 @@ pub fn list_revisions2(req: ListRevisionsRequest) -> ListRevisions
     target.push("/revisions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRevisions2", method: "Functions/ListRevisions2", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}/revisions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListRevisions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -280,6 +292,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> Function
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateFunction", method: "Functions/UpdateFunction", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -308,6 +321,7 @@ pub fn update_pull_credential(req: UpdatePullCredentialRequest) -> PullCredentia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdatePullCredential", method: "Functions/UpdatePullCredential", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/pull-credentials/{pullCredentialId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.pull_credential_id", .Str(req.pull_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("pullCredentialId", distilled.to_value(req.pull_credential_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<PullCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -334,6 +348,7 @@ pub fn update_revision(req: UpdateRevisionRequest) -> Revision
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateRevision", method: "Functions/UpdateRevision", system: "stackit-api", attributes: [("url.template", .Str("/v1alpha/projects/{projectId}/functions/{functionId}/revisions/{revisionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.function_id", .Str(req.function_id.clone())), ("stackit.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("functionId", distilled.to_value(req.function_id)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)

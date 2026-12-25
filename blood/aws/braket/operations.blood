@@ -35,6 +35,7 @@ pub fn cancel_job(req: CancelJobRequest) -> CancelJobResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.CancelJob", method: "Braket/CancelJob", system: "aws-api", attributes: [("url.template", .Str("/job/{jobArn}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobArn", distilled.to_value(req.job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_match(f) }, { res, mode => distilled.json_body<CancelJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn cancel_quantum_task(req: CancelQuantumTaskRequest) -> CancelQuantumTaskRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.CancelQuantumTask", method: "Braket/CancelQuantumTask", system: "aws-api", attributes: [("url.template", .Str("/quantum-task/{quantumTaskArn}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("quantumTaskArn", distilled.to_value(req.quantum_task_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_quantum_task_match(f) }, { res, mode => distilled.json_body<CancelQuantumTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn create_job(req: CreateJobRequest) -> CreateJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.CreateJob", method: "Braket/CreateJob", system: "aws-api", attributes: [("url.template", .Str("/job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_job_match(f) }, { res, mode => distilled.json_body<CreateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn create_quantum_task(req: CreateQuantumTaskRequest) -> CreateQuantumTaskRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.CreateQuantumTask", method: "Braket/CreateQuantumTask", system: "aws-api", attributes: [("url.template", .Str("/quantum-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_quantum_task_match(f) }, { res, mode => distilled.json_body<CreateQuantumTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +256,7 @@ pub fn create_spending_limit(req: CreateSpendingLimitRequest) -> CreateSpendingL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.CreateSpendingLimit", method: "Braket/CreateSpendingLimit", system: "aws-api", attributes: [("url.template", .Str("/spending-limit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spending_limit_match(f) }, { res, mode => distilled.json_body<CreateSpendingLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn delete_spending_limit(req: DeleteSpendingLimitRequest) -> ()
     target.push("/delete")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.DeleteSpendingLimit", method: "Braket/DeleteSpendingLimit", system: "aws-api", attributes: [("url.template", .Str("/spending-limit/{spendingLimitArn}/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spendingLimitArn", distilled.to_value(req.spending_limit_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spending_limit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +340,7 @@ pub fn get_device(req: GetDeviceRequest) -> GetDeviceResponse
     distilled.push_label(mut target, "deviceArn", req.device_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.GetDevice", method: "Braket/GetDevice", system: "aws-api", attributes: [("url.template", .Str("/device/{deviceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceArn", distilled.to_value(req.device_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_match(f) }, { res, mode => distilled.json_body<GetDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +381,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.GetJob", method: "Braket/GetJob", system: "aws-api", attributes: [("url.template", .Str("/job/{jobArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobArn", distilled.to_value(req.job_arn)), ("additionalAttributeNames", distilled.told(req.additional_attribute_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +422,7 @@ pub fn get_quantum_task(req: GetQuantumTaskRequest) -> GetQuantumTaskResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.GetQuantumTask", method: "Braket/GetQuantumTask", system: "aws-api", attributes: [("url.template", .Str("/quantum-task/{quantumTaskArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("quantumTaskArn", distilled.to_value(req.quantum_task_arn)), ("additionalAttributeNames", distilled.told(req.additional_attribute_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quantum_task_match(f) }, { res, mode => distilled.json_body<GetQuantumTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +456,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.ListTagsForResource", method: "Braket/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +497,7 @@ pub fn search_devices(req: SearchDevicesRequest) -> SearchDevicesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.SearchDevices", method: "Braket/SearchDevices", system: "aws-api", attributes: [("url.template", .Str("/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_devices_match(f) }, { res, mode => distilled.json_body<SearchDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +573,7 @@ pub fn search_jobs(req: SearchJobsRequest) -> SearchJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.SearchJobs", method: "Braket/SearchJobs", system: "aws-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_jobs_match(f) }, { res, mode => distilled.json_body<SearchJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +649,7 @@ pub fn search_quantum_tasks(req: SearchQuantumTasksRequest) -> SearchQuantumTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.SearchQuantumTasks", method: "Braket/SearchQuantumTasks", system: "aws-api", attributes: [("url.template", .Str("/quantum-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_quantum_tasks_match(f) }, { res, mode => distilled.json_body<SearchQuantumTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +727,7 @@ pub fn search_spending_limits(req: SearchSpendingLimitsRequest) -> SearchSpendin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.SearchSpendingLimits", method: "Braket/SearchSpendingLimits", system: "aws-api", attributes: [("url.template", .Str("/spending-limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_spending_limits_match(f) }, { res, mode => distilled.json_body<SearchSpendingLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +800,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.TagResource", method: "Braket/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +833,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Braket.UntagResource", method: "Braket/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +879,7 @@ pub fn update_spending_limit(req: UpdateSpendingLimitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Braket.UpdateSpendingLimit", method: "Braket/UpdateSpendingLimit", system: "aws-api", attributes: [("url.template", .Str("/spending-limit/{spendingLimitArn}/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spendingLimitArn", distilled.to_value(req.spending_limit_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_spending_limit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

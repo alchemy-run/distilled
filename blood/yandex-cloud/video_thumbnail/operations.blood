@@ -24,6 +24,7 @@ pub fn batch_generate_download_ur_ls(req: BatchGenerateDownloadURLsRequest) -> B
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.BatchGenerateDownloadURLs", method: "ThumbnailService/BatchGenerateDownloadURLs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/thumbnails:batchGenerateDownloadURLs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<BatchGenerateDownloadURLsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_thumbnail(req: CreateThumbnailRequest) -> CreateThumbnailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateThumbnail", method: "ThumbnailService/CreateThumbnail", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/thumbnails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateThumbnailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn delete_thumbnail(req: DeleteThumbnailRequest) -> DeleteThumbnailResponse
     distilled.push_label(mut target, "thumbnailId", req.thumbnail_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteThumbnail", method: "ThumbnailService/DeleteThumbnail", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/thumbnails/{thumbnailId}")), ("yandex_cloud.thumbnail_id", .Str(req.thumbnail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("thumbnailId", distilled.to_value(req.thumbnail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteThumbnailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn generate_upload_url(req: GenerateUploadURLRequest) -> GenerateUploadURLRe
     target.push(":generateUploadURL")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.GenerateUploadURL", method: "ThumbnailService/GenerateUploadURL", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/thumbnails/{thumbnailId}:generateUploadURL")), ("yandex_cloud.thumbnail_id", .Str(req.thumbnail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("thumbnailId", distilled.to_value(req.thumbnail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GenerateUploadURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn get_thumbnail(req: GetThumbnailRequest) -> GetThumbnailResponse
     distilled.push_label(mut target, "thumbnailId", req.thumbnail_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetThumbnail", method: "ThumbnailService/GetThumbnail", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/thumbnails/{thumbnailId}")), ("yandex_cloud.thumbnail_id", .Str(req.thumbnail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("thumbnailId", distilled.to_value(req.thumbnail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetThumbnailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -127,6 +132,7 @@ pub fn list_thumbnail(req: ListThumbnailRequest) -> ListThumbnailResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListThumbnail", method: "ThumbnailService/ListThumbnail", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/thumbnails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.told(req.channel_id)), ("episodeId", distilled.told(req.episode_id)), ("videoId", distilled.told(req.video_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListThumbnailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

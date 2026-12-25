@@ -25,6 +25,7 @@ pub fn get_user(req: GetUserRequest) -> UserV1User
     distilled.push_label(mut target, "user", req.user)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetUser", method: "OnepasswordUsers/GetUser", system: "onepassword-api", attributes: [("url.template", .Str("/v1/accounts/{account}/users/{user}")), ("onepassword.account", .Str(req.account.clone())), ("onepassword.user", .Str(req.user.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account", distilled.to_value(req.account)), ("user", distilled.to_value(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<UserV1User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn list_users(req: ListUsersRequest) -> UserV1ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.ListUsers", method: "OnepasswordUsers/ListUsers", system: "onepassword-api", attributes: [("url.template", .Str("/v1/accounts/{account}/users")), ("onepassword.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account", distilled.to_value(req.account)), ("filter", distilled.told(req.filter)), ("max_page_size", distilled.told(req.max_page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<UserV1ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn reactivate_user(req: ReactivateUserRequest) -> UserV1User
     target.push(":reactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OnePassword.ReactivateUser", method: "OnepasswordUsers/ReactivateUser", system: "onepassword-api", attributes: [("url.template", .Str("/v1/accounts/{account}/users/{user}:reactivate")), ("onepassword.account", .Str(req.account.clone())), ("onepassword.user", .Str(req.user.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account", distilled.to_value(req.account)), ("user", distilled.to_value(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reactivate_user_match(f) }, { res, mode => distilled.json_body<UserV1User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn suspend_user(req: SuspendUserRequest) -> UserV1User
     target.push(":suspend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OnePassword.SuspendUser", method: "OnepasswordUsers/SuspendUser", system: "onepassword-api", attributes: [("url.template", .Str("/v1/accounts/{account}/users/{user}:suspend")), ("onepassword.account", .Str(req.account.clone())), ("onepassword.user", .Str(req.user.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account", distilled.to_value(req.account)), ("user", distilled.to_value(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_user_match(f) }, { res, mode => distilled.json_body<UserV1User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

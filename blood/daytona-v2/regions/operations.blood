@@ -30,6 +30,7 @@ pub fn cordon_region_runner(req: CordonRegionRunnerRequest) -> OrganizationRunne
     target.push("/cordon")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.CordonRegionRunner", method: "Regions/CordonRegionRunner", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/runners/{runner_id}/cordon")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cordon_region_runner_match(f) }, { res, mode => distilled.json_body<OrganizationRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn create_organization_region(req: CreateOrganizationRegionRequest) -> Organ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateOrganizationRegion", method: "Regions/CreateOrganizationRegion", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_region_match(f) }, { res, mode => distilled.json_body<OrganizationRegion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn create_region_proxy_token(req: CreateRegionProxyTokenRequest) -> CreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateRegionProxyToken", method: "Regions/CreateRegionProxyToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/proxy-tokens")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_region_proxy_token_match(f) }, { res, mode => distilled.json_body<CreateRegionProxyTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn create_region_registration_token(req: CreateRegionRegistrationTokenReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateRegionRegistrationToken", method: "Regions/CreateRegionRegistrationToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/registration-tokens")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_region_registration_token_match(f) }, { res, mode => distilled.json_body<CreateRegionRegistrationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn delete_organization_region(req: DeleteOrganizationRegionRequest) -> ()
     distilled.push_label(mut target, "region_id", req.region_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteOrganizationRegion", method: "Regions/DeleteOrganizationRegion", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +231,7 @@ pub fn delete_region_proxy_token(req: DeleteRegionProxyTokenRequest) -> ()
     distilled.push_label(mut target, "proxy_token_id", req.proxy_token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteRegionProxyToken", method: "Regions/DeleteRegionProxyToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/proxy-tokens/{proxy_token_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.proxy_token_id", .Str(req.proxy_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("proxy_token_id", distilled.to_value(req.proxy_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_region_proxy_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn delete_region_registration_token(req: DeleteRegionRegistrationTokenReques
     distilled.push_label(mut target, "registration_token_id", req.registration_token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteRegionRegistrationToken", method: "Regions/DeleteRegionRegistrationToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/registration-tokens/{registration_token_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.registration_token_id", .Str(req.registration_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("registration_token_id", distilled.to_value(req.registration_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_region_registration_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn delete_region_runner(req: DeleteRegionRunnerRequest) -> ()
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteRegionRunner", method: "Regions/DeleteRegionRunner", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/runners/{runner_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_region_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +334,7 @@ pub fn get_organization_region(req: GetOrganizationRegionRequest) -> Organizatio
     distilled.push_label(mut target, "region_id", req.region_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetOrganizationRegion", method: "Regions/GetOrganizationRegion", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_region_match(f) }, { res, mode => distilled.json_body<OrganizationRegion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +368,7 @@ pub fn get_organization_region_installation(req: GetOrganizationRegionInstallati
     target.push("/installation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetOrganizationRegionInstallation", method: "Regions/GetOrganizationRegionInstallation", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/installation")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_region_installation_match(f) }, { res, mode => distilled.json_body<RegionInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +402,7 @@ pub fn get_region_runner(req: GetRegionRunnerRequest) -> OrganizationRunner
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetRegionRunner", method: "Regions/GetRegionRunner", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/runners/{runner_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_region_runner_match(f) }, { res, mode => distilled.json_body<OrganizationRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +439,7 @@ pub fn list_organization_regions(req: ListOrganizationRegionsRequest) -> Organiz
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListOrganizationRegions", method: "Regions/ListOrganizationRegions", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_regions_match(f) }, { res, mode => distilled.json_body<OrganizationRegionPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +504,7 @@ pub fn list_parent_regions(req: ListParentRegionsRequest) -> ParentRegionList
     target.push("/parent-regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListParentRegions", method: "Regions/ListParentRegions", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/parent-regions")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_parent_regions_match(f) }, { res, mode => distilled.json_body<ParentRegionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +543,7 @@ pub fn list_region_proxy_tokens(req: ListRegionProxyTokensRequest) -> RegionProx
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRegionProxyTokens", method: "Regions/ListRegionProxyTokens", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/proxy-tokens")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_region_proxy_tokens_match(f) }, { res, mode => distilled.json_body<RegionProxyTokenPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +616,7 @@ pub fn list_region_registration_tokens(req: ListRegionRegistrationTokensRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRegionRegistrationTokens", method: "Regions/ListRegionRegistrationTokens", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/registration-tokens")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_region_registration_tokens_match(f) }, { res, mode => distilled.json_body<RegistrationTokenPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +689,7 @@ pub fn list_region_runners(req: ListRegionRunnersRequest) -> OrganizationRunnerP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRegionRunners", method: "Regions/ListRegionRunners", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/runners")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_region_runners_match(f) }, { res, mode => distilled.json_body<OrganizationRunnerPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +755,7 @@ pub fn list_regions(req: ListRegionsRequest) -> RegionList
     let target: str = "/regions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRegions", method: "Regions/ListRegions", system: "daytona-v2-api", attributes: [("url.template", .Str("/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regions_match(f) }, { res, mode => distilled.json_body<RegionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +800,7 @@ pub fn rotate_region_proxy_token(req: RotateRegionProxyTokenRequest) -> RotateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.RotateRegionProxyToken", method: "Regions/RotateRegionProxyToken", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/proxy-tokens/{proxy_token_id}/rotation")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.proxy_token_id", .Str(req.proxy_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("proxy_token_id", distilled.to_value(req.proxy_token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => rotate_region_proxy_token_match(f) }, { res, mode => distilled.json_body<RotateRegionProxyTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +835,7 @@ pub fn uncordon_region_runner(req: UncordonRegionRunnerRequest) -> OrganizationR
     target.push("/uncordon")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.UncordonRegionRunner", method: "Regions/UncordonRegionRunner", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}/runners/{runner_id}/uncordon")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone())), ("daytona_v2.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uncordon_region_runner_match(f) }, { res, mode => distilled.json_body<OrganizationRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +877,7 @@ pub fn update_organization_region(req: UpdateOrganizationRegionRequest) -> Organ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateOrganizationRegion", method: "Regions/UpdateOrganizationRegion", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/regions/{region_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_region_match(f) }, { res, mode => distilled.json_body<OrganizationRegion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

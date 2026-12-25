@@ -19,6 +19,7 @@ pub fn cancel_job(req: CancelJobRequest) -> CancelJobResponse
     target.push(":cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.CancelJob", method: "JobService/CancelJob", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/jobs/{jobId}:cancel")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CancelJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_job(req: CreateJobRequest) -> CreateJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateJob", method: "JobService/CreateJob", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/jobs")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetJob", method: "JobService/GetJob", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/jobs/{jobId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListJobs", method: "JobService/ListJobs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/jobs")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -145,6 +149,7 @@ pub fn list_log(req: ListLogRequest) -> ListLogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLog", method: "JobService/ListLog", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/jobs/{jobId}:logs")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("jobId", distilled.to_value(req.job_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

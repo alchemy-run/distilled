@@ -56,6 +56,7 @@ pub fn query_apl(req: QueryAplRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.QueryApl", method: "AxiomEdgeQuery/QueryApl", system: "axiom-api", attributes: [("url.template", .Str("/v1/datasets/_apl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("format", distilled.to_value(req.format)), ("nocache", distilled.told(req.nocache)), ("saveAsKind", distilled.told(req.save_as_kind)), ("id", distilled.told(req.id)), ("streaming-duration", distilled.told(req.streaming_duration)), ("apl-source", distilled.told(req.apl_source)), ("apl-source-id", distilled.told(req.apl_source_id)), ("totals", distilled.told(req.totals))], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)

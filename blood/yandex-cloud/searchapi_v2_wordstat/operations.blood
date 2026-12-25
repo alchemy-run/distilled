@@ -27,6 +27,7 @@ pub fn get_dynamics(req: GetDynamicsRequest) -> GetDynamicsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetDynamics", method: "WordstatService/GetDynamics", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/wordstat/dynamics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDynamicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn get_regions_distribution(req: GetRegionsDistributionRequest) -> GetRegion
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetRegionsDistribution", method: "WordstatService/GetRegionsDistribution", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/wordstat/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRegionsDistributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_regions_tree(req: GetRegionsTreeRequest) -> GetRegionsTreeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetRegionsTree", method: "WordstatService/GetRegionsTree", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/wordstat/getRegionsTree"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRegionsTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn get_top(req: GetTopRequest) -> GetTopResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetTop", method: "WordstatService/GetTop", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/wordstat/topRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -29,6 +29,7 @@ pub fn action_groups_create_or_update(req: ActionGroupsCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.ActionGroupsCreateOrUpdate", method: "Monitor/ActionGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionGroupsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn create_action_group_notifications_at_action_group_resource_level(req: Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.CreateActionGroupNotificationsAtActionGroupResourceLevel", method: "Monitor/CreateActionGroupNotificationsAtActionGroupResourceLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/createNotifications")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name))], [], [], [("location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_action_group_notifications_at_action_group_resource_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn delete_action_group(req: DeleteActionGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitor.DeleteActionGroup", method: "Monitor/DeleteActionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn delete_diagnostic_settings(req: DeleteDiagnosticSettingsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-05-01-preview")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitor.DeleteDiagnosticSettings", method: "Monitor/DeleteDiagnosticSettings", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -132,6 +136,7 @@ pub fn delete_scheduled_query_rule(req: DeleteScheduledQueryRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitor.DeleteScheduledQueryRule", method: "Monitor/DeleteScheduledQueryRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +161,7 @@ pub fn diagnostic_settings_create_or_update(req: DiagnosticSettingsCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.DiagnosticSettingsCreateOrUpdate", method: "Monitor/DiagnosticSettingsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiagnosticSettingsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -184,6 +190,7 @@ pub fn enable_action_group_receiver(req: EnableActionGroupReceiverRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.EnableActionGroupReceiver", method: "Monitor/EnableActionGroupReceiver", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/subscribe")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -212,6 +219,7 @@ pub fn fetch_data_collection_rule_configuration_metadata(req: FetchDataCollectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.FetchDataCollectionRuleConfigurationMetadata", method: "Monitor/FetchDataCollectionRuleConfigurationMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Insights/locations/{location}/fetchDataCollectionRuleConfigurationMetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataCollectionRuleConfigurationMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -232,6 +240,7 @@ pub fn get_action_group(req: GetActionGroupRequest) -> GetActionGroupResponse
     distilled.push_query(mut target, "api-version", "2023-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.GetActionGroup", method: "Monitor/GetActionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetActionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -254,6 +263,7 @@ pub fn get_action_group_test_notifications_at_action_group_resource_level(req: G
     distilled.push_query(mut target, "api-version", "2023-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.GetActionGroupTestNotificationsAtActionGroupResourceLevel", method: "Monitor/GetActionGroupTestNotificationsAtActionGroupResourceLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}/notificationStatus/{notificationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone())), ("azure.notification_id", .Str(req.notification_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name)), ("notificationId", distilled.to_value(req.notification_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TestNotificationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +282,7 @@ pub fn get_diagnostic_settings(req: GetDiagnosticSettingsRequest) -> GetDiagnost
     distilled.push_query(mut target, "api-version", "2021-05-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.GetDiagnosticSettings", method: "Monitor/GetDiagnosticSettings", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDiagnosticSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -292,6 +303,7 @@ pub fn get_scheduled_query_rule(req: GetScheduledQueryRuleRequest) -> ScheduledQ
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.GetScheduledQueryRule", method: "Monitor/GetScheduledQueryRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledQueryRuleResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -311,6 +323,7 @@ pub fn list_action_group_by_resource_group(req: ListActionGroupByResourceGroupRe
     distilled.push_query(mut target, "api-version", "2023-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.ListActionGroupByResourceGroup", method: "Monitor/ListActionGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -328,6 +341,7 @@ pub fn list_action_group_by_subscription_id(req: ListActionGroupBySubscriptionId
     distilled.push_query(mut target, "api-version", "2023-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.ListActionGroupBySubscriptionId", method: "Monitor/ListActionGroupBySubscriptionId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Insights/actionGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -345,6 +359,7 @@ pub fn list_diagnostic_settings(req: ListDiagnosticSettingsRequest) -> Diagnosti
     distilled.push_query(mut target, "api-version", "2021-05-01-preview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitor.ListDiagnosticSettings", method: "Monitor/ListDiagnosticSettings", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Insights/diagnosticSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiagnosticSettingsResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +376,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-01-01")? }
     let op = described(distilled.Operation { name: "Monitor.ListOperations", method: "Monitor/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Insights/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -415,6 +431,7 @@ pub fn list_scheduled_query_rule_by_resource_group(req: ListScheduledQueryRuleBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Monitor.ListScheduledQueryRuleByResourceGroup", method: "Monitor/ListScheduledQueryRuleByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledQueryRuleResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -467,6 +484,7 @@ pub fn list_scheduled_query_rule_by_subscription(req: ListScheduledQueryRuleBySu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Monitor.ListScheduledQueryRuleBySubscription", method: "Monitor/ListScheduledQueryRuleBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Insights/scheduledQueryRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledQueryRuleResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -531,6 +549,7 @@ pub fn scheduled_query_rules_create_or_update(req: ScheduledQueryRulesCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.ScheduledQueryRulesCreateOrUpdate", method: "Monitor/ScheduledQueryRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledQueryRuleResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -558,6 +577,7 @@ pub fn update_action_group(req: UpdateActionGroupRequest) -> UpdateActionGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.UpdateActionGroup", method: "Monitor/UpdateActionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/actionGroups/{actionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.action_group_name", .Str(req.action_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("actionGroupName", distilled.to_value(req.action_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateActionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -586,6 +606,7 @@ pub fn update_scheduled_query_rule(req: UpdateScheduledQueryRuleRequest) -> Sche
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Monitor.UpdateScheduledQueryRule", method: "Monitor/UpdateScheduledQueryRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Insights/scheduledQueryRules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Insights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledQueryRuleResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

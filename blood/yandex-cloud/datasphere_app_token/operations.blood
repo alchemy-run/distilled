@@ -17,6 +17,7 @@ pub fn validate_app_token(req: ValidateAppTokenRequest) -> ()
     target.push(":validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ValidateAppToken", method: "AppTokenService/ValidateAppToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/appTokens/{token}:validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

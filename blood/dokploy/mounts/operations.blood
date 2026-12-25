@@ -33,6 +33,7 @@ pub fn create_mount(req: CreateMountRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateMount", method: "Mounts/CreateMount", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mount_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_mount(req: DeleteMountRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteMount", method: "Mounts/DeleteMount", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mount_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn get_mount(req: GetMountRequest) -> std.json.Value
     distilled.push_query(mut target, "mountId", req.mount_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetMount", method: "Mounts/GetMount", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mountId", distilled.to_value(req.mount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mount_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn list_mounts_by_service_id(req: ListMountsByServiceIdRequest) -> std.json.
     distilled.push_query(mut target, "serviceId", req.service_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListMountsByServiceId", method: "Mounts/ListMountsByServiceId", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.listByServiceId"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceType", distilled.to_value(req.service_type)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mounts_by_service_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +144,7 @@ pub fn list_mounts_named_by_application_id(req: ListMountsNamedByApplicationIdRe
     distilled.push_query(mut target, "applicationId", req.application_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListMountsNamedByApplicationId", method: "Mounts/ListMountsNamedByApplicationId", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.allNamedByApplicationId"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mounts_named_by_application_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn read_mount_file_content(req: ReadMountFileContentRequest) -> std.json.Val
     distilled.push_query(mut target, "mountId", req.mount_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadMountFileContent", method: "Mounts/ReadMountFileContent", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.readFileContent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mountId", distilled.to_value(req.mount_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mount_file_content_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn update_mount(req: UpdateMountRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateMount", method: "Mounts/UpdateMount", system: "dokploy-api", attributes: [("url.template", .Str("/mounts.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mount_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -27,6 +27,7 @@ pub fn delete_achievement_configurations(req: DeleteAchievementConfigurationsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GamesConfiguration.DeleteAchievementConfigurations", method: "gamesConfiguration/DeleteAchievementConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/achievements/{achievementId}")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_achievement_configurations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_leaderboard_configurations(req: DeleteLeaderboardConfigurationsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GamesConfiguration.DeleteLeaderboardConfigurations", method: "gamesConfiguration/DeleteLeaderboardConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/leaderboards/{leaderboardId}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_leaderboard_configurations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_achievement_configurations(req: GetAchievementConfigurationsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GamesConfiguration.GetAchievementConfigurations", method: "gamesConfiguration/GetAchievementConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/achievements/{achievementId}")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_achievement_configurations_match(f) }, { res, mode => distilled.json_body<AchievementConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn get_leaderboard_configurations(req: GetLeaderboardConfigurationsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GamesConfiguration.GetLeaderboardConfigurations", method: "gamesConfiguration/GetLeaderboardConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/leaderboards/{leaderboardId}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_leaderboard_configurations_match(f) }, { res, mode => distilled.json_body<LeaderboardConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +165,7 @@ pub fn insert_achievement_configurations(req: InsertAchievementConfigurationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GamesConfiguration.InsertAchievementConfigurations", method: "gamesConfiguration/InsertAchievementConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/applications/{applicationId}/achievements")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_achievement_configurations_match(f) }, { res, mode => distilled.json_body<AchievementConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +212,7 @@ pub fn insert_leaderboard_configurations(req: InsertLeaderboardConfigurationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GamesConfiguration.InsertLeaderboardConfigurations", method: "gamesConfiguration/InsertLeaderboardConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/applications/{applicationId}/leaderboards")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_leaderboard_configurations_match(f) }, { res, mode => distilled.json_body<LeaderboardConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +250,7 @@ pub fn list_achievement_configurations(req: ListAchievementConfigurationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GamesConfiguration.ListAchievementConfigurations", method: "gamesConfiguration/ListAchievementConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/applications/{applicationId}/achievements")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_achievement_configurations_match(f) }, { res, mode => distilled.json_body<AchievementConfigurationListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +320,7 @@ pub fn list_leaderboard_configurations(req: ListLeaderboardConfigurationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GamesConfiguration.ListLeaderboardConfigurations", method: "gamesConfiguration/ListLeaderboardConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/applications/{applicationId}/leaderboards")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_leaderboard_configurations_match(f) }, { res, mode => distilled.json_body<LeaderboardConfigurationListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +398,7 @@ pub fn update_achievement_configurations(req: UpdateAchievementConfigurationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GamesConfiguration.UpdateAchievementConfigurations", method: "gamesConfiguration/UpdateAchievementConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/achievements/{achievementId}")), ("gcp.achievement_id", .Str(req.achievement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("achievementId", distilled.to_value(req.achievement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_achievement_configurations_match(f) }, { res, mode => distilled.json_body<AchievementConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +444,7 @@ pub fn update_leaderboard_configurations(req: UpdateLeaderboardConfigurationsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GamesConfiguration.UpdateLeaderboardConfigurations", method: "gamesConfiguration/UpdateLeaderboardConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("gamesconfiguration")), ("url.template", .Str("games/v1configuration/leaderboards/{leaderboardId}")), ("gcp.leaderboard_id", .Str(req.leaderboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("leaderboardId", distilled.to_value(req.leaderboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_leaderboard_configurations_match(f) }, { res, mode => distilled.json_body<LeaderboardConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

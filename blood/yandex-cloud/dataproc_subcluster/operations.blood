@@ -28,6 +28,7 @@ pub fn create_subcluster(req: CreateSubclusterRequest) -> CreateSubclusterRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSubcluster", method: "SubclusterService/CreateSubcluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/subclusters")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSubclusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_subcluster(req: DeleteSubclusterRequest) -> DeleteSubclusterRespon
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSubcluster", method: "SubclusterService/DeleteSubcluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/subclusters/{subclusterId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.subcluster_id", .Str(req.subcluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("subclusterId", distilled.to_value(req.subcluster_id)), ("decommissionTimeout", distilled.told(req.decommission_timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSubclusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_subcluster(req: GetSubclusterRequest) -> GetSubclusterResponse
     distilled.push_label(mut target, "subclusterId", req.subcluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSubcluster", method: "SubclusterService/GetSubcluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/subclusters/{subclusterId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.subcluster_id", .Str(req.subcluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("subclusterId", distilled.to_value(req.subcluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSubclusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn list_subclusters(req: ListSubclustersRequest) -> ListSubclustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSubclusters", method: "SubclusterService/ListSubclusters", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/subclusters")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSubclustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -153,6 +157,7 @@ pub fn update_subcluster(req: UpdateSubclusterRequest) -> UpdateSubclusterRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSubcluster", method: "SubclusterService/UpdateSubcluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dataproc/v1/clusters/{clusterId}/subclusters/{subclusterId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.subcluster_id", .Str(req.subcluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("subclusterId", distilled.to_value(req.subcluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSubclusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

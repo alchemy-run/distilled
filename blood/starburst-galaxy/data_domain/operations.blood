@@ -31,6 +31,7 @@ pub fn create_data_domain(req: CreateDataDomainRequest) -> DataDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateDataDomain", method: "DataDomainService/CreateDataDomain", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_domain_match(f) }, { res, mode => distilled.json_body<DataDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_data_domain(req: DeleteDataDomainRequest) -> ()
     distilled.push_label(mut target, "dataDomainId", req.data_domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteDataDomain", method: "DataDomainService/DeleteDataDomain", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataDomain/{dataDomainId}")), ("starburst_galaxy.data_domain_id", .Str(req.data_domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataDomainId", distilled.to_value(req.data_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn get_data_domain(req: GetDataDomainRequest) -> DataDomain
     distilled.push_label(mut target, "dataDomainId", req.data_domain_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetDataDomain", method: "DataDomainService/GetDataDomain", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataDomain/{dataDomainId}")), ("starburst_galaxy.data_domain_id", .Str(req.data_domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataDomainId", distilled.to_value(req.data_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_domain_match(f) }, { res, mode => distilled.json_body<DataDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn list_data_domains(req: ListDataDomainsRequest) -> PaginatedDataDomain
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListDataDomains", method: "DataDomainService/ListDataDomains", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_domains_match(f) }, { res, mode => distilled.json_body<PaginatedDataDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn reassign_data_domain_data_products(req: ReassignDataDomainDataProductsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ReassignDataDomainDataProducts", method: "DataDomainService/ReassignDataDomainDataProducts", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataDomain/{dataDomainId}/dataProductsReassignment")), ("starburst_galaxy.data_domain_id", .Str(req.data_domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataDomainId", distilled.to_value(req.data_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reassign_data_domain_data_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +232,7 @@ pub fn update_data_domain(req: UpdateDataDomainRequest) -> DataDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateDataDomain", method: "DataDomainService/UpdateDataDomain", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/dataDomain/{dataDomainId}")), ("starburst_galaxy.data_domain_id", .Str(req.data_domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataDomainId", distilled.to_value(req.data_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_domain_match(f) }, { res, mode => distilled.json_body<DataDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

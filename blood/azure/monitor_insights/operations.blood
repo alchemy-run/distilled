@@ -54,6 +54,7 @@ pub fn batch(req: BatchRequest) -> MetricResultsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MonitorInsights.Batch", method: "MonitorInsights/Batch", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/metrics:getBatch")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("starttime", distilled.told(req.starttime)), ("endtime", distilled.told(req.endtime)), ("interval", distilled.told(req.interval)), ("metricnamespace", distilled.to_value(req.metricnamespace)), ("metricnames", distilled.to_value(req.metricnames)), ("aggregation", distilled.told(req.aggregation)), ("top", distilled.told(req.top)), ("orderby", distilled.told(req.orderby)), ("filter", distilled.told(req.filter)), ("rollupby", distilled.told(req.rollupby))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

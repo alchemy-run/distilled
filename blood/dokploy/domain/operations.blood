@@ -22,6 +22,7 @@ pub fn can_generate_traefik_me_domains(req: CanGenerateTraefikMeDomainsRequest) 
     distilled.push_query(mut target, "serverId", req.server_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.CanGenerateTraefikMeDomains", method: "Domain/CanGenerateTraefikMeDomains", system: "dokploy-api", attributes: [("url.template", .Str("/domain.canGenerateTraefikMeDomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => can_generate_traefik_me_domains_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn create_domain(req: CreateDomainRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateDomain", method: "Domain/CreateDomain", system: "dokploy-api", attributes: [("url.template", .Str("/domain.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteDomain", method: "Domain/DeleteDomain", system: "dokploy-api", attributes: [("url.template", .Str("/domain.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn generate_domain(req: GenerateDomainRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.GenerateDomain", method: "Domain/GenerateDomain", system: "dokploy-api", attributes: [("url.template", .Str("/domain.generateDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +155,7 @@ pub fn get_domain(req: GetDomainRequest) -> std.json.Value
     distilled.push_query(mut target, "domainId", req.domain_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDomain", method: "Domain/GetDomain", system: "dokploy-api", attributes: [("url.template", .Str("/domain.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +181,7 @@ pub fn get_domain_restriction(req: GetDomainRestrictionRequest) -> std.json.Valu
     let target: str = "/domain.restriction"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDomainRestriction", method: "Domain/GetDomainRestriction", system: "dokploy-api", attributes: [("url.template", .Str("/domain.restriction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_restriction_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +208,7 @@ pub fn list_domains_by_application_id(req: ListDomainsByApplicationIdRequest) ->
     distilled.push_query(mut target, "applicationId", req.application_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDomainsByApplicationId", method: "Domain/ListDomainsByApplicationId", system: "dokploy-api", attributes: [("url.template", .Str("/domain.byApplicationId"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_by_application_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +235,7 @@ pub fn list_domains_by_compose_id(req: ListDomainsByComposeIdRequest) -> std.jso
     distilled.push_query(mut target, "composeId", req.compose_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDomainsByComposeId", method: "Domain/ListDomainsByComposeId", system: "dokploy-api", attributes: [("url.template", .Str("/domain.byComposeId"))] })
+    if distilled.Telemetry.verbose() { op.tell([("composeId", distilled.to_value(req.compose_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_by_compose_id_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn toggle_domain_enable(req: ToggleDomainEnableRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ToggleDomainEnable", method: "Domain/ToggleDomainEnable", system: "dokploy-api", attributes: [("url.template", .Str("/domain.toggleEnable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_domain_enable_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +310,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateDomain", method: "Domain/UpdateDomain", system: "dokploy-api", attributes: [("url.template", .Str("/domain.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +341,7 @@ pub fn validate_domain(req: ValidateDomainRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ValidateDomain", method: "Domain/ValidateDomain", system: "dokploy-api", attributes: [("url.template", .Str("/domain.validateDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_domain_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

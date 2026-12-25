@@ -25,6 +25,7 @@ pub fn create_buckets(req: CreateBucketsRequest) -> CreateBucketsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateBuckets", method: "Planner/CreateBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn create_buckets_tasks(req: CreateBucketsTasksRequest) -> CreateBucketsTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateBucketsTasks", method: "Planner/CreateBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn create_plans(req: CreatePlansRequest) -> CreatePlansResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePlans", method: "Planner/CreatePlans", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn create_plans_buckets(req: CreatePlansBucketsRequest) -> CreatePlansBucket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePlansBuckets", method: "Planner/CreatePlansBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePlansBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -167,6 +171,7 @@ pub fn create_plans_buckets_tasks(req: CreatePlansBucketsTasksRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePlansBucketsTasks", method: "Planner/CreatePlansBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePlansBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -211,6 +216,7 @@ pub fn create_plans_tasks(req: CreatePlansTasksRequest) -> CreatePlansTasksRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePlansTasks", method: "Planner/CreatePlansTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePlansTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -253,6 +259,7 @@ pub fn create_tasks(req: CreateTasksRequest) -> CreateTasksResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTasks", method: "Planner/CreateTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -273,6 +280,7 @@ pub fn delete_assigned_to_task_board_format(req: DeleteAssignedToTaskBoardFormat
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAssignedToTaskBoardFormat", method: "Planner/DeleteAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -292,6 +300,7 @@ pub fn delete_buckets(req: DeleteBucketsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBuckets", method: "Planner/DeleteBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -313,6 +322,7 @@ pub fn delete_buckets_tasks(req: DeleteBucketsTasksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBucketsTasks", method: "Planner/DeleteBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -335,6 +345,7 @@ pub fn delete_buckets_tasks_assigned_to_task_board_format(req: DeleteBucketsTask
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBucketsTasksAssignedToTaskBoardFormat", method: "Planner/DeleteBucketsTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -357,6 +368,7 @@ pub fn delete_buckets_tasks_bucket_task_board_format(req: DeleteBucketsTasksBuck
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBucketsTasksBucketTaskBoardFormat", method: "Planner/DeleteBucketsTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -379,6 +391,7 @@ pub fn delete_buckets_tasks_details(req: DeleteBucketsTasksDetailsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBucketsTasksDetails", method: "Planner/DeleteBucketsTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -401,6 +414,7 @@ pub fn delete_buckets_tasks_progress_task_board_format(req: DeleteBucketsTasksPr
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBucketsTasksProgressTaskBoardFormat", method: "Planner/DeleteBucketsTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -421,6 +435,7 @@ pub fn delete_bucket_task_board_format(req: DeleteBucketTaskBoardFormatRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBucketTaskBoardFormat", method: "Planner/DeleteBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -440,6 +455,7 @@ pub fn delete_plans(req: DeletePlansRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlans", method: "Planner/DeletePlans", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -461,6 +477,7 @@ pub fn delete_plans_buckets(req: DeletePlansBucketsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansBuckets", method: "Planner/DeletePlansBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -484,6 +501,7 @@ pub fn delete_plans_buckets_tasks(req: DeletePlansBucketsTasksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansBucketsTasks", method: "Planner/DeletePlansBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -508,6 +526,7 @@ pub fn delete_plans_buckets_tasks_assigned_to_task_board_format(req: DeletePlans
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansBucketsTasksAssignedToTaskBoardFormat", method: "Planner/DeletePlansBucketsTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -532,6 +551,7 @@ pub fn delete_plans_buckets_tasks_bucket_task_board_format(req: DeletePlansBucke
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansBucketsTasksBucketTaskBoardFormat", method: "Planner/DeletePlansBucketsTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -556,6 +576,7 @@ pub fn delete_plans_buckets_tasks_details(req: DeletePlansBucketsTasksDetailsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansBucketsTasksDetails", method: "Planner/DeletePlansBucketsTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -580,6 +601,7 @@ pub fn delete_plans_buckets_tasks_progress_task_board_format(req: DeletePlansBuc
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansBucketsTasksProgressTaskBoardFormat", method: "Planner/DeletePlansBucketsTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -600,6 +622,7 @@ pub fn delete_plans_details(req: DeletePlansDetailsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansDetails", method: "Planner/DeletePlansDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -621,6 +644,7 @@ pub fn delete_plans_tasks(req: DeletePlansTasksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansTasks", method: "Planner/DeletePlansTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -643,6 +667,7 @@ pub fn delete_plans_tasks_details(req: DeletePlansTasksDetailsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePlansTasksDetails", method: "Planner/DeletePlansTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -663,6 +688,7 @@ pub fn delete_progress_task_board_format(req: DeleteProgressTaskBoardFormatReque
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteProgressTaskBoardFormat", method: "Planner/DeleteProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -682,6 +708,7 @@ pub fn delete_tasks(req: DeleteTasksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTasks", method: "Planner/DeleteTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -704,6 +731,7 @@ pub fn delete_tasks_assigned_to_task_board_format(req: DeleteTasksAssignedToTask
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTasksAssignedToTaskBoardFormat", method: "Planner/DeleteTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -726,6 +754,7 @@ pub fn delete_tasks_bucket_task_board_format(req: DeleteTasksBucketTaskBoardForm
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTasksBucketTaskBoardFormat", method: "Planner/DeleteTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -746,6 +775,7 @@ pub fn delete_tasks_details(req: DeleteTasksDetailsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTasksDetails", method: "Planner/DeleteTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -768,6 +798,7 @@ pub fn delete_tasks_progress_task_board_format(req: DeleteTasksProgressTaskBoard
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTasksProgressTaskBoardFormat", method: "Planner/DeleteTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -795,6 +826,7 @@ pub fn get_assigned_to_task_board_format(req: GetAssignedToTaskBoardFormatReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAssignedToTaskBoardFormat", method: "Planner/GetAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -820,6 +852,7 @@ pub fn get_buckets(req: GetBucketsRequest) -> GetBucketsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBuckets", method: "Planner/GetBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -840,6 +873,7 @@ pub fn get_buckets_count(req: GetBucketsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsCount", method: "Planner/GetBucketsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -867,6 +901,7 @@ pub fn get_buckets_tasks(req: GetBucketsTasksRequest) -> GetBucketsTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsTasks", method: "Planner/GetBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -896,6 +931,7 @@ pub fn get_buckets_tasks_assigned_to_task_board_format(req: GetBucketsTasksAssig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsTasksAssignedToTaskBoardFormat", method: "Planner/GetBucketsTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketsTasksAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -925,6 +961,7 @@ pub fn get_buckets_tasks_bucket_task_board_format(req: GetBucketsTasksBucketTask
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsTasksBucketTaskBoardFormat", method: "Planner/GetBucketsTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketsTasksBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -947,6 +984,7 @@ pub fn get_buckets_tasks_count(req: GetBucketsTasksCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsTasksCount", method: "Planner/GetBucketsTasksCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/$$count")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -975,6 +1013,7 @@ pub fn get_buckets_tasks_details(req: GetBucketsTasksDetailsRequest) -> GetBucke
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsTasksDetails", method: "Planner/GetBucketsTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketsTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1004,6 +1043,7 @@ pub fn get_buckets_tasks_progress_task_board_format(req: GetBucketsTasksProgress
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketsTasksProgressTaskBoardFormat", method: "Planner/GetBucketsTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketsTasksProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1031,6 +1071,7 @@ pub fn get_bucket_task_board_format(req: GetBucketTaskBoardFormatRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBucketTaskBoardFormat", method: "Planner/GetBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1055,6 +1096,7 @@ pub fn get_planner(req: GetPlannerRequest) -> GetPlannerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlanner", method: "Planner/GetPlanner", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlannerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1080,6 +1122,7 @@ pub fn get_plans(req: GetPlansRequest) -> GetPlansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlans", method: "Planner/GetPlans", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1107,6 +1150,7 @@ pub fn get_plans_buckets(req: GetPlansBucketsRequest) -> GetPlansBucketsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBuckets", method: "Planner/GetPlansBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1129,6 +1173,7 @@ pub fn get_plans_buckets_count(req: GetPlansBucketsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsCount", method: "Planner/GetPlansBucketsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/$$count")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1158,6 +1203,7 @@ pub fn get_plans_buckets_tasks(req: GetPlansBucketsTasksRequest) -> GetPlansBuck
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsTasks", method: "Planner/GetPlansBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1189,6 +1235,7 @@ pub fn get_plans_buckets_tasks_assigned_to_task_board_format(req: GetPlansBucket
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsTasksAssignedToTaskBoardFormat", method: "Planner/GetPlansBucketsTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansBucketsTasksAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1220,6 +1267,7 @@ pub fn get_plans_buckets_tasks_bucket_task_board_format(req: GetPlansBucketsTask
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsTasksBucketTaskBoardFormat", method: "Planner/GetPlansBucketsTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansBucketsTasksBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1244,6 +1292,7 @@ pub fn get_plans_buckets_tasks_count(req: GetPlansBucketsTasksCountRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsTasksCount", method: "Planner/GetPlansBucketsTasksCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/$$count")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1274,6 +1323,7 @@ pub fn get_plans_buckets_tasks_details(req: GetPlansBucketsTasksDetailsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsTasksDetails", method: "Planner/GetPlansBucketsTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansBucketsTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1305,6 +1355,7 @@ pub fn get_plans_buckets_tasks_progress_task_board_format(req: GetPlansBucketsTa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansBucketsTasksProgressTaskBoardFormat", method: "Planner/GetPlansBucketsTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansBucketsTasksProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1325,6 +1376,7 @@ pub fn get_plans_count(req: GetPlansCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansCount", method: "Planner/GetPlansCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1351,6 +1403,7 @@ pub fn get_plans_details(req: GetPlansDetailsRequest) -> GetPlansDetailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansDetails", method: "Planner/GetPlansDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1378,6 +1431,7 @@ pub fn get_plans_tasks(req: GetPlansTasksRequest) -> GetPlansTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansTasks", method: "Planner/GetPlansTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1400,6 +1454,7 @@ pub fn get_plans_tasks_count(req: GetPlansTasksCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansTasksCount", method: "Planner/GetPlansTasksCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/$$count")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1428,6 +1483,7 @@ pub fn get_plans_tasks_details(req: GetPlansTasksDetailsRequest) -> GetPlansTask
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPlansTasksDetails", method: "Planner/GetPlansTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPlansTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1455,6 +1511,7 @@ pub fn get_progress_task_board_format(req: GetProgressTaskBoardFormatRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetProgressTaskBoardFormat", method: "Planner/GetProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1480,6 +1537,7 @@ pub fn get_tasks(req: GetTasksRequest) -> GetTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTasks", method: "Planner/GetTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1509,6 +1567,7 @@ pub fn get_tasks_assigned_to_task_board_format(req: GetTasksAssignedToTaskBoardF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTasksAssignedToTaskBoardFormat", method: "Planner/GetTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTasksAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1538,6 +1597,7 @@ pub fn get_tasks_bucket_task_board_format(req: GetTasksBucketTaskBoardFormatRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTasksBucketTaskBoardFormat", method: "Planner/GetTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTasksBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1558,6 +1618,7 @@ pub fn get_tasks_count(req: GetTasksCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTasksCount", method: "Planner/GetTasksCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1584,6 +1645,7 @@ pub fn get_tasks_details(req: GetTasksDetailsRequest) -> GetTasksDetailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTasksDetails", method: "Planner/GetTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1613,6 +1675,7 @@ pub fn get_tasks_progress_task_board_format(req: GetTasksProgressTaskBoardFormat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTasksProgressTaskBoardFormat", method: "Planner/GetTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTasksProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1658,6 +1721,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> ListBucketsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListBuckets", method: "Planner/ListBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1739,6 +1803,7 @@ pub fn list_buckets_tasks(req: ListBucketsTasksRequest) -> ListBucketsTasksRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListBucketsTasks", method: "Planner/ListBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1818,6 +1883,7 @@ pub fn list_plans(req: ListPlansRequest) -> ListPlansResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPlans", method: "Planner/ListPlans", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1899,6 +1965,7 @@ pub fn list_plans_buckets(req: ListPlansBucketsRequest) -> ListPlansBucketsRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPlansBuckets", method: "Planner/ListPlansBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPlansBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1982,6 +2049,7 @@ pub fn list_plans_buckets_tasks(req: ListPlansBucketsTasksRequest) -> ListPlansB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPlansBucketsTasks", method: "Planner/ListPlansBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPlansBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2063,6 +2131,7 @@ pub fn list_plans_tasks(req: ListPlansTasksRequest) -> ListPlansTasksResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPlansTasks", method: "Planner/ListPlansTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPlansTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2142,6 +2211,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTasks", method: "Planner/ListTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2204,6 +2274,7 @@ pub fn update_assigned_to_task_board_format(req: UpdateAssignedToTaskBoardFormat
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAssignedToTaskBoardFormat", method: "Planner/UpdateAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2231,6 +2302,7 @@ pub fn update_buckets(req: UpdateBucketsRequest) -> UpdateBucketsResponse
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBuckets", method: "Planner/UpdateBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2276,6 +2348,7 @@ pub fn update_buckets_tasks(req: UpdateBucketsTasksRequest) -> UpdateBucketsTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBucketsTasks", method: "Planner/UpdateBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2305,6 +2378,7 @@ pub fn update_buckets_tasks_assigned_to_task_board_format(req: UpdateBucketsTask
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBucketsTasksAssignedToTaskBoardFormat", method: "Planner/UpdateBucketsTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketsTasksAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2333,6 +2407,7 @@ pub fn update_buckets_tasks_bucket_task_board_format(req: UpdateBucketsTasksBuck
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBucketsTasksBucketTaskBoardFormat", method: "Planner/UpdateBucketsTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketsTasksBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2364,6 +2439,7 @@ pub fn update_buckets_tasks_details(req: UpdateBucketsTasksDetailsRequest) -> Up
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBucketsTasksDetails", method: "Planner/UpdateBucketsTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketsTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2392,6 +2468,7 @@ pub fn update_buckets_tasks_progress_task_board_format(req: UpdateBucketsTasksPr
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBucketsTasksProgressTaskBoardFormat", method: "Planner/UpdateBucketsTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/buckets/{plannerBucketId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketsTasksProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2419,6 +2496,7 @@ pub fn update_bucket_task_board_format(req: UpdateBucketTaskBoardFormatRequest) 
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBucketTaskBoardFormat", method: "Planner/UpdateBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2440,6 +2518,7 @@ pub fn update_planner(req: UpdatePlannerRequest) -> UpdatePlannerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlanner", method: "Planner/UpdatePlanner", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlannerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2467,6 +2546,7 @@ pub fn update_plans(req: UpdatePlansRequest) -> UpdatePlansResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlans", method: "Planner/UpdatePlans", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2494,6 +2574,7 @@ pub fn update_plans_buckets(req: UpdatePlansBucketsRequest) -> UpdatePlansBucket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansBuckets", method: "Planner/UpdatePlansBuckets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2541,6 +2622,7 @@ pub fn update_plans_buckets_tasks(req: UpdatePlansBucketsTasksRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansBucketsTasks", method: "Planner/UpdatePlansBucketsTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansBucketsTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2572,6 +2654,7 @@ pub fn update_plans_buckets_tasks_assigned_to_task_board_format(req: UpdatePlans
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansBucketsTasksAssignedToTaskBoardFormat", method: "Planner/UpdatePlansBucketsTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansBucketsTasksAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2602,6 +2685,7 @@ pub fn update_plans_buckets_tasks_bucket_task_board_format(req: UpdatePlansBucke
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansBucketsTasksBucketTaskBoardFormat", method: "Planner/UpdatePlansBucketsTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansBucketsTasksBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2635,6 +2719,7 @@ pub fn update_plans_buckets_tasks_details(req: UpdatePlansBucketsTasksDetailsReq
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansBucketsTasksDetails", method: "Planner/UpdatePlansBucketsTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansBucketsTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2665,6 +2750,7 @@ pub fn update_plans_buckets_tasks_progress_task_board_format(req: UpdatePlansBuc
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansBucketsTasksProgressTaskBoardFormat", method: "Planner/UpdatePlansBucketsTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/buckets/{plannerBucketId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_bucket_id", .Str(req.planner_bucket_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerBucketId", distilled.to_value(req.planner_bucket_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansBucketsTasksProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2692,6 +2778,7 @@ pub fn update_plans_details(req: UpdatePlansDetailsRequest) -> UpdatePlansDetail
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansDetails", method: "Planner/UpdatePlansDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2737,6 +2824,7 @@ pub fn update_plans_tasks(req: UpdatePlansTasksRequest) -> UpdatePlansTasksRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansTasks", method: "Planner/UpdatePlansTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2768,6 +2856,7 @@ pub fn update_plans_tasks_details(req: UpdatePlansTasksDetailsRequest) -> Update
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePlansTasksDetails", method: "Planner/UpdatePlansTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePlansTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2795,6 +2884,7 @@ pub fn update_progress_task_board_format(req: UpdateProgressTaskBoardFormatReque
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateProgressTaskBoardFormat", method: "Planner/UpdateProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2840,6 +2930,7 @@ pub fn update_tasks(req: UpdateTasksRequest) -> UpdateTasksResponse
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTasks", method: "Planner/UpdateTasks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2869,6 +2960,7 @@ pub fn update_tasks_assigned_to_task_board_format(req: UpdateTasksAssignedToTask
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTasksAssignedToTaskBoardFormat", method: "Planner/UpdateTasksAssignedToTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/assignedToTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTasksAssignedToTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2897,6 +2989,7 @@ pub fn update_tasks_bucket_task_board_format(req: UpdateTasksBucketTaskBoardForm
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTasksBucketTaskBoardFormat", method: "Planner/UpdateTasksBucketTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/bucketTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTasksBucketTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2926,6 +3019,7 @@ pub fn update_tasks_details(req: UpdateTasksDetailsRequest) -> UpdateTasksDetail
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTasksDetails", method: "Planner/UpdateTasksDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/tasks/{plannerTaskId}/details")), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTasksDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2954,6 +3048,7 @@ pub fn update_tasks_progress_task_board_format(req: UpdateTasksProgressTaskBoard
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTasksProgressTaskBoardFormat", method: "Planner/UpdateTasksProgressTaskBoardFormat", system: "microsoft-graph-api", attributes: [("url.template", .Str("/planner/plans/{plannerPlanId}/tasks/{plannerTaskId}/progressTaskBoardFormat")), ("microsoft_graph.planner_plan_id", .Str(req.planner_plan_id.clone())), ("microsoft_graph.planner_task_id", .Str(req.planner_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plannerPlanId", distilled.to_value(req.planner_plan_id)), ("plannerTaskId", distilled.to_value(req.planner_task_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTasksProgressTaskBoardFormatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

@@ -16,6 +16,7 @@ pub fn create_container_registry_event_event(req: CreateContainerRegistryEventEv
     let target: str = "/api/v4/container_registry_event/events"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateContainerRegistryEventEvent", method: "GitLabContainerRegistry/CreateContainerRegistryEventEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/container_registry_event/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn delete_project_registry_repository(req: DeleteProjectRegistryRepositoryRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/repositories/{repository_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRegistryRepository", method: "GitLabContainerRegistry/DeleteProjectRegistryRepository", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn delete_project_registry_repository_tag(req: DeleteProjectRegistryReposito
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/repositories/{repository_id}/tags/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRegistryRepositoryTag", method: "GitLabContainerRegistry/DeleteProjectRegistryRepositoryTag", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_id", distilled.to_value(req.repository_id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn delete_project_registry_repository_tags(req: DeleteProjectRegistryReposit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/repositories/{repository_id}/tags")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRegistryRepositoryTags", method: "GitLabContainerRegistry/DeleteProjectRegistryRepositoryTags", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_id", distilled.to_value(req.repository_id)), ("name_regex_delete", distilled.told(req.name_regex_delete)), ("name_regex", distilled.told(req.name_regex)), ("name_regex_keep", distilled.told(req.name_regex_keep)), ("keep_n", distilled.told(req.keep_n)), ("older_than", distilled.told(req.older_than))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -126,6 +130,7 @@ priv fn get_group_registry_repositories_linked(req: GetGroupRegistryRepositories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupRegistryRepositories", method: "GitLabContainerRegistry/GetGroupRegistryRepositories", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/registry/repositories")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_registry_repositories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -200,6 +205,7 @@ priv fn get_project_registry_repositories_linked(req: GetProjectRegistryReposito
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRegistryRepositories", method: "GitLabContainerRegistry/GetProjectRegistryRepositories", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/registry/repositories")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("tags", distilled.told(req.tags)), ("tags_count", distilled.told(req.tags_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_registry_repositories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -264,6 +270,7 @@ pub fn get_project_registry_repository_tag(req: GetProjectRegistryRepositoryTagR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/repositories/{repository_id}/tags/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRegistryRepositoryTag", method: "GitLabContainerRegistry/GetProjectRegistryRepositoryTag", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_id", distilled.to_value(req.repository_id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesContainerRegistryTagDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -300,6 +307,7 @@ priv fn get_project_registry_repository_tags_linked(req: GetProjectRegistryRepos
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/repositories/{repository_id}/tags")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRegistryRepositoryTags", method: "GitLabContainerRegistry/GetProjectRegistryRepositoryTags", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repository_id", distilled.to_value(req.repository_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_registry_repository_tags_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -369,6 +377,7 @@ pub fn get_registry_repository(req: GetRegistryRepositoryRequest) -> APIEntities
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetRegistryRepository", method: "GitLabContainerRegistry/GetRegistryRepository", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/registry/repositories/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tags", distilled.told(req.tags)), ("tags_count", distilled.told(req.tags_count)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesContainerRegistryRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

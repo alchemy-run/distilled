@@ -36,6 +36,7 @@ pub fn create_organization_role(req: CreateOrganizationRoleRequest) -> Organizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateOrganizationRole", method: "Roles/CreateOrganizationRole", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/roles")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_role_match(f) }, { res, mode => distilled.json_body<OrganizationRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn delete_organization_role(req: DeleteOrganizationRoleRequest) -> ()
     distilled.push_label(mut target, "role_id", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteOrganizationRole", method: "Roles/DeleteOrganizationRole", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/roles/{role_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn get_organization_role(req: GetOrganizationRoleRequest) -> OrganizationRol
     distilled.push_label(mut target, "role_id", req.role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetOrganizationRole", method: "Roles/GetOrganizationRole", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/roles/{role_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_role_match(f) }, { res, mode => distilled.json_body<OrganizationRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn list_organization_roles(req: ListOrganizationRolesRequest) -> Organizatio
     target.push("/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListOrganizationRoles", method: "Roles/ListOrganizationRoles", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/roles")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_roles_match(f) }, { res, mode => distilled.json_body<OrganizationRoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +168,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> PermissionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListPermissions", method: "Roles/ListPermissions", system: "daytona-v2-api", attributes: [("url.template", .Str("/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<PermissionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +197,7 @@ pub fn list_roles(req: ListRolesRequest) -> RoleList
     let target: str = "/roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRoles", method: "Roles/ListRoles", system: "daytona-v2-api", attributes: [("url.template", .Str("/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => distilled.json_body<RoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +242,7 @@ pub fn update_organization_role(req: UpdateOrganizationRoleRequest) -> Organizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateOrganizationRole", method: "Roles/UpdateOrganizationRole", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/roles/{role_id}")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_role_match(f) }, { res, mode => distilled.json_body<OrganizationRoleUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +287,7 @@ pub fn update_preview_organization_role(req: UpdatePreviewOrganizationRoleReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdatePreviewOrganizationRole", method: "Roles/UpdatePreviewOrganizationRole", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/roles/{role_id}/update-preview")), ("daytona_v2.org_id", .Str(req.org_id.clone())), ("daytona_v2.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_preview_organization_role_match(f) }, { res, mode => distilled.json_body<RoleChangeImpact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

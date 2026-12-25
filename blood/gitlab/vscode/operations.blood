@@ -16,6 +16,7 @@ pub fn delete_vscode_settings_sync_collection(req: DeleteVscodeSettingsSyncColle
     let target: str = "/api/v4/vscode/settings_sync/v1/collection"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteVscodeSettingsSyncCollection", method: "GitLabVscode/DeleteVscodeSettingsSyncCollection", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vscode/settings_sync/v1/collection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn delete_vscode_settings_sync_settings_context_hash_collection(req: DeleteV
     target.push("/v1/collection")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteVscodeSettingsSyncSettingsContextHashCollection", method: "GitLabVscode/DeleteVscodeSettingsSyncSettingsContextHashCollection", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vscode/settings_sync/{settings_context_hash}/v1/collection")), ("gitlab.settings_context_hash", .Str(req.settings_context_hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settings_context_hash", distilled.to_value(req.settings_context_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -48,6 +50,7 @@ pub fn get_vscode_settings_sync_manifest(req: GetVscodeSettingsSyncManifestReque
     let target: str = "/api/v4/vscode/settings_sync/v1/manifest"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetVscodeSettingsSyncManifest", method: "GitLabVscode/GetVscodeSettingsSyncManifest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vscode/settings_sync/v1/manifest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIVsCodeSettingsEntitiesVsCodeManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -68,6 +71,7 @@ pub fn get_vscode_settings_sync_resource(req: GetVscodeSettingsSyncResourceReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vscode/settings_sync/v1/resource/{resource_name}/{id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.resource_name", .Str(req.resource_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetVscodeSettingsSyncResource", method: "GitLabVscode/GetVscodeSettingsSyncResource", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resource_name", distilled.to_value(req.resource_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIVsCodeSettingsEntitiesVsCodeSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -86,6 +90,7 @@ pub fn get_vscode_settings_sync_resource_by_resource_name(req: GetVscodeSettings
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vscode/settings_sync/v1/resource/{resource_name}"))]
     distilled.set_fact(mut facts, "gitlab.resource_name", .Str(req.resource_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetVscodeSettingsSyncResourceByResourceName", method: "GitLabVscode/GetVscodeSettingsSyncResourceByResourceName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resource_name", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIVsCodeSettingsEntitiesVsCodeSettingReference>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -103,6 +108,7 @@ pub fn get_vscode_settings_sync_settings_context_hash_manifest(req: GetVscodeSet
     target.push("/v1/manifest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetVscodeSettingsSyncSettingsContextHashManifest", method: "GitLabVscode/GetVscodeSettingsSyncSettingsContextHashManifest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vscode/settings_sync/{settings_context_hash}/v1/manifest")), ("gitlab.settings_context_hash", .Str(req.settings_context_hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("settings_context_hash", distilled.to_value(req.settings_context_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIVsCodeSettingsEntitiesVsCodeManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -125,6 +131,7 @@ pub fn get_vscode_settings_sync_settings_context_hash_resource(req: GetVscodeSet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vscode/settings_sync/{settings_context_hash}/v1/resource/{resource_name}/{id}")), ("gitlab.settings_context_hash", .Str(req.settings_context_hash.clone())), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.resource_name", .Str(req.resource_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetVscodeSettingsSyncSettingsContextHashResource", method: "GitLabVscode/GetVscodeSettingsSyncSettingsContextHashResource", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("settings_context_hash", distilled.to_value(req.settings_context_hash)), ("resource_name", distilled.to_value(req.resource_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIVsCodeSettingsEntitiesVsCodeSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -145,6 +152,7 @@ pub fn get_vscode_settings_sync_settings_context_hash_resource_by_resource_name(
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vscode/settings_sync/{settings_context_hash}/v1/resource/{resource_name}")), ("gitlab.settings_context_hash", .Str(req.settings_context_hash.clone()))]
     distilled.set_fact(mut facts, "gitlab.resource_name", .Str(req.resource_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.GetVscodeSettingsSyncSettingsContextHashResourceByResourceName", method: "GitLabVscode/GetVscodeSettingsSyncSettingsContextHashResourceByResourceName", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("settings_context_hash", distilled.to_value(req.settings_context_hash)), ("resource_name", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIVsCodeSettingsEntitiesVsCodeSettingReference>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -163,6 +171,7 @@ pub fn update_vscode_settings_sync_resource(req: UpdateVscodeSettingsSyncResourc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vscode/settings_sync/v1/resource/{resource_name}"))]
     distilled.set_fact(mut facts, "gitlab.resource_name", .Str(req.resource_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.UpdateVscodeSettingsSyncResource", method: "GitLabVscode/UpdateVscodeSettingsSyncResource", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("resource_name", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -183,6 +192,7 @@ pub fn update_vscode_settings_sync_settings_context_hash_resource(req: UpdateVsc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vscode/settings_sync/{settings_context_hash}/v1/resource/{resource_name}")), ("gitlab.settings_context_hash", .Str(req.settings_context_hash.clone()))]
     distilled.set_fact(mut facts, "gitlab.resource_name", .Str(req.resource_name.to_str()))
     let op = described(distilled.Operation { name: "Gitlab.UpdateVscodeSettingsSyncSettingsContextHashResource", method: "GitLabVscode/UpdateVscodeSettingsSyncSettingsContextHashResource", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("settings_context_hash", distilled.to_value(req.settings_context_hash)), ("resource_name", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

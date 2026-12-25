@@ -45,6 +45,7 @@ pub fn create_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: CreateAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/CreateAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoscaling_v1_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: CreateAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/CreateAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autoscaling_v2_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +168,7 @@ pub fn delete_autoscaling_v1_collection_namespaced_horizontal_pod_autoscaler(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAutoscalingV1CollectionNamespacedHorizontalPodAutoscaler", method: "Autoscaling/DeleteAutoscalingV1CollectionNamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -215,6 +218,7 @@ pub fn delete_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: DeleteAut
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/DeleteAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_autoscaling_v1_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +292,7 @@ pub fn delete_autoscaling_v2_collection_namespaced_horizontal_pod_autoscaler(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAutoscalingV2CollectionNamespacedHorizontalPodAutoscaler", method: "Autoscaling/DeleteAutoscalingV2CollectionNamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -337,6 +342,7 @@ pub fn delete_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: DeleteAut
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/DeleteAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_autoscaling_v2_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +361,7 @@ pub fn get_autoscaling_api_group(req: GetAutoscalingAPIGroupRequest) -> IoK8sApi
     let target: str = "/apis/autoscaling/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAutoscalingAPIGroup", method: "Autoscaling/GetAutoscalingAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -369,6 +376,7 @@ pub fn get_autoscaling_v1_api_resources(req: GetAutoscalingV1APIResourcesRequest
     let target: str = "/apis/autoscaling/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAutoscalingV1APIResources", method: "Autoscaling/GetAutoscalingV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -383,6 +391,7 @@ pub fn get_autoscaling_v2_api_resources(req: GetAutoscalingV2APIResourcesRequest
     let target: str = "/apis/autoscaling/v2/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAutoscalingV2APIResources", method: "Autoscaling/GetAutoscalingV2APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -433,6 +442,7 @@ pub fn list_autoscaling_v1_horizontal_pod_autoscaler_for_all_namespaces(req: Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAutoscalingV1HorizontalPodAutoscalerForAllNamespaces", method: "Autoscaling/ListAutoscalingV1HorizontalPodAutoscalerForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/horizontalpodautoscalers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscalerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -485,6 +495,7 @@ pub fn list_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: ListAutosca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/ListAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscalerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -535,6 +546,7 @@ pub fn list_autoscaling_v2_horizontal_pod_autoscaler_for_all_namespaces(req: Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAutoscalingV2HorizontalPodAutoscalerForAllNamespaces", method: "Autoscaling/ListAutoscalingV2HorizontalPodAutoscalerForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/horizontalpodautoscalers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscalerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -587,6 +599,7 @@ pub fn list_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: ListAutosca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/ListAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscalerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -641,6 +654,7 @@ pub fn patch_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: PatchAutos
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/PatchAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_autoscaling_v1_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +715,7 @@ pub fn patch_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status(req: Pat
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatus", method: "Autoscaling/PatchAutoscalingV1NamespacedHorizontalPodAutoscalerStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +775,7 @@ pub fn patch_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: PatchAutos
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/PatchAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_autoscaling_v2_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +836,7 @@ pub fn patch_autoscaling_v2_namespaced_horizontal_pod_autoscaler_status(req: Pat
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAutoscalingV2NamespacedHorizontalPodAutoscalerStatus", method: "Autoscaling/PatchAutoscalingV2NamespacedHorizontalPodAutoscalerStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_autoscaling_v2_namespaced_horizontal_pod_autoscaler_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +867,7 @@ pub fn read_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: ReadAutosca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/ReadAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_autoscaling_v1_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +897,7 @@ pub fn read_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status(req: Read
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatus", method: "Autoscaling/ReadAutoscalingV1NamespacedHorizontalPodAutoscalerStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +926,7 @@ pub fn read_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: ReadAutosca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/ReadAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_autoscaling_v2_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +956,7 @@ pub fn read_autoscaling_v2_namespaced_horizontal_pod_autoscaler_status(req: Read
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAutoscalingV2NamespacedHorizontalPodAutoscalerStatus", method: "Autoscaling/ReadAutoscalingV2NamespacedHorizontalPodAutoscalerStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_autoscaling_v2_namespaced_horizontal_pod_autoscaler_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1006,7 @@ pub fn replace_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: ReplaceA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/ReplaceAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_autoscaling_v1_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1059,7 @@ pub fn replace_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status(req: R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAutoscalingV1NamespacedHorizontalPodAutoscalerStatus", method: "Autoscaling/ReplaceAutoscalingV1NamespacedHorizontalPodAutoscalerStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/namespaces/{namespace}/horizontalpodautoscalers/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_autoscaling_v1_namespaced_horizontal_pod_autoscaler_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1111,7 @@ pub fn replace_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: ReplaceA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/ReplaceAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_autoscaling_v2_namespaced_horizontal_pod_autoscaler_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1164,7 @@ pub fn replace_autoscaling_v2_namespaced_horizontal_pod_autoscaler_status(req: R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAutoscalingV2NamespacedHorizontalPodAutoscalerStatus", method: "Autoscaling/ReplaceAutoscalingV2NamespacedHorizontalPodAutoscalerStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/namespaces/{namespace}/horizontalpodautoscalers/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_autoscaling_v2_namespaced_horizontal_pod_autoscaler_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV2HorizontalPodAutoscaler>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1221,7 @@ pub fn watch_autoscaling_v1_horizontal_pod_autoscaler_list_for_all_namespaces(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespaces", method: "Autoscaling/WatchAutoscalingV1HorizontalPodAutoscalerListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/watch/horizontalpodautoscalers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1251,6 +1277,7 @@ pub fn watch_autoscaling_v1_namespaced_horizontal_pod_autoscaler(req: WatchAutos
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAutoscalingV1NamespacedHorizontalPodAutoscaler", method: "Autoscaling/WatchAutoscalingV1NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/watch/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1304,6 +1331,7 @@ pub fn watch_autoscaling_v1_namespaced_horizontal_pod_autoscaler_list(req: Watch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAutoscalingV1NamespacedHorizontalPodAutoscalerList", method: "Autoscaling/WatchAutoscalingV1NamespacedHorizontalPodAutoscalerList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v1/watch/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1355,6 +1383,7 @@ pub fn watch_autoscaling_v2_horizontal_pod_autoscaler_list_for_all_namespaces(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAutoscalingV2HorizontalPodAutoscalerListForAllNamespaces", method: "Autoscaling/WatchAutoscalingV2HorizontalPodAutoscalerListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/watch/horizontalpodautoscalers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1410,6 +1439,7 @@ pub fn watch_autoscaling_v2_namespaced_horizontal_pod_autoscaler(req: WatchAutos
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAutoscalingV2NamespacedHorizontalPodAutoscaler", method: "Autoscaling/WatchAutoscalingV2NamespacedHorizontalPodAutoscaler", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/watch/namespaces/{namespace}/horizontalpodautoscalers/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1463,6 +1493,7 @@ pub fn watch_autoscaling_v2_namespaced_horizontal_pod_autoscaler_list(req: Watch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAutoscalingV2NamespacedHorizontalPodAutoscalerList", method: "Autoscaling/WatchAutoscalingV2NamespacedHorizontalPodAutoscalerList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/autoscaling/v2/watch/namespaces/{namespace}/horizontalpodautoscalers")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

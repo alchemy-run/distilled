@@ -25,6 +25,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> CreateBudgetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBudget", method: "BudgetService/CreateBudget", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn get_budget(req: GetBudgetRequest) -> GetBudgetResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBudget", method: "BudgetService/GetBudget", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/budgets/{id}")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn list_budgets(req: ListBudgetsRequest) -> ListBudgetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBudgets", method: "BudgetService/ListBudgets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.told(req.billing_account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

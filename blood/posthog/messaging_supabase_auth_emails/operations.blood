@@ -23,6 +23,7 @@ pub fn create_messaging_supabase_auth_emails_starter_template(req: CreateMessagi
     target.push("/messaging_supabase_auth_emails/starter_templates/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingSupabaseAuthEmailsStarterTemplate", method: "MessagingSupabaseAuthEmails/CreateMessagingSupabaseAuthEmailsStarterTemplate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_supabase_auth_emails/starter_templates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_messaging_supabase_auth_emails_starter_template_match(f) }, { res, mode => distilled.json_body<SupabaseAuthEmailSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -43,6 +44,7 @@ pub fn get_messaging_supabase_auth_emails_settings(req: GetMessagingSupabaseAuth
     target.push("/messaging_supabase_auth_emails/settings/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingSupabaseAuthEmailsSettings", method: "MessagingSupabaseAuthEmails/GetMessagingSupabaseAuthEmailsSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_supabase_auth_emails/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SupabaseAuthEmailSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn messaging_supabase_auth_emails_settings_destroy(req: MessagingSupabaseAut
     target.push("/messaging_supabase_auth_emails/settings/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.MessagingSupabaseAuthEmailsSettingsDestroy", method: "MessagingSupabaseAuthEmails/MessagingSupabaseAuthEmailsSettingsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_supabase_auth_emails/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SupabaseAuthEmailSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn update_messaging_supabase_auth_emails_settings_partial(req: UpdateMessagi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMessagingSupabaseAuthEmailsSettingsPartial", method: "MessagingSupabaseAuthEmails/UpdateMessagingSupabaseAuthEmailsSettingsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_supabase_auth_emails/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["hook_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_messaging_supabase_auth_emails_settings_partial_match(f) }, { res, mode => distilled.json_body<SupabaseAuthEmailSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

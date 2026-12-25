@@ -37,6 +37,7 @@ pub fn cancel_task_execution(req: CancelTaskExecutionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CancelTaskExecution", method: "DataSync/CancelTaskExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_task_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_agent(req: CreateAgentRequest) -> CreateAgentResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateAgent", method: "DataSync/CreateAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_match(f) }, { res, mode => distilled.json_body<CreateAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn create_location_azure_blob(req: CreateLocationAzureBlobRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationAzureBlob", method: "DataSync/CreateLocationAzureBlob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_azure_blob_match(f) }, { res, mode => distilled.json_body<CreateLocationAzureBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn create_location_efs(req: CreateLocationEfsRequest) -> CreateLocationEfsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationEfs", method: "DataSync/CreateLocationEfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_efs_match(f) }, { res, mode => distilled.json_body<CreateLocationEfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn create_location_fsx_lustre(req: CreateLocationFsxLustreRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationFsxLustre", method: "DataSync/CreateLocationFsxLustre", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_fsx_lustre_match(f) }, { res, mode => distilled.json_body<CreateLocationFsxLustreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn create_location_fsx_ontap(req: CreateLocationFsxOntapRequest) -> CreateLo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationFsxOntap", method: "DataSync/CreateLocationFsxOntap", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_fsx_ontap_match(f) }, { res, mode => distilled.json_body<CreateLocationFsxOntapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +308,7 @@ pub fn create_location_fsx_open_zfs(req: CreateLocationFsxOpenZfsRequest) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationFsxOpenZfs", method: "DataSync/CreateLocationFsxOpenZfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_fsx_open_zfs_match(f) }, { res, mode => distilled.json_body<CreateLocationFsxOpenZfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +354,7 @@ pub fn create_location_fsx_windows(req: CreateLocationFsxWindowsRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationFsxWindows", method: "DataSync/CreateLocationFsxWindows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_fsx_windows_match(f) }, { res, mode => distilled.json_body<CreateLocationFsxWindowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +406,7 @@ pub fn create_location_hdfs(req: CreateLocationHdfsRequest) -> CreateLocationHdf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationHdfs", method: "DataSync/CreateLocationHdfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_hdfs_match(f) }, { res, mode => distilled.json_body<CreateLocationHdfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +448,7 @@ pub fn create_location_nfs(req: CreateLocationNfsRequest) -> CreateLocationNfsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationNfs", method: "DataSync/CreateLocationNfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_nfs_match(f) }, { res, mode => distilled.json_body<CreateLocationNfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +500,7 @@ pub fn create_location_object_storage(req: CreateLocationObjectStorageRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationObjectStorage", method: "DataSync/CreateLocationObjectStorage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SecretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_object_storage_match(f) }, { res, mode => distilled.json_body<CreateLocationObjectStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +550,7 @@ pub fn create_location_s3(req: CreateLocationS3Request) -> CreateLocationS3Respo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationS3", method: "DataSync/CreateLocationS3", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_s3_match(f) }, { res, mode => distilled.json_body<CreateLocationS3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -593,6 +605,7 @@ pub fn create_location_smb(req: CreateLocationSmbRequest) -> CreateLocationSmbRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateLocationSmb", method: "DataSync/CreateLocationSmb", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_location_smb_match(f) }, { res, mode => distilled.json_body<CreateLocationSmbResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +658,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.CreateTask", method: "DataSync/CreateTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_match(f) }, { res, mode => distilled.json_body<CreateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +698,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DeleteAgent", method: "DataSync/DeleteAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +733,7 @@ pub fn delete_location(req: DeleteLocationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DeleteLocation", method: "DataSync/DeleteLocation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_location_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +769,7 @@ pub fn delete_task(req: DeleteTaskRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DeleteTask", method: "DataSync/DeleteTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +805,7 @@ pub fn describe_agent(req: DescribeAgentRequest) -> DescribeAgentResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeAgent", method: "DataSync/DescribeAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_agent_match(f) }, { res, mode => distilled.json_body<DescribeAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +840,7 @@ pub fn describe_location_azure_blob(req: DescribeLocationAzureBlobRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationAzureBlob", method: "DataSync/DescribeLocationAzureBlob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_azure_blob_match(f) }, { res, mode => distilled.json_body<DescribeLocationAzureBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +876,7 @@ pub fn describe_location_efs(req: DescribeLocationEfsRequest) -> DescribeLocatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationEfs", method: "DataSync/DescribeLocationEfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_efs_match(f) }, { res, mode => distilled.json_body<DescribeLocationEfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +912,7 @@ pub fn describe_location_fsx_lustre(req: DescribeLocationFsxLustreRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationFsxLustre", method: "DataSync/DescribeLocationFsxLustre", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_fsx_lustre_match(f) }, { res, mode => distilled.json_body<DescribeLocationFsxLustreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +949,7 @@ pub fn describe_location_fsx_ontap(req: DescribeLocationFsxOntapRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationFsxOntap", method: "DataSync/DescribeLocationFsxOntap", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Password"], []) }
     match move distilled.execute(op, to, call, { f => describe_location_fsx_ontap_match(f) }, { res, mode => distilled.json_body<DescribeLocationFsxOntapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +985,7 @@ pub fn describe_location_fsx_open_zfs(req: DescribeLocationFsxOpenZfsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationFsxOpenZfs", method: "DataSync/DescribeLocationFsxOpenZfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Password"], []) }
     match move distilled.execute(op, to, call, { f => describe_location_fsx_open_zfs_match(f) }, { res, mode => distilled.json_body<DescribeLocationFsxOpenZfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1020,7 @@ pub fn describe_location_fsx_windows(req: DescribeLocationFsxWindowsRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationFsxWindows", method: "DataSync/DescribeLocationFsxWindows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_fsx_windows_match(f) }, { res, mode => distilled.json_body<DescribeLocationFsxWindowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1055,7 @@ pub fn describe_location_hdfs(req: DescribeLocationHdfsRequest) -> DescribeLocat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationHdfs", method: "DataSync/DescribeLocationHdfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_hdfs_match(f) }, { res, mode => distilled.json_body<DescribeLocationHdfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1090,7 @@ pub fn describe_location_nfs(req: DescribeLocationNfsRequest) -> DescribeLocatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationNfs", method: "DataSync/DescribeLocationNfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_nfs_match(f) }, { res, mode => distilled.json_body<DescribeLocationNfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1125,7 @@ pub fn describe_location_object_storage(req: DescribeLocationObjectStorageReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationObjectStorage", method: "DataSync/DescribeLocationObjectStorage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_object_storage_match(f) }, { res, mode => distilled.json_body<DescribeLocationObjectStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1160,7 @@ pub fn describe_location_s3(req: DescribeLocationS3Request) -> DescribeLocationS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationS3", method: "DataSync/DescribeLocationS3", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_s3_match(f) }, { res, mode => distilled.json_body<DescribeLocationS3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1196,7 @@ pub fn describe_location_smb(req: DescribeLocationSmbRequest) -> DescribeLocatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeLocationSmb", method: "DataSync/DescribeLocationSmb", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_location_smb_match(f) }, { res, mode => distilled.json_body<DescribeLocationSmbResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1203,6 +1232,7 @@ pub fn describe_task(req: DescribeTaskRequest) -> DescribeTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeTask", method: "DataSync/DescribeTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_task_match(f) }, { res, mode => distilled.json_body<DescribeTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1274,7 @@ pub fn describe_task_execution(req: DescribeTaskExecutionRequest) -> DescribeTas
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.DescribeTaskExecution", method: "DataSync/DescribeTaskExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_task_execution_match(f) }, { res, mode => distilled.json_body<DescribeTaskExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1313,7 @@ pub fn list_agents(req: ListAgentsRequest) -> ListAgentsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.ListAgents", method: "DataSync/ListAgents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agents_match(f) }, { res, mode => distilled.json_body<ListAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1386,7 @@ pub fn list_locations(req: ListLocationsRequest) -> ListLocationsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.ListLocations", method: "DataSync/ListLocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1456,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.ListTagsForResource", method: "DataSync/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1492,6 +1526,7 @@ pub fn list_task_executions(req: ListTaskExecutionsRequest) -> ListTaskExecution
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.ListTaskExecutions", method: "DataSync/ListTaskExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_task_executions_match(f) }, { res, mode => distilled.json_body<ListTaskExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1561,6 +1596,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.ListTasks", method: "DataSync/ListTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1679,7 @@ pub fn start_task_execution(req: StartTaskExecutionRequest) -> StartTaskExecutio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.StartTaskExecution", method: "DataSync/StartTaskExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_task_execution_match(f) }, { res, mode => distilled.json_body<StartTaskExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1717,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.TagResource", method: "DataSync/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1752,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UntagResource", method: "DataSync/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1748,6 +1787,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateAgent", method: "DataSync/UpdateAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1793,6 +1833,7 @@ pub fn update_location_azure_blob(req: UpdateLocationAzureBlobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationAzureBlob", method: "DataSync/UpdateLocationAzureBlob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_azure_blob_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1833,6 +1874,7 @@ pub fn update_location_efs(req: UpdateLocationEfsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationEfs", method: "DataSync/UpdateLocationEfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_efs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1870,6 +1912,7 @@ pub fn update_location_fsx_lustre(req: UpdateLocationFsxLustreRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationFsxLustre", method: "DataSync/UpdateLocationFsxLustre", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_fsx_lustre_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1908,6 +1951,7 @@ pub fn update_location_fsx_ontap(req: UpdateLocationFsxOntapRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationFsxOntap", method: "DataSync/UpdateLocationFsxOntap", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_fsx_ontap_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1948,6 +1992,7 @@ pub fn update_location_fsx_open_zfs(req: UpdateLocationFsxOpenZfsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationFsxOpenZfs", method: "DataSync/UpdateLocationFsxOpenZfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_fsx_open_zfs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1990,6 +2035,7 @@ pub fn update_location_fsx_windows(req: UpdateLocationFsxWindowsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationFsxWindows", method: "DataSync/UpdateLocationFsxWindows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_fsx_windows_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2040,6 +2086,7 @@ pub fn update_location_hdfs(req: UpdateLocationHdfsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationHdfs", method: "DataSync/UpdateLocationHdfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_hdfs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2080,6 +2127,7 @@ pub fn update_location_nfs(req: UpdateLocationNfsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationNfs", method: "DataSync/UpdateLocationNfs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_nfs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2175,7 @@ pub fn update_location_object_storage(req: UpdateLocationObjectStorageRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationObjectStorage", method: "DataSync/UpdateLocationObjectStorage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SecretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_object_storage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2218,7 @@ pub fn update_location_s3(req: UpdateLocationS3Request) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationS3", method: "DataSync/UpdateLocationS3", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_s3_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2219,6 +2269,7 @@ pub fn update_location_smb(req: UpdateLocationSmbRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateLocationSmb", method: "DataSync/UpdateLocationSmb", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_location_smb_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2262,6 +2313,7 @@ pub fn update_task(req: UpdateTaskRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateTask", method: "DataSync/UpdateTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2352,7 @@ pub fn update_task_execution(req: UpdateTaskExecutionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataSync.UpdateTaskExecution", method: "DataSync/UpdateTaskExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

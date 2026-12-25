@@ -26,6 +26,7 @@ pub fn delete_repo_secret(req: DeleteRepoSecretRequest) -> ()
     distilled.push_label(mut target, "secretKey", req.secret_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteRepoSecret", method: "RepoSettings/DeleteRepoSecret", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/secrets/{secretKey}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.secret_key", .Str(req.secret_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("secretKey", distilled.to_value(req.secret_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repo_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn list_repo_secrets(req: ListRepoSecretsRequest) -> RepoSecretsListOutputBo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoSecrets", method: "RepoSettings/ListRepoSecrets", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/secrets")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repo_secrets_match(f) }, { res, mode => distilled.json_body<RepoSecretsListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn repo_dreaming_settings(req: RepoDreamingSettingsRequest) -> DreamingSetti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.RepoDreamingSettings", method: "RepoSettings/RepoDreamingSettings", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/dreaming-settings")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DreamingSettingsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -151,6 +154,7 @@ pub fn set_repo_secret(req: SetRepoSecretRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetRepoSecret", method: "RepoSettings/SetRepoSecret", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/secrets/{secretKey}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.secret_key", .Str(req.secret_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("secretKey", distilled.to_value(req.secret_key))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => set_repo_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn update_repo_public_sharing(req: UpdateRepoPublicSharingRequest) -> Public
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateRepoPublicSharing", method: "RepoSettings/UpdateRepoPublicSharing", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/settings/public-sharing")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repo_public_sharing_match(f) }, { res, mode => distilled.json_body<PublicSharingOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +220,7 @@ pub fn update_repo_runner_settings(req: UpdateRepoRunnerSettingsRequest) -> Runn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateRepoRunnerSettings", method: "RepoSettings/UpdateRepoRunnerSettings", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/runner-settings")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repo_runner_settings_match(f) }, { res, mode => distilled.json_body<RunnerSettingsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +251,7 @@ pub fn update_repo_trail_settings(req: UpdateRepoTrailSettingsRequest) -> TrailS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateRepoTrailSettings", method: "RepoSettings/UpdateRepoTrailSettings", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/trail-settings")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repo_trail_settings_match(f) }, { res, mode => distilled.json_body<TrailSettingsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

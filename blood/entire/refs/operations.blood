@@ -30,6 +30,7 @@ pub fn list_ref_events(req: ListRefEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRefEvents", method: "Refs/ListRefEvents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/refs/events")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("prefix", distilled.told(req.prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

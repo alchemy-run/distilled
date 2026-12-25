@@ -24,6 +24,7 @@ pub fn create_project_cluster_agent(req: CreateProjectClusterAgentRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectClusterAgent", method: "GitLabClusterAgents/CreateProjectClusterAgent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/cluster_agents")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClustersAgent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_project_cluster_agent_token(req: CreateProjectClusterAgentTokenReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/cluster_agents/{agent_id}/tokens")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectClusterAgentToken", method: "GitLabClusterAgents/CreateProjectClusterAgentToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClustersAgentTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn create_project_cluster_agent_url_configuration(req: CreateProjectClusterA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/cluster_agents/{agent_id}/url_configurations")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectClusterAgentUrlConfiguration", method: "GitLabClusterAgents/CreateProjectClusterAgentUrlConfiguration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClustersAgentUrlConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn delete_project_cluster_agent(req: DeleteProjectClusterAgentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/cluster_agents/{agent_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectClusterAgent", method: "GitLabClusterAgents/DeleteProjectClusterAgent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn delete_project_cluster_agent_token(req: DeleteProjectClusterAgentTokenReq
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     distilled.set_fact(mut facts, "gitlab.token_id", .Int(req.token_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectClusterAgentToken", method: "GitLabClusterAgents/DeleteProjectClusterAgentToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn delete_project_cluster_agent_url_configuration(req: DeleteProjectClusterA
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     distilled.set_fact(mut facts, "gitlab.url_configuration_id", .Int(req.url_configuration_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectClusterAgentUrlConfiguration", method: "GitLabClusterAgents/DeleteProjectClusterAgentUrlConfiguration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id)), ("url_configuration_id", distilled.to_value(req.url_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -173,6 +179,7 @@ pub fn get_project_cluster_agent(req: GetProjectClusterAgentRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/cluster_agents/{agent_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusterAgent", method: "GitLabClusterAgents/GetProjectClusterAgent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClustersAgent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -199,6 +206,7 @@ priv fn get_project_cluster_agents_linked(req: GetProjectClusterAgentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusterAgents", method: "GitLabClusterAgents/GetProjectClusterAgents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/cluster_agents")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_cluster_agents_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -265,6 +273,7 @@ pub fn get_project_cluster_agent_token(req: GetProjectClusterAgentTokenRequest) 
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     distilled.set_fact(mut facts, "gitlab.token_id", .Int(req.token_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusterAgentToken", method: "GitLabClusterAgents/GetProjectClusterAgentToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClustersAgentToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -295,6 +304,7 @@ priv fn get_project_cluster_agent_tokens_linked(req: GetProjectClusterAgentToken
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/cluster_agents/{agent_id}/tokens")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusterAgentTokens", method: "GitLabClusterAgents/GetProjectClusterAgentTokens", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_cluster_agent_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -362,6 +372,7 @@ pub fn get_project_cluster_agent_url_configuration(req: GetProjectClusterAgentUr
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     distilled.set_fact(mut facts, "gitlab.url_configuration_id", .Int(req.url_configuration_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusterAgentUrlConfiguration", method: "GitLabClusterAgents/GetProjectClusterAgentUrlConfiguration", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id)), ("url_configuration_id", distilled.to_value(req.url_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesClustersAgentUrlConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -384,6 +395,7 @@ pub fn get_project_cluster_agent_url_configurations(req: GetProjectClusterAgentU
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/cluster_agents/{agent_id}/url_configurations")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.agent_id", .Int(req.agent_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectClusterAgentUrlConfigurations", method: "GitLabClusterAgents/GetProjectClusterAgentUrlConfigurations", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesClustersAgentUrlConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

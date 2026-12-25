@@ -47,6 +47,7 @@ pub fn create_flag(req: CreateFlagRequest) -> CreateFlagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateFlag", method: "FeatureFlags/CreateFlag", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/flags")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flag_match(f) }, { res, mode => distilled.json_body<CreateFlagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn create_flag_segment(req: CreateFlagSegmentRequest) -> CreateFlagSegmentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateFlagSegment", method: "FeatureFlags/CreateFlagSegment", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/segments")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flag_segment_match(f) }, { res, mode => distilled.json_body<CreateFlagSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn create_flags_project_connection(req: CreateFlagsProjectConnectionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateFlagsProjectConnection", method: "FeatureFlags/CreateFlagsProjectConnection", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/connections")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flags_project_connection_match(f) }, { res, mode => distilled.json_body<CreateFlagsProjectConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn create_sdk_key(req: CreateSdkKeyRequest) -> FlagsSdkKeyWithSecrets
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSdkKey", method: "FeatureFlags/CreateSdkKey", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/sdk-keys")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["tokenValue"], []) }
     match move distilled.execute(op, to, call, { f => create_sdk_key_match(f) }, { res, mode => distilled.json_body<FlagsSdkKeyWithSecrets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +240,7 @@ pub fn delete_flag(req: DeleteFlagRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteFlag", method: "FeatureFlags/DeleteFlag", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/flags/{flagIdOrSlug}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.flag_id_or_slug", .Str(req.flag_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("flagIdOrSlug", distilled.to_value(req.flag_id_or_slug)), ("ifMatch", distilled.told(req.if_match)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +283,7 @@ pub fn delete_flag_segment(req: DeleteFlagSegmentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteFlagSegment", method: "FeatureFlags/DeleteFlagSegment", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/segments/{segmentIdOrSlug}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.segment_id_or_slug", .Str(req.segment_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("segmentIdOrSlug", distilled.to_value(req.segment_id_or_slug)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flag_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +325,7 @@ pub fn delete_flags_project_connection(req: DeleteFlagsProjectConnectionRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteFlagsProjectConnection", method: "FeatureFlags/DeleteFlagsProjectConnection", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/connections/{consumerProjectId}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.consumer_project_id", .Str(req.consumer_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("consumerProjectId", distilled.to_value(req.consumer_project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flags_project_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +365,7 @@ pub fn delete_sdk_key(req: DeleteSdkKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteSdkKey", method: "FeatureFlags/DeleteSdkKey", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/sdk-keys/{hashKey}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.hash_key", .Str(req.hash_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("hashKey", distilled.to_value(req.hash_key)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sdk_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +402,7 @@ pub fn get_deployment_feature_flags(req: GetDeploymentFeatureFlagsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDeploymentFeatureFlags", method: "FeatureFlags/GetDeploymentFeatureFlags", system: "vercel-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}/feature-flags")), ("vercel.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_feature_flags_match(f) }, { res, mode => distilled.json_body<GetDeploymentFeatureFlagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +445,7 @@ pub fn get_flag(req: GetFlagRequest) -> Flag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetFlag", method: "FeatureFlags/GetFlag", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/flags/{flagIdOrSlug}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.flag_id_or_slug", .Str(req.flag_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("flagIdOrSlug", distilled.to_value(req.flag_id_or_slug)), ("ifMatch", distilled.told(req.if_match)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_match(f) }, { res, mode => distilled.json_body<Flag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +486,7 @@ pub fn get_flag_segment(req: GetFlagSegmentRequest) -> Segment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetFlagSegment", method: "FeatureFlags/GetFlagSegment", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/segments/{segmentIdOrSlug}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.segment_id_or_slug", .Str(req.segment_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("segmentIdOrSlug", distilled.to_value(req.segment_id_or_slug)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_segment_match(f) }, { res, mode => distilled.json_body<Segment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +523,7 @@ pub fn get_flag_settings(req: GetFlagSettingsRequest) -> GetFlagSettingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetFlagSettings", method: "FeatureFlags/GetFlagSettings", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/settings")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_settings_match(f) }, { res, mode => distilled.json_body<GetFlagSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn get_flags_project_connections(req: GetFlagsProjectConnectionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetFlagsProjectConnections", method: "FeatureFlags/GetFlagsProjectConnections", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/connections")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("role", distilled.told(req.role)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flags_project_connections_match(f) }, { res, mode => distilled.json_body<GetFlagsProjectConnectionsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +603,7 @@ pub fn get_sdk_keys(req: GetSdkKeysRequest) -> GetSdkKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSdkKeys", method: "FeatureFlags/GetSdkKeys", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/sdk-keys")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_keys_match(f) }, { res, mode => distilled.json_body<GetSdkKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +650,7 @@ pub fn list_flag_label_counts(req: ListFlagLabelCountsRequest) -> ListFlagLabelC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListFlagLabelCounts", method: "FeatureFlags/ListFlagLabelCounts", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/labels/counts")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("entityKind", distilled.told(req.entity_kind)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flag_label_counts_match(f) }, { res, mode => distilled.json_body<ListFlagLabelCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +733,7 @@ pub fn list_flag_labels(req: ListFlagLabelsRequest) -> ListFlagLabelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListFlagLabels", method: "FeatureFlags/ListFlagLabels", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/labels")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search)), ("entityKind", distilled.to_value(req.entity_kind)), ("attributeKey", distilled.to_value(req.attribute_key)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flag_labels_match(f) }, { res, mode => distilled.json_body<ListFlagLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +823,7 @@ pub fn list_flags(req: ListFlagsRequest) -> ListFlagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListFlags", method: "FeatureFlags/ListFlags", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/flags")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("state", distilled.told(req.state)), ("withMetadata", distilled.told(req.with_metadata)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flags_match(f) }, { res, mode => distilled.json_body<ListFlagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +897,7 @@ pub fn list_flag_segments(req: ListFlagSegmentsRequest) -> ListFlagSegmentsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListFlagSegments", method: "FeatureFlags/ListFlagSegments", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/segments")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flag_segments_match(f) }, { res, mode => distilled.json_body<ListFlagSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +958,7 @@ pub fn list_flags_v2(req: ListFlagsV2Request) -> ListFlagsV2Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListFlagsV2", method: "FeatureFlags/ListFlagsV2", system: "vercel-api", attributes: [("url.template", .Str("/v2/projects/{projectIdOrName}/feature-flags/flags")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("state", distilled.told(req.state)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("createdBy", distilled.told(req.created_by)), ("maintainerIds", distilled.told(req.maintainer_ids)), ("includeMarketplaceFlags", distilled.told(req.include_marketplace_flags)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flags_v2_match(f) }, { res, mode => distilled.json_body<ListFlagsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1043,7 @@ pub fn list_flag_versions(req: ListFlagVersionsRequest) -> ListFlagVersionsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListFlagVersions", method: "FeatureFlags/ListFlagVersions", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/flags/{flagIdOrSlug}/versions")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.flag_id_or_slug", .Str(req.flag_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("flagIdOrSlug", distilled.to_value(req.flag_id_or_slug)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("environment", distilled.told(req.environment)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flag_versions_match(f) }, { res, mode => distilled.json_body<ListFlagVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1098,7 @@ pub fn list_team_flags(req: ListTeamFlagsRequest) -> ListTeamFlagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListTeamFlags", method: "FeatureFlags/ListTeamFlags", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/feature-flags/flags")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("state", distilled.told(req.state)), ("withMetadata", distilled.told(req.with_metadata)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search)), ("kind", distilled.told(req.kind)), ("tags", distilled.told(req.tags)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_flags_match(f) }, { res, mode => distilled.json_body<ListTeamFlagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1170,7 @@ pub fn list_team_flag_settings(req: ListTeamFlagSettingsRequest) -> ListTeamFlag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListTeamFlagSettings", method: "FeatureFlags/ListTeamFlagSettings", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/feature-flags/settings")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_flag_settings_match(f) }, { res, mode => distilled.json_body<ListTeamFlagSettingsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1230,7 @@ pub fn list_team_flags_v2(req: ListTeamFlagsV2Request) -> ListTeamFlagsV2Respons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListTeamFlagsV2", method: "FeatureFlags/ListTeamFlagsV2", system: "vercel-api", attributes: [("url.template", .Str("/v2/teams/{teamId}/feature-flags/flags")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("state", distilled.told(req.state)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("search", distilled.told(req.search)), ("kind", distilled.told(req.kind)), ("tags", distilled.told(req.tags)), ("createdBy", distilled.told(req.created_by)), ("maintainerIds", distilled.told(req.maintainer_ids)), ("includeMarketplaceFlags", distilled.told(req.include_marketplace_flags)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_flags_v2_match(f) }, { res, mode => distilled.json_body<ListTeamFlagsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1284,6 +1307,7 @@ pub fn lookup_flag_labels(req: LookupFlagLabelsRequest) -> LookupFlagLabelsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.LookupFlagLabels", method: "FeatureFlags/LookupFlagLabels", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/labels/lookup")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_flag_labels_match(f) }, { res, mode => distilled.json_body<LookupFlagLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1355,7 @@ pub fn sign_flag_overrides(req: SignFlagOverridesRequest) -> SignFlagOverridesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.SignFlagOverrides", method: "FeatureFlags/SignFlagOverrides", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/overrides/sign")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => sign_flag_overrides_match(f) }, { res, mode => distilled.json_body<SignFlagOverridesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1416,7 @@ pub fn update_flag(req: UpdateFlagRequest) -> UpdateFlagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateFlag", method: "FeatureFlags/UpdateFlag", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/flags/{flagIdOrSlug}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.flag_id_or_slug", .Str(req.flag_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("flagIdOrSlug", distilled.to_value(req.flag_id_or_slug)), ("ifMatch", distilled.told(req.if_match)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flag_match(f) }, { res, mode => distilled.json_body<UpdateFlagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1469,7 @@ pub fn update_flag_segment(req: UpdateFlagSegmentRequest) -> UpdateFlagSegmentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateFlagSegment", method: "FeatureFlags/UpdateFlagSegment", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/segments/{segmentIdOrSlug}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone())), ("vercel.segment_id_or_slug", .Str(req.segment_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("segmentIdOrSlug", distilled.to_value(req.segment_id_or_slug)), ("withMetadata", distilled.told(req.with_metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flag_segment_match(f) }, { res, mode => distilled.json_body<UpdateFlagSegmentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1488,6 +1515,7 @@ pub fn update_flag_settings(req: UpdateFlagSettingsRequest) -> UpdateFlagSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateFlagSettings", method: "FeatureFlags/UpdateFlagSettings", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{projectIdOrName}/feature-flags/settings")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flag_settings_match(f) }, { res, mode => distilled.json_body<UpdateFlagSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

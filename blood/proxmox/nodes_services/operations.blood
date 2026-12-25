@@ -17,6 +17,7 @@ pub fn get_nodes_by_node_services(req: GetNodesByNodeServicesRequest) -> Vec<Get
     target.push("/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeServices", method: "NodesServices/GetNodesByNodeServices", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/services")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeServicesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_nodes_by_node_services_by_service(req: GetNodesByNodeServicesByServic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/services/{service}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.service", .Str(req.r#service.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeServicesByService", method: "NodesServices/GetNodesByNodeServicesByService", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeServicesByServiceResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_nodes_by_node_services_by_service_state(req: GetNodesByNodeServicesBy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/services/{service}/state")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.service", .Str(req.r#service.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeServicesByServiceState", method: "NodesServices/GetNodesByNodeServicesByServiceState", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeServicesByServiceStateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn post_nodes_by_node_services_by_service_reload(req: PostNodesByNodeService
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/services/{service}/reload")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.service", .Str(req.r#service.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeServicesByServiceReload", method: "NodesServices/PostNodesByNodeServicesByServiceReload", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -96,6 +100,7 @@ pub fn post_nodes_by_node_services_by_service_restart(req: PostNodesByNodeServic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/services/{service}/restart")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.service", .Str(req.r#service.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeServicesByServiceRestart", method: "NodesServices/PostNodesByNodeServicesByServiceRestart", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -116,6 +121,7 @@ pub fn post_nodes_by_node_services_by_service_start(req: PostNodesByNodeServices
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/services/{service}/start")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.service", .Str(req.r#service.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeServicesByServiceStart", method: "NodesServices/PostNodesByNodeServicesByServiceStart", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -136,6 +142,7 @@ pub fn post_nodes_by_node_services_by_service_stop(req: PostNodesByNodeServicesB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/services/{service}/stop")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.service", .Str(req.r#service.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeServicesByServiceStop", method: "NodesServices/PostNodesByNodeServicesByServiceStop", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

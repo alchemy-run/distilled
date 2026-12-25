@@ -54,6 +54,7 @@ pub fn create_folders(req: CreateFoldersRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.CreateFolders", method: "cloudresourcemanager/CreateFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folders_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn delete_folders(req: DeleteFoldersRequest) -> Folder
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.DeleteFolders", method: "cloudresourcemanager/DeleteFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn get_folders(req: GetFoldersRequest) -> Folder
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.GetFolders", method: "cloudresourcemanager/GetFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn get_iam_policy_folders(req: GetIamPolicyFoldersRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.GetIamPolicyFolders", method: "cloudresourcemanager/GetIamPolicyFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_folders_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.GetOperations", method: "cloudresourcemanager/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn list_folders(req: ListFoldersRequest) -> ListFoldersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.ListFolders", method: "cloudresourcemanager/ListFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_match(f) }, { res, mode => distilled.json_body<ListFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn move_folders(req: MoveFoldersRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.MoveFolders", method: "cloudresourcemanager/MoveFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+name}:move")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_folders_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn patch_folders(req: PatchFoldersRequest) -> Folder
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.PatchFolders", method: "cloudresourcemanager/PatchFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +400,7 @@ pub fn search_folders(req: SearchFoldersRequest) -> SearchFoldersResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.SearchFolders", method: "cloudresourcemanager/SearchFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/folders:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_folders_match(f) }, { res, mode => distilled.json_body<SearchFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +443,7 @@ pub fn set_iam_policy_folders(req: SetIamPolicyFoldersRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.SetIamPolicyFolders", method: "cloudresourcemanager/SetIamPolicyFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_folders_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +485,7 @@ pub fn test_iam_permissions_folders(req: TestIamPermissionsFoldersRequest) -> Te
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.TestIamPermissionsFolders", method: "cloudresourcemanager/TestIamPermissionsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_folders_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -517,6 +528,7 @@ pub fn undelete_folders(req: UndeleteFoldersRequest) -> Folder
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudresourcemanager.UndeleteFolders", method: "cloudresourcemanager/UndeleteFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudresourcemanager")), ("url.template", .Str("v2/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_folders_match(f) }, { res, mode => distilled.json_body<Folder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn acknowledge_subscriptions(req: AcknowledgeSubscriptionsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.AcknowledgeSubscriptions", method: "pubsub/AcknowledgeSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/acknowledge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_subscriptions(req: CreateSubscriptionsRequest) -> Subscription
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.CreateSubscriptions", method: "pubsub/CreateSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn create_topics(req: CreateTopicsRequest) -> Topic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.CreateTopics", method: "pubsub/CreateTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn delete_subscriptions(req: DeleteSubscriptionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Pubsub.DeleteSubscriptions", method: "pubsub/DeleteSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/{+subscription}")), ("gcp.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +186,7 @@ pub fn delete_topics(req: DeleteTopicsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Pubsub.DeleteTopics", method: "pubsub/DeleteTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/topics/{+topic}")), ("gcp.topic", .Str(req.topic.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_topics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +217,7 @@ pub fn get_subscriptions(req: GetSubscriptionsRequest) -> Subscription
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsub.GetSubscriptions", method: "pubsub/GetSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/{+subscription}")), ("gcp.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +248,7 @@ pub fn get_topics(req: GetTopicsRequest) -> Topic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsub.GetTopics", method: "pubsub/GetTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/topics/{+topic}")), ("gcp.topic", .Str(req.topic.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +285,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsub.ListSubscriptions", method: "pubsub/ListSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +338,7 @@ pub fn list_topics(req: ListTopicsRequest) -> ListTopicsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsub.ListTopics", method: "pubsub/ListTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topics_match(f) }, { res, mode => distilled.json_body<ListTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +393,7 @@ pub fn modify_ack_deadline_subscriptions(req: ModifyAckDeadlineSubscriptionsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.ModifyAckDeadlineSubscriptions", method: "pubsub/ModifyAckDeadlineSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/modifyAckDeadline"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_ack_deadline_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +435,7 @@ pub fn modify_push_config_subscriptions(req: ModifyPushConfigSubscriptionsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.ModifyPushConfigSubscriptions", method: "pubsub/ModifyPushConfigSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/modifyPushConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_push_config_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +474,7 @@ pub fn publish_batch_topics(req: PublishBatchTopicsRequest) -> PublishBatchRespo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.PublishBatchTopics", method: "pubsub/PublishBatchTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/topics/publishBatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_batch_topics_match(f) }, { res, mode => distilled.json_body<PublishBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +513,7 @@ pub fn publish_topics(req: PublishTopicsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.PublishTopics", method: "pubsub/PublishTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/topics/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_topics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +555,7 @@ pub fn pull_batch_subscriptions(req: PullBatchSubscriptionsRequest) -> PullBatch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.PullBatchSubscriptions", method: "pubsub/PullBatchSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/pullBatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pull_batch_subscriptions_match(f) }, { res, mode => distilled.json_body<PullBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +597,7 @@ pub fn pull_subscriptions(req: PullSubscriptionsRequest) -> PullResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsub.PullSubscriptions", method: "pubsub/PullSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsub")), ("url.template", .Str("v1beta1a/subscriptions/pull"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pull_subscriptions_match(f) }, { res, mode => distilled.json_body<PullResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

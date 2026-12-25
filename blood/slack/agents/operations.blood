@@ -33,6 +33,7 @@ pub fn archive_conversation(req: ArchiveConversationRequest) -> ArchiveConversat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ArchiveConversation", method: "Agents/ArchiveConversation", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ArchiveConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -80,6 +81,7 @@ pub fn create_conversation(req: CreateConversationRequest) -> CreateConversation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CreateConversation", method: "Agents/CreateConversation", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CreateConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -110,6 +112,7 @@ pub fn get_canvas(req: GetCanvasRequest) -> GetCanvasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.GetCanvas", method: "Agents/GetCanvas", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.getCanvas"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<GetCanvasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -135,6 +138,7 @@ pub fn list_views(req: ListViewsRequest) -> ListViewsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListViews", method: "Agents/ListViews", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.listViews"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -169,6 +173,7 @@ pub fn remove_view(req: RemoveViewRequest) -> RemoveViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveView", method: "Agents/RemoveView", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.removeView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -201,6 +206,7 @@ pub fn rename_session(req: RenameSessionRequest) -> RenameSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RenameSession", method: "Agents/RenameSession", system: "slack-api", attributes: [("url.template", .Str("/agents.sessions.rename"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RenameSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -234,6 +240,7 @@ pub fn set_canvas_content(req: SetCanvasContentRequest) -> SetCanvasContentRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetCanvasContent", method: "Agents/SetCanvasContent", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.setCanvasContent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetCanvasContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -269,6 +276,7 @@ pub fn set_commands(req: SetCommandsRequest) -> SetCommandsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetCommands", method: "Agents/SetCommands", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.setCommands"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -307,6 +315,7 @@ pub fn set_properties(req: SetPropertiesRequest) -> SetPropertiesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetProperties", method: "Agents/SetProperties", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.setProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -345,6 +354,7 @@ pub fn set_status(req: SetStatusRequest) -> SetStatusResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetStatus", method: "Agents/SetStatus", system: "slack-api", attributes: [("url.template", .Str("/agents.sessions.setStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -436,6 +446,7 @@ pub fn set_view(req: SetViewRequest) -> SetViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetView", method: "Agents/SetView", system: "slack-api", attributes: [("url.template", .Str("/agents.conversations.setView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

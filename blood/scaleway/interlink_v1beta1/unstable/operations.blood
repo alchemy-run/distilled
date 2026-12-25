@@ -32,6 +32,7 @@ pub fn attach_routing_policy(req: AttachRoutingPolicyRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AttachRoutingPolicy", method: "InterlinkV1beta1/AttachRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn attach_vpc(req: AttachVpcRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AttachVpc", method: "InterlinkV1beta1/AttachVpc", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -102,6 +104,7 @@ pub fn create_link(req: CreateLinkRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateLink", method: "InterlinkV1beta1/CreateLink", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -136,6 +139,7 @@ pub fn create_routing_policy(req: CreateRoutingPolicyRequest) -> RoutingPolicy
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateRoutingPolicy", method: "InterlinkV1beta1/CreateRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RoutingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -161,6 +165,7 @@ pub fn delete_link(req: DeleteLinkRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteLink", method: "InterlinkV1beta1/DeleteLink", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn delete_routing_policy(req: DeleteRoutingPolicyRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteRoutingPolicy", method: "InterlinkV1beta1/DeleteRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("routing_policy_id", distilled.to_value(req.routing_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn detach_routing_policy(req: DetachRoutingPolicyRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DetachRoutingPolicy", method: "InterlinkV1beta1/DetachRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -236,6 +243,7 @@ pub fn detach_vpc(req: DetachVpcRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DetachVpc", method: "InterlinkV1beta1/DetachVpc", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -260,6 +268,7 @@ pub fn disable_route_propagation(req: DisableRoutePropagationRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DisableRoutePropagation", method: "InterlinkV1beta1/DisableRoutePropagation", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -287,6 +296,7 @@ pub fn enable_route_propagation(req: EnableRoutePropagationRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.EnableRoutePropagation", method: "InterlinkV1beta1/EnableRoutePropagation", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -311,6 +321,7 @@ pub fn get_dedicated_connection(req: GetDedicatedConnectionRequest) -> Dedicated
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetDedicatedConnection", method: "InterlinkV1beta1/GetDedicatedConnection", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DedicatedConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -334,6 +345,7 @@ pub fn get_link(req: GetLinkRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetLink", method: "InterlinkV1beta1/GetLink", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -357,6 +369,7 @@ pub fn get_partner(req: GetPartnerRequest) -> Partner
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetPartner", method: "InterlinkV1beta1/GetPartner", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("partner_id", distilled.to_value(req.partner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Partner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -380,6 +393,7 @@ pub fn get_pop(req: GetPopRequest) -> Pop
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetPop", method: "InterlinkV1beta1/GetPop", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("pop_id", distilled.to_value(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Pop>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -403,6 +417,7 @@ pub fn get_routing_policy(req: GetRoutingPolicyRequest) -> RoutingPolicy
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetRoutingPolicy", method: "InterlinkV1beta1/GetRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("routing_policy_id", distilled.to_value(req.routing_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RoutingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -456,6 +471,7 @@ pub fn list_dedicated_connections(req: ListDedicatedConnectionsRequest) -> ListD
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListDedicatedConnections", method: "InterlinkV1beta1/ListDedicatedConnections", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("status", distilled.told(req.status)), ("bandwidth_mbps", distilled.told(req.bandwidth_mbps)), ("pop_id", distilled.told(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDedicatedConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -566,6 +582,7 @@ pub fn list_links(req: ListLinksRequest) -> ListLinksResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListLinks", method: "InterlinkV1beta1/ListLinks", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("status", distilled.told(req.status)), ("bgp_v4_status", distilled.told(req.bgp_v4_status)), ("bgp_v6_status", distilled.told(req.bgp_v6_status)), ("pop_id", distilled.told(req.pop_id)), ("bandwidth_mbps", distilled.told(req.bandwidth_mbps)), ("partner_id", distilled.told(req.partner_id)), ("vpc_id", distilled.told(req.vpc_id)), ("routing_policy_id", distilled.told(req.routing_policy_id)), ("pairing_key", distilled.told(req.pairing_key)), ("kind", distilled.told(req.kind)), ("connection_id", distilled.told(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -638,6 +655,7 @@ pub fn list_partners(req: ListPartnersRequest) -> ListPartnersResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListPartners", method: "InterlinkV1beta1/ListPartners", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("pop_ids", distilled.told(req.pop_ids)), ("l3_connectivity", distilled.told(req.l3_connectivity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPartnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -721,6 +739,7 @@ pub fn list_pops(req: ListPopsRequest) -> ListPopsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListPops", method: "InterlinkV1beta1/ListPops", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name)), ("hosting_provider_name", distilled.told(req.hosting_provider_name)), ("partner_id", distilled.told(req.partner_id)), ("link_bandwidth_mbps", distilled.told(req.link_bandwidth_mbps)), ("dedicated_available", distilled.told(req.dedicated_available)), ("l3_connectivity_partners", distilled.told(req.l3_connectivity_partners))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPopsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -801,6 +820,7 @@ pub fn list_routing_policies(req: ListRoutingPoliciesRequest) -> ListRoutingPoli
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListRoutingPolicies", method: "InterlinkV1beta1/ListRoutingPolicies", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("ipv6", distilled.told(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRoutingPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -866,6 +886,7 @@ pub fn set_routing_policy(req: SetRoutingPolicyRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetRoutingPolicy", method: "InterlinkV1beta1/SetRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -897,6 +918,7 @@ pub fn update_link(req: UpdateLinkRequest) -> Link
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateLink", method: "InterlinkV1beta1/UpdateLink", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("link_id", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Link>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -929,6 +951,7 @@ pub fn update_routing_policy(req: UpdateRoutingPolicyRequest) -> RoutingPolicy
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateRoutingPolicy", method: "InterlinkV1beta1/UpdateRoutingPolicy", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("routing_policy_id", distilled.to_value(req.routing_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RoutingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

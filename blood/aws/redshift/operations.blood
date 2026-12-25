@@ -40,6 +40,7 @@ pub fn accept_reserved_node_exchange(req: AcceptReservedNodeExchangeInputMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AcceptReservedNodeExchange", method: "Redshift/AcceptReservedNodeExchange", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_reserved_node_exchange_match(f) }, { res, mode => aws.xml_body<AcceptReservedNodeExchangeOutputMessage>(res, ["AcceptReservedNodeExchangeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn add_partner(req: PartnerIntegrationInputMessage) -> PartnerIntegrationOut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AddPartner", method: "Redshift/AddPartner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_partner_match(f) }, { res, mode => aws.xml_body<PartnerIntegrationOutputMessage>(res, ["AddPartnerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn associate_data_share_consumer(req: AssociateDataShareConsumerMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AssociateDataShareConsumer", method: "Redshift/AssociateDataShareConsumer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_data_share_consumer_match(f) }, { res, mode => aws.xml_body<DataShare>(res, ["AssociateDataShareConsumerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +177,7 @@ pub fn authorize_cluster_security_group_ingress(req: AuthorizeClusterSecurityGro
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AuthorizeClusterSecurityGroupIngress", method: "Redshift/AuthorizeClusterSecurityGroupIngress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_cluster_security_group_ingress_match(f) }, { res, mode => aws.xml_body<AuthorizeClusterSecurityGroupIngressResult>(res, ["AuthorizeClusterSecurityGroupIngressResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn authorize_data_share(req: AuthorizeDataShareMessage) -> DataShare
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AuthorizeDataShare", method: "Redshift/AuthorizeDataShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_data_share_match(f) }, { res, mode => aws.xml_body<DataShare>(res, ["AuthorizeDataShareResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +253,7 @@ pub fn authorize_endpoint_access(req: AuthorizeEndpointAccessMessage) -> Endpoin
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AuthorizeEndpointAccess", method: "Redshift/AuthorizeEndpointAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_endpoint_access_match(f) }, { res, mode => aws.xml_body<EndpointAuthorization>(res, ["AuthorizeEndpointAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn authorize_snapshot_access(req: AuthorizeSnapshotAccessMessage) -> Authori
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.AuthorizeSnapshotAccess", method: "Redshift/AuthorizeSnapshotAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_snapshot_access_match(f) }, { res, mode => aws.xml_body<AuthorizeSnapshotAccessResult>(res, ["AuthorizeSnapshotAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn batch_delete_cluster_snapshots(req: BatchDeleteClusterSnapshotsRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.BatchDeleteClusterSnapshots", method: "Redshift/BatchDeleteClusterSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_cluster_snapshots_match(f) }, { res, mode => aws.xml_body<BatchDeleteClusterSnapshotsResult>(res, ["BatchDeleteClusterSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn batch_modify_cluster_snapshots(req: BatchModifyClusterSnapshotsMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.BatchModifyClusterSnapshots", method: "Redshift/BatchModifyClusterSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_modify_cluster_snapshots_match(f) }, { res, mode => aws.xml_body<BatchModifyClusterSnapshotsOutputMessage>(res, ["BatchModifyClusterSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +405,7 @@ pub fn cancel_resize(req: CancelResizeMessage) -> ResizeProgressMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CancelResize", method: "Redshift/CancelResize", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_resize_match(f) }, { res, mode => aws.xml_body<ResizeProgressMessage>(res, ["CancelResizeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +457,7 @@ pub fn copy_cluster_snapshot(req: CopyClusterSnapshotMessage) -> CopyClusterSnap
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CopyClusterSnapshot", method: "Redshift/CopyClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CopyClusterSnapshotResult>(res, ["CopyClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +493,7 @@ pub fn create_authentication_profile(req: CreateAuthenticationProfileMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateAuthenticationProfile", method: "Redshift/CreateAuthenticationProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authentication_profile_match(f) }, { res, mode => aws.xml_body<CreateAuthenticationProfileResult>(res, ["CreateAuthenticationProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +617,7 @@ pub fn create_cluster(req: CreateClusterMessage) -> CreateClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateCluster", method: "Redshift/CreateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => aws.xml_body<CreateClusterResult>(res, ["CreateClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +686,7 @@ pub fn create_cluster_parameter_group(req: CreateClusterParameterGroupMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateClusterParameterGroup", method: "Redshift/CreateClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateClusterParameterGroupResult>(res, ["CreateClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn create_cluster_security_group(req: CreateClusterSecurityGroupMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateClusterSecurityGroup", method: "Redshift/CreateClusterSecurityGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_security_group_match(f) }, { res, mode => aws.xml_body<CreateClusterSecurityGroupResult>(res, ["CreateClusterSecurityGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +774,7 @@ pub fn create_cluster_snapshot(req: CreateClusterSnapshotMessage) -> CreateClust
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateClusterSnapshot", method: "Redshift/CreateClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CreateClusterSnapshotResult>(res, ["CreateClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +824,7 @@ pub fn create_cluster_subnet_group(req: CreateClusterSubnetGroupMessage) -> Crea
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateClusterSubnetGroup", method: "Redshift/CreateClusterSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_subnet_group_match(f) }, { res, mode => aws.xml_body<CreateClusterSubnetGroupResult>(res, ["CreateClusterSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +867,7 @@ pub fn create_custom_domain_association(req: CreateCustomDomainAssociationMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateCustomDomainAssociation", method: "Redshift/CreateCustomDomainAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_domain_association_match(f) }, { res, mode => aws.xml_body<CreateCustomDomainAssociationResult>(res, ["CreateCustomDomainAssociationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +918,7 @@ pub fn create_endpoint_access(req: CreateEndpointAccessMessage) -> EndpointAcces
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateEndpointAccess", method: "Redshift/CreateEndpointAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_endpoint_access_match(f) }, { res, mode => aws.xml_body<EndpointAccess>(res, ["CreateEndpointAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +996,7 @@ pub fn create_event_subscription(req: CreateEventSubscriptionMessage) -> CreateE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateEventSubscription", method: "Redshift/CreateEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_subscription_match(f) }, { res, mode => aws.xml_body<CreateEventSubscriptionResult>(res, ["CreateEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1045,7 @@ pub fn create_hsm_client_certificate(req: CreateHsmClientCertificateMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateHsmClientCertificate", method: "Redshift/CreateHsmClientCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hsm_client_certificate_match(f) }, { res, mode => aws.xml_body<CreateHsmClientCertificateResult>(res, ["CreateHsmClientCertificateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1091,7 @@ pub fn create_hsm_configuration(req: CreateHsmConfigurationMessage) -> CreateHsm
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateHsmConfiguration", method: "Redshift/CreateHsmConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hsm_configuration_match(f) }, { res, mode => aws.xml_body<CreateHsmConfigurationResult>(res, ["CreateHsmConfigurationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1138,7 @@ pub fn create_integration(req: CreateIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateIntegration", method: "Redshift/CreateIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["CreateIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1183,7 @@ pub fn create_qev2_idc_application(req: CreateQev2IdcApplicationMessage) -> Crea
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateQev2IdcApplication", method: "Redshift/CreateQev2IdcApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_qev2_idc_application_match(f) }, { res, mode => aws.xml_body<CreateQev2IdcApplicationResult>(res, ["CreateQev2IdcApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1233,7 @@ pub fn create_redshift_idc_application(req: CreateRedshiftIdcApplicationMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateRedshiftIdcApplication", method: "Redshift/CreateRedshiftIdcApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_redshift_idc_application_match(f) }, { res, mode => aws.xml_body<CreateRedshiftIdcApplicationResult>(res, ["CreateRedshiftIdcApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1290,7 @@ pub fn create_scheduled_action(req: CreateScheduledActionMessage) -> ScheduledAc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateScheduledAction", method: "Redshift/CreateScheduledAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scheduled_action_match(f) }, { res, mode => aws.xml_body<ScheduledAction>(res, ["CreateScheduledActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1336,7 @@ pub fn create_snapshot_copy_grant(req: CreateSnapshotCopyGrantMessage) -> Create
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateSnapshotCopyGrant", method: "Redshift/CreateSnapshotCopyGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_copy_grant_match(f) }, { res, mode => aws.xml_body<CreateSnapshotCopyGrantResult>(res, ["CreateSnapshotCopyGrantResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1357,6 +1384,7 @@ pub fn create_snapshot_schedule(req: CreateSnapshotScheduleMessage) -> SnapshotS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateSnapshotSchedule", method: "Redshift/CreateSnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_schedule_match(f) }, { res, mode => aws.xml_body<SnapshotSchedule>(res, ["CreateSnapshotScheduleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1425,7 @@ pub fn create_tags(req: CreateTagsMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateTags", method: "Redshift/CreateTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1445,6 +1474,7 @@ pub fn create_usage_limit(req: CreateUsageLimitMessage) -> UsageLimit
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.CreateUsageLimit", method: "Redshift/CreateUsageLimit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_usage_limit_match(f) }, { res, mode => aws.xml_body<UsageLimit>(res, ["CreateUsageLimitResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1509,7 @@ pub fn deauthorize_data_share(req: DeauthorizeDataShareMessage) -> DataShare
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeauthorizeDataShare", method: "Redshift/DeauthorizeDataShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deauthorize_data_share_match(f) }, { res, mode => aws.xml_body<DataShare>(res, ["DeauthorizeDataShareResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1538,7 @@ pub fn delete_authentication_profile(req: DeleteAuthenticationProfileMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteAuthenticationProfile", method: "Redshift/DeleteAuthenticationProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_authentication_profile_match(f) }, { res, mode => aws.xml_body<DeleteAuthenticationProfileResult>(res, ["DeleteAuthenticationProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1591,7 @@ pub fn delete_cluster(req: DeleteClusterMessage) -> DeleteClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteCluster", method: "Redshift/DeleteCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => aws.xml_body<DeleteClusterResult>(res, ["DeleteClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1594,6 +1627,7 @@ pub fn delete_cluster_parameter_group(req: DeleteClusterParameterGroupMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteClusterParameterGroup", method: "Redshift/DeleteClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1629,6 +1663,7 @@ pub fn delete_cluster_security_group(req: DeleteClusterSecurityGroupMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteClusterSecurityGroup", method: "Redshift/DeleteClusterSecurityGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_security_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1701,7 @@ pub fn delete_cluster_snapshot(req: DeleteClusterSnapshotMessage) -> DeleteClust
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteClusterSnapshot", method: "Redshift/DeleteClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteClusterSnapshotResult>(res, ["DeleteClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1696,6 +1732,7 @@ pub fn delete_cluster_subnet_group(req: DeleteClusterSubnetGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteClusterSubnetGroup", method: "Redshift/DeleteClusterSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_subnet_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1731,6 +1768,7 @@ pub fn delete_custom_domain_association(req: DeleteCustomDomainAssociationMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteCustomDomainAssociation", method: "Redshift/DeleteCustomDomainAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_domain_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1808,7 @@ pub fn delete_endpoint_access(req: DeleteEndpointAccessMessage) -> EndpointAcces
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteEndpointAccess", method: "Redshift/DeleteEndpointAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_access_match(f) }, { res, mode => aws.xml_body<EndpointAccess>(res, ["DeleteEndpointAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1842,7 @@ pub fn delete_event_subscription(req: DeleteEventSubscriptionMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteEventSubscription", method: "Redshift/DeleteEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1872,7 @@ pub fn delete_hsm_client_certificate(req: DeleteHsmClientCertificateMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteHsmClientCertificate", method: "Redshift/DeleteHsmClientCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hsm_client_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1902,7 @@ pub fn delete_hsm_configuration(req: DeleteHsmConfigurationMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteHsmConfiguration", method: "Redshift/DeleteHsmConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hsm_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1935,7 @@ pub fn delete_integration(req: DeleteIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteIntegration", method: "Redshift/DeleteIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["DeleteIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +1977,7 @@ pub fn delete_partner(req: PartnerIntegrationInputMessage) -> PartnerIntegration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeletePartner", method: "Redshift/DeletePartner", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_partner_match(f) }, { res, mode => aws.xml_body<PartnerIntegrationOutputMessage>(res, ["DeletePartnerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1970,6 +2014,7 @@ pub fn delete_qev2_idc_application(req: DeleteQev2IdcApplicationMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteQev2IdcApplication", method: "Redshift/DeleteQev2IdcApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_qev2_idc_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2006,6 +2051,7 @@ pub fn delete_redshift_idc_application(req: DeleteRedshiftIdcApplicationMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteRedshiftIdcApplication", method: "Redshift/DeleteRedshiftIdcApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redshift_idc_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2038,6 +2084,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteResourcePolicy", method: "Redshift/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2068,6 +2115,7 @@ pub fn delete_scheduled_action(req: DeleteScheduledActionMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteScheduledAction", method: "Redshift/DeleteScheduledAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scheduled_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2097,6 +2145,7 @@ pub fn delete_snapshot_copy_grant(req: DeleteSnapshotCopyGrantMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteSnapshotCopyGrant", method: "Redshift/DeleteSnapshotCopyGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_copy_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2177,7 @@ pub fn delete_snapshot_schedule(req: DeleteSnapshotScheduleMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteSnapshotSchedule", method: "Redshift/DeleteSnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2159,6 +2209,7 @@ pub fn delete_tags(req: DeleteTagsMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteTags", method: "Redshift/DeleteTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2241,7 @@ pub fn delete_usage_limit(req: DeleteUsageLimitMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeleteUsageLimit", method: "Redshift/DeleteUsageLimit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_usage_limit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2224,6 +2276,7 @@ pub fn deregister_namespace(req: DeregisterNamespaceInputMessage) -> DeregisterN
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DeregisterNamespace", method: "Redshift/DeregisterNamespace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_namespace_match(f) }, { res, mode => aws.xml_body<DeregisterNamespaceOutputMessage>(res, ["DeregisterNamespaceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2302,7 @@ pub fn describe_account_attributes(req: DescribeAccountAttributesMessage) -> Acc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeAccountAttributes", method: "Redshift/DescribeAccountAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<AccountAttributeList>(res, ["DescribeAccountAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2274,6 +2328,7 @@ pub fn describe_authentication_profiles(req: DescribeAuthenticationProfilesMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeAuthenticationProfiles", method: "Redshift/DescribeAuthenticationProfiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_authentication_profiles_match(f) }, { res, mode => aws.xml_body<DescribeAuthenticationProfilesResult>(res, ["DescribeAuthenticationProfilesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2307,6 +2362,7 @@ pub fn describe_cluster_db_revisions(req: DescribeClusterDbRevisionsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterDbRevisions", method: "Redshift/DescribeClusterDbRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_db_revisions_match(f) }, { res, mode => aws.xml_body<ClusterDbRevisionsMessage>(res, ["DescribeClusterDbRevisionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2391,6 +2447,7 @@ pub fn describe_cluster_parameter_groups(req: DescribeClusterParameterGroupsMess
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterParameterGroups", method: "Redshift/DescribeClusterParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_parameter_groups_match(f) }, { res, mode => aws.xml_body<ClusterParameterGroupsMessage>(res, ["DescribeClusterParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2469,6 +2526,7 @@ pub fn describe_cluster_parameters(req: DescribeClusterParametersMessage) -> Clu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterParameters", method: "Redshift/DescribeClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_parameters_match(f) }, { res, mode => aws.xml_body<ClusterParameterGroupDetails>(res, ["DescribeClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2550,6 +2608,7 @@ pub fn describe_clusters(req: DescribeClustersMessage) -> ClustersMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusters", method: "Redshift/DescribeClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_clusters_match(f) }, { res, mode => aws.xml_body<ClustersMessage>(res, ["DescribeClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2632,6 +2691,7 @@ pub fn describe_cluster_security_groups(req: DescribeClusterSecurityGroupsMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterSecurityGroups", method: "Redshift/DescribeClusterSecurityGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_security_groups_match(f) }, { res, mode => aws.xml_body<ClusterSecurityGroupMessage>(res, ["DescribeClusterSecurityGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2786,7 @@ pub fn describe_cluster_snapshots(req: DescribeClusterSnapshotsMessage) -> Snaps
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterSnapshots", method: "Redshift/DescribeClusterSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_snapshots_match(f) }, { res, mode => aws.xml_body<SnapshotMessage>(res, ["DescribeClusterSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2807,6 +2868,7 @@ pub fn describe_cluster_subnet_groups(req: DescribeClusterSubnetGroupsMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterSubnetGroups", method: "Redshift/DescribeClusterSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_subnet_groups_match(f) }, { res, mode => aws.xml_body<ClusterSubnetGroupMessage>(res, ["DescribeClusterSubnetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2877,6 +2939,7 @@ pub fn describe_cluster_tracks(req: DescribeClusterTracksMessage) -> TrackListMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterTracks", method: "Redshift/DescribeClusterTracks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_tracks_match(f) }, { res, mode => aws.xml_body<TrackListMessage>(res, ["DescribeClusterTracksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2945,6 +3008,7 @@ pub fn describe_cluster_versions(req: DescribeClusterVersionsMessage) -> Cluster
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeClusterVersions", method: "Redshift/DescribeClusterVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ClusterVersionsMessage>(res, ["DescribeClusterVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3012,6 +3076,7 @@ pub fn describe_custom_domain_associations(req: DescribeCustomDomainAssociations
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeCustomDomainAssociations", method: "Redshift/DescribeCustomDomainAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_domain_associations_match(f) }, { res, mode => aws.xml_body<CustomDomainAssociationsMessage>(res, ["DescribeCustomDomainAssociationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3081,6 +3146,7 @@ pub fn describe_data_shares(req: DescribeDataSharesMessage) -> DescribeDataShare
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeDataShares", method: "Redshift/DescribeDataShares", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_shares_match(f) }, { res, mode => aws.xml_body<DescribeDataSharesResult>(res, ["DescribeDataSharesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3150,6 +3216,7 @@ pub fn describe_data_shares_for_consumer(req: DescribeDataSharesForConsumerMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeDataSharesForConsumer", method: "Redshift/DescribeDataSharesForConsumer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_shares_for_consumer_match(f) }, { res, mode => aws.xml_body<DescribeDataSharesForConsumerResult>(res, ["DescribeDataSharesForConsumerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3219,6 +3286,7 @@ pub fn describe_data_shares_for_producer(req: DescribeDataSharesForProducerMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeDataSharesForProducer", method: "Redshift/DescribeDataSharesForProducer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_shares_for_producer_match(f) }, { res, mode => aws.xml_body<DescribeDataSharesForProducerResult>(res, ["DescribeDataSharesForProducerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3352,7 @@ pub fn describe_default_cluster_parameters(req: DescribeDefaultClusterParameters
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeDefaultClusterParameters", method: "Redshift/DescribeDefaultClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeDefaultClusterParametersResult>(res, ["DescribeDefaultClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3356,6 +3425,7 @@ pub fn describe_endpoint_access(req: DescribeEndpointAccessMessage) -> EndpointA
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeEndpointAccess", method: "Redshift/DescribeEndpointAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_endpoint_access_match(f) }, { res, mode => aws.xml_body<EndpointAccessList>(res, ["DescribeEndpointAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3430,6 +3500,7 @@ pub fn describe_endpoint_authorization(req: DescribeEndpointAuthorizationMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeEndpointAuthorization", method: "Redshift/DescribeEndpointAuthorization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_endpoint_authorization_match(f) }, { res, mode => aws.xml_body<EndpointAuthorizationList>(res, ["DescribeEndpointAuthorizationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3494,6 +3565,7 @@ pub fn describe_event_categories(req: DescribeEventCategoriesMessage) -> EventCa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeEventCategories", method: "Redshift/DescribeEventCategories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventCategoriesMessage>(res, ["DescribeEventCategoriesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3522,6 +3594,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> EventsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeEvents", method: "Redshift/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventsMessage>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3598,6 +3671,7 @@ pub fn describe_event_subscriptions(req: DescribeEventSubscriptionsMessage) -> E
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeEventSubscriptions", method: "Redshift/DescribeEventSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_subscriptions_match(f) }, { res, mode => aws.xml_body<EventSubscriptionsMessage>(res, ["DescribeEventSubscriptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3677,6 +3751,7 @@ pub fn describe_hsm_client_certificates(req: DescribeHsmClientCertificatesMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeHsmClientCertificates", method: "Redshift/DescribeHsmClientCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_hsm_client_certificates_match(f) }, { res, mode => aws.xml_body<HsmClientCertificateMessage>(res, ["DescribeHsmClientCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3756,6 +3831,7 @@ pub fn describe_hsm_configurations(req: DescribeHsmConfigurationsMessage) -> Hsm
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeHsmConfigurations", method: "Redshift/DescribeHsmConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_hsm_configurations_match(f) }, { res, mode => aws.xml_body<HsmConfigurationMessage>(res, ["DescribeHsmConfigurationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3828,6 +3904,7 @@ pub fn describe_inbound_integrations(req: DescribeInboundIntegrationsMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeInboundIntegrations", method: "Redshift/DescribeInboundIntegrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_inbound_integrations_match(f) }, { res, mode => aws.xml_body<InboundIntegrationsMessage>(res, ["DescribeInboundIntegrationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3900,6 +3977,7 @@ pub fn describe_integrations(req: DescribeIntegrationsMessage) -> IntegrationsMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeIntegrations", method: "Redshift/DescribeIntegrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_integrations_match(f) }, { res, mode => aws.xml_body<IntegrationsMessage>(res, ["DescribeIntegrationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3970,6 +4048,7 @@ pub fn describe_logging_status(req: DescribeLoggingStatusMessage) -> LoggingStat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeLoggingStatus", method: "Redshift/DescribeLoggingStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_logging_status_match(f) }, { res, mode => aws.xml_body<LoggingStatus>(res, ["DescribeLoggingStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4015,6 +4094,7 @@ pub fn describe_node_configuration_options(req: DescribeNodeConfigurationOptions
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeNodeConfigurationOptions", method: "Redshift/DescribeNodeConfigurationOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_node_configuration_options_match(f) }, { res, mode => aws.xml_body<NodeConfigurationOptionsMessage>(res, ["DescribeNodeConfigurationOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4089,6 +4169,7 @@ pub fn describe_orderable_cluster_options(req: DescribeOrderableClusterOptionsMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeOrderableClusterOptions", method: "Redshift/DescribeOrderableClusterOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<OrderableClusterOptionsMessage>(res, ["DescribeOrderableClusterOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4159,6 +4240,7 @@ pub fn describe_partners(req: DescribePartnersInputMessage) -> DescribePartnersO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribePartners", method: "Redshift/DescribePartners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_partners_match(f) }, { res, mode => aws.xml_body<DescribePartnersOutputMessage>(res, ["DescribePartnersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4197,6 +4279,7 @@ pub fn describe_qev2_idc_applications(req: DescribeQev2IdcApplicationsMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeQev2IdcApplications", method: "Redshift/DescribeQev2IdcApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_qev2_idc_applications_match(f) }, { res, mode => aws.xml_body<DescribeQev2IdcApplicationsResult>(res, ["DescribeQev2IdcApplicationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4273,6 +4356,7 @@ pub fn describe_redshift_idc_applications(req: DescribeRedshiftIdcApplicationsMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeRedshiftIdcApplications", method: "Redshift/DescribeRedshiftIdcApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_redshift_idc_applications_match(f) }, { res, mode => aws.xml_body<DescribeRedshiftIdcApplicationsResult>(res, ["DescribeRedshiftIdcApplicationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4350,6 +4434,7 @@ pub fn describe_reserved_node_exchange_status(req: DescribeReservedNodeExchangeS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeReservedNodeExchangeStatus", method: "Redshift/DescribeReservedNodeExchangeStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_node_exchange_status_match(f) }, { res, mode => aws.xml_body<DescribeReservedNodeExchangeStatusOutputMessage>(res, ["DescribeReservedNodeExchangeStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4430,6 +4515,7 @@ pub fn describe_reserved_node_offerings(req: DescribeReservedNodeOfferingsMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeReservedNodeOfferings", method: "Redshift/DescribeReservedNodeOfferings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_node_offerings_match(f) }, { res, mode => aws.xml_body<ReservedNodeOfferingsMessage>(res, ["DescribeReservedNodeOfferingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4501,6 +4587,7 @@ pub fn describe_reserved_nodes(req: DescribeReservedNodesMessage) -> ReservedNod
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeReservedNodes", method: "Redshift/DescribeReservedNodes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_nodes_match(f) }, { res, mode => aws.xml_body<ReservedNodesMessage>(res, ["DescribeReservedNodesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4576,6 +4663,7 @@ pub fn describe_resize(req: DescribeResizeMessage) -> ResizeProgressMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeResize", method: "Redshift/DescribeResize", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resize_match(f) }, { res, mode => aws.xml_body<ResizeProgressMessage>(res, ["DescribeResizeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4614,6 +4702,7 @@ pub fn describe_scheduled_actions(req: DescribeScheduledActionsMessage) -> Sched
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeScheduledActions", method: "Redshift/DescribeScheduledActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scheduled_actions_match(f) }, { res, mode => aws.xml_body<ScheduledActionsMessage>(res, ["DescribeScheduledActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4688,6 +4777,7 @@ pub fn describe_snapshot_copy_grants(req: DescribeSnapshotCopyGrantsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeSnapshotCopyGrants", method: "Redshift/DescribeSnapshotCopyGrants", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snapshot_copy_grants_match(f) }, { res, mode => aws.xml_body<SnapshotCopyGrantMessage>(res, ["DescribeSnapshotCopyGrantsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4754,6 +4844,7 @@ pub fn describe_snapshot_schedules(req: DescribeSnapshotSchedulesMessage) -> Des
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeSnapshotSchedules", method: "Redshift/DescribeSnapshotSchedules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeSnapshotSchedulesOutputMessage>(res, ["DescribeSnapshotSchedulesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4810,6 +4901,7 @@ pub fn describe_storage(req: DescribeStorageRequest) -> CustomerStorageMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeStorage", method: "Redshift/DescribeStorage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CustomerStorageMessage>(res, ["DescribeStorageResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4844,6 +4936,7 @@ pub fn describe_table_restore_status(req: DescribeTableRestoreStatusMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeTableRestoreStatus", method: "Redshift/DescribeTableRestoreStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_table_restore_status_match(f) }, { res, mode => aws.xml_body<TableRestoreStatusMessage>(res, ["DescribeTableRestoreStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4928,6 +5021,7 @@ pub fn describe_tags(req: DescribeTagsMessage) -> TaggedResourceListMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeTags", method: "Redshift/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => aws.xml_body<TaggedResourceListMessage>(res, ["DescribeTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5011,6 +5105,7 @@ pub fn describe_usage_limits(req: DescribeUsageLimitsMessage) -> UsageLimitList
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DescribeUsageLimits", method: "Redshift/DescribeUsageLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_usage_limits_match(f) }, { res, mode => aws.xml_body<UsageLimitList>(res, ["DescribeUsageLimitsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5085,6 +5180,7 @@ pub fn disable_logging(req: DisableLoggingMessage) -> LoggingStatus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DisableLogging", method: "Redshift/DisableLogging", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_logging_match(f) }, { res, mode => aws.xml_body<LoggingStatus>(res, ["DisableLoggingResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5124,6 +5220,7 @@ pub fn disable_snapshot_copy(req: DisableSnapshotCopyMessage) -> DisableSnapshot
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DisableSnapshotCopy", method: "Redshift/DisableSnapshotCopy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => disable_snapshot_copy_match(f) }, { res, mode => aws.xml_body<DisableSnapshotCopyResult>(res, ["DisableSnapshotCopyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5159,6 +5256,7 @@ pub fn disassociate_data_share_consumer(req: DisassociateDataShareConsumerMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.DisassociateDataShareConsumer", method: "Redshift/DisassociateDataShareConsumer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_data_share_consumer_match(f) }, { res, mode => aws.xml_body<DataShare>(res, ["DisassociateDataShareConsumerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5203,6 +5301,7 @@ pub fn enable_logging(req: EnableLoggingMessage) -> LoggingStatus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.EnableLogging", method: "Redshift/EnableLogging", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_logging_match(f) }, { res, mode => aws.xml_body<LoggingStatus>(res, ["EnableLoggingResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5253,6 +5352,7 @@ pub fn enable_snapshot_copy(req: EnableSnapshotCopyMessage) -> EnableSnapshotCop
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.EnableSnapshotCopy", method: "Redshift/EnableSnapshotCopy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => enable_snapshot_copy_match(f) }, { res, mode => aws.xml_body<EnableSnapshotCopyResult>(res, ["EnableSnapshotCopyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5297,6 +5397,7 @@ pub fn failover_primary_compute(req: FailoverPrimaryComputeInputMessage) -> Fail
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.FailoverPrimaryCompute", method: "Redshift/FailoverPrimaryCompute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => failover_primary_compute_match(f) }, { res, mode => aws.xml_body<FailoverPrimaryComputeResult>(res, ["FailoverPrimaryComputeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5355,6 +5456,7 @@ pub fn get_cluster_credentials(req: GetClusterCredentialsMessage) -> ClusterCred
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.GetClusterCredentials", method: "Redshift/GetClusterCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["DbPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_credentials_match(f) }, { res, mode => aws.xml_body<ClusterCredentials>(res, ["GetClusterCredentialsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5398,6 +5500,7 @@ pub fn get_cluster_credentials_with_iam(req: GetClusterCredentialsWithIAMMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.GetClusterCredentialsWithIAM", method: "Redshift/GetClusterCredentialsWithIAM", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["DbPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_credentials_with_iam_match(f) }, { res, mode => aws.xml_body<ClusterExtendedCredentials>(res, ["GetClusterCredentialsWithIAMResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5442,6 +5545,7 @@ pub fn get_identity_center_auth_token(req: GetIdentityCenterAuthTokenRequest) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.GetIdentityCenterAuthToken", method: "Redshift/GetIdentityCenterAuthToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Token"], []) }
     match move distilled.execute(op, to, call, { f => get_identity_center_auth_token_match(f) }, { res, mode => aws.xml_body<GetIdentityCenterAuthTokenResponse>(res, ["GetIdentityCenterAuthTokenResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5492,6 +5596,7 @@ pub fn get_reserved_node_exchange_configuration_options(req: GetReservedNodeExch
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.GetReservedNodeExchangeConfigurationOptions", method: "Redshift/GetReservedNodeExchangeConfigurationOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reserved_node_exchange_configuration_options_match(f) }, { res, mode => aws.xml_body<GetReservedNodeExchangeConfigurationOptionsOutputMessage>(res, ["GetReservedNodeExchangeConfigurationOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5577,6 +5682,7 @@ pub fn get_reserved_node_exchange_offerings(req: GetReservedNodeExchangeOffering
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.GetReservedNodeExchangeOfferings", method: "Redshift/GetReservedNodeExchangeOfferings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reserved_node_exchange_offerings_match(f) }, { res, mode => aws.xml_body<GetReservedNodeExchangeOfferingsOutputMessage>(res, ["GetReservedNodeExchangeOfferingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5650,6 +5756,7 @@ pub fn get_resource_policy(req: GetResourcePolicyMessage) -> GetResourcePolicyRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.GetResourcePolicy", method: "Redshift/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => aws.xml_body<GetResourcePolicyResult>(res, ["GetResourcePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5686,6 +5793,7 @@ pub fn list_recommendations(req: ListRecommendationsMessage) -> ListRecommendati
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ListRecommendations", method: "Redshift/ListRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => aws.xml_body<ListRecommendationsResult>(res, ["ListRecommendationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5756,6 +5864,7 @@ pub fn modify_account_attributes(req: ModifyAccountAttributesMessage) -> ModifyA
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyAccountAttributes", method: "Redshift/ModifyAccountAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_account_attributes_match(f) }, { res, mode => aws.xml_body<ModifyAccountAttributesResult>(res, ["ModifyAccountAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5791,6 +5900,7 @@ pub fn modify_aqua_configuration(req: ModifyAquaInputMessage) -> ModifyAquaOutpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyAquaConfiguration", method: "Redshift/ModifyAquaConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_aqua_configuration_match(f) }, { res, mode => aws.xml_body<ModifyAquaOutputMessage>(res, ["ModifyAquaConfigurationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5823,6 +5933,7 @@ pub fn modify_authentication_profile(req: ModifyAuthenticationProfileMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyAuthenticationProfile", method: "Redshift/ModifyAuthenticationProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_authentication_profile_match(f) }, { res, mode => aws.xml_body<ModifyAuthenticationProfileResult>(res, ["ModifyAuthenticationProfileResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5933,6 +6044,7 @@ pub fn modify_cluster(req: ModifyClusterMessage) -> ModifyClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyCluster", method: "Redshift/ModifyCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_match(f) }, { res, mode => aws.xml_body<ModifyClusterResult>(res, ["ModifyClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5990,6 +6102,7 @@ pub fn modify_cluster_db_revision(req: ModifyClusterDbRevisionMessage) -> Modify
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterDbRevision", method: "Redshift/ModifyClusterDbRevision", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_db_revision_match(f) }, { res, mode => aws.xml_body<ModifyClusterDbRevisionResult>(res, ["ModifyClusterDbRevisionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6030,6 +6143,7 @@ pub fn modify_cluster_iam_roles(req: ModifyClusterIamRolesMessage) -> ModifyClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterIamRoles", method: "Redshift/ModifyClusterIamRoles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_iam_roles_match(f) }, { res, mode => aws.xml_body<ModifyClusterIamRolesResult>(res, ["ModifyClusterIamRolesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6066,6 +6180,7 @@ pub fn modify_cluster_maintenance(req: ModifyClusterMaintenanceMessage) -> Modif
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterMaintenance", method: "Redshift/ModifyClusterMaintenance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_maintenance_match(f) }, { res, mode => aws.xml_body<ModifyClusterMaintenanceResult>(res, ["ModifyClusterMaintenanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6101,6 +6216,7 @@ pub fn modify_cluster_parameter_group(req: ModifyClusterParameterGroupMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterParameterGroup", method: "Redshift/ModifyClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<ClusterParameterGroupNameMessage>(res, ["ModifyClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6136,6 +6252,7 @@ pub fn modify_cluster_snapshot(req: ModifyClusterSnapshotMessage) -> ModifyClust
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterSnapshot", method: "Redshift/ModifyClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<ModifyClusterSnapshotResult>(res, ["ModifyClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6172,6 +6289,7 @@ pub fn modify_cluster_snapshot_schedule(req: ModifyClusterSnapshotScheduleMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterSnapshotSchedule", method: "Redshift/ModifyClusterSnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_snapshot_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6218,6 +6336,7 @@ pub fn modify_cluster_subnet_group(req: ModifyClusterSubnetGroupMessage) -> Modi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyClusterSubnetGroup", method: "Redshift/ModifyClusterSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_subnet_group_match(f) }, { res, mode => aws.xml_body<ModifyClusterSubnetGroupResult>(res, ["ModifyClusterSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6257,6 +6376,7 @@ pub fn modify_custom_domain_association(req: ModifyCustomDomainAssociationMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyCustomDomainAssociation", method: "Redshift/ModifyCustomDomainAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_custom_domain_association_match(f) }, { res, mode => aws.xml_body<ModifyCustomDomainAssociationResult>(res, ["ModifyCustomDomainAssociationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6298,6 +6418,7 @@ pub fn modify_endpoint_access(req: ModifyEndpointAccessMessage) -> EndpointAcces
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyEndpointAccess", method: "Redshift/ModifyEndpointAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_endpoint_access_match(f) }, { res, mode => aws.xml_body<EndpointAccess>(res, ["ModifyEndpointAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6352,6 +6473,7 @@ pub fn modify_event_subscription(req: ModifyEventSubscriptionMessage) -> ModifyE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyEventSubscription", method: "Redshift/ModifyEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_event_subscription_match(f) }, { res, mode => aws.xml_body<ModifyEventSubscriptionResult>(res, ["ModifyEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6394,6 +6516,7 @@ pub fn modify_integration(req: ModifyIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyIntegration", method: "Redshift/ModifyIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["ModifyIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6443,6 +6566,7 @@ pub fn modify_lakehouse_configuration(req: ModifyLakehouseConfigurationMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyLakehouseConfiguration", method: "Redshift/ModifyLakehouseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_lakehouse_configuration_match(f) }, { res, mode => aws.xml_body<LakehouseConfiguration>(res, ["ModifyLakehouseConfigurationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6483,6 +6607,7 @@ pub fn modify_qev2_idc_application(req: ModifyQev2IdcApplicationMessage) -> Modi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyQev2IdcApplication", method: "Redshift/ModifyQev2IdcApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_qev2_idc_application_match(f) }, { res, mode => aws.xml_body<ModifyQev2IdcApplicationResult>(res, ["ModifyQev2IdcApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6524,6 +6649,7 @@ pub fn modify_redshift_idc_application(req: ModifyRedshiftIdcApplicationMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyRedshiftIdcApplication", method: "Redshift/ModifyRedshiftIdcApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_redshift_idc_application_match(f) }, { res, mode => aws.xml_body<ModifyRedshiftIdcApplicationResult>(res, ["ModifyRedshiftIdcApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6573,6 +6699,7 @@ pub fn modify_scheduled_action(req: ModifyScheduledActionMessage) -> ScheduledAc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyScheduledAction", method: "Redshift/ModifyScheduledAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_scheduled_action_match(f) }, { res, mode => aws.xml_body<ScheduledAction>(res, ["ModifyScheduledActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6619,6 +6746,7 @@ pub fn modify_snapshot_copy_retention_period(req: ModifySnapshotCopyRetentionPer
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifySnapshotCopyRetentionPeriod", method: "Redshift/ModifySnapshotCopyRetentionPeriod", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_snapshot_copy_retention_period_match(f) }, { res, mode => aws.xml_body<ModifySnapshotCopyRetentionPeriodResult>(res, ["ModifySnapshotCopyRetentionPeriodResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6657,6 +6785,7 @@ pub fn modify_snapshot_schedule(req: ModifySnapshotScheduleMessage) -> SnapshotS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifySnapshotSchedule", method: "Redshift/ModifySnapshotSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_snapshot_schedule_match(f) }, { res, mode => aws.xml_body<SnapshotSchedule>(res, ["ModifySnapshotScheduleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6694,6 +6823,7 @@ pub fn modify_usage_limit(req: ModifyUsageLimitMessage) -> UsageLimit
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ModifyUsageLimit", method: "Redshift/ModifyUsageLimit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_usage_limit_match(f) }, { res, mode => aws.xml_body<UsageLimit>(res, ["ModifyUsageLimitResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6728,6 +6858,7 @@ pub fn pause_cluster(req: PauseClusterMessage) -> PauseClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.PauseCluster", method: "Redshift/PauseCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => pause_cluster_match(f) }, { res, mode => aws.xml_body<PauseClusterResult>(res, ["PauseClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6771,6 +6902,7 @@ pub fn purchase_reserved_node_offering(req: PurchaseReservedNodeOfferingMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.PurchaseReservedNodeOffering", method: "Redshift/PurchaseReservedNodeOffering", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_reserved_node_offering_match(f) }, { res, mode => aws.xml_body<PurchaseReservedNodeOfferingResult>(res, ["PurchaseReservedNodeOfferingResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6806,6 +6938,7 @@ pub fn put_resource_policy(req: PutResourcePolicyMessage) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.PutResourcePolicy", method: "Redshift/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => aws.xml_body<PutResourcePolicyResult>(res, ["PutResourcePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6845,6 +6978,7 @@ pub fn reboot_cluster(req: RebootClusterMessage) -> RebootClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RebootCluster", method: "Redshift/RebootCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => reboot_cluster_match(f) }, { res, mode => aws.xml_body<RebootClusterResult>(res, ["RebootClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6878,6 +7012,7 @@ pub fn register_namespace(req: RegisterNamespaceInputMessage) -> RegisterNamespa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RegisterNamespace", method: "Redshift/RegisterNamespace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_namespace_match(f) }, { res, mode => aws.xml_body<RegisterNamespaceOutputMessage>(res, ["RegisterNamespaceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6907,6 +7042,7 @@ pub fn reject_data_share(req: RejectDataShareMessage) -> DataShare
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RejectDataShare", method: "Redshift/RejectDataShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_data_share_match(f) }, { res, mode => aws.xml_body<DataShare>(res, ["RejectDataShareResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6942,6 +7078,7 @@ pub fn reset_cluster_parameter_group(req: ResetClusterParameterGroupMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ResetClusterParameterGroup", method: "Redshift/ResetClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<ClusterParameterGroupNameMessage>(res, ["ResetClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7009,6 +7146,7 @@ pub fn resize_cluster(req: ResizeClusterMessage) -> ResizeClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ResizeCluster", method: "Redshift/ResizeCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => resize_cluster_match(f) }, { res, mode => aws.xml_body<ResizeClusterResult>(res, ["ResizeClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7163,6 +7301,7 @@ pub fn restore_from_cluster_snapshot(req: RestoreFromClusterSnapshotMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RestoreFromClusterSnapshot", method: "Redshift/RestoreFromClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_from_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreFromClusterSnapshotResult>(res, ["RestoreFromClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7256,6 +7395,7 @@ pub fn restore_table_from_cluster_snapshot(req: RestoreTableFromClusterSnapshotM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RestoreTableFromClusterSnapshot", method: "Redshift/RestoreTableFromClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_table_from_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreTableFromClusterSnapshotResult>(res, ["RestoreTableFromClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7296,6 +7436,7 @@ pub fn resume_cluster(req: ResumeClusterMessage) -> ResumeClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.ResumeCluster", method: "Redshift/ResumeCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => resume_cluster_match(f) }, { res, mode => aws.xml_body<ResumeClusterResult>(res, ["ResumeClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7340,6 +7481,7 @@ pub fn revoke_cluster_security_group_ingress(req: RevokeClusterSecurityGroupIngr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RevokeClusterSecurityGroupIngress", method: "Redshift/RevokeClusterSecurityGroupIngress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_cluster_security_group_ingress_match(f) }, { res, mode => aws.xml_body<RevokeClusterSecurityGroupIngressResult>(res, ["RevokeClusterSecurityGroupIngressResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7385,6 +7527,7 @@ pub fn revoke_endpoint_access(req: RevokeEndpointAccessMessage) -> EndpointAutho
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RevokeEndpointAccess", method: "Redshift/RevokeEndpointAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_endpoint_access_match(f) }, { res, mode => aws.xml_body<EndpointAuthorization>(res, ["RevokeEndpointAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7432,6 +7575,7 @@ pub fn revoke_snapshot_access(req: RevokeSnapshotAccessMessage) -> RevokeSnapsho
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RevokeSnapshotAccess", method: "Redshift/RevokeSnapshotAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_snapshot_access_match(f) }, { res, mode => aws.xml_body<RevokeSnapshotAccessResult>(res, ["RevokeSnapshotAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7468,6 +7612,7 @@ pub fn rotate_encryption_key(req: RotateEncryptionKeyMessage) -> RotateEncryptio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.RotateEncryptionKey", method: "Redshift/RotateEncryptionKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => rotate_encryption_key_match(f) }, { res, mode => aws.xml_body<RotateEncryptionKeyResult>(res, ["RotateEncryptionKeyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7510,6 +7655,7 @@ pub fn update_partner_status(req: UpdatePartnerStatusInputMessage) -> PartnerInt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Redshift.UpdatePartnerStatus", method: "Redshift/UpdatePartnerStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_partner_status_match(f) }, { res, mode => aws.xml_body<PartnerIntegrationOutputMessage>(res, ["UpdatePartnerStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

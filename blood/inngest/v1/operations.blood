@@ -17,6 +17,7 @@ pub fn cancel_run(req: CancelRunRequest) -> ()
     distilled.push_label(mut target, "runID", req.run_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Inngest.CancelRun", method: "InngestV1/CancelRun", system: "inngest-api", attributes: [("url.template", .Str("/v1/runs/{runID}")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runID", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn create_cancellation(req: CreateCancellationRequest) -> CreateCancellation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateCancellation", method: "InngestV1/CreateCancellation", system: "inngest-api", attributes: [("url.template", .Str("/v1/cancellations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<CreateCancellationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> WebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.CreateWebhook", method: "InngestV1/CreateWebhook", system: "inngest-api", attributes: [("url.template", .Str("/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn delete_cancellation(req: DeleteCancellationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Inngest.DeleteCancellation", method: "InngestV1/DeleteCancellation", system: "inngest-api", attributes: [("url.template", .Str("/v1/cancellations/{id}")), ("inngest.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Inngest.DeleteWebhook", method: "InngestV1/DeleteWebhook", system: "inngest-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("inngest.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +129,7 @@ pub fn get_event(req: GetEventRequest) -> GetEventResponse
     distilled.push_label(mut target, "internalID", req.internal_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetEvent", method: "InngestV1/GetEvent", system: "inngest-api", attributes: [("url.template", .Str("/v1/events/{internalID}")), ("inngest.internal_id", .Str(req.internal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("internalID", distilled.to_value(req.internal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<GetEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +153,7 @@ pub fn get_run(req: GetRunRequest) -> GetRunResponse
     distilled.push_label(mut target, "runID", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetRun", method: "InngestV1/GetRun", system: "inngest-api", attributes: [("url.template", .Str("/v1/runs/{runID}")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runID", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_run_match(f) }, { res, mode => distilled.json_body<GetRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +177,7 @@ pub fn get_run_jobs(req: GetRunJobsRequest) -> GetRunJobsResponse
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetRunJobs", method: "InngestV1/GetRunJobs", system: "inngest-api", attributes: [("url.template", .Str("/v1/runs/{runID}/jobs")), ("inngest.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runID", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<GetRunJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -191,6 +199,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> WebhookResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.GetWebhook", method: "InngestV1/GetWebhook", system: "inngest-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("inngest.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +218,7 @@ pub fn list_cancellations(req: ListCancellationsRequest) -> ListCancellationsRes
     let target: str = "/v1/cancellations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListCancellations", method: "InngestV1/ListCancellations", system: "inngest-api", attributes: [("url.template", .Str("/v1/cancellations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<ListCancellationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -230,6 +240,7 @@ pub fn list_event_runs(req: ListEventRunsRequest) -> ListEventRunsResponse
     target.push("/runs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListEventRuns", method: "InngestV1/ListEventRuns", system: "inngest-api", attributes: [("url.template", .Str("/v1/events/{internalID}/runs")), ("inngest.internal_id", .Str(req.internal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("internalID", distilled.to_value(req.internal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_runs_match(f) }, { res, mode => distilled.json_body<ListEventRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +273,7 @@ pub fn list_events(req: ListEventsRequest) -> ListEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListEvents", method: "InngestV1/ListEvents", system: "inngest-api", attributes: [("url.template", .Str("/v1/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("received_before", distilled.told(req.received_before)), ("received_after", distilled.told(req.received_after)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -276,6 +288,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> WebhookListResponse
     let target: str = "/v1/webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Inngest.ListWebhooks", method: "InngestV1/ListWebhooks", system: "inngest-api", attributes: [("url.template", .Str("/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<WebhookListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -297,6 +310,7 @@ pub fn resume_signal(req: ResumeSignalRequest) -> ResumeSignalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.ResumeSignal", method: "InngestV1/ResumeSignal", system: "inngest-api", attributes: [("url.template", .Str("/v1/signals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inngest.api_match(f) }, { res, mode => distilled.json_body<ResumeSignalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail inngest.api_error(found.id, failure)
@@ -325,6 +339,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> WebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Inngest.UpdateWebhook", method: "InngestV1/UpdateWebhook", system: "inngest-api", attributes: [("url.template", .Str("/v1/webhooks/{id}")), ("inngest.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -41,6 +41,7 @@ pub fn create_artifact(req: CreateArtifactRequest) -> CreateArtifactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateArtifact", method: "ArtifactsService/CreateArtifact", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/CreateArtifact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_artifact_match(f) }, { res, mode => distilled.json_body<CreateArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn expire_artifact(req: ExpireArtifactRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExpireArtifact", method: "ArtifactsService/ExpireArtifact", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/ExpireArtifact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn extend_artifact(req: ExtendArtifactRequest) -> ExtendArtifactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExtendArtifact", method: "ArtifactsService/ExtendArtifact", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/ExtendArtifact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_artifact_match(f) }, { res, mode => distilled.json_body<ExtendArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn finalize_artifact(req: FinalizeArtifactRequest) -> FinalizeArtifactRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FinalizeArtifact", method: "ArtifactsService/FinalizeArtifact", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/FinalizeArtifact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => finalize_artifact_match(f) }, { res, mode => distilled.json_body<FinalizeArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> ListArtifactsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListArtifacts", method: "ArtifactsService/ListArtifacts", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/ListArtifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_artifacts_match(f) }, { res, mode => distilled.json_body<ListArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +291,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> ListNamespacesResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListNamespaces", method: "ArtifactsService/ListNamespaces", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/ListNamespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_namespaces_match(f) }, { res, mode => distilled.json_body<ListNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +335,7 @@ pub fn resolve_artifact(req: ResolveArtifactRequest) -> ResolveArtifactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ResolveArtifact", method: "ArtifactsService/ResolveArtifact", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.storage.v1beta.ArtifactsService/ResolveArtifact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_artifact_match(f) }, { res, mode => distilled.json_body<ResolveArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

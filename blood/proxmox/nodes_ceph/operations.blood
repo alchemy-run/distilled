@@ -24,6 +24,7 @@ pub fn delete_nodes_by_node_ceph_fs_by_name(req: DeleteNodesByNodeCephFsByNameRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCephFsByName", method: "NodesCeph/DeleteNodesByNodeCephFsByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/fs/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("remove-pools", distilled.told(req.remove_pools)), ("remove-storages", distilled.told(req.remove_storages))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_nodes_by_node_ceph_mds_by_name(req: DeleteNodesByNodeCephMdsByName
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCephMdsByName", method: "NodesCeph/DeleteNodesByNodeCephMdsByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mds/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn delete_nodes_by_node_ceph_mgr_by_id(req: DeleteNodesByNodeCephMgrByIdRequ
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCephMgrById", method: "NodesCeph/DeleteNodesByNodeCephMgrById", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mgr/{id}")), ("proxmox.id", .Str(req.id.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn delete_nodes_by_node_ceph_mon_by_monid(req: DeleteNodesByNodeCephMonByMon
     distilled.push_label(mut target, "monid", req.monid)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCephMonByMonid", method: "NodesCeph/DeleteNodesByNodeCephMonByMonid", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mon/{monid}")), ("proxmox.monid", .Str(req.monid.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("monid", distilled.to_value(req.monid)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn delete_nodes_by_node_ceph_osd_by_osdid(req: DeleteNodesByNodeCephOsdByOsd
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCephOsdByOsdid", method: "NodesCeph/DeleteNodesByNodeCephOsdByOsdid", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cleanup", distilled.told(req.cleanup)), ("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn delete_nodes_by_node_ceph_pool_by_name(req: DeleteNodesByNodeCephPoolByNa
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeCephPoolByName", method: "NodesCeph/DeleteNodesByNodeCephPoolByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/pool/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("force", distilled.told(req.force)), ("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("remove_ecprofile", distilled.told(req.remove_ecprofile)), ("remove_storages", distilled.told(req.remove_storages))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -139,6 +145,7 @@ pub fn get_nodes_by_node_ceph(req: GetNodesByNodeCephRequest) -> Vec<Map<str, st
     target.push("/ceph")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCeph", method: "NodesCeph/GetNodesByNodeCeph", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -155,6 +162,7 @@ pub fn get_nodes_by_node_ceph_cfg(req: GetNodesByNodeCephCfgRequest) -> Vec<Map<
     target.push("/ceph/cfg")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephCfg", method: "NodesCeph/GetNodesByNodeCephCfg", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/cfg")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -171,6 +179,7 @@ pub fn get_nodes_by_node_ceph_cfg_db(req: GetNodesByNodeCephCfgDbRequest) -> Vec
     target.push("/ceph/cfg/db")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephCfgDb", method: "NodesCeph/GetNodesByNodeCephCfgDb", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/cfg/db")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephCfgDbResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -187,6 +196,7 @@ pub fn get_nodes_by_node_ceph_cfg_raw(req: GetNodesByNodeCephCfgRawRequest) -> s
     target.push("/ceph/cfg/raw")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephCfgRaw", method: "NodesCeph/GetNodesByNodeCephCfgRaw", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/cfg/raw")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -204,6 +214,7 @@ pub fn get_nodes_by_node_ceph_cfg_value(req: GetNodesByNodeCephCfgValueRequest) 
     distilled.push_query(mut target, "config-keys", req.config_keys)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephCfgValue", method: "NodesCeph/GetNodesByNodeCephCfgValue", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/cfg/value")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("config-keys", distilled.to_value(req.config_keys)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -223,6 +234,7 @@ pub fn get_nodes_by_node_ceph_cmd_safety(req: GetNodesByNodeCephCmdSafetyRequest
     distilled.push_query(mut target, "service", req.r#service.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephCmdSafety", method: "NodesCeph/GetNodesByNodeCephCmdSafety", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/cmd-safety")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("action", distilled.to_value(req.action)), ("id", distilled.to_value(req.id)), ("node", distilled.to_value(req.node)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeCephCmdSafetyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -239,6 +251,7 @@ pub fn get_nodes_by_node_ceph_crush(req: GetNodesByNodeCephCrushRequest) -> str
     target.push("/ceph/crush")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephCrush", method: "NodesCeph/GetNodesByNodeCephCrush", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/crush")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -255,6 +268,7 @@ pub fn get_nodes_by_node_ceph_fs(req: GetNodesByNodeCephFsRequest) -> Vec<GetNod
     target.push("/ceph/fs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephFs", method: "NodesCeph/GetNodesByNodeCephFs", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/fs")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephFsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -277,6 +291,7 @@ pub fn get_nodes_by_node_ceph_log(req: GetNodesByNodeCephLogRequest) -> Vec<GetN
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephLog", method: "NodesCeph/GetNodesByNodeCephLog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/log")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("start", distilled.told(req.start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephLogResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -293,6 +308,7 @@ pub fn get_nodes_by_node_ceph_mds(req: GetNodesByNodeCephMdsRequest) -> Vec<GetN
     target.push("/ceph/mds")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephMds", method: "NodesCeph/GetNodesByNodeCephMds", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mds")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephMdsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -309,6 +325,7 @@ pub fn get_nodes_by_node_ceph_mgr(req: GetNodesByNodeCephMgrRequest) -> Vec<GetN
     target.push("/ceph/mgr")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephMgr", method: "NodesCeph/GetNodesByNodeCephMgr", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mgr")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephMgrResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -325,6 +342,7 @@ pub fn get_nodes_by_node_ceph_mon(req: GetNodesByNodeCephMonRequest) -> Vec<GetN
     target.push("/ceph/mon")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephMon", method: "NodesCeph/GetNodesByNodeCephMon", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mon")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephMonResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -341,6 +359,7 @@ pub fn get_nodes_by_node_ceph_osd(req: GetNodesByNodeCephOsdRequest) -> GetNodes
     target.push("/ceph/osd")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephOsd", method: "NodesCeph/GetNodesByNodeCephOsd", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/osd")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeCephOsdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -360,6 +379,7 @@ pub fn get_nodes_by_node_ceph_osd_by_osdid(req: GetNodesByNodeCephOsdByOsdidRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephOsdByOsdid", method: "NodesCeph/GetNodesByNodeCephOsdByOsdid", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -383,6 +403,7 @@ pub fn get_nodes_by_node_ceph_osd_by_osdid_lv_info(req: GetNodesByNodeCephOsdByO
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}/lv-info")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephOsdByOsdidLvInfo", method: "NodesCeph/GetNodesByNodeCephOsdByOsdidLvInfo", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeCephOsdByOsdidLvInfoResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -403,6 +424,7 @@ pub fn get_nodes_by_node_ceph_osd_by_osdid_metadata(req: GetNodesByNodeCephOsdBy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}/metadata")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephOsdByOsdidMetadata", method: "NodesCeph/GetNodesByNodeCephOsdByOsdidMetadata", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeCephOsdByOsdidMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -419,6 +441,7 @@ pub fn get_nodes_by_node_ceph_pool(req: GetNodesByNodeCephPoolRequest) -> Vec<Ge
     target.push("/ceph/pool")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephPool", method: "NodesCeph/GetNodesByNodeCephPool", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/pool")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephPoolResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -436,6 +459,7 @@ pub fn get_nodes_by_node_ceph_pool_by_name(req: GetNodesByNodeCephPoolByNameRequ
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephPoolByName", method: "NodesCeph/GetNodesByNodeCephPoolByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/pool/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -457,6 +481,7 @@ pub fn get_nodes_by_node_ceph_pool_by_name_status(req: GetNodesByNodeCephPoolByN
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephPoolByNameStatus", method: "NodesCeph/GetNodesByNodeCephPoolByNameStatus", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/pool/{name}/status")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("verbose", distilled.told(req.verbose))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeCephPoolByNameStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -473,6 +498,7 @@ pub fn get_nodes_by_node_ceph_releases(req: GetNodesByNodeCephReleasesRequest) -
     target.push("/ceph/releases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephReleases", method: "NodesCeph/GetNodesByNodeCephReleases", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/releases")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephReleasesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -489,6 +515,7 @@ pub fn get_nodes_by_node_ceph_rules(req: GetNodesByNodeCephRulesRequest) -> Vec<
     target.push("/ceph/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephRules", method: "NodesCeph/GetNodesByNodeCephRules", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/rules")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeCephRulesResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -505,6 +532,7 @@ pub fn get_nodes_by_node_ceph_status(req: GetNodesByNodeCephStatusRequest) -> Ma
     target.push("/ceph/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeCephStatus", method: "NodesCeph/GetNodesByNodeCephStatus", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/status")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -531,6 +559,7 @@ pub fn post_nodes_by_node_ceph_fs_by_name(req: PostNodesByNodeCephFsByNameReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephFsByName", method: "NodesCeph/PostNodesByNodeCephFsByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/fs/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -560,6 +589,7 @@ pub fn post_nodes_by_node_ceph_init(req: PostNodesByNodeCephInitRequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephInit", method: "NodesCeph/PostNodesByNodeCephInit", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/init")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -585,6 +615,7 @@ pub fn post_nodes_by_node_ceph_mds_by_name(req: PostNodesByNodeCephMdsByNameRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephMdsByName", method: "NodesCeph/PostNodesByNodeCephMdsByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mds/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -602,6 +633,7 @@ pub fn post_nodes_by_node_ceph_mgr_by_id(req: PostNodesByNodeCephMgrByIdRequest)
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephMgrById", method: "NodesCeph/PostNodesByNodeCephMgrById", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mgr/{id}")), ("proxmox.id", .Str(req.id.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -625,6 +657,7 @@ pub fn post_nodes_by_node_ceph_mon_by_monid(req: PostNodesByNodeCephMonByMonidRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephMonByMonid", method: "NodesCeph/PostNodesByNodeCephMonByMonid", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/mon/{monid}")), ("proxmox.monid", .Str(req.monid.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("monid", distilled.to_value(req.monid)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -656,6 +689,7 @@ pub fn post_nodes_by_node_ceph_osd(req: PostNodesByNodeCephOsdRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephOsd", method: "NodesCeph/PostNodesByNodeCephOsd", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/osd")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -676,6 +710,7 @@ pub fn post_nodes_by_node_ceph_osd_by_osdid_in(req: PostNodesByNodeCephOsdByOsdi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}/in")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephOsdByOsdidIn", method: "NodesCeph/PostNodesByNodeCephOsdByOsdidIn", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -696,6 +731,7 @@ pub fn post_nodes_by_node_ceph_osd_by_osdid_out(req: PostNodesByNodeCephOsdByOsd
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}/out")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephOsdByOsdidOut", method: "NodesCeph/PostNodesByNodeCephOsdByOsdidOut", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -724,6 +760,7 @@ pub fn post_nodes_by_node_ceph_osd_by_osdid_scrub(req: PostNodesByNodeCephOsdByO
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/nodes/{node}/ceph/osd/{osdid}/scrub")), ("proxmox.node", .Str(req.node.clone()))]
     distilled.set_fact(mut facts, "proxmox.osdid", .Int(req.osdid))
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephOsdByOsdidScrub", method: "NodesCeph/PostNodesByNodeCephOsdByOsdidScrub", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("osdid", distilled.to_value(req.osdid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -759,6 +796,7 @@ pub fn post_nodes_by_node_ceph_pool(req: PostNodesByNodeCephPoolRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephPool", method: "NodesCeph/PostNodesByNodeCephPool", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/pool")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -781,6 +819,7 @@ pub fn post_nodes_by_node_ceph_restart(req: PostNodesByNodeCephRestartRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephRestart", method: "NodesCeph/PostNodesByNodeCephRestart", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/restart")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -819,6 +858,7 @@ pub fn post_nodes_by_node_ceph_restart_bulk(req: PostNodesByNodeCephRestartBulkR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephRestartBulk", method: "NodesCeph/PostNodesByNodeCephRestartBulk", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/restart-bulk")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -841,6 +881,7 @@ pub fn post_nodes_by_node_ceph_start(req: PostNodesByNodeCephStartRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephStart", method: "NodesCeph/PostNodesByNodeCephStart", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/start")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -863,6 +904,7 @@ pub fn post_nodes_by_node_ceph_stop(req: PostNodesByNodeCephStopRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeCephStop", method: "NodesCeph/PostNodesByNodeCephStop", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/stop")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -894,6 +936,7 @@ pub fn put_nodes_by_node_ceph_pool_by_name(req: PutNodesByNodeCephPoolByNameRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeCephPoolByName", method: "NodesCeph/PutNodesByNodeCephPoolByName", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/ceph/pool/{name}")), ("proxmox.name", .Str(req.name.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

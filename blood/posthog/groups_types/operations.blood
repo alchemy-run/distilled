@@ -39,6 +39,7 @@ pub fn create_groups_types_metrics(req: CreateGroupsTypesMetricsRequest) -> Grou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.CreateGroupsTypesMetrics", method: "GroupsTypes/CreateGroupsTypesMetrics", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_groups_types_metrics_match(f) }, { res, mode => distilled.json_body<GroupUsageMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn get_groups_types_metrics(req: GetGroupsTypesMetricsRequest) -> GroupUsage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.GetGroupsTypesMetrics", method: "GroupsTypes/GetGroupsTypesMetrics", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_types_metrics_match(f) }, { res, mode => distilled.json_body<GroupUsageMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn groups_types_create_detail_dashboard_update(req: GroupsTypesCreateDetailD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GroupsTypesCreateDetailDashboardUpdate", method: "GroupsTypes/GroupsTypesCreateDetailDashboardUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups_types/create_detail_dashboard/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_types_create_detail_dashboard_update_match(f) }, { res, mode => distilled.json_body<GroupType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn groups_types_destroy(req: GroupsTypesDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.GroupsTypesDestroy", method: "GroupsTypes/GroupsTypesDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_types_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +168,7 @@ pub fn groups_types_metrics_destroy(req: GroupsTypesMetricsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.GroupsTypesMetricsDestroy", method: "GroupsTypes/GroupsTypesMetricsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_types_metrics_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +194,7 @@ pub fn groups_types_update_metadata_for_agents_partial_update(req: GroupsTypesUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GroupsTypesUpdateMetadataForAgentsPartialUpdate", method: "GroupsTypes/GroupsTypesUpdateMetadataForAgentsPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups_types/update_metadata_for_agents/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<GroupType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -214,6 +220,7 @@ pub fn groups_types_update_metadata_partial_update(req: GroupsTypesUpdateMetadat
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GroupsTypesUpdateMetadataPartialUpdate", method: "GroupsTypes/GroupsTypesUpdateMetadataPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups_types/update_metadata/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_types_update_metadata_partial_update_match(f) }, { res, mode => distilled.json_body<Vec<GroupType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +247,7 @@ pub fn list_groups_types(req: ListGroupsTypesRequest) -> Vec<GroupType>
     target.push("/groups_types/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListGroupsTypes", method: "GroupsTypes/ListGroupsTypes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups_types/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_types_match(f) }, { res, mode => distilled.json_body<Vec<GroupType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +284,7 @@ pub fn list_groups_types_metrics(req: ListGroupsTypesMetricsRequest) -> Paginate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.ListGroupsTypesMetrics", method: "GroupsTypes/ListGroupsTypesMetrics", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_types_metrics_match(f) }, { res, mode => distilled.json_body<PaginatedGroupUsageMetricList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +330,7 @@ pub fn update_groups_types_metrics(req: UpdateGroupsTypesMetricsRequest) -> Grou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.UpdateGroupsTypesMetrics", method: "GroupsTypes/UpdateGroupsTypesMetrics", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_groups_types_metrics_match(f) }, { res, mode => distilled.json_body<GroupUsageMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +376,7 @@ pub fn update_groups_types_metrics_partial(req: UpdateGroupsTypesMetricsPartialR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/groups_types/{group_type_index}/metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.group_type_index", .Int(req.group_type_index))
     let op = described(distilled.Operation { name: "PostHog.UpdateGroupsTypesMetricsPartial", method: "GroupsTypes/UpdateGroupsTypesMetricsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_groups_types_metrics_partial_match(f) }, { res, mode => distilled.json_body<GroupUsageMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +411,7 @@ pub fn update_groups_types_set_default_column(req: UpdateGroupsTypesSetDefaultCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateGroupsTypesSetDefaultColumn", method: "GroupsTypes/UpdateGroupsTypesSetDefaultColumn", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups_types/set_default_columns/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_groups_types_set_default_column_match(f) }, { res, mode => distilled.json_body<GroupType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

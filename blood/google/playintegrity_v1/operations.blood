@@ -34,6 +34,7 @@ pub fn decode_integrity_token_v1(req: DecodeIntegrityTokenV1Request) -> DecodeIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playintegrity.DecodeIntegrityTokenV1", method: "playintegrity/DecodeIntegrityTokenV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("playintegrity")), ("url.template", .Str("v1/{+packageName}:decodeIntegrityToken")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], ["integrityToken"], [], []) }
     match move distilled.execute(op, to, call, { f => decode_integrity_token_v1_match(f) }, { res, mode => distilled.json_body<DecodeIntegrityTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn decode_pc_integrity_token_v1(req: DecodePcIntegrityTokenV1Request) -> Dec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playintegrity.DecodePcIntegrityTokenV1", method: "playintegrity/DecodePcIntegrityTokenV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("playintegrity")), ("url.template", .Str("v1/{+packageName}:decodePcIntegrityToken")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], ["integrityToken"], [], []) }
     match move distilled.execute(op, to, call, { f => decode_pc_integrity_token_v1_match(f) }, { res, mode => distilled.json_body<DecodePcIntegrityTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn write_device_recall(req: WriteDeviceRecallRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playintegrity.WriteDeviceRecall", method: "playintegrity/WriteDeviceRecall", system: "gcp-api", attributes: [("gcp.client.service", .Str("playintegrity")), ("url.template", .Str("v1/{+packageName}/deviceRecall:write")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], ["integrityToken"], [], []) }
     match move distilled.execute(op, to, call, { f => write_device_recall_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

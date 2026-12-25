@@ -39,6 +39,7 @@ pub fn acknowledge_organizations_locations_workloads_violations(req: Acknowledge
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Assuredworkloads.AcknowledgeOrganizationsLocationsWorkloadsViolations", method: "assuredworkloads/AcknowledgeOrganizationsLocationsWorkloadsViolations", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}:acknowledge")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_organizations_locations_workloads_violations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn analyze_workload_move_organizations_locations_workloads(req: AnalyzeWorkl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.AnalyzeWorkloadMoveOrganizationsLocationsWorkloads", method: "assuredworkloads/AnalyzeWorkloadMoveOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+target}:analyzeWorkloadMove")), ("gcp.target", .Str(req.target.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("target", distilled.to_value(req.target)), ("pageSize", distilled.told(req.page_size)), ("assetTypes", distilled.told(req.asset_types)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => analyze_workload_move_organizations_locations_workloads_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1AnalyzeWorkloadMoveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn apply_organizations_locations_workloads_updates(req: ApplyOrganizationsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Assuredworkloads.ApplyOrganizationsLocationsWorkloadsUpdates", method: "assuredworkloads/ApplyOrganizationsLocationsWorkloadsUpdates", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}:apply")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_organizations_locations_workloads_updates_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn create_organizations_locations_workloads(req: CreateOrganizationsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Assuredworkloads.CreateOrganizationsLocationsWorkloads", method: "assuredworkloads/CreateOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+parent}/workloads")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("externalId", distilled.told(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_locations_workloads_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn delete_organizations_locations_workloads(req: DeleteOrganizationsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.DeleteOrganizationsLocationsWorkloads", method: "assuredworkloads/DeleteOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(200), cap_ms: .Some(30000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_locations_workloads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +286,7 @@ pub fn enable_compliance_updates_organizations_locations_workloads(req: EnableCo
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.EnableComplianceUpdatesOrganizationsLocationsWorkloads", method: "assuredworkloads/EnableComplianceUpdatesOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}:enableComplianceUpdates")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_compliance_updates_organizations_locations_workloads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +320,7 @@ pub fn enable_resource_monitoring_organizations_locations_workloads(req: EnableR
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.EnableResourceMonitoringOrganizationsLocationsWorkloads", method: "assuredworkloads/EnableResourceMonitoringOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}:enableResourceMonitoring")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_resource_monitoring_organizations_locations_workloads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +352,7 @@ pub fn get_organizations_locations_operations(req: GetOrganizationsLocationsOper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.GetOrganizationsLocationsOperations", method: "assuredworkloads/GetOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +381,7 @@ pub fn get_organizations_locations_workloads(req: GetOrganizationsLocationsWorkl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.GetOrganizationsLocationsWorkloads", method: "assuredworkloads/GetOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_workloads_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1Workload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn get_organizations_locations_workloads_violations(req: GetOrganizationsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.GetOrganizationsLocationsWorkloadsViolations", method: "assuredworkloads/GetOrganizationsLocationsWorkloadsViolations", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_workloads_violations_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1Violation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn list_organizations_locations_operations(req: ListOrganizationsLocationsOp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.ListOrganizationsLocationsOperations", method: "assuredworkloads/ListOrganizationsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +511,7 @@ pub fn list_organizations_locations_workloads(req: ListOrganizationsLocationsWor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.ListOrganizationsLocationsWorkloads", method: "assuredworkloads/ListOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+parent}/workloads")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_workloads_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1ListWorkloadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +563,7 @@ pub fn list_organizations_locations_workloads_updates(req: ListOrganizationsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.ListOrganizationsLocationsWorkloadsUpdates", method: "assuredworkloads/ListOrganizationsLocationsWorkloadsUpdates", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+parent}/updates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_workloads_updates_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1ListWorkloadUpdatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +633,7 @@ pub fn list_organizations_locations_workloads_violations(req: ListOrganizationsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Assuredworkloads.ListOrganizationsLocationsWorkloadsViolations", method: "assuredworkloads/ListOrganizationsLocationsWorkloadsViolations", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+parent}/violations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent)), ("interval.startTime", distilled.told(req.interval_start_time)), ("interval.endTime", distilled.told(req.interval_end_time)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_workloads_violations_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1ListViolationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +718,7 @@ pub fn patch_organizations_locations_workloads(req: PatchOrganizationsLocationsW
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Assuredworkloads.PatchOrganizationsLocationsWorkloads", method: "assuredworkloads/PatchOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_locations_workloads_match(f) }, { res, mode => distilled.json_body<GoogleCloudAssuredworkloadsV1beta1Workload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +761,7 @@ pub fn restrict_allowed_resources_organizations_locations_workloads(req: Restric
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Assuredworkloads.RestrictAllowedResourcesOrganizationsLocationsWorkloads", method: "assuredworkloads/RestrictAllowedResourcesOrganizationsLocationsWorkloads", system: "gcp-api", attributes: [("gcp.client.service", .Str("assuredworkloads")), ("url.template", .Str("v1beta1/{+name}:restrictAllowedResources")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restrict_allowed_resources_organizations_locations_workloads_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

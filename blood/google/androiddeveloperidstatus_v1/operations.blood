@@ -29,6 +29,7 @@ pub fn check_packages_package_registration_status(req: CheckPackagesPackageRegis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androiddeveloperidstatus.CheckPackagesPackageRegistrationStatus", method: "androiddeveloperidstatus/CheckPackagesPackageRegistrationStatus", system: "gcp-api", attributes: [("gcp.client.service", .Str("androiddeveloperidstatus")), ("url.template", .Str("v1/{+name}:check")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("certificateFingerprint", distilled.told(req.certificate_fingerprint)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_packages_package_registration_status_match(f) }, { res, mode => distilled.json_body<PackageRegistrationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

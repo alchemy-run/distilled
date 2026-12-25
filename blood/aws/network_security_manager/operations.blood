@@ -52,6 +52,7 @@ pub fn create_deployment(req: CreateDeploymentInput) -> CreateDeploymentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateDeployment", method: "NetworkSecurityManager/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn create_deployment_snapshot(req: CreateDeploymentSnapshotInput) -> CreateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateDeploymentSnapshot", method: "NetworkSecurityManager/CreateDeploymentSnapshot", system: "aws-api", attributes: [("url.template", .Str("/deployments/{deploymentIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentIdentifier", distilled.to_value(req.deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_snapshot_match(f) }, { res, mode => distilled.json_body<CreateDeploymentSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn create_policy(req: CreatePolicyInput) -> CreatePolicyOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreatePolicy", method: "NetworkSecurityManager/CreatePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_match(f) }, { res, mode => distilled.json_body<CreatePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +221,7 @@ pub fn create_policy_snapshot(req: CreatePolicySnapshotInput) -> CreatePolicySna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreatePolicySnapshot", method: "NetworkSecurityManager/CreatePolicySnapshot", system: "aws-api", attributes: [("url.template", .Str("/policies/{policyIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyIdentifier", distilled.to_value(req.policy_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_snapshot_match(f) }, { res, mode => distilled.json_body<CreatePolicySnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +281,7 @@ pub fn create_rule(req: CreateRuleInput) -> CreateRuleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateRule", method: "NetworkSecurityManager/CreateRule", system: "aws-api", attributes: [("url.template", .Str("/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +336,7 @@ pub fn create_rule_snapshot(req: CreateRuleSnapshotInput) -> CreateRuleSnapshotO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateRuleSnapshot", method: "NetworkSecurityManager/CreateRuleSnapshot", system: "aws-api", attributes: [("url.template", .Str("/rules/{ruleIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_snapshot_match(f) }, { res, mode => distilled.json_body<CreateRuleSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +395,7 @@ pub fn create_scope(req: CreateScopeInput) -> CreateScopeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateScope", method: "NetworkSecurityManager/CreateScope", system: "aws-api", attributes: [("url.template", .Str("/scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scope_match(f) }, { res, mode => distilled.json_body<CreateScopeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +449,7 @@ pub fn create_scope_snapshot(req: CreateScopeSnapshotInput) -> CreateScopeSnapsh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateScopeSnapshot", method: "NetworkSecurityManager/CreateScopeSnapshot", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeIdentifier", distilled.to_value(req.scope_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scope_snapshot_match(f) }, { res, mode => distilled.json_body<CreateScopeSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +509,7 @@ pub fn create_template(req: CreateTemplateInput) -> CreateTemplateOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateTemplate", method: "NetworkSecurityManager/CreateTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +563,7 @@ pub fn create_template_snapshot(req: CreateTemplateSnapshotInput) -> CreateTempl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.CreateTemplateSnapshot", method: "NetworkSecurityManager/CreateTemplateSnapshot", system: "aws-api", attributes: [("url.template", .Str("/templates/{templateIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateIdentifier", distilled.to_value(req.template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_snapshot_match(f) }, { res, mode => distilled.json_body<CreateTemplateSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +602,7 @@ pub fn delete_admin_account(req: DeleteAdminAccountRequest) -> ()
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.DeleteAdminAccount", method: "NetworkSecurityManager/DeleteAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin-account/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +639,7 @@ pub fn delete_deployment(req: DeleteDeploymentInput) -> ()
     distilled.push_label(mut target, "deploymentIdentifier", req.deployment_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.DeleteDeployment", method: "NetworkSecurityManager/DeleteDeployment", system: "aws-api", attributes: [("url.template", .Str("/deployments/{deploymentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentIdentifier", distilled.to_value(req.deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +677,7 @@ pub fn delete_policy(req: DeletePolicyInput) -> ()
     distilled.push_label(mut target, "policyIdentifier", req.policy_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.DeletePolicy", method: "NetworkSecurityManager/DeletePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{policyIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyIdentifier", distilled.to_value(req.policy_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +715,7 @@ pub fn delete_rule(req: DeleteRuleInput) -> ()
     distilled.push_label(mut target, "ruleIdentifier", req.rule_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.DeleteRule", method: "NetworkSecurityManager/DeleteRule", system: "aws-api", attributes: [("url.template", .Str("/rules/{ruleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +753,7 @@ pub fn delete_scope(req: DeleteScopeInput) -> ()
     distilled.push_label(mut target, "scopeIdentifier", req.scope_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.DeleteScope", method: "NetworkSecurityManager/DeleteScope", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeIdentifier", distilled.to_value(req.scope_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scope_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +791,7 @@ pub fn delete_template(req: DeleteTemplateInput) -> ()
     distilled.push_label(mut target, "templateIdentifier", req.template_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.DeleteTemplate", method: "NetworkSecurityManager/DeleteTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{templateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateIdentifier", distilled.to_value(req.template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +841,7 @@ pub fn generate_rule_configuration(req: GenerateRuleConfigurationRequest) -> Gen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GenerateRuleConfiguration", method: "NetworkSecurityManager/GenerateRuleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GenerateRuleConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["prompt"], [], []) }
     match move distilled.execute(op, to, call, { f => generate_rule_configuration_match(f) }, { res, mode => distilled.json_body<GenerateRuleConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +879,7 @@ pub fn get_admin_account(req: GetAdminAccountRequest) -> GetAdminAccountResponse
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GetAdminAccount", method: "NetworkSecurityManager/GetAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin-account/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], ["email", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_admin_account_match(f) }, { res, mode => distilled.json_body<GetAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +918,7 @@ pub fn get_deployment(req: GetDeploymentInput) -> GetDeploymentOutput
     distilled.push_label(mut target, "deploymentIdentifier", req.deployment_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GetDeployment", method: "NetworkSecurityManager/GetDeployment", system: "aws-api", attributes: [("url.template", .Str("/deployments/{deploymentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentIdentifier", distilled.to_value(req.deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +956,7 @@ pub fn get_policy(req: GetPolicyInput) -> GetPolicyOutput
     distilled.push_label(mut target, "policyIdentifier", req.policy_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GetPolicy", method: "NetworkSecurityManager/GetPolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{policyIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyIdentifier", distilled.to_value(req.policy_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +994,7 @@ pub fn get_rule(req: GetRuleInput) -> GetRuleOutput
     distilled.push_label(mut target, "ruleIdentifier", req.rule_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GetRule", method: "NetworkSecurityManager/GetRule", system: "aws-api", attributes: [("url.template", .Str("/rules/{ruleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<GetRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1032,7 @@ pub fn get_scope(req: GetScopeInput) -> GetScopeOutput
     distilled.push_label(mut target, "scopeIdentifier", req.scope_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GetScope", method: "NetworkSecurityManager/GetScope", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeIdentifier", distilled.to_value(req.scope_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scope_match(f) }, { res, mode => distilled.json_body<GetScopeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1070,7 @@ pub fn get_template(req: GetTemplateInput) -> GetTemplateOutput
     distilled.push_label(mut target, "templateIdentifier", req.template_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.GetTemplate", method: "NetworkSecurityManager/GetTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{templateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateIdentifier", distilled.to_value(req.template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<GetTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1111,7 @@ pub fn list_admin_accounts(req: ListAdminAccountsRequest) -> ListAdminAccountsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListAdminAccounts", method: "NetworkSecurityManager/ListAdminAccounts", system: "aws-api", attributes: [("url.template", .Str("/admin-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["email", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_admin_accounts_match(f) }, { res, mode => distilled.json_body<ListAdminAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1190,7 @@ pub fn list_aggregate_resource_synchronization_statuses(req: ListAggregateResour
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListAggregateResourceSynchronizationStatuses", method: "NetworkSecurityManager/ListAggregateResourceSynchronizationStatuses", system: "aws-api", attributes: [("url.template", .Str("/aggregate-sync-statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("synchronizationStatus", distilled.told(req.synchronization_status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aggregate_resource_synchronization_statuses_match(f) }, { res, mode => distilled.json_body<ListAggregateResourceSynchronizationStatusesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1243,6 +1268,7 @@ pub fn list_deployments(req: ListDeploymentsInput) -> ListDeploymentsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListDeployments", method: "NetworkSecurityManager/ListDeployments", system: "aws-api", attributes: [("url.template", .Str("/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1346,7 @@ pub fn list_deployment_snapshots(req: ListDeploymentSnapshotsInput) -> ListDeplo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListDeploymentSnapshots", method: "NetworkSecurityManager/ListDeploymentSnapshots", system: "aws-api", attributes: [("url.template", .Str("/deployments/{deploymentIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentIdentifier", distilled.to_value(req.deployment_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_snapshots_match(f) }, { res, mode => distilled.json_body<ListDeploymentSnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1428,7 @@ pub fn list_entity_coverages(req: ListEntityCoveragesInput) -> ListEntityCoverag
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListEntityCoverages", method: "NetworkSecurityManager/ListEntityCoverages", system: "aws-api", attributes: [("url.template", .Str("/resource-coverage/entities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("entityArn", distilled.to_value(req.entity_arn)), ("resourceOwnerAccountId", distilled.told(req.resource_owner_account_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entity_coverages_match(f) }, { res, mode => distilled.json_body<ListEntityCoveragesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1478,6 +1506,7 @@ pub fn list_policies(req: ListPoliciesInput) -> ListPoliciesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListPolicies", method: "NetworkSecurityManager/ListPolicies", system: "aws-api", attributes: [("url.template", .Str("/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<ListPoliciesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1555,6 +1584,7 @@ pub fn list_policy_snapshots(req: ListPolicySnapshotsInput) -> ListPolicySnapsho
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListPolicySnapshots", method: "NetworkSecurityManager/ListPolicySnapshots", system: "aws-api", attributes: [("url.template", .Str("/policies/{policyIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyIdentifier", distilled.to_value(req.policy_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_snapshots_match(f) }, { res, mode => distilled.json_body<ListPolicySnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1634,6 +1664,7 @@ pub fn list_protected_resource_coverages(req: ListProtectedResourceCoveragesInpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListProtectedResourceCoverages", method: "NetworkSecurityManager/ListProtectedResourceCoverages", system: "aws-api", attributes: [("url.template", .Str("/resource-coverage/protected-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("entityType", distilled.told(req.entity_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_protected_resource_coverages_match(f) }, { res, mode => distilled.json_body<ListProtectedResourceCoveragesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1739,7 @@ pub fn list_resource_associations(req: ListResourceAssociationsInput) -> ListRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListResourceAssociations", method: "NetworkSecurityManager/ListResourceAssociations", system: "aws-api", attributes: [("url.template", .Str("/resource-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceIdentifier", distilled.to_value(req.resource_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_associations_match(f) }, { res, mode => distilled.json_body<ListResourceAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1788,6 +1820,7 @@ pub fn list_resource_synchronization_statuses(req: ListResourceSynchronizationSt
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListResourceSynchronizationStatuses", method: "NetworkSecurityManager/ListResourceSynchronizationStatuses", system: "aws-api", attributes: [("url.template", .Str("/resource-sync-statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentIdentifier", distilled.to_value(req.deployment_identifier)), ("synchronizationStatus", distilled.told(req.synchronization_status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_synchronization_statuses_match(f) }, { res, mode => distilled.json_body<ListResourceSynchronizationStatusesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1866,6 +1899,7 @@ pub fn list_rules(req: ListRulesInput) -> ListRulesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListRules", method: "NetworkSecurityManager/ListRules", system: "aws-api", attributes: [("url.template", .Str("/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1943,6 +1977,7 @@ pub fn list_rule_snapshots(req: ListRuleSnapshotsInput) -> ListRuleSnapshotsOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListRuleSnapshots", method: "NetworkSecurityManager/ListRuleSnapshots", system: "aws-api", attributes: [("url.template", .Str("/rules/{ruleIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleIdentifier", distilled.to_value(req.rule_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_snapshots_match(f) }, { res, mode => distilled.json_body<ListRuleSnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2021,6 +2056,7 @@ pub fn list_scopes(req: ListScopesInput) -> ListScopesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListScopes", method: "NetworkSecurityManager/ListScopes", system: "aws-api", attributes: [("url.template", .Str("/scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scopes_match(f) }, { res, mode => distilled.json_body<ListScopesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2098,6 +2134,7 @@ pub fn list_scope_snapshots(req: ListScopeSnapshotsInput) -> ListScopeSnapshotsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListScopeSnapshots", method: "NetworkSecurityManager/ListScopeSnapshots", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeIdentifier", distilled.to_value(req.scope_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scope_snapshots_match(f) }, { res, mode => distilled.json_body<ListScopeSnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2206,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListTagsForResource", method: "NetworkSecurityManager/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2216,6 +2254,7 @@ pub fn list_templates(req: ListTemplatesInput) -> ListTemplatesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListTemplates", method: "NetworkSecurityManager/ListTemplates", system: "aws-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status)), ("templateOwner", distilled.told(req.template_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<ListTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2293,6 +2332,7 @@ pub fn list_template_snapshots(req: ListTemplateSnapshotsInput) -> ListTemplateS
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.ListTemplateSnapshots", method: "NetworkSecurityManager/ListTemplateSnapshots", system: "aws-api", attributes: [("url.template", .Str("/templates/{templateIdentifier}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateIdentifier", distilled.to_value(req.template_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_snapshots_match(f) }, { res, mode => distilled.json_body<ListTemplateSnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2378,6 +2418,7 @@ pub fn put_admin_account(req: PutAdminAccountRequest) -> PutAdminAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.PutAdminAccount", method: "NetworkSecurityManager/PutAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin-account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email", "name"], []) }
     match move distilled.execute(op, to, call, { f => put_admin_account_match(f) }, { res, mode => distilled.json_body<PutAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2423,6 +2464,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.TagResource", method: "NetworkSecurityManager/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2504,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.UntagResource", method: "NetworkSecurityManager/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2519,6 +2562,7 @@ pub fn update_deployment(req: UpdateDeploymentInput) -> UpdateDeploymentOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.UpdateDeployment", method: "NetworkSecurityManager/UpdateDeployment", system: "aws-api", attributes: [("url.template", .Str("/deployments/{deploymentIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentIdentifier", distilled.to_value(req.deployment_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployment_match(f) }, { res, mode => distilled.json_body<UpdateDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2577,6 +2621,7 @@ pub fn update_policy(req: UpdatePolicyInput) -> UpdatePolicyOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.UpdatePolicy", method: "NetworkSecurityManager/UpdatePolicy", system: "aws-api", attributes: [("url.template", .Str("/policies/{policyIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyIdentifier", distilled.to_value(req.policy_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policy_match(f) }, { res, mode => distilled.json_body<UpdatePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2634,6 +2679,7 @@ pub fn update_rule(req: UpdateRuleInput) -> UpdateRuleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.UpdateRule", method: "NetworkSecurityManager/UpdateRule", system: "aws-api", attributes: [("url.template", .Str("/rules/{ruleIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleIdentifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<UpdateRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2690,6 +2736,7 @@ pub fn update_scope(req: UpdateScopeInput) -> UpdateScopeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.UpdateScope", method: "NetworkSecurityManager/UpdateScope", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeIdentifier", distilled.to_value(req.scope_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scope_match(f) }, { res, mode => distilled.json_body<UpdateScopeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2746,6 +2793,7 @@ pub fn update_template(req: UpdateTemplateInput) -> UpdateTemplateOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkSecurityManager.UpdateTemplate", method: "NetworkSecurityManager/UpdateTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{templateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateIdentifier", distilled.to_value(req.template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<UpdateTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

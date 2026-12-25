@@ -15,6 +15,7 @@ pub fn get_cloud_application(req: GetCloudApplicationRequest) -> GetCloudApplica
     let target: str = "/cloudapps/workload/v1/cloud-applications"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCloudApplication", method: "CloudApplicationService/GetCloudApplication", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudapps/workload/v1/cloud-applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetCloudApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn resolve_by_workload(req: ResolveByWorkloadRequest) -> ResolveByWorkloadRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveByWorkload", method: "CloudApplicationService/ResolveByWorkload", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloudapps/workload/v1/cloud-applications:resolve-by-workload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveByWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

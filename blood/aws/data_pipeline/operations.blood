@@ -44,6 +44,7 @@ pub fn activate_pipeline(req: ActivatePipelineInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.ActivatePipeline", method: "DataPipeline/ActivatePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn add_tags(req: AddTagsInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.AddTags", method: "DataPipeline/AddTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn create_pipeline(req: CreatePipelineInput) -> CreatePipelineOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.CreatePipeline", method: "DataPipeline/CreatePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipeline_match(f) }, { res, mode => distilled.json_body<CreatePipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +170,7 @@ pub fn deactivate_pipeline(req: DeactivatePipelineInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.DeactivatePipeline", method: "DataPipeline/DeactivatePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn delete_pipeline(req: DeletePipelineInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.DeletePipeline", method: "DataPipeline/DeletePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +272,7 @@ pub fn describe_objects(req: DescribeObjectsInput) -> DescribeObjectsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.DescribeObjects", method: "DataPipeline/DescribeObjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_objects_match(f) }, { res, mode => distilled.json_body<DescribeObjectsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +362,7 @@ pub fn describe_pipelines(req: DescribePipelinesInput) -> DescribePipelinesOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.DescribePipelines", method: "DataPipeline/DescribePipelines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pipelines_match(f) }, { res, mode => distilled.json_body<DescribePipelinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +412,7 @@ pub fn evaluate_expression(req: EvaluateExpressionInput) -> EvaluateExpressionOu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.EvaluateExpression", method: "DataPipeline/EvaluateExpression", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => evaluate_expression_match(f) }, { res, mode => distilled.json_body<EvaluateExpressionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +466,7 @@ pub fn get_pipeline_definition(req: GetPipelineDefinitionInput) -> GetPipelineDe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.GetPipelineDefinition", method: "DataPipeline/GetPipelineDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_definition_match(f) }, { res, mode => distilled.json_body<GetPipelineDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +510,7 @@ pub fn list_pipelines(req: ListPipelinesInput) -> ListPipelinesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.ListPipelines", method: "DataPipeline/ListPipelines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipelines_match(f) }, { res, mode => distilled.json_body<ListPipelinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +611,7 @@ pub fn poll_for_task(req: PollForTaskInput) -> PollForTaskOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.PollForTask", method: "DataPipeline/PollForTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_for_task_match(f) }, { res, mode => distilled.json_body<PollForTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +692,7 @@ pub fn put_pipeline_definition(req: PutPipelineDefinitionInput) -> PutPipelineDe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.PutPipelineDefinition", method: "DataPipeline/PutPipelineDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_pipeline_definition_match(f) }, { res, mode => distilled.json_body<PutPipelineDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +742,7 @@ pub fn query_objects(req: QueryObjectsInput) -> QueryObjectsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.QueryObjects", method: "DataPipeline/QueryObjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_objects_match(f) }, { res, mode => distilled.json_body<QueryObjectsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +815,7 @@ pub fn remove_tags(req: RemoveTagsInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.RemoveTags", method: "DataPipeline/RemoveTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +871,7 @@ pub fn report_task_progress(req: ReportTaskProgressInput) -> ReportTaskProgressO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.ReportTaskProgress", method: "DataPipeline/ReportTaskProgress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_task_progress_match(f) }, { res, mode => distilled.json_body<ReportTaskProgressOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +919,7 @@ pub fn report_task_runner_heartbeat(req: ReportTaskRunnerHeartbeatInput) -> Repo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.ReportTaskRunnerHeartbeat", method: "DataPipeline/ReportTaskRunnerHeartbeat", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_task_runner_heartbeat_match(f) }, { res, mode => distilled.json_body<ReportTaskRunnerHeartbeatOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +968,7 @@ pub fn set_status(req: SetStatusInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.SetStatus", method: "DataPipeline/SetStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1022,7 @@ pub fn set_task_status(req: SetTaskStatusInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.SetTaskStatus", method: "DataPipeline/SetTaskStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_task_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1095,7 @@ pub fn validate_pipeline_definition(req: ValidatePipelineDefinitionInput) -> Val
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataPipeline.ValidatePipelineDefinition", method: "DataPipeline/ValidatePipelineDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_pipeline_definition_match(f) }, { res, mode => distilled.json_body<ValidatePipelineDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

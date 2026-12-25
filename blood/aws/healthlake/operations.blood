@@ -46,6 +46,7 @@ pub fn create_data_transformation_profile(req: CreateDataTransformationProfileRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.CreateDataTransformationProfile", method: "HealthLake/CreateDataTransformationProfile", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ProfileMapping"], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_transformation_profile_match(f) }, { res, mode => distilled.json_body<CreateDataTransformationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_fhir_datastore(req: CreateFHIRDatastoreRequest) -> CreateFHIRDatas
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.CreateFHIRDatastore", method: "HealthLake/CreateFHIRDatastore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fhir_datastore_match(f) }, { res, mode => distilled.json_body<CreateFHIRDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn delete_data_transformation_profile(req: DeleteDataTransformationProfileRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.DeleteDataTransformationProfile", method: "HealthLake/DeleteDataTransformationProfile", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile/{ProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_transformation_profile_match(f) }, { res, mode => distilled.json_body<DeleteDataTransformationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn delete_fhir_datastore(req: DeleteFHIRDatastoreRequest) -> DeleteFHIRDatas
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.DeleteFHIRDatastore", method: "HealthLake/DeleteFHIRDatastore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fhir_datastore_match(f) }, { res, mode => distilled.json_body<DeleteFHIRDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn describe_data_transformation_job(req: DescribeDataTransformationJobReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.DescribeDataTransformationJob", method: "HealthLake/DescribeDataTransformationJob", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-job/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_transformation_job_match(f) }, { res, mode => distilled.json_body<DescribeDataTransformationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +264,7 @@ pub fn describe_fhir_datastore(req: DescribeFHIRDatastoreRequest) -> DescribeFHI
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.DescribeFHIRDatastore", method: "HealthLake/DescribeFHIRDatastore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fhir_datastore_match(f) }, { res, mode => distilled.json_body<DescribeFHIRDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn describe_fhir_export_job(req: DescribeFHIRExportJobRequest) -> DescribeFH
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.DescribeFHIRExportJob", method: "HealthLake/DescribeFHIRExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fhir_export_job_match(f) }, { res, mode => distilled.json_body<DescribeFHIRExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +342,7 @@ pub fn describe_fhir_import_job(req: DescribeFHIRImportJobRequest) -> DescribeFH
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.DescribeFHIRImportJob", method: "HealthLake/DescribeFHIRImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fhir_import_job_match(f) }, { res, mode => distilled.json_body<DescribeFHIRImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +386,7 @@ pub fn get_data_transformation_profile(req: GetDataTransformationProfileRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.GetDataTransformationProfile", method: "HealthLake/GetDataTransformationProfile", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile/{ProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ProfileMapping"], []) }
     match move distilled.execute(op, to, call, { f => get_data_transformation_profile_match(f) }, { res, mode => distilled.json_body<GetDataTransformationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +434,7 @@ pub fn list_data_transformation_jobs(req: ListDataTransformationJobsRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListDataTransformationJobs", method: "HealthLake/ListDataTransformationJobs", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_transformation_jobs_match(f) }, { res, mode => distilled.json_body<ListDataTransformationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +512,7 @@ pub fn list_data_transformation_profiles(req: ListDataTransformationProfilesRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListDataTransformationProfiles", method: "HealthLake/ListDataTransformationProfiles", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_transformation_profiles_match(f) }, { res, mode => distilled.json_body<ListDataTransformationProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +592,7 @@ pub fn list_data_transformation_profile_versions(req: ListDataTransformationProf
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListDataTransformationProfileVersions", method: "HealthLake/ListDataTransformationProfileVersions", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile/{ProfileId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_transformation_profile_versions_match(f) }, { res, mode => distilled.json_body<ListDataTransformationProfileVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +666,7 @@ pub fn list_fhir_datastores(req: ListFHIRDatastoresRequest) -> ListFHIRDatastore
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListFHIRDatastores", method: "HealthLake/ListFHIRDatastores", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fhir_datastores_match(f) }, { res, mode => distilled.json_body<ListFHIRDatastoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +726,7 @@ pub fn list_fhir_export_jobs(req: ListFHIRExportJobsRequest) -> ListFHIRExportJo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListFHIRExportJobs", method: "HealthLake/ListFHIRExportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fhir_export_jobs_match(f) }, { res, mode => distilled.json_body<ListFHIRExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +788,7 @@ pub fn list_fhir_import_jobs(req: ListFHIRImportJobsRequest) -> ListFHIRImportJo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListFHIRImportJobs", method: "HealthLake/ListFHIRImportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fhir_import_jobs_match(f) }, { res, mode => distilled.json_body<ListFHIRImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +841,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.ListTagsForResource", method: "HealthLake/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +885,7 @@ pub fn publish_data_transformation_profile(req: PublishDataTransformationProfile
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.PublishDataTransformationProfile", method: "HealthLake/PublishDataTransformationProfile", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile/{ProfileId}/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_data_transformation_profile_match(f) }, { res, mode => distilled.json_body<PublishDataTransformationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +938,7 @@ pub fn restore_fhir_datastore(req: RestoreFHIRDatastoreRequest) -> RestoreFHIRDa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.RestoreFHIRDatastore", method: "HealthLake/RestoreFHIRDatastore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_fhir_datastore_match(f) }, { res, mode => distilled.json_body<RestoreFHIRDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +989,7 @@ pub fn start_data_transformation_job(req: StartDataTransformationJobRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.StartDataTransformationJob", method: "HealthLake/StartDataTransformationJob", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_transformation_job_match(f) }, { res, mode => distilled.json_body<StartDataTransformationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1035,7 @@ pub fn start_fhir_export_job(req: StartFHIRExportJobRequest) -> StartFHIRExportJ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.StartFHIRExportJob", method: "HealthLake/StartFHIRExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_fhir_export_job_match(f) }, { res, mode => distilled.json_body<StartFHIRExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1090,7 @@ pub fn start_fhir_import_job(req: StartFHIRImportJobRequest) -> StartFHIRImportJ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.StartFHIRImportJob", method: "HealthLake/StartFHIRImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_fhir_import_job_match(f) }, { res, mode => distilled.json_body<StartFHIRImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1129,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.TagResource", method: "HealthLake/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1164,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.UntagResource", method: "HealthLake/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1206,7 @@ pub fn update_data_transformation_profile(req: UpdateDataTransformationProfileRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.UpdateDataTransformationProfile", method: "HealthLake/UpdateDataTransformationProfile", system: "aws-api", attributes: [("url.template", .Str("/data-transformation-profile/{ProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ProfileMapping"], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_transformation_profile_match(f) }, { res, mode => distilled.json_body<UpdateDataTransformationProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1229,6 +1253,7 @@ pub fn update_fhir_datastore(req: UpdateFHIRDatastoreRequest) -> UpdateFHIRDatas
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.UpdateFHIRDatastore", method: "HealthLake/UpdateFHIRDatastore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fhir_datastore_match(f) }, { res, mode => distilled.json_body<UpdateFHIRDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1301,7 @@ pub fn update_profile_with_agent(req: UpdateProfileWithAgentRequest, f: (move Ag
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "HealthLake.UpdateProfileWithAgent", method: "HealthLake/UpdateProfileWithAgent", system: "aws-api", attributes: [("url.template", .Str("/update-profile-with-agent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Body"], ["FinalResponseMessage", "Message", "Options"], []) }
     match move distilled.stream<AgentOutputMessageStream>(op, to, call, { f => update_profile_with_agent_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

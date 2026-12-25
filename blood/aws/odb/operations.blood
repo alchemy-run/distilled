@@ -35,6 +35,7 @@ pub fn accept_marketplace_registration(req: AcceptMarketplaceRegistrationInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.AcceptMarketplaceRegistration", method: "odb/AcceptMarketplaceRegistration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_marketplace_registration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn associate_iam_role_to_resource(req: AssociateIamRoleToResourceInput) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.AssociateIamRoleToResource", method: "odb/AssociateIamRoleToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_iam_role_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn associate_virtual_machines_to_cloud_vm_cluster(req: AssociateVirtualMachi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.AssociateVirtualMachinesToCloudVmCluster", method: "odb/AssociateVirtualMachinesToCloudVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_virtual_machines_to_cloud_vm_cluster_match(f) }, { res, mode => distilled.json_body<AssociateVirtualMachinesToCloudVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn associate_virtual_machines_to_exadb_vm_cluster(req: AssociateVirtualMachi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.AssociateVirtualMachinesToExadbVmCluster", method: "odb/AssociateVirtualMachinesToExadbVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_virtual_machines_to_exadb_vm_cluster_match(f) }, { res, mode => distilled.json_body<AssociateVirtualMachinesToExadbVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +251,7 @@ pub fn create_autonomous_database(req: CreateAutonomousDatabaseInput) -> CreateA
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateAutonomousDatabase", method: "odb/CreateAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminPassword", "email"], [], []) }
     match move distilled.execute(op, to, call, { f => create_autonomous_database_match(f) }, { res, mode => distilled.json_body<CreateAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +300,7 @@ pub fn create_autonomous_database_backup(req: CreateAutonomousDatabaseBackupInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateAutonomousDatabaseBackup", method: "odb/CreateAutonomousDatabaseBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_autonomous_database_backup_match(f) }, { res, mode => distilled.json_body<CreateAutonomousDatabaseBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +348,7 @@ pub fn create_autonomous_database_wallet(req: CreateAutonomousDatabaseWalletInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateAutonomousDatabaseWallet", method: "odb/CreateAutonomousDatabaseWallet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["autonomousDatabaseWalletFile"], []) }
     match move distilled.execute(op, to, call, { f => create_autonomous_database_wallet_match(f) }, { res, mode => distilled.json_body<CreateAutonomousDatabaseWalletOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +407,7 @@ pub fn create_cloud_autonomous_vm_cluster(req: CreateCloudAutonomousVmClusterInp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateCloudAutonomousVmCluster", method: "odb/CreateCloudAutonomousVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_autonomous_vm_cluster_match(f) }, { res, mode => distilled.json_body<CreateCloudAutonomousVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +462,7 @@ pub fn create_cloud_exadata_infrastructure(req: CreateCloudExadataInfrastructure
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateCloudExadataInfrastructure", method: "odb/CreateCloudExadataInfrastructure", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["email"], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_exadata_infrastructure_match(f) }, { res, mode => distilled.json_body<CreateCloudExadataInfrastructureOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +530,7 @@ pub fn create_cloud_vm_cluster(req: CreateCloudVmClusterInput) -> CreateCloudVmC
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateCloudVmCluster", method: "odb/CreateCloudVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_vm_cluster_match(f) }, { res, mode => distilled.json_body<CreateCloudVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +595,7 @@ pub fn create_exadb_vm_cluster(req: CreateExadbVmClusterInput) -> CreateExadbVmC
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateExadbVmCluster", method: "odb/CreateExadbVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_exadb_vm_cluster_match(f) }, { res, mode => distilled.json_body<CreateExadbVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +652,7 @@ pub fn create_exascale_db_storage_vault(req: CreateExascaleDbStorageVaultInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateExascaleDbStorageVault", method: "odb/CreateExascaleDbStorageVault", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_exascale_db_storage_vault_match(f) }, { res, mode => distilled.json_body<CreateExascaleDbStorageVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +712,7 @@ pub fn create_odb_network(req: CreateOdbNetworkInput) -> CreateOdbNetworkOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateOdbNetwork", method: "odb/CreateOdbNetwork", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_odb_network_match(f) }, { res, mode => distilled.json_body<CreateOdbNetworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +762,7 @@ pub fn create_odb_peering_connection(req: CreateOdbPeeringConnectionInput) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.CreateOdbPeeringConnection", method: "odb/CreateOdbPeeringConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_odb_peering_connection_match(f) }, { res, mode => distilled.json_body<CreateOdbPeeringConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +804,7 @@ pub fn delete_autonomous_database(req: DeleteAutonomousDatabaseInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteAutonomousDatabase", method: "odb/DeleteAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_autonomous_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +846,7 @@ pub fn delete_autonomous_database_backup(req: DeleteAutonomousDatabaseBackupInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteAutonomousDatabaseBackup", method: "odb/DeleteAutonomousDatabaseBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_autonomous_database_backup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +887,7 @@ pub fn delete_cloud_autonomous_vm_cluster(req: DeleteCloudAutonomousVmClusterInp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteCloudAutonomousVmCluster", method: "odb/DeleteCloudAutonomousVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_autonomous_vm_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +929,7 @@ pub fn delete_cloud_exadata_infrastructure(req: DeleteCloudExadataInfrastructure
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteCloudExadataInfrastructure", method: "odb/DeleteCloudExadataInfrastructure", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_exadata_infrastructure_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +970,7 @@ pub fn delete_cloud_vm_cluster(req: DeleteCloudVmClusterInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteCloudVmCluster", method: "odb/DeleteCloudVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_vm_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1011,7 @@ pub fn delete_exadb_vm_cluster(req: DeleteExadbVmClusterInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteExadbVmCluster", method: "odb/DeleteExadbVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_exadb_vm_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1053,7 @@ pub fn delete_exascale_db_storage_vault(req: DeleteExascaleDbStorageVaultInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteExascaleDbStorageVault", method: "odb/DeleteExascaleDbStorageVault", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_exascale_db_storage_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1095,7 @@ pub fn delete_odb_network(req: DeleteOdbNetworkInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteOdbNetwork", method: "odb/DeleteOdbNetwork", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_odb_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1136,7 @@ pub fn delete_odb_peering_connection(req: DeleteOdbPeeringConnectionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DeleteOdbPeeringConnection", method: "odb/DeleteOdbPeeringConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_odb_peering_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1180,7 @@ pub fn disassociate_iam_role_from_resource(req: DisassociateIamRoleFromResourceI
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DisassociateIamRoleFromResource", method: "odb/DisassociateIamRoleFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_iam_role_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1223,7 @@ pub fn disassociate_virtual_machines_from_cloud_vm_cluster(req: DisassociateVirt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DisassociateVirtualMachinesFromCloudVmCluster", method: "odb/DisassociateVirtualMachinesFromCloudVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_virtual_machines_from_cloud_vm_cluster_match(f) }, { res, mode => distilled.json_body<DisassociateVirtualMachinesFromCloudVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1266,7 @@ pub fn disassociate_virtual_machines_from_exadb_vm_cluster(req: DisassociateVirt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.DisassociateVirtualMachinesFromExadbVmCluster", method: "odb/DisassociateVirtualMachinesFromExadbVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_virtual_machines_from_exadb_vm_cluster_match(f) }, { res, mode => distilled.json_body<DisassociateVirtualMachinesFromExadbVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1309,7 @@ pub fn failover_autonomous_database(req: FailoverAutonomousDatabaseInput) -> Fai
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.FailoverAutonomousDatabase", method: "odb/FailoverAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_autonomous_database_match(f) }, { res, mode => distilled.json_body<FailoverAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1350,7 @@ pub fn get_autonomous_database(req: GetAutonomousDatabaseInput) -> GetAutonomous
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetAutonomousDatabase", method: "odb/GetAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => get_autonomous_database_match(f) }, { res, mode => distilled.json_body<GetAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1390,7 @@ pub fn get_autonomous_database_backup(req: GetAutonomousDatabaseBackupInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetAutonomousDatabaseBackup", method: "odb/GetAutonomousDatabaseBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_autonomous_database_backup_match(f) }, { res, mode => distilled.json_body<GetAutonomousDatabaseBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1430,7 @@ pub fn get_autonomous_database_wallet_details(req: GetAutonomousDatabaseWalletDe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetAutonomousDatabaseWalletDetails", method: "odb/GetAutonomousDatabaseWalletDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_autonomous_database_wallet_details_match(f) }, { res, mode => distilled.json_body<GetAutonomousDatabaseWalletDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1470,7 @@ pub fn get_cloud_autonomous_vm_cluster(req: GetCloudAutonomousVmClusterInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetCloudAutonomousVmCluster", method: "odb/GetCloudAutonomousVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_autonomous_vm_cluster_match(f) }, { res, mode => distilled.json_body<GetCloudAutonomousVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1510,7 @@ pub fn get_cloud_exadata_infrastructure(req: GetCloudExadataInfrastructureInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetCloudExadataInfrastructure", method: "odb/GetCloudExadataInfrastructure", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_exadata_infrastructure_match(f) }, { res, mode => distilled.json_body<GetCloudExadataInfrastructureOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1552,7 @@ pub fn get_cloud_exadata_infrastructure_unallocated_resources(req: GetCloudExada
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetCloudExadataInfrastructureUnallocatedResources", method: "odb/GetCloudExadataInfrastructureUnallocatedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_exadata_infrastructure_unallocated_resources_match(f) }, { res, mode => distilled.json_body<GetCloudExadataInfrastructureUnallocatedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1592,7 @@ pub fn get_cloud_vm_cluster(req: GetCloudVmClusterInput) -> GetCloudVmClusterOut
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetCloudVmCluster", method: "odb/GetCloudVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["sshPublicKeys"], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_vm_cluster_match(f) }, { res, mode => distilled.json_body<GetCloudVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1634,7 @@ pub fn get_db_node(req: GetDbNodeInput) -> GetDbNodeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetDbNode", method: "odb/GetDbNode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_db_node_match(f) }, { res, mode => distilled.json_body<GetDbNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1640,6 +1675,7 @@ pub fn get_db_server(req: GetDbServerInput) -> GetDbServerOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetDbServer", method: "odb/GetDbServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_db_server_match(f) }, { res, mode => distilled.json_body<GetDbServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1679,6 +1715,7 @@ pub fn get_exadb_vm_cluster(req: GetExadbVmClusterInput) -> GetExadbVmClusterOut
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetExadbVmCluster", method: "odb/GetExadbVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_exadb_vm_cluster_match(f) }, { res, mode => distilled.json_body<GetExadbVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1755,7 @@ pub fn get_exascale_db_storage_vault(req: GetExascaleDbStorageVaultInput) -> Get
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetExascaleDbStorageVault", method: "odb/GetExascaleDbStorageVault", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_exascale_db_storage_vault_match(f) }, { res, mode => distilled.json_body<GetExascaleDbStorageVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1752,6 +1790,7 @@ pub fn get_oci_onboarding_status(req: GetOciOnboardingStatusInput) -> GetOciOnbo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetOciOnboardingStatus", method: "odb/GetOciOnboardingStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_oci_onboarding_status_match(f) }, { res, mode => distilled.json_body<GetOciOnboardingStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1790,6 +1829,7 @@ pub fn get_odb_network(req: GetOdbNetworkInput) -> GetOdbNetworkOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetOdbNetwork", method: "odb/GetOdbNetwork", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_odb_network_match(f) }, { res, mode => distilled.json_body<GetOdbNetworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1869,7 @@ pub fn get_odb_peering_connection(req: GetOdbPeeringConnectionInput) -> GetOdbPe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.GetOdbPeeringConnection", method: "odb/GetOdbPeeringConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_odb_peering_connection_match(f) }, { res, mode => distilled.json_body<GetOdbPeeringConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1909,7 @@ pub fn initialize_service(req: InitializeServiceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.InitializeService", method: "odb/InitializeService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => initialize_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1952,7 @@ pub fn list_autonomous_database_backups(req: ListAutonomousDatabaseBackupsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabaseBackups", method: "odb/ListAutonomousDatabaseBackups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_database_backups_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabaseBackupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1984,6 +2027,7 @@ pub fn list_autonomous_database_character_sets(req: ListAutonomousDatabaseCharac
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabaseCharacterSets", method: "odb/ListAutonomousDatabaseCharacterSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_database_character_sets_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabaseCharacterSetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2058,6 +2102,7 @@ pub fn list_autonomous_database_clones(req: ListAutonomousDatabaseClonesInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabaseClones", method: "odb/ListAutonomousDatabaseClones", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_database_clones_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabaseClonesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2133,6 +2178,7 @@ pub fn list_autonomous_database_peers(req: ListAutonomousDatabasePeersInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabasePeers", method: "odb/ListAutonomousDatabasePeers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_database_peers_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabasePeersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2254,7 @@ pub fn list_autonomous_database_refreshable_clones(req: ListAutonomousDatabaseRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabaseRefreshableClones", method: "odb/ListAutonomousDatabaseRefreshableClones", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_database_refreshable_clones_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabaseRefreshableClonesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2329,7 @@ pub fn list_autonomous_databases(req: ListAutonomousDatabasesInput) -> ListAuton
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabases", method: "odb/ListAutonomousDatabases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_databases_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2403,7 @@ pub fn list_autonomous_database_versions(req: ListAutonomousDatabaseVersionsInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousDatabaseVersions", method: "odb/ListAutonomousDatabaseVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_database_versions_match(f) }, { res, mode => distilled.json_body<ListAutonomousDatabaseVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2429,6 +2478,7 @@ pub fn list_autonomous_virtual_machines(req: ListAutonomousVirtualMachinesInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListAutonomousVirtualMachines", method: "odb/ListAutonomousVirtualMachines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_autonomous_virtual_machines_match(f) }, { res, mode => distilled.json_body<ListAutonomousVirtualMachinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2504,6 +2554,7 @@ pub fn list_cloud_autonomous_vm_clusters(req: ListCloudAutonomousVmClustersInput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListCloudAutonomousVmClusters", method: "odb/ListCloudAutonomousVmClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_autonomous_vm_clusters_match(f) }, { res, mode => distilled.json_body<ListCloudAutonomousVmClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2578,6 +2629,7 @@ pub fn list_cloud_exadata_infrastructures(req: ListCloudExadataInfrastructuresIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListCloudExadataInfrastructures", method: "odb/ListCloudExadataInfrastructures", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email"], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_exadata_infrastructures_match(f) }, { res, mode => distilled.json_body<ListCloudExadataInfrastructuresOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2653,6 +2705,7 @@ pub fn list_cloud_vm_clusters(req: ListCloudVmClustersInput) -> ListCloudVmClust
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListCloudVmClusters", method: "odb/ListCloudVmClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["sshPublicKeys"], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_vm_clusters_match(f) }, { res, mode => distilled.json_body<ListCloudVmClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2729,6 +2782,7 @@ pub fn list_db_nodes(req: ListDbNodesInput) -> ListDbNodesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListDbNodes", method: "odb/ListDbNodes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_nodes_match(f) }, { res, mode => distilled.json_body<ListDbNodesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2805,6 +2859,7 @@ pub fn list_db_servers(req: ListDbServersInput) -> ListDbServersOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListDbServers", method: "odb/ListDbServers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_servers_match(f) }, { res, mode => distilled.json_body<ListDbServersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2881,6 +2936,7 @@ pub fn list_db_system_shapes(req: ListDbSystemShapesInput) -> ListDbSystemShapes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListDbSystemShapes", method: "odb/ListDbSystemShapes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_db_system_shapes_match(f) }, { res, mode => distilled.json_body<ListDbSystemShapesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2956,6 +3012,7 @@ pub fn list_exadb_vm_clusters(req: ListExadbVmClustersInput) -> ListExadbVmClust
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListExadbVmClusters", method: "odb/ListExadbVmClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exadb_vm_clusters_match(f) }, { res, mode => distilled.json_body<ListExadbVmClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3033,6 +3090,7 @@ pub fn list_exascale_db_storage_vaults(req: ListExascaleDbStorageVaultsInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListExascaleDbStorageVaults", method: "odb/ListExascaleDbStorageVaults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exascale_db_storage_vaults_match(f) }, { res, mode => distilled.json_body<ListExascaleDbStorageVaultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3166,7 @@ pub fn list_flex_components(req: ListFlexComponentsInput) -> ListFlexComponentsO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListFlexComponents", method: "odb/ListFlexComponents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flex_components_match(f) }, { res, mode => distilled.json_body<ListFlexComponentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3185,6 +3244,7 @@ pub fn list_gi_minor_versions(req: ListGiMinorVersionsInput) -> ListGiMinorVersi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListGiMinorVersions", method: "odb/ListGiMinorVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gi_minor_versions_match(f) }, { res, mode => distilled.json_body<ListGiMinorVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3319,7 @@ pub fn list_gi_versions(req: ListGiVersionsInput) -> ListGiVersionsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListGiVersions", method: "odb/ListGiVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gi_versions_match(f) }, { res, mode => distilled.json_body<ListGiVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3331,6 +3392,7 @@ pub fn list_odb_networks(req: ListOdbNetworksInput) -> ListOdbNetworksOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListOdbNetworks", method: "odb/ListOdbNetworks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_odb_networks_match(f) }, { res, mode => distilled.json_body<ListOdbNetworksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3405,6 +3467,7 @@ pub fn list_odb_peering_connections(req: ListOdbPeeringConnectionsInput) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListOdbPeeringConnections", method: "odb/ListOdbPeeringConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_odb_peering_connections_match(f) }, { res, mode => distilled.json_body<ListOdbPeeringConnectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3482,6 +3545,7 @@ pub fn list_system_versions(req: ListSystemVersionsInput) -> ListSystemVersionsO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListSystemVersions", method: "odb/ListSystemVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_system_versions_match(f) }, { res, mode => distilled.json_body<ListSystemVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3615,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ListTagsForResource", method: "odb/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3588,6 +3653,7 @@ pub fn reboot_autonomous_database(req: RebootAutonomousDatabaseInput) -> RebootA
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.RebootAutonomousDatabase", method: "odb/RebootAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_autonomous_database_match(f) }, { res, mode => distilled.json_body<RebootAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3630,6 +3696,7 @@ pub fn reboot_db_node(req: RebootDbNodeInput) -> RebootDbNodeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.RebootDbNode", method: "odb/RebootDbNode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_node_match(f) }, { res, mode => distilled.json_body<RebootDbNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3671,6 +3738,7 @@ pub fn restore_autonomous_database(req: RestoreAutonomousDatabaseInput) -> Resto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.RestoreAutonomousDatabase", method: "odb/RestoreAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_autonomous_database_match(f) }, { res, mode => distilled.json_body<RestoreAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3712,6 +3780,7 @@ pub fn shrink_autonomous_database(req: ShrinkAutonomousDatabaseInput) -> ShrinkA
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.ShrinkAutonomousDatabase", method: "odb/ShrinkAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shrink_autonomous_database_match(f) }, { res, mode => distilled.json_body<ShrinkAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3753,6 +3822,7 @@ pub fn start_autonomous_database(req: StartAutonomousDatabaseInput) -> StartAuto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.StartAutonomousDatabase", method: "odb/StartAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_autonomous_database_match(f) }, { res, mode => distilled.json_body<StartAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3797,6 +3867,7 @@ pub fn start_autonomous_database_refresh(req: StartAutonomousDatabaseRefreshInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.StartAutonomousDatabaseRefresh", method: "odb/StartAutonomousDatabaseRefresh", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_autonomous_database_refresh_match(f) }, { res, mode => distilled.json_body<StartAutonomousDatabaseRefreshOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3839,6 +3910,7 @@ pub fn start_db_node(req: StartDbNodeInput) -> StartDbNodeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.StartDbNode", method: "odb/StartDbNode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_db_node_match(f) }, { res, mode => distilled.json_body<StartDbNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3879,6 +3951,7 @@ pub fn stop_autonomous_database(req: StopAutonomousDatabaseInput) -> StopAutonom
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.StopAutonomousDatabase", method: "odb/StopAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_autonomous_database_match(f) }, { res, mode => distilled.json_body<StopAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3921,6 +3994,7 @@ pub fn stop_db_node(req: StopDbNodeInput) -> StopDbNodeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.StopDbNode", method: "odb/StopDbNode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_db_node_match(f) }, { res, mode => distilled.json_body<StopDbNodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3962,6 +4036,7 @@ pub fn switchover_autonomous_database(req: SwitchoverAutonomousDatabaseInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.SwitchoverAutonomousDatabase", method: "odb/SwitchoverAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_autonomous_database_match(f) }, { res, mode => distilled.json_body<SwitchoverAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4000,6 +4075,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.TagResource", method: "odb/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4033,6 +4109,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UntagResource", method: "odb/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4113,6 +4190,7 @@ pub fn update_autonomous_database(req: UpdateAutonomousDatabaseInput) -> UpdateA
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateAutonomousDatabase", method: "odb/UpdateAutonomousDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminPassword", "email"], [], []) }
     match move distilled.execute(op, to, call, { f => update_autonomous_database_match(f) }, { res, mode => distilled.json_body<UpdateAutonomousDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4155,6 +4233,7 @@ pub fn update_autonomous_database_backup(req: UpdateAutonomousDatabaseBackupInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateAutonomousDatabaseBackup", method: "odb/UpdateAutonomousDatabaseBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_autonomous_database_backup_match(f) }, { res, mode => distilled.json_body<UpdateAutonomousDatabaseBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4203,6 +4282,7 @@ pub fn update_cloud_autonomous_vm_cluster(req: UpdateCloudAutonomousVmClusterInp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateCloudAutonomousVmCluster", method: "odb/UpdateCloudAutonomousVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_autonomous_vm_cluster_match(f) }, { res, mode => distilled.json_body<UpdateCloudAutonomousVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4248,6 +4328,7 @@ pub fn update_cloud_exadata_infrastructure(req: UpdateCloudExadataInfrastructure
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateCloudExadataInfrastructure", method: "odb/UpdateCloudExadataInfrastructure", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_exadata_infrastructure_match(f) }, { res, mode => distilled.json_body<UpdateCloudExadataInfrastructureOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4289,6 +4370,7 @@ pub fn update_cloud_exadata_infrastructure_storage_capacity(req: UpdateCloudExad
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateCloudExadataInfrastructureStorageCapacity", method: "odb/UpdateCloudExadataInfrastructureStorageCapacity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_exadata_infrastructure_storage_capacity_match(f) }, { res, mode => distilled.json_body<UpdateCloudExadataInfrastructureStorageCapacityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4339,6 +4421,7 @@ pub fn update_cloud_vm_cluster(req: UpdateCloudVmClusterInput) -> UpdateCloudVmC
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateCloudVmCluster", method: "odb/UpdateCloudVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_vm_cluster_match(f) }, { res, mode => distilled.json_body<UpdateCloudVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4390,6 +4473,7 @@ pub fn update_exadb_vm_cluster(req: UpdateExadbVmClusterInput) -> UpdateExadbVmC
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateExadbVmCluster", method: "odb/UpdateExadbVmCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_exadb_vm_cluster_match(f) }, { res, mode => distilled.json_body<UpdateExadbVmClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4435,6 +4519,7 @@ pub fn update_exascale_cloud_exadata_infrastructure(req: UpdateExascaleCloudExad
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateExascaleCloudExadataInfrastructure", method: "odb/UpdateExascaleCloudExadataInfrastructure", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_exascale_cloud_exadata_infrastructure_match(f) }, { res, mode => distilled.json_body<UpdateExascaleCloudExadataInfrastructureOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4482,6 +4567,7 @@ pub fn update_exascale_db_storage_vault(req: UpdateExascaleDbStorageVaultInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateExascaleDbStorageVault", method: "odb/UpdateExascaleDbStorageVault", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_exascale_db_storage_vault_match(f) }, { res, mode => distilled.json_body<UpdateExascaleDbStorageVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4535,6 +4621,7 @@ pub fn update_odb_network(req: UpdateOdbNetworkInput) -> UpdateOdbNetworkOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateOdbNetwork", method: "odb/UpdateOdbNetwork", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_odb_network_match(f) }, { res, mode => distilled.json_body<UpdateOdbNetworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4580,6 +4667,7 @@ pub fn update_odb_peering_connection(req: UpdateOdbPeeringConnectionInput) -> Up
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "odb.UpdateOdbPeeringConnection", method: "odb/UpdateOdbPeeringConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_odb_peering_connection_match(f) }, { res, mode => distilled.json_body<UpdateOdbPeeringConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

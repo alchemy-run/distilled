@@ -28,6 +28,7 @@ pub fn get_project_google_cloud_setup_integrations_sh(req: GetProjectGoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectGoogleCloudSetupIntegrationsSh", method: "GitLabProjectGoogleCloudIntegration/GetProjectGoogleCloudSetupIntegrationsSh", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/google_cloud/setup/integrations.sh")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("enable_google_cloud_artifact_registry", distilled.told(req.enable_google_cloud_artifact_registry)), ("google_cloud_artifact_registry_project_id", distilled.told(req.google_cloud_artifact_registry_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn get_project_google_cloud_setup_runner_deployment_project_sh(req: GetProje
     distilled.push_query(mut target, "google_cloud_project_id", req.google_cloud_project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectGoogleCloudSetupRunnerDeploymentProjectSh", method: "GitLabProjectGoogleCloudIntegration/GetProjectGoogleCloudSetupRunnerDeploymentProjectSh", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/google_cloud/setup/runner_deployment_project.sh")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("google_cloud_project_id", distilled.to_value(req.google_cloud_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

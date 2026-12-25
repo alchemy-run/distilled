@@ -17,6 +17,7 @@ pub fn activate_secret(req: ActivateSecretRequest) -> ActivateSecretResponse
     target.push(":activate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateSecret", method: "SecretService/ActivateSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}:activate")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn add_version(req: AddVersionRequest) -> AddVersionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddVersion", method: "SecretService/AddVersion", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}:addVersion")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn cancel_version_destruction(req: CancelVersionDestructionRequest) -> Cance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CancelVersionDestruction", method: "SecretService/CancelVersionDestruction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}:cancelVersionDestruction")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CancelVersionDestructionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn create_secret(req: CreateSecretRequest) -> CreateSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSecret", method: "SecretService/CreateSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["passwordPayloadSpecification"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn deactivate_secret(req: DeactivateSecretRequest) -> DeactivateSecretRespon
     target.push(":deactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeactivateSecret", method: "SecretService/DeactivateSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}:deactivate")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeactivateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> DeleteSecretResponse
     distilled.push_label(mut target, "secretId", req.secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSecret", method: "SecretService/DeleteSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -139,6 +145,7 @@ pub fn get_secret(req: GetSecretRequest) -> GetSecretResponse
     distilled.push_label(mut target, "secretId", req.secret_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSecret", method: "SecretService/GetSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], ["passwordPayloadSpecification"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -161,6 +168,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "SecretService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -217,6 +225,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "SecretService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}/operations")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -274,6 +283,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> ListSecretsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSecrets", method: "SecretService/ListSecrets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["passwordPayloadSpecification"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -330,6 +340,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVersions", method: "SecretService/ListVersions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}/versions")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["passwordPayloadSpecification"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -388,6 +399,7 @@ pub fn schedule_version_destruction(req: ScheduleVersionDestructionRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ScheduleVersionDestruction", method: "SecretService/ScheduleVersionDestruction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}:scheduleVersionDestruction")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ScheduleVersionDestructionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -410,6 +422,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "SecretService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -432,6 +445,7 @@ pub fn set_current_version(req: SetCurrentVersionRequest) -> SetCurrentVersionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetCurrentVersion", method: "SecretService/SetCurrentVersion", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}:setCurrentVersion")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetCurrentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -454,6 +468,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "SecretService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -480,6 +495,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> UpdateSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSecret", method: "SecretService/UpdateSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], ["passwordPayloadSpecification"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

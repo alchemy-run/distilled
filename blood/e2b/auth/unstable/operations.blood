@@ -18,6 +18,7 @@ pub fn get_team_limits(req: GetTeamLimitsRequest) -> TeamLimitsResponse
     target.push("/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTeamLimits", method: "Auth/GetTeamLimits", system: "e2b-api", attributes: [("url.template", .Str("/unstable/teams/{teamID}/limits")), ("e2b.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamID", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TeamLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn get_team_status(req: GetTeamStatusRequest) -> TeamStatusResponse
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTeamStatus", method: "Auth/GetTeamStatus", system: "e2b-api", attributes: [("url.template", .Str("/unstable/teams/{teamID}/status")), ("e2b.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamID", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TeamStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

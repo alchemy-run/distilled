@@ -35,6 +35,7 @@ pub fn create_env_var(req: CreateEnvVarRequest) -> EnvVar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateEnvVar", method: "EnvVars/CreateEnvVar", system: "braintrust-api", attributes: [("url.template", .Str("/v1/env_var"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["value"], ["preview_secret"], []) }
     match move distilled.execute(op, to, call, { f => create_env_var_match(f) }, { res, mode => distilled.json_body<EnvVar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_env_var(req: DeleteEnvVarRequest) -> EnvVar
     distilled.push_label(mut target, "env_var_id", req.env_var_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteEnvVar", method: "EnvVars/DeleteEnvVar", system: "braintrust-api", attributes: [("url.template", .Str("/v1/env_var/{env_var_id}")), ("braintrust.env_var_id", .Str(req.env_var_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("env_var_id", distilled.to_value(req.env_var_id))], [], ["preview_secret"], []) }
     match move distilled.execute(op, to, call, { f => delete_env_var_match(f) }, { res, mode => distilled.json_body<EnvVar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn get_env_var(req: GetEnvVarRequest) -> GetEnvVarResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetEnvVar", method: "EnvVars/GetEnvVar", system: "braintrust-api", attributes: [("url.template", .Str("/v1/env_var"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("ids", distilled.told(req.ids)), ("env_var_name", distilled.told(req.env_var_name)), ("object_type", distilled.to_value(req.object_type)), ("object_id", distilled.to_value(req.object_id)), ("secret_category", distilled.told(req.secret_category))], [], ["preview_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_env_var_match(f) }, { res, mode => distilled.json_body<GetEnvVarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn get_env_var_by_env_var_id(req: GetEnvVarByEnvVarIdRequest) -> EnvVar
     distilled.push_label(mut target, "env_var_id", req.env_var_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetEnvVarByEnvVarId", method: "EnvVars/GetEnvVarByEnvVarId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/env_var/{env_var_id}")), ("braintrust.env_var_id", .Str(req.env_var_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("env_var_id", distilled.to_value(req.env_var_id))], [], ["preview_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_env_var_by_env_var_id_match(f) }, { res, mode => distilled.json_body<EnvVar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn put_env_var(req: PutEnvVarRequest) -> EnvVar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutEnvVar", method: "EnvVars/PutEnvVar", system: "braintrust-api", attributes: [("url.template", .Str("/v1/env_var"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["value"], ["preview_secret"], []) }
     match move distilled.execute(op, to, call, { f => put_env_var_match(f) }, { res, mode => distilled.json_body<EnvVar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +208,7 @@ pub fn update_env_var(req: UpdateEnvVarRequest) -> EnvVar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateEnvVar", method: "EnvVars/UpdateEnvVar", system: "braintrust-api", attributes: [("url.template", .Str("/v1/env_var/{env_var_id}")), ("braintrust.env_var_id", .Str(req.env_var_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("env_var_id", distilled.to_value(req.env_var_id))], ["value"], ["preview_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_env_var_match(f) }, { res, mode => distilled.json_body<EnvVar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

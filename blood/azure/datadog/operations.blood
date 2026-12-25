@@ -39,6 +39,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.CreateMonitor", method: "Datadog/CreateMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_monitor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> DeleteMonitorResponse
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteMonitor", method: "Datadog/DeleteMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_monitor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn delete_monitored_subscription(req: DeleteMonitoredSubscriptionRequest) ->
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datadog.DeleteMonitoredSubscription", method: "Datadog/DeleteMonitoredSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_monitored_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn get_billing_info(req: GetBillingInfoRequest) -> BillingInfoResponse
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.GetBillingInfo", method: "Datadog/GetBillingInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/getBillingInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BillingInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn get_creation_supported(req: GetCreationSupportedRequest) -> CreateResourc
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetCreationSupported", method: "Datadog/GetCreationSupported", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/subscriptionStatuses/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("datadogOrganizationId", distilled.to_value(req.datadog_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateResourceSupportedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponse
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetMonitor", method: "Datadog/GetMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -180,6 +186,7 @@ pub fn get_monitor_default_key(req: GetMonitorDefaultKeyRequest) -> DatadogApiKe
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.GetMonitorDefaultKey", method: "Datadog/GetMonitorDefaultKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/getDefaultKey")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -203,6 +210,7 @@ pub fn get_monitored_subscription(req: GetMonitoredSubscriptionRequest) -> GetMo
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetMonitoredSubscription", method: "Datadog/GetMonitoredSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMonitoredSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +234,7 @@ pub fn get_single_sign_on_configuration(req: GetSingleSignOnConfigurationRequest
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetSingleSignOnConfiguration", method: "Datadog/GetSingleSignOnConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/singleSignOnConfigurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSingleSignOnConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -249,6 +258,7 @@ pub fn get_tag_rule(req: GetTagRuleRequest) -> GetTagRuleResponse
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datadog.GetTagRule", method: "Datadog/GetTagRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/tagRules/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTagRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -270,6 +280,7 @@ pub fn list_creation_supported(req: ListCreationSupportedRequest) -> CreateResou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListCreationSupported", method: "Datadog/ListCreationSupported", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/subscriptionStatuses")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("datadogOrganizationId", distilled.to_value(req.datadog_organization_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateResourceSupportedResponseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -323,6 +334,7 @@ pub fn list_marketplace_agreements(req: ListMarketplaceAgreementsRequest) -> Dat
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMarketplaceAgreements", method: "Datadog/ListMarketplaceAgreements", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/agreements")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogAgreementResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -379,6 +391,7 @@ pub fn list_monitor_api_keys(req: ListMonitorApiKeysRequest) -> DatadogApiKeyLis
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitorApiKeys", method: "Datadog/ListMonitorApiKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/listApiKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogApiKeyListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -434,6 +447,7 @@ pub fn list_monitor_by_resource_group(req: ListMonitorByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitorByResourceGroup", method: "Datadog/ListMonitorByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogMonitorResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -491,6 +505,7 @@ pub fn list_monitored_subscriptions(req: ListMonitoredSubscriptionsRequest) -> M
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitoredSubscriptions", method: "Datadog/ListMonitoredSubscriptions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/monitoredSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoredSubscriptionPropertiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -547,6 +562,7 @@ pub fn list_monitor_hosts(req: ListMonitorHostsRequest) -> DatadogHostListRespon
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitorHosts", method: "Datadog/ListMonitorHosts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/listHosts")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogHostListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -604,6 +620,7 @@ pub fn list_monitor_linked_resources(req: ListMonitorLinkedResourcesRequest) -> 
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitorLinkedResources", method: "Datadog/ListMonitorLinkedResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/listLinkedResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LinkedResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -661,6 +678,7 @@ pub fn list_monitor_monitored_resources(req: ListMonitorMonitoredResourcesReques
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitorMonitoredResources", method: "Datadog/ListMonitorMonitoredResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/listMonitoredResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoredResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -714,6 +732,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> DatadogMonitorResourceListResp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListMonitors", method: "Datadog/ListMonitors", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/monitors")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogMonitorResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -765,6 +784,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListOperations", method: "Datadog/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Datadog/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -822,6 +842,7 @@ pub fn list_single_sign_on_configurations(req: ListSingleSignOnConfigurationsReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListSingleSignOnConfigurations", method: "Datadog/ListSingleSignOnConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/singleSignOnConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogSingleSignOnResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -879,6 +900,7 @@ pub fn list_tag_rules(req: ListTagRulesRequest) -> MonitoringTagRulesListRespons
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-11")? }
     let op = described(distilled.Operation { name: "Datadog.ListTagRules", method: "Datadog/ListTagRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/tagRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoringTagRulesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -937,6 +959,7 @@ pub fn marketplace_agreements_create_or_update(req: MarketplaceAgreementsCreateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.MarketplaceAgreementsCreateOrUpdate", method: "Datadog/MarketplaceAgreementsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Datadog/agreements/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogAgreementResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -976,6 +999,7 @@ pub fn organizations_resubscribe(req: OrganizationsResubscribeRequest) -> Organi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.OrganizationsResubscribe", method: "Datadog/OrganizationsResubscribe", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/resubscribe")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => organizations_resubscribe_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -998,6 +1022,7 @@ pub fn refresh_monitor_set_password_link(req: RefreshMonitorSetPasswordLinkReque
     distilled.push_query(mut target, "api-version", "2025-06-11")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datadog.RefreshMonitorSetPasswordLink", method: "Datadog/RefreshMonitorSetPasswordLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/refreshSetPasswordLink")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], ["setPasswordLink"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatadogSetPasswordLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1028,6 +1053,7 @@ pub fn set_monitor_default_key(req: SetMonitorDefaultKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.SetMonitorDefaultKey", method: "Datadog/SetMonitorDefaultKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/setDefaultKey")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1064,6 +1090,7 @@ pub fn single_sign_on_configurations_create_or_update(req: SingleSignOnConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.SingleSignOnConfigurationsCreateOrUpdate", method: "Datadog/SingleSignOnConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/singleSignOnConfigurations/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => single_sign_on_configurations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1093,6 +1120,7 @@ pub fn tag_rules_create_or_update(req: TagRulesCreateOrUpdateRequest) -> TagRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.TagRulesCreateOrUpdate", method: "Datadog/TagRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/tagRules/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TagRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1129,6 +1157,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateMonitor", method: "Datadog/UpdateMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], ["apiKey", "applicationKey", "linkingAuthCode", "linkingClientId"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_monitor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1166,6 +1195,7 @@ pub fn update_monitored_subscription(req: UpdateMonitoredSubscriptionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateMonitoredSubscription", method: "Datadog/UpdateMonitoredSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_monitored_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1203,6 +1233,7 @@ pub fn update_monitored_subscriptions_createor(req: UpdateMonitoredSubscriptions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datadog.UpdateMonitoredSubscriptionsCreateor", method: "Datadog/UpdateMonitoredSubscriptionsCreateor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Datadog/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Datadog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_monitored_subscriptions_createor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

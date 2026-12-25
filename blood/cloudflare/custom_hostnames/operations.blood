@@ -42,6 +42,7 @@ pub fn create_custom_hostname(req: CreateCustomHostnameRequest) -> CreateCustomH
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomHostname", method: "CustomHostnames/CreateCustomHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["custom_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_hostname_match(f) }, { res, mode => distilled.json_body<CreateCustomHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn delete_certificate_pack_certificate(req: DeleteCertificatePackCertificate
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCertificatePackCertificate", method: "CustomHostnames/DeleteCertificatePackCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/{custom_hostname_id}/certificate_pack/{certificate_pack_id}/certificates/{certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_hostname_id", .Str(req.custom_hostname_id.clone())), ("cloudflare.certificate_pack_id", .Str(req.certificate_pack_id.clone())), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_hostname_id", distilled.to_value(req.custom_hostname_id)), ("certificate_pack_id", distilled.to_value(req.certificate_pack_id)), ("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCertificatePackCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn delete_custom_hostname(req: DeleteCustomHostnameRequest) -> DeleteCustomH
     distilled.push_label(mut target, "custom_hostname_id", req.custom_hostname_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomHostname", method: "CustomHostnames/DeleteCustomHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/{custom_hostname_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_hostname_id", .Str(req.custom_hostname_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_hostname_id", distilled.to_value(req.custom_hostname_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_hostname_match(f) }, { res, mode => distilled.json_body<DeleteCustomHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn delete_fallback_origin(req: DeleteFallbackOriginRequest) -> DeleteFallbac
     target.push("/custom_hostnames/fallback_origin")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteFallbackOrigin", method: "CustomHostnames/DeleteFallbackOrigin", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/fallback_origin")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fallback_origin_match(f) }, { res, mode => distilled.json_body<DeleteFallbackOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +169,7 @@ pub fn edit_custom_hostname(req: EditCustomHostnameRequest) -> EditCustomHostnam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditCustomHostname", method: "CustomHostnames/EditCustomHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/{custom_hostname_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_hostname_id", .Str(req.custom_hostname_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_hostname_id", distilled.to_value(req.custom_hostname_id))], ["custom_key"], [], []) }
     match move distilled.execute(op, to, call, { f => edit_custom_hostname_match(f) }, { res, mode => distilled.json_body<EditCustomHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +200,7 @@ pub fn get_custom_hostname(req: GetCustomHostnameRequest) -> GetCustomHostnameRe
     distilled.push_label(mut target, "custom_hostname_id", req.custom_hostname_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomHostname", method: "CustomHostnames/GetCustomHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/{custom_hostname_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_hostname_id", .Str(req.custom_hostname_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_hostname_id", distilled.to_value(req.custom_hostname_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_hostname_match(f) }, { res, mode => distilled.json_body<GetCustomHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +231,7 @@ pub fn get_fallback_origin(req: GetFallbackOriginRequest) -> GetFallbackOriginRe
     target.push("/custom_hostnames/fallback_origin")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetFallbackOrigin", method: "CustomHostnames/GetFallbackOrigin", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/fallback_origin")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fallback_origin_match(f) }, { res, mode => distilled.json_body<GetFallbackOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +256,7 @@ pub fn get_quota(req: GetQuotaRequest) -> GetQuotaResponse
     target.push("/custom_hostnames/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetQuota", method: "CustomHostnames/GetQuota", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/quota")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -311,6 +319,7 @@ priv fn list_custom_hostnames_linked(req: ListCustomHostnamesRequest) -> (Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomHostnames", method: "CustomHostnames/ListCustomHostnames", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("id", distilled.told(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("ssl_status", distilled.told(req.ssl_status)), ("hostname_status", distilled.told(req.hostname_status)), ("certificate_authority", distilled.told(req.certificate_authority)), ("wildcard", distilled.told(req.wildcard)), ("custom_origin_server", distilled.told(req.custom_origin_server)), ("ssl", distilled.told(req.ssl)), ("hostname", distilled.told(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_hostnames_match(f) }, { res, mode => list_custom_hostnames_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +396,7 @@ pub fn update_certificate_pack_certificate(req: UpdateCertificatePackCertificate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCertificatePackCertificate", method: "CustomHostnames/UpdateCertificatePackCertificate", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/{custom_hostname_id}/certificate_pack/{certificate_pack_id}/certificates/{certificate_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_hostname_id", .Str(req.custom_hostname_id.clone())), ("cloudflare.certificate_pack_id", .Str(req.certificate_pack_id.clone())), ("cloudflare.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_hostname_id", distilled.to_value(req.custom_hostname_id)), ("certificate_pack_id", distilled.to_value(req.certificate_pack_id)), ("certificate_id", distilled.to_value(req.certificate_id))], ["custom_key"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCertificatePackCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -415,6 +425,7 @@ pub fn update_fallback_origin(req: UpdateFallbackOriginRequest) -> UpdateFallbac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateFallbackOrigin", method: "CustomHostnames/UpdateFallbackOrigin", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_hostnames/fallback_origin")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fallback_origin_match(f) }, { res, mode => distilled.json_body<UpdateFallbackOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn search_accounts_reports(req: SearchAccountsReportsRequest) -> SearchRespo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.SearchAccountsReports", method: "merchantapi/SearchAccountsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("reports/v1/{+parent}/reports:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_accounts_reports_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

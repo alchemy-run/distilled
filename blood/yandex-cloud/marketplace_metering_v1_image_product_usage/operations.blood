@@ -23,6 +23,7 @@ pub fn write_image_product_usage(req: WriteImageProductUsageRequest) -> WriteIma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.WriteImageProductUsage", method: "ImageProductUsageService/WriteImageProductUsage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/metering/v1/imageProductUsage/write"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<WriteImageProductUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

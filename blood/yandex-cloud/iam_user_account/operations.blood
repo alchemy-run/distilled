@@ -16,6 +16,7 @@ pub fn get_user_account(req: GetUserAccountRequest) -> GetUserAccountResponse
     distilled.push_label(mut target, "userAccountId", req.user_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUserAccount", method: "UserAccountService/GetUserAccount", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/userAccounts/{userAccountId}")), ("yandex_cloud.user_account_id", .Str(req.user_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userAccountId", distilled.to_value(req.user_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

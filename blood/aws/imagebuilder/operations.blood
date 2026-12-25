@@ -45,6 +45,7 @@ pub fn cancel_image_creation(req: CancelImageCreationRequest) -> CancelImageCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CancelImageCreation", method: "imagebuilder/CancelImageCreation", system: "aws-api", attributes: [("url.template", .Str("/CancelImageCreation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_image_creation_match(f) }, { res, mode => distilled.json_body<CancelImageCreationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn cancel_lifecycle_execution(req: CancelLifecycleExecutionRequest) -> Cance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CancelLifecycleExecution", method: "imagebuilder/CancelLifecycleExecution", system: "aws-api", attributes: [("url.template", .Str("/CancelLifecycleExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_lifecycle_execution_match(f) }, { res, mode => distilled.json_body<CancelLifecycleExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +170,7 @@ pub fn create_component(req: CreateComponentRequest) -> CreateComponentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateComponent", method: "imagebuilder/CreateComponent", system: "aws-api", attributes: [("url.template", .Str("/CreateComponent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_component_match(f) }, { res, mode => distilled.json_body<CreateComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +245,7 @@ pub fn create_container_recipe(req: CreateContainerRecipeRequest) -> CreateConta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateContainerRecipe", method: "imagebuilder/CreateContainerRecipe", system: "aws-api", attributes: [("url.template", .Str("/CreateContainerRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_container_recipe_match(f) }, { res, mode => distilled.json_body<CreateContainerRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +310,7 @@ pub fn create_distribution_configuration(req: CreateDistributionConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateDistributionConfiguration", method: "imagebuilder/CreateDistributionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateDistributionConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_distribution_configuration_match(f) }, { res, mode => distilled.json_body<CreateDistributionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +381,7 @@ pub fn create_image(req: CreateImageRequest) -> CreateImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateImage", method: "imagebuilder/CreateImage", system: "aws-api", attributes: [("url.template", .Str("/CreateImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_match(f) }, { res, mode => distilled.json_body<CreateImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +454,7 @@ pub fn create_image_pipeline(req: CreateImagePipelineRequest) -> CreateImagePipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateImagePipeline", method: "imagebuilder/CreateImagePipeline", system: "aws-api", attributes: [("url.template", .Str("/CreateImagePipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_pipeline_match(f) }, { res, mode => distilled.json_body<CreateImagePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -517,6 +524,7 @@ pub fn create_image_recipe(req: CreateImageRecipeRequest) -> CreateImageRecipeRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateImageRecipe", method: "imagebuilder/CreateImageRecipe", system: "aws-api", attributes: [("url.template", .Str("/CreateImageRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_recipe_match(f) }, { res, mode => distilled.json_body<CreateImageRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +600,7 @@ pub fn create_infrastructure_configuration(req: CreateInfrastructureConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateInfrastructureConfiguration", method: "imagebuilder/CreateInfrastructureConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateInfrastructureConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_infrastructure_configuration_match(f) }, { res, mode => distilled.json_body<CreateInfrastructureConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +666,7 @@ pub fn create_lifecycle_policy(req: CreateLifecyclePolicyRequest) -> CreateLifec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateLifecyclePolicy", method: "imagebuilder/CreateLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/CreateLifecyclePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<CreateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +736,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.CreateWorkflow", method: "imagebuilder/CreateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/CreateWorkflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_match(f) }, { res, mode => distilled.json_body<CreateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +787,7 @@ pub fn delete_component(req: DeleteComponentRequest) -> DeleteComponentResponse
     distilled.push_query(mut target, "componentBuildVersionArn", req.component_build_version_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteComponent", method: "imagebuilder/DeleteComponent", system: "aws-api", attributes: [("url.template", .Str("/DeleteComponent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("componentBuildVersionArn", distilled.to_value(req.component_build_version_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_component_match(f) }, { res, mode => distilled.json_body<DeleteComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +830,7 @@ pub fn delete_container_recipe(req: DeleteContainerRecipeRequest) -> DeleteConta
     distilled.push_query(mut target, "containerRecipeArn", req.container_recipe_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteContainerRecipe", method: "imagebuilder/DeleteContainerRecipe", system: "aws-api", attributes: [("url.template", .Str("/DeleteContainerRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerRecipeArn", distilled.to_value(req.container_recipe_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_recipe_match(f) }, { res, mode => distilled.json_body<DeleteContainerRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +875,7 @@ pub fn delete_distribution_configuration(req: DeleteDistributionConfigurationReq
     distilled.push_query(mut target, "distributionConfigurationArn", req.distribution_configuration_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteDistributionConfiguration", method: "imagebuilder/DeleteDistributionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteDistributionConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("distributionConfigurationArn", distilled.to_value(req.distribution_configuration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_distribution_configuration_match(f) }, { res, mode => distilled.json_body<DeleteDistributionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +933,7 @@ pub fn delete_image(req: DeleteImageRequest) -> DeleteImageResponse
     distilled.push_query(mut target, "imageBuildVersionArn", req.image_build_version_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteImage", method: "imagebuilder/DeleteImage", system: "aws-api", attributes: [("url.template", .Str("/DeleteImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageBuildVersionArn", distilled.to_value(req.image_build_version_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_match(f) }, { res, mode => distilled.json_body<DeleteImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +979,7 @@ pub fn delete_image_pipeline(req: DeleteImagePipelineRequest) -> DeleteImagePipe
     distilled.push_query(mut target, "imagePipelineArn", req.image_pipeline_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteImagePipeline", method: "imagebuilder/DeleteImagePipeline", system: "aws-api", attributes: [("url.template", .Str("/DeleteImagePipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imagePipelineArn", distilled.to_value(req.image_pipeline_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_pipeline_match(f) }, { res, mode => distilled.json_body<DeleteImagePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1023,7 @@ pub fn delete_image_recipe(req: DeleteImageRecipeRequest) -> DeleteImageRecipeRe
     distilled.push_query(mut target, "imageRecipeArn", req.image_recipe_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteImageRecipe", method: "imagebuilder/DeleteImageRecipe", system: "aws-api", attributes: [("url.template", .Str("/DeleteImageRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageRecipeArn", distilled.to_value(req.image_recipe_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_recipe_match(f) }, { res, mode => distilled.json_body<DeleteImageRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1069,7 @@ pub fn delete_infrastructure_configuration(req: DeleteInfrastructureConfiguratio
     distilled.push_query(mut target, "infrastructureConfigurationArn", req.infrastructure_configuration_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteInfrastructureConfiguration", method: "imagebuilder/DeleteInfrastructureConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteInfrastructureConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("infrastructureConfigurationArn", distilled.to_value(req.infrastructure_configuration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_infrastructure_configuration_match(f) }, { res, mode => distilled.json_body<DeleteInfrastructureConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1114,7 @@ pub fn delete_lifecycle_policy(req: DeleteLifecyclePolicyRequest) -> DeleteLifec
     distilled.push_query(mut target, "lifecyclePolicyArn", req.lifecycle_policy_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteLifecyclePolicy", method: "imagebuilder/DeleteLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/DeleteLifecyclePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("lifecyclePolicyArn", distilled.to_value(req.lifecycle_policy_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<DeleteLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1157,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     distilled.push_query(mut target, "workflowBuildVersionArn", req.workflow_build_version_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DeleteWorkflow", method: "imagebuilder/DeleteWorkflow", system: "aws-api", attributes: [("url.template", .Str("/DeleteWorkflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowBuildVersionArn", distilled.to_value(req.workflow_build_version_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1215,7 @@ pub fn distribute_image(req: DistributeImageRequest) -> DistributeImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.DistributeImage", method: "imagebuilder/DistributeImage", system: "aws-api", attributes: [("url.template", .Str("/DistributeImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => distribute_image_match(f) }, { res, mode => distilled.json_body<DistributeImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1262,7 @@ pub fn get_component(req: GetComponentRequest) -> GetComponentResponse
     distilled.push_query(mut target, "componentBuildVersionArn", req.component_build_version_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetComponent", method: "imagebuilder/GetComponent", system: "aws-api", attributes: [("url.template", .Str("/GetComponent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("componentBuildVersionArn", distilled.to_value(req.component_build_version_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_match(f) }, { res, mode => distilled.json_body<GetComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1304,7 @@ pub fn get_component_policy(req: GetComponentPolicyRequest) -> GetComponentPolic
     distilled.push_query(mut target, "componentArn", req.component_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetComponentPolicy", method: "imagebuilder/GetComponentPolicy", system: "aws-api", attributes: [("url.template", .Str("/GetComponentPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("componentArn", distilled.to_value(req.component_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_policy_match(f) }, { res, mode => distilled.json_body<GetComponentPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1343,7 @@ pub fn get_container_recipe(req: GetContainerRecipeRequest) -> GetContainerRecip
     distilled.push_query(mut target, "containerRecipeArn", req.container_recipe_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetContainerRecipe", method: "imagebuilder/GetContainerRecipe", system: "aws-api", attributes: [("url.template", .Str("/GetContainerRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerRecipeArn", distilled.to_value(req.container_recipe_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_recipe_match(f) }, { res, mode => distilled.json_body<GetContainerRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1360,6 +1384,7 @@ pub fn get_container_recipe_policy(req: GetContainerRecipePolicyRequest) -> GetC
     distilled.push_query(mut target, "containerRecipeArn", req.container_recipe_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetContainerRecipePolicy", method: "imagebuilder/GetContainerRecipePolicy", system: "aws-api", attributes: [("url.template", .Str("/GetContainerRecipePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerRecipeArn", distilled.to_value(req.container_recipe_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_recipe_policy_match(f) }, { res, mode => distilled.json_body<GetContainerRecipePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1425,7 @@ pub fn get_distribution_configuration(req: GetDistributionConfigurationRequest) 
     distilled.push_query(mut target, "distributionConfigurationArn", req.distribution_configuration_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetDistributionConfiguration", method: "imagebuilder/GetDistributionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetDistributionConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("distributionConfigurationArn", distilled.to_value(req.distribution_configuration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_distribution_configuration_match(f) }, { res, mode => distilled.json_body<GetDistributionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1467,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     distilled.push_query(mut target, "imageBuildVersionArn", req.image_build_version_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetImage", method: "imagebuilder/GetImage", system: "aws-api", attributes: [("url.template", .Str("/GetImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageBuildVersionArn", distilled.to_value(req.image_build_version_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1509,7 @@ pub fn get_image_pipeline(req: GetImagePipelineRequest) -> GetImagePipelineRespo
     distilled.push_query(mut target, "imagePipelineArn", req.image_pipeline_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetImagePipeline", method: "imagebuilder/GetImagePipeline", system: "aws-api", attributes: [("url.template", .Str("/GetImagePipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imagePipelineArn", distilled.to_value(req.image_pipeline_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_pipeline_match(f) }, { res, mode => distilled.json_body<GetImagePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1523,6 +1551,7 @@ pub fn get_image_policy(req: GetImagePolicyRequest) -> GetImagePolicyResponse
     distilled.push_query(mut target, "imageArn", req.image_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetImagePolicy", method: "imagebuilder/GetImagePolicy", system: "aws-api", attributes: [("url.template", .Str("/GetImagePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageArn", distilled.to_value(req.image_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_policy_match(f) }, { res, mode => distilled.json_body<GetImagePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1592,7 @@ pub fn get_image_recipe(req: GetImageRecipeRequest) -> GetImageRecipeResponse
     distilled.push_query(mut target, "imageRecipeArn", req.image_recipe_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetImageRecipe", method: "imagebuilder/GetImageRecipe", system: "aws-api", attributes: [("url.template", .Str("/GetImageRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageRecipeArn", distilled.to_value(req.image_recipe_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_recipe_match(f) }, { res, mode => distilled.json_body<GetImageRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1634,7 @@ pub fn get_image_recipe_policy(req: GetImageRecipePolicyRequest) -> GetImageReci
     distilled.push_query(mut target, "imageRecipeArn", req.image_recipe_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetImageRecipePolicy", method: "imagebuilder/GetImageRecipePolicy", system: "aws-api", attributes: [("url.template", .Str("/GetImageRecipePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageRecipeArn", distilled.to_value(req.image_recipe_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_recipe_policy_match(f) }, { res, mode => distilled.json_body<GetImageRecipePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1675,7 @@ pub fn get_infrastructure_configuration(req: GetInfrastructureConfigurationReque
     distilled.push_query(mut target, "infrastructureConfigurationArn", req.infrastructure_configuration_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetInfrastructureConfiguration", method: "imagebuilder/GetInfrastructureConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetInfrastructureConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("infrastructureConfigurationArn", distilled.to_value(req.infrastructure_configuration_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_infrastructure_configuration_match(f) }, { res, mode => distilled.json_body<GetInfrastructureConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1684,6 +1716,7 @@ pub fn get_lifecycle_execution(req: GetLifecycleExecutionRequest) -> GetLifecycl
     distilled.push_query(mut target, "lifecycleExecutionId", req.lifecycle_execution_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetLifecycleExecution", method: "imagebuilder/GetLifecycleExecution", system: "aws-api", attributes: [("url.template", .Str("/GetLifecycleExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("lifecycleExecutionId", distilled.to_value(req.lifecycle_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lifecycle_execution_match(f) }, { res, mode => distilled.json_body<GetLifecycleExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1722,6 +1755,7 @@ pub fn get_lifecycle_policy(req: GetLifecyclePolicyRequest) -> GetLifecyclePolic
     distilled.push_query(mut target, "lifecyclePolicyArn", req.lifecycle_policy_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetLifecyclePolicy", method: "imagebuilder/GetLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/GetLifecyclePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("lifecyclePolicyArn", distilled.to_value(req.lifecycle_policy_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<GetLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1804,7 @@ pub fn get_marketplace_resource(req: GetMarketplaceResourceRequest) -> GetMarket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetMarketplaceResource", method: "imagebuilder/GetMarketplaceResource", system: "aws-api", attributes: [("url.template", .Str("/GetMarketplaceResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_marketplace_resource_match(f) }, { res, mode => distilled.json_body<GetMarketplaceResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1808,6 +1843,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_query(mut target, "workflowBuildVersionArn", req.workflow_build_version_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetWorkflow", method: "imagebuilder/GetWorkflow", system: "aws-api", attributes: [("url.template", .Str("/GetWorkflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowBuildVersionArn", distilled.to_value(req.workflow_build_version_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1846,6 +1882,7 @@ pub fn get_workflow_execution(req: GetWorkflowExecutionRequest) -> GetWorkflowEx
     distilled.push_query(mut target, "workflowExecutionId", req.workflow_execution_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetWorkflowExecution", method: "imagebuilder/GetWorkflowExecution", system: "aws-api", attributes: [("url.template", .Str("/GetWorkflowExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowExecutionId", distilled.to_value(req.workflow_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_execution_match(f) }, { res, mode => distilled.json_body<GetWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1884,6 +1921,7 @@ pub fn get_workflow_step_execution(req: GetWorkflowStepExecutionRequest) -> GetW
     distilled.push_query(mut target, "stepExecutionId", req.step_execution_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.GetWorkflowStepExecution", method: "imagebuilder/GetWorkflowStepExecution", system: "aws-api", attributes: [("url.template", .Str("/GetWorkflowStepExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("stepExecutionId", distilled.to_value(req.step_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_step_execution_match(f) }, { res, mode => distilled.json_body<GetWorkflowStepExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1982,7 @@ pub fn import_component(req: ImportComponentRequest) -> ImportComponentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ImportComponent", method: "imagebuilder/ImportComponent", system: "aws-api", attributes: [("url.template", .Str("/ImportComponent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_component_match(f) }, { res, mode => distilled.json_body<ImportComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2046,7 @@ pub fn import_disk_image(req: ImportDiskImageRequest) -> ImportDiskImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ImportDiskImage", method: "imagebuilder/ImportDiskImage", system: "aws-api", attributes: [("url.template", .Str("/ImportDiskImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_disk_image_match(f) }, { res, mode => distilled.json_body<ImportDiskImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2062,6 +2102,7 @@ pub fn import_vm_image(req: ImportVmImageRequest) -> ImportVmImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ImportVmImage", method: "imagebuilder/ImportVmImage", system: "aws-api", attributes: [("url.template", .Str("/ImportVmImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_vm_image_match(f) }, { res, mode => distilled.json_body<ImportVmImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2109,6 +2150,7 @@ pub fn list_component_build_versions(req: ListComponentBuildVersionsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListComponentBuildVersions", method: "imagebuilder/ListComponentBuildVersions", system: "aws-api", attributes: [("url.template", .Str("/ListComponentBuildVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_component_build_versions_match(f) }, { res, mode => distilled.json_body<ListComponentBuildVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2242,7 @@ pub fn list_components(req: ListComponentsRequest) -> ListComponentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListComponents", method: "imagebuilder/ListComponents", system: "aws-api", attributes: [("url.template", .Str("/ListComponents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_components_match(f) }, { res, mode => distilled.json_body<ListComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2325,7 @@ pub fn list_container_recipes(req: ListContainerRecipesRequest) -> ListContainer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListContainerRecipes", method: "imagebuilder/ListContainerRecipes", system: "aws-api", attributes: [("url.template", .Str("/ListContainerRecipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_recipes_match(f) }, { res, mode => distilled.json_body<ListContainerRecipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2407,7 @@ pub fn list_distribution_configurations(req: ListDistributionConfigurationsReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListDistributionConfigurations", method: "imagebuilder/ListDistributionConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListDistributionConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distribution_configurations_match(f) }, { res, mode => distilled.json_body<ListDistributionConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2445,6 +2490,7 @@ pub fn list_image_build_versions(req: ListImageBuildVersionsRequest) -> ListImag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImageBuildVersions", method: "imagebuilder/ListImageBuildVersions", system: "aws-api", attributes: [("url.template", .Str("/ListImageBuildVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_build_versions_match(f) }, { res, mode => distilled.json_body<ListImageBuildVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2529,6 +2575,7 @@ pub fn list_image_packages(req: ListImagePackagesRequest) -> ListImagePackagesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImagePackages", method: "imagebuilder/ListImagePackages", system: "aws-api", attributes: [("url.template", .Str("/ListImagePackages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_packages_match(f) }, { res, mode => distilled.json_body<ListImagePackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2614,6 +2661,7 @@ pub fn list_image_pipeline_images(req: ListImagePipelineImagesRequest) -> ListIm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImagePipelineImages", method: "imagebuilder/ListImagePipelineImages", system: "aws-api", attributes: [("url.template", .Str("/ListImagePipelineImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_pipeline_images_match(f) }, { res, mode => distilled.json_body<ListImagePipelineImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2696,6 +2744,7 @@ pub fn list_image_pipelines(req: ListImagePipelinesRequest) -> ListImagePipeline
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImagePipelines", method: "imagebuilder/ListImagePipelines", system: "aws-api", attributes: [("url.template", .Str("/ListImagePipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_pipelines_match(f) }, { res, mode => distilled.json_body<ListImagePipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2827,7 @@ pub fn list_image_recipes(req: ListImageRecipesRequest) -> ListImageRecipesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImageRecipes", method: "imagebuilder/ListImageRecipes", system: "aws-api", attributes: [("url.template", .Str("/ListImageRecipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_recipes_match(f) }, { res, mode => distilled.json_body<ListImageRecipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2862,6 +2912,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImages", method: "imagebuilder/ListImages", system: "aws-api", attributes: [("url.template", .Str("/ListImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_images_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2948,6 +2999,7 @@ pub fn list_image_scan_finding_aggregations(req: ListImageScanFindingAggregation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImageScanFindingAggregations", method: "imagebuilder/ListImageScanFindingAggregations", system: "aws-api", attributes: [("url.template", .Str("/ListImageScanFindingAggregations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_scan_finding_aggregations_match(f) }, { res, mode => distilled.json_body<ListImageScanFindingAggregationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3030,6 +3082,7 @@ pub fn list_image_scan_findings(req: ListImageScanFindingsRequest) -> ListImageS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListImageScanFindings", method: "imagebuilder/ListImageScanFindings", system: "aws-api", attributes: [("url.template", .Str("/ListImageScanFindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_scan_findings_match(f) }, { res, mode => distilled.json_body<ListImageScanFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3111,6 +3164,7 @@ pub fn list_infrastructure_configurations(req: ListInfrastructureConfigurationsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListInfrastructureConfigurations", method: "imagebuilder/ListInfrastructureConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListInfrastructureConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_infrastructure_configurations_match(f) }, { res, mode => distilled.json_body<ListInfrastructureConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3194,6 +3248,7 @@ pub fn list_lifecycle_execution_resources(req: ListLifecycleExecutionResourcesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListLifecycleExecutionResources", method: "imagebuilder/ListLifecycleExecutionResources", system: "aws-api", attributes: [("url.template", .Str("/ListLifecycleExecutionResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lifecycle_execution_resources_match(f) }, { res, mode => distilled.json_body<ListLifecycleExecutionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3275,6 +3330,7 @@ pub fn list_lifecycle_executions(req: ListLifecycleExecutionsRequest) -> ListLif
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListLifecycleExecutions", method: "imagebuilder/ListLifecycleExecutions", system: "aws-api", attributes: [("url.template", .Str("/ListLifecycleExecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lifecycle_executions_match(f) }, { res, mode => distilled.json_body<ListLifecycleExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3356,6 +3412,7 @@ pub fn list_lifecycle_policies(req: ListLifecyclePoliciesRequest) -> ListLifecyc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListLifecyclePolicies", method: "imagebuilder/ListLifecyclePolicies", system: "aws-api", attributes: [("url.template", .Str("/ListLifecyclePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lifecycle_policies_match(f) }, { res, mode => distilled.json_body<ListLifecyclePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3425,6 +3482,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListTagsForResource", method: "imagebuilder/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3469,6 +3527,7 @@ pub fn list_waiting_workflow_steps(req: ListWaitingWorkflowStepsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListWaitingWorkflowSteps", method: "imagebuilder/ListWaitingWorkflowSteps", system: "aws-api", attributes: [("url.template", .Str("/ListWaitingWorkflowSteps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waiting_workflow_steps_match(f) }, { res, mode => distilled.json_body<ListWaitingWorkflowStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3550,6 +3609,7 @@ pub fn list_workflow_build_versions(req: ListWorkflowBuildVersionsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListWorkflowBuildVersions", method: "imagebuilder/ListWorkflowBuildVersions", system: "aws-api", attributes: [("url.template", .Str("/ListWorkflowBuildVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_build_versions_match(f) }, { res, mode => distilled.json_body<ListWorkflowBuildVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3632,6 +3692,7 @@ pub fn list_workflow_executions(req: ListWorkflowExecutionsRequest) -> ListWorkf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListWorkflowExecutions", method: "imagebuilder/ListWorkflowExecutions", system: "aws-api", attributes: [("url.template", .Str("/ListWorkflowExecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_executions_match(f) }, { res, mode => distilled.json_body<ListWorkflowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3716,6 +3777,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListWorkflows", method: "imagebuilder/ListWorkflows", system: "aws-api", attributes: [("url.template", .Str("/ListWorkflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3798,6 +3860,7 @@ pub fn list_workflow_step_executions(req: ListWorkflowStepExecutionsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.ListWorkflowStepExecutions", method: "imagebuilder/ListWorkflowStepExecutions", system: "aws-api", attributes: [("url.template", .Str("/ListWorkflowStepExecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_step_executions_match(f) }, { res, mode => distilled.json_body<ListWorkflowStepExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3884,6 +3947,7 @@ pub fn put_component_policy(req: PutComponentPolicyRequest) -> PutComponentPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.PutComponentPolicy", method: "imagebuilder/PutComponentPolicy", system: "aws-api", attributes: [("url.template", .Str("/PutComponentPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_component_policy_match(f) }, { res, mode => distilled.json_body<PutComponentPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3938,6 +4002,7 @@ pub fn put_container_recipe_policy(req: PutContainerRecipePolicyRequest) -> PutC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.PutContainerRecipePolicy", method: "imagebuilder/PutContainerRecipePolicy", system: "aws-api", attributes: [("url.template", .Str("/PutContainerRecipePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_container_recipe_policy_match(f) }, { res, mode => distilled.json_body<PutContainerRecipePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3991,6 +4056,7 @@ pub fn put_image_policy(req: PutImagePolicyRequest) -> PutImagePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.PutImagePolicy", method: "imagebuilder/PutImagePolicy", system: "aws-api", attributes: [("url.template", .Str("/PutImagePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_image_policy_match(f) }, { res, mode => distilled.json_body<PutImagePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4045,6 +4111,7 @@ pub fn put_image_recipe_policy(req: PutImageRecipePolicyRequest) -> PutImageReci
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.PutImageRecipePolicy", method: "imagebuilder/PutImageRecipePolicy", system: "aws-api", attributes: [("url.template", .Str("/PutImageRecipePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_image_recipe_policy_match(f) }, { res, mode => distilled.json_body<PutImageRecipePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4096,6 +4163,7 @@ pub fn retry_image(req: RetryImageRequest) -> RetryImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.RetryImage", method: "imagebuilder/RetryImage", system: "aws-api", attributes: [("url.template", .Str("/RetryImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_image_match(f) }, { res, mode => distilled.json_body<RetryImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4152,6 +4220,7 @@ pub fn send_workflow_step_action(req: SendWorkflowStepActionRequest) -> SendWork
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.SendWorkflowStepAction", method: "imagebuilder/SendWorkflowStepAction", system: "aws-api", attributes: [("url.template", .Str("/SendWorkflowStepAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_workflow_step_action_match(f) }, { res, mode => distilled.json_body<SendWorkflowStepActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4208,6 +4277,7 @@ pub fn start_image_pipeline_execution(req: StartImagePipelineExecutionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.StartImagePipelineExecution", method: "imagebuilder/StartImagePipelineExecution", system: "aws-api", attributes: [("url.template", .Str("/StartImagePipelineExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_image_pipeline_execution_match(f) }, { res, mode => distilled.json_body<StartImagePipelineExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4270,6 +4340,7 @@ pub fn start_resource_state_update(req: StartResourceStateUpdateRequest) -> Star
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.StartResourceStateUpdate", method: "imagebuilder/StartResourceStateUpdate", system: "aws-api", attributes: [("url.template", .Str("/StartResourceStateUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_state_update_match(f) }, { res, mode => distilled.json_body<StartResourceStateUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4313,6 +4384,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.TagResource", method: "imagebuilder/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4345,6 +4417,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.UntagResource", method: "imagebuilder/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4397,6 +4470,7 @@ pub fn update_distribution_configuration(req: UpdateDistributionConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.UpdateDistributionConfiguration", method: "imagebuilder/UpdateDistributionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateDistributionConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_distribution_configuration_match(f) }, { res, mode => distilled.json_body<UpdateDistributionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4469,6 +4543,7 @@ pub fn update_image_pipeline(req: UpdateImagePipelineRequest) -> UpdateImagePipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.UpdateImagePipeline", method: "imagebuilder/UpdateImagePipeline", system: "aws-api", attributes: [("url.template", .Str("/UpdateImagePipeline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_pipeline_match(f) }, { res, mode => distilled.json_body<UpdateImagePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4539,6 +4614,7 @@ pub fn update_infrastructure_configuration(req: UpdateInfrastructureConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.UpdateInfrastructureConfiguration", method: "imagebuilder/UpdateInfrastructureConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateInfrastructureConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_infrastructure_configuration_match(f) }, { res, mode => distilled.json_body<UpdateInfrastructureConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4599,6 +4675,7 @@ pub fn update_lifecycle_policy(req: UpdateLifecyclePolicyRequest) -> UpdateLifec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "imagebuilder.UpdateLifecyclePolicy", method: "imagebuilder/UpdateLifecyclePolicy", system: "aws-api", attributes: [("url.template", .Str("/UpdateLifecyclePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<UpdateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

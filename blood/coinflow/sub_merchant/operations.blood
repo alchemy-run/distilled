@@ -30,6 +30,7 @@ pub fn create_submerchant(req: CreateSubmerchantRequest) -> CreateSubmerchantRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateSubmerchant", method: "SubMerchant/CreateSubmerchant", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_submerchant_match(f) }, { res, mode => distilled.json_body<CreateSubmerchantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -49,6 +50,7 @@ pub fn get_onboarding_token(req: GetOnboardingTokenRequest) -> SubMerchantGetOnb
     let target: str = "/submerchant/onboarding-token"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinflow.GetOnboardingToken", method: "SubMerchant/GetOnboardingToken", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/onboarding-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<SubMerchantGetOnboardingTokenResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_submerchant(req: GetSubmerchantRequest) -> ExternalMerchantResponse
     distilled.push_label(mut target, "submerchantId", req.submerchant_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubmerchant", method: "SubMerchant/GetSubmerchant", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/{submerchantId}")), ("coinflow.submerchant_id", .Str(req.submerchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("submerchantId", distilled.to_value(req.submerchant_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_submerchant_match(f) }, { res, mode => distilled.json_body<ExternalMerchantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +99,7 @@ pub fn get_submerchant_onboarding(req: GetSubmerchantOnboardingRequest) -> Onboa
     target.push("/onboarding")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubmerchantOnboarding", method: "SubMerchant/GetSubmerchantOnboarding", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/{submerchantId}/onboarding")), ("coinflow.submerchant_id", .Str(req.submerchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("submerchantId", distilled.to_value(req.submerchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_submerchant_onboarding_match(f) }, { res, mode => distilled.json_body<OnboardingSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +130,7 @@ pub fn get_submerchant_profile(req: GetSubmerchantProfileRequest) -> Submerchant
     target.push("/profile")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubmerchantProfile", method: "SubMerchant/GetSubmerchantProfile", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/{submerchantId}/profile")), ("coinflow.submerchant_id", .Str(req.submerchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("submerchantId", distilled.to_value(req.submerchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_submerchant_profile_match(f) }, { res, mode => distilled.json_body<SubmerchantProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +158,7 @@ pub fn get_submerchants(req: GetSubmerchantsRequest) -> Vec<ExternalMerchantResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubmerchants", method: "SubMerchant/GetSubmerchants", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<ExternalMerchantResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -190,6 +196,7 @@ pub fn set_submerchant_settlement_wallet(req: SetSubmerchantSettlementWalletRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.SetSubmerchantSettlementWallet", method: "SubMerchant/SetSubmerchantSettlementWallet", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/{submerchantId}/settlement-wallet")), ("coinflow.submerchant_id", .Str(req.submerchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("submerchantId", distilled.to_value(req.submerchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_submerchant_settlement_wallet_match(f) }, { res, mode => distilled.json_body<SetSubmerchantSettlementWalletResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +234,7 @@ pub fn submit_submerchant_profile(req: SubmitSubmerchantProfileRequest) -> Subme
     target.push("/profile/submit")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinflow.SubmitSubmerchantProfile", method: "SubMerchant/SubmitSubmerchantProfile", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/{submerchantId}/profile/submit")), ("coinflow.submerchant_id", .Str(req.submerchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("submerchantId", distilled.to_value(req.submerchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_submerchant_profile_match(f) }, { res, mode => distilled.json_body<SubmerchantProfileSubmitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +287,7 @@ pub fn update_submerchant_profile(req: UpdateSubmerchantProfileRequest) -> Subme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.UpdateSubmerchantProfile", method: "SubMerchant/UpdateSubmerchantProfile", system: "coinflow-api", attributes: [("url.template", .Str("/submerchant/{submerchantId}/profile")), ("coinflow.submerchant_id", .Str(req.submerchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("submerchantId", distilled.to_value(req.submerchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_submerchant_profile_match(f) }, { res, mode => distilled.json_body<SubmerchantProfileUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

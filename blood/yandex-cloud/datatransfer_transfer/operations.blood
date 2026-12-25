@@ -18,6 +18,7 @@ pub fn activate_transfer(req: ActivateTransferRequest) -> ActivateTransferRespon
     target.push(":activate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateTransfer", method: "TransferService/ActivateTransfer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfer/{transferId}:activate")), ("yandex_cloud.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transferId", distilled.to_value(req.transfer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_transfer(req: CreateTransferRequest) -> CreateTransferResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateTransfer", method: "TransferService/CreateTransfer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn deactivate_transfer(req: DeactivateTransferRequest) -> DeactivateTransfer
     target.push(":deactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeactivateTransfer", method: "TransferService/DeactivateTransfer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfer/{transferId}:deactivate")), ("yandex_cloud.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transferId", distilled.to_value(req.transfer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeactivateTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn delete_transfer(req: DeleteTransferRequest) -> DeleteTransferResponse
     distilled.push_label(mut target, "transferId", req.transfer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteTransfer", method: "TransferService/DeleteTransfer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfer/{transferId}")), ("yandex_cloud.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transferId", distilled.to_value(req.transfer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn get_transfer(req: GetTransferRequest) -> GetTransferResponse
     distilled.push_label(mut target, "transferId", req.transfer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTransfer", method: "TransferService/GetTransfer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfer/{transferId}")), ("yandex_cloud.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transferId", distilled.to_value(req.transfer_id))], [], ["password", "raw"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -118,6 +123,7 @@ pub fn list_transfers(req: ListTransfersRequest) -> ListTransfersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTransfers", method: "TransferService/ListTransfers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfers/list/{folderId}")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["password", "raw"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -181,6 +187,7 @@ pub fn update_transfer(req: UpdateTransferRequest) -> UpdateTransferResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateTransfer", method: "TransferService/UpdateTransfer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/transfer/{transferId}")), ("yandex_cloud.transfer_id", .Str(req.transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transferId", distilled.to_value(req.transfer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

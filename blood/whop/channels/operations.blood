@@ -25,6 +25,7 @@ pub fn accept_channel(req: AcceptChannelRequest) -> ChannelMember
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.AcceptChannel", method: "Channels/AcceptChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/accept")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_channel_match(f) }, { res, mode => distilled.json_body<ChannelMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn create_channel(req: CreateChannelRequest) -> Channel
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateChannel", method: "Channels/CreateChannel", system: "whop-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteChannel", method: "Channels/DeleteChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn get_channel(req: GetChannelRequest) -> Channel
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetChannel", method: "Channels/GetChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn hide_channel(req: HideChannelRequest) -> ChannelMember
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.HideChannel", method: "Channels/HideChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/hide")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hide_channel_match(f) }, { res, mode => distilled.json_body<ChannelMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListChannels", method: "Channels/ListChannels", system: "whop-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count)), ("kind", distilled.to_value(req.kind)), ("support_role", distilled.told(req.support_role)), ("account_id", distilled.told(req.account_id)), ("external_id", distilled.told(req.external_id)), ("query", distilled.told(req.query)), ("status", distilled.told(req.status)), ("awaiting_reply", distilled.told(req.awaiting_reply)), ("unread", distilled.told(req.unread)), ("pinned", distilled.told(req.pinned)), ("viewed", distilled.told(req.viewed)), ("requested", distilled.told(req.requested)), ("has_messages", distilled.told(req.has_messages)), ("order", distilled.told(req.order)), ("include_members", distilled.told(req.include_members)), ("include_last_message", distilled.told(req.include_last_message)), ("direction", distilled.told(req.direction)), ("include_deleted", distilled.told(req.include_deleted)), ("updated_after", distilled.told(req.updated_after)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -290,6 +296,7 @@ pub fn mark_channel_unread(req: MarkChannelUnreadRequest) -> ChannelMember
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.MarkChannelUnread", method: "Channels/MarkChannelUnread", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/mark_unread")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_channel_unread_match(f) }, { res, mode => distilled.json_body<ChannelMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +334,7 @@ pub fn pin_channel(req: PinChannelRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.PinChannel", method: "Channels/PinChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/pin")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pin_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +371,7 @@ pub fn read_mark_channel(req: ReadMarkChannelRequest) -> ChannelMember
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReadMarkChannel", method: "Channels/ReadMarkChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/mark_read")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mark_channel_match(f) }, { res, mode => distilled.json_body<ChannelMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +398,7 @@ pub fn reopen_channel(req: ReopenChannelRequest) -> Channel
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ReopenChannel", method: "Channels/ReopenChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/reopen")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reopen_channel_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +425,7 @@ pub fn resolve_channel(req: ResolveChannelRequest) -> Channel
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ResolveChannel", method: "Channels/ResolveChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/resolve")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_channel_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +456,7 @@ pub fn unpin_channel(req: UnpinChannelRequest) -> ()
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnpinChannel", method: "Channels/UnpinChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}/unpin")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpin_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +498,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> Channel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateChannel", method: "Channels/UpdateChannel", system: "whop-api", attributes: [("url.template", .Str("/channels/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

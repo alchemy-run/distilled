@@ -27,6 +27,7 @@ pub fn create_sql(req: CreateSqlRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.CreateSql", method: "Surrealdb/CreateSql", system: "surrealdb-api", attributes: [("url.template", .Str("/sql"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SurrealDB.DeleteKey", method: "Surrealdb/DeleteKey", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}")), ("surrealdb.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn delete_key_by_id(req: DeleteKeyByIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "SurrealDB.DeleteKeyById", method: "Surrealdb/DeleteKeyById", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}/{id}")), ("surrealdb.table", .Str(req.table.clone())), ("surrealdb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("id", distilled.to_value(req.id)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_export(req: GetExportRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SurrealDB.GetExport", method: "Surrealdb/GetExport", system: "surrealdb-api", attributes: [("url.template", .Str("/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn get_health(req: GetHealthRequest) -> ()
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealDB.GetHealth", method: "Surrealdb/GetHealth", system: "surrealdb-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -146,6 +151,7 @@ pub fn get_key(req: GetKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SurrealDB.GetKey", method: "Surrealdb/GetKey", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}")), ("surrealdb.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("limit", distilled.told(req.limit)), ("start", distilled.told(req.start)), ("fields", distilled.told(req.fields)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -172,6 +178,7 @@ pub fn get_key_by_id(req: GetKeyByIdRequest) -> Vec<GetKeyByIdResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "SurrealDB.GetKeyById", method: "Surrealdb/GetKeyById", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}/{id}")), ("surrealdb.table", .Str(req.table.clone())), ("surrealdb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("id", distilled.to_value(req.id)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { res, mode => distilled.json_body<Vec<GetKeyByIdResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn get_status(req: GetStatusRequest) -> ()
     let target: str = "/status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealDB.GetStatus", method: "Surrealdb/GetStatus", system: "surrealdb-api", attributes: [("url.template", .Str("/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -202,6 +210,7 @@ pub fn get_version(req: GetVersionRequest) -> ()
     let target: str = "/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealDB.GetVersion", method: "Surrealdb/GetVersion", system: "surrealdb-api", attributes: [("url.template", .Str("/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn import(req: ImportRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.Import", method: "Surrealdb/Import", system: "surrealdb-api", attributes: [("url.template", .Str("/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -254,6 +264,7 @@ pub fn put_key(req: PutKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.PutKey", method: "Surrealdb/PutKey", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}")), ("surrealdb.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -286,6 +297,7 @@ pub fn put_key_by_id(req: PutKeyByIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.PutKeyById", method: "Surrealdb/PutKeyById", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}/{id}")), ("surrealdb.table", .Str(req.table.clone())), ("surrealdb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("id", distilled.to_value(req.id)), ("tags", distilled.told(req.tags)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -313,6 +325,7 @@ pub fn update_key(req: UpdateKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.UpdateKey", method: "Surrealdb/UpdateKey", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}")), ("surrealdb.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -342,6 +355,7 @@ pub fn update_key_by_id(req: UpdateKeyByIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.UpdateKeyById", method: "Surrealdb/UpdateKeyById", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}/{id}")), ("surrealdb.table", .Str(req.table.clone())), ("surrealdb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("id", distilled.to_value(req.id)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -371,6 +385,7 @@ pub fn update_key_by_id2(req: UpdateKeyByIdRequest2) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.UpdateKeyById2", method: "Surrealdb/UpdateKeyById2", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}/{id}")), ("surrealdb.table", .Str(req.table.clone())), ("surrealdb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("id", distilled.to_value(req.id)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)
@@ -398,6 +413,7 @@ pub fn update_key_by_table(req: UpdateKeyByTableRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "SurrealDB.UpdateKeyByTable", method: "Surrealdb/UpdateKeyByTable", system: "surrealdb-api", attributes: [("url.template", .Str("/key/{table}")), ("surrealdb.table", .Str(req.table.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("table", distilled.to_value(req.table)), ("Surreal-NS", distilled.told(req.n_s)), ("Surreal-DB", distilled.told(req.d_b))], [], [], []) }
     match move distilled.execute(op, to, call, { f => surrealdb.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail surrealdb.api_error(found.id, failure)

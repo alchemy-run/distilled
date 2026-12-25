@@ -34,6 +34,7 @@ pub fn archive_initiate_portability(req: ArchiveInitiatePortabilityRequest) -> A
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataportability.ArchiveInitiatePortability", method: "dataportability/ArchiveInitiatePortability", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataportability")), ("url.template", .Str("v1/portabilityArchive:initiate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_initiate_portability_match(f) }, { res, mode => distilled.json_body<ArchiveInitiatePortabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn cancel_archive_jobs(req: CancelArchiveJobsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataportability.CancelArchiveJobs", method: "dataportability/CancelArchiveJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataportability")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_archive_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn check_access_type(req: CheckAccessTypeRequest) -> CheckAccessTypeResponse
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataportability.CheckAccessType", method: "dataportability/CheckAccessType", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataportability")), ("url.template", .Str("v1/accessType:check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_access_type_match(f) }, { res, mode => distilled.json_body<CheckAccessTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn get_portability_archive_state_archive_jobs(req: GetPortabilityArchiveStat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataportability.GetPortabilityArchiveStateArchiveJobs", method: "dataportability/GetPortabilityArchiveStateArchiveJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataportability")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portability_archive_state_archive_jobs_match(f) }, { res, mode => distilled.json_body<PortabilityArchiveState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn reset_authorization(req: ResetAuthorizationRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataportability.ResetAuthorization", method: "dataportability/ResetAuthorization", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataportability")), ("url.template", .Str("v1/authorization:reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn retry_archive_jobs(req: RetryArchiveJobsRequest) -> RetryPortabilityArchi
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataportability.RetryArchiveJobs", method: "dataportability/RetryArchiveJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataportability")), ("url.template", .Str("v1/{+name}:retry")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_archive_jobs_match(f) }, { res, mode => distilled.json_body<RetryPortabilityArchiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

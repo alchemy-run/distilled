@@ -34,6 +34,7 @@ pub fn create_network(req: CreateNetworkRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNetwork", method: "Network/CreateNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteNetwork", method: "Network/DeleteNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn get_network(req: GetNetworkRequest) -> std.json.Value
     distilled.push_query(mut target, "networkId", req.network_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetNetwork", method: "Network/GetNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn get_networks_to_sync(req: GetNetworksToSyncRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetNetworksToSync", method: "Network/GetNetworksToSync", system: "dokploy-api", attributes: [("url.template", .Str("/network.networksToSync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_networks_to_sync_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn import_network(req: ImportNetworkRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ImportNetwork", method: "Network/ImportNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +177,7 @@ pub fn inspect_network(req: InspectNetworkRequest) -> std.json.Value
     distilled.push_query(mut target, "networkId", req.network_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.InspectNetwork", method: "Network/InspectNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.inspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inspect_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +206,7 @@ pub fn list_networks(req: ListNetworksRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListNetworks", method: "Network/ListNetworks", system: "dokploy-api", attributes: [("url.template", .Str("/network.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +237,7 @@ pub fn recreate_network(req: RecreateNetworkRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RecreateNetwork", method: "Network/RecreateNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.recreate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => recreate_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +267,7 @@ pub fn resync_network(req: ResyncNetworkRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ResyncNetwork", method: "Network/ResyncNetwork", system: "dokploy-api", attributes: [("url.template", .Str("/network.resync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resync_network_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

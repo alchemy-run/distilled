@@ -50,6 +50,7 @@ pub fn associate_agent_collaborator(req: AssociateAgentCollaboratorRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.AssociateAgentCollaborator", method: "BedrockAgent/AssociateAgentCollaborator", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], ["collaborationInstruction"], ["collaborationInstruction"], []) }
     match move distilled.execute(op, to, call, { f => associate_agent_collaborator_match(f) }, { res, mode => distilled.json_body<AssociateAgentCollaboratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +107,7 @@ pub fn associate_agent_knowledge_base(req: AssociateAgentKnowledgeBaseRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.AssociateAgentKnowledgeBase", method: "BedrockAgent/AssociateAgentKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_agent_knowledge_base_match(f) }, { res, mode => distilled.json_body<AssociateAgentKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +194,7 @@ pub fn create_agent(req: CreateAgentRequest) -> CreateAgentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateAgent", method: "BedrockAgent/CreateAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["instruction", "promptOverrideConfiguration"], ["instruction", "promptOverrideConfiguration"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_match(f) }, { res, mode => distilled.json_body<CreateAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +268,7 @@ pub fn create_agent_action_group(req: CreateAgentActionGroupRequest) -> CreateAg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateAgentActionGroup", method: "BedrockAgent/CreateAgentActionGroup", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/actiongroups/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], ["payload"], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_action_group_match(f) }, { res, mode => distilled.json_body<CreateAgentActionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +324,7 @@ pub fn create_agent_alias(req: CreateAgentAliasRequest) -> CreateAgentAliasRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateAgentAlias", method: "BedrockAgent/CreateAgentAlias", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentaliases/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_alias_match(f) }, { res, mode => distilled.json_body<CreateAgentAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +385,7 @@ pub fn create_data_source(req: CreateDataSourceRequest) -> CreateDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateDataSource", method: "BedrockAgent/CreateDataSource", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], ["exclusionFilters", "filters", "inclusionFilters", "inclusionPrefixes", "userAgent", "userAgentHeader"], ["exclusionFilters", "filters", "inclusionFilters", "inclusionPrefixes", "userAgent", "userAgentHeader"], []) }
     match move distilled.execute(op, to, call, { f => create_data_source_match(f) }, { res, mode => distilled.json_body<CreateDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +445,7 @@ pub fn create_flow(req: CreateFlowRequest) -> CreateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateFlow", method: "BedrockAgent/CreateFlow", system: "aws-api", attributes: [("url.template", .Str("/flows/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["definition"], ["definition"], []) }
     match move distilled.execute(op, to, call, { f => create_flow_match(f) }, { res, mode => distilled.json_body<CreateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +503,7 @@ pub fn create_flow_alias(req: CreateFlowAliasRequest) -> CreateFlowAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateFlowAlias", method: "BedrockAgent/CreateFlowAlias", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flow_alias_match(f) }, { res, mode => distilled.json_body<CreateFlowAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +558,7 @@ pub fn create_flow_version(req: CreateFlowVersionRequest) -> CreateFlowVersionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateFlowVersion", method: "BedrockAgent/CreateFlowVersion", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier))], [], ["definition"], []) }
     match move distilled.execute(op, to, call, { f => create_flow_version_match(f) }, { res, mode => distilled.json_body<CreateFlowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +644,7 @@ pub fn create_knowledge_base(req: CreateKnowledgeBaseRequest) -> CreateKnowledge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateKnowledgeBase", method: "BedrockAgent/CreateKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["generationContext", "graphArn", "indexArn", "indexName", "vectorBucketArn", "vectorIndexName"], ["generationContext", "graphArn", "indexArn", "indexName", "name", "vectorBucketArn", "vectorIndexName"], []) }
     match move distilled.execute(op, to, call, { f => create_knowledge_base_match(f) }, { res, mode => distilled.json_body<CreateKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +703,7 @@ pub fn create_prompt(req: CreatePromptRequest) -> CreatePromptResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreatePrompt", method: "BedrockAgent/CreatePrompt", system: "aws-api", attributes: [("url.template", .Str("/prompts/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["variants"], ["variants"], []) }
     match move distilled.execute(op, to, call, { f => create_prompt_match(f) }, { res, mode => distilled.json_body<CreatePromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +759,7 @@ pub fn create_prompt_version(req: CreatePromptVersionRequest) -> CreatePromptVer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreatePromptVersion", method: "BedrockAgent/CreatePromptVersion", system: "aws-api", attributes: [("url.template", .Str("/prompts/{promptIdentifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptIdentifier", distilled.to_value(req.prompt_identifier))], [], ["variants"], []) }
     match move distilled.execute(op, to, call, { f => create_prompt_version_match(f) }, { res, mode => distilled.json_body<CreatePromptVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +813,7 @@ pub fn create_retrieval_instruction(req: CreateRetrievalInstructionRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateRetrievalInstruction", method: "BedrockAgent/CreateRetrievalInstruction", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "instruction", "name"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => create_retrieval_instruction_match(f) }, { res, mode => distilled.json_body<CreateRetrievalInstructionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +867,7 @@ pub fn create_retrieval_instruction_version(req: CreateRetrievalInstructionVersi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateRetrievalInstructionVersion", method: "BedrockAgent/CreateRetrievalInstructionVersion", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/{retrievalInstructionId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("retrievalInstructionId", distilled.to_value(req.retrieval_instruction_id))], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => create_retrieval_instruction_version_match(f) }, { res, mode => distilled.json_body<CreateRetrievalInstructionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +932,7 @@ pub fn create_vpc_configuration(req: CreateVpcConfigurationRequest) -> CreateVpc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.CreateVpcConfiguration", method: "BedrockAgent/CreateVpcConfiguration", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/vpcconfigurations/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_configuration_match(f) }, { res, mode => distilled.json_body<CreateVpcConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +978,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> DeleteAgentResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteAgent", method: "BedrockAgent/DeleteAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_match(f) }, { res, mode => distilled.json_body<DeleteAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1027,7 @@ pub fn delete_agent_action_group(req: DeleteAgentActionGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteAgentActionGroup", method: "BedrockAgent/DeleteAgentActionGroup", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/actiongroups/{actionGroupId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("actionGroupId", distilled.to_value(req.action_group_id)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_action_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1069,7 @@ pub fn delete_agent_alias(req: DeleteAgentAliasRequest) -> DeleteAgentAliasRespo
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteAgentAlias", method: "BedrockAgent/DeleteAgentAlias", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentaliases/{agentAliasId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentAliasId", distilled.to_value(req.agent_alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_alias_match(f) }, { res, mode => distilled.json_body<DeleteAgentAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1115,7 @@ pub fn delete_agent_version(req: DeleteAgentVersionRequest) -> DeleteAgentVersio
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteAgentVersion", method: "BedrockAgent/DeleteAgentVersion", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_version_match(f) }, { res, mode => distilled.json_body<DeleteAgentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1139,6 +1158,7 @@ pub fn delete_data_source(req: DeleteDataSourceRequest) -> DeleteDataSourceRespo
     distilled.push_label(mut target, "dataSourceId", req.data_source_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteDataSource", method: "BedrockAgent/DeleteDataSource", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_source_match(f) }, { res, mode => distilled.json_body<DeleteDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1203,7 @@ pub fn delete_flow(req: DeleteFlowRequest) -> DeleteFlowResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteFlow", method: "BedrockAgent/DeleteFlow", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flow_match(f) }, { res, mode => distilled.json_body<DeleteFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1246,7 @@ pub fn delete_flow_alias(req: DeleteFlowAliasRequest) -> DeleteFlowAliasResponse
     distilled.push_label(mut target, "aliasIdentifier", req.alias_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteFlowAlias", method: "BedrockAgent/DeleteFlowAlias", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{aliasIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("aliasIdentifier", distilled.to_value(req.alias_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flow_alias_match(f) }, { res, mode => distilled.json_body<DeleteFlowAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1271,6 +1293,7 @@ pub fn delete_flow_version(req: DeleteFlowVersionRequest) -> DeleteFlowVersionRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteFlowVersion", method: "BedrockAgent/DeleteFlowVersion", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/versions/{flowVersion}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowVersion", distilled.to_value(req.flow_version)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flow_version_match(f) }, { res, mode => distilled.json_body<DeleteFlowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1337,7 @@ pub fn delete_knowledge_base(req: DeleteKnowledgeBaseRequest) -> DeleteKnowledge
     distilled.push_label(mut target, "knowledgeBaseId", req.knowledge_base_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteKnowledgeBase", method: "BedrockAgent/DeleteKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_knowledge_base_match(f) }, { res, mode => distilled.json_body<DeleteKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1392,7 @@ pub fn delete_knowledge_base_documents(req: DeleteKnowledgeBaseDocumentsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteKnowledgeBaseDocuments", method: "BedrockAgent/DeleteKnowledgeBaseDocuments", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/deleteDocuments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_knowledge_base_documents_match(f) }, { res, mode => distilled.json_body<DeleteKnowledgeBaseDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1417,6 +1442,7 @@ pub fn delete_prompt(req: DeletePromptRequest) -> DeletePromptResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeletePrompt", method: "BedrockAgent/DeletePrompt", system: "aws-api", attributes: [("url.template", .Str("/prompts/{promptIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptIdentifier", distilled.to_value(req.prompt_identifier)), ("promptVersion", distilled.told(req.prompt_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prompt_match(f) }, { res, mode => distilled.json_body<DeletePromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1487,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> DeleteResourc
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteResourcePolicy", method: "BedrockAgent/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("expectedRevisionId", distilled.told(req.expected_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1535,7 @@ pub fn delete_retrieval_instruction(req: DeleteRetrievalInstructionRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteRetrievalInstruction", method: "BedrockAgent/DeleteRetrievalInstruction", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/{retrievalInstructionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("retrievalInstructionId", distilled.to_value(req.retrieval_instruction_id)), ("retrievalInstructionVersion", distilled.told(req.retrieval_instruction_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_retrieval_instruction_match(f) }, { res, mode => distilled.json_body<DeleteRetrievalInstructionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1553,6 +1581,7 @@ pub fn delete_vpc_configuration(req: DeleteVpcConfigurationRequest) -> DeleteVpc
     distilled.push_label(mut target, "vpcConfigurationId", req.vpc_configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DeleteVpcConfiguration", method: "BedrockAgent/DeleteVpcConfiguration", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/vpcconfigurations/{vpcConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("vpcConfigurationId", distilled.to_value(req.vpc_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_configuration_match(f) }, { res, mode => distilled.json_body<DeleteVpcConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1627,7 @@ pub fn disassociate_agent_collaborator(req: DisassociateAgentCollaboratorRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DisassociateAgentCollaborator", method: "BedrockAgent/DisassociateAgentCollaborator", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/{collaboratorId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("collaboratorId", distilled.to_value(req.collaborator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_agent_collaborator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1673,7 @@ pub fn disassociate_agent_knowledge_base(req: DisassociateAgentKnowledgeBaseRequ
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.DisassociateAgentKnowledgeBase", method: "BedrockAgent/DisassociateAgentKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/{knowledgeBaseId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_agent_knowledge_base_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1682,6 +1713,7 @@ pub fn get_agent(req: GetAgentRequest) -> GetAgentResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetAgent", method: "BedrockAgent/GetAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], ["instruction", "promptOverrideConfiguration"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_match(f) }, { res, mode => distilled.json_body<GetAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1724,6 +1756,7 @@ pub fn get_agent_action_group(req: GetAgentActionGroupRequest) -> GetAgentAction
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetAgentActionGroup", method: "BedrockAgent/GetAgentActionGroup", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/actiongroups/{actionGroupId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("actionGroupId", distilled.to_value(req.action_group_id))], [], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_action_group_match(f) }, { res, mode => distilled.json_body<GetAgentActionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1797,7 @@ pub fn get_agent_alias(req: GetAgentAliasRequest) -> GetAgentAliasResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetAgentAlias", method: "BedrockAgent/GetAgentAlias", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentaliases/{agentAliasId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentAliasId", distilled.to_value(req.agent_alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_alias_match(f) }, { res, mode => distilled.json_body<GetAgentAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1806,6 +1840,7 @@ pub fn get_agent_collaborator(req: GetAgentCollaboratorRequest) -> GetAgentColla
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetAgentCollaborator", method: "BedrockAgent/GetAgentCollaborator", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/{collaboratorId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("collaboratorId", distilled.to_value(req.collaborator_id))], [], ["collaborationInstruction"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_collaborator_match(f) }, { res, mode => distilled.json_body<GetAgentCollaboratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1848,6 +1883,7 @@ pub fn get_agent_knowledge_base(req: GetAgentKnowledgeBaseRequest) -> GetAgentKn
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetAgentKnowledgeBase", method: "BedrockAgent/GetAgentKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/{knowledgeBaseId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_knowledge_base_match(f) }, { res, mode => distilled.json_body<GetAgentKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1888,6 +1924,7 @@ pub fn get_agent_version(req: GetAgentVersionRequest) -> GetAgentVersionResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetAgentVersion", method: "BedrockAgent/GetAgentVersion", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], [], ["instruction", "promptOverrideConfiguration"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_version_match(f) }, { res, mode => distilled.json_body<GetAgentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1964,7 @@ pub fn get_data_source(req: GetDataSourceRequest) -> GetDataSourceResponse
     distilled.push_label(mut target, "dataSourceId", req.data_source_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetDataSource", method: "BedrockAgent/GetDataSource", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], ["exclusionFilters", "filters", "inclusionFilters", "inclusionPrefixes", "userAgent", "userAgentHeader"], []) }
     match move distilled.execute(op, to, call, { f => get_data_source_match(f) }, { res, mode => distilled.json_body<GetDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1970,6 +2008,7 @@ pub fn get_flow(req: GetFlowRequest) -> GetFlowResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetFlow", method: "BedrockAgent/GetFlow", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("includedData", distilled.told(req.included_data))], [], ["definition", "expression"], []) }
     match move distilled.execute(op, to, call, { f => get_flow_match(f) }, { res, mode => distilled.json_body<GetFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2011,6 +2050,7 @@ pub fn get_flow_alias(req: GetFlowAliasRequest) -> GetFlowAliasResponse
     distilled.push_label(mut target, "aliasIdentifier", req.alias_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetFlowAlias", method: "BedrockAgent/GetFlowAlias", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{aliasIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("aliasIdentifier", distilled.to_value(req.alias_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flow_alias_match(f) }, { res, mode => distilled.json_body<GetFlowAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2056,6 +2096,7 @@ pub fn get_flow_version(req: GetFlowVersionRequest) -> GetFlowVersionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetFlowVersion", method: "BedrockAgent/GetFlowVersion", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/versions/{flowVersion}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("flowVersion", distilled.to_value(req.flow_version)), ("includedData", distilled.told(req.included_data))], [], ["definition"], []) }
     match move distilled.execute(op, to, call, { f => get_flow_version_match(f) }, { res, mode => distilled.json_body<GetFlowVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2098,6 +2139,7 @@ pub fn get_ingestion_job(req: GetIngestionJobRequest) -> GetIngestionJobResponse
     distilled.push_label(mut target, "ingestionJobId", req.ingestion_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetIngestionJob", method: "BedrockAgent/GetIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/{ingestionJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("ingestionJobId", distilled.to_value(req.ingestion_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_job_match(f) }, { res, mode => distilled.json_body<GetIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2135,6 +2177,7 @@ pub fn get_knowledge_base(req: GetKnowledgeBaseRequest) -> GetKnowledgeBaseRespo
     distilled.push_label(mut target, "knowledgeBaseId", req.knowledge_base_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetKnowledgeBase", method: "BedrockAgent/GetKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["generationContext", "graphArn", "indexArn", "indexName", "name", "vectorBucketArn", "vectorIndexName"], []) }
     match move distilled.execute(op, to, call, { f => get_knowledge_base_match(f) }, { res, mode => distilled.json_body<GetKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2186,6 +2229,7 @@ pub fn get_knowledge_base_documents(req: GetKnowledgeBaseDocumentsRequest) -> Ge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetKnowledgeBaseDocuments", method: "BedrockAgent/GetKnowledgeBaseDocuments", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents/getDocuments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_knowledge_base_documents_match(f) }, { res, mode => distilled.json_body<GetKnowledgeBaseDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2237,6 +2281,7 @@ pub fn get_prompt(req: GetPromptRequest) -> GetPromptResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetPrompt", method: "BedrockAgent/GetPrompt", system: "aws-api", attributes: [("url.template", .Str("/prompts/{promptIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptIdentifier", distilled.to_value(req.prompt_identifier)), ("promptVersion", distilled.told(req.prompt_version)), ("includedData", distilled.told(req.included_data))], [], ["variants"], []) }
     match move distilled.execute(op, to, call, { f => get_prompt_match(f) }, { res, mode => distilled.json_body<GetPromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2274,6 +2319,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetResourcePolicy", method: "BedrockAgent/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2315,6 +2361,7 @@ pub fn get_retrieval_instruction(req: GetRetrievalInstructionRequest) -> GetRetr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetRetrievalInstruction", method: "BedrockAgent/GetRetrievalInstruction", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/{retrievalInstructionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("retrievalInstructionId", distilled.to_value(req.retrieval_instruction_id)), ("retrievalInstructionVersion", distilled.told(req.retrieval_instruction_version))], [], ["description", "instruction", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_retrieval_instruction_match(f) }, { res, mode => distilled.json_body<GetRetrievalInstructionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2402,7 @@ pub fn get_vpc_configuration(req: GetVpcConfigurationRequest) -> GetVpcConfigura
     distilled.push_label(mut target, "vpcConfigurationId", req.vpc_configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.GetVpcConfiguration", method: "BedrockAgent/GetVpcConfiguration", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/vpcconfigurations/{vpcConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("vpcConfigurationId", distilled.to_value(req.vpc_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_configuration_match(f) }, { res, mode => distilled.json_body<GetVpcConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2409,6 +2457,7 @@ pub fn ingest_knowledge_base_documents(req: IngestKnowledgeBaseDocumentsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.IngestKnowledgeBaseDocuments", method: "BedrockAgent/IngestKnowledgeBaseDocuments", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], ["accessControlList", "data", "key", "numberValue", "stringListValue", "stringValue"], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_knowledge_base_documents_match(f) }, { res, mode => distilled.json_body<IngestKnowledgeBaseDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2506,7 @@ pub fn list_agent_action_groups(req: ListAgentActionGroupsRequest) -> ListAgentA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListAgentActionGroups", method: "BedrockAgent/ListAgentActionGroups", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/actiongroups/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_action_groups_match(f) }, { res, mode => distilled.json_body<ListAgentActionGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2536,6 +2586,7 @@ pub fn list_agent_aliases(req: ListAgentAliasesRequest) -> ListAgentAliasesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListAgentAliases", method: "BedrockAgent/ListAgentAliases", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentaliases/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_aliases_match(f) }, { res, mode => distilled.json_body<ListAgentAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2668,7 @@ pub fn list_agent_collaborators(req: ListAgentCollaboratorsRequest) -> ListAgent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListAgentCollaborators", method: "BedrockAgent/ListAgentCollaborators", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], [], ["collaborationInstruction"], []) }
     match move distilled.execute(op, to, call, { f => list_agent_collaborators_match(f) }, { res, mode => distilled.json_body<ListAgentCollaboratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2698,6 +2750,7 @@ pub fn list_agent_knowledge_bases(req: ListAgentKnowledgeBasesRequest) -> ListAg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListAgentKnowledgeBases", method: "BedrockAgent/ListAgentKnowledgeBases", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_knowledge_bases_match(f) }, { res, mode => distilled.json_body<ListAgentKnowledgeBasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2773,6 +2826,7 @@ pub fn list_agents(req: ListAgentsRequest) -> ListAgentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListAgents", method: "BedrockAgent/ListAgents", system: "aws-api", attributes: [("url.template", .Str("/agents/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agents_match(f) }, { res, mode => distilled.json_body<ListAgentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2851,6 +2905,7 @@ pub fn list_agent_versions(req: ListAgentVersionsRequest) -> ListAgentVersionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListAgentVersions", method: "BedrockAgent/ListAgentVersions", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_versions_match(f) }, { res, mode => distilled.json_body<ListAgentVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2930,6 +2985,7 @@ pub fn list_data_sources(req: ListDataSourcesRequest) -> ListDataSourcesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListDataSources", method: "BedrockAgent/ListDataSources", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3008,6 +3064,7 @@ pub fn list_flow_aliases(req: ListFlowAliasesRequest) -> ListFlowAliasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListFlowAliases", method: "BedrockAgent/ListFlowAliases", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flow_aliases_match(f) }, { res, mode => distilled.json_body<ListFlowAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3084,6 +3141,7 @@ pub fn list_flows(req: ListFlowsRequest) -> ListFlowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListFlows", method: "BedrockAgent/ListFlows", system: "aws-api", attributes: [("url.template", .Str("/flows/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flows_match(f) }, { res, mode => distilled.json_body<ListFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3163,6 +3221,7 @@ pub fn list_flow_versions(req: ListFlowVersionsRequest) -> ListFlowVersionsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListFlowVersions", method: "BedrockAgent/ListFlowVersions", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flow_versions_match(f) }, { res, mode => distilled.json_body<ListFlowVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3247,6 +3306,7 @@ pub fn list_ingestion_jobs(req: ListIngestionJobsRequest) -> ListIngestionJobsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListIngestionJobs", method: "BedrockAgent/ListIngestionJobs", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestion_jobs_match(f) }, { res, mode => distilled.json_body<ListIngestionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3393,7 @@ pub fn list_knowledge_base_documents(req: ListKnowledgeBaseDocumentsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListKnowledgeBaseDocuments", method: "BedrockAgent/ListKnowledgeBaseDocuments", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_knowledge_base_documents_match(f) }, { res, mode => distilled.json_body<ListKnowledgeBaseDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3410,6 +3471,7 @@ pub fn list_knowledge_bases(req: ListKnowledgeBasesRequest) -> ListKnowledgeBase
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListKnowledgeBases", method: "BedrockAgent/ListKnowledgeBases", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_knowledge_bases_match(f) }, { res, mode => distilled.json_body<ListKnowledgeBasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3492,6 +3554,7 @@ pub fn list_prompts(req: ListPromptsRequest) -> ListPromptsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListPrompts", method: "BedrockAgent/ListPrompts", system: "aws-api", attributes: [("url.template", .Str("/prompts/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptIdentifier", distilled.told(req.prompt_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prompts_match(f) }, { res, mode => distilled.json_body<ListPromptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3570,6 +3633,7 @@ pub fn list_retrieval_instructions(req: ListRetrievalInstructionsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListRetrievalInstructions", method: "BedrockAgent/ListRetrievalInstructions", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_retrieval_instructions_match(f) }, { res, mode => distilled.json_body<ListRetrievalInstructionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3649,6 +3713,7 @@ pub fn list_retrieval_instruction_versions(req: ListRetrievalInstructionVersions
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListRetrievalInstructionVersions", method: "BedrockAgent/ListRetrievalInstructionVersions", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/{retrievalInstructionId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("retrievalInstructionId", distilled.to_value(req.retrieval_instruction_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_retrieval_instruction_versions_match(f) }, { res, mode => distilled.json_body<ListRetrievalInstructionVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3720,6 +3785,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListTagsForResource", method: "BedrockAgent/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3768,6 +3834,7 @@ pub fn list_vpc_configurations(req: ListVpcConfigurationsRequest) -> ListVpcConf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ListVpcConfigurations", method: "BedrockAgent/ListVpcConfigurations", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/vpcconfigurations/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("status", distilled.told(req.status_filter)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_configurations_match(f) }, { res, mode => distilled.json_body<ListVpcConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3844,6 +3911,7 @@ pub fn prepare_agent(req: PrepareAgentRequest) -> PrepareAgentResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.PrepareAgent", method: "BedrockAgent/PrepareAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prepare_agent_match(f) }, { res, mode => distilled.json_body<PrepareAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3891,6 +3959,7 @@ pub fn prepare_flow(req: PrepareFlowRequest) -> PrepareFlowResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.PrepareFlow", method: "BedrockAgent/PrepareFlow", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prepare_flow_match(f) }, { res, mode => distilled.json_body<PrepareFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3942,6 +4011,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.PutResourcePolicy", method: "BedrockAgent/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3996,6 +4066,7 @@ pub fn start_ingestion_job(req: StartIngestionJobRequest) -> StartIngestionJobRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.StartIngestionJob", method: "BedrockAgent/StartIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ingestion_job_match(f) }, { res, mode => distilled.json_body<StartIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4043,6 +4114,7 @@ pub fn stop_ingestion_job(req: StopIngestionJobRequest) -> StopIngestionJobRespo
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.StopIngestionJob", method: "BedrockAgent/StopIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}/ingestionjobs/{ingestionJobId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("ingestionJobId", distilled.to_value(req.ingestion_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_ingestion_job_match(f) }, { res, mode => distilled.json_body<StopIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4091,6 +4163,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.TagResource", method: "BedrockAgent/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4130,6 +4203,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UntagResource", method: "BedrockAgent/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4190,6 +4264,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> UpdateAgentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateAgent", method: "BedrockAgent/UpdateAgent", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], ["instruction", "promptOverrideConfiguration"], ["instruction", "promptOverrideConfiguration"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_match(f) }, { res, mode => distilled.json_body<UpdateAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4251,6 +4326,7 @@ pub fn update_agent_action_group(req: UpdateAgentActionGroupRequest) -> UpdateAg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateAgentActionGroup", method: "BedrockAgent/UpdateAgentActionGroup", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/actiongroups/{actionGroupId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("actionGroupId", distilled.to_value(req.action_group_id))], ["payload"], ["payload"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_action_group_match(f) }, { res, mode => distilled.json_body<UpdateAgentActionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4306,6 +4382,7 @@ pub fn update_agent_alias(req: UpdateAgentAliasRequest) -> UpdateAgentAliasRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateAgentAlias", method: "BedrockAgent/UpdateAgentAlias", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentaliases/{agentAliasId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentAliasId", distilled.to_value(req.agent_alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_alias_match(f) }, { res, mode => distilled.json_body<UpdateAgentAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4363,6 +4440,7 @@ pub fn update_agent_collaborator(req: UpdateAgentCollaboratorRequest) -> UpdateA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateAgentCollaborator", method: "BedrockAgent/UpdateAgentCollaborator", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/{collaboratorId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("collaboratorId", distilled.to_value(req.collaborator_id))], ["collaborationInstruction"], ["collaborationInstruction"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_collaborator_match(f) }, { res, mode => distilled.json_body<UpdateAgentCollaboratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4416,6 +4494,7 @@ pub fn update_agent_knowledge_base(req: UpdateAgentKnowledgeBaseRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateAgentKnowledgeBase", method: "BedrockAgent/UpdateAgentKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/agents/{agentId}/agentversions/{agentVersion}/knowledgebases/{knowledgeBaseId}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id)), ("agentVersion", distilled.to_value(req.agent_version)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_knowledge_base_match(f) }, { res, mode => distilled.json_body<UpdateAgentKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4471,6 +4550,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateDataSource", method: "BedrockAgent/UpdateDataSource", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}/datasources/{dataSourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], ["exclusionFilters", "filters", "inclusionFilters", "inclusionPrefixes", "userAgent", "userAgentHeader"], ["exclusionFilters", "filters", "inclusionFilters", "inclusionPrefixes", "userAgent", "userAgentHeader"], []) }
     match move distilled.execute(op, to, call, { f => update_data_source_match(f) }, { res, mode => distilled.json_body<UpdateDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4529,6 +4609,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateFlow", method: "BedrockAgent/UpdateFlow", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier))], ["definition"], ["definition"], []) }
     match move distilled.execute(op, to, call, { f => update_flow_match(f) }, { res, mode => distilled.json_body<UpdateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4586,6 +4667,7 @@ pub fn update_flow_alias(req: UpdateFlowAliasRequest) -> UpdateFlowAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateFlowAlias", method: "BedrockAgent/UpdateFlowAlias", system: "aws-api", attributes: [("url.template", .Str("/flows/{flowIdentifier}/aliases/{aliasIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flowIdentifier", distilled.to_value(req.flow_identifier)), ("aliasIdentifier", distilled.to_value(req.alias_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_alias_match(f) }, { res, mode => distilled.json_body<UpdateFlowAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4648,6 +4730,7 @@ pub fn update_knowledge_base(req: UpdateKnowledgeBaseRequest) -> UpdateKnowledge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateKnowledgeBase", method: "BedrockAgent/UpdateKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgebases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], ["generationContext", "graphArn", "indexArn", "indexName", "name", "vectorBucketArn", "vectorIndexName"], ["generationContext", "graphArn", "indexArn", "indexName", "name", "vectorBucketArn", "vectorIndexName"], []) }
     match move distilled.execute(op, to, call, { f => update_knowledge_base_match(f) }, { res, mode => distilled.json_body<UpdateKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4706,6 +4789,7 @@ pub fn update_prompt(req: UpdatePromptRequest) -> UpdatePromptResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdatePrompt", method: "BedrockAgent/UpdatePrompt", system: "aws-api", attributes: [("url.template", .Str("/prompts/{promptIdentifier}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("promptIdentifier", distilled.to_value(req.prompt_identifier))], ["variants"], ["variants"], []) }
     match move distilled.execute(op, to, call, { f => update_prompt_match(f) }, { res, mode => distilled.json_body<UpdatePromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4757,6 +4841,7 @@ pub fn update_retrieval_instruction(req: UpdateRetrievalInstructionRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.UpdateRetrievalInstruction", method: "BedrockAgent/UpdateRetrievalInstruction", system: "aws-api", attributes: [("url.template", .Str("/retrievalinstructions/{retrievalInstructionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("retrievalInstructionId", distilled.to_value(req.retrieval_instruction_id))], ["description", "instruction"], ["name"], []) }
     match move distilled.execute(op, to, call, { f => update_retrieval_instruction_match(f) }, { res, mode => distilled.json_body<UpdateRetrievalInstructionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4798,6 +4883,7 @@ pub fn validate_flow_definition(req: ValidateFlowDefinitionRequest) -> ValidateF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockAgent.ValidateFlowDefinition", method: "BedrockAgent/ValidateFlowDefinition", system: "aws-api", attributes: [("url.template", .Str("/flows/validate-definition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["definition"], ["expression"], []) }
     match move distilled.execute(op, to, call, { f => validate_flow_definition_match(f) }, { res, mode => distilled.json_body<ValidateFlowDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

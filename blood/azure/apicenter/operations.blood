@@ -35,6 +35,7 @@ pub fn api_definitions_create_or_update(req: ApiDefinitionsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.ApiDefinitionsCreateOrUpdate", method: "Apicenter/ApiDefinitionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}/definitions/{definitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone())), ("azure.definition_name", .Str(req.definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name)), ("definitionName", distilled.to_value(req.definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiDefinitionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn apis_create_or_update(req: ApisCreateOrUpdateRequest) -> ApisCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.ApisCreateOrUpdate", method: "Apicenter/ApisCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApisCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn api_versions_create_or_update(req: ApiVersionsCreateOrUpdateRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.ApiVersionsCreateOrUpdate", method: "Apicenter/ApiVersionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiVersionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn delete_api_definition(req: DeleteApiDefinitionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteApiDefinition", method: "Apicenter/DeleteApiDefinition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}/definitions/{definitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone())), ("azure.definition_name", .Str(req.definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name)), ("definitionName", distilled.to_value(req.definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn delete_apis(req: DeleteApisRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteApis", method: "Apicenter/DeleteApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -175,6 +180,7 @@ pub fn delete_api_version(req: DeleteApiVersionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteApiVersion", method: "Apicenter/DeleteApiVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteDeployment", method: "Apicenter/DeleteDeployment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/deployments/{deploymentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +232,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteEnvironment", method: "Apicenter/DeleteEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn delete_metadata_schema(req: DeleteMetadataSchemaRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteMetadataSchema", method: "Apicenter/DeleteMetadataSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/metadataSchemas/{metadataSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metadata_schema_name", .Str(req.metadata_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("metadataSchemaName", distilled.to_value(req.metadata_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -267,6 +276,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteService", method: "Apicenter/DeleteService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +299,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apicenter.DeleteWorkspace", method: "Apicenter/DeleteWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +332,7 @@ pub fn deployments_create_or_update(req: DeploymentsCreateOrUpdateRequest) -> De
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.DeploymentsCreateOrUpdate", method: "Apicenter/DeploymentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/deployments/{deploymentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -351,6 +363,7 @@ pub fn environments_create_or_update(req: EnvironmentsCreateOrUpdateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.EnvironmentsCreateOrUpdate", method: "Apicenter/EnvironmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -388,6 +401,7 @@ pub fn export_api_definition_specification(req: ExportApiDefinitionSpecification
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Apicenter.ExportApiDefinitionSpecification", method: "Apicenter/ExportApiDefinitionSpecification", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}/definitions/{definitionName}/exportSpecification")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone())), ("azure.definition_name", .Str(req.definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name)), ("definitionName", distilled.to_value(req.definition_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => export_api_definition_specification_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -423,6 +437,7 @@ pub fn export_service_metadata_schema(req: ExportServiceMetadataSchemaRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.ExportServiceMetadataSchema", method: "Apicenter/ExportServiceMetadataSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/exportMetadataSchema")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => export_service_metadata_schema_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -451,6 +466,7 @@ pub fn get_api_definition(req: GetApiDefinitionRequest) -> GetApiDefinitionRespo
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetApiDefinition", method: "Apicenter/GetApiDefinition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}/definitions/{definitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone())), ("azure.definition_name", .Str(req.definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name)), ("definitionName", distilled.to_value(req.definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApiDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -475,6 +491,7 @@ pub fn get_apis(req: GetApisRequest) -> GetApisResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetApis", method: "Apicenter/GetApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -501,6 +518,7 @@ pub fn get_api_version(req: GetApiVersionRequest) -> GetApiVersionResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetApiVersion", method: "Apicenter/GetApiVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApiVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -527,6 +545,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetDeployment", method: "Apicenter/GetDeployment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/deployments/{deploymentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -551,6 +570,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> GetEnvironmentResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetEnvironment", method: "Apicenter/GetEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -573,6 +593,7 @@ pub fn get_metadata_schema(req: GetMetadataSchemaRequest) -> GetMetadataSchemaRe
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetMetadataSchema", method: "Apicenter/GetMetadataSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/metadataSchemas/{metadataSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metadata_schema_name", .Str(req.metadata_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("metadataSchemaName", distilled.to_value(req.metadata_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMetadataSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -593,6 +614,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetService", method: "Apicenter/GetService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -615,6 +637,7 @@ pub fn get_workspace(req: GetWorkspaceRequest) -> GetWorkspaceResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apicenter.GetWorkspace", method: "Apicenter/GetWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -659,6 +682,7 @@ pub fn import_api_definition_specification(req: ImportApiDefinitionSpecification
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.ImportApiDefinitionSpecification", method: "Apicenter/ImportApiDefinitionSpecification", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}/definitions/{definitionName}/importSpecification")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone())), ("azure.definition_name", .Str(req.definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name)), ("definitionName", distilled.to_value(req.definition_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => import_api_definition_specification_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -690,6 +714,7 @@ pub fn list_api_definitions(req: ListApiDefinitionsRequest) -> ApiDefinitionList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListApiDefinitions", method: "Apicenter/ListApiDefinitions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions/{versionName}/definitions")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("versionName", distilled.to_value(req.version_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiDefinitionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -751,6 +776,7 @@ pub fn list_apis(req: ListApisRequest) -> ApiListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListApis", method: "Apicenter/ListApis", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -814,6 +840,7 @@ pub fn list_api_versions(req: ListApiVersionsRequest) -> ApiVersionListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListApiVersions", method: "Apicenter/ListApiVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -877,6 +904,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> DeploymentListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListDeployments", method: "Apicenter/ListDeployments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/apis/{apiName}/deployments")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.api_name", .Str(req.api_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("apiName", distilled.to_value(req.api_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -938,6 +966,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> EnvironmentListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListEnvironments", method: "Apicenter/ListEnvironments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}/environments")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -997,6 +1026,7 @@ pub fn list_metadata_schemas(req: ListMetadataSchemasRequest) -> MetadataSchemaL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListMetadataSchemas", method: "Apicenter/ListMetadataSchemas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/metadataSchemas")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataSchemaListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1047,6 +1077,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListOperations", method: "Apicenter/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ApiCenter/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1101,6 +1132,7 @@ pub fn list_service_by_resource_group(req: ListServiceByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListServiceByResourceGroup", method: "Apicenter/ListServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1153,6 +1185,7 @@ pub fn list_service_by_subscription(req: ListServiceBySubscriptionRequest) -> Se
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListServiceBySubscription", method: "Apicenter/ListServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ApiCenter/services")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1212,6 +1245,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> WorkspaceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Apicenter.ListWorkspaces", method: "Apicenter/ListWorkspaces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1274,6 +1308,7 @@ pub fn metadata_schemas_create_or_update(req: MetadataSchemasCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.MetadataSchemasCreateOrUpdate", method: "Apicenter/MetadataSchemasCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/metadataSchemas/{metadataSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metadata_schema_name", .Str(req.metadata_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("metadataSchemaName", distilled.to_value(req.metadata_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataSchemasCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1303,6 +1338,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> Services
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.ServicesCreateOrUpdate", method: "Apicenter/ServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1330,6 +1366,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.UpdateService", method: "Apicenter/UpdateService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1358,6 +1395,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Apicenter.WorkspacesCreateOrUpdate", method: "Apicenter/WorkspacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiCenter/services/{serviceName}/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ApiCenter")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.service_name", .Str(req.service_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("serviceName", distilled.to_value(req.service_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspacesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -20,6 +20,7 @@ pub fn create_users_credentials_review_complete(req: CreateUsersCredentialsRevie
     target.push("/credentials_review_complete/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersCredentialsReviewComplete", method: "Users/CreateUsersCredentialsReviewComplete", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/credentials_review_complete/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_users_integrations_codex(req: CreateUsersIntegrationsCodexRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersIntegrationsCodex", method: "Users/CreateUsersIntegrationsCodex", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/codex/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["access_token", "id_token", "refresh_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_integrations_codex_match(f) }, { res, mode => distilled.json_body<UserCodexIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +81,7 @@ pub fn create_users_integrations_github_prepare_callback(req: CreateUsersIntegra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersIntegrationsGithubPrepareCallback", method: "Users/CreateUsersIntegrationsGithubPrepareCallback", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/prepare_callback/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn create_users_onboarding_skip(req: CreateUsersOnboardingSkipRequest) -> Us
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersOnboardingSkip", method: "Users/CreateUsersOnboardingSkip", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/onboarding/skip/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], ["api_token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn create_users_push_token(req: CreateUsersPushTokenRequest) -> UserPushToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersPushToken", method: "Users/CreateUsersPushToken", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/push_tokens/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserPushTokenItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn create_users_request_email_verification(req: CreateUsersRequestEmailVerif
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersRequestEmailVerification", method: "Users/CreateUsersRequestEmailVerification", system: "posthog-api", attributes: [("url.template", .Str("/api/users/request_email_verification/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_request_email_verification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +234,7 @@ pub fn create_users_scene_personalisation(req: CreateUsersScenePersonalisationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersScenePersonalisation", method: "Users/CreateUsersScenePersonalisation", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/scene_personalisation/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_scene_personalisation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +278,7 @@ pub fn create_users_signal_autonomy(req: CreateUsersSignalAutonomyRequest) -> Si
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersSignalAutonomy", method: "Users/CreateUsersSignalAutonomy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{user_id}/signal_autonomy/")), ("posthog.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_signal_autonomy_match(f) }, { res, mode => distilled.json_body<SignalUserAutonomyConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +333,7 @@ pub fn create_users_two_factor_backup_code(req: CreateUsersTwoFactorBackupCodeRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersTwoFactorBackupCode", method: "Users/CreateUsersTwoFactorBackupCode", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/two_factor_backup_codes/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_two_factor_backup_code_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +387,7 @@ pub fn create_users_validate2fa(req: CreateUsersValidate2faRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateUsersValidate2fa", method: "Users/CreateUsersValidate2fa", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/validate_2fa/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_validate2fa_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +416,7 @@ pub fn get_user(req: GetUserRequest) -> UserOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUser", method: "Users/GetUser", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], ["api_token"], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<UserOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +442,7 @@ pub fn get_users_github_login(req: GetUsersGithubLoginRequest) -> UserGithubLogi
     target.push("/github_login/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersGithubLogin", method: "Users/GetUsersGithubLogin", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/github_login/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_github_login_match(f) }, { res, mode => distilled.json_body<UserGithubLogin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +468,7 @@ pub fn get_users_hedgehog_config(req: GetUsersHedgehogConfigRequest) -> ()
     target.push("/hedgehog_config/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersHedgehogConfig", method: "Users/GetUsersHedgehogConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/hedgehog_config/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_hedgehog_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +490,7 @@ pub fn get_users_integrations_codex(req: GetUsersIntegrationsCodexRequest) -> Us
     target.push("/integrations/codex/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersIntegrationsCodex", method: "Users/GetUsersIntegrationsCodex", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/codex/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserCodexIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -506,6 +520,7 @@ pub fn get_users_integrations_github_branch(req: GetUsersIntegrationsGithubBranc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersIntegrationsGithubBranch", method: "Users/GetUsersIntegrationsGithubBranch", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/{installation_id}/branches/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("installation_id", distilled.to_value(req.installation_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("repo", distilled.to_value(req.repo)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -537,6 +552,7 @@ pub fn get_users_integrations_github_repos(req: GetUsersIntegrationsGithubReposR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersIntegrationsGithubRepos", method: "Users/GetUsersIntegrationsGithubRepos", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/{installation_id}/repos/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("installation_id", distilled.to_value(req.installation_id)), ("compact", distilled.told(req.compact)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubReposResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -556,6 +572,7 @@ pub fn get_users_integrations_slack_linkable_workspace(req: GetUsersIntegrations
     target.push("/integrations/slack/linkable_workspaces/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersIntegrationsSlackLinkableWorkspace", method: "Users/GetUsersIntegrationsSlackLinkableWorkspace", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/slack/linkable_workspaces/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserSlackLinkableWorkspaceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -580,6 +597,7 @@ pub fn get_users_signal_autonomy(req: GetUsersSignalAutonomyRequest) -> SignalUs
     target.push("/signal_autonomy/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersSignalAutonomy", method: "Users/GetUsersSignalAutonomy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{user_id}/signal_autonomy/")), ("posthog.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_signal_autonomy_match(f) }, { res, mode => distilled.json_body<SignalUserAutonomyConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +623,7 @@ pub fn get_users_start2fa_setup(req: GetUsersStart2faSetupRequest) -> ()
     target.push("/start_2fa_setup/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersStart2faSetup", method: "Users/GetUsersStart2faSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/start_2fa_setup/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_start2fa_setup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +650,7 @@ pub fn get_users_two_factor_status(req: GetUsersTwoFactorStatusRequest) -> TwoFa
     target.push("/two_factor_status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUsersTwoFactorStatus", method: "Users/GetUsersTwoFactorStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/two_factor_status/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_two_factor_status_match(f) }, { res, mode => distilled.json_body<TwoFactorStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +675,7 @@ pub fn install_users_integrations_github_requests_destroy(req: InstallUsersInteg
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.InstallUsersIntegrationsGithubRequestsDestroy", method: "Users/InstallUsersIntegrationsGithubRequestsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/install_requests/{request_id}/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("request_id", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -686,6 +707,7 @@ pub fn list_users(req: ListUsersRequest) -> PaginatedUserListOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListUsers", method: "Users/ListUsers", system: "posthog-api", attributes: [("url.template", .Str("/api/users/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.told(req.email)), ("is_staff", distilled.told(req.is_staff)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], ["api_token"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<PaginatedUserListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +745,7 @@ pub fn list_users_integrations(req: ListUsersIntegrationsRequest) -> PaginatedUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListUsersIntegrations", method: "Users/ListUsersIntegrations", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedUserGitHubIntegrationListResponseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -745,6 +768,7 @@ pub fn list_users_login_sessions(req: ListUsersLoginSessionsRequest) -> Vec<User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListUsersLoginSessions", method: "Users/ListUsersLoginSessions", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/login_sessions/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("email", distilled.told(req.email)), ("is_staff", distilled.told(req.is_staff))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<UserAuthSession>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -765,6 +789,7 @@ pub fn login_user_sessions_destroy(req: LoginUserSessionsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LoginUserSessionsDestroy", method: "Users/LoginUserSessionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/login_sessions/{session_id}/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -789,6 +814,7 @@ pub fn signal_user_autonomy_destroy(req: SignalUserAutonomyDestroyRequest) -> ()
     target.push("/signal_autonomy/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.SignalUserAutonomyDestroy", method: "Users/SignalUserAutonomyDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{user_id}/signal_autonomy/")), ("posthog.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => signal_user_autonomy_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -844,6 +870,7 @@ pub fn update_user(req: UpdateUserRequest) -> UserOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateUser", method: "Users/UpdateUser", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], ["api_token"], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UserOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +924,7 @@ pub fn update_users_hedgehog_config_partial(req: UpdateUsersHedgehogConfigPartia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateUsersHedgehogConfigPartial", method: "Users/UpdateUsersHedgehogConfigPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/hedgehog_config/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_hedgehog_config_partial_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +979,7 @@ pub fn update_users_partial(req: UpdateUsersPartialRequest) -> UserOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateUsersPartial", method: "Users/UpdateUsersPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], ["api_token"], []) }
     match move distilled.execute(op, to, call, { f => update_users_partial_match(f) }, { res, mode => distilled.json_body<UserOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1013,7 @@ pub fn update_users_product_intro_seen_partial(req: UpdateUsersProductIntroSeenP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateUsersProductIntroSeenPartial", method: "Users/UpdateUsersProductIntroSeenPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/product_intro_seen/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Map<str, bool>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1029,6 +1059,7 @@ pub fn users_cancel_email_change_request_partial_update(req: UsersCancelEmailCha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersCancelEmailChangeRequestPartialUpdate", method: "Users/UsersCancelEmailChangeRequestPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/cancel_email_change_request/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => users_cancel_email_change_request_partial_update_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1085,7 @@ pub fn users_destroy(req: UsersDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.UsersDestroy", method: "Users/UsersDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => users_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1112,7 @@ pub fn users_integrations_codex_destroy(req: UsersIntegrationsCodexDestroyReques
     target.push("/integrations/codex/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsCodexDestroy", method: "Users/UsersIntegrationsCodexDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/codex/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => users_integrations_codex_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1135,7 @@ pub fn users_integrations_github_destroy(req: UsersIntegrationsGithubDestroyRequ
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsGithubDestroy", method: "Users/UsersIntegrationsGithubDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/{installation_id}/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("installation_id", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1121,6 +1155,7 @@ pub fn users_integrations_github_install_requests_retrieve(req: UsersIntegration
     target.push("/integrations/github/install_requests/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsGithubInstallRequestsRetrieve", method: "Users/UsersIntegrationsGithubInstallRequestsRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/install_requests/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubInstallRequestListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1140,6 +1175,7 @@ pub fn users_integrations_github_repos_refresh_create(req: UsersIntegrationsGith
     target.push("/repos/refresh/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsGithubReposRefreshCreate", method: "Users/UsersIntegrationsGithubReposRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/{installation_id}/repos/refresh/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("installation_id", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GitHubReposRefreshResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1178,6 +1214,7 @@ pub fn users_integrations_github_start_create(req: UsersIntegrationsGithubStartC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsGithubStartCreate", method: "Users/UsersIntegrationsGithubStartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/github/start/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserGitHubLinkStartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1197,6 +1234,7 @@ pub fn users_integrations_slack_destroy(req: UsersIntegrationsSlackDestroyReques
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsSlackDestroy", method: "Users/UsersIntegrationsSlackDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/slack/{slack_user_id}/")), ("posthog.uuid", .Str(req.uuid.clone())), ("posthog.slack_user_id", .Str(req.slack_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("slack_user_id", distilled.to_value(req.slack_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1227,6 +1265,7 @@ pub fn users_integrations_slack_start_create(req: UsersIntegrationsSlackStartCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersIntegrationsSlackStartCreate", method: "Users/UsersIntegrationsSlackStartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/integrations/slack/start/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserSlackLinkStartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1245,6 +1284,7 @@ pub fn users_login_sessions_revoke_others_create(req: UsersLoginSessionsRevokeOt
     target.push("/login_sessions/revoke_others/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.UsersLoginSessionsRevokeOthersCreate", method: "Users/UsersLoginSessionsRevokeOthersCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/login_sessions/revoke_others/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RevokeOtherSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1268,6 +1308,7 @@ pub fn users_push_tokens_unregister_create(req: UsersPushTokensUnregisterCreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersPushTokensUnregisterCreate", method: "Users/UsersPushTokensUnregisterCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/push_tokens/unregister/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1317,6 +1358,7 @@ pub fn users_two_factor_disable_create(req: UsersTwoFactorDisableCreateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersTwoFactorDisableCreate", method: "Users/UsersTwoFactorDisableCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/two_factor_disable/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => users_two_factor_disable_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1385,7 @@ pub fn users_two_factor_start_setup_retrieve(req: UsersTwoFactorStartSetupRetrie
     target.push("/two_factor_start_setup/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.UsersTwoFactorStartSetupRetrieve", method: "Users/UsersTwoFactorStartSetupRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/two_factor_start_setup/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => users_two_factor_start_setup_retrieve_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1395,6 +1438,7 @@ pub fn users_two_factor_validate_create(req: UsersTwoFactorValidateCreateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersTwoFactorValidateCreate", method: "Users/UsersTwoFactorValidateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/{uuid}/two_factor_validate/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["current_password", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => users_two_factor_validate_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1470,7 @@ pub fn users_verify_email_create(req: UsersVerifyEmailCreateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UsersVerifyEmailCreate", method: "Users/UsersVerifyEmailCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/users/verify_email/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => users_verify_email_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

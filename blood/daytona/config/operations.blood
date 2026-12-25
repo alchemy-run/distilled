@@ -15,6 +15,7 @@ pub fn get_config_controller_config(req: GetConfigControllerConfigRequest) -> Da
     let target: str = "/config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetConfigControllerConfig", method: "Config/GetConfigControllerConfig", system: "daytona-api", attributes: [("url.template", .Str("/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<DaytonaConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

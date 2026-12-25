@@ -36,6 +36,7 @@ pub fn lookup_current_conditions(req: LookupCurrentConditionsRequest) -> LookupC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Weather.LookupCurrentConditions", method: "weather/LookupCurrentConditions", system: "gcp-api", attributes: [("gcp.client.service", .Str("weather")), ("url.template", .Str("v1/currentConditions:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("unitsSystem", distilled.told(req.units_system)), ("languageCode", distilled.told(req.language_code)), ("location.latitude", distilled.told(req.location_latitude)), ("location.longitude", distilled.told(req.location_longitude))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_current_conditions_match(f) }, { res, mode => distilled.json_body<LookupCurrentConditionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn lookup_forecast_days(req: LookupForecastDaysRequest) -> LookupForecastDay
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Weather.LookupForecastDays", method: "weather/LookupForecastDays", system: "gcp-api", attributes: [("gcp.client.service", .Str("weather")), ("url.template", .Str("v1/forecast/days:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("unitsSystem", distilled.told(req.units_system)), ("location.longitude", distilled.told(req.location_longitude)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code)), ("pageSize", distilled.told(req.page_size)), ("location.latitude", distilled.told(req.location_latitude)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_forecast_days_match(f) }, { res, mode => distilled.json_body<LookupForecastDaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn lookup_forecast_hours(req: LookupForecastHoursRequest) -> LookupForecastH
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Weather.LookupForecastHours", method: "weather/LookupForecastHours", system: "gcp-api", attributes: [("gcp.client.service", .Str("weather")), ("url.template", .Str("v1/forecast/hours:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token)), ("location.longitude", distilled.told(req.location_longitude)), ("location.latitude", distilled.told(req.location_latitude)), ("hours", distilled.told(req.hours)), ("pageSize", distilled.told(req.page_size)), ("unitsSystem", distilled.told(req.units_system))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_forecast_hours_match(f) }, { res, mode => distilled.json_body<LookupForecastHoursResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +211,7 @@ pub fn lookup_forecast_minutes(req: LookupForecastMinutesRequest) -> LookupForec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Weather.LookupForecastMinutes", method: "weather/LookupForecastMinutes", system: "gcp-api", attributes: [("gcp.client.service", .Str("weather")), ("url.template", .Str("v1/forecast/minutes:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("location.latitude", distilled.told(req.location_latitude)), ("pageSize", distilled.told(req.page_size)), ("location.longitude", distilled.told(req.location_longitude)), ("unitsSystem", distilled.told(req.units_system))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_forecast_minutes_match(f) }, { res, mode => distilled.json_body<LookupForecastMinutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +277,7 @@ pub fn lookup_history_hours(req: LookupHistoryHoursRequest) -> LookupHistoryHour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Weather.LookupHistoryHours", method: "weather/LookupHistoryHours", system: "gcp-api", attributes: [("gcp.client.service", .Str("weather")), ("url.template", .Str("v1/history/hours:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location.latitude", distilled.told(req.location_latitude)), ("languageCode", distilled.told(req.language_code)), ("hours", distilled.told(req.hours)), ("unitsSystem", distilled.told(req.units_system)), ("location.longitude", distilled.told(req.location_longitude)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_history_hours_match(f) }, { res, mode => distilled.json_body<LookupHistoryHoursResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +336,7 @@ pub fn lookup_map_tile_map_types_map_tiles(req: LookupMapTileMapTypesMapTilesReq
     distilled.set_fact(mut facts, "gcp.x", .Int(req.x))
     distilled.set_fact(mut facts, "gcp.zoom", .Int(req.zoom))
     let op = described(distilled.Operation { name: "Weather.LookupMapTileMapTypesMapTiles", method: "weather/LookupMapTileMapTypesMapTiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mapType", distilled.to_value(req.map_type)), ("y", distilled.to_value(req.y)), ("x", distilled.to_value(req.x)), ("forecastTime", distilled.told(req.forecast_time)), ("zoom", distilled.to_value(req.zoom))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_map_tile_map_types_map_tiles_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +379,7 @@ pub fn lookup_public_alerts(req: LookupPublicAlertsRequest) -> LookupPublicAlert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Weather.LookupPublicAlerts", method: "weather/LookupPublicAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("weather")), ("url.template", .Str("v1/publicAlerts:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location.latitude", distilled.told(req.location_latitude)), ("pageSize", distilled.told(req.page_size)), ("languageCode", distilled.told(req.language_code)), ("location.longitude", distilled.told(req.location_longitude)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_public_alerts_match(f) }, { res, mode => distilled.json_body<LookupPublicAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

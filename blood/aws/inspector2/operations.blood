@@ -43,6 +43,7 @@ pub fn associate_member(req: AssociateMemberRequest) -> AssociateMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.AssociateMember", method: "Inspector2/AssociateMember", system: "aws-api", attributes: [("url.template", .Str("/members/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_member_match(f) }, { res, mode => distilled.json_body<AssociateMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn batch_associate_code_security_scan_configuration(req: BatchAssociateCodeS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchAssociateCodeSecurityScanConfiguration", method: "Inspector2/BatchAssociateCodeSecurityScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/batch/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_code_security_scan_configuration_match(f) }, { res, mode => distilled.json_body<BatchAssociateCodeSecurityScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn batch_disassociate_code_security_scan_configuration(req: BatchDisassociat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchDisassociateCodeSecurityScanConfiguration", method: "Inspector2/BatchDisassociateCodeSecurityScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/batch/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_code_security_scan_configuration_match(f) }, { res, mode => distilled.json_body<BatchDisassociateCodeSecurityScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn batch_get_account_status(req: BatchGetAccountStatusRequest) -> BatchGetAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchGetAccountStatus", method: "Inspector2/BatchGetAccountStatus", system: "aws-api", attributes: [("url.template", .Str("/status/batch/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_account_status_match(f) }, { res, mode => distilled.json_body<BatchGetAccountStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn batch_get_code_snippet(req: BatchGetCodeSnippetRequest) -> BatchGetCodeSn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchGetCodeSnippet", method: "Inspector2/BatchGetCodeSnippet", system: "aws-api", attributes: [("url.template", .Str("/codesnippet/batchget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_code_snippet_match(f) }, { res, mode => distilled.json_body<BatchGetCodeSnippetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn batch_get_finding_details(req: BatchGetFindingDetailsRequest) -> BatchGet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchGetFindingDetails", method: "Inspector2/BatchGetFindingDetails", system: "aws-api", attributes: [("url.template", .Str("/findings/details/batch/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_finding_details_match(f) }, { res, mode => distilled.json_body<BatchGetFindingDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn batch_get_free_trial_info(req: BatchGetFreeTrialInfoRequest) -> BatchGetF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchGetFreeTrialInfo", method: "Inspector2/BatchGetFreeTrialInfo", system: "aws-api", attributes: [("url.template", .Str("/freetrialinfo/batchget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_free_trial_info_match(f) }, { res, mode => distilled.json_body<BatchGetFreeTrialInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +345,7 @@ pub fn batch_get_member_ec2_deep_inspection_status(req: BatchGetMemberEc2DeepIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchGetMemberEc2DeepInspectionStatus", method: "Inspector2/BatchGetMemberEc2DeepInspectionStatus", system: "aws-api", attributes: [("url.template", .Str("/ec2deepinspectionstatus/member/batch/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_member_ec2_deep_inspection_status_match(f) }, { res, mode => distilled.json_body<BatchGetMemberEc2DeepInspectionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +387,7 @@ pub fn batch_update_member_ec2_deep_inspection_status(req: BatchUpdateMemberEc2D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.BatchUpdateMemberEc2DeepInspectionStatus", method: "Inspector2/BatchUpdateMemberEc2DeepInspectionStatus", system: "aws-api", attributes: [("url.template", .Str("/ec2deepinspectionstatus/member/batch/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_member_ec2_deep_inspection_status_match(f) }, { res, mode => distilled.json_body<BatchUpdateMemberEc2DeepInspectionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +429,7 @@ pub fn cancel_findings_report(req: CancelFindingsReportRequest) -> CancelFinding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CancelFindingsReport", method: "Inspector2/CancelFindingsReport", system: "aws-api", attributes: [("url.template", .Str("/reporting/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_findings_report_match(f) }, { res, mode => distilled.json_body<CancelFindingsReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +472,7 @@ pub fn cancel_sbom_export(req: CancelSbomExportRequest) -> CancelSbomExportRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CancelSbomExport", method: "Inspector2/CancelSbomExport", system: "aws-api", attributes: [("url.template", .Str("/sbomexport/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_sbom_export_match(f) }, { res, mode => distilled.json_body<CancelSbomExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +517,7 @@ pub fn create_cis_scan_configuration(req: CreateCisScanConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateCisScanConfiguration", method: "Inspector2/CreateCisScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-configuration/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cis_scan_configuration_match(f) }, { res, mode => distilled.json_body<CreateCisScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +568,7 @@ pub fn create_code_security_integration(req: CreateCodeSecurityIntegrationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateCodeSecurityIntegration", method: "Inspector2/CreateCodeSecurityIntegration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/integration/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "instanceUrl", "tlsCertificate"], ["authorizationUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_code_security_integration_match(f) }, { res, mode => distilled.json_body<CreateCodeSecurityIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +618,7 @@ pub fn create_code_security_scan_configuration(req: CreateCodeSecurityScanConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateCodeSecurityScanConfiguration", method: "Inspector2/CreateCodeSecurityScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_code_security_scan_configuration_match(f) }, { res, mode => distilled.json_body<CreateCodeSecurityScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +671,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateConnector", method: "Inspector2/CreateConnector", system: "aws-api", attributes: [("url.template", .Str("/connector/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +721,7 @@ pub fn create_filter(req: CreateFilterRequest) -> CreateFilterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateFilter", method: "Inspector2/CreateFilter", system: "aws-api", attributes: [("url.template", .Str("/filters/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_filter_match(f) }, { res, mode => distilled.json_body<CreateFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +769,7 @@ pub fn create_findings_report(req: CreateFindingsReportRequest) -> CreateFinding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateFindingsReport", method: "Inspector2/CreateFindingsReport", system: "aws-api", attributes: [("url.template", .Str("/reporting/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_findings_report_match(f) }, { res, mode => distilled.json_body<CreateFindingsReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +814,7 @@ pub fn create_sbom_export(req: CreateSbomExportRequest) -> CreateSbomExportRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.CreateSbomExport", method: "Inspector2/CreateSbomExport", system: "aws-api", attributes: [("url.template", .Str("/sbomexport/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sbom_export_match(f) }, { res, mode => distilled.json_body<CreateSbomExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +857,7 @@ pub fn delete_cis_scan_configuration(req: DeleteCisScanConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DeleteCisScanConfiguration", method: "Inspector2/DeleteCisScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-configuration/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cis_scan_configuration_match(f) }, { res, mode => distilled.json_body<DeleteCisScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +900,7 @@ pub fn delete_code_security_integration(req: DeleteCodeSecurityIntegrationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DeleteCodeSecurityIntegration", method: "Inspector2/DeleteCodeSecurityIntegration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/integration/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_code_security_integration_match(f) }, { res, mode => distilled.json_body<DeleteCodeSecurityIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +943,7 @@ pub fn delete_code_security_scan_configuration(req: DeleteCodeSecurityScanConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DeleteCodeSecurityScanConfiguration", method: "Inspector2/DeleteCodeSecurityScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_code_security_scan_configuration_match(f) }, { res, mode => distilled.json_body<DeleteCodeSecurityScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +988,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DeleteConnector", method: "Inspector2/DeleteConnector", system: "aws-api", attributes: [("url.template", .Str("/connector/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1010,6 +1032,7 @@ pub fn delete_filter(req: DeleteFilterRequest) -> DeleteFilterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DeleteFilter", method: "Inspector2/DeleteFilter", system: "aws-api", attributes: [("url.template", .Str("/filters/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_filter_match(f) }, { res, mode => distilled.json_body<DeleteFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1067,7 @@ pub fn describe_organization_configuration(req: DescribeOrganizationConfiguratio
     let target: str = "/organizationconfiguration/describe"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DescribeOrganizationConfiguration", method: "Inspector2/DescribeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/organizationconfiguration/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_configuration_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1111,7 @@ pub fn disable(req: DisableRequest) -> DisableResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.Disable", method: "Inspector2/Disable", system: "aws-api", attributes: [("url.template", .Str("/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_match(f) }, { res, mode => distilled.json_body<DisableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1156,7 @@ pub fn disable_delegated_admin_account(req: DisableDelegatedAdminAccountRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DisableDelegatedAdminAccount", method: "Inspector2/DisableDelegatedAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/delegatedadminaccounts/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_delegated_admin_account_match(f) }, { res, mode => distilled.json_body<DisableDelegatedAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1172,6 +1198,7 @@ pub fn disassociate_member(req: DisassociateMemberRequest) -> DisassociateMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.DisassociateMember", method: "Inspector2/DisassociateMember", system: "aws-api", attributes: [("url.template", .Str("/members/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_match(f) }, { res, mode => distilled.json_body<DisassociateMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1243,7 @@ pub fn enable(req: EnableRequest) -> EnableResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.Enable", method: "Inspector2/Enable", system: "aws-api", attributes: [("url.template", .Str("/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_match(f) }, { res, mode => distilled.json_body<EnableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1290,7 @@ pub fn enable_delegated_admin_account(req: EnableDelegatedAdminAccountRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.EnableDelegatedAdminAccount", method: "Inspector2/EnableDelegatedAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/delegatedadminaccounts/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_delegated_admin_account_match(f) }, { res, mode => distilled.json_body<EnableDelegatedAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1336,7 @@ pub fn get_cis_scan_report(req: GetCisScanReportRequest) -> GetCisScanReportResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetCisScanReport", method: "Inspector2/GetCisScanReport", system: "aws-api", attributes: [("url.template", .Str("/cis/scan/report/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cis_scan_report_match(f) }, { res, mode => distilled.json_body<GetCisScanReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1384,7 @@ pub fn get_cis_scan_result_details(req: GetCisScanResultDetailsRequest) -> GetCi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetCisScanResultDetails", method: "Inspector2/GetCisScanResultDetails", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-result/details/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cis_scan_result_details_match(f) }, { res, mode => distilled.json_body<GetCisScanResultDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1460,7 @@ pub fn get_clusters_for_image(req: GetClustersForImageRequest) -> GetClustersFor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetClustersForImage", method: "Inspector2/GetClustersForImage", system: "aws-api", attributes: [("url.template", .Str("/cluster/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_clusters_for_image_match(f) }, { res, mode => distilled.json_body<GetClustersForImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1505,6 +1537,7 @@ pub fn get_code_security_integration(req: GetCodeSecurityIntegrationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetCodeSecurityIntegration", method: "Inspector2/GetCodeSecurityIntegration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/integration/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["authorizationUrl", "instanceUrl", "tlsCertificate"], []) }
     match move distilled.execute(op, to, call, { f => get_code_security_integration_match(f) }, { res, mode => distilled.json_body<GetCodeSecurityIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1583,7 @@ pub fn get_code_security_scan(req: GetCodeSecurityScanRequest) -> GetCodeSecurit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetCodeSecurityScan", method: "Inspector2/GetCodeSecurityScan", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_security_scan_match(f) }, { res, mode => distilled.json_body<GetCodeSecurityScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1593,6 +1627,7 @@ pub fn get_code_security_scan_configuration(req: GetCodeSecurityScanConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetCodeSecurityScanConfiguration", method: "Inspector2/GetCodeSecurityScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_security_scan_configuration_match(f) }, { res, mode => distilled.json_body<GetCodeSecurityScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1673,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetConfiguration", method: "Inspector2/GetConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1675,6 +1711,7 @@ pub fn get_delegated_admin_account(req: GetDelegatedAdminAccountRequest) -> GetD
     let target: str = "/delegatedadminaccounts/get"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetDelegatedAdminAccount", method: "Inspector2/GetDelegatedAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/delegatedadminaccounts/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_delegated_admin_account_match(f) }, { res, mode => distilled.json_body<GetDelegatedAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1747,7 @@ pub fn get_ec2_deep_inspection_configuration(req: GetEc2DeepInspectionConfigurat
     let target: str = "/ec2deepinspectionconfiguration/get"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetEc2DeepInspectionConfiguration", method: "Inspector2/GetEc2DeepInspectionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ec2deepinspectionconfiguration/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ec2_deep_inspection_configuration_match(f) }, { res, mode => distilled.json_body<GetEc2DeepInspectionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1785,7 @@ pub fn get_encryption_key(req: GetEncryptionKeyRequest) -> GetEncryptionKeyRespo
     distilled.push_query(mut target, "resourceType", req.resource_type)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetEncryptionKey", method: "Inspector2/GetEncryptionKey", system: "aws-api", attributes: [("url.template", .Str("/encryptionkey/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scanType", distilled.to_value(req.scan_type)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_encryption_key_match(f) }, { res, mode => distilled.json_body<GetEncryptionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1828,7 @@ pub fn get_findings_report_status(req: GetFindingsReportStatusRequest) -> GetFin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetFindingsReportStatus", method: "Inspector2/GetFindingsReportStatus", system: "aws-api", attributes: [("url.template", .Str("/reporting/status/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_report_status_match(f) }, { res, mode => distilled.json_body<GetFindingsReportStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1871,7 @@ pub fn get_member(req: GetMemberRequest) -> GetMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetMember", method: "Inspector2/GetMember", system: "aws-api", attributes: [("url.template", .Str("/members/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_match(f) }, { res, mode => distilled.json_body<GetMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1916,7 @@ pub fn get_on_demand_scan_status(req: GetOnDemandScanStatusRequest) -> GetOnDema
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetOnDemandScanStatus", method: "Inspector2/GetOnDemandScanStatus", system: "aws-api", attributes: [("url.template", .Str("/ondemand/scan/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_on_demand_scan_status_match(f) }, { res, mode => distilled.json_body<GetOnDemandScanStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1917,6 +1959,7 @@ pub fn get_sbom_export(req: GetSbomExportRequest) -> GetSbomExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.GetSbomExport", method: "Inspector2/GetSbomExport", system: "aws-api", attributes: [("url.template", .Str("/sbomexport/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sbom_export_match(f) }, { res, mode => distilled.json_body<GetSbomExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +2004,7 @@ pub fn list_account_permissions(req: ListAccountPermissionsRequest) -> ListAccou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListAccountPermissions", method: "Inspector2/ListAccountPermissions", system: "aws-api", attributes: [("url.template", .Str("/accountpermissions/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_permissions_match(f) }, { res, mode => distilled.json_body<ListAccountPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2038,6 +2082,7 @@ pub fn list_cis_scan_configurations(req: ListCisScanConfigurationsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCisScanConfigurations", method: "Inspector2/ListCisScanConfigurations", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-configuration/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cis_scan_configurations_match(f) }, { res, mode => distilled.json_body<ListCisScanConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2116,6 +2161,7 @@ pub fn list_cis_scan_results_aggregated_by_checks(req: ListCisScanResultsAggrega
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCisScanResultsAggregatedByChecks", method: "Inspector2/ListCisScanResultsAggregatedByChecks", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-result/check/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cis_scan_results_aggregated_by_checks_match(f) }, { res, mode => distilled.json_body<ListCisScanResultsAggregatedByChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2194,6 +2240,7 @@ pub fn list_cis_scan_results_aggregated_by_target_resource(req: ListCisScanResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCisScanResultsAggregatedByTargetResource", method: "Inspector2/ListCisScanResultsAggregatedByTargetResource", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-result/resource/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cis_scan_results_aggregated_by_target_resource_match(f) }, { res, mode => distilled.json_body<ListCisScanResultsAggregatedByTargetResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2272,6 +2319,7 @@ pub fn list_cis_scans(req: ListCisScansRequest) -> ListCisScansResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCisScans", method: "Inspector2/ListCisScans", system: "aws-api", attributes: [("url.template", .Str("/cis/scan/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cis_scans_match(f) }, { res, mode => distilled.json_body<ListCisScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2345,6 +2393,7 @@ pub fn list_code_security_integrations(req: ListCodeSecurityIntegrationsRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCodeSecurityIntegrations", method: "Inspector2/ListCodeSecurityIntegrations", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/integration/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_security_integrations_match(f) }, { res, mode => distilled.json_body<ListCodeSecurityIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2393,6 +2442,7 @@ pub fn list_code_security_scan_configuration_associations(req: ListCodeSecurityS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCodeSecurityScanConfigurationAssociations", method: "Inspector2/ListCodeSecurityScanConfigurationAssociations", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/associations/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_security_scan_configuration_associations_match(f) }, { res, mode => distilled.json_body<ListCodeSecurityScanConfigurationAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2485,7 @@ pub fn list_code_security_scan_configurations(req: ListCodeSecurityScanConfigura
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCodeSecurityScanConfigurations", method: "Inspector2/ListCodeSecurityScanConfigurations", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_security_scan_configurations_match(f) }, { res, mode => distilled.json_body<ListCodeSecurityScanConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2478,6 +2529,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListConnectors", method: "Inspector2/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/connector/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["nextToken"], ["nextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2554,6 +2606,7 @@ pub fn list_connector_scan_configurations(req: ListConnectorScanConfigurationsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListConnectorScanConfigurations", method: "Inspector2/ListConnectorScanConfigurations", system: "aws-api", attributes: [("url.template", .Str("/connectorscanconfigurations/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["nextToken"], ["nextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_connector_scan_configurations_match(f) }, { res, mode => distilled.json_body<ListConnectorScanConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2627,6 +2680,7 @@ pub fn list_coverage(req: ListCoverageRequest) -> ListCoverageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCoverage", method: "Inspector2/ListCoverage", system: "aws-api", attributes: [("url.template", .Str("/coverage/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_coverage_match(f) }, { res, mode => distilled.json_body<ListCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2753,7 @@ pub fn list_coverage_statistics(req: ListCoverageStatisticsRequest) -> ListCover
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListCoverageStatistics", method: "Inspector2/ListCoverageStatistics", system: "aws-api", attributes: [("url.template", .Str("/coverage/statistics/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_coverage_statistics_match(f) }, { res, mode => distilled.json_body<ListCoverageStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2773,6 +2828,7 @@ pub fn list_delegated_admin_accounts(req: ListDelegatedAdminAccountsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListDelegatedAdminAccounts", method: "Inspector2/ListDelegatedAdminAccounts", system: "aws-api", attributes: [("url.template", .Str("/delegatedadminaccounts/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_delegated_admin_accounts_match(f) }, { res, mode => distilled.json_body<ListDelegatedAdminAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2849,6 +2905,7 @@ pub fn list_filters(req: ListFiltersRequest) -> ListFiltersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListFilters", method: "Inspector2/ListFilters", system: "aws-api", attributes: [("url.template", .Str("/filters/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_filters_match(f) }, { res, mode => distilled.json_body<ListFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2924,6 +2981,7 @@ pub fn list_finding_aggregations(req: ListFindingAggregationsRequest) -> ListFin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListFindingAggregations", method: "Inspector2/ListFindingAggregations", system: "aws-api", attributes: [("url.template", .Str("/findings/aggregation/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_finding_aggregations_match(f) }, { res, mode => distilled.json_body<ListFindingAggregationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2997,6 +3055,7 @@ pub fn list_findings(req: ListFindingsRequest) -> ListFindingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListFindings", method: "Inspector2/ListFindings", system: "aws-api", attributes: [("url.template", .Str("/findings/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3072,6 +3131,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListMembers", method: "Inspector2/ListMembers", system: "aws-api", attributes: [("url.template", .Str("/members/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3148,6 +3208,7 @@ pub fn list_on_demand_scans(req: ListOnDemandScansRequest) -> ListOnDemandScansR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListOnDemandScans", method: "Inspector2/ListOnDemandScans", system: "aws-api", attributes: [("url.template", .Str("/ondemand/scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_on_demand_scans_match(f) }, { res, mode => distilled.json_body<ListOnDemandScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3216,6 +3277,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListTagsForResource", method: "Inspector2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3257,6 +3319,7 @@ pub fn list_usage_totals(req: ListUsageTotalsRequest) -> ListUsageTotalsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ListUsageTotals", method: "Inspector2/ListUsageTotals", system: "aws-api", attributes: [("url.template", .Str("/usage/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_usage_totals_match(f) }, { res, mode => distilled.json_body<ListUsageTotalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3334,6 +3397,7 @@ pub fn reset_encryption_key(req: ResetEncryptionKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.ResetEncryptionKey", method: "Inspector2/ResetEncryptionKey", system: "aws-api", attributes: [("url.template", .Str("/encryptionkey/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_encryption_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3375,6 +3439,7 @@ pub fn search_vulnerabilities(req: SearchVulnerabilitiesRequest) -> SearchVulner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.SearchVulnerabilities", method: "Inspector2/SearchVulnerabilities", system: "aws-api", attributes: [("url.template", .Str("/vulnerabilities/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_vulnerabilities_match(f) }, { res, mode => distilled.json_body<SearchVulnerabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3518,7 @@ pub fn send_cis_session_health(req: SendCisSessionHealthRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.SendCisSessionHealth", method: "Inspector2/SendCisSessionHealth", system: "aws-api", attributes: [("url.template", .Str("/cissession/health/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_cis_session_health_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3499,6 +3565,7 @@ pub fn send_cis_session_telemetry(req: SendCisSessionTelemetryRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.SendCisSessionTelemetry", method: "Inspector2/SendCisSessionTelemetry", system: "aws-api", attributes: [("url.template", .Str("/cissession/telemetry/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_cis_session_telemetry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3544,6 +3611,7 @@ pub fn start_cis_session(req: StartCisSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.StartCisSession", method: "Inspector2/StartCisSession", system: "aws-api", attributes: [("url.template", .Str("/cissession/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_cis_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3590,6 +3658,7 @@ pub fn start_code_security_scan(req: StartCodeSecurityScanRequest) -> StartCodeS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.StartCodeSecurityScan", method: "Inspector2/StartCodeSecurityScan", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_code_security_scan_match(f) }, { res, mode => distilled.json_body<StartCodeSecurityScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3637,6 +3706,7 @@ pub fn start_on_demand_scan(req: StartOnDemandScanRequest) -> StartOnDemandScanR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.StartOnDemandScan", method: "Inspector2/StartOnDemandScan", system: "aws-api", attributes: [("url.template", .Str("/ondemand/scan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_on_demand_scan_match(f) }, { res, mode => distilled.json_body<StartOnDemandScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3683,6 +3753,7 @@ pub fn stop_cis_session(req: StopCisSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.StopCisSession", method: "Inspector2/StopCisSession", system: "aws-api", attributes: [("url.template", .Str("/cissession/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_cis_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3724,6 +3795,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.TagResource", method: "Inspector2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3760,6 +3832,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UntagResource", method: "Inspector2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3805,6 +3878,7 @@ pub fn update_cis_scan_configuration(req: UpdateCisScanConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateCisScanConfiguration", method: "Inspector2/UpdateCisScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/cis/scan-configuration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cis_scan_configuration_match(f) }, { res, mode => distilled.json_body<UpdateCisScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3853,6 +3927,7 @@ pub fn update_code_security_integration(req: UpdateCodeSecurityIntegrationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateCodeSecurityIntegration", method: "Inspector2/UpdateCodeSecurityIntegration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/integration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["authCode", "code", "manifestCode", "stateToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_code_security_integration_match(f) }, { res, mode => distilled.json_body<UpdateCodeSecurityIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3899,6 +3974,7 @@ pub fn update_code_security_scan_configuration(req: UpdateCodeSecurityScanConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateCodeSecurityScanConfiguration", method: "Inspector2/UpdateCodeSecurityScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/codesecurity/scan-configuration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_code_security_scan_configuration_match(f) }, { res, mode => distilled.json_body<UpdateCodeSecurityScanConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3951,6 +4027,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateConfiguration", method: "Inspector2/UpdateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3998,6 +4075,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateConnector", method: "Inspector2/UpdateConnector", system: "aws-api", attributes: [("url.template", .Str("/connector/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_match(f) }, { res, mode => distilled.json_body<UpdateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4045,6 +4123,7 @@ pub fn update_connector_scan_configuration(req: UpdateConnectorScanConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateConnectorScanConfiguration", method: "Inspector2/UpdateConnectorScanConfiguration", system: "aws-api", attributes: [("url.template", .Str("/connectorscanconfiguration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_scan_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4088,6 +4167,7 @@ pub fn update_ec2_deep_inspection_configuration(req: UpdateEc2DeepInspectionConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateEc2DeepInspectionConfiguration", method: "Inspector2/UpdateEc2DeepInspectionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ec2deepinspectionconfiguration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ec2_deep_inspection_configuration_match(f) }, { res, mode => distilled.json_body<UpdateEc2DeepInspectionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4132,6 +4212,7 @@ pub fn update_encryption_key(req: UpdateEncryptionKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateEncryptionKey", method: "Inspector2/UpdateEncryptionKey", system: "aws-api", attributes: [("url.template", .Str("/encryptionkey/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_encryption_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4179,6 +4260,7 @@ pub fn update_filter(req: UpdateFilterRequest) -> UpdateFilterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateFilter", method: "Inspector2/UpdateFilter", system: "aws-api", attributes: [("url.template", .Str("/filters/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_filter_match(f) }, { res, mode => distilled.json_body<UpdateFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4219,6 +4301,7 @@ pub fn update_organization_configuration(req: UpdateOrganizationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateOrganizationConfiguration", method: "Inspector2/UpdateOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/organizationconfiguration/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_configuration_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4259,6 +4342,7 @@ pub fn update_org_ec2_deep_inspection_configuration(req: UpdateOrgEc2DeepInspect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Inspector2.UpdateOrgEc2DeepInspectionConfiguration", method: "Inspector2/UpdateOrgEc2DeepInspectionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ec2deepinspectionconfiguration/org/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_ec2_deep_inspection_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -31,6 +31,7 @@ pub fn bulk_delete_keys(req: BulkDeleteKeysRequest) -> BulkDeleteKeysResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteKeys", method: "Kv/BulkDeleteKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/delete")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_keys_match(f) }, { res, mode => distilled.json_body<BulkDeleteKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn bulk_get_keys(req: BulkGetKeysRequest) -> Option<BulkGetKeysResponseResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkGetKeys", method: "Kv/BulkGetKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/get")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_get_keys_match(f) }, { res, mode => distilled.json_body<Option<BulkGetKeysResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn bulk_put_keys(req: BulkPutKeysRequest) -> BulkPutKeysResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkPutKeys", method: "Kv/BulkPutKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_put_keys_match(f) }, { res, mode => distilled.json_body<BulkPutKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateNamespace", method: "Kv/CreateNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_match(f) }, { res, mode => distilled.json_body<CreateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn delete_bulk_deprecated(req: DeleteBulkDeprecatedRequest) -> DeleteBulkDep
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBulkDeprecated", method: "Kv/DeleteBulkDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteBulkDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -207,6 +212,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> ()
     distilled.push_label(mut target, "key_name", req.key_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteKey", method: "Kv/DeleteKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone())), ("cloudflare.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id)), ("key_name", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +243,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> ()
     distilled.push_label(mut target, "namespace_id", req.namespace_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteNamespace", method: "Kv/DeleteNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_namespace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +286,7 @@ pub fn get_key(req: GetKeyRequest) -> GetNamespaceValueResponse
     distilled.push_label(mut target, "key_name", req.key_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetKey", method: "Kv/GetKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone())), ("cloudflare.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id)), ("key_name", distilled.to_value(req.key_name))], [], [], [("expiration", "expiration"), ("content-type", "content-type")]) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => get_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +320,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> Option<WorkersKvAny>
     distilled.push_label(mut target, "key_name", req.key_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMetadata", method: "Kv/GetMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/metadata/{key_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone())), ("cloudflare.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id)), ("key_name", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_match(f) }, { res, mode => distilled.json_body<Option<WorkersKvAny>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +349,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> GetNamespaceResponse
     distilled.push_label(mut target, "namespace_id", req.namespace_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespace", method: "Kv/GetNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_namespace_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +385,7 @@ priv fn list_keys_linked(req: ListKeysRequest) -> (Option<Vec<WorkersKvKey>>, Op
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKeys", method: "Kv/ListKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/keys")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id)), ("limit", distilled.told(req.limit)), ("prefix", distilled.told(req.prefix)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_keys_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -450,6 +461,7 @@ priv fn list_namespaces_linked(req: ListNamespacesRequest) -> (Option<Vec<Worker
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaces", method: "Kv/ListNamespaces", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_namespaces_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -539,6 +551,7 @@ pub fn put_key(req: PutKeyRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PutKey", method: "Kv/PutKey", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone())), ("cloudflare.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id)), ("key_name", distilled.to_value(req.key_name)), ("expiration", distilled.told(req.expiration)), ("expiration_ttl", distilled.told(req.expiration_ttl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +589,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateNamespace", method: "Kv/UpdateNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/storage/kv/namespaces/{namespace_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.namespace_id", .Str(req.namespace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_namespace_match(f) }, { res, mode => distilled.json_body<UpdateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

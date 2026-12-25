@@ -34,6 +34,7 @@ pub fn create_project_repository_tag(req: CreateProjectRepositoryTagRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRepositoryTag", method: "GitLabTags/CreateProjectRepositoryTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/tags")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn delete_project_repository_tag(req: DeleteProjectRepositoryTagRequest) -> 
     distilled.push_label(mut target, "tag_name", req.tag_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRepositoryTag", method: "GitLabTags/DeleteProjectRepositoryTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/tags/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_project_repository_tag(req: GetProjectRepositoryTagRequest) -> APIEnt
     distilled.push_label(mut target, "tag_name", req.tag_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryTag", method: "GitLabTags/GetProjectRepositoryTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/tags/{tag_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +110,7 @@ priv fn get_project_repository_tags_linked(req: GetProjectRepositoryTagsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryTags", method: "GitLabTags/GetProjectRepositoryTags", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/tags")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("order_by", distilled.told(req.order_by)), ("search", distilled.told(req.search)), ("page_token", distilled.told(req.page_token)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_tags_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -169,6 +173,7 @@ pub fn get_project_repository_tag_signature(req: GetProjectRepositoryTagSignatur
     target.push("/signature")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryTagSignature", method: "GitLabTags/GetProjectRepositoryTagSignature", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/tags/{tag_name}/signature")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.tag_name", .Str(req.tag_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tag_name", distilled.to_value(req.tag_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTagSignature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

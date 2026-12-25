@@ -28,6 +28,7 @@ pub fn create_change_gate(req: CreateChangeGateRequest) -> GateDefinitionCreateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateChangeGate", method: "TrailGates/CreateChangeGate", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gates")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GateDefinitionCreateOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn declare_change_finding_contribution(req: DeclareChangeFindingContribution
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.DeclareChangeFindingContribution", method: "TrailGates/DeclareChangeFindingContribution", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gates/findings/contribution")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DeclareFindingContributionOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_change_gate(req: DeleteChangeGateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Entire.DeleteChangeGate", method: "TrailGates/DeleteChangeGate", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gates/{gateId}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.gate_id", .Str(req.gate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("gateId", distilled.to_value(req.gate_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn get_change_gate_config(req: GetChangeGateConfigRequest) -> TrailGateConfi
     target.push("/changes/gates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeGateConfig", method: "TrailGates/GetChangeGateConfig", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gates")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailGateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn get_change_gate_settings(req: GetChangeGateSettingsRequest) -> GateSettin
     target.push("/changes/gate-settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeGateSettings", method: "TrailGates/GetChangeGateSettings", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gate-settings")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -144,6 +149,7 @@ pub fn get_trail_gate_config_by_slug(req: GetTrailGateConfigBySlugRequest) -> Tr
     target.push("/gates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailGateConfigBySlug", method: "TrailGates/GetTrailGateConfigBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/gates")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailGateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn list_change_gates(req: ListChangeGatesRequest) -> TrailGatesResponse
     target.push("/gates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeGates", method: "TrailGates/ListChangeGates", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/gates")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailGatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -199,6 +206,7 @@ pub fn recompute_change_gates(req: RecomputeChangeGatesRequest) -> TrailsGateRec
     target.push("/gates/recompute")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.RecomputeChangeGates", method: "TrailGates/RecomputeChangeGates", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/gates/recompute")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailsGateRecomputeResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -229,6 +237,7 @@ pub fn update_change_gate(req: UpdateChangeGateRequest) -> GateDefinitionOutputB
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateChangeGate", method: "TrailGates/UpdateChangeGate", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gates/{gateId}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.gate_id", .Str(req.gate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("gateId", distilled.to_value(req.gate_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GateDefinitionOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -254,6 +263,7 @@ pub fn update_change_gate_settings(req: UpdateChangeGateSettingsRequest) -> Gate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateChangeGateSettings", method: "TrailGates/UpdateChangeGateSettings", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/gate-settings")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

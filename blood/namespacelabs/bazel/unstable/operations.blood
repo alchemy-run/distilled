@@ -35,6 +35,7 @@ pub fn ensure_cluster(req: EnsureClusterRequest) -> EnsureClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureCluster", method: "BazelService/EnsureCluster", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.bazel.v1beta.BazelService/EnsureCluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_cluster_match(f) }, { res, mode => distilled.json_body<EnsureClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn ensure_storage_cluster(req: EnsureStorageClusterRequest) -> EnsureStorage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureStorageCluster", method: "BazelService/EnsureStorageCluster", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.bazel.v1beta.BazelService/EnsureStorageCluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_storage_cluster_match(f) }, { res, mode => distilled.json_body<EnsureStorageClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn list_invocations(req: ListInvocationsRequest) -> ListInvocationsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListInvocations", method: "BazelService/ListInvocations", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.bazel.v1beta.BazelService/ListInvocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invocations_match(f) }, { res, mode => distilled.json_body<ListInvocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

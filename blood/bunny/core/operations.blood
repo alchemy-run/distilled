@@ -52,6 +52,7 @@ pub fn add_dns_record(req: AddDnsRecordRequest) -> DnsRecordModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{zoneId}/records"))]
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     let op = described(distilled.Operation { name: "Bunny.AddDnsRecord", method: "Core/AddDnsRecord", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_dns_record_match(f) }, { res, mode => distilled.json_body<DnsRecordModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn add_dns_zone(req: AddDnsZoneRequest) -> DnsZoneModel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddDnsZone", method: "Core/AddDnsZone", system: "bunny-api", attributes: [("url.template", .Str("/dnszone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_dns_zone_match(f) }, { res, mode => distilled.json_body<DnsZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn add_load_balancer_origin(req: AddLoadBalancerOriginRequest) -> LoadBalanc
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     distilled.set_fact(mut facts, "bunny.origin_group_id", .Int(req.origin_group_id))
     let op = described(distilled.Operation { name: "Bunny.AddLoadBalancerOrigin", method: "Core/AddLoadBalancerOrigin", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("originGroupId", distilled.to_value(req.origin_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_load_balancer_origin_match(f) }, { res, mode => distilled.json_body<LoadBalancerOriginModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn add_load_balancer_origin_group(req: AddLoadBalancerOriginGroupRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}/origingroup"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.AddLoadBalancerOriginGroup", method: "Core/AddLoadBalancerOriginGroup", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_load_balancer_origin_group_match(f) }, { res, mode => distilled.json_body<LoadBalancerOriginGroupModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn add_or_update_pull_zone_edge_rule(req: AddOrUpdatePullZoneEdgeRuleRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{pullZoneId}/edgerules/addOrUpdate"))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.AddOrUpdatePullZoneEdgeRule", method: "Core/AddOrUpdatePullZoneEdgeRule", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_or_update_pull_zone_edge_rule_match(f) }, { res, mode => distilled.json_body<EdgeRuleV2Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +416,7 @@ pub fn add_pull_zone(req: AddPullZoneRequest) -> PullZoneModel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddPullZone", method: "Core/AddPullZone", system: "bunny-api", attributes: [("url.template", .Str("/pullzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AWSSigningKey", "AWSSigningSecret", "LogForwardingToken"], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_match(f) }, { res, mode => distilled.json_body<PullZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +452,7 @@ pub fn add_pull_zone_allowed_referrer(req: AddPullZoneAllowedReferrerRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/addAllowedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddPullZoneAllowedReferrer", method: "Core/AddPullZoneAllowedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_allowed_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +489,7 @@ pub fn add_pull_zone_blocked_ip(req: AddPullZoneBlockedIpRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/addBlockedIp"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddPullZoneBlockedIp", method: "Core/AddPullZoneBlockedIp", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_blocked_ip_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +526,7 @@ pub fn add_pull_zone_blocked_referrer(req: AddPullZoneBlockedReferrerRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/addBlockedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddPullZoneBlockedReferrer", method: "Core/AddPullZoneBlockedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_blocked_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +567,7 @@ pub fn add_pull_zone_certificate(req: AddPullZoneCertificateRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/addCertificate"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddPullZoneCertificate", method: "Core/AddPullZoneCertificate", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["CertificateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +607,7 @@ pub fn add_pull_zone_hostname(req: AddPullZoneHostnameRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/addHostname"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddPullZoneHostname", method: "Core/AddPullZoneHostname", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_hostname_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +647,7 @@ pub fn add_pull_zone_tags(req: AddPullZoneTagsRequest) -> Vec<PullZoneTagModel>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/tags"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddPullZoneTags", method: "Core/AddPullZoneTags", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_pull_zone_tags_match(f) }, { res, mode => distilled.json_body<Vec<PullZoneTagModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +686,7 @@ pub fn add_storage_zone(req: AddStorageZoneRequest) -> StorageZoneModel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddStorageZone", method: "Core/AddStorageZone", system: "bunny-api", attributes: [("url.template", .Str("/storagezone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "Password", "ReadOnlyPassword", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => add_storage_zone_match(f) }, { res, mode => distilled.json_body<StorageZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +735,7 @@ pub fn add_video_library(req: AddVideoLibraryRequest) -> VideoLibraryModel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddVideoLibrary", method: "Core/AddVideoLibrary", system: "bunny-api", attributes: [("url.template", .Str("/videolibrary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ApiAccessKey", "ApiKey", "ReadOnlyApiKey", "StreamKey", "WebhookSigningSecret"], []) }
     match move distilled.execute(op, to, call, { f => add_video_library_match(f) }, { res, mode => distilled.json_body<VideoLibraryModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +771,7 @@ pub fn add_video_library_allowed_referrer(req: AddVideoLibraryAllowedReferrerReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/addAllowedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoLibraryAllowedReferrer", method: "Core/AddVideoLibraryAllowedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_library_allowed_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +808,7 @@ pub fn add_video_library_blocked_referrer(req: AddVideoLibraryBlockedReferrerReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/addBlockedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoLibraryBlockedReferrer", method: "Core/AddVideoLibraryBlockedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_library_blocked_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +844,7 @@ pub fn add_video_library_live_thumbnail(req: AddVideoLibraryLiveThumbnailRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/live/thumbnail"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoLibraryLiveThumbnail", method: "Core/AddVideoLibraryLiveThumbnail", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_library_live_thumbnail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +880,7 @@ pub fn add_video_library_live_watermark(req: AddVideoLibraryLiveWatermarkRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/live/watermark"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoLibraryLiveWatermark", method: "Core/AddVideoLibraryLiveWatermark", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_library_live_watermark_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +916,7 @@ pub fn add_video_library_watermark(req: AddVideoLibraryWatermarkRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/watermark"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoLibraryWatermark", method: "Core/AddVideoLibraryWatermark", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_library_watermark_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +948,7 @@ pub fn check_dns_zone_availability(req: CheckDnsZoneAvailabilityRequest) -> Zone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CheckDnsZoneAvailability", method: "Core/CheckDnsZoneAvailability", system: "bunny-api", attributes: [("url.template", .Str("/dnszone/checkavailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_dns_zone_availability_match(f) }, { res, mode => distilled.json_body<ZoneAvailabilityModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +978,7 @@ pub fn check_pull_zone_availability(req: CheckPullZoneAvailabilityRequest) -> Zo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CheckPullZoneAvailability", method: "Core/CheckPullZoneAvailability", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/checkavailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_pull_zone_availability_match(f) }, { res, mode => distilled.json_body<ZoneAvailabilityModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1008,7 @@ pub fn check_storage_zone_availability(req: CheckStorageZoneAvailabilityRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CheckStorageZoneAvailability", method: "Core/CheckStorageZoneAvailability", system: "bunny-api", attributes: [("url.template", .Str("/storagezone/checkavailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_storage_zone_availability_match(f) }, { res, mode => distilled.json_body<ZoneAvailabilityModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1038,7 @@ pub fn close_account(req: CloseAccountRequest) -> CloseAccountResponseModel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CloseAccount", method: "Core/CloseAccount", system: "bunny-api", attributes: [("url.template", .Str("/user/closeaccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => close_account_match(f) }, { res, mode => distilled.json_body<CloseAccountResponseModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1070,7 @@ pub fn complete_external_dns_certificate(req: CompleteExternalDnsCertificateRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CompleteExternalDnsCertificate", method: "Core/CompleteExternalDnsCertificate", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/completeExternalDnsCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_external_dns_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1104,7 @@ pub fn complete_external_http_certificate(req: CompleteExternalHttpCertificateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CompleteExternalHttpCertificate", method: "Core/CompleteExternalHttpCertificate", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/completeExternalHttpCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_external_http_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1151,7 @@ pub fn copy_scoped_api_key(req: CopyScopedApiKeyRequest) -> CreateScopedApiKeyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CopyScopedApiKey", method: "Core/CopyScopedApiKey", system: "bunny-api", attributes: [("url.template", .Str("/apikey/scoped/{id}/copy")), ("bunny.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["Key"], []) }
     match move distilled.execute(op, to, call, { f => copy_scoped_api_key_match(f) }, { res, mode => distilled.json_body<CreateScopedApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1172,7 @@ pub fn count_pull_zones(req: CountPullZonesRequest) -> PullZoneCountModel
     let target: str = "/pullzone/count"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.CountPullZones", method: "Core/CountPullZones", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PullZoneCountModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1175,6 +1202,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> LoadBalancerProfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CreateLoadBalancer", method: "Core/CreateLoadBalancer", system: "bunny-api", attributes: [("url.template", .Str("/loadbalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_match(f) }, { res, mode => distilled.json_body<LoadBalancerProfileModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1247,7 @@ pub fn create_scoped_api_key(req: CreateScopedApiKeyRequest) -> CreateScopedApiK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CreateScopedApiKey", method: "Core/CreateScopedApiKey", system: "bunny-api", attributes: [("url.template", .Str("/apikey/scoped"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Key"], []) }
     match move distilled.execute(op, to, call, { f => create_scoped_api_key_match(f) }, { res, mode => distilled.json_body<CreateScopedApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1282,7 @@ pub fn delete_dns_record(req: DeleteDnsRecordRequest) -> ()
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteDnsRecord", method: "Core/DeleteDnsRecord", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1315,7 @@ pub fn delete_dns_zone(req: DeleteDnsZoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteDnsZone", method: "Core/DeleteDnsZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1315,6 +1346,7 @@ pub fn delete_load_balancer(req: DeleteLoadBalancerRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteLoadBalancer", method: "Core/DeleteLoadBalancer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1382,7 @@ pub fn delete_load_balancer_origin(req: DeleteLoadBalancerOriginRequest) -> ()
     distilled.set_fact(mut facts, "bunny.origin_group_id", .Int(req.origin_group_id))
     distilled.set_fact(mut facts, "bunny.origin_id", .Int(req.origin_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteLoadBalancerOrigin", method: "Core/DeleteLoadBalancerOrigin", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("originGroupId", distilled.to_value(req.origin_group_id)), ("originId", distilled.to_value(req.origin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_origin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1416,7 @@ pub fn delete_load_balancer_origin_group(req: DeleteLoadBalancerOriginGroupReque
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteLoadBalancerOriginGroup", method: "Core/DeleteLoadBalancerOriginGroup", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_origin_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1445,7 @@ pub fn delete_pull_zone(req: DeletePullZoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeletePullZone", method: "Core/DeletePullZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pull_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1476,7 @@ pub fn delete_pull_zone_edge_rule(req: DeletePullZoneEdgeRuleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{pullZoneId}/edgerules/{edgeRuleId}")), ("bunny.edge_rule_id", .Str(req.edge_rule_id.clone()))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.DeletePullZoneEdgeRule", method: "Core/DeletePullZoneEdgeRule", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("edgeRuleId", distilled.to_value(req.edge_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pull_zone_edge_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1508,7 @@ pub fn delete_scoped_api_key(req: DeleteScopedApiKeyRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteScopedApiKey", method: "Core/DeleteScopedApiKey", system: "bunny-api", attributes: [("url.template", .Str("/apikey/scoped/{id}")), ("bunny.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scoped_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1503,6 +1540,7 @@ pub fn delete_storage_zone(req: DeleteStorageZoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/storagezone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteStorageZone", method: "Core/DeleteStorageZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("deleteLinkedPullZones", distilled.told(req.delete_linked_pull_zones))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1569,7 @@ pub fn delete_video_library(req: DeleteVideoLibraryRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteVideoLibrary", method: "Core/DeleteVideoLibrary", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_video_library_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1560,6 +1599,7 @@ pub fn delete_video_library_live_thumbnail(req: DeleteVideoLibraryLiveThumbnailR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/live/thumbnail"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteVideoLibraryLiveThumbnail", method: "Core/DeleteVideoLibraryLiveThumbnail", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_video_library_live_thumbnail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1628,7 @@ pub fn delete_video_library_live_watermark(req: DeleteVideoLibraryLiveWatermarkR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/live/watermark"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteVideoLibraryLiveWatermark", method: "Core/DeleteVideoLibraryLiveWatermark", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_video_library_live_watermark_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1657,7 @@ pub fn delete_video_library_watermark(req: DeleteVideoLibraryWatermarkRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/watermark"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DeleteVideoLibraryWatermark", method: "Core/DeleteVideoLibraryWatermark", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_video_library_watermark_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1686,7 @@ pub fn disable_dns_zone_dns_sec(req: DisableDnsZoneDnsSecRequest) -> DnsSecDsRec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}/dnssec"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DisableDnsZoneDnsSec", method: "Core/DisableDnsZoneDnsSec", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_dns_zone_dns_sec_match(f) }, { res, mode => distilled.json_body<DnsSecDsRecordModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1714,7 @@ pub fn download_payment_request_invoice_pdf(req: DownloadPaymentRequestInvoicePd
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/billing/payment-request-invoice/{id}/pdf"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.DownloadPaymentRequestInvoicePdf", method: "Core/DownloadPaymentRequestInvoicePdf", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_payment_request_invoice_pdf_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1742,7 @@ pub fn enable_dns_zone_dns_sec(req: EnableDnsZoneDnsSecRequest) -> DnsSecDsRecor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}/dnssec"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.EnableDnsZoneDnsSec", method: "Core/EnableDnsZoneDnsSec", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_dns_zone_dns_sec_match(f) }, { res, mode => distilled.json_body<DnsSecDsRecordModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1727,6 +1772,7 @@ pub fn export_dns_zone(req: ExportDnsZoneRequest, f: ([u8]) -> () fails E) -> ht
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}/export"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ExportDnsZone", method: "Core/ExportDnsZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => export_dns_zone_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1796,7 @@ pub fn get_affiliate_details(req: GetAffiliateDetailsRequest) -> BillingAffiliat
     let target: str = "/billing/affiliate"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetAffiliateDetails", method: "Core/GetAffiliateDetails", system: "bunny-api", attributes: [("url.template", .Str("/billing/affiliate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_affiliate_details_match(f) }, { res, mode => distilled.json_body<BillingAffiliateDetailsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1814,7 @@ pub fn get_billing_details(req: GetBillingDetailsRequest) -> BillingModel
     let target: str = "/billing"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetBillingDetails", method: "Core/GetBillingDetails", system: "bunny-api", attributes: [("url.template", .Str("/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Token"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<BillingModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1781,6 +1829,7 @@ pub fn get_billing_summary(req: GetBillingSummaryRequest) -> Vec<BillingSummaryI
     let target: str = "/billing/summary"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetBillingSummary", method: "Core/GetBillingSummary", system: "bunny-api", attributes: [("url.template", .Str("/billing/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<BillingSummaryItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1805,6 +1854,7 @@ pub fn get_billing_summary_pdf(req: GetBillingSummaryPdfRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/billing/summary/{billingRecordId}/pdf"))]
     distilled.set_fact(mut facts, "bunny.billing_record_id", .Int(req.billing_record_id))
     let op = described(distilled.Operation { name: "Bunny.GetBillingSummaryPdf", method: "Core/GetBillingSummaryPdf", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("billingRecordId", distilled.to_value(req.billing_record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_summary_pdf_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1885,7 @@ pub fn get_dns_zone(req: GetDnsZoneRequest) -> DnsZoneModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetDnsZone", method: "Core/GetDnsZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_zone_match(f) }, { res, mode => distilled.json_body<DnsZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1869,6 +1920,7 @@ pub fn get_dns_zone_statistics(req: GetDnsZoneStatisticsRequest) -> DnsZoneStati
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}/statistics"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetDnsZoneStatistics", method: "Core/GetDnsZoneStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_zone_statistics_match(f) }, { res, mode => distilled.json_body<DnsZoneStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1898,6 +1950,7 @@ pub fn get_latest_dns_record_scan(req: GetLatestDnsRecordScanRequest) -> DnsZone
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{zoneId}/records/scan"))]
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     let op = described(distilled.Operation { name: "Bunny.GetLatestDnsRecordScan", method: "Core/GetLatestDnsRecordScan", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_dns_record_scan_match(f) }, { res, mode => distilled.json_body<DnsZoneRecordScanJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1926,6 +1979,7 @@ pub fn get_load_balancer(req: GetLoadBalancerRequest) -> LoadBalancerProfileMode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.GetLoadBalancer", method: "Core/GetLoadBalancer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_match(f) }, { res, mode => distilled.json_body<LoadBalancerProfileModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +2010,7 @@ pub fn get_load_balancer_account_statistics(req: GetLoadBalancerAccountStatistic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetLoadBalancerAccountStatistics", method: "Core/GetLoadBalancerAccountStatistics", system: "bunny-api", attributes: [("url.template", .Str("/loadbalancer/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_account_statistics_match(f) }, { res, mode => distilled.json_body<Vec<LoadBalancerAccountSummaryModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1996,6 +2051,7 @@ pub fn get_load_balancer_statistics(req: GetLoadBalancerStatisticsRequest) -> Lo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}/statistics"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.GetLoadBalancerStatistics", method: "Core/GetLoadBalancerStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("hourly", distilled.told(req.hourly)), ("exactRange", distilled.told(req.exact_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_statistics_match(f) }, { res, mode => distilled.json_body<LoadBalancerStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2089,7 @@ pub fn get_load_balancer_usage(req: GetLoadBalancerUsageRequest) -> LoadBalancer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}/usage"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.GetLoadBalancerUsage", method: "Core/GetLoadBalancerUsage", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_usage_match(f) }, { res, mode => distilled.json_body<LoadBalancerUsageModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2069,6 +2126,7 @@ pub fn get_price_estimation(req: GetPriceEstimationRequest) -> PriceEstimationMo
     distilled.set_fact(mut facts, "bunny.source", .Int(req.source))
     distilled.set_fact(mut facts, "bunny.resource_id", .Int(req.resource_id))
     let op = described(distilled.Operation { name: "Bunny.GetPriceEstimation", method: "Core/GetPriceEstimation", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.to_value(req.source)), ("resourceId", distilled.to_value(req.resource_id)), ("units", distilled.told(req.units))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_price_estimation_match(f) }, { res, mode => distilled.json_body<PriceEstimationModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2100,6 +2158,7 @@ pub fn get_pull_zone(req: GetPullZoneRequest) -> PullZoneModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetPullZone", method: "Core/GetPullZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("includeCertificate", distilled.told(req.include_certificate))], [], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => get_pull_zone_match(f) }, { res, mode => distilled.json_body<PullZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2196,7 @@ pub fn get_pull_zone_optimizer_statistics(req: GetPullZoneOptimizerStatisticsReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{pullZoneId}/optimizer/statistics"))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.GetPullZoneOptimizerStatistics", method: "Core/GetPullZoneOptimizerStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("hourly", distilled.told(req.hourly))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_zone_optimizer_statistics_match(f) }, { res, mode => distilled.json_body<OptimizerStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2233,7 @@ pub fn get_pull_zone_origin_shield_queue_statistics(req: GetPullZoneOriginShield
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{pullZoneId}/originshield/queuestatistics"))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.GetPullZoneOriginShieldQueueStatistics", method: "Core/GetPullZoneOriginShieldQueueStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("hourly", distilled.told(req.hourly))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_zone_origin_shield_queue_statistics_match(f) }, { res, mode => distilled.json_body<OriginShieldConcurrencyStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2269,7 @@ pub fn get_pull_zone_safe_hop_statistics(req: GetPullZoneSafeHopStatisticsReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{pullZoneId}/safehop/statistics"))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.GetPullZoneSafeHopStatistics", method: "Core/GetPullZoneSafeHopStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("hourly", distilled.told(req.hourly))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_zone_safe_hop_statistics_match(f) }, { res, mode => distilled.json_body<SafeHopStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2298,7 @@ pub fn get_pull_zone_tags(req: GetPullZoneTagsRequest) -> Vec<PullZoneTagModel>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/tags"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetPullZoneTags", method: "Core/GetPullZoneTags", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_zone_tags_match(f) }, { res, mode => distilled.json_body<Vec<PullZoneTagModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2265,6 +2328,7 @@ pub fn get_scoped_api_key(req: GetScopedApiKeyRequest) -> GetScopedApiKeyRespons
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetScopedApiKey", method: "Core/GetScopedApiKey", system: "bunny-api", attributes: [("url.template", .Str("/apikey/scoped/{id}")), ("bunny.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scoped_api_key_match(f) }, { res, mode => distilled.json_body<GetScopedApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2294,6 +2358,7 @@ pub fn get_scoped_api_key_permissions(req: GetScopedApiKeyPermissionsRequest) ->
     let target: str = "/apikey/scoped/permissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetScopedApiKeyPermissions", method: "Core/GetScopedApiKeyPermissions", system: "bunny-api", attributes: [("url.template", .Str("/apikey/scoped/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scoped_api_key_permissions_match(f) }, { res, mode => distilled.json_body<Map<str, ScopedResourceTypeInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2353,6 +2418,7 @@ pub fn get_statistics(req: GetStatisticsRequest) -> StatisticsModel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetStatistics", method: "Core/GetStatistics", system: "bunny-api", attributes: [("url.template", .Str("/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("pullZone", distilled.told(req.pull_zone)), ("serverZoneId", distilled.told(req.server_zone_id)), ("loadErrors", distilled.told(req.load_errors)), ("hourly", distilled.told(req.hourly)), ("exactRange", distilled.told(req.exact_range)), ("loadOriginResponseTimes", distilled.told(req.load_origin_response_times)), ("loadOriginTraffic", distilled.told(req.load_origin_traffic)), ("loadRequestsServed", distilled.told(req.load_requests_served)), ("loadBandwidthUsed", distilled.told(req.load_bandwidth_used)), ("loadOriginShieldBandwidth", distilled.told(req.load_origin_shield_bandwidth)), ("loadGeographicTrafficDistribution", distilled.told(req.load_geographic_traffic_distribution)), ("loadUserBalanceHistory", distilled.told(req.load_user_balance_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<StatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -2377,6 +2443,7 @@ pub fn get_storage_zone(req: GetStorageZoneRequest) -> StorageZoneModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/storagezone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetStorageZone", method: "Core/GetStorageZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "Password", "ReadOnlyPassword", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => get_storage_zone_match(f) }, { res, mode => distilled.json_body<StorageZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2483,7 @@ pub fn get_storage_zone_egress_statistics(req: GetStorageZoneEgressStatisticsReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/storagezone/{id}/statistics/egress"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetStorageZoneEgressStatistics", method: "Core/GetStorageZoneEgressStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("hourly", distilled.told(req.hourly))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_zone_egress_statistics_match(f) }, { res, mode => distilled.json_body<StorageZoneEgressStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2453,6 +2521,7 @@ pub fn get_storage_zone_statistics(req: GetStorageZoneStatisticsRequest) -> Stor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/storagezone/{id}/statistics"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetStorageZoneStatistics", method: "Core/GetStorageZoneStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_zone_statistics_match(f) }, { res, mode => distilled.json_body<StorageZoneStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2499,6 +2568,7 @@ pub fn get_user_audit_log(req: GetUserAuditLogRequest) -> GetUserAuditLogRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetUserAuditLog", method: "Core/GetUserAuditLog", system: "bunny-api", attributes: [("url.template", .Str("/user/audit/{date}")), ("bunny.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date)), ("Product", distilled.told(req.product)), ("ResourceType", distilled.told(req.resource_type)), ("ResourceId", distilled.told(req.resource_id)), ("ActorId", distilled.told(req.actor_id)), ("Order", distilled.told(req.order)), ("ContinuationToken", distilled.told(req.continuation_token)), ("Limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_audit_log_match(f) }, { res, mode => distilled.json_body<GetUserAuditLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2527,6 +2597,7 @@ pub fn get_video_library(req: GetVideoLibraryRequest) -> VideoLibraryModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoLibrary", method: "Core/GetVideoLibrary", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["ApiAccessKey", "ApiKey", "ReadOnlyApiKey", "StreamKey", "WebhookSigningSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_video_library_match(f) }, { res, mode => distilled.json_body<VideoLibraryModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2562,6 +2633,7 @@ pub fn get_video_library_drm_statistics(req: GetVideoLibraryDrmStatisticsRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/drm/statistics"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoLibraryDrmStatistics", method: "Core/GetVideoLibraryDrmStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_library_drm_statistics_match(f) }, { res, mode => distilled.json_body<VideoLibraryDrmStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2668,7 @@ pub fn get_video_library_transcribing_statistics(req: GetVideoLibraryTranscribin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/transcribing/statistics"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoLibraryTranscribingStatistics", method: "Core/GetVideoLibraryTranscribingStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_library_transcribing_statistics_match(f) }, { res, mode => distilled.json_body<VideoLibraryTranscriptionStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2623,6 +2696,7 @@ pub fn global_search(req: GlobalSearchRequest) -> SearchResultsModel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GlobalSearch", method: "Core/GlobalSearch", system: "bunny-api", attributes: [("url.template", .Str("/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("from", distilled.told(req.r#from)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<SearchResultsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -2653,6 +2727,7 @@ pub fn import_dns_records(req: ImportDnsRecordsRequest) -> DnsZoneImportResultMo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{zoneId}/import"))]
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     let op = described(distilled.Operation { name: "Bunny.ImportDnsRecords", method: "Core/ImportDnsRecords", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_dns_records_match(f) }, { res, mode => distilled.json_body<DnsZoneImportResultModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2687,6 +2762,7 @@ pub fn issue_dns_zone_wildcard_certificate(req: IssueDnsZoneWildcardCertificateR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{zoneId}/certificate/issue"))]
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     let op = described(distilled.Operation { name: "Bunny.IssueDnsZoneWildcardCertificate", method: "Core/IssueDnsZoneWildcardCertificate", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_dns_zone_wildcard_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2794,7 @@ pub fn list_all_pull_zone_tags(req: ListAllPullZoneTagsRequest) -> PaginationLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListAllPullZoneTags", method: "Core/ListAllPullZoneTags", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told(req.key)), ("value", distilled.told(req.value)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfPullZoneTagsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -2772,6 +2849,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> PaginationListModelOfApiKeyMode
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListApiKeys", method: "Core/ListApiKeys", system: "bunny-api", attributes: [("url.template", .Str("/apikey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], ["Key"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfApiKeyModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -2820,6 +2898,7 @@ pub fn list_countries(req: ListCountriesRequest) -> Vec<CountryModel>
     let target: str = "/country"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListCountries", method: "Core/ListCountries", system: "bunny-api", attributes: [("url.template", .Str("/country"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<CountryModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -2858,6 +2937,7 @@ pub fn list_dns_records(req: ListDnsRecordsRequest) -> PaginationListModelOfDnsR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{zoneId}/records"))]
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     let op = described(distilled.Operation { name: "Bunny.ListDnsRecords", method: "Core/ListDnsRecords", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page)), ("type", distilled.told(req.r#type)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_records_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfDnsRecordModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2923,6 +3003,7 @@ pub fn list_dns_zones(req: ListDnsZonesRequest) -> PaginationListModelOfDnsZoneM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListDnsZones", method: "Core/ListDnsZones", system: "bunny-api", attributes: [("url.template", .Str("/dnszone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfDnsZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -2989,6 +3070,7 @@ pub fn list_load_balancer_pull_zones(req: ListLoadBalancerPullZonesRequest) -> V
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}/pullzones"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.ListLoadBalancerPullZones", method: "Core/ListLoadBalancerPullZones", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_balancer_pull_zones_match(f) }, { res, mode => distilled.json_body<Vec<LoadBalancerAttachedZoneModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3015,6 +3097,7 @@ pub fn list_load_balancers(req: ListLoadBalancersRequest) -> Vec<LoadBalancerPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListLoadBalancers", method: "Core/ListLoadBalancers", system: "bunny-api", attributes: [("url.template", .Str("/loadbalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("count", distilled.told(req.count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<LoadBalancerProfileModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3029,6 +3112,7 @@ pub fn list_payment_requests(req: ListPaymentRequestsRequest) -> Vec<PaymentRequ
     let target: str = "/billing/payment-requests"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListPaymentRequests", method: "Core/ListPaymentRequests", system: "bunny-api", attributes: [("url.template", .Str("/billing/payment-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<PaymentRequestModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3053,6 +3137,7 @@ pub fn list_pull_zones(req: ListPullZonesRequest) -> PaginationListModelOfPullZo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListPullZones", method: "Core/ListPullZones", system: "bunny-api", attributes: [("url.template", .Str("/pullzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.to_value(req.page)), ("perPage", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("includeCertificate", distilled.told(req.include_certificate))], [], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfPullZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3101,6 +3186,7 @@ pub fn list_regions(req: ListRegionsRequest) -> Vec<RegionModel>
     let target: str = "/region"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListRegions", method: "Core/ListRegions", system: "bunny-api", attributes: [("url.template", .Str("/region"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<RegionModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3130,6 +3216,7 @@ pub fn list_scoped_api_keys(req: ListScopedApiKeysRequest) -> PaginationListMode
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListScopedApiKeys", method: "Core/ListScopedApiKeys", system: "bunny-api", attributes: [("url.template", .Str("/apikey/scoped"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scoped_api_keys_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfGetScopedApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3182,6 +3269,7 @@ pub fn list_storage_zone_regions(req: ListStorageZoneRegionsRequest) -> Vec<Stor
     let target: str = "/storagezone/regions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListStorageZoneRegions", method: "Core/ListStorageZoneRegions", system: "bunny-api", attributes: [("url.template", .Str("/storagezone/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageRegionModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3207,6 +3295,7 @@ pub fn list_storage_zones(req: ListStorageZonesRequest) -> PaginationListModelOf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListStorageZones", method: "Core/ListStorageZones", system: "bunny-api", attributes: [("url.template", .Str("/storagezone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.to_value(req.page)), ("perPage", distilled.told(req.per_page)), ("includeDeleted", distilled.told(req.include_deleted)), ("search", distilled.told(req.search))], [], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "Password", "ReadOnlyPassword", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfStorageZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3263,6 +3352,7 @@ pub fn list_video_libraries(req: ListVideoLibrariesRequest) -> PaginationListMod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListVideoLibraries", method: "Core/ListVideoLibraries", system: "bunny-api", attributes: [("url.template", .Str("/videolibrary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.to_value(req.page)), ("perPage", distilled.told(req.per_page)), ("search", distilled.told(req.search))], [], ["ApiAccessKey", "ApiKey", "ReadOnlyApiKey", "StreamKey", "WebhookSigningSecret"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<PaginationListModelOfVideoLibraryModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3311,6 +3401,7 @@ pub fn list_video_library_languages(req: ListVideoLibraryLanguagesRequest) -> Ve
     let target: str = "/videolibrary/languages"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListVideoLibraryLanguages", method: "Core/ListVideoLibraryLanguages", system: "bunny-api", attributes: [("url.template", .Str("/videolibrary/languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<VideoLibraryLanguage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -3338,6 +3429,7 @@ pub fn load_free_certificate(req: LoadFreeCertificateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.LoadFreeCertificate", method: "Core/LoadFreeCertificate", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/loadFreeCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostname", distilled.to_value(req.hostname)), ("useOnlyHttp01", distilled.told(req.use_only_http01))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_free_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3373,6 +3465,7 @@ pub fn purge_pull_zone_cache(req: PurgePullZoneCacheRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/purgeCache"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.PurgePullZoneCache", method: "Core/PurgePullZoneCache", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_pull_zone_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3403,6 +3496,7 @@ pub fn purge_url(req: PurgeUrlRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.PurgeUrl", method: "Core/PurgeUrl", system: "bunny-api", attributes: [("url.template", .Str("/purge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("async", distilled.told(req.async)), ("exactPath", distilled.told(req.exact_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_url_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3437,6 +3531,7 @@ pub fn remove_pull_zone_allowed_referrer(req: RemovePullZoneAllowedReferrerReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/removeAllowedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemovePullZoneAllowedReferrer", method: "Core/RemovePullZoneAllowedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_pull_zone_allowed_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3473,6 +3568,7 @@ pub fn remove_pull_zone_blocked_ip(req: RemovePullZoneBlockedIpRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/removeBlockedIp"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemovePullZoneBlockedIp", method: "Core/RemovePullZoneBlockedIp", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_pull_zone_blocked_ip_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3509,6 +3605,7 @@ pub fn remove_pull_zone_blocked_referrer(req: RemovePullZoneBlockedReferrerReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/removeBlockedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemovePullZoneBlockedReferrer", method: "Core/RemovePullZoneBlockedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_pull_zone_blocked_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3547,6 +3644,7 @@ pub fn remove_pull_zone_certificate(req: RemovePullZoneCertificateRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/removeCertificate"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemovePullZoneCertificate", method: "Core/RemovePullZoneCertificate", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_pull_zone_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3587,6 +3685,7 @@ pub fn remove_pull_zone_hostname(req: RemovePullZoneHostnameRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/removeHostname"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemovePullZoneHostname", method: "Core/RemovePullZoneHostname", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_pull_zone_hostname_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3622,6 +3721,7 @@ pub fn remove_pull_zone_tags(req: RemovePullZoneTagsRequest) -> Vec<PullZoneTagM
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/tags"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemovePullZoneTags", method: "Core/RemovePullZoneTags", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("keys", distilled.told(req.keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_pull_zone_tags_match(f) }, { res, mode => distilled.json_body<Vec<PullZoneTagModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3658,6 +3758,7 @@ pub fn remove_video_library_allowed_referrer(req: RemoveVideoLibraryAllowedRefer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/removeAllowedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemoveVideoLibraryAllowedReferrer", method: "Core/RemoveVideoLibraryAllowedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_video_library_allowed_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3694,6 +3795,7 @@ pub fn remove_video_library_blocked_referrer(req: RemoveVideoLibraryBlockedRefer
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/removeBlockedReferrer"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.RemoveVideoLibraryBlockedReferrer", method: "Core/RemoveVideoLibraryBlockedReferrer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_video_library_blocked_referrer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3727,6 +3829,7 @@ pub fn request_external_dns_certificate(req: RequestExternalDnsCertificateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.RequestExternalDnsCertificate", method: "Core/RequestExternalDnsCertificate", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/requestExternalDnsCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_external_dns_certificate_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3760,6 +3863,7 @@ pub fn request_external_http_certificate(req: RequestExternalHttpCertificateRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.RequestExternalHttpCertificate", method: "Core/RequestExternalHttpCertificate", system: "bunny-api", attributes: [("url.template", .Str("/pullzone/requestExternalHttpCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_external_http_certificate_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3796,6 +3900,7 @@ pub fn reset_pull_zone_security_key(req: ResetPullZoneSecurityKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/resetSecurityKey"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ResetPullZoneSecurityKey", method: "Core/ResetPullZoneSecurityKey", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["SecurityKey"], [], []) }
     match move distilled.execute(op, to, call, { f => reset_pull_zone_security_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3825,6 +3930,7 @@ pub fn reset_storage_zone_password(req: ResetStorageZonePasswordRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/storagezone/{id}/resetPassword"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ResetStorageZonePassword", method: "Core/ResetStorageZonePassword", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_storage_zone_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3850,6 +3956,7 @@ pub fn reset_storage_zone_read_only_password(req: ResetStorageZoneReadOnlyPasswo
     distilled.push_query(mut target, "id", "${req.id}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.ResetStorageZoneReadOnlyPassword", method: "Core/ResetStorageZoneReadOnlyPassword", system: "bunny-api", attributes: [("url.template", .Str("/storagezone/resetReadOnlyPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_storage_zone_read_only_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3878,6 +3985,7 @@ pub fn reset_video_library_api_key(req: ResetVideoLibraryApiKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/resetApiKey"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ResetVideoLibraryApiKey", method: "Core/ResetVideoLibraryApiKey", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_video_library_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3907,6 +4015,7 @@ pub fn reset_video_library_live_auto_create_stream_key(req: ResetVideoLibraryLiv
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/live/resetAutoCreateStreamKey"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ResetVideoLibraryLiveAutoCreateStreamKey", method: "Core/ResetVideoLibraryLiveAutoCreateStreamKey", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_video_library_live_auto_create_stream_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3936,6 +4045,7 @@ pub fn reset_video_library_read_only_api_key(req: ResetVideoLibraryReadOnlyApiKe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/resetReadOnlyApiKey"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ResetVideoLibraryReadOnlyApiKey", method: "Core/ResetVideoLibraryReadOnlyApiKey", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_video_library_read_only_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3965,6 +4075,7 @@ pub fn reset_video_library_webhook_signing_secret(req: ResetVideoLibraryWebhookS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}/resetWebhookSigningSecret"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.ResetVideoLibraryWebhookSigningSecret", method: "Core/ResetVideoLibraryWebhookSigningSecret", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_video_library_webhook_signing_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3994,6 +4105,7 @@ pub fn resolve_dns_zone(req: ResolveDnsZoneRequest) -> ResolvedDnsZoneModel
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ResolveDnsZone", method: "Core/ResolveDnsZone", system: "bunny-api", attributes: [("url.template", .Str("/dnszone/resolve"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_dns_zone_match(f) }, { res, mode => distilled.json_body<ResolvedDnsZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4035,6 +4147,7 @@ pub fn set_pull_zone_edge_rule_enabled(req: SetPullZoneEdgeRuleEnabledRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{pullZoneId}/edgerules/{edgeRuleId}/setEdgeRuleEnabled")), ("bunny.edge_rule_id", .Str(req.edge_rule_id.clone()))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.SetPullZoneEdgeRuleEnabled", method: "Core/SetPullZoneEdgeRuleEnabled", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("edgeRuleId", distilled.to_value(req.edge_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_pull_zone_edge_rule_enabled_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4076,6 +4189,7 @@ pub fn set_pull_zone_force_ssl(req: SetPullZoneForceSSLRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/setForceSSL"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.SetPullZoneForceSSL", method: "Core/SetPullZoneForceSSL", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_pull_zone_force_ssl_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4114,6 +4228,7 @@ pub fn trigger_dns_record_scan(req: TriggerDnsRecordScanRequest) -> DnsZoneRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.TriggerDnsRecordScan", method: "Core/TriggerDnsRecordScan", system: "bunny-api", attributes: [("url.template", .Str("/dnszone/records/scan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_dns_record_scan_match(f) }, { res, mode => distilled.json_body<DnsZoneRecordScanTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4175,6 +4290,7 @@ pub fn update_dns_record(req: UpdateDnsRecordRequest) -> ()
     distilled.set_fact(mut facts, "bunny.zone_id", .Int(req.zone_id))
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdateDnsRecord", method: "Core/UpdateDnsRecord", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dns_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4218,6 +4334,7 @@ pub fn update_dns_zone(req: UpdateDnsZoneRequest) -> DnsZoneModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dnszone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdateDnsZone", method: "Core/UpdateDnsZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dns_zone_match(f) }, { res, mode => distilled.json_body<DnsZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4256,6 +4373,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> LoadBalancerProfi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/loadbalancer/{loadBalancerId}"))]
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateLoadBalancer", method: "Core/UpdateLoadBalancer", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_balancer_match(f) }, { res, mode => distilled.json_body<LoadBalancerProfileModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4306,6 +4424,7 @@ pub fn update_load_balancer_origin(req: UpdateLoadBalancerOriginRequest) -> Load
     distilled.set_fact(mut facts, "bunny.origin_group_id", .Int(req.origin_group_id))
     distilled.set_fact(mut facts, "bunny.origin_id", .Int(req.origin_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateLoadBalancerOrigin", method: "Core/UpdateLoadBalancerOrigin", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("originGroupId", distilled.to_value(req.origin_group_id)), ("originId", distilled.to_value(req.origin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_balancer_origin_match(f) }, { res, mode => distilled.json_body<LoadBalancerOriginModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4355,6 +4474,7 @@ pub fn update_load_balancer_origin_group(req: UpdateLoadBalancerOriginGroupReque
     distilled.set_fact(mut facts, "bunny.load_balancer_id", .Int(req.load_balancer_id))
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdateLoadBalancerOriginGroup", method: "Core/UpdateLoadBalancerOriginGroup", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_balancer_origin_group_match(f) }, { res, mode => distilled.json_body<LoadBalancerOriginGroupModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4541,6 +4661,7 @@ pub fn update_pull_zone(req: UpdatePullZoneRequest) -> PullZoneModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdatePullZone", method: "Core/UpdatePullZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["AWSSigningKey", "AWSSigningSecret", "LogForwardingToken"], ["AWSSigningKey", "AWSSigningSecret", "CertificateKey", "LogForwardingToken", "ZoneSecurityKey"], []) }
     match move distilled.execute(op, to, call, { f => update_pull_zone_match(f) }, { res, mode => distilled.json_body<PullZoneModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4580,6 +4701,7 @@ pub fn update_pull_zone_private_key_type(req: UpdatePullZonePrivateKeyTypeReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/pullzone/{id}/updatePrivateKeyType"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdatePullZonePrivateKeyType", method: "Core/UpdatePullZonePrivateKeyType", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pull_zone_private_key_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4621,6 +4743,7 @@ pub fn update_storage_zone(req: UpdateStorageZoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/storagezone/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdateStorageZone", method: "Core/UpdateStorageZone", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_storage_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4715,6 +4838,7 @@ pub fn update_video_library(req: UpdateVideoLibraryRequest) -> VideoLibraryModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/videolibrary/{id}"))]
     distilled.set_fact(mut facts, "bunny.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Bunny.UpdateVideoLibrary", method: "Core/UpdateVideoLibrary", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["ApiAccessKey", "ApiKey", "ReadOnlyApiKey", "StreamKey", "WebhookSigningSecret"], []) }
     match move distilled.execute(op, to, call, { f => update_video_library_match(f) }, { res, mode => distilled.json_body<VideoLibraryModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

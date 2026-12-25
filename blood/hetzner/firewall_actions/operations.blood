@@ -33,6 +33,7 @@ pub fn apply_firewall_to_resources(req: ApplyFirewallToResourcesRequest) -> Appl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/firewalls/{id}/actions/apply_to_resources"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ApplyFirewallToResources", method: "FirewallActions/ApplyFirewallToResources", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ApplyFirewallToResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn get_firewalls_action(req: GetFirewallsActionRequest) -> GetFirewallsActio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/firewalls/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetFirewallsAction", method: "FirewallActions/GetFirewallsAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetFirewallsActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn list_firewall_actions(req: ListFirewallActionsRequest) -> ListFirewallAct
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/firewalls/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListFirewallActions", method: "FirewallActions/ListFirewallActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListFirewallActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -145,6 +148,7 @@ pub fn list_firewalls_actions(req: ListFirewallsActionsRequest) -> ListFirewalls
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListFirewallsActions", method: "FirewallActions/ListFirewallsActions", system: "hetzner-api", attributes: [("url.template", .Str("/firewalls/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListFirewallsActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -206,6 +210,7 @@ pub fn remove_firewall_from_resources(req: RemoveFirewallFromResourcesRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/firewalls/{id}/actions/remove_from_resources"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RemoveFirewallFromResources", method: "FirewallActions/RemoveFirewallFromResources", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RemoveFirewallFromResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -233,6 +238,7 @@ pub fn set_firewall_rules(req: SetFirewallRulesRequest) -> SetFirewallRulesRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/firewalls/{id}/actions/set_rules"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.SetFirewallRules", method: "FirewallActions/SetFirewallRules", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<SetFirewallRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

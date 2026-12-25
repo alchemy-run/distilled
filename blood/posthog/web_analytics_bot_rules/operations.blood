@@ -28,6 +28,7 @@ pub fn create_web_analytics_bot_rule(req: CreateWebAnalyticsBotRuleRequest) -> W
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWebAnalyticsBotRule", method: "WebAnalyticsBotRules/CreateWebAnalyticsBotRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_bot_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WebAnalyticsBotRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn list_web_analytics_bot_rules(req: ListWebAnalyticsBotRulesRequest) -> Vec
     target.push("/web_analytics_bot_rules/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWebAnalyticsBotRules", method: "WebAnalyticsBotRules/ListWebAnalyticsBotRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_bot_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<WebAnalyticsBotRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn web_analytics_bot_rules_destroy(req: WebAnalyticsBotRulesDestroyRequest) 
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsBotRulesDestroy", method: "WebAnalyticsBotRules/WebAnalyticsBotRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_bot_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

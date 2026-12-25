@@ -37,6 +37,7 @@ pub fn add_inbound_saml_sso_profiles_idp_credentials(req: AddInboundSamlSsoProfi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.AddInboundSamlSsoProfilesIdpCredentials", method: "cloudidentity/AddInboundSamlSsoProfilesIdpCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/idpCredentials:add")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_inbound_saml_sso_profiles_idp_credentials_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn approve_devices_device_users(req: ApproveDevicesDeviceUsersRequest) -> Op
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.ApproveDevicesDeviceUsers", method: "cloudidentity/ApproveDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_devices_device_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn block_devices_device_users(req: BlockDevicesDeviceUsersRequest) -> Operat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.BlockDevicesDeviceUsers", method: "cloudidentity/BlockDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:block")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => block_devices_device_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn cancel_customers_userinvitations(req: CancelCustomersUserinvitationsReque
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CancelCustomersUserinvitations", method: "cloudidentity/CancelCustomersUserinvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_customers_userinvitations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn cancel_wipe_devices(req: CancelWipeDevicesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CancelWipeDevices", method: "cloudidentity/CancelWipeDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:cancelWipe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_wipe_devices_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn cancel_wipe_devices_device_users(req: CancelWipeDevicesDeviceUsersRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CancelWipeDevicesDeviceUsers", method: "cloudidentity/CancelWipeDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:cancelWipe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_wipe_devices_device_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +277,7 @@ pub fn check_transitive_membership_groups_memberships(req: CheckTransitiveMember
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.CheckTransitiveMembershipGroupsMemberships", method: "cloudidentity/CheckTransitiveMembershipGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships:checkTransitiveMembership")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_transitive_membership_groups_memberships_match(f) }, { res, mode => distilled.json_body<CheckTransitiveMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn create_allowlisted_domains(req: CreateAllowlistedDomainsRequest) -> Opera
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateAllowlistedDomains", method: "cloudidentity/CreateAllowlistedDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/allowlistedDomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_allowlisted_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +355,7 @@ pub fn create_devices(req: CreateDevicesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateDevices", method: "cloudidentity/CreateDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_devices_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +407,7 @@ pub fn create_groups(req: CreateGroupsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateGroups", method: "cloudidentity/CreateGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("initialGroupConfig", distilled.told(req.initial_group_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +454,7 @@ pub fn create_groups_memberships(req: CreateGroupsMembershipsRequest) -> Operati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateGroupsMemberships", method: "cloudidentity/CreateGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_groups_memberships_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +499,7 @@ pub fn create_inbound_oidc_sso_profiles(req: CreateInboundOidcSsoProfilesRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateInboundOidcSsoProfiles", method: "cloudidentity/CreateInboundOidcSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/inboundOidcSsoProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbound_oidc_sso_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +544,7 @@ pub fn create_inbound_saml_sso_profiles(req: CreateInboundSamlSsoProfilesRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateInboundSamlSsoProfiles", method: "cloudidentity/CreateInboundSamlSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/inboundSamlSsoProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbound_saml_sso_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +591,7 @@ pub fn create_inbound_sso_assignments(req: CreateInboundSsoAssignmentsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreateInboundSsoAssignments", method: "cloudidentity/CreateInboundSsoAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/inboundSsoAssignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_inbound_sso_assignments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +633,7 @@ pub fn create_policies(req: CreatePoliciesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.CreatePolicies", method: "cloudidentity/CreatePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +666,7 @@ pub fn delete_allowlisted_domains(req: DeleteAllowlistedDomainsRequest) -> Opera
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteAllowlistedDomains", method: "cloudidentity/DeleteAllowlistedDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_allowlisted_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +702,7 @@ pub fn delete_devices(req: DeleteDevicesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteDevices", method: "cloudidentity/DeleteDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("customer", distilled.told(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_devices_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +738,7 @@ pub fn delete_devices_device_users(req: DeleteDevicesDeviceUsersRequest) -> Oper
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteDevicesDeviceUsers", method: "cloudidentity/DeleteDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.told(req.customer)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_devices_device_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +771,7 @@ pub fn delete_groups(req: DeleteGroupsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteGroups", method: "cloudidentity/DeleteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +804,7 @@ pub fn delete_groups_memberships(req: DeleteGroupsMembershipsRequest) -> Operati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteGroupsMemberships", method: "cloudidentity/DeleteGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_groups_memberships_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +837,7 @@ pub fn delete_inbound_oidc_sso_profiles(req: DeleteInboundOidcSsoProfilesRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteInboundOidcSsoProfiles", method: "cloudidentity/DeleteInboundOidcSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_oidc_sso_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +870,7 @@ pub fn delete_inbound_saml_sso_profiles(req: DeleteInboundSamlSsoProfilesRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteInboundSamlSsoProfiles", method: "cloudidentity/DeleteInboundSamlSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_saml_sso_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +903,7 @@ pub fn delete_inbound_saml_sso_profiles_idp_credentials(req: DeleteInboundSamlSs
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteInboundSamlSsoProfilesIdpCredentials", method: "cloudidentity/DeleteInboundSamlSsoProfilesIdpCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_saml_sso_profiles_idp_credentials_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +937,7 @@ pub fn delete_inbound_sso_assignments(req: DeleteInboundSsoAssignmentsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeleteInboundSsoAssignments", method: "cloudidentity/DeleteInboundSsoAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_sso_assignments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +970,7 @@ pub fn delete_policies(req: DeletePoliciesRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudidentity.DeletePolicies", method: "cloudidentity/DeletePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +1001,7 @@ pub fn get_allowlisted_domains(req: GetAllowlistedDomainsRequest) -> Allowlisted
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetAllowlistedDomains", method: "cloudidentity/GetAllowlistedDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allowlisted_domains_match(f) }, { res, mode => distilled.json_body<AllowlistedDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1032,7 @@ pub fn get_customers_userinvitations(req: GetCustomersUserinvitationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetCustomersUserinvitations", method: "cloudidentity/GetCustomersUserinvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_userinvitations_match(f) }, { res, mode => distilled.json_body<UserInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1064,7 @@ pub fn get_devices(req: GetDevicesRequest) -> Device
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetDevices", method: "cloudidentity/GetDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("customer", distilled.told(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_devices_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1096,7 @@ pub fn get_devices_device_users(req: GetDevicesDeviceUsersRequest) -> DeviceUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetDevicesDeviceUsers", method: "cloudidentity/GetDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.told(req.customer)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_devices_device_users_match(f) }, { res, mode => distilled.json_body<DeviceUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1128,7 @@ pub fn get_devices_device_users_client_states(req: GetDevicesDeviceUsersClientSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetDevicesDeviceUsersClientStates", method: "cloudidentity/GetDevicesDeviceUsersClientStates", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("customer", distilled.told(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_devices_device_users_client_states_match(f) }, { res, mode => distilled.json_body<ClientState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1157,7 @@ pub fn get_groups(req: GetGroupsRequest) -> Group
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetGroups", method: "cloudidentity/GetGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1186,7 @@ pub fn get_groups_memberships(req: GetGroupsMembershipsRequest) -> Membership
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetGroupsMemberships", method: "cloudidentity/GetGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_memberships_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1215,7 @@ pub fn get_inbound_oidc_sso_profiles(req: GetInboundOidcSsoProfilesRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetInboundOidcSsoProfiles", method: "cloudidentity/GetInboundOidcSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_inbound_oidc_sso_profiles_match(f) }, { res, mode => distilled.json_body<InboundOidcSsoProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1244,7 @@ pub fn get_inbound_saml_sso_profiles(req: GetInboundSamlSsoProfilesRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetInboundSamlSsoProfiles", method: "cloudidentity/GetInboundSamlSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbound_saml_sso_profiles_match(f) }, { res, mode => distilled.json_body<InboundSamlSsoProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1273,7 @@ pub fn get_inbound_saml_sso_profiles_idp_credentials(req: GetInboundSamlSsoProfi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetInboundSamlSsoProfilesIdpCredentials", method: "cloudidentity/GetInboundSamlSsoProfilesIdpCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbound_saml_sso_profiles_idp_credentials_match(f) }, { res, mode => distilled.json_body<IdpCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1302,7 @@ pub fn get_inbound_sso_assignments(req: GetInboundSsoAssignmentsRequest) -> Inbo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetInboundSsoAssignments", method: "cloudidentity/GetInboundSsoAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inbound_sso_assignments_match(f) }, { res, mode => distilled.json_body<InboundSsoAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1339,7 @@ pub fn get_membership_graph_groups_memberships(req: GetMembershipGraphGroupsMemb
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetMembershipGraphGroupsMemberships", method: "cloudidentity/GetMembershipGraphGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships:getMembershipGraph")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_membership_graph_groups_memberships_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1368,7 @@ pub fn get_policies(req: GetPoliciesRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetPolicies", method: "cloudidentity/GetPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1400,7 @@ pub fn get_security_settings_groups(req: GetSecuritySettingsGroupsRequest) -> Se
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.GetSecuritySettingsGroups", method: "cloudidentity/GetSecuritySettingsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("readMask", distilled.told(req.read_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_settings_groups_match(f) }, { res, mode => distilled.json_body<SecuritySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1435,7 @@ pub fn is_invitable_user_customers_userinvitations(req: IsInvitableUserCustomers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.IsInvitableUserCustomersUserinvitations", method: "cloudidentity/IsInvitableUserCustomersUserinvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:isInvitableUser")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => is_invitable_user_customers_userinvitations_match(f) }, { res, mode => distilled.json_body<IsInvitableUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1472,7 @@ pub fn list_allowlisted_domains(req: ListAllowlistedDomainsRequest) -> ListAllow
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListAllowlistedDomains", method: "cloudidentity/ListAllowlistedDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/allowlistedDomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_allowlisted_domains_match(f) }, { res, mode => distilled.json_body<ListAllowlistedDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1532,7 @@ pub fn list_customers_userinvitations(req: ListCustomersUserinvitationsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListCustomersUserinvitations", method: "cloudidentity/ListCustomersUserinvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/userinvitations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_userinvitations_match(f) }, { res, mode => distilled.json_body<ListUserInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1594,7 @@ pub fn list_devices(req: ListDevicesRequest) -> ListDevicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListDevices", method: "cloudidentity/ListDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.told(req.customer)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("view", distilled.told(req.r#view)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_match(f) }, { res, mode => distilled.json_body<ListDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1612,6 +1655,7 @@ pub fn list_devices_device_users(req: ListDevicesDeviceUsersRequest) -> ListDevi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListDevicesDeviceUsers", method: "cloudidentity/ListDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/deviceUsers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("customer", distilled.told(req.customer)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_device_users_match(f) }, { res, mode => distilled.json_body<ListDeviceUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1669,6 +1713,7 @@ pub fn list_devices_device_users_client_states(req: ListDevicesDeviceUsersClient
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListDevicesDeviceUsersClientStates", method: "cloudidentity/ListDevicesDeviceUsersClientStates", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/clientStates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("customer", distilled.told(req.customer)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_device_users_client_states_match(f) }, { res, mode => distilled.json_body<ListClientStatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1724,6 +1769,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListGroups", method: "cloudidentity/ListGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1824,7 @@ pub fn list_groups_memberships(req: ListGroupsMembershipsRequest) -> ListMembers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListGroupsMemberships", method: "cloudidentity/ListGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_memberships_match(f) }, { res, mode => distilled.json_body<ListMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1877,7 @@ pub fn list_inbound_oidc_sso_profiles(req: ListInboundOidcSsoProfilesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListInboundOidcSsoProfiles", method: "cloudidentity/ListInboundOidcSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/inboundOidcSsoProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => list_inbound_oidc_sso_profiles_match(f) }, { res, mode => distilled.json_body<ListInboundOidcSsoProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1882,6 +1930,7 @@ pub fn list_inbound_saml_sso_profiles(req: ListInboundSamlSsoProfilesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListInboundSamlSsoProfiles", method: "cloudidentity/ListInboundSamlSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/inboundSamlSsoProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbound_saml_sso_profiles_match(f) }, { res, mode => distilled.json_body<ListInboundSamlSsoProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1933,6 +1982,7 @@ pub fn list_inbound_saml_sso_profiles_idp_credentials(req: ListInboundSamlSsoPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListInboundSamlSsoProfilesIdpCredentials", method: "cloudidentity/ListInboundSamlSsoProfilesIdpCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/idpCredentials")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbound_saml_sso_profiles_idp_credentials_match(f) }, { res, mode => distilled.json_body<ListIdpCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2035,7 @@ pub fn list_inbound_sso_assignments(req: ListInboundSsoAssignmentsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListInboundSsoAssignments", method: "cloudidentity/ListInboundSsoAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/inboundSsoAssignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbound_sso_assignments_match(f) }, { res, mode => distilled.json_body<ListInboundSsoAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2095,7 @@ pub fn list_org_units_memberships(req: ListOrgUnitsMembershipsRequest) -> ListOr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListOrgUnitsMemberships", method: "cloudidentity/ListOrgUnitsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("customer", distilled.told(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_org_units_memberships_match(f) }, { res, mode => distilled.json_body<ListOrgMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2099,6 +2151,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.ListPolicies", method: "cloudidentity/ListPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("returnAccessibleResources", distilled.told(req.return_accessible_resources)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2226,7 @@ pub fn lookup_devices_device_users(req: LookupDevicesDeviceUsersRequest) -> Look
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.LookupDevicesDeviceUsers", method: "cloudidentity/LookupDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}:lookup")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("partner", distilled.told(req.partner)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("androidId", distilled.told(req.android_id)), ("iosDeviceId", distilled.told(req.ios_device_id)), ("rawResourceId", distilled.told(req.raw_resource_id)), ("userId", distilled.told(req.user_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_devices_device_users_match(f) }, { res, mode => distilled.json_body<LookupSelfDeviceUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2223,6 +2277,7 @@ pub fn lookup_groups(req: LookupGroupsRequest) -> LookupGroupNameResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.LookupGroups", method: "cloudidentity/LookupGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/groups:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey.namespace", distilled.told(req.group_key_namespace)), ("groupKey.id", distilled.told(req.group_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_groups_match(f) }, { res, mode => distilled.json_body<LookupGroupNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2259,6 +2314,7 @@ pub fn lookup_groups_memberships(req: LookupGroupsMembershipsRequest) -> LookupM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.LookupGroupsMemberships", method: "cloudidentity/LookupGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships:lookup")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("memberKey.id", distilled.told(req.member_key_id)), ("memberKey.namespace", distilled.told(req.member_key_namespace)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_groups_memberships_match(f) }, { res, mode => distilled.json_body<LookupMembershipNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2354,7 @@ pub fn modify_membership_roles_groups_memberships(req: ModifyMembershipRolesGrou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.ModifyMembershipRolesGroupsMemberships", method: "cloudidentity/ModifyMembershipRolesGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:modifyMembershipRoles")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_membership_roles_groups_memberships_match(f) }, { res, mode => distilled.json_body<ModifyMembershipRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2397,7 @@ pub fn move_org_units_memberships(req: MoveOrgUnitsMembershipsRequest) -> Operat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.MoveOrgUnitsMemberships", method: "cloudidentity/MoveOrgUnitsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:move")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_org_units_memberships_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2396,6 +2454,7 @@ pub fn patch_devices_device_users_client_states(req: PatchDevicesDeviceUsersClie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.PatchDevicesDeviceUsersClientStates", method: "cloudidentity/PatchDevicesDeviceUsersClientStates", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("customer", distilled.told(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_devices_device_users_client_states_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2447,6 +2506,7 @@ pub fn patch_groups(req: PatchGroupsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.PatchGroups", method: "cloudidentity/PatchGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2494,6 +2554,7 @@ pub fn patch_inbound_oidc_sso_profiles(req: PatchInboundOidcSsoProfilesRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.PatchInboundOidcSsoProfiles", method: "cloudidentity/PatchInboundOidcSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_inbound_oidc_sso_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2541,6 +2602,7 @@ pub fn patch_inbound_saml_sso_profiles(req: PatchInboundSamlSsoProfilesRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.PatchInboundSamlSsoProfiles", method: "cloudidentity/PatchInboundSamlSsoProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_inbound_saml_sso_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2593,6 +2655,7 @@ pub fn patch_inbound_sso_assignments(req: PatchInboundSsoAssignmentsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.PatchInboundSsoAssignments", method: "cloudidentity/PatchInboundSsoAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_inbound_sso_assignments_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2634,6 +2697,7 @@ pub fn patch_policies(req: PatchPoliciesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.PatchPolicies", method: "cloudidentity/PatchPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2678,6 +2742,7 @@ pub fn search_direct_groups_groups_memberships(req: SearchDirectGroupsGroupsMemb
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.SearchDirectGroupsGroupsMemberships", method: "cloudidentity/SearchDirectGroupsGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships:searchDirectGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_direct_groups_groups_memberships_match(f) }, { res, mode => distilled.json_body<SearchDirectGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2736,6 +2801,7 @@ pub fn search_groups(req: SearchGroupsRequest) -> SearchGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.SearchGroups", method: "cloudidentity/SearchGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/groups:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("query", distilled.told(req.query)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_groups_match(f) }, { res, mode => distilled.json_body<SearchGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2793,6 +2859,7 @@ pub fn search_transitive_groups_groups_memberships(req: SearchTransitiveGroupsGr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.SearchTransitiveGroupsGroupsMemberships", method: "cloudidentity/SearchTransitiveGroupsGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships:searchTransitiveGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("query", distilled.told(req.query)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_transitive_groups_groups_memberships_match(f) }, { res, mode => distilled.json_body<SearchTransitiveGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2847,6 +2914,7 @@ pub fn search_transitive_memberships_groups_memberships(req: SearchTransitiveMem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudidentity.SearchTransitiveMembershipsGroupsMemberships", method: "cloudidentity/SearchTransitiveMembershipsGroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+parent}/memberships:searchTransitiveMemberships")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_transitive_memberships_groups_memberships_match(f) }, { res, mode => distilled.json_body<SearchTransitiveMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2971,7 @@ pub fn send_customers_userinvitations(req: SendCustomersUserinvitationsRequest) 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.SendCustomersUserinvitations", method: "cloudidentity/SendCustomersUserinvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:send")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_customers_userinvitations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2944,6 +3013,7 @@ pub fn update_security_settings_groups(req: UpdateSecuritySettingsGroupsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.UpdateSecuritySettingsGroups", method: "cloudidentity/UpdateSecuritySettingsGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_settings_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2984,6 +3054,7 @@ pub fn wipe_devices(req: WipeDevicesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.WipeDevices", method: "cloudidentity/WipeDevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:wipe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wipe_devices_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3023,6 +3094,7 @@ pub fn wipe_devices_device_users(req: WipeDevicesDeviceUsersRequest) -> Operatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudidentity.WipeDevicesDeviceUsers", method: "cloudidentity/WipeDevicesDeviceUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudidentity")), ("url.template", .Str("v1beta1/{+name}:wipe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wipe_devices_device_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

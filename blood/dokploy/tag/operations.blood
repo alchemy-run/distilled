@@ -27,6 +27,7 @@ pub fn assign_tag_to_project(req: AssignTagToProjectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.AssignTagToProject", method: "Tag/AssignTagToProject", system: "dokploy-api", attributes: [("url.template", .Str("/tag.assignToProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_tag_to_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn bulk_tag_assign(req: BulkTagAssignRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.BulkTagAssign", method: "Tag/BulkTagAssign", system: "dokploy-api", attributes: [("url.template", .Str("/tag.bulkAssign"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_tag_assign_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn create_tag(req: CreateTagRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateTag", method: "Tag/CreateTag", system: "dokploy-api", attributes: [("url.template", .Str("/tag.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteTag", method: "Tag/DeleteTag", system: "dokploy-api", attributes: [("url.template", .Str("/tag.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +145,7 @@ pub fn get_tag(req: GetTagRequest) -> std.json.Value
     distilled.push_query(mut target, "tagId", req.tag_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetTag", method: "Tag/GetTag", system: "dokploy-api", attributes: [("url.template", .Str("/tag.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn list_tags(req: ListTagsRequest) -> std.json.Value
     let target: str = "/tag.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListTags", method: "Tag/ListTags", system: "dokploy-api", attributes: [("url.template", .Str("/tag.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +203,7 @@ pub fn remove_tag_from_project(req: RemoveTagFromProjectRequest) -> std.json.Val
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveTagFromProject", method: "Tag/RemoveTagFromProject", system: "dokploy-api", attributes: [("url.template", .Str("/tag.removeFromProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tag_from_project_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +237,7 @@ pub fn update_tag(req: UpdateTagRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateTag", method: "Tag/UpdateTag", system: "dokploy-api", attributes: [("url.template", .Str("/tag.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

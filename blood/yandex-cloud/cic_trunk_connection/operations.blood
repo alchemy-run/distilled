@@ -17,6 +17,7 @@ pub fn delete_trunk_connection(req: DeleteTrunkConnectionRequest) -> DeleteTrunk
     distilled.push_label(mut target, "trunkConnectionId", req.trunk_connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteTrunkConnection", method: "TrunkConnectionService/DeleteTrunkConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteTrunkConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_batch(req: GetBatchRequest) -> GetBatchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBatch", method: "TrunkConnectionService/GetBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionIds", distilled.told(req.trunk_connection_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -49,6 +51,7 @@ pub fn get_trunk_connection(req: GetTrunkConnectionRequest) -> GetTrunkConnectio
     distilled.push_label(mut target, "trunkConnectionId", req.trunk_connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTrunkConnection", method: "TrunkConnectionService/GetTrunkConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTrunkConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "TrunkConnectionService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}/operations")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn list_private_connections(req: ListPrivateConnectionsRequest) -> ListPriva
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPrivateConnections", method: "TrunkConnectionService/ListPrivateConnections", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}/privateConnections")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPrivateConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn list_public_connections(req: ListPublicConnectionsRequest) -> ListPublicC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPublicConnections", method: "TrunkConnectionService/ListPublicConnections", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}/publicConnections")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPublicConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -249,6 +255,7 @@ pub fn list_trunk_connections(req: ListTrunkConnectionsRequest) -> ListTrunkConn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTrunkConnections", method: "TrunkConnectionService/ListTrunkConnections", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTrunkConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -305,6 +312,7 @@ pub fn move_trunk_connection(req: MoveTrunkConnectionRequest) -> MoveTrunkConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveTrunkConnection", method: "TrunkConnectionService/MoveTrunkConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}:move")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveTrunkConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -331,6 +339,7 @@ pub fn update_trunk_connection(req: UpdateTrunkConnectionRequest) -> UpdateTrunk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateTrunkConnection", method: "TrunkConnectionService/UpdateTrunkConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnections/{trunkConnectionId}")), ("yandex_cloud.trunk_connection_id", .Str(req.trunk_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trunkConnectionId", distilled.to_value(req.trunk_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateTrunkConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

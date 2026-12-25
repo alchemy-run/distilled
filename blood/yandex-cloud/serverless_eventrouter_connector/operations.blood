@@ -26,6 +26,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateConnector", method: "ConnectorService/CreateConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> DeleteConnectorResponse
     distilled.push_label(mut target, "connectorId", req.connector_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteConnector", method: "ConnectorService/DeleteConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{connectorId}")), ("yandex_cloud.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorId", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     distilled.push_label(mut target, "connectorId", req.connector_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetConnector", method: "ConnectorService/GetConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{connectorId}")), ("yandex_cloud.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorId", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "ConnectorService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConnectors", method: "ConnectorService/ListConnectors", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("busId", distilled.told(req.bus_id)), ("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -200,6 +205,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "ConnectorService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{connectorId}/operations")), ("yandex_cloud.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorId", distilled.to_value(req.connector_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -256,6 +262,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "ConnectorService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn start_connector(req: StartConnectorRequest) -> StartConnectorResponse
     target.push(":start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartConnector", method: "ConnectorService/StartConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{connectorId}:start")), ("yandex_cloud.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorId", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -288,6 +296,7 @@ pub fn stop_connector(req: StopConnectorRequest) -> StopConnectorResponse
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopConnector", method: "ConnectorService/StopConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{connectorId}:stop")), ("yandex_cloud.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorId", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -310,6 +319,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "ConnectorService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -335,6 +345,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateConnector", method: "ConnectorService/UpdateConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/eventrouter/v1/connectors/{connectorId}")), ("yandex_cloud.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectorId", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

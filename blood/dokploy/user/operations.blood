@@ -42,6 +42,7 @@ pub fn assign_user_permissions(req: AssignUserPermissionsRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.AssignUserPermissions", method: "User/AssignUserPermissions", system: "dokploy-api", attributes: [("url.template", .Str("/user.assignPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_user_permissions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn check_user_organizations(req: CheckUserOrganizationsRequest) -> std.json.
     distilled.push_query(mut target, "userId", req.user_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.CheckUserOrganizations", method: "User/CheckUserOrganizations", system: "dokploy-api", attributes: [("url.template", .Str("/user.checkUserOrganizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_user_organizations_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn create_user_api_key(req: CreateUserApiKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateUserApiKey", method: "User/CreateUserApiKey", system: "dokploy-api", attributes: [("url.template", .Str("/user.createApiKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_api_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +140,7 @@ pub fn create_user_with_credentials(req: CreateUserWithCredentialsRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateUserWithCredentials", method: "User/CreateUserWithCredentials", system: "dokploy-api", attributes: [("url.template", .Str("/user.createUserWithCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_with_credentials_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn delete_user(req: DeleteUserRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteUser", method: "User/DeleteUser", system: "dokploy-api", attributes: [("url.template", .Str("/user.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +200,7 @@ pub fn delete_user_account(req: DeleteUserAccountRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteUserAccount", method: "User/DeleteUserAccount", system: "dokploy-api", attributes: [("url.template", .Str("/user.deleteAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_account_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +230,7 @@ pub fn delete_user_account_by_email(req: DeleteUserAccountByEmailRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteUserAccountByEmail", method: "User/DeleteUserAccountByEmail", system: "dokploy-api", attributes: [("url.template", .Str("/user.deleteAccountByEmail"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_account_by_email_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +260,7 @@ pub fn delete_user_api_key(req: DeleteUserApiKeyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteUserApiKey", method: "User/DeleteUserApiKey", system: "dokploy-api", attributes: [("url.template", .Str("/user.deleteApiKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_api_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +284,7 @@ pub fn generate_user_token(req: GenerateUserTokenRequest) -> std.json.Value
     let target: str = "/user.generateToken"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.GenerateUserToken", method: "User/GenerateUserToken", system: "dokploy-api", attributes: [("url.template", .Str("/user.generateToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_user_token_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +309,7 @@ pub fn get_current_user(req: GetCurrentUserRequest) -> std.json.Value
     let target: str = "/user.get"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCurrentUser", method: "User/GetCurrentUser", system: "dokploy-api", attributes: [("url.template", .Str("/user.get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_user_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +336,7 @@ pub fn get_user(req: GetUserRequest) -> std.json.Value
     distilled.push_query(mut target, "userId", req.user_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUser", method: "User/GetUser", system: "dokploy-api", attributes: [("url.template", .Str("/user.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +362,7 @@ pub fn get_user_backups(req: GetUserBackupsRequest) -> std.json.Value
     let target: str = "/user.getBackups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserBackups", method: "User/GetUserBackups", system: "dokploy-api", attributes: [("url.template", .Str("/user.getBackups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_backups_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +388,7 @@ pub fn get_user_bookmarked_templates(req: GetUserBookmarkedTemplatesRequest) -> 
     let target: str = "/user.getBookmarkedTemplates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserBookmarkedTemplates", method: "User/GetUserBookmarkedTemplates", system: "dokploy-api", attributes: [("url.template", .Str("/user.getBookmarkedTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_bookmarked_templates_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +415,7 @@ pub fn get_user_by_token(req: GetUserByTokenRequest) -> std.json.Value
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserByToken", method: "User/GetUserByToken", system: "dokploy-api", attributes: [("url.template", .Str("/user.getUserByToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_by_token_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +441,7 @@ pub fn get_user_invitations(req: GetUserInvitationsRequest) -> std.json.Value
     let target: str = "/user.getInvitations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserInvitations", method: "User/GetUserInvitations", system: "dokploy-api", attributes: [("url.template", .Str("/user.getInvitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_invitations_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +467,7 @@ pub fn get_user_monitoring_status(req: GetUserMonitoringStatusRequest) -> std.js
     let target: str = "/user.getMonitoringStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserMonitoringStatus", method: "User/GetUserMonitoringStatus", system: "dokploy-api", attributes: [("url.template", .Str("/user.getMonitoringStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_monitoring_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +493,7 @@ pub fn get_user_permissions(req: GetUserPermissionsRequest) -> std.json.Value
     let target: str = "/user.getPermissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserPermissions", method: "User/GetUserPermissions", system: "dokploy-api", attributes: [("url.template", .Str("/user.getPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_permissions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +519,7 @@ pub fn get_user_server_metrics(req: GetUserServerMetricsRequest) -> std.json.Val
     let target: str = "/user.getServerMetrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserServerMetrics", method: "User/GetUserServerMetrics", system: "dokploy-api", attributes: [("url.template", .Str("/user.getServerMetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_server_metrics_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +545,7 @@ pub fn get_user_session(req: GetUserSessionRequest) -> std.json.Value
     let target: str = "/user.session"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserSession", method: "User/GetUserSession", system: "dokploy-api", attributes: [("url.template", .Str("/user.session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_session_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +571,7 @@ pub fn get_user_sign_in_requirement_orgs(req: GetUserSignInRequirementOrgsReques
     let target: str = "/user.signInRequirementOrgs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserSignInRequirementOrgs", method: "User/GetUserSignInRequirementOrgs", system: "dokploy-api", attributes: [("url.template", .Str("/user.signInRequirementOrgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_sign_in_requirement_orgs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +597,7 @@ pub fn get_user_sign_in_requirement_status(req: GetUserSignInRequirementStatusRe
     let target: str = "/user.signInRequirementStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetUserSignInRequirementStatus", method: "User/GetUserSignInRequirementStatus", system: "dokploy-api", attributes: [("url.template", .Str("/user.signInRequirementStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_sign_in_requirement_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +623,7 @@ pub fn has_password(req: HasPasswordRequest) -> std.json.Value
     let target: str = "/user.hasPassword"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.HasPassword", method: "User/HasPassword", system: "dokploy-api", attributes: [("url.template", .Str("/user.hasPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => has_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +649,7 @@ pub fn have_root_access(req: HaveRootAccessRequest) -> std.json.Value
     let target: str = "/user.haveRootAccess"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.HaveRootAccess", method: "User/HaveRootAccess", system: "dokploy-api", attributes: [("url.template", .Str("/user.haveRootAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => have_root_access_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +678,7 @@ pub fn list_impersonatable_users(req: ListImpersonatableUsersRequest) -> std.jso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListImpersonatableUsers", method: "User/ListImpersonatableUsers", system: "dokploy-api", attributes: [("url.template", .Str("/user.listImpersonatableUsers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_impersonatable_users_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +704,7 @@ pub fn list_user_passkeys(req: ListUserPasskeysRequest) -> std.json.Value
     let target: str = "/user.listPasskeys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListUserPasskeys", method: "User/ListUserPasskeys", system: "dokploy-api", attributes: [("url.template", .Str("/user.listPasskeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_passkeys_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +730,7 @@ pub fn list_users(req: ListUsersRequest) -> std.json.Value
     let target: str = "/user.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListUsers", method: "User/ListUsers", system: "dokploy-api", attributes: [("url.template", .Str("/user.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +756,7 @@ pub fn list_user_sessions(req: ListUserSessionsRequest) -> std.json.Value
     let target: str = "/user.listSessions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListUserSessions", method: "User/ListUserSessions", system: "dokploy-api", attributes: [("url.template", .Str("/user.listSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_sessions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +787,7 @@ pub fn request_user_account_deletion_code(req: RequestUserAccountDeletionCodeReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RequestUserAccountDeletionCode", method: "User/RequestUserAccountDeletionCode", system: "dokploy-api", attributes: [("url.template", .Str("/user.requestAccountDeletionCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => request_user_account_deletion_code_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +817,7 @@ pub fn revoke_user_session(req: RevokeUserSessionRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RevokeUserSession", method: "User/RevokeUserSession", system: "dokploy-api", attributes: [("url.template", .Str("/user.revokeSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_user_session_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +848,7 @@ pub fn send_user_invitation(req: SendUserInvitationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SendUserInvitation", method: "User/SendUserInvitation", system: "dokploy-api", attributes: [("url.template", .Str("/user.sendInvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_user_invitation_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +878,7 @@ pub fn toggle_user_template_bookmark(req: ToggleUserTemplateBookmarkRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ToggleUserTemplateBookmark", method: "User/ToggleUserTemplateBookmark", system: "dokploy-api", attributes: [("url.template", .Str("/user.toggleTemplateBookmark"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_user_template_bookmark_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +914,7 @@ pub fn update_user(req: UpdateUserRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateUser", method: "User/UpdateUser", system: "dokploy-api", attributes: [("url.template", .Str("/user.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["currentPassword", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

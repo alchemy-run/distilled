@@ -21,6 +21,7 @@ pub fn get_user_customer_analytics_config(req: GetUserCustomerAnalyticsConfigReq
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUserCustomerAnalyticsConfig", method: "UserCustomerAnalyticsConfig/GetUserCustomerAnalyticsConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/user_customer_analytics_config/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UserCustomerAnalyticsConfig2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn update_user_customer_analytics_config_partial(req: UpdateUserCustomerAnal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateUserCustomerAnalyticsConfigPartial", method: "UserCustomerAnalyticsConfig/UpdateUserCustomerAnalyticsConfigPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/user_customer_analytics_config/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_customer_analytics_config_partial_match(f) }, { res, mode => distilled.json_body<UserCustomerAnalyticsConfig2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn create_projects_locations_custom_classes(req: CreateProjectsLocationsCust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Speech.CreateProjectsLocationsCustomClasses", method: "speech/CreateProjectsLocationsCustomClasses", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+parent}/customClasses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_custom_classes_match(f) }, { res, mode => distilled.json_body<CustomClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_projects_locations_phrase_sets(req: CreateProjectsLocationsPhraseS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Speech.CreateProjectsLocationsPhraseSets", method: "speech/CreateProjectsLocationsPhraseSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+parent}/phraseSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_phrase_sets_match(f) }, { res, mode => distilled.json_body<PhraseSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn delete_projects_locations_custom_classes(req: DeleteProjectsLocationsCust
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Speech.DeleteProjectsLocationsCustomClasses", method: "speech/DeleteProjectsLocationsCustomClasses", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_custom_classes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn delete_projects_locations_phrase_sets(req: DeleteProjectsLocationsPhraseS
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Speech.DeleteProjectsLocationsPhraseSets", method: "speech/DeleteProjectsLocationsPhraseSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_phrase_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Speech.GetOperations", method: "speech/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/operations/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +205,7 @@ pub fn get_projects_locations_custom_classes(req: GetProjectsLocationsCustomClas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Speech.GetProjectsLocationsCustomClasses", method: "speech/GetProjectsLocationsCustomClasses", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_custom_classes_match(f) }, { res, mode => distilled.json_body<CustomClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +234,7 @@ pub fn get_projects_locations_phrase_sets(req: GetProjectsLocationsPhraseSetsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Speech.GetProjectsLocationsPhraseSets", method: "speech/GetProjectsLocationsPhraseSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_phrase_sets_match(f) }, { res, mode => distilled.json_body<PhraseSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +278,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Speech.ListOperations", method: "speech/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.told(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn list_projects_locations_custom_classes(req: ListProjectsLocationsCustomCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Speech.ListProjectsLocationsCustomClasses", method: "speech/ListProjectsLocationsCustomClasses", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+parent}/customClasses")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_custom_classes_match(f) }, { res, mode => distilled.json_body<ListCustomClassesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +382,7 @@ pub fn list_projects_locations_phrase_sets(req: ListProjectsLocationsPhraseSetsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Speech.ListProjectsLocationsPhraseSets", method: "speech/ListProjectsLocationsPhraseSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+parent}/phraseSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_phrase_sets_match(f) }, { res, mode => distilled.json_body<ListPhraseSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +439,7 @@ pub fn longrunningrecognize_speech(req: LongrunningrecognizeSpeechRequest) -> Op
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Speech.LongrunningrecognizeSpeech", method: "speech/LongrunningrecognizeSpeech", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/speech:longrunningrecognize"))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => longrunningrecognize_speech_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +492,7 @@ pub fn patch_projects_locations_custom_classes(req: PatchProjectsLocationsCustom
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Speech.PatchProjectsLocationsCustomClasses", method: "speech/PatchProjectsLocationsCustomClasses", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_custom_classes_match(f) }, { res, mode => distilled.json_body<CustomClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +545,7 @@ pub fn patch_projects_locations_phrase_sets(req: PatchProjectsLocationsPhraseSet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Speech.PatchProjectsLocationsPhraseSets", method: "speech/PatchProjectsLocationsPhraseSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_phrase_sets_match(f) }, { res, mode => distilled.json_body<PhraseSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +585,7 @@ pub fn recognize_speech(req: RecognizeSpeechRequest) -> RecognizeResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Speech.RecognizeSpeech", method: "speech/RecognizeSpeech", system: "gcp-api", attributes: [("gcp.client.service", .Str("speech")), ("url.template", .Str("v1/speech:recognize"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recognize_speech_match(f) }, { res, mode => distilled.json_body<RecognizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

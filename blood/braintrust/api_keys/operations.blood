@@ -23,6 +23,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> ApiKey
     distilled.push_label(mut target, "api_key_id", req.api_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteApiKey", method: "ApiKeys/DeleteApiKey", system: "braintrust-api", attributes: [("url.template", .Str("/v1/api_key/{api_key_id}")), ("braintrust.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("api_key_id", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> GetApiKeyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetApiKey", method: "ApiKeys/GetApiKey", system: "braintrust-api", attributes: [("url.template", .Str("/v1/api_key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("api_key_name", distilled.told(req.api_key_name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<GetApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn get_api_key_by_api_key_id(req: GetApiKeyByApiKeyIdRequest) -> ApiKey
     distilled.push_label(mut target, "api_key_id", req.api_key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetApiKeyByApiKeyId", method: "ApiKeys/GetApiKeyByApiKeyId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/api_key/{api_key_id}")), ("braintrust.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("api_key_id", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_by_api_key_id_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

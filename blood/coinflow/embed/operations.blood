@@ -40,6 +40,7 @@ pub fn create_embed_session(req: CreateEmbedSessionRequest) -> EmbedSessionToken
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateEmbedSession", method: "Embed/CreateEmbedSession", system: "coinflow-api", attributes: [("url.template", .Str("/embed/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-submerchant-id", distilled.told(req.x_coinflow_submerchant_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_embed_session_match(f) }, { res, mode => distilled.json_body<EmbedSessionToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_embed_session(req: GetEmbedSessionRequest) -> EmbedSessionInfo
     headers.push(("x-coinflow-embed-session", "${req.embed_session.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetEmbedSession", method: "Embed/GetEmbedSession", system: "coinflow-api", attributes: [("url.template", .Str("/embed/session/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-embed-session", distilled.told_secret(true))], ["x-coinflow-embed-session"], ["originCheckToken"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<EmbedSessionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn refresh_embed_session(req: RefreshEmbedSessionRequest) -> EmbedSessionTok
     headers.push(("x-coinflow-embed-session", "${req.embed_session.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.RefreshEmbedSession", method: "Embed/RefreshEmbedSession", system: "coinflow-api", attributes: [("url.template", .Str("/embed/session/refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-embed-session", distilled.told_secret(true))], ["x-coinflow-embed-session"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<EmbedSessionToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

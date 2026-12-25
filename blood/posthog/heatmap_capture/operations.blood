@@ -16,6 +16,7 @@ pub fn get_heatmap_capture_page(req: GetHeatmapCapturePageRequest) -> HeatmapCap
     target.push("/heatmap_capture/pages/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHeatmapCapturePage", method: "HeatmapCapture/GetHeatmapCapturePage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/heatmap_capture/pages/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapCapturePages>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_heatmap_capture_settings(req: GetHeatmapCaptureSettingsRequest) -> He
     target.push("/heatmap_capture/settings/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHeatmapCaptureSettings", method: "HeatmapCapture/GetHeatmapCaptureSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/heatmap_capture/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapCaptureSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn update_heatmap_capture_settings(req: UpdateHeatmapCaptureSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateHeatmapCaptureSettings", method: "HeatmapCapture/UpdateHeatmapCaptureSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/heatmap_capture/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapCaptureSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

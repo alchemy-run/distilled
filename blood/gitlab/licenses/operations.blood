@@ -21,6 +21,7 @@ pub fn create_license(req: CreateLicenseRequest) -> APIEntitiesGitlabLicenseWith
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateLicense", method: "GitLabLicenses/CreateLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/license"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGitlabLicenseWithActiveUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn create_project_managed_license(req: CreateProjectManagedLicenseRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectManagedLicense", method: "GitLabLicenses/CreateProjectManagedLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/managed_licenses")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesManagedLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn delete_license(req: DeleteLicenseRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/license/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteLicense", method: "GitLabLicenses/DeleteLicense", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn delete_project_managed_license(req: DeleteProjectManagedLicenseRequest) -
     distilled.push_label(mut target, "managed_license_id", req.managed_license_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectManagedLicense", method: "GitLabLicenses/DeleteProjectManagedLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/managed_licenses/{managed_license_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.managed_license_id", .Str(req.managed_license_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("managed_license_id", distilled.to_value(req.managed_license_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -92,6 +96,7 @@ pub fn get_license(req: GetLicenseRequest) -> APIEntitiesGitlabLicenseWithActive
     let target: str = "/api/v4/license"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetLicense", method: "GitLabLicenses/GetLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/license"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGitlabLicenseWithActiveUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -109,6 +114,7 @@ pub fn get_license_by_id(req: GetLicenseByIdRequest) -> APIEntitiesGitlabLicense
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/license/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetLicenseById", method: "GitLabLicenses/GetLicenseById", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGitlabLicenseWithActiveUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -126,6 +132,7 @@ pub fn get_licenses(req: GetLicensesRequest) -> Vec<APIEntitiesGitlabLicense>
     let target: str = "/api/v4/licenses"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetLicenses", method: "GitLabLicenses/GetLicenses", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/licenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesGitlabLicense>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -140,6 +147,7 @@ pub fn get_license_usage_export(req: GetLicenseUsageExportRequest) -> ()
     let target: str = "/api/v4/license/usage_export"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetLicenseUsageExport", method: "GitLabLicenses/GetLicenseUsageExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/license/usage_export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -157,6 +165,7 @@ pub fn get_project_managed_license(req: GetProjectManagedLicenseRequest) -> Vec<
     distilled.push_label(mut target, "managed_license_id", req.managed_license_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectManagedLicense", method: "GitLabLicenses/GetProjectManagedLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/managed_licenses/{managed_license_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.managed_license_id", .Str(req.managed_license_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("managed_license_id", distilled.to_value(req.managed_license_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesManagedLicense>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -183,6 +192,7 @@ priv fn get_project_managed_licenses_linked(req: GetProjectManagedLicensesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectManagedLicenses", method: "GitLabLicenses/GetProjectManagedLicenses", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/managed_licenses")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_managed_licenses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -243,6 +253,7 @@ pub fn put_license_refresh_billable_users(req: PutLicenseRefreshBillableUsersReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/license/{id}/refresh_billable_users"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutLicenseRefreshBillableUsers", method: "GitLabLicenses/PutLicenseRefreshBillableUsers", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBasicSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -267,6 +278,7 @@ pub fn update_project_managed_license(req: UpdateProjectManagedLicenseRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectManagedLicense", method: "GitLabLicenses/UpdateProjectManagedLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/managed_licenses/{managed_license_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.managed_license_id", .Str(req.managed_license_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("managed_license_id", distilled.to_value(req.managed_license_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesManagedLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

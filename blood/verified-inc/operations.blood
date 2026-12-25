@@ -22,6 +22,7 @@ pub fn create_health_batch(req: CreateHealthBatchRequest) -> CreateHealthBatchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.CreateHealthBatch", method: "VerifiedInc/CreateHealthBatch", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/health/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<CreateHealthBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_health_lookup(req: CreateHealthLookupRequest) -> CreateHealthLooku
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.CreateHealthLookup", method: "VerifiedInc/CreateHealthLookup", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<CreateHealthLookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn create_network_rules(req: CreateNetworkRulesRequest) -> NetworkRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.CreateNetworkRules", method: "VerifiedInc/CreateNetworkRules", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/settings/brand/health/network-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<NetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn create_session_key(req: CreateSessionKeyRequest) -> CreateSessionKeyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.CreateSessionKey", method: "VerifiedInc/CreateSessionKey", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/client/1-click"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["sessionKey"], []) }
     match move distilled.execute(op, to, call, { f => create_session_key_match(f) }, { res, mode => distilled.json_body<CreateSessionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +175,7 @@ pub fn create_signup(req: CreateSignupRequest) -> CreateSignupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.CreateSignup", method: "VerifiedInc/CreateSignup", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_signup_match(f) }, { res, mode => distilled.json_body<CreateSignupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn create_verification(req: CreateVerificationRequest) -> OneClickVerificati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.CreateVerification", method: "VerifiedInc/CreateVerification", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/verifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_verification_match(f) }, { res, mode => distilled.json_body<OneClickVerificationEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +266,7 @@ pub fn delete_network_rule(req: DeleteNetworkRuleRequest) -> NetworkRule
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "VerifiedInc.DeleteNetworkRule", method: "VerifiedInc/DeleteNetworkRule", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/settings/brand/health/network-rules/{uuid}")), ("verified_inc.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<NetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -299,6 +306,7 @@ pub fn deliver_verification(req: DeliverVerificationRequest) -> OneClickVerifica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.DeliverVerification", method: "VerifiedInc/DeliverVerification", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/verifications/{uuid}/deliver")), ("verified_inc.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deliver_verification_match(f) }, { res, mode => distilled.json_body<OneClickVerificationEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +336,7 @@ pub fn get_device_ip(req: GetDeviceIpRequest) -> GetDeviceIpResponse
     let target: str = "/v2/1-click/verifications/device-ip"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetDeviceIp", method: "VerifiedInc/GetDeviceIp", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/verifications/device-ip"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<GetDeviceIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -343,6 +352,7 @@ pub fn get_health_batch(req: GetHealthBatchRequest) -> GetHealthBatchResponse
     distilled.push_label(mut target, "batchUuid", req.batch_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetHealthBatch", method: "VerifiedInc/GetHealthBatch", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/health/batches/{batchUuid}")), ("verified_inc.batch_uuid", .Str(req.batch_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchUuid", distilled.to_value(req.batch_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<GetHealthBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -358,6 +368,7 @@ pub fn get_health_lookup(req: GetHealthLookupRequest) -> OneClickHealthEntity
     distilled.push_label(mut target, "healthDataUuid", req.health_data_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetHealthLookup", method: "VerifiedInc/GetHealthLookup", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/health/{healthDataUuid}")), ("verified_inc.health_data_uuid", .Str(req.health_data_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("healthDataUuid", distilled.to_value(req.health_data_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<OneClickHealthEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -373,6 +384,7 @@ pub fn get_network_rule(req: GetNetworkRuleRequest) -> NetworkRule
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetNetworkRule", method: "VerifiedInc/GetNetworkRule", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/settings/brand/health/network-rules/{uuid}")), ("verified_inc.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<NetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -414,6 +426,7 @@ pub fn get_signup(req: GetSignupRequest) -> OneClickEntity
     distilled.push_label(mut target, "identityUuid", req.identity_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetSignup", method: "VerifiedInc/GetSignup", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/{identityUuid}")), ("verified_inc.identity_uuid", .Str(req.identity_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("identityUuid", distilled.to_value(req.identity_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signup_match(f) }, { res, mode => distilled.json_body<OneClickEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +481,7 @@ pub fn get_verification(req: GetVerificationRequest) -> OneClickVerificationEnti
     distilled.push_label(mut target, "uuid", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetVerification", method: "VerifiedInc/GetVerification", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/verifications/{uuid}")), ("verified_inc.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_verification_match(f) }, { res, mode => distilled.json_body<OneClickVerificationEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +510,7 @@ pub fn get_verification_channels(req: GetVerificationChannelsRequest) -> GetVeri
     distilled.push_query(mut target, "deviceIp", req.device_ip)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.GetVerificationChannels", method: "VerifiedInc/GetVerificationChannels", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/verifications/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceIp", distilled.to_value(req.device_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<GetVerificationChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -521,6 +536,7 @@ pub fn list_health_batch_results(req: ListHealthBatchResultsRequest) -> ListHeal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.ListHealthBatchResults", method: "VerifiedInc/ListHealthBatchResults", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/health/batches/{batchUuid}/results")), ("verified_inc.batch_uuid", .Str(req.batch_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("batchUuid", distilled.to_value(req.batch_uuid)), ("$$limit", distilled.told(req.limit)), ("$$skip", distilled.told(req.skip)), ("outcome", distilled.told(req.outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<ListHealthBatchResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -544,6 +560,7 @@ pub fn list_network_rules(req: ListNetworkRulesRequest) -> ListNetworkRulesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.ListNetworkRules", method: "VerifiedInc/ListNetworkRules", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/settings/brand/health/network-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$limit", distilled.told(req.limit)), ("$$skip", distilled.told(req.skip)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<ListNetworkRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -570,6 +587,7 @@ pub fn list_payers(req: ListPayersRequest) -> Vec<Payer>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "VerifiedInc.ListPayers", method: "VerifiedInc/ListPayers", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/health/payers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$limit", distilled.told(req.limit)), ("$$skip", distilled.told(req.skip)), ("$$paginate", distilled.told(req.paginate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<Vec<Payer>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -591,6 +609,7 @@ pub fn replace_network_rules(req: ReplaceNetworkRulesRequest) -> ReplaceNetworkR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.ReplaceNetworkRules", method: "VerifiedInc/ReplaceNetworkRules", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/settings/brand/health/network-rules/replace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<ReplaceNetworkRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -619,6 +638,7 @@ pub fn update_network_rule(req: UpdateNetworkRuleRequest) -> NetworkRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.UpdateNetworkRule", method: "VerifiedInc/UpdateNetworkRule", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/settings/brand/health/network-rules/{uuid}")), ("verified_inc.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verified_inc.api_match(f) }, { res, mode => distilled.json_body<NetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail verified_inc.api_error(found.id, failure)
@@ -656,6 +676,7 @@ pub fn verify_code(req: VerifyCodeRequest) -> OneClickVerificationEntity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "VerifiedInc.VerifyCode", method: "VerifiedInc/VerifyCode", system: "verified-inc-api", attributes: [("url.template", .Str("/v2/1-click/verifications/{uuid}/verify")), ("verified_inc.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], ["code"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_code_match(f) }, { res, mode => distilled.json_body<OneClickVerificationEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

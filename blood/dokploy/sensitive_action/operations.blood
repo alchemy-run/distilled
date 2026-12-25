@@ -20,6 +20,7 @@ pub fn ensure_sensitive_action_verified(req: EnsureSensitiveActionVerifiedReques
     let target: str = "/sensitiveAction.ensureVerified"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.EnsureSensitiveActionVerified", method: "SensitiveAction/EnsureSensitiveActionVerified", system: "dokploy-api", attributes: [("url.template", .Str("/sensitiveAction.ensureVerified"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_sensitive_action_verified_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -44,6 +45,7 @@ pub fn get_sensitive_action_methods(req: GetSensitiveActionMethodsRequest) -> st
     let target: str = "/sensitiveAction.methods"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSensitiveActionMethods", method: "SensitiveAction/GetSensitiveActionMethods", system: "dokploy-api", attributes: [("url.template", .Str("/sensitiveAction.methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sensitive_action_methods_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +77,7 @@ pub fn verify_sensitive_action_password(req: VerifySensitiveActionPasswordReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.VerifySensitiveActionPassword", method: "SensitiveAction/VerifySensitiveActionPassword", system: "dokploy-api", attributes: [("url.template", .Str("/sensitiveAction.verifyPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_sensitive_action_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

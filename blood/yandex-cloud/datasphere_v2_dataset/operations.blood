@@ -22,6 +22,7 @@ pub fn activate_dataset(req: ActivateDatasetRequest) -> ActivateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateDataset", method: "DatasetService/ActivateDataset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/dataset/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn deactivate_dataset(req: DeactivateDatasetRequest) -> DeactivateDatasetRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeactivateDataset", method: "DatasetService/DeactivateDataset", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/dataset/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeactivateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

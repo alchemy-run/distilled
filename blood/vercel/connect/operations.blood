@@ -56,6 +56,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> ConnectConnectorCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateConnector", method: "Connect/CreateConnector", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["apiSecretKey", "apiToken", "clientSecret", "consumerSecret", "projectSecret", "signingSecret", "verificationToken", "webhookSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_match(f) }, { res, mode => distilled.json_body<ConnectConnectorCreateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +113,7 @@ pub fn create_connector_authorization_request(req: CreateConnectorAuthorizationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateConnectorAuthorizationRequest", method: "Connect/CreateConnectorAuthorizationRequest", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/authorize/{connector}")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_authorization_request_match(f) }, { res, mode => distilled.json_body<CreateConnectorAuthorizationRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +151,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteConnector", method: "Connect/DeleteConnector", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn delete_connector_project_connection(req: DeleteConnectorProjectConnection
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteConnectorProjectConnection", method: "Connect/DeleteConnectorProjectConnection", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}/projects/{projectId}")), ("vercel.connector", .Str(req.connector.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_project_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +237,7 @@ pub fn disconnect_connector_project_environment(req: DisconnectConnectorProjectE
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DisconnectConnectorProjectEnvironment", method: "Connect/DisconnectConnectorProjectEnvironment", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}/projects/{projectId}/environments/{environment}")), ("vercel.connector", .Str(req.connector.clone())), ("vercel.project_id", .Str(req.project_id.clone())), ("vercel.environment", .Str(req.environment.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("projectId", distilled.to_value(req.project_id)), ("environment", distilled.to_value(req.environment)), ("slug", distilled.told(req.slug)), ("teamId", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_connector_project_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +273,7 @@ pub fn eject_managed_connector(req: EjectManagedConnectorRequest) -> ConnectConn
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.EjectManagedConnector", method: "Connect/EjectManagedConnector", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}/managed/eject")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => eject_managed_connector_match(f) }, { res, mode => distilled.json_body<ConnectConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +313,7 @@ pub fn get_connector(req: GetConnectorRequest) -> ConnectConnector
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetConnector", method: "Connect/GetConnector", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_match(f) }, { res, mode => distilled.json_body<ConnectConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +352,7 @@ pub fn get_connector_project_connection(req: GetConnectorProjectConnectionReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetConnectorProjectConnection", method: "Connect/GetConnectorProjectConnection", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}/projects/{projectId}")), ("vercel.connector", .Str(req.connector.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_project_connection_match(f) }, { res, mode => distilled.json_body<ConnectProjectConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +402,7 @@ pub fn get_connector_token(req: GetConnectorTokenRequest) -> GetConnectorTokenRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.GetConnectorToken", method: "Connect/GetConnectorToken", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/token/{connector}")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_connector_token_match(f) }, { res, mode => distilled.json_body<GetConnectorTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +447,7 @@ pub fn list_connector_project_connections(req: ListConnectorProjectConnectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListConnectorProjectConnections", method: "Connect/ListConnectorProjectConnections", system: "vercel-api", attributes: [("url.template", .Str("/v2/connect/connectors/{connector}/projects")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connector_project_connections_match(f) }, { res, mode => distilled.json_body<ConnectConnectorProjectConnectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +538,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ConnectConnectorList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListConnectors", method: "Connect/ListConnectors", system: "vercel-api", attributes: [("url.template", .Str("/v2/connect/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("projectId", distilled.told(req.project_id)), ("search", distilled.told(req.search)), ("type", distilled.told(req.r#type)), ("service", distilled.told(req.r#service)), ("sort", distilled.told(req.sort)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ConnectConnectorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +616,7 @@ pub fn list_project_connector_connections(req: ListProjectConnectorConnectionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListProjectConnectorConnections", method: "Connect/ListProjectConnectorConnections", system: "vercel-api", attributes: [("url.template", .Str("/v2/connect/projects/{projectId}/connectors")), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_connector_connections_match(f) }, { res, mode => distilled.json_body<ConnectProjectConnectorConnectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +694,7 @@ pub fn replace_connector_trigger_destinations(req: ReplaceConnectorTriggerDestin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ReplaceConnectorTriggerDestinations", method: "Connect/ReplaceConnectorTriggerDestinations", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}/trigger-destinations")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_connector_trigger_destinations_match(f) }, { res, mode => distilled.json_body<ConnectConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +749,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> ConnectConnectorUpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateConnector", method: "Connect/UpdateConnector", system: "vercel-api", attributes: [("url.template", .Str("/v2/connect/connectors/{connector}")), ("vercel.connector", .Str(req.connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["apiSecretKey", "apiToken", "clientSecret", "consumerSecret", "projectSecret", "signingSecret", "verificationToken", "webhookSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_match(f) }, { res, mode => distilled.json_body<ConnectConnectorUpdateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +796,7 @@ pub fn upsert_connector_project_connection(req: UpsertConnectorProjectConnection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpsertConnectorProjectConnection", method: "Connect/UpsertConnectorProjectConnection", system: "vercel-api", attributes: [("url.template", .Str("/v1/connect/connectors/{connector}/projects/{projectId}")), ("vercel.connector", .Str(req.connector.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connector", distilled.to_value(req.connector)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_connector_project_connection_match(f) }, { res, mode => distilled.json_body<ConnectProjectConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

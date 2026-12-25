@@ -28,6 +28,7 @@ pub fn accept_inbound_connection(req: AcceptInboundConnectionRequest) -> AcceptI
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AcceptInboundConnection", method: "OpenSearch/AcceptInboundConnection", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_inbound_connection_match(f) }, { res, mode => distilled.json_body<AcceptInboundConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn add_data_source(req: AddDataSourceRequest) -> AddDataSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AddDataSource", method: "OpenSearch/AddDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/dataSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_data_source_match(f) }, { res, mode => distilled.json_body<AddDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn add_direct_query_data_source(req: AddDirectQueryDataSourceRequest) -> Add
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AddDirectQueryDataSource", method: "OpenSearch/AddDirectQueryDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/directQueryDataSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_direct_query_data_source_match(f) }, { res, mode => distilled.json_body<AddDirectQueryDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn add_replication_peer(req: AddReplicationPeerRequest) -> AddReplicationPee
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AddReplicationPeer", method: "OpenSearch/AddReplicationPeer", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/replication/addPeer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_replication_peer_match(f) }, { res, mode => distilled.json_body<AddReplicationPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn add_tags(req: AddTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AddTags", method: "OpenSearch/AddTags", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +264,7 @@ pub fn associate_package(req: AssociatePackageRequest) -> AssociatePackageRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AssociatePackage", method: "OpenSearch/AssociatePackage", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/associate/{PackageID}/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_package_match(f) }, { res, mode => distilled.json_body<AssociatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +308,7 @@ pub fn associate_packages(req: AssociatePackagesRequest) -> AssociatePackagesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AssociatePackages", method: "OpenSearch/AssociatePackages", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/associateMultiple"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_packages_match(f) }, { res, mode => distilled.json_body<AssociatePackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +362,7 @@ pub fn attach_data_source(req: AttachDataSourceRequest) -> AttachDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AttachDataSource", method: "OpenSearch/AttachDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}/attachDataSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_data_source_match(f) }, { res, mode => distilled.json_body<AttachDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +409,7 @@ pub fn authorize_vpc_endpoint_access(req: AuthorizeVpcEndpointAccessRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.AuthorizeVpcEndpointAccess", method: "OpenSearch/AuthorizeVpcEndpointAccess", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/authorizeVpcEndpointAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_vpc_endpoint_access_match(f) }, { res, mode => distilled.json_body<AuthorizeVpcEndpointAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +452,7 @@ pub fn cancel_domain_config_change(req: CancelDomainConfigChangeRequest) -> Canc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CancelDomainConfigChange", method: "OpenSearch/CancelDomainConfigChange", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/config/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_domain_config_change_match(f) }, { res, mode => distilled.json_body<CancelDomainConfigChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +495,7 @@ pub fn cancel_ingestion_job(req: CancelIngestionJobRequest) -> CancelIngestionJo
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CancelIngestionJob", method: "OpenSearch/CancelIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IngestionJobId", distilled.to_value(req.ingestion_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ingestion_job_match(f) }, { res, mode => distilled.json_body<CancelIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +541,7 @@ pub fn cancel_service_software_update(req: CancelServiceSoftwareUpdateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CancelServiceSoftwareUpdate", method: "OpenSearch/CancelServiceSoftwareUpdate", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/serviceSoftwareUpdate/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_service_software_update_match(f) }, { res, mode => distilled.json_body<CancelServiceSoftwareUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +586,7 @@ pub fn compare_domain_configuration(req: CompareDomainConfigurationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CompareDomainConfiguration", method: "OpenSearch/CompareDomainConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/compareDomainConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => compare_domain_configuration_match(f) }, { res, mode => distilled.json_body<CompareDomainConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +636,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateApplication", method: "OpenSearch/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +706,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateDomain", method: "OpenSearch/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserName", "MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +764,7 @@ pub fn create_index(req: CreateIndexRequest) -> CreateIndexResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateIndex", method: "OpenSearch/CreateIndex", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { res, mode => distilled.json_body<CreateIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +825,7 @@ pub fn create_ingestion_job(req: CreateIngestionJobRequest) -> CreateIngestionJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateIngestionJob", method: "OpenSearch/CreateIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingestion_job_match(f) }, { res, mode => distilled.json_body<CreateIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +890,7 @@ pub fn create_ingestion_stream(req: CreateIngestionStreamRequest) -> CreateInges
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateIngestionStream", method: "OpenSearch/CreateIngestionStream", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingestion_stream_match(f) }, { res, mode => distilled.json_body<CreateIngestionStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +940,7 @@ pub fn create_outbound_connection(req: CreateOutboundConnectionRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateOutboundConnection", method: "OpenSearch/CreateOutboundConnection", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/outboundConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_outbound_connection_match(f) }, { res, mode => distilled.json_body<CreateOutboundConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +992,7 @@ pub fn create_package(req: CreatePackageRequest) -> CreatePackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreatePackage", method: "OpenSearch/CreatePackage", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_package_match(f) }, { res, mode => distilled.json_body<CreatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1037,7 @@ pub fn create_vpc_endpoint(req: CreateVpcEndpointRequest) -> CreateVpcEndpointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.CreateVpcEndpoint", method: "OpenSearch/CreateVpcEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/vpcEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<CreateVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1076,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteApplication", method: "OpenSearch/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1119,7 @@ pub fn delete_data_source(req: DeleteDataSourceRequest) -> DeleteDataSourceRespo
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteDataSource", method: "OpenSearch/DeleteDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_source_match(f) }, { res, mode => distilled.json_body<DeleteDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1156,7 @@ pub fn delete_direct_query_data_source(req: DeleteDirectQueryDataSourceRequest) 
     distilled.push_label(mut target, "DataSourceName", req.data_source_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteDirectQueryDataSource", method: "OpenSearch/DeleteDirectQueryDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSourceName", distilled.to_value(req.data_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_direct_query_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1192,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteDomain", method: "OpenSearch/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1198,6 +1223,7 @@ pub fn delete_inbound_connection(req: DeleteInboundConnectionRequest) -> DeleteI
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteInboundConnection", method: "OpenSearch/DeleteInboundConnection", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_connection_match(f) }, { res, mode => distilled.json_body<DeleteInboundConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1263,7 @@ pub fn delete_index(req: DeleteIndexRequest) -> DeleteIndexResponse
     distilled.push_label(mut target, "IndexName", req.index_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteIndex", method: "OpenSearch/DeleteIndex", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IndexName", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { res, mode => distilled.json_body<DeleteIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1307,7 @@ pub fn delete_ingestion_stream(req: DeleteIngestionStreamRequest) -> DeleteInges
     distilled.push_label(mut target, "IngestionStreamId", req.ingestion_stream_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteIngestionStream", method: "OpenSearch/DeleteIngestionStream", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IngestionStreamId", distilled.to_value(req.ingestion_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingestion_stream_match(f) }, { res, mode => distilled.json_body<DeleteIngestionStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1341,7 @@ pub fn delete_outbound_connection(req: DeleteOutboundConnectionRequest) -> Delet
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteOutboundConnection", method: "OpenSearch/DeleteOutboundConnection", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outbound_connection_match(f) }, { res, mode => distilled.json_body<DeleteOutboundConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1377,7 @@ pub fn delete_package(req: DeletePackageRequest) -> DeletePackageResponse
     distilled.push_label(mut target, "PackageID", req.package_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeletePackage", method: "OpenSearch/DeletePackage", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/{PackageID}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_match(f) }, { res, mode => distilled.json_body<DeletePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1411,7 @@ pub fn delete_vpc_endpoint(req: DeleteVpcEndpointRequest) -> DeleteVpcEndpointRe
     distilled.push_label(mut target, "VpcEndpointId", req.vpc_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeleteVpcEndpoint", method: "OpenSearch/DeleteVpcEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/vpcEndpoints/{VpcEndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VpcEndpointId", distilled.to_value(req.vpc_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1450,7 @@ pub fn deregister_capability(req: DeregisterCapabilityRequest) -> DeregisterCapa
     distilled.push_label(mut target, "capabilityName", req.capability_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DeregisterCapability", method: "OpenSearch/DeregisterCapability", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{applicationId}/capability/deregister/{capabilityName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_capability_match(f) }, { res, mode => distilled.json_body<DeregisterCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1496,7 @@ pub fn describe_data_source_attachment(req: DescribeDataSourceAttachmentRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDataSourceAttachment", method: "OpenSearch/DescribeDataSourceAttachment", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}/describeDataSourceAttachment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_source_attachment_match(f) }, { res, mode => distilled.json_body<DescribeDataSourceAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1532,7 @@ pub fn describe_domain(req: DescribeDomainRequest) -> DescribeDomainResponse
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomain", method: "OpenSearch/DescribeDomain", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_match(f) }, { res, mode => distilled.json_body<DescribeDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1576,7 @@ pub fn describe_domain_auto_tunes(req: DescribeDomainAutoTunesRequest) -> Descri
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomainAutoTunes", method: "OpenSearch/DescribeDomainAutoTunes", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/autoTunes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_auto_tunes_match(f) }, { res, mode => distilled.json_body<DescribeDomainAutoTunesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1633,7 @@ pub fn describe_domain_change_progress(req: DescribeDomainChangeProgressRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomainChangeProgress", method: "OpenSearch/DescribeDomainChangeProgress", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/progress"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("changeid", distilled.told(req.change_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_change_progress_match(f) }, { res, mode => distilled.json_body<DescribeDomainChangeProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1632,6 +1668,7 @@ pub fn describe_domain_config(req: DescribeDomainConfigRequest) -> DescribeDomai
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomainConfig", method: "OpenSearch/DescribeDomainConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_config_match(f) }, { res, mode => distilled.json_body<DescribeDomainConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1667,6 +1704,7 @@ pub fn describe_domain_health(req: DescribeDomainHealthRequest) -> DescribeDomai
     target.push("/health")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomainHealth", method: "OpenSearch/DescribeDomainHealth", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_health_match(f) }, { res, mode => distilled.json_body<DescribeDomainHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1743,7 @@ pub fn describe_domain_nodes(req: DescribeDomainNodesRequest) -> DescribeDomainN
     target.push("/nodes")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomainNodes", method: "OpenSearch/DescribeDomainNodes", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_nodes_match(f) }, { res, mode => distilled.json_body<DescribeDomainNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1782,7 @@ pub fn describe_domain_replication(req: DescribeDomainReplicationRequest) -> Des
     target.push("/replication")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomainReplication", method: "OpenSearch/DescribeDomainReplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_replication_match(f) }, { res, mode => distilled.json_body<DescribeDomainReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1780,6 +1820,7 @@ pub fn describe_domains(req: DescribeDomainsRequest) -> DescribeDomainsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDomains", method: "OpenSearch/DescribeDomains", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain-info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domains_match(f) }, { res, mode => distilled.json_body<DescribeDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1863,7 @@ pub fn describe_dry_run_progress(req: DescribeDryRunProgressRequest) -> Describe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeDryRunProgress", method: "OpenSearch/DescribeDryRunProgress", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/dryRun"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("dryRunId", distilled.told(req.dry_run_id)), ("loadDryRunConfig", distilled.told(req.load_dry_run_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dry_run_progress_match(f) }, { res, mode => distilled.json_body<DescribeDryRunProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1905,7 @@ pub fn describe_inbound_connections(req: DescribeInboundConnectionsRequest) -> D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeInboundConnections", method: "OpenSearch/DescribeInboundConnections", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/inboundConnection/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_inbound_connections_match(f) }, { res, mode => distilled.json_body<DescribeInboundConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1963,7 @@ pub fn describe_insight_details(req: DescribeInsightDetailsRequest) -> DescribeI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeInsightDetails", method: "OpenSearch/DescribeInsightDetails", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/insight-details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_insight_details_match(f) }, { res, mode => distilled.json_body<DescribeInsightDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2006,7 @@ pub fn describe_instance_type_limits(req: DescribeInstanceTypeLimitsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeInstanceTypeLimits", method: "OpenSearch/DescribeInstanceTypeLimits", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/instanceTypeLimits/{EngineVersion}/{InstanceType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.told(req.domain_name)), ("InstanceType", distilled.to_value(req.instance_type)), ("EngineVersion", distilled.to_value(req.engine_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_type_limits_match(f) }, { res, mode => distilled.json_body<DescribeInstanceTypeLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2049,7 @@ pub fn describe_outbound_connections(req: DescribeOutboundConnectionsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeOutboundConnections", method: "OpenSearch/DescribeOutboundConnections", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/outboundConnection/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_outbound_connections_match(f) }, { res, mode => distilled.json_body<DescribeOutboundConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2062,6 +2108,7 @@ pub fn describe_packages(req: DescribePackagesRequest) -> DescribePackagesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribePackages", method: "OpenSearch/DescribePackages", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_packages_match(f) }, { res, mode => distilled.json_body<DescribePackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2169,7 @@ pub fn describe_reserved_instance_offerings(req: DescribeReservedInstanceOfferin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeReservedInstanceOfferings", method: "OpenSearch/DescribeReservedInstanceOfferings", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/reservedInstanceOfferings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offeringId", distilled.told(req.reserved_instance_offering_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_instance_offerings_match(f) }, { res, mode => distilled.json_body<DescribeReservedInstanceOfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2181,6 +2229,7 @@ pub fn describe_reserved_instances(req: DescribeReservedInstancesRequest) -> Des
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeReservedInstances", method: "OpenSearch/DescribeReservedInstances", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/reservedInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationId", distilled.told(req.reserved_instance_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_instances_match(f) }, { res, mode => distilled.json_body<DescribeReservedInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2235,6 +2284,7 @@ pub fn describe_vpc_endpoints(req: DescribeVpcEndpointsRequest) -> DescribeVpcEn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DescribeVpcEndpoints", method: "OpenSearch/DescribeVpcEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/vpcEndpoints/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_endpoints_match(f) }, { res, mode => distilled.json_body<DescribeVpcEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2332,7 @@ pub fn detach_data_source(req: DetachDataSourceRequest) -> DetachDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DetachDataSource", method: "OpenSearch/DetachDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}/detachDataSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_data_source_match(f) }, { res, mode => distilled.json_body<DetachDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2325,6 +2376,7 @@ pub fn dissociate_package(req: DissociatePackageRequest) -> DissociatePackageRes
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DissociatePackage", method: "OpenSearch/DissociatePackage", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/dissociate/{PackageID}/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dissociate_package_match(f) }, { res, mode => distilled.json_body<DissociatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2419,7 @@ pub fn dissociate_packages(req: DissociatePackagesRequest) -> DissociatePackages
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.DissociatePackages", method: "OpenSearch/DissociatePackages", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/dissociateMultiple"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dissociate_packages_match(f) }, { res, mode => distilled.json_body<DissociatePackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2414,6 +2467,7 @@ pub fn failover_replication(req: FailoverReplicationRequest) -> FailoverReplicat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.FailoverReplication", method: "OpenSearch/FailoverReplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/replication/failover"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_replication_match(f) }, { res, mode => distilled.json_body<FailoverReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2449,6 +2503,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetApplication", method: "OpenSearch/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2488,6 +2543,7 @@ pub fn get_capability(req: GetCapabilityRequest) -> GetCapabilityResponse
     distilled.push_label(mut target, "capabilityName", req.capability_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetCapability", method: "OpenSearch/GetCapability", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{applicationId}/capability/{capabilityName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capability_match(f) }, { res, mode => distilled.json_body<GetCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2525,6 +2581,7 @@ pub fn get_compatible_versions(req: GetCompatibleVersionsRequest) -> GetCompatib
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetCompatibleVersions", method: "OpenSearch/GetCompatibleVersions", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/compatibleVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.told(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compatible_versions_match(f) }, { res, mode => distilled.json_body<GetCompatibleVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2620,7 @@ pub fn get_data_source(req: GetDataSourceRequest) -> GetDataSourceResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetDataSource", method: "OpenSearch/GetDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_source_match(f) }, { res, mode => distilled.json_body<GetDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2599,6 +2657,7 @@ pub fn get_default_application_setting(req: GetDefaultApplicationSettingRequest)
     let target: str = "/2021-01-01/opensearch/defaultApplicationSetting"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetDefaultApplicationSetting", method: "OpenSearch/GetDefaultApplicationSetting", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/defaultApplicationSetting"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_application_setting_match(f) }, { res, mode => distilled.json_body<GetDefaultApplicationSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2633,6 +2692,7 @@ pub fn get_direct_query_data_source(req: GetDirectQueryDataSourceRequest) -> Get
     distilled.push_label(mut target, "DataSourceName", req.data_source_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetDirectQueryDataSource", method: "OpenSearch/GetDirectQueryDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSourceName", distilled.to_value(req.data_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_direct_query_data_source_match(f) }, { res, mode => distilled.json_body<GetDirectQueryDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2669,6 +2729,7 @@ pub fn get_domain_maintenance_status(req: GetDomainMaintenanceStatusRequest) -> 
     distilled.push_query(mut target, "maintenanceId", req.maintenance_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetDomainMaintenanceStatus", method: "OpenSearch/GetDomainMaintenanceStatus", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maintenanceId", distilled.to_value(req.maintenance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_maintenance_status_match(f) }, { res, mode => distilled.json_body<GetDomainMaintenanceStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2712,6 +2773,7 @@ pub fn get_index(req: GetIndexRequest) -> GetIndexResponse
     distilled.push_label(mut target, "IndexName", req.index_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetIndex", method: "OpenSearch/GetIndex", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IndexName", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { res, mode => distilled.json_body<GetIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2754,6 +2816,7 @@ pub fn get_ingestion_job(req: GetIngestionJobRequest) -> GetIngestionJobResponse
     distilled.push_label(mut target, "IngestionJobId", req.ingestion_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetIngestionJob", method: "OpenSearch/GetIngestionJob", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IngestionJobId", distilled.to_value(req.ingestion_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_job_match(f) }, { res, mode => distilled.json_body<GetIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2795,6 +2858,7 @@ pub fn get_ingestion_stream(req: GetIngestionStreamRequest) -> GetIngestionStrea
     distilled.push_label(mut target, "IngestionStreamId", req.ingestion_stream_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetIngestionStream", method: "OpenSearch/GetIngestionStream", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IngestionStreamId", distilled.to_value(req.ingestion_stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_stream_match(f) }, { res, mode => distilled.json_body<GetIngestionStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2832,6 +2896,7 @@ pub fn get_migration(req: GetMigrationRequest) -> GetMigrationResponse
     distilled.push_label(mut target, "migrationId", req.migration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetMigration", method: "OpenSearch/GetMigration", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/app-migrations/{migrationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("migrationId", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_migration_match(f) }, { res, mode => distilled.json_body<GetMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2879,6 +2944,7 @@ pub fn get_package_version_history(req: GetPackageVersionHistoryRequest) -> GetP
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetPackageVersionHistory", method: "OpenSearch/GetPackageVersionHistory", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/{PackageID}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_version_history_match(f) }, { res, mode => distilled.json_body<GetPackageVersionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2937,6 +3003,7 @@ pub fn get_upgrade_history(req: GetUpgradeHistoryRequest) -> GetUpgradeHistoryRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetUpgradeHistory", method: "OpenSearch/GetUpgradeHistory", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/upgradeDomain/{DomainName}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upgrade_history_match(f) }, { res, mode => distilled.json_body<GetUpgradeHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2989,6 +3056,7 @@ pub fn get_upgrade_status(req: GetUpgradeStatusRequest) -> GetUpgradeStatusRespo
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.GetUpgradeStatus", method: "OpenSearch/GetUpgradeStatus", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/upgradeDomain/{DomainName}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upgrade_status_match(f) }, { res, mode => distilled.json_body<GetUpgradeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3034,6 +3102,7 @@ pub fn insight_feedback(req: InsightFeedbackRequest) -> InsightFeedbackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.InsightFeedback", method: "OpenSearch/InsightFeedback", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/insight-feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => insight_feedback_match(f) }, { res, mode => distilled.json_body<InsightFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3079,6 +3148,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListApplications", method: "OpenSearch/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/list-applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("statuses", distilled.told(req.statuses)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3159,6 +3229,7 @@ pub fn list_data_source_attachments(req: ListDataSourceAttachmentsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListDataSourceAttachments", method: "OpenSearch/ListDataSourceAttachments", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}/listDataSourceAttachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_source_attachments_match(f) }, { res, mode => distilled.json_body<ListDataSourceAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3199,6 +3270,7 @@ pub fn list_data_sources(req: ListDataSourcesRequest) -> ListDataSourcesResponse
     target.push("/dataSource")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListDataSources", method: "OpenSearch/ListDataSources", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/dataSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3237,6 +3309,7 @@ pub fn list_direct_query_data_sources(req: ListDirectQueryDataSourcesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListDirectQueryDataSources", method: "OpenSearch/ListDirectQueryDataSources", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/directQueryDataSource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nexttoken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_direct_query_data_sources_match(f) }, { res, mode => distilled.json_body<ListDirectQueryDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3357,7 @@ pub fn list_domain_maintenances(req: ListDomainMaintenancesRequest) -> ListDomai
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListDomainMaintenances", method: "OpenSearch/ListDomainMaintenances", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/domainMaintenances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("action", distilled.told(req.action)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_maintenances_match(f) }, { res, mode => distilled.json_body<ListDomainMaintenancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3407,7 @@ pub fn list_domain_names(req: ListDomainNamesRequest) -> ListDomainNamesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListDomainNames", method: "OpenSearch/ListDomainNames", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("engineType", distilled.told(req.engine_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_names_match(f) }, { res, mode => distilled.json_body<ListDomainNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3376,6 +3451,7 @@ pub fn list_domains_for_package(req: ListDomainsForPackageRequest) -> ListDomain
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListDomainsForPackage", method: "OpenSearch/ListDomainsForPackage", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/{PackageID}/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PackageID", distilled.to_value(req.package_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_for_package_match(f) }, { res, mode => distilled.json_body<ListDomainsForPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3436,6 +3512,7 @@ pub fn list_ingestion_jobs(req: ListIngestionJobsRequest) -> ListIngestionJobsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListIngestionJobs", method: "OpenSearch/ListIngestionJobs", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestion_jobs_match(f) }, { res, mode => distilled.json_body<ListIngestionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3515,6 +3592,7 @@ pub fn list_ingestion_streams(req: ListIngestionStreamsRequest) -> ListIngestion
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListIngestionStreams", method: "OpenSearch/ListIngestionStreams", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestion_streams_match(f) }, { res, mode => distilled.json_body<ListIngestionStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3596,6 +3674,7 @@ pub fn list_insights(req: ListInsightsRequest) -> ListInsightsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListInsights", method: "OpenSearch/ListInsights", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_match(f) }, { res, mode => distilled.json_body<ListInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3647,6 +3726,7 @@ pub fn list_instance_type_details(req: ListInstanceTypeDetailsRequest) -> ListIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListInstanceTypeDetails", method: "OpenSearch/ListInstanceTypeDetails", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/instanceTypeDetails/{EngineVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EngineVersion", distilled.to_value(req.engine_version)), ("domainName", distilled.told(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("retrieveAZs", distilled.told(req.retrieve_a_zs)), ("instanceType", distilled.told(req.instance_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_type_details_match(f) }, { res, mode => distilled.json_body<ListInstanceTypeDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3708,6 +3788,7 @@ pub fn list_migrations(req: ListMigrationsRequest) -> ListMigrationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListMigrations", method: "OpenSearch/ListMigrations", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/app-migrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_migrations_match(f) }, { res, mode => distilled.json_body<ListMigrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3753,6 +3834,7 @@ pub fn list_packages_for_domain(req: ListPackagesForDomainRequest) -> ListPackag
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListPackagesForDomain", method: "OpenSearch/ListPackagesForDomain", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/domain/{DomainName}/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packages_for_domain_match(f) }, { res, mode => distilled.json_body<ListPackagesForDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3815,6 +3897,7 @@ pub fn list_scheduled_actions(req: ListScheduledActionsRequest) -> ListScheduled
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListScheduledActions", method: "OpenSearch/ListScheduledActions", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/scheduledActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scheduled_actions_match(f) }, { res, mode => distilled.json_body<ListScheduledActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3868,6 +3951,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     distilled.push_query(mut target, "arn", req.arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListTags", method: "OpenSearch/ListTags", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3907,6 +3991,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListVersions", method: "OpenSearch/ListVersions", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3959,6 +4044,7 @@ pub fn list_vpc_endpoint_access(req: ListVpcEndpointAccessRequest) -> ListVpcEnd
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListVpcEndpointAccess", method: "OpenSearch/ListVpcEndpointAccess", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/listVpcEndpointAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoint_access_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3993,6 +4079,7 @@ pub fn list_vpc_endpoints(req: ListVpcEndpointsRequest) -> ListVpcEndpointsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListVpcEndpoints", method: "OpenSearch/ListVpcEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/vpcEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoints_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4028,6 +4115,7 @@ pub fn list_vpc_endpoints_for_domain(req: ListVpcEndpointsForDomainRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.ListVpcEndpointsForDomain", method: "OpenSearch/ListVpcEndpointsForDomain", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/vpcEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoints_for_domain_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointsForDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4069,6 +4157,7 @@ pub fn purchase_reserved_instance_offering(req: PurchaseReservedInstanceOffering
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.PurchaseReservedInstanceOffering", method: "OpenSearch/PurchaseReservedInstanceOffering", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/purchaseReservedInstanceOffering"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_reserved_instance_offering_match(f) }, { res, mode => distilled.json_body<PurchaseReservedInstanceOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4114,6 +4203,7 @@ pub fn put_default_application_setting(req: PutDefaultApplicationSettingRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.PutDefaultApplicationSetting", method: "OpenSearch/PutDefaultApplicationSetting", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/defaultApplicationSetting"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_default_application_setting_match(f) }, { res, mode => distilled.json_body<PutDefaultApplicationSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4164,6 +4254,7 @@ pub fn register_capability(req: RegisterCapabilityRequest) -> RegisterCapability
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.RegisterCapability", method: "OpenSearch/RegisterCapability", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{applicationId}/capability/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_capability_match(f) }, { res, mode => distilled.json_body<RegisterCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4196,6 +4287,7 @@ pub fn reject_inbound_connection(req: RejectInboundConnectionRequest) -> RejectI
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.RejectInboundConnection", method: "OpenSearch/RejectInboundConnection", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_inbound_connection_match(f) }, { res, mode => distilled.json_body<RejectInboundConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4234,6 +4326,7 @@ pub fn remove_replication_peer(req: RemoveReplicationPeerRequest) -> RemoveRepli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.RemoveReplicationPeer", method: "OpenSearch/RemoveReplicationPeer", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_replication_peer_match(f) }, { res, mode => distilled.json_body<RemoveReplicationPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4274,6 +4367,7 @@ pub fn remove_tags(req: RemoveTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.RemoveTags", method: "OpenSearch/RemoveTags", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/tags-removal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4316,6 +4410,7 @@ pub fn revoke_vpc_endpoint_access(req: RevokeVpcEndpointAccessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.RevokeVpcEndpointAccess", method: "OpenSearch/RevokeVpcEndpointAccess", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/revokeVpcEndpointAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_vpc_endpoint_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4358,6 +4453,7 @@ pub fn rollback_service_software_update(req: RollbackServiceSoftwareUpdateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.RollbackServiceSoftwareUpdate", method: "OpenSearch/RollbackServiceSoftwareUpdate", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/serviceSoftwareUpdate/rollback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_service_software_update_match(f) }, { res, mode => distilled.json_body<RollbackServiceSoftwareUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4401,6 +4497,7 @@ pub fn start_domain_maintenance(req: StartDomainMaintenanceRequest) -> StartDoma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.StartDomainMaintenance", method: "OpenSearch/StartDomainMaintenance", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_domain_maintenance_match(f) }, { res, mode => distilled.json_body<StartDomainMaintenanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4447,6 +4544,7 @@ pub fn start_migration(req: StartMigrationRequest) -> StartMigrationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.StartMigration", method: "OpenSearch/StartMigration", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/app-migrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_migration_match(f) }, { res, mode => distilled.json_body<StartMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4492,6 +4590,7 @@ pub fn start_service_software_update(req: StartServiceSoftwareUpdateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.StartServiceSoftwareUpdate", method: "OpenSearch/StartServiceSoftwareUpdate", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/serviceSoftwareUpdate/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_service_software_update_match(f) }, { res, mode => distilled.json_body<StartServiceSoftwareUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4535,6 +4634,7 @@ pub fn switchover_replication(req: SwitchoverReplicationRequest) -> SwitchoverRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.SwitchoverReplication", method: "OpenSearch/SwitchoverReplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/replication/switchover"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_replication_match(f) }, { res, mode => distilled.json_body<SwitchoverReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4579,6 +4679,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateApplication", method: "OpenSearch/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/application/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4628,6 +4729,7 @@ pub fn update_clone(req: UpdateCloneRequest) -> UpdateCloneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateClone", method: "OpenSearch/UpdateClone", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_clone_match(f) }, { res, mode => distilled.json_body<UpdateCloneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4676,6 +4778,7 @@ pub fn update_data_source(req: UpdateDataSourceRequest) -> UpdateDataSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateDataSource", method: "OpenSearch/UpdateDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_source_match(f) }, { res, mode => distilled.json_body<UpdateDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4722,6 +4825,7 @@ pub fn update_direct_query_data_source(req: UpdateDirectQueryDataSourceRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateDirectQueryDataSource", method: "OpenSearch/UpdateDirectQueryDataSource", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSourceName", distilled.to_value(req.data_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_direct_query_data_source_match(f) }, { res, mode => distilled.json_body<UpdateDirectQueryDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4790,6 +4894,7 @@ pub fn update_domain_config(req: UpdateDomainConfigRequest) -> UpdateDomainConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateDomainConfig", method: "OpenSearch/UpdateDomainConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["MasterUserName", "MasterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_config_match(f) }, { res, mode => distilled.json_body<UpdateDomainConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4840,6 +4945,7 @@ pub fn update_index(req: UpdateIndexRequest) -> UpdateIndexResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateIndex", method: "OpenSearch/UpdateIndex", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IndexName", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_match(f) }, { res, mode => distilled.json_body<UpdateIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4891,6 +4997,7 @@ pub fn update_package(req: UpdatePackageRequest) -> UpdatePackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdatePackage", method: "OpenSearch/UpdatePackage", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_match(f) }, { res, mode => distilled.json_body<UpdatePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4934,6 +5041,7 @@ pub fn update_package_scope(req: UpdatePackageScopeRequest) -> UpdatePackageScop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdatePackageScope", method: "OpenSearch/UpdatePackageScope", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/packages/updateScope"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_scope_match(f) }, { res, mode => distilled.json_body<UpdatePackageScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4985,6 +5093,7 @@ pub fn update_scheduled_action(req: UpdateScheduledActionRequest) -> UpdateSched
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateScheduledAction", method: "OpenSearch/UpdateScheduledAction", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/domain/{DomainName}/scheduledAction/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scheduled_action_match(f) }, { res, mode => distilled.json_body<UpdateScheduledActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5028,6 +5137,7 @@ pub fn update_vpc_endpoint(req: UpdateVpcEndpointRequest) -> UpdateVpcEndpointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpdateVpcEndpoint", method: "OpenSearch/UpdateVpcEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/vpcEndpoints/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5074,6 +5184,7 @@ pub fn upgrade_domain(req: UpgradeDomainRequest) -> UpgradeDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearch.UpgradeDomain", method: "OpenSearch/UpgradeDomain", system: "aws-api", attributes: [("url.template", .Str("/2021-01-01/opensearch/upgradeDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_domain_match(f) }, { res, mode => distilled.json_body<UpgradeDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

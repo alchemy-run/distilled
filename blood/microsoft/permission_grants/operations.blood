@@ -30,6 +30,7 @@ pub fn check_member_groups(req: CheckMemberGroupsRequest) -> CheckMemberGroupsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberGroups", method: "PermissionGrants/CheckMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}/checkMemberGroups")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +88,7 @@ pub fn check_member_objects(req: CheckMemberObjectsRequest) -> CheckMemberObject
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberObjects", method: "PermissionGrants/CheckMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}/checkMemberObjects")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -148,6 +150,7 @@ pub fn create_resource_specific_permission_grant(req: CreateResourceSpecificPerm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateResourceSpecificPermissionGrant", method: "PermissionGrants/CreateResourceSpecificPermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateResourceSpecificPermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -167,6 +170,7 @@ pub fn delete_resource_specific_permission_grant(req: DeleteResourceSpecificPerm
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteResourceSpecificPermissionGrant", method: "PermissionGrants/DeleteResourceSpecificPermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -214,6 +218,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "PermissionGrants/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -271,6 +276,7 @@ pub fn get_available_extension_properties(req: GetAvailableExtensionPropertiesRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAvailableExtensionProperties", method: "PermissionGrants/GetAvailableExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/getAvailableExtensionProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAvailableExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -328,6 +334,7 @@ pub fn get_by_ids(req: GetByIdsRequest) -> GetByIdsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByIds", method: "PermissionGrants/GetByIds", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/getByIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -390,6 +397,7 @@ pub fn get_member_groups(req: GetMemberGroupsRequest) -> GetMemberGroupsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberGroups", method: "PermissionGrants/GetMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}/getMemberGroups")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -450,6 +458,7 @@ pub fn get_member_objects(req: GetMemberObjectsRequest) -> GetMemberObjectsRespo
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberObjects", method: "PermissionGrants/GetMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}/getMemberObjects")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -509,6 +518,7 @@ pub fn get_resource_specific_permission_grant(req: GetResourceSpecificPermission
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetResourceSpecificPermissionGrant", method: "PermissionGrants/GetResourceSpecificPermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetResourceSpecificPermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -554,6 +564,7 @@ pub fn list_resource_specific_permission_grant(req: ListResourceSpecificPermissi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListResourceSpecificPermissionGrant", method: "PermissionGrants/ListResourceSpecificPermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListResourceSpecificPermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -611,6 +622,7 @@ pub fn restore(req: RestoreRequest) -> Option<DirectoryObject>
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "PermissionGrants/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}/restore")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -639,6 +651,7 @@ pub fn update_resource_specific_permission_grant(req: UpdateResourceSpecificPerm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateResourceSpecificPermissionGrant", method: "PermissionGrants/UpdateResourceSpecificPermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/{resourceSpecificPermissionGrantId}")), ("microsoft_graph.resource_specific_permission_grant_id", .Str(req.resource_specific_permission_grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceSpecificPermissionGrantId", distilled.to_value(req.resource_specific_permission_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateResourceSpecificPermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -672,6 +685,7 @@ pub fn validate_properties(req: ValidatePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateProperties", method: "PermissionGrants/ValidateProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/permissionGrants/validateProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

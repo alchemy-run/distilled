@@ -34,6 +34,7 @@ pub fn create_template(req: CreateTemplateRequest) -> TemplateView
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateTemplate", method: "OzoneCommunication/CreateTemplate", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.communication.createTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<TemplateView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteTemplate", method: "OzoneCommunication/DeleteTemplate", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.communication.deleteTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListTemplates", method: "OzoneCommunication/ListTemplates", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.communication.listTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> TemplateView
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateTemplate", method: "OzoneCommunication/UpdateTemplate", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.communication.updateTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<TemplateView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

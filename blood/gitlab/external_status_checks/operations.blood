@@ -28,6 +28,7 @@ pub fn create_project_external_status_check(req: CreateProjectExternalStatusChec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectExternalStatusCheck", method: "GitLabExternalStatusChecks/CreateProjectExternalStatusCheck", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/external_status_checks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["shared_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesExternalStatusCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn create_project_merge_request_status_check_response(req: CreateProjectMerg
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/status_check_responses")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestStatusCheckResponse", method: "GitLabExternalStatusChecks/CreateProjectMergeRequestStatusCheckResponse", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestsStatusCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn create_project_merge_request_status_check_retry(req: CreateProjectMergeRe
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.external_status_check_id", .Int(req.external_status_check_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestStatusCheckRetry", method: "GitLabExternalStatusChecks/CreateProjectMergeRequestStatusCheckRetry", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("external_status_check_id", distilled.to_value(req.external_status_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn delete_project_external_status_check(req: DeleteProjectExternalStatusChec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/external_status_checks/{check_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.check_id", .Int(req.check_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectExternalStatusCheck", method: "GitLabExternalStatusChecks/DeleteProjectExternalStatusCheck", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("check_id", distilled.to_value(req.check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -131,6 +135,7 @@ priv fn get_project_external_status_checks_linked(req: GetProjectExternalStatusC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectExternalStatusChecks", method: "GitLabExternalStatusChecks/GetProjectExternalStatusChecks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/external_status_checks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_external_status_checks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn get_project_merge_request_status_checks(req: GetProjectMergeRequestStatus
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/status_checks")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestStatusChecks", method: "GitLabExternalStatusChecks/GetProjectMergeRequestStatusChecks", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeRequestsStatusCheck>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn put_project_external_status_check(req: PutProjectExternalStatusCheckReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/external_status_checks/{check_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.check_id", .Int(req.check_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectExternalStatusCheck", method: "GitLabExternalStatusChecks/PutProjectExternalStatusCheck", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("check_id", distilled.to_value(req.check_id))], ["shared_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesExternalStatusCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

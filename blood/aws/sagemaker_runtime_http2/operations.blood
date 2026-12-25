@@ -70,6 +70,7 @@ pub fn invoke_endpoint_with_bidirectional_stream(req: InvokeEndpointWithBidirect
     headers.push(("Content-Type", "application/vnd.amazon.eventstream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerRuntimeHTTP2.InvokeEndpointWithBidirectionalStream", method: "SageMakerRuntimeHTTP2/InvokeEndpointWithBidirectionalStream", system: "aws-api", attributes: [("url.template", .Str("/endpoints/{EndpointName}/invocations-bidirectional-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EndpointName", distilled.to_value(req.endpoint_name)), ("X-Amzn-SageMaker-Target-Variant", distilled.told(req.target_variant)), ("X-Amzn-SageMaker-Model-Invocation-Path", distilled.told(req.model_invocation_path)), ("X-Amzn-SageMaker-Model-Query-String", distilled.told(req.model_query_string))], ["Bytes"], ["Bytes"], [("X-Amzn-Invoked-Production-Variant", "x-amzn-invoked-production-variant")]) }
     match move distilled.stream<ResponseStreamEvent>(op, to, call, { f => invoke_endpoint_with_bidirectional_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [distilled.EventPayload { event: "PayloadPart", member: "Bytes", kind: .Bytes }] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

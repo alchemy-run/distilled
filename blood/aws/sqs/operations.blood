@@ -63,6 +63,7 @@ pub fn add_permission(req: AddPermissionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.AddPermission", method: "SQS/AddPermission", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +116,7 @@ pub fn cancel_message_move_task(req: CancelMessageMoveTaskRequest) -> CancelMess
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SQS.CancelMessageMoveTask", method: "SQS/CancelMessageMoveTask", system: "aws-api", attributes: [("messaging.system", .Str("aws_sqs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_message_move_task_match(f) }, { res, mode => distilled.json_body<CancelMessageMoveTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +203,7 @@ pub fn change_message_visibility(req: ChangeMessageVisibilityRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.ChangeMessageVisibility", method: "SQS/ChangeMessageVisibility", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_message_visibility_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +266,7 @@ pub fn change_message_visibility_batch(req: ChangeMessageVisibilityBatchRequest)
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     distilled.set_fact(mut facts, "messaging.batch.message_count", .Int(req.entries.len().to_i64()))
     let op = described(distilled.Operation { name: "SQS.ChangeMessageVisibilityBatch", method: "SQS/ChangeMessageVisibilityBatch", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_message_visibility_batch_match(f) }, { res, mode => distilled.json_body<ChangeMessageVisibilityBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +352,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SQS.CreateQueue", method: "SQS/CreateQueue", system: "aws-api", attributes: [("messaging.system", .Str("aws_sqs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_match(f) }, { res, mode => distilled.json_body<CreateQueueResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +420,7 @@ pub fn delete_message(req: DeleteMessageRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("messaging.operation.name", .Str("settle")), ("messaging.operation.type", .Str("settle")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: distilled.span_name("settle {messaging.destination.name}", facts) ?? "SQS.DeleteMessage", method: "SQS/DeleteMessage", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +481,7 @@ pub fn delete_message_batch(req: DeleteMessageBatchRequest) -> DeleteMessageBatc
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     distilled.set_fact(mut facts, "messaging.batch.message_count", .Int(req.entries.len().to_i64()))
     let op = described(distilled.Operation { name: distilled.span_name("settle {messaging.destination.name}", facts) ?? "SQS.DeleteMessageBatch", method: "SQS/DeleteMessageBatch", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_batch_match(f) }, { res, mode => distilled.json_body<DeleteMessageBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +541,7 @@ pub fn delete_queue(req: DeleteQueueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.DeleteQueue", method: "SQS/DeleteQueue", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +591,7 @@ pub fn get_queue_attributes(req: GetQueueAttributesRequest) -> GetQueueAttribute
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.GetQueueAttributes", method: "SQS/GetQueueAttributes", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_attributes_match(f) }, { res, mode => distilled.json_body<GetQueueAttributesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +644,7 @@ pub fn get_queue_url(req: GetQueueUrlRequest) -> GetQueueUrlResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SQS.GetQueueUrl", method: "SQS/GetQueueUrl", system: "aws-api", attributes: [("messaging.system", .Str("aws_sqs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_url_match(f) }, { res, mode => distilled.json_body<GetQueueUrlResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +701,7 @@ pub fn list_dead_letter_source_queues(req: ListDeadLetterSourceQueuesRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.ListDeadLetterSourceQueues", method: "SQS/ListDeadLetterSourceQueues", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dead_letter_source_queues_match(f) }, { res, mode => distilled.json_body<ListDeadLetterSourceQueuesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +786,7 @@ pub fn list_message_move_tasks(req: ListMessageMoveTasksRequest) -> ListMessageM
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SQS.ListMessageMoveTasks", method: "SQS/ListMessageMoveTasks", system: "aws-api", attributes: [("messaging.system", .Str("aws_sqs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_message_move_tasks_match(f) }, { res, mode => distilled.json_body<ListMessageMoveTasksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +843,7 @@ pub fn list_queues(req: ListQueuesRequest) -> ListQueuesResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SQS.ListQueues", method: "SQS/ListQueues", system: "aws-api", attributes: [("messaging.system", .Str("aws_sqs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queues_match(f) }, { res, mode => distilled.json_body<ListQueuesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +928,7 @@ pub fn list_queue_tags(req: ListQueueTagsRequest) -> ListQueueTagsResult
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.ListQueueTags", method: "SQS/ListQueueTags", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queue_tags_match(f) }, { res, mode => distilled.json_body<ListQueueTagsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +982,7 @@ pub fn purge_queue(req: PurgeQueueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.PurgeQueue", method: "SQS/PurgeQueue", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1058,7 @@ pub fn receive_message(req: ReceiveMessageRequest) -> ReceiveMessageResult
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("messaging.operation.name", .Str("receive")), ("messaging.operation.type", .Str("receive")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: distilled.span_name("receive {messaging.destination.name}", facts) ?? "SQS.ReceiveMessage", method: "SQS/ReceiveMessage", system: "aws-api", attributes: facts, retry: distilled.RetryOverride { long_poll: .Some(true) } })
+    if distilled.Telemetry.verbose() { op.tell([("QueueUrl", distilled.to_value(req.queue_url)), ("AttributeNames", distilled.told(req.attribute_names)), ("MessageSystemAttributeNames", distilled.told(req.message_system_attribute_names)), ("MessageAttributeNames", distilled.told(req.message_attribute_names)), ("MaxNumberOfMessages", distilled.told(req.max_number_of_messages)), ("VisibilityTimeout", distilled.told(req.visibility_timeout)), ("WaitTimeSeconds", distilled.told(req.wait_time_seconds)), ("ReceiveRequestAttemptId", distilled.told(req.receive_request_attempt_id))], [], [], []) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -1149,6 +1165,7 @@ pub fn remove_permission(req: RemovePermissionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.RemovePermission", method: "SQS/RemovePermission", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1225,7 @@ pub fn send_message(req: SendMessageRequest) -> SendMessageResult
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("messaging.operation.name", .Str("send")), ("messaging.operation.type", .Str("send")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: distilled.span_name("send {messaging.destination.name}", facts) ?? "SQS.SendMessage", method: "SQS/SendMessage", system: "aws-api", kind: .Producer, attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("QueueUrl", distilled.to_value(req.queue_url)), ("MessageBody", distilled.to_value(req.message_body)), ("DelaySeconds", distilled.told(req.delay_seconds)), ("MessageAttributes", distilled.told(req.message_attributes)), ("MessageSystemAttributes", distilled.told(req.message_system_attributes)), ("MessageDeduplicationId", distilled.told(req.message_deduplication_id)), ("MessageGroupId", distilled.told(req.message_group_id))], [], [], []) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -1332,6 +1350,7 @@ pub fn send_message_batch(req: SendMessageBatchRequest) -> SendMessageBatchResul
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     distilled.set_fact(mut facts, "messaging.batch.message_count", .Int(req.entries.len().to_i64()))
     let op = described(distilled.Operation { name: distilled.span_name("send {messaging.destination.name}", facts) ?? "SQS.SendMessageBatch", method: "SQS/SendMessageBatch", system: "aws-api", kind: .Producer, attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("QueueUrl", distilled.to_value(req.queue_url)), ("Entries", distilled.to_value(req.entries))], [], [], []) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -1438,6 +1457,7 @@ pub fn set_queue_attributes(req: SetQueueAttributesRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.SetQueueAttributes", method: "SQS/SetQueueAttributes", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_queue_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1500,6 +1520,7 @@ pub fn start_message_move_task(req: StartMessageMoveTaskRequest) -> StartMessage
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SQS.StartMessageMoveTask", method: "SQS/StartMessageMoveTask", system: "aws-api", attributes: [("messaging.system", .Str("aws_sqs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_message_move_task_match(f) }, { res, mode => distilled.json_body<StartMessageMoveTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1561,6 +1582,7 @@ pub fn tag_queue(req: TagQueueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.TagQueue", method: "SQS/TagQueue", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1612,6 +1634,7 @@ pub fn untag_queue(req: UntagQueueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws_sqs")), ("aws.sqs.queue.url", .Str(req.queue_url.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.queue_url, "/")))
     let op = described(distilled.Operation { name: "SQS.UntagQueue", method: "SQS/UntagQueue", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

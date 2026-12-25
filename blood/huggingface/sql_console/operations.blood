@@ -32,6 +32,7 @@ pub fn create_embed(req: CreateEmbedRequest) -> CreateEmbedResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/sql-console/embed")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CreateEmbed", method: "SqlConsole/CreateEmbed", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateEmbedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_embed(req: DeleteEmbedRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/sql-console/embed/{id}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.DeleteEmbed", method: "SqlConsole/DeleteEmbed", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn hide_embed(req: HideEmbedRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/sql-console/embed/{id}/hide")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.HideEmbed", method: "SqlConsole/HideEmbed", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn update_embed(req: UpdateEmbedRequest) -> UpdateEmbedResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/sql-console/embed/{id}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.UpdateEmbed", method: "SqlConsole/UpdateEmbed", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateEmbedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

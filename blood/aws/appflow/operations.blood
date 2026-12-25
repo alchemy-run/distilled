@@ -51,6 +51,7 @@ pub fn cancel_flow_executions(req: CancelFlowExecutionsRequest) -> CancelFlowExe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.CancelFlowExecutions", method: "Appflow/CancelFlowExecutions", system: "aws-api", attributes: [("url.template", .Str("/cancel-flow-executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_flow_executions_match(f) }, { res, mode => distilled.json_body<CancelFlowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn create_connector_profile(req: CreateConnectorProfileRequest) -> CreateCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.CreateConnectorProfile", method: "Appflow/CreateConnectorProfile", system: "aws-api", attributes: [("url.template", .Str("/create-connector-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "accessToken", "apiKey", "apiSecretKey", "apiToken", "applicationKey", "clientCredentialsArn", "clientSecret", "codeVerifier", "credentialsMap", "datakey", "jwtToken", "password", "privateKey", "refreshToken", "secretAccessKey", "secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_profile_match(f) }, { res, mode => distilled.json_body<CreateConnectorProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn create_flow(req: CreateFlowRequest) -> CreateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.CreateFlow", method: "Appflow/CreateFlow", system: "aws-api", attributes: [("url.template", .Str("/create-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flow_match(f) }, { res, mode => distilled.json_body<CreateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn delete_connector_profile(req: DeleteConnectorProfileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DeleteConnectorProfile", method: "Appflow/DeleteConnectorProfile", system: "aws-api", attributes: [("url.template", .Str("/delete-connector-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +250,7 @@ pub fn delete_flow(req: DeleteFlowRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DeleteFlow", method: "Appflow/DeleteFlow", system: "aws-api", attributes: [("url.template", .Str("/delete-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn describe_connector(req: DescribeConnectorRequest) -> DescribeConnectorRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DescribeConnector", method: "Appflow/DescribeConnector", system: "aws-api", attributes: [("url.template", .Str("/describe-connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connector_match(f) }, { res, mode => distilled.json_body<DescribeConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +333,7 @@ pub fn describe_connector_entity(req: DescribeConnectorEntityRequest) -> Describ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DescribeConnectorEntity", method: "Appflow/DescribeConnectorEntity", system: "aws-api", attributes: [("url.template", .Str("/describe-connector-entity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connector_entity_match(f) }, { res, mode => distilled.json_body<DescribeConnectorEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +378,7 @@ pub fn describe_connector_profiles(req: DescribeConnectorProfilesRequest) -> Des
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DescribeConnectorProfiles", method: "Appflow/DescribeConnectorProfiles", system: "aws-api", attributes: [("url.template", .Str("/describe-connector-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connector_profiles_match(f) }, { res, mode => distilled.json_body<DescribeConnectorProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +434,7 @@ pub fn describe_connectors(req: DescribeConnectorsRequest) -> DescribeConnectors
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DescribeConnectors", method: "Appflow/DescribeConnectors", system: "aws-api", attributes: [("url.template", .Str("/describe-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connectors_match(f) }, { res, mode => distilled.json_body<DescribeConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +484,7 @@ pub fn describe_flow(req: DescribeFlowRequest) -> DescribeFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DescribeFlow", method: "Appflow/DescribeFlow", system: "aws-api", attributes: [("url.template", .Str("/describe-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flow_match(f) }, { res, mode => distilled.json_body<DescribeFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +522,7 @@ pub fn describe_flow_execution_records(req: DescribeFlowExecutionRecordsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.DescribeFlowExecutionRecords", method: "Appflow/DescribeFlowExecutionRecords", system: "aws-api", attributes: [("url.template", .Str("/describe-flow-execution-records"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flow_execution_records_match(f) }, { res, mode => distilled.json_body<DescribeFlowExecutionRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +584,7 @@ pub fn list_connector_entities(req: ListConnectorEntitiesRequest) -> ListConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.ListConnectorEntities", method: "Appflow/ListConnectorEntities", system: "aws-api", attributes: [("url.template", .Str("/list-connector-entities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connector_entities_match(f) }, { res, mode => distilled.json_body<ListConnectorEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +624,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.ListConnectors", method: "Appflow/ListConnectors", system: "aws-api", attributes: [("url.template", .Str("/list-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +675,7 @@ pub fn list_flows(req: ListFlowsRequest) -> ListFlowsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.ListFlows", method: "Appflow/ListFlows", system: "aws-api", attributes: [("url.template", .Str("/list-flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flows_match(f) }, { res, mode => distilled.json_body<ListFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +722,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.ListTagsForResource", method: "Appflow/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +775,7 @@ pub fn register_connector(req: RegisterConnectorRequest) -> RegisterConnectorRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.RegisterConnector", method: "Appflow/RegisterConnector", system: "aws-api", attributes: [("url.template", .Str("/register-connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_connector_match(f) }, { res, mode => distilled.json_body<RegisterConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +830,7 @@ pub fn reset_connector_metadata_cache(req: ResetConnectorMetadataCacheRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.ResetConnectorMetadataCache", method: "Appflow/ResetConnectorMetadataCache", system: "aws-api", attributes: [("url.template", .Str("/reset-connector-metadata-cache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_connector_metadata_cache_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +873,7 @@ pub fn start_flow(req: StartFlowRequest) -> StartFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.StartFlow", method: "Appflow/StartFlow", system: "aws-api", attributes: [("url.template", .Str("/start-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_flow_match(f) }, { res, mode => distilled.json_body<StartFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +915,7 @@ pub fn stop_flow(req: StopFlowRequest) -> StopFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.StopFlow", method: "Appflow/StopFlow", system: "aws-api", attributes: [("url.template", .Str("/stop-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_flow_match(f) }, { res, mode => distilled.json_body<StopFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +954,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.TagResource", method: "Appflow/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +993,7 @@ pub fn unregister_connector(req: UnregisterConnectorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.UnregisterConnector", method: "Appflow/UnregisterConnector", system: "aws-api", attributes: [("url.template", .Str("/unregister-connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unregister_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1026,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.UntagResource", method: "Appflow/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1071,7 @@ pub fn update_connector_profile(req: UpdateConnectorProfileRequest) -> UpdateCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.UpdateConnectorProfile", method: "Appflow/UpdateConnectorProfile", system: "aws-api", attributes: [("url.template", .Str("/update-connector-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "accessToken", "apiKey", "apiSecretKey", "apiToken", "applicationKey", "clientCredentialsArn", "clientSecret", "codeVerifier", "credentialsMap", "datakey", "jwtToken", "password", "privateKey", "refreshToken", "secretAccessKey", "secretKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_profile_match(f) }, { res, mode => distilled.json_body<UpdateConnectorProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1128,7 @@ pub fn update_connector_registration(req: UpdateConnectorRegistrationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.UpdateConnectorRegistration", method: "Appflow/UpdateConnectorRegistration", system: "aws-api", attributes: [("url.template", .Str("/update-connector-registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_registration_match(f) }, { res, mode => distilled.json_body<UpdateConnectorRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1187,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Appflow.UpdateFlow", method: "Appflow/UpdateFlow", system: "aws-api", attributes: [("url.template", .Str("/update-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_match(f) }, { res, mode => distilled.json_body<UpdateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

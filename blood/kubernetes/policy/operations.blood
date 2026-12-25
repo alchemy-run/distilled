@@ -45,6 +45,7 @@ pub fn create_policy_v1_namespaced_pod_disruption_budget(req: CreatePolicyV1Name
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreatePolicyV1NamespacedPodDisruptionBudget", method: "Policy/CreatePolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_v1_namespaced_pod_disruption_budget_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +119,7 @@ pub fn delete_policy_v1_collection_namespaced_pod_disruption_budget(req: DeleteP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeletePolicyV1CollectionNamespacedPodDisruptionBudget", method: "Policy/DeletePolicyV1CollectionNamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -167,6 +169,7 @@ pub fn delete_policy_v1_namespaced_pod_disruption_budget(req: DeletePolicyV1Name
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeletePolicyV1NamespacedPodDisruptionBudget", method: "Policy/DeletePolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_v1_namespaced_pod_disruption_budget_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn get_policy_api_group(req: GetPolicyAPIGroupRequest) -> IoK8sApimachineryP
     let target: str = "/apis/policy/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetPolicyAPIGroup", method: "Policy/GetPolicyAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -199,6 +203,7 @@ pub fn get_policy_v1_api_resources(req: GetPolicyV1APIResourcesRequest) -> IoK8s
     let target: str = "/apis/policy/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetPolicyV1APIResources", method: "Policy/GetPolicyV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -251,6 +256,7 @@ pub fn list_policy_v1_namespaced_pod_disruption_budget(req: ListPolicyV1Namespac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListPolicyV1NamespacedPodDisruptionBudget", method: "Policy/ListPolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudgetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -301,6 +307,7 @@ pub fn list_policy_v1_pod_disruption_budget_for_all_namespaces(req: ListPolicyV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListPolicyV1PodDisruptionBudgetForAllNamespaces", method: "Policy/ListPolicyV1PodDisruptionBudgetForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/poddisruptionbudgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudgetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -355,6 +362,7 @@ pub fn patch_policy_v1_namespaced_pod_disruption_budget(req: PatchPolicyV1Namesp
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchPolicyV1NamespacedPodDisruptionBudget", method: "Policy/PatchPolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_policy_v1_namespaced_pod_disruption_budget_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +423,7 @@ pub fn patch_policy_v1_namespaced_pod_disruption_budget_status(req: PatchPolicyV
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchPolicyV1NamespacedPodDisruptionBudgetStatus", method: "Policy/PatchPolicyV1NamespacedPodDisruptionBudgetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_policy_v1_namespaced_pod_disruption_budget_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +454,7 @@ pub fn read_policy_v1_namespaced_pod_disruption_budget(req: ReadPolicyV1Namespac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadPolicyV1NamespacedPodDisruptionBudget", method: "Policy/ReadPolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_policy_v1_namespaced_pod_disruption_budget_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +484,7 @@ pub fn read_policy_v1_namespaced_pod_disruption_budget_status(req: ReadPolicyV1N
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadPolicyV1NamespacedPodDisruptionBudgetStatus", method: "Policy/ReadPolicyV1NamespacedPodDisruptionBudgetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_policy_v1_namespaced_pod_disruption_budget_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +534,7 @@ pub fn replace_policy_v1_namespaced_pod_disruption_budget(req: ReplacePolicyV1Na
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplacePolicyV1NamespacedPodDisruptionBudget", method: "Policy/ReplacePolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_policy_v1_namespaced_pod_disruption_budget_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -575,6 +587,7 @@ pub fn replace_policy_v1_namespaced_pod_disruption_budget_status(req: ReplacePol
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplacePolicyV1NamespacedPodDisruptionBudgetStatus", method: "Policy/ReplacePolicyV1NamespacedPodDisruptionBudgetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/namespaces/{namespace}/poddisruptionbudgets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_policy_v1_namespaced_pod_disruption_budget_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiPolicyV1PodDisruptionBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +647,7 @@ pub fn watch_policy_v1_namespaced_pod_disruption_budget(req: WatchPolicyV1Namesp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchPolicyV1NamespacedPodDisruptionBudget", method: "Policy/WatchPolicyV1NamespacedPodDisruptionBudget", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/watch/namespaces/{namespace}/poddisruptionbudgets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -687,6 +701,7 @@ pub fn watch_policy_v1_namespaced_pod_disruption_budget_list(req: WatchPolicyV1N
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchPolicyV1NamespacedPodDisruptionBudgetList", method: "Policy/WatchPolicyV1NamespacedPodDisruptionBudgetList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/watch/namespaces/{namespace}/poddisruptionbudgets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -738,6 +753,7 @@ pub fn watch_policy_v1_pod_disruption_budget_list_for_all_namespaces(req: WatchP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchPolicyV1PodDisruptionBudgetListForAllNamespaces", method: "Policy/WatchPolicyV1PodDisruptionBudgetListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/policy/v1/watch/poddisruptionbudgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

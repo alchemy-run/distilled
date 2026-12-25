@@ -28,6 +28,7 @@ pub fn create_project_job_cancel(req: CreateProjectJobCancelRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/jobs/{job_id}/cancel")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectJobCancel", method: "GitLabCiJobs/CreateProjectJobCancel", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_project_job_erase(req: CreateProjectJobEraseRequest) -> APIEntitie
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/jobs/{job_id}/erase")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectJobErase", method: "GitLabCiJobs/CreateProjectJobErase", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn create_project_job_play(req: CreateProjectJobPlayRequest) -> CreateProjec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/jobs/{job_id}/play")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectJobPlay", method: "GitLabCiJobs/CreateProjectJobPlay", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<CreateProjectJobPlayResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn create_project_job_retry(req: CreateProjectJobRetryRequest) -> APIEntitie
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/jobs/{job_id}/retry")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectJobRetry", method: "GitLabCiJobs/CreateProjectJobRetry", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn get_job(req: GetJobRequest) -> APIEntitiesCiJob
     let target: str = "/api/v4/job"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetJob", method: "GitLabCiJobs/GetJob", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn get_project_job(req: GetProjectJobRequest) -> APIEntitiesCiJob
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/jobs/{job_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectJob", method: "GitLabCiJobs/GetProjectJob", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -173,6 +179,7 @@ priv fn get_project_jobs_linked(req: GetProjectJobsRequest) -> (Vec<APIEntitiesC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectJobs", method: "GitLabCiJobs/GetProjectJobs", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/jobs")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("scope", distilled.told(req.r#scope)), ("ref", distilled.told(req.ref)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_jobs_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -243,6 +250,7 @@ pub fn get_project_job_trace(req: GetProjectJobTraceRequest) -> APIEntitiesCiJob
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/jobs/{job_id}/trace")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectJobTrace", method: "GitLabCiJobs/GetProjectJobTrace", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("job_id", distilled.to_value(req.job_id)), ("byte_offset", distilled.told(req.byte_offset)), ("byte_limit", distilled.told(req.byte_limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

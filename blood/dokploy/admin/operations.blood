@@ -21,6 +21,7 @@ pub fn get_admin_agent_settings(req: GetAdminAgentSettingsRequest) -> std.json.V
     let target: str = "/admin.getAgentSettings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetAdminAgentSettings", method: "Admin/GetAdminAgentSettings", system: "dokploy-api", attributes: [("url.template", .Str("/admin.getAgentSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_agent_settings_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -51,6 +52,7 @@ pub fn setup_admin_monitoring(req: SetupAdminMonitoringRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetupAdminMonitoring", method: "Admin/SetupAdminMonitoring", system: "dokploy-api", attributes: [("url.template", .Str("/admin.setupMonitoring"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => setup_admin_monitoring_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn add_artifact_store_network_fabric_controller_end_points(req: AddArtifactS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.AddArtifactStoreNetworkFabricControllerEndPoints", method: "Hybridnetwork/AddArtifactStoreNetworkFabricControllerEndPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/addNetworkFabricControllerEndPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => add_artifact_store_network_fabric_controller_end_points_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +72,7 @@ pub fn approve_artifact_store_private_end_points(req: ApproveArtifactStorePrivat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.ApproveArtifactStorePrivateEndPoints", method: "Hybridnetwork/ApproveArtifactStorePrivateEndPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/approvePrivateEndPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => approve_artifact_store_private_end_points_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +105,7 @@ pub fn artifact_manifests_create_or_update(req: ArtifactManifestsCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.ArtifactManifestsCreateOrUpdate", method: "Hybridnetwork/ArtifactManifestsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests/{artifactManifestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_manifest_name", .Str(req.artifact_manifest_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactManifestName", distilled.to_value(req.artifact_manifest_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArtifactManifestsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +136,7 @@ pub fn artifact_stores_create_or_update(req: ArtifactStoresCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.ArtifactStoresCreateOrUpdate", method: "Hybridnetwork/ArtifactStoresCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArtifactStoresCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +167,7 @@ pub fn configuration_group_schemas_create_or_update(req: ConfigurationGroupSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.ConfigurationGroupSchemasCreateOrUpdate", method: "Hybridnetwork/ConfigurationGroupSchemasCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/configurationGroupSchemas/{configurationGroupSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.configuration_group_schema_name", .Str(req.configuration_group_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("configurationGroupSchemaName", distilled.to_value(req.configuration_group_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationGroupSchemasCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +196,7 @@ pub fn configuration_group_values_create_or_update(req: ConfigurationGroupValues
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.ConfigurationGroupValuesCreateOrUpdate", method: "Hybridnetwork/ConfigurationGroupValuesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/configurationGroupValues/{configurationGroupValueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_group_value_name", .Str(req.configuration_group_value_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationGroupValueName", distilled.to_value(req.configuration_group_value_name))], ["secretConfigurationValue"], ["secretConfigurationValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationGroupValuesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -221,6 +227,7 @@ pub fn delete_artifact_manifest(req: DeleteArtifactManifestRequest) -> DeleteArt
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteArtifactManifest", method: "Hybridnetwork/DeleteArtifactManifest", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests/{artifactManifestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_manifest_name", .Str(req.artifact_manifest_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactManifestName", distilled.to_value(req.artifact_manifest_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_artifact_manifest_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -249,6 +256,7 @@ pub fn delete_artifact_store(req: DeleteArtifactStoreRequest) -> DeleteArtifactS
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteArtifactStore", method: "Hybridnetwork/DeleteArtifactStore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_artifact_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -284,6 +292,7 @@ pub fn delete_artifact_store_network_fabric_controller_end_points(req: DeleteArt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteArtifactStoreNetworkFabricControllerEndPoints", method: "Hybridnetwork/DeleteArtifactStoreNetworkFabricControllerEndPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/deleteNetworkFabricControllerEndPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_artifact_store_network_fabric_controller_end_points_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -312,6 +321,7 @@ pub fn delete_configuration_group_schema(req: DeleteConfigurationGroupSchemaRequ
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteConfigurationGroupSchema", method: "Hybridnetwork/DeleteConfigurationGroupSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/configurationGroupSchemas/{configurationGroupSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.configuration_group_schema_name", .Str(req.configuration_group_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("configurationGroupSchemaName", distilled.to_value(req.configuration_group_schema_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_configuration_group_schema_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -338,6 +348,7 @@ pub fn delete_configuration_group_value(req: DeleteConfigurationGroupValueReques
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteConfigurationGroupValue", method: "Hybridnetwork/DeleteConfigurationGroupValue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/configurationGroupValues/{configurationGroupValueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_group_value_name", .Str(req.configuration_group_value_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationGroupValueName", distilled.to_value(req.configuration_group_value_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_configuration_group_value_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -364,6 +375,7 @@ pub fn delete_network_function(req: DeleteNetworkFunctionRequest) -> DeleteNetwo
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteNetworkFunction", method: "Hybridnetwork/DeleteNetworkFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_network_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -392,6 +404,7 @@ pub fn delete_network_function_definition_group(req: DeleteNetworkFunctionDefini
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteNetworkFunctionDefinitionGroup", method: "Hybridnetwork/DeleteNetworkFunctionDefinitionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_network_function_definition_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -422,6 +435,7 @@ pub fn delete_network_function_definition_version(req: DeleteNetworkFunctionDefi
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteNetworkFunctionDefinitionVersion", method: "Hybridnetwork/DeleteNetworkFunctionDefinitionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}/networkFunctionDefinitionVersions/{networkFunctionDefinitionVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone())), ("azure.network_function_definition_version_name", .Str(req.network_function_definition_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name)), ("networkFunctionDefinitionVersionName", distilled.to_value(req.network_function_definition_version_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_network_function_definition_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -450,6 +464,7 @@ pub fn delete_network_service_design_group(req: DeleteNetworkServiceDesignGroupR
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteNetworkServiceDesignGroup", method: "Hybridnetwork/DeleteNetworkServiceDesignGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_network_service_design_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -480,6 +495,7 @@ pub fn delete_network_service_design_version(req: DeleteNetworkServiceDesignVers
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteNetworkServiceDesignVersion", method: "Hybridnetwork/DeleteNetworkServiceDesignVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}/networkServiceDesignVersions/{networkServiceDesignVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone())), ("azure.network_service_design_version_name", .Str(req.network_service_design_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name)), ("networkServiceDesignVersionName", distilled.to_value(req.network_service_design_version_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_network_service_design_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -506,6 +522,7 @@ pub fn delete_publisher(req: DeletePublisherRequest) -> DeletePublisherResponse
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeletePublisher", method: "Hybridnetwork/DeletePublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_publisher_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -532,6 +549,7 @@ pub fn delete_site(req: DeleteSiteRequest) -> DeleteSiteResponse
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteSite", method: "Hybridnetwork/DeleteSite", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/sites/{siteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_name", .Str(req.site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteName", distilled.to_value(req.site_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_site_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -558,6 +576,7 @@ pub fn delete_site_network_service(req: DeleteSiteNetworkServiceRequest) -> Dele
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.DeleteSiteNetworkService", method: "Hybridnetwork/DeleteSiteNetworkService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/siteNetworkServices/{siteNetworkServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_network_service_name", .Str(req.site_network_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteNetworkServiceName", distilled.to_value(req.site_network_service_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_site_network_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -592,6 +611,7 @@ pub fn execute_network_function_request(req: ExecuteNetworkFunctionRequestReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.ExecuteNetworkFunctionRequest", method: "Hybridnetwork/ExecuteNetworkFunctionRequest", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}/executeRequest")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => execute_network_function_request_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +636,7 @@ pub fn get_artifact_manifest(req: GetArtifactManifestRequest) -> GetArtifactMani
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetArtifactManifest", method: "Hybridnetwork/GetArtifactManifest", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests/{artifactManifestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_manifest_name", .Str(req.artifact_manifest_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactManifestName", distilled.to_value(req.artifact_manifest_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetArtifactManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -638,6 +659,7 @@ pub fn get_artifact_store(req: GetArtifactStoreRequest) -> GetArtifactStoreRespo
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetArtifactStore", method: "Hybridnetwork/GetArtifactStore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetArtifactStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -660,6 +682,7 @@ pub fn get_component(req: GetComponentRequest) -> GetComponentResponse
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetComponent", method: "Hybridnetwork/GetComponent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}/components/{componentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone())), ("azure.component_name", .Str(req.component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name)), ("componentName", distilled.to_value(req.component_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -682,6 +705,7 @@ pub fn get_configuration_group_schema(req: GetConfigurationGroupSchemaRequest) -
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetConfigurationGroupSchema", method: "Hybridnetwork/GetConfigurationGroupSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/configurationGroupSchemas/{configurationGroupSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.configuration_group_schema_name", .Str(req.configuration_group_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("configurationGroupSchemaName", distilled.to_value(req.configuration_group_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationGroupSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +726,7 @@ pub fn get_configuration_group_value(req: GetConfigurationGroupValueRequest) -> 
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetConfigurationGroupValue", method: "Hybridnetwork/GetConfigurationGroupValue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/configurationGroupValues/{configurationGroupValueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_group_value_name", .Str(req.configuration_group_value_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationGroupValueName", distilled.to_value(req.configuration_group_value_name))], [], ["secretConfigurationValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationGroupValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -722,6 +747,7 @@ pub fn get_network_function(req: GetNetworkFunctionRequest) -> GetNetworkFunctio
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetNetworkFunction", method: "Hybridnetwork/GetNetworkFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name))], [], ["secretDeploymentValues"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNetworkFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -744,6 +770,7 @@ pub fn get_network_function_definition_group(req: GetNetworkFunctionDefinitionGr
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetNetworkFunctionDefinitionGroup", method: "Hybridnetwork/GetNetworkFunctionDefinitionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNetworkFunctionDefinitionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -768,6 +795,7 @@ pub fn get_network_function_definition_version(req: GetNetworkFunctionDefinition
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetNetworkFunctionDefinitionVersion", method: "Hybridnetwork/GetNetworkFunctionDefinitionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}/networkFunctionDefinitionVersions/{networkFunctionDefinitionVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone())), ("azure.network_function_definition_version_name", .Str(req.network_function_definition_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name)), ("networkFunctionDefinitionVersionName", distilled.to_value(req.network_function_definition_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNetworkFunctionDefinitionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -790,6 +818,7 @@ pub fn get_network_service_design_group(req: GetNetworkServiceDesignGroupRequest
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetNetworkServiceDesignGroup", method: "Hybridnetwork/GetNetworkServiceDesignGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNetworkServiceDesignGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -814,6 +843,7 @@ pub fn get_network_service_design_version(req: GetNetworkServiceDesignVersionReq
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetNetworkServiceDesignVersion", method: "Hybridnetwork/GetNetworkServiceDesignVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}/networkServiceDesignVersions/{networkServiceDesignVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone())), ("azure.network_service_design_version_name", .Str(req.network_service_design_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name)), ("networkServiceDesignVersionName", distilled.to_value(req.network_service_design_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNetworkServiceDesignVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -839,6 +869,7 @@ pub fn get_proxy_artifact(req: GetProxyArtifactRequest) -> ProxyArtifactVersions
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetProxyArtifact", method: "Hybridnetwork/GetProxyArtifact", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactName", distilled.to_value(req.artifact_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProxyArtifactVersionsOverviewListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -893,6 +924,7 @@ pub fn get_publisher(req: GetPublisherRequest) -> GetPublisherResponse
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetPublisher", method: "Hybridnetwork/GetPublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -913,6 +945,7 @@ pub fn get_site(req: GetSiteRequest) -> GetSiteResponse
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetSite", method: "Hybridnetwork/GetSite", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/sites/{siteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_name", .Str(req.site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteName", distilled.to_value(req.site_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -933,6 +966,7 @@ pub fn get_site_network_service(req: GetSiteNetworkServiceRequest) -> GetSiteNet
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.GetSiteNetworkService", method: "Hybridnetwork/GetSiteNetworkService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/siteNetworkServices/{siteNetworkServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_network_service_name", .Str(req.site_network_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteNetworkServiceName", distilled.to_value(req.site_network_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSiteNetworkServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -957,6 +991,7 @@ pub fn list_artifact_manifest_by_artifact_store(req: ListArtifactManifestByArtif
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListArtifactManifestByArtifactStore", method: "Hybridnetwork/ListArtifactManifestByArtifactStore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArtifactManifestListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1016,6 +1051,7 @@ pub fn list_artifact_manifest_credential(req: ListArtifactManifestCredentialRequ
     distilled.push_query(mut target, "api-version", "2023-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListArtifactManifestCredential", method: "Hybridnetwork/ListArtifactManifestCredential", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests/{artifactManifestName}/listCredential")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_manifest_name", .Str(req.artifact_manifest_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactManifestName", distilled.to_value(req.artifact_manifest_name))], [], ["acrToken", "containerSasUri"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListArtifactManifestCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1038,6 +1074,7 @@ pub fn list_artifact_store_by_publisher(req: ListArtifactStoreByPublisherRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListArtifactStoreByPublisher", method: "Hybridnetwork/ListArtifactStoreByPublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArtifactStoreListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1103,6 +1140,7 @@ pub fn list_artifact_store_network_fabric_controller_private_end_points(req: Lis
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListArtifactStoreNetworkFabricControllerPrivateEndPoints", method: "Hybridnetwork/ListArtifactStoreNetworkFabricControllerPrivateEndPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/listNetworkFabricControllerPrivateEndPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("nextLink", distilled.told(req.next_link))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_artifact_store_network_fabric_controller_private_end_points_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1168,6 +1206,7 @@ pub fn list_artifact_store_private_end_points(req: ListArtifactStorePrivateEndPo
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListArtifactStorePrivateEndPoints", method: "Hybridnetwork/ListArtifactStorePrivateEndPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/listPrivateEndPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("nextLink", distilled.told(req.next_link))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_artifact_store_private_end_points_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1224,6 +1263,7 @@ pub fn list_component_by_network_function(req: ListComponentByNetworkFunctionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListComponentByNetworkFunction", method: "Hybridnetwork/ListComponentByNetworkFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}/components")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComponentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1280,6 +1320,7 @@ pub fn list_configuration_group_schema_by_publisher(req: ListConfigurationGroupS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListConfigurationGroupSchemaByPublisher", method: "Hybridnetwork/ListConfigurationGroupSchemaByPublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/configurationGroupSchemas")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationGroupSchemaListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1334,6 +1375,7 @@ pub fn list_configuration_group_value_by_resource_group(req: ListConfigurationGr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListConfigurationGroupValueByResourceGroup", method: "Hybridnetwork/ListConfigurationGroupValueByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/configurationGroupValues")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["secretConfigurationValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationGroupValueListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1386,6 +1428,7 @@ pub fn list_configuration_group_value_by_subscription(req: ListConfigurationGrou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListConfigurationGroupValueBySubscription", method: "Hybridnetwork/ListConfigurationGroupValueBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridNetwork/configurationGroupValues")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["secretConfigurationValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationGroupValueListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1440,6 +1483,7 @@ pub fn list_network_function_by_resource_group(req: ListNetworkFunctionByResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListNetworkFunctionByResourceGroup", method: "Hybridnetwork/ListNetworkFunctionByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["secretDeploymentValues"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1492,6 +1536,7 @@ pub fn list_network_function_by_subscription(req: ListNetworkFunctionBySubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListNetworkFunctionBySubscription", method: "Hybridnetwork/ListNetworkFunctionBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridNetwork/networkFunctions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["secretDeploymentValues"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1548,6 +1593,7 @@ pub fn list_network_function_definition_group_by_publisher(req: ListNetworkFunct
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListNetworkFunctionDefinitionGroupByPublisher", method: "Hybridnetwork/ListNetworkFunctionDefinitionGroupByPublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionDefinitionGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1607,6 +1653,7 @@ pub fn list_network_function_definition_version_by_network_function_definition_g
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListNetworkFunctionDefinitionVersionByNetworkFunctionDefinitionGroup", method: "Hybridnetwork/ListNetworkFunctionDefinitionVersionByNetworkFunctionDefinitionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}/networkFunctionDefinitionVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionDefinitionVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1663,6 +1710,7 @@ pub fn list_network_service_design_group_by_publisher(req: ListNetworkServiceDes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListNetworkServiceDesignGroupByPublisher", method: "Hybridnetwork/ListNetworkServiceDesignGroupByPublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkServiceDesignGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1722,6 +1770,7 @@ pub fn list_network_service_design_version_by_network_service_design_group(req: 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListNetworkServiceDesignVersionByNetworkServiceDesignGroup", method: "Hybridnetwork/ListNetworkServiceDesignVersionByNetworkServiceDesignGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}/networkServiceDesignVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkServiceDesignVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1772,6 +1821,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListOperations", method: "Hybridnetwork/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.HybridNetwork/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1830,6 +1880,7 @@ pub fn list_proxy_artifact(req: ListProxyArtifactRequest) -> ProxyArtifactOvervi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListProxyArtifact", method: "Hybridnetwork/ListProxyArtifact", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifacts")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProxyArtifactOverviewListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1884,6 +1935,7 @@ pub fn list_publisher_by_resource_group(req: ListPublisherByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListPublisherByResourceGroup", method: "Hybridnetwork/ListPublisherByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublisherListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1936,6 +1988,7 @@ pub fn list_publisher_by_subscription(req: ListPublisherBySubscriptionRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListPublisherBySubscription", method: "Hybridnetwork/ListPublisherBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridNetwork/publishers")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublisherListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1990,6 +2043,7 @@ pub fn list_site_by_resource_group(req: ListSiteByResourceGroupRequest) -> SiteL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListSiteByResourceGroup", method: "Hybridnetwork/ListSiteByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/sites")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SiteListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2042,6 +2096,7 @@ pub fn list_site_by_subscription(req: ListSiteBySubscriptionRequest) -> SiteList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListSiteBySubscription", method: "Hybridnetwork/ListSiteBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridNetwork/sites")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SiteListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2096,6 +2151,7 @@ pub fn list_site_network_service_by_resource_group(req: ListSiteNetworkServiceBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListSiteNetworkServiceByResourceGroup", method: "Hybridnetwork/ListSiteNetworkServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/siteNetworkServices")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SiteNetworkServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2148,6 +2204,7 @@ pub fn list_site_network_service_by_subscription(req: ListSiteNetworkServiceBySu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-09-01")? }
     let op = described(distilled.Operation { name: "Hybridnetwork.ListSiteNetworkServiceBySubscription", method: "Hybridnetwork/ListSiteNetworkServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridNetwork/siteNetworkServices")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SiteNetworkServiceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2212,6 +2269,7 @@ pub fn network_function_definition_groups_create_or_update(req: NetworkFunctionD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.NetworkFunctionDefinitionGroupsCreateOrUpdate", method: "Hybridnetwork/NetworkFunctionDefinitionGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionDefinitionGroupsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2244,6 +2302,7 @@ pub fn network_function_definition_versions_create_or_update(req: NetworkFunctio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.NetworkFunctionDefinitionVersionsCreateOrUpdate", method: "Hybridnetwork/NetworkFunctionDefinitionVersionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}/networkFunctionDefinitionVersions/{networkFunctionDefinitionVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone())), ("azure.network_function_definition_version_name", .Str(req.network_function_definition_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name)), ("networkFunctionDefinitionVersionName", distilled.to_value(req.network_function_definition_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionDefinitionVersionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2274,6 +2333,7 @@ pub fn network_functions_create_or_update(req: NetworkFunctionsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.NetworkFunctionsCreateOrUpdate", method: "Hybridnetwork/NetworkFunctionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name))], ["secretDeploymentValues"], ["secretDeploymentValues"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkFunctionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2304,6 +2364,7 @@ pub fn network_service_design_groups_create_or_update(req: NetworkServiceDesignG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.NetworkServiceDesignGroupsCreateOrUpdate", method: "Hybridnetwork/NetworkServiceDesignGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkServiceDesignGroupsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2336,6 +2397,7 @@ pub fn network_service_design_versions_create_or_update(req: NetworkServiceDesig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.NetworkServiceDesignVersionsCreateOrUpdate", method: "Hybridnetwork/NetworkServiceDesignVersionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}/networkServiceDesignVersions/{networkServiceDesignVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone())), ("azure.network_service_design_version_name", .Str(req.network_service_design_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name)), ("networkServiceDesignVersionName", distilled.to_value(req.network_service_design_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkServiceDesignVersionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2365,6 +2427,7 @@ pub fn publishers_create_or_update(req: PublishersCreateOrUpdateRequest) -> Publ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.PublishersCreateOrUpdate", method: "Hybridnetwork/PublishersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublishersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2400,6 +2463,7 @@ pub fn remove_artifact_store_private_end_points(req: RemoveArtifactStorePrivateE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.RemoveArtifactStorePrivateEndPoints", method: "Hybridnetwork/RemoveArtifactStorePrivateEndPoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/removePrivateEndPoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => remove_artifact_store_private_end_points_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2430,6 +2494,7 @@ pub fn site_network_services_create_or_update(req: SiteNetworkServicesCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.SiteNetworkServicesCreateOrUpdate", method: "Hybridnetwork/SiteNetworkServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/siteNetworkServices/{siteNetworkServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_network_service_name", .Str(req.site_network_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteNetworkServiceName", distilled.to_value(req.site_network_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SiteNetworkServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2458,6 +2523,7 @@ pub fn sites_create_or_update(req: SitesCreateOrUpdateRequest) -> SitesCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.SitesCreateOrUpdate", method: "Hybridnetwork/SitesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/sites/{siteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_name", .Str(req.site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteName", distilled.to_value(req.site_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SitesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2488,6 +2554,7 @@ pub fn update_artifact_manifest(req: UpdateArtifactManifestRequest) -> UpdateArt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateArtifactManifest", method: "Hybridnetwork/UpdateArtifactManifest", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests/{artifactManifestName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_manifest_name", .Str(req.artifact_manifest_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactManifestName", distilled.to_value(req.artifact_manifest_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateArtifactManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2526,6 +2593,7 @@ pub fn update_artifact_manifest_state(req: UpdateArtifactManifestStateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateArtifactManifestState", method: "Hybridnetwork/UpdateArtifactManifestState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactManifests/{artifactManifestName}/updateState")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_manifest_name", .Str(req.artifact_manifest_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactManifestName", distilled.to_value(req.artifact_manifest_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_artifact_manifest_state_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2554,6 +2622,7 @@ pub fn update_artifact_store(req: UpdateArtifactStoreRequest) -> UpdateArtifactS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateArtifactStore", method: "Hybridnetwork/UpdateArtifactStore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateArtifactStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2582,6 +2651,7 @@ pub fn update_configuration_group_schema(req: UpdateConfigurationGroupSchemaRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateConfigurationGroupSchema", method: "Hybridnetwork/UpdateConfigurationGroupSchema", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/configurationGroupSchemas/{configurationGroupSchemaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.configuration_group_schema_name", .Str(req.configuration_group_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("configurationGroupSchemaName", distilled.to_value(req.configuration_group_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationGroupSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2618,6 +2688,7 @@ pub fn update_configuration_group_schema_state(req: UpdateConfigurationGroupSche
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateConfigurationGroupSchemaState", method: "Hybridnetwork/UpdateConfigurationGroupSchemaState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/configurationGroupSchemas/{configurationGroupSchemaName}/updateState")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.configuration_group_schema_name", .Str(req.configuration_group_schema_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("configurationGroupSchemaName", distilled.to_value(req.configuration_group_schema_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_configuration_group_schema_state_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2644,6 +2715,7 @@ pub fn update_configuration_group_value_tags(req: UpdateConfigurationGroupValueT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateConfigurationGroupValueTags", method: "Hybridnetwork/UpdateConfigurationGroupValueTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/configurationGroupValues/{configurationGroupValueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_group_value_name", .Str(req.configuration_group_value_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationGroupValueName", distilled.to_value(req.configuration_group_value_name))], [], ["secretConfigurationValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationGroupValueTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2672,6 +2744,7 @@ pub fn update_network_function_definition_group(req: UpdateNetworkFunctionDefini
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkFunctionDefinitionGroup", method: "Hybridnetwork/UpdateNetworkFunctionDefinitionGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkFunctionDefinitionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2702,6 +2775,7 @@ pub fn update_network_function_definition_version(req: UpdateNetworkFunctionDefi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkFunctionDefinitionVersion", method: "Hybridnetwork/UpdateNetworkFunctionDefinitionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}/networkFunctionDefinitionVersions/{networkFunctionDefinitionVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone())), ("azure.network_function_definition_version_name", .Str(req.network_function_definition_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name)), ("networkFunctionDefinitionVersionName", distilled.to_value(req.network_function_definition_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkFunctionDefinitionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2740,6 +2814,7 @@ pub fn update_network_function_definition_version_state(req: UpdateNetworkFuncti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkFunctionDefinitionVersionState", method: "Hybridnetwork/UpdateNetworkFunctionDefinitionVersionState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkFunctionDefinitionGroups/{networkFunctionDefinitionGroupName}/networkFunctionDefinitionVersions/{networkFunctionDefinitionVersionName}/updateState")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_function_definition_group_name", .Str(req.network_function_definition_group_name.clone())), ("azure.network_function_definition_version_name", .Str(req.network_function_definition_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkFunctionDefinitionGroupName", distilled.to_value(req.network_function_definition_group_name)), ("networkFunctionDefinitionVersionName", distilled.to_value(req.network_function_definition_version_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_network_function_definition_version_state_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2766,6 +2841,7 @@ pub fn update_network_function_tags(req: UpdateNetworkFunctionTagsRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkFunctionTags", method: "Hybridnetwork/UpdateNetworkFunctionTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/networkFunctions/{networkFunctionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.network_function_name", .Str(req.network_function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("networkFunctionName", distilled.to_value(req.network_function_name))], [], ["secretDeploymentValues"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkFunctionTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2794,6 +2870,7 @@ pub fn update_network_service_design_group(req: UpdateNetworkServiceDesignGroupR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkServiceDesignGroup", method: "Hybridnetwork/UpdateNetworkServiceDesignGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkServiceDesignGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2824,6 +2901,7 @@ pub fn update_network_service_design_version(req: UpdateNetworkServiceDesignVers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkServiceDesignVersion", method: "Hybridnetwork/UpdateNetworkServiceDesignVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}/networkServiceDesignVersions/{networkServiceDesignVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone())), ("azure.network_service_design_version_name", .Str(req.network_service_design_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name)), ("networkServiceDesignVersionName", distilled.to_value(req.network_service_design_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkServiceDesignVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2862,6 +2940,7 @@ pub fn update_network_service_design_version_state(req: UpdateNetworkServiceDesi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateNetworkServiceDesignVersionState", method: "Hybridnetwork/UpdateNetworkServiceDesignVersionState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/networkServiceDesignGroups/{networkServiceDesignGroupName}/networkServiceDesignVersions/{networkServiceDesignVersionName}/updateState")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.network_service_design_group_name", .Str(req.network_service_design_group_name.clone())), ("azure.network_service_design_version_name", .Str(req.network_service_design_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("networkServiceDesignGroupName", distilled.to_value(req.network_service_design_group_name)), ("networkServiceDesignVersionName", distilled.to_value(req.network_service_design_version_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_network_service_design_version_state_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2900,6 +2979,7 @@ pub fn update_proxy_artifact_state(req: UpdateProxyArtifactStateRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateProxyArtifactState", method: "Hybridnetwork/UpdateProxyArtifactState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}/artifactStores/{artifactStoreName}/artifactVersions/{artifactVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone())), ("azure.artifact_store_name", .Str(req.artifact_store_name.clone())), ("azure.artifact_version_name", .Str(req.artifact_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name)), ("artifactStoreName", distilled.to_value(req.artifact_store_name)), ("artifactVersionName", distilled.to_value(req.artifact_version_name)), ("artifactName", distilled.to_value(req.artifact_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_proxy_artifact_state_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2926,6 +3006,7 @@ pub fn update_publisher(req: UpdatePublisherRequest) -> UpdatePublisherResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdatePublisher", method: "Hybridnetwork/UpdatePublisher", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/publishers/{publisherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publisherName", distilled.to_value(req.publisher_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2952,6 +3033,7 @@ pub fn update_site_network_service_tags(req: UpdateSiteNetworkServiceTagsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateSiteNetworkServiceTags", method: "Hybridnetwork/UpdateSiteNetworkServiceTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/siteNetworkServices/{siteNetworkServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_network_service_name", .Str(req.site_network_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteNetworkServiceName", distilled.to_value(req.site_network_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSiteNetworkServiceTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2978,6 +3060,7 @@ pub fn update_site_tags(req: UpdateSiteTagsRequest) -> UpdateSiteTagsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridnetwork.UpdateSiteTags", method: "Hybridnetwork/UpdateSiteTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridNetwork/sites/{siteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridNetwork")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.site_name", .Str(req.site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("siteName", distilled.to_value(req.site_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSiteTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

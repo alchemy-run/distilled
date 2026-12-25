@@ -31,6 +31,7 @@ pub fn create_challenge(req: CreateChallengeRequest) -> Challenge
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verifiedaccess.CreateChallenge", method: "verifiedaccess/CreateChallenge", system: "gcp-api", attributes: [("gcp.client.service", .Str("verifiedaccess")), ("url.template", .Str("v1/challenge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_challenge_match(f) }, { res, mode => distilled.json_body<Challenge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn verify_challenge(req: VerifyChallengeRequest) -> VerifyChallengeResponseR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Verifiedaccess.VerifyChallenge", method: "verifiedaccess/VerifyChallenge", system: "gcp-api", attributes: [("gcp.client.service", .Str("verifiedaccess")), ("url.template", .Str("v1/challenge:verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_challenge_match(f) }, { res, mode => distilled.json_body<VerifyChallengeResponseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

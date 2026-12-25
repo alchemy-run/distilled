@@ -24,6 +24,7 @@ pub fn create_address(req: CreateAddressRequest) -> CreateAddressResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAddress", method: "EmailRouting/CreateAddress", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/addresses")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_dns(req: CreateDnsRequest) -> CreateDnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDns", method: "EmailRouting/CreateDns", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/dns")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRule", method: "EmailRouting/CreateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +115,7 @@ pub fn create_rule_plan(req: CreateRulePlanRequest) -> CreateRulePlanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRulePlan", method: "EmailRouting/CreateRulePlan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/rules/plan")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRulePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn delete_address(req: DeleteAddressRequest) -> DeleteAddressResponse
     distilled.push_label(mut target, "destination_address_identifier", req.destination_address_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAddress", method: "EmailRouting/DeleteAddress", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/addresses/{destination_address_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.destination_address_identifier", .Str(req.destination_address_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("destination_address_identifier", distilled.to_value(req.destination_address_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_address_match(f) }, { res, mode => distilled.json_body<DeleteAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +167,7 @@ pub fn delete_dns(req: DeleteDnsRequest) -> DeleteDnsResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDns", method: "EmailRouting/DeleteDns", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/dns")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> DeleteRuleResponse
     distilled.push_label(mut target, "rule_identifier", req.rule_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRule", method: "EmailRouting/DeleteRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules/{rule_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rule_identifier", .Str(req.rule_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rule_identifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { res, mode => distilled.json_body<DeleteRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +217,7 @@ pub fn disable_email_routing(req: DisableEmailRoutingRequest) -> DisableEmailRou
     target.push("/email/routing/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.DisableEmailRouting", method: "EmailRouting/DisableEmailRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/disable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_email_routing_match(f) }, { res, mode => distilled.json_body<DisableEmailRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +244,7 @@ pub fn edit_address(req: EditAddressRequest) -> EditAddressResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditAddress", method: "EmailRouting/EditAddress", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/addresses/{destination_address_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.destination_address_identifier", .Str(req.destination_address_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("destination_address_identifier", distilled.to_value(req.destination_address_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -260,6 +269,7 @@ pub fn edit_settings(req: EditSettingsRequest) -> EditSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettings", method: "EmailRouting/EditSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -282,6 +292,7 @@ pub fn enable_email_routing(req: EnableEmailRoutingRequest) -> EnableEmailRoutin
     target.push("/email/routing/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.EnableEmailRouting", method: "EmailRouting/EnableEmailRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_email_routing_match(f) }, { res, mode => distilled.json_body<EnableEmailRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +313,7 @@ pub fn get_address(req: GetAddressRequest) -> GetAddressResponse
     distilled.push_label(mut target, "destination_address_identifier", req.destination_address_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAddress", method: "EmailRouting/GetAddress", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/addresses/{destination_address_identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.destination_address_identifier", .Str(req.destination_address_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("destination_address_identifier", distilled.to_value(req.destination_address_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -321,6 +333,7 @@ pub fn get_dns(req: GetDnsRequest) -> Option<Vec<DnsRecord>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDns", method: "EmailRouting/GetDns", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/dns")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("subdomain", distilled.told(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<DnsRecord>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -344,6 +357,7 @@ pub fn get_rule(req: GetRuleRequest) -> GetRuleResponse
     distilled.push_label(mut target, "rule_identifier", req.rule_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRule", method: "EmailRouting/GetRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules/{rule_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rule_identifier", .Str(req.rule_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rule_identifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<GetRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +383,7 @@ pub fn get_rule_catch_all(req: GetRuleCatchAllRequest) -> GetRuleCatchAllRespons
     target.push("/email/routing/rules/catch_all")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRuleCatchAll", method: "EmailRouting/GetRuleCatchAll", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules/catch_all")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_catch_all_match(f) }, { res, mode => distilled.json_body<GetRuleCatchAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -393,6 +408,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     target.push("/email/routing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettings", method: "EmailRouting/GetSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +444,7 @@ priv fn list_addresses_linked(req: ListAddressesRequest) -> (Option<Vec<Destinat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAddresses", method: "EmailRouting/ListAddresses", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/addresses")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("verified", distilled.told(req.verified))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_addresses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -499,6 +516,7 @@ priv fn list_rules_for_account_linked(req: ListRulesForAccountRequest) -> (Optio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRulesForAccount", method: "EmailRouting/ListRulesForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/email/routing/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("enabled", distilled.told(req.enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_rules_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -569,6 +587,7 @@ priv fn list_rules_for_zone_linked(req: ListRulesForZoneRequest) -> (Option<Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRulesForZone", method: "EmailRouting/ListRulesForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("enabled", distilled.told(req.enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_rules_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -635,6 +654,7 @@ pub fn replace_settings(req: ReplaceSettingsRequest) -> ReplaceSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceSettings", method: "EmailRouting/ReplaceSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -662,6 +682,7 @@ pub fn unlock_dns(req: UnlockDnsRequest) -> UnlockDnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UnlockDns", method: "EmailRouting/UnlockDns", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/dns")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlock_dns_match(f) }, { res, mode => distilled.json_body<UnlockDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +709,7 @@ pub fn unlock_email_routing(req: UnlockEmailRoutingRequest) -> UnlockEmailRoutin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UnlockEmailRouting", method: "EmailRouting/UnlockEmailRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/unlock")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UnlockEmailRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -723,6 +745,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRule", method: "EmailRouting/UpdateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules/{rule_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rule_identifier", .Str(req.rule_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rule_identifier", distilled.to_value(req.rule_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<UpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +784,7 @@ pub fn update_rule_catch_all(req: UpdateRuleCatchAllRequest) -> UpdateRuleCatchA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRuleCatchAll", method: "EmailRouting/UpdateRuleCatchAll", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/routing/rules/catch_all")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_catch_all_match(f) }, { res, mode => distilled.json_body<UpdateRuleCatchAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

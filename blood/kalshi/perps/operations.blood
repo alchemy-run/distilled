@@ -34,6 +34,7 @@ pub fn amend_margin_order(req: AmendMarginOrderRequest) -> AmendMarginOrderRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.AmendMarginOrder", method: "Perps/AmendMarginOrder", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders/{order_id}/amend")), ("kalshi.order_id", .Str(req.order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_id", distilled.to_value(req.order_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<AmendMarginOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn apply_margin_subaccount_transfer(req: ApplyMarginSubaccountTransferReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.ApplyMarginSubaccountTransfer", method: "Perps/ApplyMarginSubaccountTransfer", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/margin/subaccounts/transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn cancel_all_margin_orders(req: CancelAllMarginOrdersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.CancelAllMarginOrders", method: "Perps/CancelAllMarginOrders", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn cancel_margin_order(req: CancelMarginOrderRequest) -> CancelMarginOrderRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.CancelMarginOrder", method: "Perps/CancelMarginOrder", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders/{order_id}")), ("kalshi.order_id", .Str(req.order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_id", distilled.to_value(req.order_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CancelMarginOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -179,6 +183,7 @@ pub fn create_margin_fcm_position_transfer(req: CreateMarginFCMPositionTransferR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateMarginFCMPositionTransfer", method: "Perps/CreateMarginFCMPositionTransfer", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/positions/transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateMarginFCMPositionTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -200,6 +205,7 @@ pub fn create_margin_fcm_subtrader(req: CreateMarginFCMSubtraderRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateMarginFCMSubtrader", method: "Perps/CreateMarginFCMSubtrader", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/subtraders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateMarginFCMSubtraderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -236,6 +242,7 @@ pub fn create_margin_order(req: CreateMarginOrderRequest) -> CreateMarginOrderRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateMarginOrder", method: "Perps/CreateMarginOrder", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateMarginOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -262,6 +269,7 @@ pub fn create_margin_order_group(req: CreateMarginOrderGroupRequest) -> CreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.CreateMarginOrderGroup", method: "Perps/CreateMarginOrderGroup", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateOrderGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -280,6 +288,7 @@ pub fn create_margin_subaccount(req: CreateMarginSubaccountRequest) -> CreateSub
     let target: str = "/portfolio/margin/subaccounts"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Kalshi.CreateMarginSubaccount", method: "Perps/CreateMarginSubaccount", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/margin/subaccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<CreateSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -308,6 +317,7 @@ pub fn decrease_margin_order(req: DecreaseMarginOrderRequest) -> DecreaseMarginO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.DecreaseMarginOrder", method: "Perps/DecreaseMarginOrder", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders/{order_id}/decrease")), ("kalshi.order_id", .Str(req.order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_id", distilled.to_value(req.order_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<DecreaseMarginOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -332,6 +342,7 @@ pub fn delete_cross_margin_exit_trigger(req: DeleteCrossMarginExitTriggerRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteCrossMarginExitTrigger", method: "Perps/DeleteCrossMarginExitTrigger", system: "kalshi-api", attributes: [("url.template", .Str("/margin/cross/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("subaccount", distilled.told(req.subaccount)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -354,6 +365,7 @@ pub fn delete_cross_margin_exit_trigger_by_id(req: DeleteCrossMarginExitTriggerB
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteCrossMarginExitTriggerById", method: "Perps/DeleteCrossMarginExitTriggerById", system: "kalshi-api", attributes: [("url.template", .Str("/margin/cross/positions/{ticker}/exit_trigger/{trigger_id}")), ("kalshi.ticker", .Str(req.ticker.clone())), ("kalshi.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("trigger_id", distilled.to_value(req.trigger_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -371,6 +383,7 @@ pub fn delete_fcmim_cap(req: DeleteFCMIMCapRequest) -> std.json.Value
     let target: str = "/margin/fcm/im_cap"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteFCMIMCap", method: "Perps/DeleteFCMIMCap", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/im_cap"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -388,6 +401,7 @@ pub fn delete_fcm_notional_risk_limit(req: DeleteFCMNotionalRiskLimitRequest) ->
     let target: str = "/margin/fcm/notional_risk_limit"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteFCMNotionalRiskLimit", method: "Perps/DeleteFCMNotionalRiskLimit", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/notional_risk_limit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -410,6 +424,7 @@ pub fn delete_fcm_subtrader_risk_controls(req: DeleteFCMSubtraderRiskControlsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteFCMSubtraderRiskControls", method: "Perps/DeleteFCMSubtraderRiskControls", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/subtraders/risk_controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subtrader_id", distilled.to_value(req.subtrader_id)), ("market_ticker", distilled.told(req.market_ticker)), ("asset_class", distilled.told(req.asset_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -430,6 +445,7 @@ pub fn delete_isolated_margin_exit_trigger(req: DeleteIsolatedMarginExitTriggerR
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteIsolatedMarginExitTrigger", method: "Perps/DeleteIsolatedMarginExitTrigger", system: "kalshi-api", attributes: [("url.template", .Str("/margin/isolated/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -449,6 +465,7 @@ pub fn delete_margin_order_group(req: DeleteMarginOrderGroupRequest) -> std.json
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Kalshi.DeleteMarginOrderGroup", method: "Perps/DeleteMarginOrderGroup", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups/{order_group_id}")), ("kalshi.order_group_id", .Str(req.order_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_group_id", distilled.to_value(req.order_group_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -472,6 +489,7 @@ pub fn get_cross_margin_exit_triggers(req: GetCrossMarginExitTriggersRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetCrossMarginExitTriggers", method: "Perps/GetCrossMarginExitTriggers", system: "kalshi-api", attributes: [("url.template", .Str("/margin/cross/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("subaccount", distilled.told(req.subaccount)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetExitTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -489,6 +507,7 @@ pub fn get_fcmim_cap(req: GetFCMIMCapRequest) -> GetFCMIMCapResponse
     let target: str = "/margin/fcm/im_cap"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetFCMIMCap", method: "Perps/GetFCMIMCap", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/im_cap"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetFCMIMCapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -521,6 +540,7 @@ pub fn get_fcm_subtrader_risk_controls(req: GetFCMSubtraderRiskControlsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetFCMSubtraderRiskControls", method: "Perps/GetFCMSubtraderRiskControls", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/subtraders/risk_controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subtrader_id", distilled.told(req.subtrader_id)), ("market_ticker", distilled.told(req.market_ticker)), ("asset_class", distilled.told(req.asset_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetFCMSubtraderRiskControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -541,6 +561,7 @@ pub fn get_isolated_margin_exit_triggers(req: GetIsolatedMarginExitTriggersReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetIsolatedMarginExitTriggers", method: "Perps/GetIsolatedMarginExitTriggers", system: "kalshi-api", attributes: [("url.template", .Str("/margin/isolated/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetExitTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -564,6 +585,7 @@ pub fn get_margin_balance(req: GetMarginBalanceRequest) -> GetMarginBalanceRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginBalance", method: "Perps/GetMarginBalance", system: "kalshi-api", attributes: [("url.template", .Str("/margin/balance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("compute_available_balance", distilled.told(req.compute_available_balance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginBalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -590,6 +612,7 @@ pub fn get_margin_corporate_action_payment_history(req: GetMarginCorporateAction
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginCorporateActionPaymentHistory", method: "Perps/GetMarginCorporateActionPaymentHistory", system: "kalshi-api", attributes: [("url.template", .Str("/margin/corporate_action_payment_history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.told(req.ticker)), ("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginCorporateActionPaymentHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -619,6 +642,7 @@ pub fn get_margin_corporate_actions(req: GetMarginCorporateActionsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginCorporateActions", method: "Perps/GetMarginCorporateActions", system: "kalshi-api", attributes: [("url.template", .Str("/margin/corporate_actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.told(req.ticker)), ("market_id", distilled.told(req.market_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginCorporateActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -634,6 +658,7 @@ pub fn get_margin_enabled(req: GetMarginEnabledRequest) -> MarginEnabledResponse
     let target: str = "/margin/enabled"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginEnabled", method: "Perps/GetMarginEnabled", system: "kalshi-api", attributes: [("url.template", .Str("/margin/enabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<MarginEnabledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -648,6 +673,7 @@ pub fn get_margin_exchange_status(req: GetMarginExchangeStatusRequest) -> Exchan
     let target: str = "/margin/exchange/status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginExchangeStatus", method: "Perps/GetMarginExchangeStatus", system: "kalshi-api", attributes: [("url.template", .Str("/margin/exchange/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<ExchangeStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -663,6 +689,7 @@ pub fn get_margin_fee_tier_rates(req: GetMarginFeeTierRatesRequest) -> GetMargin
     let target: str = "/margin/fee_tier_rates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginFeeTierRates", method: "Perps/GetMarginFeeTierRates", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fee_tier_rates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginFeeTierRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -680,6 +707,7 @@ pub fn get_margin_fee_tiers(req: GetMarginFeeTiersRequest) -> GetMarginFeeTiersR
     let target: str = "/margin/fee_tiers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginFeeTiers", method: "Perps/GetMarginFeeTiers", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fee_tiers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginFeeTiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -711,6 +739,7 @@ pub fn get_margin_fills(req: GetMarginFillsRequest) -> GetMarginFillsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginFills", method: "Perps/GetMarginFills", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subaccount", distilled.told(req.subaccount)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("min_ts", distilled.told(req.min_ts)), ("max_ts", distilled.told(req.max_ts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginFillsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -769,6 +798,7 @@ pub fn get_margin_funding_history(req: GetMarginFundingHistoryRequest) -> GetMar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginFundingHistory", method: "Perps/GetMarginFundingHistory", system: "kalshi-api", attributes: [("url.template", .Str("/margin/funding_history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.told(req.ticker)), ("start_date", distilled.to_value(req.start_date)), ("end_date", distilled.to_value(req.end_date)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginFundingHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -800,6 +830,7 @@ pub fn get_margin_funding_rate_estimate(req: GetMarginFundingRateEstimateRequest
     distilled.push_query(mut target, "ticker", req.ticker)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginFundingRateEstimate", method: "Perps/GetMarginFundingRateEstimate", system: "kalshi-api", attributes: [("url.template", .Str("/margin/funding_rates/estimate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginFundingRateEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -824,6 +855,7 @@ pub fn get_margin_historical_funding_rates(req: GetMarginHistoricalFundingRatesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginHistoricalFundingRates", method: "Perps/GetMarginHistoricalFundingRates", system: "kalshi-api", attributes: [("url.template", .Str("/margin/funding_rates/historical"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.told(req.ticker)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginHistoricalFundingRatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -840,6 +872,7 @@ pub fn get_margin_market(req: GetMarginMarketRequest) -> MarginMarketResponse
     distilled.push_label(mut target, "ticker", req.ticker)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginMarket", method: "Perps/GetMarginMarket", system: "kalshi-api", attributes: [("url.template", .Str("/margin/markets/{ticker}")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<MarginMarketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -866,6 +899,7 @@ pub fn get_margin_market_candlesticks(req: GetMarginMarketCandlesticksRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginMarketCandlesticks", method: "Perps/GetMarginMarketCandlesticks", system: "kalshi-api", attributes: [("url.template", .Str("/margin/markets/{ticker}/candlesticks")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("start_ts", distilled.to_value(req.start_ts)), ("end_ts", distilled.to_value(req.end_ts)), ("period_interval", distilled.to_value(req.period_interval)), ("include_latest_before_start", distilled.told(req.include_latest_before_start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginMarketCandlesticksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -888,6 +922,7 @@ pub fn get_margin_market_orderbook(req: GetMarginMarketOrderbookRequest) -> Marg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginMarketOrderbook", method: "Perps/GetMarginMarketOrderbook", system: "kalshi-api", attributes: [("url.template", .Str("/margin/markets/{ticker}/orderbook")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("depth", distilled.told(req.depth)), ("aggregation_tick_size", distilled.told(req.aggregation_tick_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<MarginOrderbookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -908,6 +943,7 @@ pub fn get_margin_market_orderbooks(req: GetMarginMarketOrderbooksRequest) -> Ge
     if parts.len() > 0 { distilled.push_query(mut target, "tickers", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginMarketOrderbooks", method: "Perps/GetMarginMarketOrderbooks", system: "kalshi-api", attributes: [("url.template", .Str("/margin/markets/orderbooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tickers", distilled.to_value(req.tickers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginMarketOrderbooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -930,6 +966,7 @@ pub fn get_margin_markets(req: GetMarginMarketsRequest) -> GetMarginMarketsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginMarkets", method: "Perps/GetMarginMarkets", system: "kalshi-api", attributes: [("url.template", .Str("/margin/markets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("tickers", distilled.told(req.tickers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginMarketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -948,6 +985,7 @@ pub fn get_margin_market_schedules(req: GetMarginMarketSchedulesRequest) -> Map<
     if parts.len() > 0 { distilled.push_query(mut target, "tickers", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginMarketSchedules", method: "Perps/GetMarginMarketSchedules", system: "kalshi-api", attributes: [("url.template", .Str("/margin/markets/schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tickers", distilled.to_value(req.tickers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<Map<str, MarginMarketScheduleDetails>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -966,6 +1004,7 @@ pub fn get_margin_notional_risk_limit(req: GetMarginNotionalRiskLimitRequest) ->
     let target: str = "/margin/notional_risk_limit"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginNotionalRiskLimit", method: "Perps/GetMarginNotionalRiskLimit", system: "kalshi-api", attributes: [("url.template", .Str("/margin/notional_risk_limit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<NotionalRiskLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -981,6 +1020,7 @@ pub fn get_margin_order(req: GetMarginOrderRequest) -> GetMarginOrderResponse
     distilled.push_label(mut target, "order_id", req.order_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginOrder", method: "Perps/GetMarginOrder", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders/{order_id}")), ("kalshi.order_id", .Str(req.order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_id", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1003,6 +1043,7 @@ pub fn get_margin_order_group(req: GetMarginOrderGroupRequest) -> GetOrderGroupR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginOrderGroup", method: "Perps/GetMarginOrderGroup", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups/{order_group_id}")), ("kalshi.order_group_id", .Str(req.order_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_group_id", distilled.to_value(req.order_group_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetOrderGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1024,6 +1065,7 @@ pub fn get_margin_order_groups(req: GetMarginOrderGroupsRequest) -> GetOrderGrou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginOrderGroups", method: "Perps/GetMarginOrderGroups", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetOrderGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1065,6 +1107,7 @@ pub fn get_margin_orders(req: GetMarginOrdersRequest) -> GetMarginOrdersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginOrders", method: "Perps/GetMarginOrders", system: "kalshi-api", attributes: [("url.template", .Str("/margin/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.told(req.ticker)), ("min_ts", distilled.told(req.min_ts)), ("max_ts", distilled.told(req.max_ts)), ("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1121,6 +1164,7 @@ pub fn get_margin_positions(req: GetMarginPositionsRequest) -> GetMarginPosition
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginPositions", method: "Perps/GetMarginPositions", system: "kalshi-api", attributes: [("url.template", .Str("/margin/positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subaccount", distilled.told(req.subaccount)), ("ticker", distilled.told(req.ticker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginPositionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1145,6 +1189,7 @@ pub fn get_margin_premium_index(req: GetMarginPremiumIndexRequest) -> GetMarginP
     distilled.push_query(mut target, "end_ts", "${req.end_ts}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginPremiumIndex", method: "Perps/GetMarginPremiumIndex", system: "kalshi-api", attributes: [("url.template", .Str("/margin/funding_rates/premium_index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("start_ts", distilled.to_value(req.start_ts)), ("end_ts", distilled.to_value(req.end_ts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginPremiumIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1162,6 +1207,7 @@ pub fn get_margin_risk(req: GetMarginRiskRequest) -> GetMarginRiskResponse
     let target: str = "/margin/risk"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginRisk", method: "Perps/GetMarginRisk", system: "kalshi-api", attributes: [("url.template", .Str("/margin/risk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginRiskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1177,6 +1223,7 @@ pub fn get_margin_risk_parameters(req: GetMarginRiskParametersRequest) -> GetMar
     let target: str = "/margin/risk_parameters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginRiskParameters", method: "Perps/GetMarginRiskParameters", system: "kalshi-api", attributes: [("url.template", .Str("/margin/risk_parameters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginRiskParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1213,6 +1260,7 @@ pub fn get_margin_trades(req: GetMarginTradesRequest) -> GetMarginTradesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetMarginTrades", method: "Perps/GetMarginTrades", system: "kalshi-api", attributes: [("url.template", .Str("/margin/trades"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.told(req.ticker)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("min_ts", distilled.told(req.min_ts)), ("max_ts", distilled.told(req.max_ts)), ("is_block_trade", distilled.told(req.is_block_trade))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetMarginTradesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1262,6 +1310,7 @@ pub fn get_perps_account_api_limits(req: GetPerpsAccountApiLimitsRequest) -> Get
     let target: str = "/account/limits/perps"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kalshi.GetPerpsAccountApiLimits", method: "Perps/GetPerpsAccountApiLimits", system: "kalshi-api", attributes: [("url.template", .Str("/account/limits/perps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<GetAccountApiLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1282,6 +1331,7 @@ pub fn reset_margin_order_group(req: ResetMarginOrderGroupRequest) -> std.json.V
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Kalshi.ResetMarginOrderGroup", method: "Perps/ResetMarginOrderGroup", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups/{order_group_id}/reset")), ("kalshi.order_group_id", .Str(req.order_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_group_id", distilled.to_value(req.order_group_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1317,6 +1367,7 @@ pub fn transfer_intra_exchange_instance(req: TransferIntraExchangeInstanceReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.TransferIntraExchangeInstance", method: "Perps/TransferIntraExchangeInstance", system: "kalshi-api", attributes: [("url.template", .Str("/portfolio/intra_exchange_instance_transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<IntraExchangeInstanceTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1337,6 +1388,7 @@ pub fn trigger_margin_order_group(req: TriggerMarginOrderGroupRequest) -> std.js
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Kalshi.TriggerMarginOrderGroup", method: "Perps/TriggerMarginOrderGroup", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups/{order_group_id}/trigger")), ("kalshi.order_group_id", .Str(req.order_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_group_id", distilled.to_value(req.order_group_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1379,6 +1431,7 @@ pub fn trigger_set_cross_margin_exit(req: TriggerSetCrossMarginExitRequest) -> E
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.TriggerSetCrossMarginExit", method: "Perps/TriggerSetCrossMarginExit", system: "kalshi-api", attributes: [("url.template", .Str("/margin/cross/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<ExitTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1411,6 +1464,7 @@ pub fn trigger_set_isolated_margin_exit(req: TriggerSetIsolatedMarginExitRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.TriggerSetIsolatedMarginExit", method: "Perps/TriggerSetIsolatedMarginExit", system: "kalshi-api", attributes: [("url.template", .Str("/margin/isolated/positions/{ticker}/exit_trigger")), ("kalshi.ticker", .Str(req.ticker.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<ExitTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1444,6 +1498,7 @@ pub fn update_cross_margin_exit_trigger(req: UpdateCrossMarginExitTriggerRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.UpdateCrossMarginExitTrigger", method: "Perps/UpdateCrossMarginExitTrigger", system: "kalshi-api", attributes: [("url.template", .Str("/margin/cross/positions/{ticker}/exit_trigger/{trigger_id}")), ("kalshi.ticker", .Str(req.ticker.clone())), ("kalshi.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticker", distilled.to_value(req.ticker)), ("trigger_id", distilled.to_value(req.trigger_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<ExitTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1470,6 +1525,7 @@ pub fn update_fcmim_cap(req: UpdateFCMIMCapRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.UpdateFCMIMCap", method: "Perps/UpdateFCMIMCap", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/im_cap"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1496,6 +1552,7 @@ pub fn update_fcm_notional_risk_limit(req: UpdateFCMNotionalRiskLimitRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.UpdateFCMNotionalRiskLimit", method: "Perps/UpdateFCMNotionalRiskLimit", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/notional_risk_limit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1520,6 +1577,7 @@ pub fn update_fcm_subtrader_risk_controls(req: UpdateFCMSubtraderRiskControlsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.UpdateFCMSubtraderRiskControls", method: "Perps/UpdateFCMSubtraderRiskControls", system: "kalshi-api", attributes: [("url.template", .Str("/margin/fcm/subtraders/risk_controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)
@@ -1548,6 +1606,7 @@ pub fn update_margin_order_group_limit(req: UpdateMarginOrderGroupLimitRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kalshi.UpdateMarginOrderGroupLimit", method: "Perps/UpdateMarginOrderGroupLimit", system: "kalshi-api", attributes: [("url.template", .Str("/margin/order_groups/{order_group_id}/limit")), ("kalshi.order_group_id", .Str(req.order_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_group_id", distilled.to_value(req.order_group_id)), ("subaccount", distilled.told(req.subaccount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kalshi.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kalshi.api_error(found.id, failure)

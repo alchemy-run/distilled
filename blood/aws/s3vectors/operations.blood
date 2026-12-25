@@ -57,6 +57,7 @@ pub fn create_index(req: CreateIndexInput) -> CreateIndexOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.CreateIndex", method: "S3Vectors/CreateIndex", system: "aws-api", attributes: [("url.template", .Str("/CreateIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { res, mode => distilled.json_body<CreateIndexOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +116,7 @@ pub fn create_vector_bucket(req: CreateVectorBucketInput) -> CreateVectorBucketO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.CreateVectorBucket", method: "S3Vectors/CreateVectorBucket", system: "aws-api", attributes: [("url.template", .Str("/CreateVectorBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vector_bucket_match(f) }, { res, mode => distilled.json_body<CreateVectorBucketOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +170,7 @@ pub fn delete_index(req: DeleteIndexInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.DeleteIndex", method: "S3Vectors/DeleteIndex", system: "aws-api", attributes: [("url.template", .Str("/DeleteIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +225,7 @@ pub fn delete_vector_bucket(req: DeleteVectorBucketInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.DeleteVectorBucket", method: "S3Vectors/DeleteVectorBucket", system: "aws-api", attributes: [("url.template", .Str("/DeleteVectorBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vector_bucket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +278,7 @@ pub fn delete_vector_bucket_policy(req: DeleteVectorBucketPolicyInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.DeleteVectorBucketPolicy", method: "S3Vectors/DeleteVectorBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/DeleteVectorBucketPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vector_bucket_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +336,7 @@ pub fn delete_vectors(req: DeleteVectorsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.DeleteVectors", method: "S3Vectors/DeleteVectors", system: "aws-api", attributes: [("url.template", .Str("/DeleteVectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +393,7 @@ pub fn get_index(req: GetIndexInput) -> GetIndexOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.GetIndex", method: "S3Vectors/GetIndex", system: "aws-api", attributes: [("url.template", .Str("/GetIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { res, mode => distilled.json_body<GetIndexOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +445,7 @@ pub fn get_vector_bucket(req: GetVectorBucketInput) -> GetVectorBucketOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.GetVectorBucket", method: "S3Vectors/GetVectorBucket", system: "aws-api", attributes: [("url.template", .Str("/GetVectorBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vector_bucket_match(f) }, { res, mode => distilled.json_body<GetVectorBucketOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +500,7 @@ pub fn get_vector_bucket_logging(req: GetVectorBucketLoggingInput) -> GetVectorB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.GetVectorBucketLogging", method: "S3Vectors/GetVectorBucketLogging", system: "aws-api", attributes: [("url.template", .Str("/GetVectorBucketLogging"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vector_bucket_logging_match(f) }, { res, mode => distilled.json_body<GetVectorBucketLoggingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +552,7 @@ pub fn get_vector_bucket_policy(req: GetVectorBucketPolicyInput) -> GetVectorBuc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.GetVectorBucketPolicy", method: "S3Vectors/GetVectorBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/GetVectorBucketPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vector_bucket_policy_match(f) }, { res, mode => distilled.json_body<GetVectorBucketPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +612,7 @@ pub fn get_vectors(req: GetVectorsInput) -> GetVectorsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.GetVectors", method: "S3Vectors/GetVectors", system: "aws-api", attributes: [("url.template", .Str("/GetVectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vectors_match(f) }, { res, mode => distilled.json_body<GetVectorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +671,7 @@ pub fn list_indexes(req: ListIndexesInput) -> ListIndexesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.ListIndexes", method: "S3Vectors/ListIndexes", system: "aws-api", attributes: [("url.template", .Str("/ListIndexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indexes_match(f) }, { res, mode => distilled.json_body<ListIndexesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +754,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.ListTagsForResource", method: "S3Vectors/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +804,7 @@ pub fn list_vector_buckets(req: ListVectorBucketsInput) -> ListVectorBucketsOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.ListVectorBuckets", method: "S3Vectors/ListVectorBuckets", system: "aws-api", attributes: [("url.template", .Str("/ListVectorBuckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vector_buckets_match(f) }, { res, mode => distilled.json_body<ListVectorBucketsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +907,7 @@ pub fn list_vectors(req: ListVectorsInput) -> ListVectorsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.ListVectors", method: "S3Vectors/ListVectors", system: "aws-api", attributes: [("url.template", .Str("/ListVectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vectors_match(f) }, { res, mode => distilled.json_body<ListVectorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +996,7 @@ pub fn put_vector_bucket_default_index_mode(req: PutVectorBucketDefaultIndexMode
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.PutVectorBucketDefaultIndexMode", method: "S3Vectors/PutVectorBucketDefaultIndexMode", system: "aws-api", attributes: [("url.template", .Str("/PutVectorBucketDefaultIndexMode"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_vector_bucket_default_index_mode_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1057,6 +1073,7 @@ pub fn put_vector_bucket_logging(req: PutVectorBucketLoggingInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.PutVectorBucketLogging", method: "S3Vectors/PutVectorBucketLogging", system: "aws-api", attributes: [("url.template", .Str("/PutVectorBucketLogging"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_vector_bucket_logging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1127,7 @@ pub fn put_vector_bucket_policy(req: PutVectorBucketPolicyInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.PutVectorBucketPolicy", method: "S3Vectors/PutVectorBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/PutVectorBucketPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_vector_bucket_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1197,7 @@ pub fn put_vectors(req: PutVectorsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.PutVectors", method: "S3Vectors/PutVectors", system: "aws-api", attributes: [("url.template", .Str("/PutVectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_vectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1286,7 @@ pub fn query_vectors(req: QueryVectorsInput) -> QueryVectorsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.QueryVectors", method: "S3Vectors/QueryVectors", system: "aws-api", attributes: [("url.template", .Str("/QueryVectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["queryTexts"], [], []) }
     match move distilled.execute(op, to, call, { f => query_vectors_match(f) }, { res, mode => distilled.json_body<QueryVectorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1382,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.TagResource", method: "S3Vectors/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1413,6 +1434,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.UntagResource", method: "S3Vectors/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1492,7 @@ pub fn update_index_mode(req: UpdateIndexModeInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.UpdateIndexMode", method: "S3Vectors/UpdateIndexMode", system: "aws-api", attributes: [("url.template", .Str("/UpdateIndexMode"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_mode_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1550,7 @@ pub fn update_metadata_configuration(req: UpdateMetadataConfigurationInput) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Vectors.UpdateMetadataConfiguration", method: "S3Vectors/UpdateMetadataConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateMetadataConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metadata_configuration_match(f) }, { res, mode => distilled.json_body<UpdateMetadataConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

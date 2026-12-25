@@ -34,6 +34,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> CreateDashboardResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateDashboard", method: "DashboardService/CreateDashboard", system: "yandex-cloud-api", attributes: [("url.template", .Str("/monitoring/v3/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> DeleteDashboardResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDashboard", method: "DashboardService/DeleteDashboard", system: "yandex-cloud-api", attributes: [("url.template", .Str("/monitoring/v3/dashboards/{dashboardId}")), ("yandex_cloud.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> GetDashboardResponse
     distilled.push_label(mut target, "dashboardId", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDashboard", method: "DashboardService/GetDashboard", system: "yandex-cloud-api", attributes: [("url.template", .Str("/monitoring/v3/dashboards/{dashboardId}")), ("yandex_cloud.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> ListDashboardsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDashboards", method: "DashboardService/ListDashboards", system: "yandex-cloud-api", attributes: [("url.template", .Str("/monitoring/v3/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("selectors", distilled.told(req.selectors)), ("readMask", distilled.told(req.read_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -155,6 +159,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "DashboardService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/monitoring/v3/dashboards/{dashboardId}/operations")), ("yandex_cloud.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -224,6 +229,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> UpdateDashboardResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateDashboard", method: "DashboardService/UpdateDashboard", system: "yandex-cloud-api", attributes: [("url.template", .Str("/monitoring/v3/dashboards/{dashboardId}")), ("yandex_cloud.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

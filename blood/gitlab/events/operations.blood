@@ -43,6 +43,7 @@ priv fn get_events_linked(req: GetEventsRequest) -> (Vec<APIEntitiesEvent>, Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetEvents", method: "GitLabEvents/GetEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.told(req.r#scope)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("action", distilled.told(req.action)), ("target_type", distilled.told(req.target_type)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -132,6 +133,7 @@ priv fn get_project_events_linked(req: GetProjectEventsRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectEvents", method: "GitLabEvents/GetProjectEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/events")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("action", distilled.told(req.action)), ("target_type", distilled.told(req.target_type)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -221,6 +223,7 @@ priv fn get_user_events_linked(req: GetUserEventsRequest) -> (Vec<APIEntitiesEve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserEvents", method: "GitLabEvents/GetUserEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/users/{id}/events")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("action", distilled.told(req.action)), ("target_type", distilled.told(req.target_type)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

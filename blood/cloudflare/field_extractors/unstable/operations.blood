@@ -18,6 +18,7 @@ pub fn delete_field_extractor(req: DeleteFieldExtractorRequest) -> Option<std.js
     distilled.push_label(mut target, "extractor", req.extractor)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteFieldExtractor", method: "FieldExtractors/DeleteFieldExtractor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/field_extractors/{extractor}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.extractor", .Str(req.extractor.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("extractor", distilled.to_value(req.extractor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn get_field_extractor(req: GetFieldExtractorRequest) -> GetFieldExtractorRe
     distilled.push_label(mut target, "extractor", req.extractor)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetFieldExtractor", method: "FieldExtractors/GetFieldExtractor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/field_extractors/{extractor}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.extractor", .Str(req.extractor.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("extractor", distilled.to_value(req.extractor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetFieldExtractorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn update_field_extractor(req: UpdateFieldExtractorRequest) -> UpdateFieldEx
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateFieldExtractor", method: "FieldExtractors/UpdateFieldExtractor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/field_extractors/{extractor}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.extractor", .Str(req.extractor.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("extractor", distilled.to_value(req.extractor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateFieldExtractorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -56,6 +56,7 @@ pub fn add_layer_version_permission(req: AddLayerVersionPermissionRequest) -> Ad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.AddLayerVersionPermission", method: "Lambda/AddLayerVersionPermission", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name)), ("VersionNumber", distilled.to_value(req.version_number)), ("RevisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_layer_version_permission_match(f) }, { res, mode => distilled.json_body<AddLayerVersionPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +139,7 @@ pub fn add_permission(req: AddPermissionRequest) -> AddPermissionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.AddPermission", method: "Lambda/AddPermission", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/policy")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_permission_match(f) }, { res, mode => distilled.json_body<AddPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +193,7 @@ pub fn cancel_durable_execution_job(req: CancelDurableExecutionJobRequest) -> Ca
     distilled.push_query(mut target, "JobId", req.job_id)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CancelDurableExecutionJob", method: "Lambda/CancelDurableExecutionJob", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_durable_execution_job_match(f) }, { res, mode => distilled.json_body<CancelDurableExecutionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +248,7 @@ pub fn checkpoint_durable_execution(req: CheckpointDurableExecutionRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CheckpointDurableExecution", method: "Lambda/CheckpointDurableExecution", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}/checkpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn))], ["ErrorData", "ErrorMessage", "ErrorType", "Payload", "StackTrace"], ["ErrorData", "ErrorMessage", "ErrorType", "InputPayload", "Result", "StackTrace"], []) }
     match move distilled.execute(op, to, call, { f => checkpoint_durable_execution_match(f) }, { res, mode => distilled.json_body<CheckpointDurableExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +305,7 @@ pub fn create_alias(req: CreateAliasRequest) -> AliasConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateAlias", method: "Lambda/CreateAlias", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/aliases")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alias_match(f) }, { res, mode => distilled.json_body<AliasConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +360,7 @@ pub fn create_capacity_provider(req: CreateCapacityProviderRequest) -> CreateCap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateCapacityProvider", method: "Lambda/CreateCapacityProvider", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/capacity-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capacity_provider_match(f) }, { res, mode => distilled.json_body<CreateCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +406,7 @@ pub fn create_code_signing_config(req: CreateCodeSigningConfigRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateCodeSigningConfig", method: "Lambda/CreateCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-04-22/code-signing-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_code_signing_config_match(f) }, { res, mode => distilled.json_body<CreateCodeSigningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +520,7 @@ pub fn create_event_source_mapping(req: CreateEventSourceMappingRequest) -> Even
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateEventSourceMapping", method: "Lambda/CreateEventSourceMapping", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/event-source-mappings")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_source_mapping_match(f) }, { res, mode => distilled.json_body<EventSourceMappingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +651,7 @@ pub fn create_function(req: CreateFunctionRequest) -> FunctionConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateFunction", method: "Lambda/CreateFunction", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Variables", "ZipFile"], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => create_function_match(f) }, { res, mode => distilled.json_body<FunctionConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +714,7 @@ pub fn create_function_url_config(req: CreateFunctionUrlConfigRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateFunctionUrlConfig", method: "Lambda/CreateFunctionUrlConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-10-31/functions/{FunctionName}/url")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_function_url_config_match(f) }, { res, mode => distilled.json_body<CreateFunctionUrlConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +771,7 @@ pub fn create_layer(req: CreateLayerRequest) -> CreateLayerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.CreateLayer", method: "Lambda/CreateLayer", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_layer_match(f) }, { res, mode => distilled.json_body<CreateLayerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +812,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteAlias", method: "Lambda/DeleteAlias", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/aliases/{Name}")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +852,7 @@ pub fn delete_capacity_provider(req: DeleteCapacityProviderRequest) -> DeleteCap
     distilled.push_label(mut target, "CapacityProviderName", req.capacity_provider_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteCapacityProvider", method: "Lambda/DeleteCapacityProvider", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/capacity-providers/{CapacityProviderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityProviderName", distilled.to_value(req.capacity_provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_capacity_provider_match(f) }, { res, mode => distilled.json_body<DeleteCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +891,7 @@ pub fn delete_code_signing_config(req: DeleteCodeSigningConfigRequest) -> ()
     distilled.push_label(mut target, "CodeSigningConfigArn", req.code_signing_config_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteCodeSigningConfig", method: "Lambda/DeleteCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-04-22/code-signing-configs/{CodeSigningConfigArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CodeSigningConfigArn", distilled.to_value(req.code_signing_config_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_code_signing_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +937,7 @@ pub fn delete_durable_execution(req: DeleteDurableExecutionRequest) -> DeleteDur
     distilled.push_label(mut target, "DurableExecutionArn", req.durable_execution_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteDurableExecution", method: "Lambda/DeleteDurableExecution", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_durable_execution_match(f) }, { res, mode => distilled.json_body<DeleteDurableExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +979,7 @@ pub fn delete_event_source_mapping(req: DeleteEventSourceMappingRequest) -> Even
     distilled.push_label(mut target, "UUID", req.uuid)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteEventSourceMapping", method: "Lambda/DeleteEventSourceMapping", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/event-source-mappings/{UUID}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("UUID", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_source_mapping_match(f) }, { res, mode => distilled.json_body<EventSourceMappingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1034,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> DeleteFunctionResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteFunction", method: "Lambda/DeleteFunction", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_match(f) }, { res, mode => delete_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1073,7 @@ pub fn delete_function_code_signing_config(req: DeleteFunctionCodeSigningConfigR
     target.push("/code-signing-config")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteFunctionCodeSigningConfig", method: "Lambda/DeleteFunctionCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-06-30/functions/{FunctionName}/code-signing-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_code_signing_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1115,7 @@ pub fn delete_function_concurrency(req: DeleteFunctionConcurrencyRequest) -> ()
     target.push("/concurrency")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteFunctionConcurrency", method: "Lambda/DeleteFunctionConcurrency", system: "aws-api", attributes: [("url.template", .Str("/2017-10-31/functions/{FunctionName}/concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_concurrency_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1163,7 @@ pub fn delete_function_event_invoke_config(req: DeleteFunctionEventInvokeConfigR
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteFunctionEventInvokeConfig", method: "Lambda/DeleteFunctionEventInvokeConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-25/functions/{FunctionName}/event-invoke-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_event_invoke_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1210,7 @@ pub fn delete_function_url_config(req: DeleteFunctionUrlConfigRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteFunctionUrlConfig", method: "Lambda/DeleteFunctionUrlConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-10-31/functions/{FunctionName}/url")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_url_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1257,7 @@ pub fn delete_layer(req: DeleteLayerRequest) -> DeleteLayerResponse
     distilled.push_label(mut target, "LayerName", req.layer_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteLayer", method: "Lambda/DeleteLayer", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_layer_match(f) }, { res, mode => distilled.json_body<DeleteLayerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1300,7 @@ pub fn delete_layer_version(req: DeleteLayerVersionRequest) -> ()
     distilled.push_label(mut target, "VersionNumber", "${req.version_number}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteLayerVersion", method: "Lambda/DeleteLayerVersion", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions/{VersionNumber}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name)), ("VersionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_layer_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1343,7 @@ pub fn delete_provisioned_concurrency_config(req: DeleteProvisionedConcurrencyCo
     distilled.push_query(mut target, "Qualifier", req.qualifier)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteProvisionedConcurrencyConfig", method: "Lambda/DeleteProvisionedConcurrencyConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-30/functions/{FunctionName}/provisioned-concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.to_value(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_provisioned_concurrency_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1366,6 +1390,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.DeleteResourcePolicy", method: "Lambda/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2026-07-09/resource-policy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("RevisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1426,7 @@ pub fn get_account_settings(req: GetAccountSettingsRequest) -> GetAccountSetting
     let target: str = "/2016-08-19/account-settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetAccountSettings", method: "Lambda/GetAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/2016-08-19/account-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1463,7 @@ pub fn get_alias(req: GetAliasRequest) -> AliasConfiguration
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetAlias", method: "Lambda/GetAlias", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/aliases/{Name}")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alias_match(f) }, { res, mode => distilled.json_body<AliasConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1499,7 @@ pub fn get_capacity_provider(req: GetCapacityProviderRequest) -> GetCapacityProv
     distilled.push_label(mut target, "CapacityProviderName", req.capacity_provider_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetCapacityProvider", method: "Lambda/GetCapacityProvider", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/capacity-providers/{CapacityProviderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityProviderName", distilled.to_value(req.capacity_provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capacity_provider_match(f) }, { res, mode => distilled.json_body<GetCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1534,7 @@ pub fn get_code_signing_config(req: GetCodeSigningConfigRequest) -> GetCodeSigni
     distilled.push_label(mut target, "CodeSigningConfigArn", req.code_signing_config_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetCodeSigningConfig", method: "Lambda/GetCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-04-22/code-signing-configs/{CodeSigningConfigArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CodeSigningConfigArn", distilled.to_value(req.code_signing_config_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_signing_config_match(f) }, { res, mode => distilled.json_body<GetCodeSigningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1551,6 +1580,7 @@ pub fn get_durable_execution(req: GetDurableExecutionRequest) -> GetDurableExecu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetDurableExecution", method: "Lambda/GetDurableExecution", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn)), ("IncludeExecutionData", distilled.told(req.include_execution_data))], [], ["ErrorData", "ErrorMessage", "ErrorType", "InputPayload", "Reason", "Result", "StackTrace"], []) }
     match move distilled.execute(op, to, call, { f => get_durable_execution_match(f) }, { res, mode => distilled.json_body<GetDurableExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1612,6 +1642,7 @@ pub fn get_durable_execution_history(req: GetDurableExecutionHistoryRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetDurableExecutionHistory", method: "Lambda/GetDurableExecutionHistory", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn)), ("IncludeExecutionData", distilled.told(req.include_execution_data)), ("MaxItems", distilled.told(req.max_items)), ("Marker", distilled.told(req.marker)), ("ReverseOrder", distilled.told(req.reverse_order))], [], ["ErrorData", "ErrorMessage", "ErrorType", "Payload", "StackTrace"], []) }
     match move distilled.execute(op, to, call, { f => get_durable_execution_history_match(f) }, { res, mode => distilled.json_body<GetDurableExecutionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1691,6 +1722,7 @@ pub fn get_durable_execution_job(req: GetDurableExecutionJobRequest) -> GetDurab
     distilled.push_query(mut target, "JobId", req.job_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetDurableExecutionJob", method: "Lambda/GetDurableExecutionJob", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/functions/{FunctionName}/durable-execution-jobs/job")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_durable_execution_job_match(f) }, { res, mode => distilled.json_body<GetDurableExecutionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1773,7 @@ pub fn get_durable_execution_state(req: GetDurableExecutionStateRequest) -> GetD
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetDurableExecutionState", method: "Lambda/GetDurableExecutionState", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn)), ("CheckpointToken", distilled.to_value(req.checkpoint_token)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], ["ErrorData", "ErrorMessage", "ErrorType", "InputPayload", "Result", "StackTrace"], []) }
     match move distilled.execute(op, to, call, { f => get_durable_execution_state_match(f) }, { res, mode => distilled.json_body<GetDurableExecutionStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1846,7 @@ pub fn get_event_source_mapping(req: GetEventSourceMappingRequest) -> EventSourc
     distilled.push_label(mut target, "UUID", req.uuid)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetEventSourceMapping", method: "Lambda/GetEventSourceMapping", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/event-source-mappings/{UUID}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("UUID", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_source_mapping_match(f) }, { res, mode => distilled.json_body<EventSourceMappingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1852,6 +1886,7 @@ pub fn get_function(req: GetFunctionRequest) -> GetFunctionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunction", method: "Lambda/GetFunction", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => get_function_match(f) }, { res, mode => distilled.json_body<GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1887,6 +1922,7 @@ pub fn get_function_code_signing_config(req: GetFunctionCodeSigningConfigRequest
     target.push("/code-signing-config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionCodeSigningConfig", method: "Lambda/GetFunctionCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-06-30/functions/{FunctionName}/code-signing-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_function_code_signing_config_match(f) }, { res, mode => distilled.json_body<GetFunctionCodeSigningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1926,6 +1962,7 @@ pub fn get_function_concurrency(req: GetFunctionConcurrencyRequest) -> GetFuncti
     target.push("/concurrency")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionConcurrency", method: "Lambda/GetFunctionConcurrency", system: "aws-api", attributes: [("url.template", .Str("/2019-09-30/functions/{FunctionName}/concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_function_concurrency_match(f) }, { res, mode => distilled.json_body<GetFunctionConcurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1969,6 +2006,7 @@ pub fn get_function_configuration(req: GetFunctionConfigurationRequest) -> Funct
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionConfiguration", method: "Lambda/GetFunctionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/configuration")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => get_function_configuration_match(f) }, { res, mode => distilled.json_body<FunctionConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2011,6 +2049,7 @@ pub fn get_function_event_invoke_config(req: GetFunctionEventInvokeConfigRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionEventInvokeConfig", method: "Lambda/GetFunctionEventInvokeConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-25/functions/{FunctionName}/event-invoke-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_function_event_invoke_config_match(f) }, { res, mode => distilled.json_body<FunctionEventInvokeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2052,6 +2091,7 @@ pub fn get_function_recursion_config(req: GetFunctionRecursionConfigRequest) -> 
     target.push("/recursion-config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionRecursionConfig", method: "Lambda/GetFunctionRecursionConfig", system: "aws-api", attributes: [("url.template", .Str("/2024-08-31/functions/{FunctionName}/recursion-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_function_recursion_config_match(f) }, { res, mode => distilled.json_body<GetFunctionRecursionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2130,7 @@ pub fn get_function_scaling_config(req: GetFunctionScalingConfigRequest) -> GetF
     distilled.push_query(mut target, "Qualifier", req.qualifier)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionScalingConfig", method: "Lambda/GetFunctionScalingConfig", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/functions/{FunctionName}/function-scaling-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.to_value(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_function_scaling_config_match(f) }, { res, mode => distilled.json_body<GetFunctionScalingConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2169,7 @@ pub fn get_function_url_config(req: GetFunctionUrlConfigRequest) -> GetFunctionU
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetFunctionUrlConfig", method: "Lambda/GetFunctionUrlConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-10-31/functions/{FunctionName}/url")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_function_url_config_match(f) }, { res, mode => distilled.json_body<GetFunctionUrlConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2167,6 +2209,7 @@ pub fn get_layer(req: GetLayerRequest) -> GetLayerResponse
     distilled.push_label(mut target, "LayerName", req.layer_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetLayer", method: "Lambda/GetLayer", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layer_match(f) }, { res, mode => distilled.json_body<GetLayerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2207,6 +2250,7 @@ pub fn get_layer_version(req: GetLayerVersionRequest) -> GetLayerVersionResponse
     distilled.push_label(mut target, "VersionNumber", "${req.version_number}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetLayerVersion", method: "Lambda/GetLayerVersion", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions/{VersionNumber}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name)), ("VersionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layer_version_match(f) }, { res, mode => distilled.json_body<GetLayerVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2246,6 +2290,7 @@ pub fn get_layer_version_by_arn(req: GetLayerVersionByArnRequest) -> GetLayerVer
     distilled.push_query(mut target, "Arn", req.arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetLayerVersionByArn", method: "Lambda/GetLayerVersionByArn", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layer_version_by_arn_match(f) }, { res, mode => distilled.json_body<GetLayerVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2287,6 +2332,7 @@ pub fn get_layer_version_policy(req: GetLayerVersionPolicyRequest) -> GetLayerVe
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetLayerVersionPolicy", method: "Lambda/GetLayerVersionPolicy", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name)), ("VersionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_layer_version_policy_match(f) }, { res, mode => distilled.json_body<GetLayerVersionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2329,6 +2375,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetPolicy", method: "Lambda/GetPolicy", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/policy")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2414,7 @@ pub fn get_provisioned_concurrency_config(req: GetProvisionedConcurrencyConfigRe
     distilled.push_query(mut target, "Qualifier", req.qualifier)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetProvisionedConcurrencyConfig", method: "Lambda/GetProvisionedConcurrencyConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-30/functions/{FunctionName}/provisioned-concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.to_value(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_provisioned_concurrency_config_match(f) }, { res, mode => distilled.json_body<GetProvisionedConcurrencyConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2454,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetResourcePolicy", method: "Lambda/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2026-07-09/resource-policy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2449,6 +2498,7 @@ pub fn get_runtime_management_config(req: GetRuntimeManagementConfigRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.GetRuntimeManagementConfig", method: "Lambda/GetRuntimeManagementConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-07-20/functions/{FunctionName}/runtime-management-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runtime_management_config_match(f) }, { res, mode => distilled.json_body<GetRuntimeManagementConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2572,6 +2622,7 @@ pub fn invoke(req: InvocationRequest, f: ([u8]) -> () fails E) -> http.ClientHea
         distilled.push_query(mut target, "Qualifier", v)
     }
     let op = described(distilled.Operation { name: "Lambda.Invoke", method: "Lambda/Invoke", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/invocations")), ("faas.invoked_provider", .Str("aws")), ("faas.invoked_name", .Str(req.function_name.clone()))], copies: [("cloud.region", "faas.invoked_region")] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("X-Amz-Invocation-Type", distilled.told(req.invocation_type)), ("X-Amz-Log-Type", distilled.told(req.log_type)), ("X-Amz-Client-Context", distilled.told(req.client_context)), ("X-Amz-Durable-Execution-Name", distilled.told(req.durable_execution_name)), ("Payload", distilled.told_secret(req.payload is .Some(_))), ("Qualifier", distilled.told(req.qualifier)), ("X-Amz-Tenant-Id", distilled.told(req.tenant_id))], ["*"], ["*"], [("X-Amz-Function-Error", "x-amz-function-error"), ("X-Amz-Log-Result", "x-amz-log-result"), ("X-Amz-Executed-Version", "x-amz-executed-version"), ("X-Amz-Durable-Execution-Arn", "x-amz-durable-execution-arn")]) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -2716,6 +2767,7 @@ pub fn invoke_async(req: InvokeAsyncRequest) -> InvokeAsyncResponse
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.InvokeAsync", method: "Lambda/InvokeAsync", system: "aws-api", attributes: [("url.template", .Str("/2014-11-13/functions/{FunctionName}/invoke-async")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_async_match(f) }, { res, mode => invoke_async_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2827,6 +2879,7 @@ pub fn invoke_with_response_stream(req: InvokeWithResponseStreamRequest, f: (mov
         distilled.push_query(mut target, "Qualifier", v)
     }
     let op = described(distilled.Operation { name: "Lambda.InvokeWithResponseStream", method: "Lambda/InvokeWithResponseStream", system: "aws-api", attributes: [("url.template", .Str("/2021-11-15/functions/{FunctionName}/response-streaming-invocations")), ("faas.invoked_provider", .Str("aws")), ("faas.invoked_name", .Str(req.function_name.clone()))], copies: [("cloud.region", "faas.invoked_region")] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("X-Amz-Log-Type", distilled.told(req.log_type)), ("X-Amz-Client-Context", distilled.told(req.client_context)), ("Qualifier", distilled.told(req.qualifier)), ("Payload", distilled.told_secret(req.payload is .Some(_))), ("X-Amz-Tenant-Id", distilled.told(req.tenant_id)), ("X-Amz-Invocation-Type", distilled.told(req.invocation_type))], ["*"], ["Payload"], [("X-Amz-Executed-Version", "x-amz-executed-version"), ("Content-Type", "content-type")]) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -2936,6 +2989,7 @@ pub fn list_aliases(req: ListAliasesRequest) -> ListAliasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListAliases", method: "Lambda/ListAliases", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/aliases")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("FunctionVersion", distilled.told(req.function_version)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aliases_match(f) }, { res, mode => distilled.json_body<ListAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3010,6 +3064,7 @@ pub fn list_capacity_providers(req: ListCapacityProvidersRequest) -> ListCapacit
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListCapacityProviders", method: "Lambda/ListCapacityProviders", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/capacity-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("State", distilled.told(req.state)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capacity_providers_match(f) }, { res, mode => distilled.json_body<ListCapacityProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3081,6 +3136,7 @@ pub fn list_code_signing_configs(req: ListCodeSigningConfigsRequest) -> ListCode
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListCodeSigningConfigs", method: "Lambda/ListCodeSigningConfigs", system: "aws-api", attributes: [("url.template", .Str("/2020-04-22/code-signing-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_signing_configs_match(f) }, { res, mode => distilled.json_body<ListCodeSigningConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3174,6 +3230,7 @@ pub fn list_durable_execution_jobs(req: ListDurableExecutionJobsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListDurableExecutionJobs", method: "Lambda/ListDurableExecutionJobs", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/functions/{FunctionName}/durable-execution-jobs")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier)), ("JobStatuses", distilled.told(req.job_statuses)), ("JobType", distilled.told(req.job_type)), ("DryRun", distilled.told(req.dry_run)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_durable_execution_jobs_match(f) }, { res, mode => distilled.json_body<ListDurableExecutionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3270,6 +3327,7 @@ pub fn list_durable_executions_by_function(req: ListDurableExecutionsByFunctionR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListDurableExecutionsByFunction", method: "Lambda/ListDurableExecutionsByFunction", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/functions/{FunctionName}/durable-executions")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier)), ("DurableExecutionName", distilled.told(req.durable_execution_name)), ("Statuses", distilled.told(req.statuses)), ("StartedAfter", distilled.told(req.started_after)), ("StartedBefore", distilled.told(req.started_before)), ("ReverseOrder", distilled.told(req.reverse_order)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_durable_executions_by_function_match(f) }, { res, mode => distilled.json_body<ListDurableExecutionsByFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3354,6 +3412,7 @@ pub fn list_event_source_mappings(req: ListEventSourceMappingsRequest) -> ListEv
         distilled.set_fact(mut facts, "faas.invoked_name", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Lambda.ListEventSourceMappings", method: "Lambda/ListEventSourceMappings", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("EventSourceArn", distilled.told(req.event_source_arn)), ("FunctionName", distilled.told(req.function_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_source_mappings_match(f) }, { res, mode => distilled.json_body<ListEventSourceMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3433,6 +3492,7 @@ pub fn list_function_event_invoke_configs(req: ListFunctionEventInvokeConfigsReq
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListFunctionEventInvokeConfigs", method: "Lambda/ListFunctionEventInvokeConfigs", system: "aws-api", attributes: [("url.template", .Str("/2019-09-25/functions/{FunctionName}/event-invoke-config/list")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_function_event_invoke_configs_match(f) }, { res, mode => distilled.json_body<ListFunctionEventInvokeConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3518,6 +3578,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> ListFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListFunctions", method: "Lambda/ListFunctions", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MasterRegion", distilled.told(req.master_region)), ("FunctionVersion", distilled.told(req.function_version)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => list_functions_match(f) }, { res, mode => distilled.json_body<ListFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3591,6 +3652,7 @@ pub fn list_functions_by_code_signing_config(req: ListFunctionsByCodeSigningConf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListFunctionsByCodeSigningConfig", method: "Lambda/ListFunctionsByCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-04-22/code-signing-configs/{CodeSigningConfigArn}/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CodeSigningConfigArn", distilled.to_value(req.code_signing_config_arn)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_functions_by_code_signing_config_match(f) }, { res, mode => distilled.json_body<ListFunctionsByCodeSigningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3665,6 +3727,7 @@ pub fn list_function_url_configs(req: ListFunctionUrlConfigsRequest) -> ListFunc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListFunctionUrlConfigs", method: "Lambda/ListFunctionUrlConfigs", system: "aws-api", attributes: [("url.template", .Str("/2021-10-31/functions/{FunctionName}/urls")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_function_url_configs_match(f) }, { res, mode => distilled.json_body<ListFunctionUrlConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3741,6 +3804,7 @@ pub fn list_function_versions_by_capacity_provider(req: ListFunctionVersionsByCa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListFunctionVersionsByCapacityProvider", method: "Lambda/ListFunctionVersionsByCapacityProvider", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/capacity-providers/{CapacityProviderName}/function-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityProviderName", distilled.to_value(req.capacity_provider_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_function_versions_by_capacity_provider_match(f) }, { res, mode => distilled.json_body<ListFunctionVersionsByCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3827,6 +3891,7 @@ pub fn list_layers(req: ListLayersRequest) -> ListLayersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListLayers", method: "Lambda/ListLayers", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CompatibleArchitecture", distilled.told(req.compatible_architecture)), ("CompatibleRuntime", distilled.told(req.compatible_runtime)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items)), ("States", distilled.told(req.states))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_layers_match(f) }, { res, mode => distilled.json_body<ListLayersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3915,6 +3980,7 @@ pub fn list_layer_versions(req: ListLayerVersionsRequest) -> ListLayerVersionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListLayerVersions", method: "Lambda/ListLayerVersions", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CompatibleArchitecture", distilled.told(req.compatible_architecture)), ("CompatibleRuntime", distilled.told(req.compatible_runtime)), ("LayerName", distilled.to_value(req.layer_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_layer_versions_match(f) }, { res, mode => distilled.json_body<ListLayerVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3995,6 +4061,7 @@ pub fn list_provisioned_concurrency_configs(req: ListProvisionedConcurrencyConfi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListProvisionedConcurrencyConfigs", method: "Lambda/ListProvisionedConcurrencyConfigs", system: "aws-api", attributes: [("url.template", .Str("/2019-09-30/functions/{FunctionName}/provisioned-concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioned_concurrency_configs_match(f) }, { res, mode => distilled.json_body<ListProvisionedConcurrencyConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4070,6 +4137,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     distilled.push_label(mut target, "Resource", req.resource)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListTags", method: "Lambda/ListTags", system: "aws-api", attributes: [("url.template", .Str("/2017-03-31/tags/{Resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4116,6 +4184,7 @@ pub fn list_versions_by_function(req: ListVersionsByFunctionRequest) -> ListVers
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ListVersionsByFunction", method: "Lambda/ListVersionsByFunction", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/versions")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => list_versions_by_function_match(f) }, { res, mode => distilled.json_body<ListVersionsByFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4211,6 +4280,7 @@ pub fn pause_durable_execution(req: PauseDurableExecutionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PauseDurableExecution", method: "Lambda/PauseDurableExecution", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}/pause"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn))], ["Reason"], [], []) }
     match move distilled.execute(op, to, call, { f => pause_durable_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4268,6 +4338,7 @@ pub fn publish_layer_version(req: PublishLayerVersionRequest) -> PublishLayerVer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PublishLayerVersion", method: "Lambda/PublishLayerVersion", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name))], ["ZipFile"], [], []) }
     match move distilled.execute(op, to, call, { f => publish_layer_version_match(f) }, { res, mode => distilled.json_body<PublishLayerVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4329,6 +4400,7 @@ pub fn publish_version(req: PublishVersionRequest) -> FunctionConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PublishVersion", method: "Lambda/PublishVersion", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/versions")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => publish_version_match(f) }, { res, mode => distilled.json_body<FunctionConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4382,6 +4454,7 @@ pub fn put_function_code_signing_config(req: PutFunctionCodeSigningConfigRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutFunctionCodeSigningConfig", method: "Lambda/PutFunctionCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-06-30/functions/{FunctionName}/code-signing-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_function_code_signing_config_match(f) }, { res, mode => distilled.json_body<PutFunctionCodeSigningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4441,6 +4514,7 @@ pub fn put_function_concurrency(req: PutFunctionConcurrencyRequest) -> Concurren
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutFunctionConcurrency", method: "Lambda/PutFunctionConcurrency", system: "aws-api", attributes: [("url.template", .Str("/2017-10-31/functions/{FunctionName}/concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_function_concurrency_match(f) }, { res, mode => distilled.json_body<Concurrency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4510,6 +4584,7 @@ pub fn put_function_event_invoke_config(req: PutFunctionEventInvokeConfigRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutFunctionEventInvokeConfig", method: "Lambda/PutFunctionEventInvokeConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-25/functions/{FunctionName}/event-invoke-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_function_event_invoke_config_match(f) }, { res, mode => distilled.json_body<FunctionEventInvokeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4568,6 +4643,7 @@ pub fn put_function_recursion_config(req: PutFunctionRecursionConfigRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutFunctionRecursionConfig", method: "Lambda/PutFunctionRecursionConfig", system: "aws-api", attributes: [("url.template", .Str("/2024-08-31/functions/{FunctionName}/recursion-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_function_recursion_config_match(f) }, { res, mode => distilled.json_body<PutFunctionRecursionConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4618,6 +4694,7 @@ pub fn put_function_scaling_config(req: PutFunctionScalingConfigRequest) -> PutF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutFunctionScalingConfig", method: "Lambda/PutFunctionScalingConfig", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/functions/{FunctionName}/function-scaling-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.to_value(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_function_scaling_config_match(f) }, { res, mode => distilled.json_body<PutFunctionScalingConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4665,6 +4742,7 @@ pub fn put_provisioned_concurrency_config(req: PutProvisionedConcurrencyConfigRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutProvisionedConcurrencyConfig", method: "Lambda/PutProvisionedConcurrencyConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-30/functions/{FunctionName}/provisioned-concurrency")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.to_value(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_provisioned_concurrency_config_match(f) }, { res, mode => distilled.json_body<PutProvisionedConcurrencyConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4725,6 +4803,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutResourcePolicy", method: "Lambda/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2026-07-09/resource-policy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4778,6 +4857,7 @@ pub fn put_runtime_management_config(req: PutRuntimeManagementConfigRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.PutRuntimeManagementConfig", method: "Lambda/PutRuntimeManagementConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-07-20/functions/{FunctionName}/runtime-management-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_runtime_management_config_match(f) }, { res, mode => distilled.json_body<PutRuntimeManagementConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4828,6 +4908,7 @@ pub fn remove_layer_version_permission(req: RemoveLayerVersionPermissionRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.RemoveLayerVersionPermission", method: "Lambda/RemoveLayerVersionPermission", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}/versions/{VersionNumber}/policy/{StatementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name)), ("VersionNumber", distilled.to_value(req.version_number)), ("StatementId", distilled.to_value(req.statement_id)), ("RevisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_layer_version_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4879,6 +4960,7 @@ pub fn remove_permission(req: RemovePermissionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.RemovePermission", method: "Lambda/RemovePermission", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/policy/{StatementId}")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("StatementId", distilled.to_value(req.statement_id)), ("Qualifier", distilled.told(req.qualifier)), ("RevisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4941,6 +5023,7 @@ pub fn resume_durable_execution(req: ResumeDurableExecutionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.ResumeDurableExecution", method: "Lambda/ResumeDurableExecution", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn))], ["Reason"], [], []) }
     match move distilled.execute(op, to, call, { f => resume_durable_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4991,6 +5074,7 @@ pub fn send_durable_execution_callback_failure(req: SendDurableExecutionCallback
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.SendDurableExecutionCallbackFailure", method: "Lambda/SendDurableExecutionCallbackFailure", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-execution-callbacks/{CallbackId}/fail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CallbackId", distilled.to_value(req.callback_id))], ["ErrorData", "ErrorMessage", "ErrorType", "StackTrace"], [], []) }
     match move distilled.execute(op, to, call, { f => send_durable_execution_callback_failure_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5032,6 +5116,7 @@ pub fn send_durable_execution_callback_heartbeat(req: SendDurableExecutionCallba
     target.push("/heartbeat")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.SendDurableExecutionCallbackHeartbeat", method: "Lambda/SendDurableExecutionCallbackHeartbeat", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-execution-callbacks/{CallbackId}/heartbeat"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CallbackId", distilled.to_value(req.callback_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_durable_execution_callback_heartbeat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5078,6 +5163,7 @@ pub fn send_durable_execution_callback_success(req: SendDurableExecutionCallback
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.SendDurableExecutionCallbackSuccess", method: "Lambda/SendDurableExecutionCallbackSuccess", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-execution-callbacks/{CallbackId}/succeed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CallbackId", distilled.to_value(req.callback_id))], ["*"], [], []) }
     match move distilled.execute(op, to, call, { f => send_durable_execution_callback_success_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5130,6 +5216,7 @@ pub fn stop_durable_execution(req: StopDurableExecutionRequest) -> StopDurableEx
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.StopDurableExecution", method: "Lambda/StopDurableExecution", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/durable-executions/{DurableExecutionArn}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DurableExecutionArn", distilled.to_value(req.durable_execution_arn))], ["ErrorData", "ErrorMessage", "ErrorType", "StackTrace"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_durable_execution_match(f) }, { res, mode => distilled.json_body<StopDurableExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5207,6 +5294,7 @@ pub fn stop_durable_executions_by_function(req: StopDurableExecutionsByFunctionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.StopDurableExecutionsByFunction", method: "Lambda/StopDurableExecutionsByFunction", system: "aws-api", attributes: [("url.template", .Str("/2025-12-01/functions/{FunctionName}/durable-executions/stop")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_durable_executions_by_function_match(f) }, { res, mode => distilled.json_body<StopDurableExecutionsByFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5254,6 +5342,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.TagResource", method: "Lambda/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2017-03-31/tags/{Resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5298,6 +5387,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UntagResource", method: "Lambda/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2017-03-31/tags/{Resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Resource", distilled.to_value(req.resource)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5353,6 +5443,7 @@ pub fn update_alias(req: UpdateAliasRequest) -> AliasConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateAlias", method: "Lambda/UpdateAlias", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/aliases/{Name}")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alias_match(f) }, { res, mode => distilled.json_body<AliasConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5401,6 +5492,7 @@ pub fn update_capacity_provider(req: UpdateCapacityProviderRequest) -> UpdateCap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateCapacityProvider", method: "Lambda/UpdateCapacityProvider", system: "aws-api", attributes: [("url.template", .Str("/2025-11-30/capacity-providers/{CapacityProviderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityProviderName", distilled.to_value(req.capacity_provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_capacity_provider_match(f) }, { res, mode => distilled.json_body<UpdateCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5443,6 +5535,7 @@ pub fn update_code_signing_config(req: UpdateCodeSigningConfigRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateCodeSigningConfig", method: "Lambda/UpdateCodeSigningConfig", system: "aws-api", attributes: [("url.template", .Str("/2020-04-22/code-signing-configs/{CodeSigningConfigArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CodeSigningConfigArn", distilled.to_value(req.code_signing_config_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_code_signing_config_match(f) }, { res, mode => distilled.json_body<UpdateCodeSigningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5556,6 +5649,7 @@ pub fn update_event_source_mapping(req: UpdateEventSourceMappingRequest) -> Even
         distilled.set_fact(mut facts, "faas.invoked_name", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Lambda.UpdateEventSourceMapping", method: "Lambda/UpdateEventSourceMapping", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("UUID", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_source_mapping_match(f) }, { res, mode => distilled.json_body<EventSourceMappingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5642,6 +5736,7 @@ pub fn update_function_code(req: UpdateFunctionCodeRequest) -> FunctionConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateFunctionCode", method: "Lambda/UpdateFunctionCode", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/code")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], ["ZipFile"], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => update_function_code_match(f) }, { res, mode => distilled.json_body<FunctionConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5738,6 +5833,7 @@ pub fn update_function_configuration(req: UpdateFunctionConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateFunctionConfiguration", method: "Lambda/UpdateFunctionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2015-03-31/functions/{FunctionName}/configuration")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name))], ["Variables"], ["Message", "Variables"], []) }
     match move distilled.execute(op, to, call, { f => update_function_configuration_match(f) }, { res, mode => distilled.json_body<FunctionConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5799,6 +5895,7 @@ pub fn update_function_event_invoke_config(req: UpdateFunctionEventInvokeConfigR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateFunctionEventInvokeConfig", method: "Lambda/UpdateFunctionEventInvokeConfig", system: "aws-api", attributes: [("url.template", .Str("/2019-09-25/functions/{FunctionName}/event-invoke-config")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_function_event_invoke_config_match(f) }, { res, mode => distilled.json_body<FunctionEventInvokeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5850,6 +5947,7 @@ pub fn update_function_url_config(req: UpdateFunctionUrlConfigRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateFunctionUrlConfig", method: "Lambda/UpdateFunctionUrlConfig", system: "aws-api", attributes: [("url.template", .Str("/2021-10-31/functions/{FunctionName}/url")), ("faas.invoked_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("FunctionName", distilled.to_value(req.function_name)), ("Qualifier", distilled.told(req.qualifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_function_url_config_match(f) }, { res, mode => distilled.json_body<UpdateFunctionUrlConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5900,6 +5998,7 @@ pub fn update_layer(req: UpdateLayerRequest) -> UpdateLayerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lambda.UpdateLayer", method: "Lambda/UpdateLayer", system: "aws-api", attributes: [("url.template", .Str("/2018-10-31/layers/{LayerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LayerName", distilled.to_value(req.layer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_layer_match(f) }, { res, mode => distilled.json_body<UpdateLayerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

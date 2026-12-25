@@ -28,6 +28,7 @@ pub fn get_flag_value_value(req: GetFlagValueValueRequest) -> FlagValueResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFlagValueValue", method: "FlagValue/GetFlagValueValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/flag_value/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("key", distilled.told(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_value_value_match(f) }, { res, mode => distilled.json_body<FlagValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

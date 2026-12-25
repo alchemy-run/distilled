@@ -37,6 +37,7 @@ pub fn attach_notebooks_widget(req: AttachNotebooksWidgetRequest) -> WidgetStatu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AttachNotebooksWidget", method: "Notebooks/AttachNotebooksWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/attach/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_notebooks_widget_match(f) }, { res, mode => distilled.json_body<WidgetStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn cancel_notebooks_widget(req: CancelNotebooksWidgetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CancelNotebooksWidget", method: "Notebooks/CancelNotebooksWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_notebooks_widget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn create_notebook(req: CreateNotebookRequest) -> NotebookOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebook", method: "Notebooks/CreateNotebook", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebook_match(f) }, { res, mode => distilled.json_body<NotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn create_notebooks_app_compute(req: CreateNotebooksAppComputeRequest) -> No
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksAppCompute", method: "Notebooks/CreateNotebooksAppCompute", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/app_compute/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookAppComputeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn create_notebooks_app_draft_compute(req: CreateNotebooksAppDraftComputeReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksAppDraftCompute", method: "Notebooks/CreateNotebooksAppDraftCompute", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/app_draft_compute/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookAppComputeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn create_notebooks_app_draft_query(req: CreateNotebooksAppDraftQueryRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksAppDraftQuery", method: "Notebooks/CreateNotebooksAppDraftQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/app_draft_queries/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<NotebookAppViewerQuery>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -237,6 +243,7 @@ pub fn create_notebooks_app_preview(req: CreateNotebooksAppPreviewRequest) -> No
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksAppPreview", method: "Notebooks/CreateNotebooksAppPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/app_preview/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookAppReleaseReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -263,6 +270,7 @@ pub fn create_notebooks_app_query(req: CreateNotebooksAppQueryRequest) -> Vec<No
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksAppQuery", method: "Notebooks/CreateNotebooksAppQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/app_queries/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<NotebookAppViewerQuery>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -293,6 +301,7 @@ pub fn create_notebooks_collab_markdown_save(req: CreateNotebooksCollabMarkdownS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksCollabMarkdownSave", method: "Notebooks/CreateNotebooksCollabMarkdownSave", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/collab/markdown_save/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -320,6 +329,7 @@ pub fn create_notebooks_collab_presence(req: CreateNotebooksCollabPresenceReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksCollabPresence", method: "Notebooks/CreateNotebooksCollabPresence", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/collab/presence/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -358,6 +368,7 @@ pub fn create_notebooks_collab_save(req: CreateNotebooksCollabSaveRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksCollabSave", method: "Notebooks/CreateNotebooksCollabSave", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/collab/save/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebooks_collab_save_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +400,7 @@ pub fn create_notebooks_kernel_complete(req: CreateNotebooksKernelCompleteReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksKernelComplete", method: "Notebooks/CreateNotebooksKernelComplete", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/complete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookKernelCompleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -423,6 +435,7 @@ pub fn create_notebooks_kernel_config(req: CreateNotebooksKernelConfigRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksKernelConfig", method: "Notebooks/CreateNotebooksKernelConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/config/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebooks_kernel_config_match(f) }, { res, mode => distilled.json_body<NotebookKernelConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +468,7 @@ pub fn create_notebooks_kernel_inspect(req: CreateNotebooksKernelInspectRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksKernelInspect", method: "Notebooks/CreateNotebooksKernelInspect", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/inspect/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookKernelInspectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -482,6 +496,7 @@ pub fn create_notebooks_run(req: CreateNotebooksRunRequest) -> NotebookRunStartR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksRun", method: "Notebooks/CreateNotebooksRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookRunStartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -503,6 +518,7 @@ pub fn create_notebooks_runs_interrupt(req: CreateNotebooksRunsInterruptRequest)
     target.push("/interrupt/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksRunsInterrupt", method: "Notebooks/CreateNotebooksRunsInterrupt", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/runs/{run_id}/interrupt/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookRunInterruptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -530,6 +546,7 @@ pub fn create_notebooks_sharing_password(req: CreateNotebooksSharingPasswordRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksSharingPassword", method: "Notebooks/CreateNotebooksSharingPassword", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{notebook_id}/sharing/passwords/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.notebook_id", .Str(req.notebook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("notebook_id", distilled.to_value(req.notebook_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -569,6 +586,7 @@ pub fn create_notebooks_sql_v2_run(req: CreateNotebooksSqlV2RunRequest) -> Noteb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksSqlV2Run", method: "Notebooks/CreateNotebooksSqlV2Run", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/sql_v2/run/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebooks_sql_v2_run_match(f) }, { res, mode => distilled.json_body<NotebookSQLV2RunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -593,6 +611,7 @@ pub fn create_notebooks_sql_v2_runs_interrupt(req: CreateNotebooksSqlV2RunsInter
     target.push("/interrupt/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksSqlV2RunsInterrupt", method: "Notebooks/CreateNotebooksSqlV2RunsInterrupt", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/sql_v2/runs/{run_id}/interrupt/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookSQLV2InterruptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -627,6 +646,7 @@ pub fn create_notebooks_widget_snapshot(req: CreateNotebooksWidgetSnapshotReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateNotebooksWidgetSnapshot", method: "Notebooks/CreateNotebooksWidgetSnapshot", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widget_snapshots/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebooks_widget_snapshot_match(f) }, { res, mode => distilled.json_body<WidgetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +685,7 @@ pub fn fork_notebooks_widget(req: ForkNotebooksWidgetRequest) -> WidgetStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ForkNotebooksWidget", method: "Notebooks/ForkNotebooksWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/fork/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_notebooks_widget_match(f) }, { res, mode => distilled.json_body<WidgetStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +730,7 @@ pub fn generate_notebooks_widget(req: GenerateNotebooksWidgetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GenerateNotebooksWidget", method: "Notebooks/GenerateNotebooksWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/generate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_notebooks_widget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +762,7 @@ pub fn get_notebook(req: GetNotebookRequest) -> NotebookOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebook", method: "Notebooks/GetNotebook", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebook_match(f) }, { res, mode => distilled.json_body<NotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +792,7 @@ pub fn get_notebooks_activity(req: GetNotebooksActivityRequest) -> ()
     target.push("/activity/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksActivity", method: "Notebooks/GetNotebooksActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/activity/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebooks_activity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +820,7 @@ pub fn get_notebooks_all_activity(req: GetNotebooksAllActivityRequest) -> ()
     target.push("/notebooks/activity/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksAllActivity", method: "Notebooks/GetNotebooksAllActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebooks_all_activity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +844,7 @@ pub fn get_notebooks_app_release(req: GetNotebooksAppReleaseRequest) -> Notebook
     target.push("/app_release/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksAppRelease", method: "Notebooks/GetNotebooksAppRelease", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/app_release/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookAppRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -844,6 +870,7 @@ pub fn get_notebooks_collab_stream(req: GetNotebooksCollabStreamRequest) -> ()
     target.push("/collab/stream/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksCollabStream", method: "Notebooks/GetNotebooksCollabStream", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/collab/stream/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebooks_collab_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +892,7 @@ pub fn get_notebooks_kernel_compute_option(req: GetNotebooksKernelComputeOptionR
     target.push("/notebooks/kernel/compute_options/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksKernelComputeOption", method: "Notebooks/GetNotebooksKernelComputeOption", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/kernel/compute_options/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookComputeOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -890,6 +918,7 @@ pub fn get_notebooks_kernel_status(req: GetNotebooksKernelStatusRequest) -> Note
     target.push("/kernel/status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksKernelStatus", method: "Notebooks/GetNotebooksKernelStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/status/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebooks_kernel_status_match(f) }, { res, mode => distilled.json_body<NotebookKernelStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +946,7 @@ pub fn get_notebooks_recording_comment(req: GetNotebooksRecordingCommentRequest)
     target.push("/notebooks/recording_comments/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksRecordingComment", method: "Notebooks/GetNotebooksRecordingComment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/recording_comments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebooks_recording_comment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +972,7 @@ pub fn get_notebooks_run(req: GetNotebooksRunRequest) -> NotebookRunStatusRespon
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksRun", method: "Notebooks/GetNotebooksRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/runs/{run_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookRunStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -967,6 +998,7 @@ pub fn get_notebooks_sql_v2_run(req: GetNotebooksSqlV2RunRequest) -> NotebookSQL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksSqlV2Run", method: "Notebooks/GetNotebooksSqlV2Run", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/sql_v2/runs/{run_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("run_id", distilled.to_value(req.run_id)), ("node_id", distilled.told(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookSQLV2RunStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -994,6 +1026,7 @@ pub fn get_notebooks_sql_v2_runs_page(req: GetNotebooksSqlV2RunsPageRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksSqlV2RunsPage", method: "Notebooks/GetNotebooksSqlV2RunsPage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/sql_v2/runs/{run_id}/page/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("run_id", distilled.to_value(req.run_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookSQLV2PageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1014,6 +1047,7 @@ pub fn get_notebooks_sql_v2_state(req: GetNotebooksSqlV2StateRequest) -> Noteboo
     target.push("/sql_v2/state/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksSqlV2State", method: "Notebooks/GetNotebooksSqlV2State", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/sql_v2/state/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<NotebookSQLV2StateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1035,6 +1069,7 @@ pub fn get_notebooks_widget_snapshot(req: GetNotebooksWidgetSnapshotRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetNotebooksWidgetSnapshot", method: "Notebooks/GetNotebooksWidgetSnapshot", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widget_snapshots/{snapshot_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("snapshot_id", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WidgetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1080,6 +1115,7 @@ pub fn list_notebooks(req: ListNotebooksRequest) -> PaginatedNotebookMinimalList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListNotebooks", method: "Notebooks/ListNotebooks", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("contains", distilled.told(req.contains)), ("created_by", distilled.told(req.created_by)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notebooks_match(f) }, { res, mode => distilled.json_body<PaginatedNotebookMinimalListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1138,7 @@ pub fn list_notebooks_sharing(req: ListNotebooksSharingRequest) -> Vec<SharingCo
     target.push("/sharing/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListNotebooksSharing", method: "Notebooks/ListNotebooksSharing", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{notebook_id}/sharing/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.notebook_id", .Str(req.notebook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("notebook_id", distilled.to_value(req.notebook_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<SharingConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1126,6 +1163,7 @@ pub fn notebooks_destroy(req: NotebooksDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksDestroy", method: "Notebooks/NotebooksDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1212,7 @@ pub fn notebooks_kernel_execute_create(req: NotebooksKernelExecuteCreateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.NotebooksKernelExecuteCreate", method: "Notebooks/NotebooksKernelExecuteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/execute/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_kernel_execute_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1262,7 @@ pub fn notebooks_kernel_restart_create(req: NotebooksKernelRestartCreateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.NotebooksKernelRestartCreate", method: "Notebooks/NotebooksKernelRestartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/restart/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_kernel_restart_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1312,7 @@ pub fn notebooks_kernel_start_create(req: NotebooksKernelStartCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.NotebooksKernelStartCreate", method: "Notebooks/NotebooksKernelStartCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/start/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_kernel_start_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1362,7 @@ pub fn notebooks_kernel_stop_create(req: NotebooksKernelStopCreateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.NotebooksKernelStopCreate", method: "Notebooks/NotebooksKernelStopCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/kernel/stop/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_kernel_stop_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1388,7 @@ pub fn notebooks_sharing_passwords_destroy(req: NotebooksSharingPasswordsDestroy
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksSharingPasswordsDestroy", method: "Notebooks/NotebooksSharingPasswordsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{notebook_id}/sharing/passwords/{password_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.notebook_id", .Str(req.notebook_id.clone())), ("posthog.password_id", .Str(req.password_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("notebook_id", distilled.to_value(req.notebook_id)), ("password_id", distilled.to_value(req.password_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1372,6 +1415,7 @@ pub fn notebooks_sharing_refresh_create(req: NotebooksSharingRefreshCreateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.NotebooksSharingRefreshCreate", method: "Notebooks/NotebooksSharingRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{notebook_id}/sharing/refresh/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.notebook_id", .Str(req.notebook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("notebook_id", distilled.to_value(req.notebook_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1414,6 +1458,7 @@ pub fn notebooks_widget_frame(req: NotebooksWidgetFrameRequest) -> WidgetFrame
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksWidgetFrame", method: "Notebooks/NotebooksWidgetFrame", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/frames/{frame_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone())), ("posthog.frame_name", .Str(req.frame_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id)), ("frame_name", distilled.to_value(req.frame_name)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("run_id", distilled.told(req.run_id)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_widget_frame_match(f) }, { res, mode => distilled.json_body<WidgetFrame>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1499,7 @@ pub fn notebooks_widget_revert(req: NotebooksWidgetRevertRequest) -> WidgetStatu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.NotebooksWidgetRevert", method: "Notebooks/NotebooksWidgetRevert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/revert/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_widget_revert_match(f) }, { res, mode => distilled.json_body<WidgetStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1540,7 @@ pub fn notebooks_widget_snapshot_frame(req: NotebooksWidgetSnapshotFrameRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksWidgetSnapshotFrame", method: "Notebooks/NotebooksWidgetSnapshotFrame", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widget_snapshots/{snapshot_id}/frames/{frame_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.snapshot_id", .Str(req.snapshot_id.clone())), ("posthog.frame_name", .Str(req.frame_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("snapshot_id", distilled.to_value(req.snapshot_id)), ("frame_name", distilled.to_value(req.frame_name)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("run_id", distilled.told(req.run_id)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WidgetFrame>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1524,6 +1571,7 @@ pub fn notebooks_widget_source(req: NotebooksWidgetSourceRequest) -> WidgetSourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksWidgetSource", method: "Notebooks/NotebooksWidgetSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/source/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_widget_source_match(f) }, { res, mode => distilled.json_body<WidgetSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1602,7 @@ pub fn notebooks_widget_status(req: NotebooksWidgetStatusRequest) -> WidgetStatu
     target.push("/status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksWidgetStatus", method: "Notebooks/NotebooksWidgetStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/status/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_widget_status_match(f) }, { res, mode => distilled.json_body<WidgetStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1638,7 @@ pub fn notebooks_widget_versions(req: NotebooksWidgetVersionsRequest) -> WidgetV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.NotebooksWidgetVersions", method: "Notebooks/NotebooksWidgetVersions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notebooks_widget_versions_match(f) }, { res, mode => distilled.json_body<WidgetVersionPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1675,7 @@ pub fn pin_notebooks_widget(req: PinNotebooksWidgetRequest) -> WidgetStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.PinNotebooksWidget", method: "Notebooks/PinNotebooksWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/pin/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pin_notebooks_widget_match(f) }, { res, mode => distilled.json_body<WidgetStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1717,7 @@ pub fn publish_notebooks_widget(req: PublishNotebooksWidgetRequest) -> ReusableW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.PublishNotebooksWidget", method: "Notebooks/PublishNotebooksWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widgets/{node_id}/publish/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_notebooks_widget_match(f) }, { res, mode => distilled.json_body<ReusableWidgetDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1761,7 @@ pub fn publish_notebooks_widget_snapshot(req: PublishNotebooksWidgetSnapshotRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.PublishNotebooksWidgetSnapshot", method: "Notebooks/PublishNotebooksWidgetSnapshot", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/widget_snapshots/publish/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_notebooks_widget_snapshot_match(f) }, { res, mode => distilled.json_body<WidgetSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1810,7 @@ pub fn update_notebook(req: UpdateNotebookRequest) -> NotebookOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateNotebook", method: "Notebooks/UpdateNotebook", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notebook_match(f) }, { res, mode => distilled.json_body<NotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1806,6 +1860,7 @@ pub fn update_notebooks_partial(req: UpdateNotebooksPartialRequest) -> NotebookO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateNotebooksPartial", method: "Notebooks/UpdateNotebooksPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebooks/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notebooks_partial_match(f) }, { res, mode => distilled.json_body<NotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

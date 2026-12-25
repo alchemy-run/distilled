@@ -34,6 +34,7 @@ pub fn create_alert_config_receiver(req: CreateAlertConfigReceiverRequest) -> Al
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAlertConfigReceiver", method: "Observability/CreateAlertConfigReceiver", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/receivers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["apiKey", "authPassword"], ["apiKey", "authPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_alert_config_receiver_match(f) }, { res, mode => distilled.json_body<AlertConfigReceiversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_alert_config_route(req: CreateAlertConfigRouteRequest) -> AlertCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAlertConfigRoute", method: "Observability/CreateAlertConfigRoute", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/routes")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alert_config_route_match(f) }, { res, mode => distilled.json_body<AlertConfigRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn create_alertgroups(req: CreateAlertgroupsRequest) -> AlertGroupsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAlertgroups", method: "Observability/CreateAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn create_alert_record(req: CreateAlertRecordRequest) -> AlertRecordsRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAlertRecord", method: "Observability/CreateAlertRecord", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alert_record_match(f) }, { res, mode => distilled.json_body<AlertRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +195,7 @@ pub fn create_alertrules(req: CreateAlertrulesRequest) -> AlertRulesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAlertrules", method: "Observability/CreateAlertrules", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alertrules_match(f) }, { res, mode => distilled.json_body<AlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn create_backup(req: CreateBackupRequest) -> Message
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.CreateBackup", method: "Observability/CreateBackup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/backups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("backupTarget", distilled.told(req.backup_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn create_backup_schedule(req: CreateBackupScheduleRequest) -> BackupSchedul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateBackupSchedule", method: "Observability/CreateBackupSchedule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/backup-schedules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("backupTarget", distilled.told(req.backup_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_schedule_match(f) }, { res, mode => distilled.json_body<BackupSchedulePostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +304,7 @@ pub fn create_cert_check(req: CreateCertCheckRequest) -> CertCheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateCertCheck", method: "Observability/CreateCertCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/cert-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cert_check_match(f) }, { res, mode => distilled.json_body<CertCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +339,7 @@ pub fn create_credentials(req: CreateCredentialsRequest) -> CreateCredentialsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateCredentials", method: "Observability/CreateCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_credentials_match(f) }, { res, mode => distilled.json_body<CreateCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +376,7 @@ pub fn create_elasticsearch_check(req: CreateElasticsearchCheckRequest) -> Elast
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateElasticsearchCheck", method: "Observability/CreateElasticsearchCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/elasticsearch-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_elasticsearch_check_match(f) }, { res, mode => distilled.json_body<ElasticsearchCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +411,7 @@ pub fn create_http_check(req: CreateHttpCheckRequest) -> HttpCheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateHttpCheck", method: "Observability/CreateHttpCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/http-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_http_check_match(f) }, { res, mode => distilled.json_body<HttpCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +447,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateInstance", method: "Observability/CreateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +484,7 @@ pub fn create_logs_alertgroups(req: CreateLogsAlertgroupsRequest) -> AlertGroups
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateLogsAlertgroups", method: "Observability/CreateLogsAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_logs_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +519,7 @@ pub fn create_mongodb_check(req: CreateMongodbCheckRequest) -> MongodbCheckRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateMongodbCheck", method: "Observability/CreateMongodbCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/mongodb-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mongodb_check_match(f) }, { res, mode => distilled.json_body<MongodbCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +554,7 @@ pub fn create_mysql_check(req: CreateMysqlCheckRequest) -> MysqlCheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateMysqlCheck", method: "Observability/CreateMysqlCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/mysql-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mysql_check_match(f) }, { res, mode => distilled.json_body<MysqlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +589,7 @@ pub fn create_network_check(req: CreateNetworkCheckRequest) -> NetworkCheckRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNetworkCheck", method: "Observability/CreateNetworkCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/network-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_check_match(f) }, { res, mode => distilled.json_body<NetworkCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +624,7 @@ pub fn create_ping_check(req: CreatePingCheckRequest) -> PingCheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreatePingCheck", method: "Observability/CreatePingCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/ping-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ping_check_match(f) }, { res, mode => distilled.json_body<PingCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +659,7 @@ pub fn create_postgresql_check(req: CreatePostgresqlCheckRequest) -> PostgresqlC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreatePostgresqlCheck", method: "Observability/CreatePostgresqlCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/postgresql-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_postgresql_check_match(f) }, { res, mode => distilled.json_body<PostgresqlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +696,7 @@ pub fn create_rabbitmq_check(req: CreateRabbitmqCheckRequest) -> RabbitmqCheckRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateRabbitmqCheck", method: "Observability/CreateRabbitmqCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/rabbitmq-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_rabbitmq_check_match(f) }, { res, mode => distilled.json_body<RabbitmqCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +733,7 @@ pub fn create_redis_check(req: CreateRedisCheckRequest) -> RedisCheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateRedisCheck", method: "Observability/CreateRedisCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/redis-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_redis_check_match(f) }, { res, mode => distilled.json_body<RedisCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +783,7 @@ pub fn create_scrape_config(req: CreateScrapeConfigRequest) -> ScrapeConfigsResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateScrapeConfig", method: "Observability/CreateScrapeConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["bearerToken", "clientSecret", "password"], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => create_scrape_config_match(f) }, { res, mode => distilled.json_body<ScrapeConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +813,7 @@ pub fn delete_alert_config_receiver(req: DeleteAlertConfigReceiverRequest) -> Al
     distilled.push_label(mut target, "receiver", req.receiver)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertConfigReceiver", method: "Observability/DeleteAlertConfigReceiver", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/receivers/{receiver}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.receiver", .Str(req.receiver.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("receiver", distilled.to_value(req.receiver))], [], ["apiKey", "authPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_alert_config_receiver_match(f) }, { res, mode => distilled.json_body<AlertConfigReceiversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +843,7 @@ pub fn delete_alert_config_route(req: DeleteAlertConfigRouteRequest) -> AlertCon
     distilled.push_label(mut target, "receiver", req.receiver)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertConfigRoute", method: "Observability/DeleteAlertConfigRoute", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/routes/{receiver}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.receiver", .Str(req.receiver.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("receiver", distilled.to_value(req.receiver))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alert_config_route_match(f) }, { res, mode => distilled.json_body<AlertConfigRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -851,6 +874,7 @@ pub fn delete_alertgroup(req: DeleteAlertgroupRequest) -> AlertGroupsResponse
     distilled.push_label(mut target, "groupName", req.group_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertgroup", method: "Observability/DeleteAlertgroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alertgroup_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +906,7 @@ pub fn delete_alertgroups(req: DeleteAlertgroupsRequest) -> AlertGroupsResponse
     if parts.len() > 0 { distilled.push_query(mut target, "groupName", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertgroups", method: "Observability/DeleteAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +937,7 @@ pub fn delete_alert_record(req: DeleteAlertRecordRequest) -> AlertRecordsRespons
     distilled.push_label(mut target, "alertRecord", req.alert_record)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertRecord", method: "Observability/DeleteAlertRecord", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records/{alertRecord}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone())), ("stackit.alert_record", .Str(req.alert_record.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertRecord", distilled.to_value(req.alert_record))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alert_record_match(f) }, { res, mode => distilled.json_body<AlertRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +970,7 @@ pub fn delete_alert_records(req: DeleteAlertRecordsRequest) -> AlertRecordsRespo
     if parts.len() > 0 { distilled.push_query(mut target, "alertRecord", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertRecords", method: "Observability/DeleteAlertRecords", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertRecord", distilled.to_value(req.alert_record))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alert_records_match(f) }, { res, mode => distilled.json_body<AlertRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -975,6 +1002,7 @@ pub fn delete_alertrule(req: DeleteAlertruleRequest) -> AlertRulesResponse
     distilled.push_label(mut target, "alertName", req.alert_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertrule", method: "Observability/DeleteAlertrule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules/{alertName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone())), ("stackit.alert_name", .Str(req.alert_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertName", distilled.to_value(req.alert_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alertrule_match(f) }, { res, mode => distilled.json_body<AlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1036,7 @@ pub fn delete_alertrules(req: DeleteAlertrulesRequest) -> AlertRulesResponse
     if parts.len() > 0 { distilled.push_query(mut target, "alertName", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAlertrules", method: "Observability/DeleteAlertrules", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertName", distilled.to_value(req.alert_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alertrules_match(f) }, { res, mode => distilled.json_body<AlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1065,7 @@ pub fn delete_cert_check(req: DeleteCertCheckRequest) -> CertCheckResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCertCheck", method: "Observability/DeleteCertCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/cert-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cert_check_match(f) }, { res, mode => distilled.json_body<CertCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1095,7 @@ pub fn delete_credentials(req: DeleteCredentialsRequest) -> Message
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCredentials", method: "Observability/DeleteCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials/{username}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credentials_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1127,7 @@ pub fn delete_credentials_remote_write_config(req: DeleteCredentialsRemoteWriteC
     target.push("/remote-write-limits")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCredentialsRemoteWriteConfig", method: "Observability/DeleteCredentialsRemoteWriteConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials/{username}/remote-write-limits")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credentials_remote_write_config_match(f) }, { res, mode => distilled.json_body<CredentialsRemoteWriteDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1158,7 @@ pub fn delete_elasticsearch_check(req: DeleteElasticsearchCheckRequest) -> Elast
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteElasticsearchCheck", method: "Observability/DeleteElasticsearchCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/elasticsearch-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => delete_elasticsearch_check_match(f) }, { res, mode => distilled.json_body<ElasticsearchCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1188,7 @@ pub fn delete_http_check(req: DeleteHttpCheckRequest) -> HttpCheckResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteHttpCheck", method: "Observability/DeleteHttpCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/http-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_http_check_match(f) }, { res, mode => distilled.json_body<HttpCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1215,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> InstanceResponse
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstance", method: "Observability/DeleteInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { res, mode => distilled.json_body<InstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1245,7 @@ pub fn delete_logs_alertgroup(req: DeleteLogsAlertgroupRequest) -> AlertGroupsRe
     distilled.push_label(mut target, "groupName", req.group_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteLogsAlertgroup", method: "Observability/DeleteLogsAlertgroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-alertgroups/{groupName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logs_alertgroup_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1276,7 @@ pub fn delete_mongodb_check(req: DeleteMongodbCheckRequest) -> MongodbCheckRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteMongodbCheck", method: "Observability/DeleteMongodbCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/mongodb-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mongodb_check_match(f) }, { res, mode => distilled.json_body<MongodbCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1269,6 +1306,7 @@ pub fn delete_mysql_check(req: DeleteMysqlCheckRequest) -> MysqlCheckResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteMysqlCheck", method: "Observability/DeleteMysqlCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/mysql-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mysql_check_match(f) }, { res, mode => distilled.json_body<MysqlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1336,7 @@ pub fn delete_network_check(req: DeleteNetworkCheckRequest) -> NetworkCheckRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNetworkCheck", method: "Observability/DeleteNetworkCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/network-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_check_match(f) }, { res, mode => distilled.json_body<NetworkCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1366,7 @@ pub fn delete_ping_check(req: DeletePingCheckRequest) -> PingCheckResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeletePingCheck", method: "Observability/DeletePingCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/ping-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ping_check_match(f) }, { res, mode => distilled.json_body<PingCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1396,7 @@ pub fn delete_postgresql_check(req: DeletePostgresqlCheckRequest) -> PostgresqlC
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeletePostgresqlCheck", method: "Observability/DeletePostgresqlCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/postgresql-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_postgresql_check_match(f) }, { res, mode => distilled.json_body<PostgresqlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1385,6 +1426,7 @@ pub fn delete_rabbitmq_check(req: DeleteRabbitmqCheckRequest) -> RabbitmqCheckRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRabbitmqCheck", method: "Observability/DeleteRabbitmqCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/rabbitmq-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => delete_rabbitmq_check_match(f) }, { res, mode => distilled.json_body<RabbitmqCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1414,6 +1456,7 @@ pub fn delete_redis_check(req: DeleteRedisCheckRequest) -> RedisCheckResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRedisCheck", method: "Observability/DeleteRedisCheck", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/redis-checks/{id}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => delete_redis_check_match(f) }, { res, mode => distilled.json_body<RedisCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1486,7 @@ pub fn delete_scrape_config(req: DeleteScrapeConfigRequest) -> DeleteScrapeConfi
     distilled.push_label(mut target, "jobName", req.job_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteScrapeConfig", method: "Observability/DeleteScrapeConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs/{jobName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("jobName", distilled.to_value(req.job_name))], [], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => delete_scrape_config_match(f) }, { res, mode => distilled.json_body<DeleteScrapeConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1517,7 @@ pub fn delete_scrape_configs(req: DeleteScrapeConfigsRequest) -> ScrapeConfigsRe
     if parts.len() > 0 { distilled.push_query(mut target, "jobName", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteScrapeConfigs", method: "Observability/DeleteScrapeConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("jobName", distilled.to_value(req.job_name))], [], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => delete_scrape_configs_match(f) }, { res, mode => distilled.json_body<ScrapeConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1501,6 +1546,7 @@ pub fn get_alert_config_receiver(req: GetAlertConfigReceiverRequest) -> Receiver
     distilled.push_label(mut target, "receiver", req.receiver)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAlertConfigReceiver", method: "Observability/GetAlertConfigReceiver", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/receivers/{receiver}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.receiver", .Str(req.receiver.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("receiver", distilled.to_value(req.receiver))], [], ["apiKey", "authPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_alert_config_receiver_match(f) }, { res, mode => distilled.json_body<Receiver>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1575,7 @@ pub fn get_alert_config_route(req: GetAlertConfigRouteRequest) -> AlertConfigRou
     distilled.push_label(mut target, "receiver", req.receiver)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAlertConfigRoute", method: "Observability/GetAlertConfigRoute", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/routes/{receiver}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.receiver", .Str(req.receiver.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("receiver", distilled.to_value(req.receiver))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alert_config_route_match(f) }, { res, mode => distilled.json_body<AlertConfigRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1555,6 +1602,7 @@ pub fn get_alert_configs(req: GetAlertConfigsRequest) -> GetAlertConfigsResponse
     target.push("/alertconfigs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAlertConfigs", method: "Observability/GetAlertConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["apiKey", "authPassword", "opsgenieApiKey", "smtpAuthPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_alert_configs_match(f) }, { res, mode => distilled.json_body<GetAlertConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1632,7 @@ pub fn get_alertgroup(req: GetAlertgroupRequest) -> AlertGroupResponse
     distilled.push_label(mut target, "groupName", req.group_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAlertgroup", method: "Observability/GetAlertgroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alertgroup_match(f) }, { res, mode => distilled.json_body<AlertGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1617,6 +1666,7 @@ pub fn get_alert_record(req: GetAlertRecordRequest) -> AlertRecordResponse
     distilled.push_label(mut target, "alertRecord", req.alert_record)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAlertRecord", method: "Observability/GetAlertRecord", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records/{alertRecord}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone())), ("stackit.alert_record", .Str(req.alert_record.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertRecord", distilled.to_value(req.alert_record))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alert_record_match(f) }, { res, mode => distilled.json_body<AlertRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1699,7 @@ pub fn get_alertrule(req: GetAlertruleRequest) -> AlertRuleResponse
     distilled.push_label(mut target, "alertName", req.alert_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAlertrule", method: "Observability/GetAlertrule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules/{alertName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone())), ("stackit.alert_name", .Str(req.alert_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertName", distilled.to_value(req.alert_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alertrule_match(f) }, { res, mode => distilled.json_body<AlertRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1678,6 +1729,7 @@ pub fn get_credentials(req: GetCredentialsRequest) -> GetCredentialsResponse
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCredentials", method: "Observability/GetCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials/{username}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credentials_match(f) }, { res, mode => distilled.json_body<GetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1760,7 @@ pub fn get_credentials_remote_write_config(req: GetCredentialsRemoteWriteConfigR
     target.push("/remote-write-limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCredentialsRemoteWriteConfig", method: "Observability/GetCredentialsRemoteWriteConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials/{username}/remote-write-limits")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credentials_remote_write_config_match(f) }, { res, mode => distilled.json_body<CredentialsRemoteWriteConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1788,7 @@ pub fn get_grafana_configs(req: GetGrafanaConfigsRequest) -> GrafanaConfigs
     target.push("/grafana-configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetGrafanaConfigs", method: "Observability/GetGrafanaConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/grafana-configs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["oauthClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_grafana_configs_match(f) }, { res, mode => distilled.json_body<GrafanaConfigs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1760,6 +1814,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetInstance", method: "Observability/GetInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["grafanaAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1844,7 @@ pub fn get_logs_alertgroup(req: GetLogsAlertgroupRequest) -> AlertGroupResponse
     distilled.push_label(mut target, "groupName", req.group_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetLogsAlertgroup", method: "Observability/GetLogsAlertgroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-alertgroups/{groupName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_alertgroup_match(f) }, { res, mode => distilled.json_body<AlertGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1873,7 @@ pub fn get_logs_configs(req: GetLogsConfigsRequest) -> LogsConfigResponse
     target.push("/logs-configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetLogsConfigs", method: "Observability/GetLogsConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-configs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_configs_match(f) }, { res, mode => distilled.json_body<LogsConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1900,7 @@ pub fn get_metrics_storage_retention(req: GetMetricsStorageRetentionRequest) -> 
     target.push("/metrics-storage-retentions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetMetricsStorageRetention", method: "Observability/GetMetricsStorageRetention", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/metrics-storage-retentions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_storage_retention_match(f) }, { res, mode => distilled.json_body<GetMetricsStorageRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1870,6 +1928,7 @@ pub fn get_scrape_config(req: GetScrapeConfigRequest) -> GetScrapeConfigResponse
     distilled.push_label(mut target, "jobName", req.job_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetScrapeConfig", method: "Observability/GetScrapeConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs/{jobName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("jobName", distilled.to_value(req.job_name))], [], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => get_scrape_config_match(f) }, { res, mode => distilled.json_body<GetScrapeConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1896,6 +1955,7 @@ pub fn get_traces_configs(req: GetTracesConfigsRequest) -> TracesConfigResponse
     target.push("/traces-configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetTracesConfigs", method: "Observability/GetTracesConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/traces-configs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_traces_configs_match(f) }, { res, mode => distilled.json_body<TracesConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1922,6 +1982,7 @@ pub fn list_acl(req: ListACLRequest) -> ListACLResponse
     target.push("/acl")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListACL", method: "Observability/ListACL", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acl")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_acl_match(f) }, { res, mode => distilled.json_body<ListACLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1948,6 +2009,7 @@ pub fn list_alert_config_receivers(req: ListAlertConfigReceiversRequest) -> Aler
     target.push("/alertconfigs/receivers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAlertConfigReceivers", method: "Observability/ListAlertConfigReceivers", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/receivers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["apiKey", "authPassword"], []) }
     match move distilled.execute(op, to, call, { f => list_alert_config_receivers_match(f) }, { res, mode => distilled.json_body<AlertConfigReceiversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1974,6 +2036,7 @@ pub fn list_alert_config_routes(req: ListAlertConfigRoutesRequest) -> AlertConfi
     target.push("/alertconfigs/routes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAlertConfigRoutes", method: "Observability/ListAlertConfigRoutes", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/routes")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alert_config_routes_match(f) }, { res, mode => distilled.json_body<AlertConfigRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2001,6 +2064,7 @@ pub fn list_alertgroups(req: ListAlertgroupsRequest) -> AlertGroupsResponse
     target.push("/alertgroups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAlertgroups", method: "Observability/ListAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2030,6 +2094,7 @@ pub fn list_alert_records(req: ListAlertRecordsRequest) -> AlertRecordsResponse
     target.push("/records")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAlertRecords", method: "Observability/ListAlertRecords", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alert_records_match(f) }, { res, mode => distilled.json_body<AlertRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2058,6 +2123,7 @@ pub fn list_alertrules(req: ListAlertrulesRequest) -> AlertRulesResponse
     target.push("/alertrules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAlertrules", method: "Observability/ListAlertrules", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alertrules_match(f) }, { res, mode => distilled.json_body<AlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2150,7 @@ pub fn list_backup_retentions(req: ListBackupRetentionsRequest) -> BackupRetenti
     target.push("/backup-retentions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListBackupRetentions", method: "Observability/ListBackupRetentions", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/backup-retentions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_retentions_match(f) }, { res, mode => distilled.json_body<BackupRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2182,7 @@ pub fn list_backups(req: ListBackupsRequest) -> BackupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListBackups", method: "Observability/ListBackups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/backups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("backupTarget", distilled.told(req.backup_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backups_match(f) }, { res, mode => distilled.json_body<BackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2146,6 +2214,7 @@ pub fn list_backup_schedules(req: ListBackupSchedulesRequest) -> BackupScheduleR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListBackupSchedules", method: "Observability/ListBackupSchedules", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/backup-schedules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("backupTarget", distilled.told(req.backup_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_schedules_match(f) }, { res, mode => distilled.json_body<BackupScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2242,7 @@ pub fn list_cert_checks(req: ListCertChecksRequest) -> CertCheckResponse
     target.push("/cert-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCertChecks", method: "Observability/ListCertChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/cert-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cert_checks_match(f) }, { res, mode => distilled.json_body<CertCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2270,7 @@ pub fn list_credentials(req: ListCredentialsRequest) -> ListCredentialsResponse
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCredentials", method: "Observability/ListCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_credentials_match(f) }, { res, mode => distilled.json_body<ListCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2227,6 +2298,7 @@ pub fn list_elasticsearch_checks(req: ListElasticsearchChecksRequest) -> Elastic
     target.push("/elasticsearch-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListElasticsearchChecks", method: "Observability/ListElasticsearchChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/elasticsearch-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_elasticsearch_checks_match(f) }, { res, mode => distilled.json_body<ElasticsearchCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2327,7 @@ pub fn list_http_checks(req: ListHttpChecksRequest) -> HttpCheckResponse
     target.push("/http-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListHttpChecks", method: "Observability/ListHttpChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/http-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_http_checks_match(f) }, { res, mode => distilled.json_body<HttpCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2280,6 +2353,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListInstances", method: "Observability/ListInstances", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2307,6 +2381,7 @@ pub fn list_logs_alertgroups(req: ListLogsAlertgroupsRequest) -> AlertGroupsResp
     target.push("/logs-alertgroups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListLogsAlertgroups", method: "Observability/ListLogsAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logs_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2335,6 +2410,7 @@ pub fn list_mongodb_checks(req: ListMongodbChecksRequest) -> MongodbCheckRespons
     target.push("/mongodb-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListMongodbChecks", method: "Observability/ListMongodbChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/mongodb-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mongodb_checks_match(f) }, { res, mode => distilled.json_body<MongodbCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2439,7 @@ pub fn list_mysql_checks(req: ListMysqlChecksRequest) -> MysqlCheckResponse
     target.push("/mysql-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListMysqlChecks", method: "Observability/ListMysqlChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/mysql-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mysql_checks_match(f) }, { res, mode => distilled.json_body<MysqlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2391,6 +2468,7 @@ pub fn list_network_checks(req: ListNetworkChecksRequest) -> NetworkCheckRespons
     target.push("/network-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworkChecks", method: "Observability/ListNetworkChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/network-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_checks_match(f) }, { res, mode => distilled.json_body<NetworkCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2494,7 @@ pub fn list_offerings(req: ListOfferingsRequest) -> Offerings
     target.push("/offerings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListOfferings", method: "Observability/ListOfferings", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/offerings")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offerings_match(f) }, { res, mode => distilled.json_body<Offerings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2443,6 +2522,7 @@ pub fn list_ping_checks(req: ListPingChecksRequest) -> PingCheckResponse
     target.push("/ping-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPingChecks", method: "Observability/ListPingChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/ping-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ping_checks_match(f) }, { res, mode => distilled.json_body<PingCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2468,6 +2548,7 @@ pub fn list_plans(req: ListPlansRequest) -> PlansResponse
     target.push("/plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPlans", method: "Observability/ListPlans", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/plans")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_match(f) }, { res, mode => distilled.json_body<PlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2495,6 +2576,7 @@ pub fn list_postgresql_checks(req: ListPostgresqlChecksRequest) -> PostgresqlChe
     target.push("/postgresql-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPostgresqlChecks", method: "Observability/ListPostgresqlChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/postgresql-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_postgresql_checks_match(f) }, { res, mode => distilled.json_body<PostgresqlCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2523,6 +2605,7 @@ pub fn list_rabbitmq_checks(req: ListRabbitmqChecksRequest) -> RabbitmqCheckResp
     target.push("/rabbitmq-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRabbitmqChecks", method: "Observability/ListRabbitmqChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/rabbitmq-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_rabbitmq_checks_match(f) }, { res, mode => distilled.json_body<RabbitmqCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2551,6 +2634,7 @@ pub fn list_redis_checks(req: ListRedisChecksRequest) -> RedisCheckResponse
     target.push("/redis-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRedisChecks", method: "Observability/ListRedisChecks", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/redis-checks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_redis_checks_match(f) }, { res, mode => distilled.json_body<RedisCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2578,6 +2662,7 @@ pub fn list_scrape_configs(req: ListScrapeConfigsRequest) -> ListScrapeConfigsRe
     target.push("/scrapeconfigs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListScrapeConfigs", method: "Observability/ListScrapeConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => list_scrape_configs_match(f) }, { res, mode => distilled.json_body<ListScrapeConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2608,6 +2693,7 @@ pub fn partial_update_alertgroups(req: PartialUpdateAlertgroupsRequest) -> Alert
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateAlertgroups", method: "Observability/PartialUpdateAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2641,6 +2727,7 @@ pub fn partial_update_alert_records(req: PartialUpdateAlertRecordsRequest) -> Al
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateAlertRecords", method: "Observability/PartialUpdateAlertRecords", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_alert_records_match(f) }, { res, mode => distilled.json_body<AlertRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2674,6 +2761,7 @@ pub fn partial_update_alertrules(req: PartialUpdateAlertrulesRequest) -> AlertRu
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateAlertrules", method: "Observability/PartialUpdateAlertrules", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_alertrules_match(f) }, { res, mode => distilled.json_body<AlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2705,6 +2793,7 @@ pub fn partial_update_scrape_configs(req: PartialUpdateScrapeConfigsRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateScrapeConfigs", method: "Observability/PartialUpdateScrapeConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["bearerToken", "clientSecret", "password"], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => partial_update_scrape_configs_match(f) }, { res, mode => distilled.json_body<ScrapeConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2735,6 +2824,7 @@ pub fn restore_backup(req: RestoreBackupRequest) -> Message
     distilled.push_query(mut target, "restoreTarget", req.restore_target.to_str())
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.RestoreBackup", method: "Observability/RestoreBackup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/backup-restores/{backupDate}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.backup_date", .Str(req.backup_date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("backupDate", distilled.to_value(req.backup_date)), ("restoreTarget", distilled.to_value(req.restore_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_backup_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2769,6 +2859,7 @@ pub fn update_acl(req: UpdateACLRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateACL", method: "Observability/UpdateACL", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/acl")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_acl_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2808,6 +2899,7 @@ pub fn update_alert_config_receiver(req: UpdateAlertConfigReceiverRequest) -> Al
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertConfigReceiver", method: "Observability/UpdateAlertConfigReceiver", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/receivers/{receiver}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.receiver", .Str(req.receiver.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("receiver", distilled.to_value(req.receiver))], ["apiKey", "authPassword"], ["apiKey", "authPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_alert_config_receiver_match(f) }, { res, mode => distilled.json_body<AlertConfigReceiversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2853,6 +2945,7 @@ pub fn update_alert_config_route(req: UpdateAlertConfigRouteRequest) -> AlertCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertConfigRoute", method: "Observability/UpdateAlertConfigRoute", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs/routes/{receiver}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.receiver", .Str(req.receiver.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("receiver", distilled.to_value(req.receiver))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alert_config_route_match(f) }, { res, mode => distilled.json_body<AlertConfigRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2984,7 @@ pub fn update_alert_configs(req: UpdateAlertConfigsRequest) -> UpdateAlertConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertConfigs", method: "Observability/UpdateAlertConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertconfigs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["apiKey", "authPassword", "opsgenieApiKey", "smtpAuthPassword"], ["apiKey", "authPassword", "opsgenieApiKey", "smtpAuthPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_alert_configs_match(f) }, { res, mode => distilled.json_body<UpdateAlertConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2928,6 +3022,7 @@ pub fn update_alertgroup(req: UpdateAlertgroupRequest) -> AlertGroupsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertgroup", method: "Observability/UpdateAlertgroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alertgroup_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3055,7 @@ pub fn update_alertgroups(req: UpdateAlertgroupsRequest) -> AlertGroupsResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertgroups", method: "Observability/UpdateAlertgroups", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alertgroups_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2999,6 +3095,7 @@ pub fn update_alert_record(req: UpdateAlertRecordRequest) -> AlertRecordsRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertRecord", method: "Observability/UpdateAlertRecord", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/records/{alertRecord}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone())), ("stackit.alert_record", .Str(req.alert_record.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertRecord", distilled.to_value(req.alert_record))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alert_record_match(f) }, { res, mode => distilled.json_body<AlertRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3041,6 +3138,7 @@ pub fn update_alertrule(req: UpdateAlertruleRequest) -> AlertRulesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAlertrule", method: "Observability/UpdateAlertrule", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/alertgroups/{groupName}/alertrules/{alertName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone())), ("stackit.alert_name", .Str(req.alert_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name)), ("alertName", distilled.to_value(req.alert_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alertrule_match(f) }, { res, mode => distilled.json_body<AlertRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3079,6 +3177,7 @@ pub fn update_credentials_remote_write_config(req: UpdateCredentialsRemoteWriteC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateCredentialsRemoteWriteConfig", method: "Observability/UpdateCredentialsRemoteWriteConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/credentials/{username}/remote-write-limits")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_credentials_remote_write_config_match(f) }, { res, mode => distilled.json_body<CredentialsRemoteWriteConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3215,7 @@ pub fn update_grafana_configs(req: UpdateGrafanaConfigsRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateGrafanaConfigs", method: "Observability/UpdateGrafanaConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/grafana-configs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["oauthClientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_grafana_configs_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3152,6 +3252,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> InstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateInstance", method: "Observability/UpdateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { res, mode => distilled.json_body<InstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3189,6 +3290,7 @@ pub fn update_logs_alertgroup(req: UpdateLogsAlertgroupRequest) -> AlertGroupsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateLogsAlertgroup", method: "Observability/UpdateLogsAlertgroup", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-alertgroups/{groupName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_alertgroup_match(f) }, { res, mode => distilled.json_body<AlertGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3224,6 +3326,7 @@ pub fn update_logs_configs(req: UpdateLogsConfigsRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateLogsConfigs", method: "Observability/UpdateLogsConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/logs-configs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_configs_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3260,6 +3363,7 @@ pub fn update_metrics_storage_retention(req: UpdateMetricsStorageRetentionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateMetricsStorageRetention", method: "Observability/UpdateMetricsStorageRetention", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/metrics-storage-retentions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metrics_storage_retention_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3308,6 +3412,7 @@ pub fn update_scrape_config(req: UpdateScrapeConfigRequest) -> ScrapeConfigsResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateScrapeConfig", method: "Observability/UpdateScrapeConfig", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/scrapeconfigs/{jobName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("jobName", distilled.to_value(req.job_name))], ["bearerToken", "password"], ["bearerToken", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => update_scrape_config_match(f) }, { res, mode => distilled.json_body<ScrapeConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3343,6 +3448,7 @@ pub fn update_traces_configs(req: UpdateTracesConfigsRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateTracesConfigs", method: "Observability/UpdateTracesConfigs", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/instances/{instanceId}/traces-configs")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_traces_configs_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

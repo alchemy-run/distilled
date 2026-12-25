@@ -43,6 +43,7 @@ pub fn create_projects_attestors(req: CreateProjectsAttestorsRequest) -> Attesto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.CreateProjectsAttestors", method: "binaryauthorization/CreateProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+parent}/attestors")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("attestorId", distilled.told(req.attestor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_attestors_match(f) }, { res, mode => distilled.json_body<Attestor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn delete_projects_attestors(req: DeleteProjectsAttestorsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.DeleteProjectsAttestors", method: "binaryauthorization/DeleteProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_attestors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_iam_policy_projects_attestors(req: GetIamPolicyProjectsAttestorsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.GetIamPolicyProjectsAttestors", method: "binaryauthorization/GetIamPolicyProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_attestors_match(f) }, { res, mode => distilled.json_body<IamPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn get_iam_policy_projects_policy(req: GetIamPolicyProjectsPolicyRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.GetIamPolicyProjectsPolicy", method: "binaryauthorization/GetIamPolicyProjectsPolicy", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_policy_match(f) }, { res, mode => distilled.json_body<IamPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn get_policy_projects(req: GetPolicyProjectsRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.GetPolicyProjects", method: "binaryauthorization/GetPolicyProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_projects_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +207,7 @@ pub fn get_policy_systempolicy(req: GetPolicySystempolicyRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.GetPolicySystempolicy", method: "binaryauthorization/GetPolicySystempolicy", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_systempolicy_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +236,7 @@ pub fn get_projects_attestors(req: GetProjectsAttestorsRequest) -> Attestor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.GetProjectsAttestors", method: "binaryauthorization/GetProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_attestors_match(f) }, { res, mode => distilled.json_body<Attestor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn list_projects_attestors(req: ListProjectsAttestorsRequest) -> ListAttesto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Binaryauthorization.ListProjectsAttestors", method: "binaryauthorization/ListProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+parent}/attestors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_attestors_match(f) }, { res, mode => distilled.json_body<ListAttestorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +327,7 @@ pub fn set_iam_policy_projects_attestors(req: SetIamPolicyProjectsAttestorsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.SetIamPolicyProjectsAttestors", method: "binaryauthorization/SetIamPolicyProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_attestors_match(f) }, { res, mode => distilled.json_body<IamPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +368,7 @@ pub fn set_iam_policy_projects_policy(req: SetIamPolicyProjectsPolicyRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.SetIamPolicyProjectsPolicy", method: "binaryauthorization/SetIamPolicyProjectsPolicy", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_policy_match(f) }, { res, mode => distilled.json_body<IamPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +411,7 @@ pub fn test_iam_permissions_projects_attestors(req: TestIamPermissionsProjectsAt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.TestIamPermissionsProjectsAttestors", method: "binaryauthorization/TestIamPermissionsProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_attestors_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +454,7 @@ pub fn test_iam_permissions_projects_policy(req: TestIamPermissionsProjectsPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.TestIamPermissionsProjectsPolicy", method: "binaryauthorization/TestIamPermissionsProjectsPolicy", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_policy_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +505,7 @@ pub fn update_policy_projects(req: UpdatePolicyProjectsRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.UpdatePolicyProjects", method: "binaryauthorization/UpdatePolicyProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policy_projects_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +547,7 @@ pub fn update_projects_attestors(req: UpdateProjectsAttestorsRequest) -> Attesto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.UpdateProjectsAttestors", method: "binaryauthorization/UpdateProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_attestors_match(f) }, { res, mode => distilled.json_body<Attestor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +590,7 @@ pub fn validate_attestation_occurrence_projects_attestors(req: ValidateAttestati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Binaryauthorization.ValidateAttestationOccurrenceProjectsAttestors", method: "binaryauthorization/ValidateAttestationOccurrenceProjectsAttestors", system: "gcp-api", attributes: [("gcp.client.service", .Str("binaryauthorization")), ("url.template", .Str("v1beta1/{+attestor}:validateAttestationOccurrence")), ("gcp.attestor", .Str(req.attestor.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("attestor", distilled.to_value(req.attestor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_attestation_occurrence_projects_attestors_match(f) }, { res, mode => distilled.json_body<ValidateAttestationOccurrenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

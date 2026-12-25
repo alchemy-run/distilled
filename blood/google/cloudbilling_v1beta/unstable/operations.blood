@@ -25,6 +25,7 @@ pub fn get_billing_accounts_services(req: GetBillingAccountsServicesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetBillingAccountsServices", method: "cloudbilling/GetBillingAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_services_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountservicesV1betaBillingAccountService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_billing_accounts_sku_groups(req: GetBillingAccountsSkuGroupsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetBillingAccountsSkuGroups", method: "cloudbilling/GetBillingAccountsSkuGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_sku_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountskugroupsV1betaBillingAccountSkuGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn get_billing_accounts_sku_groups_skus(req: GetBillingAccountsSkuGroupsSkus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetBillingAccountsSkuGroupsSkus", method: "cloudbilling/GetBillingAccountsSkuGroupsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_sku_groups_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountskugroupskusV1betaBillingAccountSkuGroupSku>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn get_billing_accounts_skus(req: GetBillingAccountsSkusRequest) -> GoogleCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetBillingAccountsSkus", method: "cloudbilling/GetBillingAccountsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountskusV1betaBillingAccountSku>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +144,7 @@ pub fn get_billing_accounts_skus_price(req: GetBillingAccountsSkusPriceRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetBillingAccountsSkusPrice", method: "cloudbilling/GetBillingAccountsSkusPrice", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("currencyCode", distilled.told(req.currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_accounts_skus_price_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountpricesV1betaBillingAccountPrice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn get_sku_groups(req: GetSkuGroupsRequest) -> GoogleCloudBillingSkugroupsV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetSkuGroups", method: "cloudbilling/GetSkuGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sku_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingSkugroupsV1betaSkuGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +202,7 @@ pub fn get_sku_groups_skus(req: GetSkuGroupsSkusRequest) -> GoogleCloudBillingSk
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetSkuGroupsSkus", method: "cloudbilling/GetSkuGroupsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sku_groups_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingSkugroupskusV1betaSkuGroupSku>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +234,7 @@ pub fn get_skus_price(req: GetSkusPriceRequest) -> GoogleCloudBillingPricesV1bet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.GetSkusPrice", method: "cloudbilling/GetSkusPrice", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("currencyCode", distilled.told(req.currency_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_skus_price_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingPricesV1betaPrice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +270,7 @@ pub fn list_billing_accounts_services(req: ListBillingAccountsServicesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListBillingAccountsServices", method: "cloudbilling/ListBillingAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_services_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountservicesV1betaListBillingAccountServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +322,7 @@ pub fn list_billing_accounts_sku_groups(req: ListBillingAccountsSkuGroupsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListBillingAccountsSkuGroups", method: "cloudbilling/ListBillingAccountsSkuGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/skuGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_sku_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountskugroupsV1betaListBillingAccountSkuGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +374,7 @@ pub fn list_billing_accounts_sku_groups_skus(req: ListBillingAccountsSkuGroupsSk
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListBillingAccountsSkuGroupsSkus", method: "cloudbilling/ListBillingAccountsSkuGroupsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/skus")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_sku_groups_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountskugroupskusV1betaListBillingAccountSkuGroupSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +429,7 @@ pub fn list_billing_accounts_skus(req: ListBillingAccountsSkusRequest) -> Google
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListBillingAccountsSkus", method: "cloudbilling/ListBillingAccountsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/skus")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountskusV1betaListBillingAccountSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +484,7 @@ pub fn list_billing_accounts_skus_prices(req: ListBillingAccountsSkusPricesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListBillingAccountsSkusPrices", method: "cloudbilling/ListBillingAccountsSkusPrices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/prices")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("currencyCode", distilled.told(req.currency_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_accounts_skus_prices_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingBillingaccountpricesV1betaListBillingAccountPricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +534,7 @@ pub fn list_sku_groups(req: ListSkuGroupsRequest) -> GoogleCloudBillingSkugroups
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListSkuGroups", method: "cloudbilling/ListSkuGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/skuGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sku_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingSkugroupsV1betaListSkuGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +586,7 @@ pub fn list_sku_groups_skus(req: ListSkuGroupsSkusRequest) -> GoogleCloudBilling
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListSkuGroupsSkus", method: "cloudbilling/ListSkuGroupsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/skus")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sku_groups_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingSkugroupskusV1betaListSkuGroupSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +641,7 @@ pub fn list_skus_prices(req: ListSkusPricesRequest) -> GoogleCloudBillingPricesV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudbilling.ListSkusPrices", method: "cloudbilling/ListSkusPrices", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudbilling")), ("url.template", .Str("v1beta/{+parent}/prices")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("currencyCode", distilled.told(req.currency_code)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_skus_prices_match(f) }, { res, mode => distilled.json_body<GoogleCloudBillingPricesV1betaListPricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

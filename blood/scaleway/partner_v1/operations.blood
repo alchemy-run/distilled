@@ -28,6 +28,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateOrganization", method: "PartnerV1/CreateOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organization_id", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetOrganization", method: "PartnerV1/GetOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations/{organization_id}")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> ListOrganizationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListOrganizations", method: "PartnerV1/ListOrganizations", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("status", distilled.told(req.status)), ("email", distilled.told(req.email)), ("customer_id", distilled.told(req.customer_id)), ("locked_by", distilled.told(req.locked_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn lock_organization(req: LockOrganizationRequest) -> Organization
     target.push("/lock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.LockOrganization", method: "PartnerV1/LockOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations/{organization_id}/lock")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn request_admin_role(req: RequestAdminRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RequestAdminRole", method: "PartnerV1/RequestAdminRole", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations/{organization_id}/request-admin-role")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn unlock_organization(req: UnlockOrganizationRequest) -> Organization
     target.push("/unlock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.UnlockOrganization", method: "PartnerV1/UnlockOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations/{organization_id}/unlock")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -195,6 +201,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateOrganization", method: "PartnerV1/UpdateOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/partner/v1/organizations/{organization_id}")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

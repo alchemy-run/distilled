@@ -44,6 +44,7 @@ pub fn cancel_gremlin_query(req: CancelGremlinQueryInput) -> CancelGremlinQueryO
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelGremlinQuery", method: "neptunedata/CancelGremlinQuery", system: "aws-api", attributes: [("url.template", .Str("/gremlin/status/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_gremlin_query_match(f) }, { res, mode => distilled.json_body<CancelGremlinQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn cancel_index_rebuild(req: CancelIndexRebuildInput) -> CancelIndexRebuildO
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelIndexRebuild", method: "neptunedata/CancelIndexRebuild", system: "aws-api", attributes: [("url.template", .Str("/storage/indexes/rebuilds/{rebuildId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("rebuildId", distilled.to_value(req.rebuild_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_index_rebuild_match(f) }, { res, mode => distilled.json_body<CancelIndexRebuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +168,7 @@ pub fn cancel_loader_job(req: CancelLoaderJobInput) -> CancelLoaderJobOutput
     distilled.push_label(mut target, "loadId", req.load_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelLoaderJob", method: "neptunedata/CancelLoaderJob", system: "aws-api", attributes: [("url.template", .Str("/loader/{loadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadId", distilled.to_value(req.load_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_loader_job_match(f) }, { res, mode => distilled.json_body<CancelLoaderJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +230,7 @@ pub fn cancel_ml_data_processing_job(req: CancelMLDataProcessingJobInput) -> Can
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelMLDataProcessingJob", method: "neptunedata/CancelMLDataProcessingJob", system: "aws-api", attributes: [("url.template", .Str("/ml/dataprocessing/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn)), ("clean", distilled.told(req.clean))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ml_data_processing_job_match(f) }, { res, mode => distilled.json_body<CancelMLDataProcessingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +290,7 @@ pub fn cancel_ml_model_training_job(req: CancelMLModelTrainingJobInput) -> Cance
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelMLModelTrainingJob", method: "neptunedata/CancelMLModelTrainingJob", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltraining/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn)), ("clean", distilled.told(req.clean))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ml_model_training_job_match(f) }, { res, mode => distilled.json_body<CancelMLModelTrainingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +350,7 @@ pub fn cancel_ml_model_transform_job(req: CancelMLModelTransformJobInput) -> Can
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelMLModelTransformJob", method: "neptunedata/CancelMLModelTransformJob", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltransform/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn)), ("clean", distilled.told(req.clean))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ml_model_transform_job_match(f) }, { res, mode => distilled.json_body<CancelMLModelTransformJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +410,7 @@ pub fn cancel_open_cypher_query(req: CancelOpenCypherQueryInput) -> CancelOpenCy
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CancelOpenCypherQuery", method: "neptunedata/CancelOpenCypherQuery", system: "aws-api", attributes: [("url.template", .Str("/opencypher/status/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("queryId", distilled.to_value(req.query_id)), ("silent", distilled.told(req.silent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_open_cypher_query_match(f) }, { res, mode => distilled.json_body<CancelOpenCypherQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +482,7 @@ pub fn create_ml_endpoint(req: CreateMLEndpointInput) -> CreateMLEndpointOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.CreateMLEndpoint", method: "neptunedata/CreateMLEndpoint", system: "aws-api", attributes: [("url.template", .Str("/ml/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ml_endpoint_match(f) }, { res, mode => distilled.json_body<CreateMLEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +542,7 @@ pub fn delete_ml_endpoint(req: DeleteMLEndpointInput) -> DeleteMLEndpointOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.DeleteMLEndpoint", method: "neptunedata/DeleteMLEndpoint", system: "aws-api", attributes: [("url.template", .Str("/ml/endpoints/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn)), ("clean", distilled.told(req.clean))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ml_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteMLEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -593,6 +602,7 @@ pub fn delete_propertygraph_statistics(req: DeletePropertygraphStatisticsRequest
     let target: str = "/propertygraph/statistics"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.DeletePropertygraphStatistics", method: "neptunedata/DeletePropertygraphStatistics", system: "aws-api", attributes: [("url.template", .Str("/propertygraph/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_propertygraph_statistics_match(f) }, { res, mode => delete_propertygraph_statistics_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +664,7 @@ pub fn delete_sparql_statistics(req: DeleteSparqlStatisticsRequest) -> DeleteSpa
     let target: str = "/sparql/statistics"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.DeleteSparqlStatistics", method: "neptunedata/DeleteSparqlStatistics", system: "aws-api", attributes: [("url.template", .Str("/sparql/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sparql_statistics_match(f) }, { res, mode => delete_sparql_statistics_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +735,7 @@ pub fn execute_fast_reset(req: ExecuteFastResetInput) -> ExecuteFastResetOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ExecuteFastReset", method: "neptunedata/ExecuteFastReset", system: "aws-api", attributes: [("url.template", .Str("/system"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_fast_reset_match(f) }, { res, mode => distilled.json_body<ExecuteFastResetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +822,7 @@ pub fn execute_gremlin_explain_query(req: ExecuteGremlinExplainQueryInput, f: ([
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ExecuteGremlinExplainQuery", method: "neptunedata/ExecuteGremlinExplainQuery", system: "aws-api", attributes: [("url.template", .Str("/gremlin/explain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.download(op, to, call, { f => execute_gremlin_explain_query_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -898,6 +911,7 @@ pub fn execute_gremlin_profile_query(req: ExecuteGremlinProfileQueryInput, f: ([
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ExecuteGremlinProfileQuery", method: "neptunedata/ExecuteGremlinProfileQuery", system: "aws-api", attributes: [("url.template", .Str("/gremlin/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.download(op, to, call, { f => execute_gremlin_profile_query_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -992,6 +1006,7 @@ pub fn execute_gremlin_query(req: ExecuteGremlinQueryInput) -> ExecuteGremlinQue
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ExecuteGremlinQuery", method: "neptunedata/ExecuteGremlinQuery", system: "aws-api", attributes: [("url.template", .Str("/gremlin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accept", distilled.told(req.serializer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_gremlin_query_match(f) }, { res, mode => distilled.json_body<ExecuteGremlinQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1093,7 @@ pub fn execute_open_cypher_explain_query(req: ExecuteOpenCypherExplainQueryInput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ExecuteOpenCypherExplainQuery", method: "neptunedata/ExecuteOpenCypherExplainQuery", system: "aws-api", attributes: [("url.template", .Str("/opencypher/explain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.download(op, to, call, { f => execute_open_cypher_explain_query_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1190,7 @@ pub fn execute_open_cypher_query(req: ExecuteOpenCypherQueryInput) -> ExecuteOpe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ExecuteOpenCypherQuery", method: "neptunedata/ExecuteOpenCypherQuery", system: "aws-api", attributes: [("url.template", .Str("/opencypher"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_open_cypher_query_match(f) }, { res, mode => distilled.json_body<ExecuteOpenCypherQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1232,6 +1249,7 @@ pub fn get_engine_status(req: GetEngineStatusRequest) -> GetEngineStatusOutput
     let target: str = "/status"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetEngineStatus", method: "neptunedata/GetEngineStatus", system: "aws-api", attributes: [("url.template", .Str("/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_engine_status_match(f) }, { res, mode => distilled.json_body<GetEngineStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1308,7 @@ pub fn get_gremlin_query_status(req: GetGremlinQueryStatusInput) -> GetGremlinQu
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetGremlinQueryStatus", method: "neptunedata/GetGremlinQueryStatus", system: "aws-api", attributes: [("url.template", .Str("/gremlin/status/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gremlin_query_status_match(f) }, { res, mode => distilled.json_body<GetGremlinQueryStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1368,7 @@ pub fn get_index_rebuild_status(req: GetIndexRebuildStatusInput) -> GetIndexRebu
     distilled.push_label(mut target, "rebuildId", req.rebuild_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetIndexRebuildStatus", method: "neptunedata/GetIndexRebuildStatus", system: "aws-api", attributes: [("url.template", .Str("/storage/indexes/rebuilds/{rebuildId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("rebuildId", distilled.to_value(req.rebuild_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_rebuild_status_match(f) }, { res, mode => distilled.json_body<GetIndexRebuildStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1439,7 @@ pub fn get_loader_job_status(req: GetLoaderJobStatusInput) -> GetLoaderJobStatus
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetLoaderJobStatus", method: "neptunedata/GetLoaderJobStatus", system: "aws-api", attributes: [("url.template", .Str("/loader/{loadId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadId", distilled.to_value(req.load_id)), ("details", distilled.told(req.details)), ("errors", distilled.told(req.errors)), ("page", distilled.told(req.page)), ("errorsPerPage", distilled.told(req.errors_per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_loader_job_status_match(f) }, { res, mode => distilled.json_body<GetLoaderJobStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1498,7 @@ pub fn get_ml_data_processing_job(req: GetMLDataProcessingJobInput) -> GetMLData
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetMLDataProcessingJob", method: "neptunedata/GetMLDataProcessingJob", system: "aws-api", attributes: [("url.template", .Str("/ml/dataprocessing/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ml_data_processing_job_match(f) }, { res, mode => distilled.json_body<GetMLDataProcessingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1555,7 @@ pub fn get_ml_endpoint(req: GetMLEndpointInput) -> GetMLEndpointOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetMLEndpoint", method: "neptunedata/GetMLEndpoint", system: "aws-api", attributes: [("url.template", .Str("/ml/endpoints/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ml_endpoint_match(f) }, { res, mode => distilled.json_body<GetMLEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1612,7 @@ pub fn get_ml_model_training_job(req: GetMLModelTrainingJobInput) -> GetMLModelT
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetMLModelTrainingJob", method: "neptunedata/GetMLModelTrainingJob", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltraining/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ml_model_training_job_match(f) }, { res, mode => distilled.json_body<GetMLModelTrainingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1645,6 +1669,7 @@ pub fn get_ml_model_transform_job(req: GetMLModelTransformJobInput) -> GetMLMode
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetMLModelTransformJob", method: "neptunedata/GetMLModelTransformJob", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltransform/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ml_model_transform_job_match(f) }, { res, mode => distilled.json_body<GetMLModelTransformJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1732,7 @@ pub fn get_open_cypher_query_status(req: GetOpenCypherQueryStatusInput) -> GetOp
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetOpenCypherQueryStatus", method: "neptunedata/GetOpenCypherQueryStatus", system: "aws-api", attributes: [("url.template", .Str("/opencypher/status/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_open_cypher_query_status_match(f) }, { res, mode => distilled.json_body<GetOpenCypherQueryStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1791,7 @@ pub fn get_propertygraph_statistics(req: GetPropertygraphStatisticsRequest) -> G
     let target: str = "/propertygraph/statistics"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetPropertygraphStatistics", method: "neptunedata/GetPropertygraphStatistics", system: "aws-api", attributes: [("url.template", .Str("/propertygraph/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_propertygraph_statistics_match(f) }, { res, mode => distilled.json_body<GetPropertygraphStatisticsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1851,6 +1878,7 @@ pub fn get_propertygraph_stream(req: GetPropertygraphStreamInput) -> GetProperty
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetPropertygraphStream", method: "neptunedata/GetPropertygraphStream", system: "aws-api", attributes: [("url.template", .Str("/propertygraph/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("iteratorType", distilled.told(req.iterator_type)), ("commitNum", distilled.told(req.commit_num)), ("opNum", distilled.told(req.op_num)), ("Accept-Encoding", distilled.told(req.encoding))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_propertygraph_stream_match(f) }, { res, mode => distilled.json_body<GetPropertygraphStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1942,7 @@ pub fn get_propertygraph_summary(req: GetPropertygraphSummaryInput) -> GetProper
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetPropertygraphSummary", method: "neptunedata/GetPropertygraphSummary", system: "aws-api", attributes: [("url.template", .Str("/propertygraph/statistics/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_propertygraph_summary_match(f) }, { res, mode => get_propertygraph_summary_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2007,7 @@ pub fn get_rdf_graph_summary(req: GetRDFGraphSummaryInput) -> GetRDFGraphSummary
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetRDFGraphSummary", method: "neptunedata/GetRDFGraphSummary", system: "aws-api", attributes: [("url.template", .Str("/rdf/statistics/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rdf_graph_summary_match(f) }, { res, mode => get_rdf_graph_summary_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2058,7 @@ pub fn get_sparql_statistics(req: GetSparqlStatisticsRequest) -> GetSparqlStatis
     let target: str = "/sparql/statistics"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetSparqlStatistics", method: "neptunedata/GetSparqlStatistics", system: "aws-api", attributes: [("url.template", .Str("/sparql/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sparql_statistics_match(f) }, { res, mode => distilled.json_body<GetSparqlStatisticsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2141,7 @@ pub fn get_sparql_stream(req: GetSparqlStreamInput) -> GetSparqlStreamOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetSparqlStream", method: "neptunedata/GetSparqlStream", system: "aws-api", attributes: [("url.template", .Str("/sparql/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("iteratorType", distilled.told(req.iterator_type)), ("commitNum", distilled.told(req.commit_num)), ("opNum", distilled.told(req.op_num)), ("Accept-Encoding", distilled.told(req.encoding))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sparql_stream_match(f) }, { res, mode => distilled.json_body<GetSparqlStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2204,7 @@ pub fn get_storage_info(req: GetStorageInfoRequest) -> GetStorageOutput
     let target: str = "/storage/info"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.GetStorageInfo", method: "neptunedata/GetStorageInfo", system: "aws-api", attributes: [("url.template", .Str("/storage/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_info_match(f) }, { res, mode => distilled.json_body<GetStorageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2238,6 +2271,7 @@ pub fn list_gremlin_queries(req: ListGremlinQueriesInput) -> ListGremlinQueriesO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListGremlinQueries", method: "neptunedata/ListGremlinQueries", system: "aws-api", attributes: [("url.template", .Str("/gremlin/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeWaiting", distilled.told(req.include_waiting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gremlin_queries_match(f) }, { res, mode => distilled.json_body<ListGremlinQueriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2295,6 +2329,7 @@ pub fn list_index_rebuilds(req: ListIndexRebuildsRequest) -> ListIndexRebuildsOu
     let target: str = "/storage/indexes/rebuilds"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListIndexRebuilds", method: "neptunedata/ListIndexRebuilds", system: "aws-api", attributes: [("url.template", .Str("/storage/indexes/rebuilds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_index_rebuilds_match(f) }, { res, mode => distilled.json_body<ListIndexRebuildsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2353,6 +2388,7 @@ pub fn list_loader_jobs(req: ListLoaderJobsInput) -> ListLoaderJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListLoaderJobs", method: "neptunedata/ListLoaderJobs", system: "aws-api", attributes: [("url.template", .Str("/loader"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("includeQueuedLoads", distilled.told(req.include_queued_loads))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_loader_jobs_match(f) }, { res, mode => distilled.json_body<ListLoaderJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2412,6 +2448,7 @@ pub fn list_ml_data_processing_jobs(req: ListMLDataProcessingJobsInput) -> ListM
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListMLDataProcessingJobs", method: "neptunedata/ListMLDataProcessingJobs", system: "aws-api", attributes: [("url.template", .Str("/ml/dataprocessing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxItems", distilled.told(req.max_items)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ml_data_processing_jobs_match(f) }, { res, mode => distilled.json_body<ListMLDataProcessingJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2470,6 +2507,7 @@ pub fn list_ml_endpoints(req: ListMLEndpointsInput) -> ListMLEndpointsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListMLEndpoints", method: "neptunedata/ListMLEndpoints", system: "aws-api", attributes: [("url.template", .Str("/ml/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxItems", distilled.told(req.max_items)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ml_endpoints_match(f) }, { res, mode => distilled.json_body<ListMLEndpointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2528,6 +2566,7 @@ pub fn list_ml_model_training_jobs(req: ListMLModelTrainingJobsInput) -> ListMLM
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListMLModelTrainingJobs", method: "neptunedata/ListMLModelTrainingJobs", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltraining"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxItems", distilled.told(req.max_items)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ml_model_training_jobs_match(f) }, { res, mode => distilled.json_body<ListMLModelTrainingJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2586,6 +2625,7 @@ pub fn list_ml_model_transform_jobs(req: ListMLModelTransformJobsInput) -> ListM
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListMLModelTransformJobs", method: "neptunedata/ListMLModelTransformJobs", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltransform"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxItems", distilled.told(req.max_items)), ("neptuneIamRoleArn", distilled.told(req.neptune_iam_role_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ml_model_transform_jobs_match(f) }, { res, mode => distilled.json_body<ListMLModelTransformJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2652,6 +2692,7 @@ pub fn list_open_cypher_queries(req: ListOpenCypherQueriesInput) -> ListOpenCyph
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ListOpenCypherQueries", method: "neptunedata/ListOpenCypherQueries", system: "aws-api", attributes: [("url.template", .Str("/opencypher/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeWaiting", distilled.told(req.include_waiting))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_open_cypher_queries_match(f) }, { res, mode => distilled.json_body<ListOpenCypherQueriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2716,6 +2757,7 @@ pub fn manage_propertygraph_statistics(req: ManagePropertygraphStatisticsInput) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ManagePropertygraphStatistics", method: "neptunedata/ManagePropertygraphStatistics", system: "aws-api", attributes: [("url.template", .Str("/propertygraph/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => manage_propertygraph_statistics_match(f) }, { res, mode => distilled.json_body<ManagePropertygraphStatisticsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2776,6 +2818,7 @@ pub fn manage_sparql_statistics(req: ManageSparqlStatisticsInput) -> ManageSparq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.ManageSparqlStatistics", method: "neptunedata/ManageSparqlStatistics", system: "aws-api", attributes: [("url.template", .Str("/sparql/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => manage_sparql_statistics_match(f) }, { res, mode => distilled.json_body<ManageSparqlStatisticsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2895,7 @@ pub fn start_index_rebuild(req: StartIndexRebuildInput) -> StartIndexRebuildOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.StartIndexRebuild", method: "neptunedata/StartIndexRebuild", system: "aws-api", attributes: [("url.template", .Str("/storage/indexes/rebuilds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.told(req.r#scope)), ("concurrency", distilled.told(req.concurrency)), ("writeBufferSize", distilled.told(req.write_buffer_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_index_rebuild_match(f) }, { res, mode => distilled.json_body<StartIndexRebuildOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2932,6 +2976,7 @@ pub fn start_loader_job(req: StartLoaderJobInput) -> StartLoaderJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.StartLoaderJob", method: "neptunedata/StartLoaderJob", system: "aws-api", attributes: [("url.template", .Str("/loader"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_loader_job_match(f) }, { res, mode => distilled.json_body<StartLoaderJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3008,6 +3053,7 @@ pub fn start_ml_data_processing_job(req: StartMLDataProcessingJobInput) -> Start
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.StartMLDataProcessingJob", method: "neptunedata/StartMLDataProcessingJob", system: "aws-api", attributes: [("url.template", .Str("/ml/dataprocessing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ml_data_processing_job_match(f) }, { res, mode => distilled.json_body<StartMLDataProcessingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3083,6 +3129,7 @@ pub fn start_ml_model_training_job(req: StartMLModelTrainingJobInput) -> StartML
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.StartMLModelTrainingJob", method: "neptunedata/StartMLModelTrainingJob", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltraining"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ml_model_training_job_match(f) }, { res, mode => distilled.json_body<StartMLModelTrainingJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3154,6 +3201,7 @@ pub fn start_ml_model_transform_job(req: StartMLModelTransformJobInput) -> Start
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "neptunedata.StartMLModelTransformJob", method: "neptunedata/StartMLModelTransformJob", system: "aws-api", attributes: [("url.template", .Str("/ml/modeltransform"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ml_model_transform_job_match(f) }, { res, mode => distilled.json_body<StartMLModelTransformJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

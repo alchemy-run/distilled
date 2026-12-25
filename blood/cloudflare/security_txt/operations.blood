@@ -23,6 +23,7 @@ pub fn delete_security_txt(req: DeleteSecurityTxtRequest) -> DeleteSecurityTxtRe
     target.push("/security-center/securitytxt")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSecurityTxt", method: "SecurityTxt/DeleteSecurityTxt", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/securitytxt")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_txt_match(f) }, { res, mode => distilled.json_body<DeleteSecurityTxtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -48,6 +49,7 @@ pub fn get_security_txt(req: GetSecurityTxtRequest) -> Option<SecurityTxtFile>
     target.push("/security-center/securitytxt")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSecurityTxt", method: "SecurityTxt/GetSecurityTxt", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/securitytxt")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_txt_match(f) }, { res, mode => distilled.json_body<Option<SecurityTxtFile>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn update_security_txt(req: UpdateSecurityTxtRequest) -> UpdateSecurityTxtRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSecurityTxt", method: "SecurityTxt/UpdateSecurityTxt", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/security-center/securitytxt")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_txt_match(f) }, { res, mode => distilled.json_body<UpdateSecurityTxtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

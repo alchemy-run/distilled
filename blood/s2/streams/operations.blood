@@ -24,6 +24,7 @@ pub fn create_stream(req: CreateStreamRequest) -> StreamInfo
     headers.push(("s2-request-token", distilled.idempotency_key(req.s2_request_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "S2.CreateStream", method: "Streams/CreateStream", system: "s2-api", attributes: [("url.template", .Str("/streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("s2-request-token", distilled.told(req.s2_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<StreamInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn delete_stream(req: DeleteStreamRequest) -> ()
     distilled.push_label(mut target, "stream", req.stream)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "S2.DeleteStream", method: "Streams/DeleteStream", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn ensure_stream(req: EnsureStreamRequest) -> StreamInfo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "S2.EnsureStream", method: "Streams/EnsureStream", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<StreamInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn get_stream_config(req: GetStreamConfigRequest) -> StreamConfig
     distilled.push_label(mut target, "stream", req.stream)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.GetStreamConfig", method: "Streams/GetStreamConfig", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<StreamConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn list_streams(req: ListStreamsRequest) -> ListStreamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.ListStreams", method: "Streams/ListStreams", system: "s2-api", attributes: [("url.template", .Str("/streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("prefix", distilled.told(req.prefix)), ("start_after", distilled.told(req.start_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<ListStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -157,6 +162,7 @@ pub fn reconfigure_stream(req: ReconfigureStreamRequest) -> StreamConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "S2.ReconfigureStream", method: "Streams/ReconfigureStream", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<StreamConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)

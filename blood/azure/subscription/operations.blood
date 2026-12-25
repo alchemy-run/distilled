@@ -31,6 +31,7 @@ pub fn accept_subscription_ownership(req: AcceptSubscriptionOwnershipRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Subscription.AcceptSubscriptionOwnership", method: "Subscription/AcceptSubscriptionOwnership", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/subscriptions/{subscriptionId}/acceptOwnership")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => accept_subscription_ownership_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn accept_subscription_ownership_status(req: AcceptSubscriptionOwnershipStat
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Subscription.AcceptSubscriptionOwnershipStatus", method: "Subscription/AcceptSubscriptionOwnershipStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/subscriptions/{subscriptionId}/acceptOwnershipStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AcceptOwnershipStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> CanceledSubscripti
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Subscription.CancelSubscription", method: "Subscription/CancelSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Subscription/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CanceledSubscriptionId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn create_alias(req: CreateAliasRequest) -> SubscriptionAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Subscription.CreateAlias", method: "Subscription/CreateAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/aliases/{aliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubscriptionAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Subscription.DeleteAlias", method: "Subscription/DeleteAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/aliases/{aliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn enable_subscription(req: EnableSubscriptionRequest) -> EnabledSubscriptio
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Subscription.EnableSubscription", method: "Subscription/EnableSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Subscription/enable")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnabledSubscriptionId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -136,6 +142,7 @@ pub fn get_alias(req: GetAliasRequest) -> SubscriptionAliasResponse
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Subscription.GetAlias", method: "Subscription/GetAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/aliases/{aliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubscriptionAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -153,6 +160,7 @@ pub fn get_billing_account_policy(req: GetBillingAccountPolicyRequest) -> Billin
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Subscription.GetBillingAccountPolicy", method: "Subscription/GetBillingAccountPolicy", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.Subscription/policies/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BillingAccountPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -177,6 +185,7 @@ pub fn get_subscription_operation(req: GetSubscriptionOperationRequest) -> Subsc
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Subscription.GetSubscriptionOperation", method: "Subscription/GetSubscriptionOperation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/subscriptionOperations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_subscription_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -192,6 +201,7 @@ pub fn get_subscription_policy_policy_for_tenant(req: GetSubscriptionPolicyPolic
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Subscription.GetSubscriptionPolicyPolicyForTenant", method: "Subscription/GetSubscriptionPolicyPolicyForTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/policies/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTenantPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +217,7 @@ pub fn list_alias(req: ListAliasRequest) -> SubscriptionAliasListResult
     distilled.push_query(mut target, "api-version", "2021-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Subscription.ListAlias", method: "Subscription/ListAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/aliases")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubscriptionAliasListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +234,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-10-01")? }
     let op = described(distilled.Operation { name: "Subscription.ListOperations", method: "Subscription/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -273,6 +285,7 @@ pub fn list_subscription_policy_policy_for_tenant(req: ListSubscriptionPolicyPol
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-10-01")? }
     let op = described(distilled.Operation { name: "Subscription.ListSubscriptionPolicyPolicyForTenant", method: "Subscription/ListSubscriptionPolicyPolicyForTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/policies")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTenantPolicyListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -330,6 +343,7 @@ pub fn rename_subscription(req: RenameSubscriptionRequest) -> RenamedSubscriptio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Subscription.RenameSubscription", method: "Subscription/RenameSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Subscription/rename")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RenamedSubscriptionId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -353,6 +367,7 @@ pub fn subscription_policy_add_update_policy_for_tenant(req: SubscriptionPolicyA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Subscription.SubscriptionPolicyAddUpdatePolicyForTenant", method: "Subscription/SubscriptionPolicyAddUpdatePolicyForTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Subscription/policies/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTenantPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

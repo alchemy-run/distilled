@@ -17,6 +17,7 @@ pub fn collapse_envd(req: CollapseEnvdRequest) -> CollapseResult
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CollapseEnvd", method: "Envd/CollapseEnvd", system: "e2b-api", attributes: [("url.template", .Str("/collapse"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<CollapseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn compose_files(req: ComposeFilesRequest) -> EntryInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.ComposeFiles", method: "Envd/ComposeFiles", system: "e2b-api", attributes: [("url.template", .Str("/files/compose"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => compose_files_match(f) }, { res, mode => distilled.json_body<EntryInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn freeze_envd(req: FreezeEnvdRequest) -> FreezeResult
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.FreezeEnvd", method: "Envd/FreezeEnvd", system: "e2b-api", attributes: [("url.template", .Str("/freeze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mode", distilled.told(req.mode)), ("maxCgroups", distilled.told(req.max_cgroups)), ("maxWaitMs", distilled.told(req.max_wait_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<FreezeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn fsfreeze_envd(req: FsfreezeEnvdRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.FsfreezeEnvd", method: "Envd/FsfreezeEnvd", system: "e2b-api", attributes: [("url.template", .Str("/fsfreeze"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn fsthaw_envd(req: FsthawEnvdRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.FsthawEnvd", method: "Envd/FsthawEnvd", system: "e2b-api", attributes: [("url.template", .Str("/fsthaw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -136,6 +141,7 @@ pub fn get_env_vars(req: GetEnvVarsRequest) -> Map<str, str>
     let target: str = "/envs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetEnvVars", method: "Envd/GetEnvVars", system: "e2b-api", attributes: [("url.template", .Str("/envs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_env_vars_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +159,7 @@ pub fn get_health(req: GetHealthRequest) -> ()
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetHealth", method: "Envd/GetHealth", system: "e2b-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -172,6 +179,7 @@ pub fn get_metrics(req: GetMetricsRequest) -> Metrics
     let target: str = "/metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetMetrics", method: "Envd/GetMetrics", system: "e2b-api", attributes: [("url.template", .Str("/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +214,7 @@ pub fn init_envd(req: InitEnvdRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.InitEnvd", method: "Envd/InitEnvd", system: "e2b-api", attributes: [("url.template", .Str("/init"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -238,6 +247,7 @@ pub fn read_file(req: ReadFileRequest, f: ([u8]) -> () fails E) -> http.ClientHe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "E2b.ReadFile", method: "Envd/ReadFile", system: "e2b-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("username", distilled.told(req.username)), ("signature", distilled.told(req.signature)), ("signature_expiration", distilled.told(req.signature_expiration))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => read_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -261,6 +271,7 @@ pub fn reclaim_memory(req: ReclaimMemoryRequest) -> MemoryReclaimResult
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.ReclaimMemory", method: "Envd/ReclaimMemory", system: "e2b-api", attributes: [("url.template", .Str("/memory/reclaim"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bytes", distilled.told(req.bytes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<MemoryReclaimResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -277,6 +288,7 @@ pub fn unfreeze_envd(req: UnfreezeEnvdRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UnfreezeEnvd", method: "Envd/UnfreezeEnvd", system: "e2b-api", attributes: [("url.template", .Str("/unfreeze"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -325,6 +337,7 @@ pub fn write_files(req: WriteFilesRequest) -> Vec<EntryInfo>
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "E2b.WriteFiles", method: "Envd/WriteFiles", system: "e2b-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("username", distilled.told(req.username)), ("signature", distilled.told(req.signature)), ("signature_expiration", distilled.told(req.signature_expiration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_files_match(f) }, { res, mode => distilled.json_body<Vec<EntryInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

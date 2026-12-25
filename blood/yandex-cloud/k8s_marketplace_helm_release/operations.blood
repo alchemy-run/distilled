@@ -16,6 +16,7 @@ pub fn get_helm_release(req: GetHelmReleaseRequest) -> GetHelmReleaseResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetHelmRelease", method: "HelmReleaseService/GetHelmRelease", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/marketplace/v1/helm-releases/{id}")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetHelmReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn install_helm_release(req: InstallHelmReleaseRequest) -> InstallHelmReleas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.InstallHelmRelease", method: "HelmReleaseService/InstallHelmRelease", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/marketplace/v1/helm-releases:install"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<InstallHelmReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn list_helm_releases(req: ListHelmReleasesRequest) -> ListHelmReleasesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListHelmReleases", method: "HelmReleaseService/ListHelmReleases", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/marketplace/v1/helm-releases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.told(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListHelmReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn uninstall_helm_release(req: UninstallHelmReleaseRequest) -> UninstallHelm
     target.push(":uninstall")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.UninstallHelmRelease", method: "HelmReleaseService/UninstallHelmRelease", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/marketplace/v1/helm-releases/uninstall/{id}:uninstall")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UninstallHelmReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn update_helm_release(req: UpdateHelmReleaseRequest) -> UpdateHelmReleaseRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateHelmRelease", method: "HelmReleaseService/UpdateHelmRelease", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/marketplace/v1/helm-releases/{id}")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateHelmReleaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

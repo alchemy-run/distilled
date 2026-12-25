@@ -56,6 +56,7 @@ pub fn cancel_certificate(req: CancelCertificateRequest) -> CancelCertificateRes
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ZeroSSL.CancelCertificate", method: "ZeroSsl/CancelCertificate", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}/cancel")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_certificate_match(f) }, { res, mode => distilled.json_body<CancelCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +183,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> CreateCertificateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ZeroSSL.CreateCertificate", method: "ZeroSsl/CreateCertificate", system: "zerossl-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_match(f) }, { res, mode => distilled.json_body<CreateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +282,7 @@ pub fn download_certificate_inline(req: DownloadCertificateInlineRequest) -> Dow
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ZeroSSL.DownloadCertificateInline", method: "ZeroSsl/DownloadCertificateInline", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}/download/return")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("include_cross_signed", distilled.told(req.include_cross_signed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_certificate_inline_match(f) }, { res, mode => distilled.json_body<DownloadCertificateInlineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +333,7 @@ pub fn generate_eab_credentials(req: GenerateEabCredentialsRequest) -> EabCreden
     let target: str = "/acme/eab-credentials"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ZeroSSL.GenerateEabCredentials", method: "ZeroSsl/GenerateEabCredentials", system: "zerossl-api", attributes: [("url.template", .Str("/acme/eab-credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["eab_hmac_key"], []) }
     match move distilled.execute(op, to, call, { f => generate_eab_credentials_match(f) }, { res, mode => distilled.json_body<EabCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +393,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ZeroSSL.GetCertificate", method: "ZeroSsl/GetCertificate", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_match(f) }, { res, mode => distilled.json_body<GetCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +467,7 @@ pub fn get_verification_status(req: GetVerificationStatusRequest) -> GetVerifica
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ZeroSSL.GetVerificationStatus", method: "ZeroSsl/GetVerificationStatus", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}/status")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_verification_status_match(f) }, { res, mode => distilled.json_body<GetVerificationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +537,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ZeroSSL.ListCertificates", method: "ZeroSsl/ListCertificates", system: "zerossl-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificate_status", distilled.told(req.certificate_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificates_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +609,7 @@ pub fn resend_verification(req: ResendVerificationRequest) -> ResendVerification
     target.push("/challenges/email")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ZeroSSL.ResendVerification", method: "ZeroSsl/ResendVerification", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}/challenges/email")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_verification_match(f) }, { res, mode => distilled.json_body<ResendVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +700,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> RevokeCertificateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ZeroSSL.RevokeCertificate", method: "ZeroSsl/RevokeCertificate", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}/revoke")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_certificate_match(f) }, { res, mode => distilled.json_body<RevokeCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +776,7 @@ pub fn validate_csr(req: ValidateCsrRequest) -> ValidateCsrResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ZeroSSL.ValidateCsr", method: "ZeroSsl/ValidateCsr", system: "zerossl-api", attributes: [("url.template", .Str("/validation/csr"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_csr_match(f) }, { res, mode => distilled.json_body<ValidateCsrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +888,7 @@ pub fn verify_domains(req: VerifyDomainsRequest) -> VerifyDomainsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ZeroSSL.VerifyDomains", method: "ZeroSsl/VerifyDomains", system: "zerossl-api", attributes: [("url.template", .Str("/certificates/{id}/challenges")), ("zerossl.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_domains_match(f) }, { res, mode => distilled.json_body<VerifyDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

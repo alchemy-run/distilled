@@ -31,6 +31,7 @@ pub fn send_events(req: SendEventsRequest) -> Map<str, std.json.Value>
     headers.push(("Content-Type", "application/x-ndjson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tinybird.SendEvents", method: "Events/SendEvents", system: "tinybird-api", attributes: [("url.template", .Str("/v0/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("format", distilled.told(req.format)), ("wait", distilled.told(req.wait))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

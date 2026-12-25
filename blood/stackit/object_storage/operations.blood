@@ -35,6 +35,7 @@ pub fn create_access_key(req: CreateAccessKeyRequest) -> CreateAccessKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAccessKey", method: "ObjectStorage/CreateAccessKey", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/access-key")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("credentials-group", distilled.told(req.credentials_group))], [], ["secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => create_access_key_match(f) }, { res, mode => distilled.json_body<CreateAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.CreateBucket", method: "ObjectStorage/CreateBucket", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/bucket/{bucketName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("bucketName", distilled.to_value(req.bucket_name)), ("objectLockEnabled", distilled.told(req.object_lock_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => distilled.json_body<CreateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn create_compliance_lock(req: CreateComplianceLockRequest) -> ComplianceLoc
     target.push("/compliance-lock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.CreateComplianceLock", method: "ObjectStorage/CreateComplianceLock", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/compliance-lock")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_compliance_lock_match(f) }, { res, mode => distilled.json_body<ComplianceLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn create_credentials_group(req: CreateCredentialsGroupRequest) -> CreateCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateCredentialsGroup", method: "ObjectStorage/CreateCredentialsGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_credentials_group_match(f) }, { res, mode => distilled.json_body<CreateCredentialsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn create_trust_policy(req: CreateTrustPolicyRequest) -> TrustPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateTrustPolicy", method: "ObjectStorage/CreateTrustPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trust_policy_match(f) }, { res, mode => distilled.json_body<TrustPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +217,7 @@ pub fn delete_access_key(req: DeleteAccessKeyRequest) -> DeleteAccessKeyResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAccessKey", method: "ObjectStorage/DeleteAccessKey", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/access-key/{keyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("keyId", distilled.to_value(req.key_id)), ("credentials-group", distilled.told(req.credentials_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_key_match(f) }, { res, mode => distilled.json_body<DeleteAccessKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +248,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> DeleteBucketResponse
     distilled.push_label(mut target, "bucketName", req.bucket_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteBucket", method: "ObjectStorage/DeleteBucket", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/bucket/{bucketName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("bucketName", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_match(f) }, { res, mode => distilled.json_body<DeleteBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +277,7 @@ pub fn delete_compliance_lock(req: DeleteComplianceLockRequest) -> ComplianceLoc
     target.push("/compliance-lock")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteComplianceLock", method: "ObjectStorage/DeleteComplianceLock", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/compliance-lock")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_compliance_lock_match(f) }, { res, mode => distilled.json_body<ComplianceLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +308,7 @@ pub fn delete_credentials_group(req: DeleteCredentialsGroupRequest) -> DeleteCre
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCredentialsGroup", method: "ObjectStorage/DeleteCredentialsGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credentials_group_match(f) }, { res, mode => distilled.json_body<DeleteCredentialsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +340,7 @@ pub fn delete_default_retention(req: DeleteDefaultRetentionRequest) -> DeleteDef
     target.push("/default-retention")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteDefaultRetention", method: "ObjectStorage/DeleteDefaultRetention", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/bucket/{bucketName}/default-retention")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("bucketName", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_default_retention_match(f) }, { res, mode => distilled.json_body<DeleteDefaultRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +371,7 @@ pub fn delete_trust_policy(req: DeleteTrustPolicyRequest) -> TrustPolicyResponse
     target.push("/trust-policy")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteTrustPolicy", method: "ObjectStorage/DeleteTrustPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_policy_match(f) }, { res, mode => distilled.json_body<TrustPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +402,7 @@ pub fn disable_service(req: DisableServiceRequest) -> ProjectStatus
     distilled.push_label(mut target, "region", req.r#region)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DisableService", method: "ObjectStorage/DisableService", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_service_match(f) }, { res, mode => distilled.json_body<ProjectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +435,7 @@ pub fn enable_service(req: EnableServiceRequest) -> ProjectStatus
     distilled.push_label(mut target, "region", req.r#region)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.EnableService", method: "ObjectStorage/EnableService", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_service_match(f) }, { res, mode => distilled.json_body<ProjectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +467,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResponse
     distilled.push_label(mut target, "bucketName", req.bucket_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetBucket", method: "ObjectStorage/GetBucket", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/bucket/{bucketName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("bucketName", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_match(f) }, { res, mode => distilled.json_body<GetBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +496,7 @@ pub fn get_compliance_lock(req: GetComplianceLockRequest) -> ComplianceLockRespo
     target.push("/compliance-lock")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetComplianceLock", method: "ObjectStorage/GetComplianceLock", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/compliance-lock")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_lock_match(f) }, { res, mode => distilled.json_body<ComplianceLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +525,7 @@ pub fn get_credentials_group(req: GetCredentialsGroupRequest) -> GetCredentialsG
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCredentialsGroup", method: "ObjectStorage/GetCredentialsGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credentials_group_match(f) }, { res, mode => distilled.json_body<GetCredentialsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +556,7 @@ pub fn get_default_retention(req: GetDefaultRetentionRequest) -> DefaultRetentio
     target.push("/default-retention")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetDefaultRetention", method: "ObjectStorage/GetDefaultRetention", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/bucket/{bucketName}/default-retention")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("bucketName", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_retention_match(f) }, { res, mode => distilled.json_body<DefaultRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +585,7 @@ pub fn get_service_status(req: GetServiceStatusRequest) -> ProjectStatus
     distilled.push_label(mut target, "region", req.r#region)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServiceStatus", method: "ObjectStorage/GetServiceStatus", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_status_match(f) }, { res, mode => distilled.json_body<ProjectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +617,7 @@ pub fn get_trust_policy(req: GetTrustPolicyRequest) -> GetTrustPolicyResponse
     target.push("/trust-policy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetTrustPolicy", method: "ObjectStorage/GetTrustPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_policy_match(f) }, { res, mode => distilled.json_body<GetTrustPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +650,7 @@ pub fn list_access_keys(req: ListAccessKeysRequest) -> ListAccessKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAccessKeys", method: "ObjectStorage/ListAccessKeys", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/access-keys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("credentials-group", distilled.told(req.credentials_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_keys_match(f) }, { res, mode => distilled.json_body<ListAccessKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +681,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> ListBucketsResponse
     target.push("/buckets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListBuckets", method: "ObjectStorage/ListBuckets", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/buckets")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buckets_match(f) }, { res, mode => distilled.json_body<ListBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +711,7 @@ pub fn list_credentials_groups(req: ListCredentialsGroupsRequest) -> ListCredent
     target.push("/credentials-groups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCredentialsGroups", method: "ObjectStorage/ListCredentialsGroups", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_credentials_groups_match(f) }, { res, mode => distilled.json_body<ListCredentialsGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +750,7 @@ pub fn set_default_retention(req: SetDefaultRetentionRequest) -> DefaultRetentio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.SetDefaultRetention", method: "ObjectStorage/SetDefaultRetention", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/bucket/{bucketName}/default-retention")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("bucketName", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_retention_match(f) }, { res, mode => distilled.json_body<DefaultRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +786,7 @@ pub fn update_service(req: UpdateServiceRequest) -> ProjectStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateService", method: "ObjectStorage/UpdateService", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<ProjectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +825,7 @@ pub fn update_trust_policy(req: UpdateTrustPolicyRequest) -> TrustPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateTrustPolicy", method: "ObjectStorage/UpdateTrustPolicy", system: "stackit-api", attributes: [("url.template", .Str("/v2/project/{projectId}/regions/{region}/credentials-group/{groupId}/trust-policy")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trust_policy_match(f) }, { res, mode => distilled.json_body<TrustPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

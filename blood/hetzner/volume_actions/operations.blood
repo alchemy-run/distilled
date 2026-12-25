@@ -28,6 +28,7 @@ pub fn attach_volume(req: AttachVolumeRequest) -> AttachVolumeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}/actions/attach"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AttachVolume", method: "VolumeActions/AttachVolume", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AttachVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn change_volume_protection(req: ChangeVolumeProtectionRequest) -> ChangeVol
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}/actions/change_protection"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangeVolumeProtection", method: "VolumeActions/ChangeVolumeProtection", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangeVolumeProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn detach_volume(req: DetachVolumeRequest) -> DetachVolumeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}/actions/detach"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DetachVolume", method: "VolumeActions/DetachVolume", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DetachVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn get_volumes_action(req: GetVolumesActionRequest) -> GetVolumesActionRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetVolumesAction", method: "VolumeActions/GetVolumesAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetVolumesActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn list_volume_actions(req: ListVolumeActionsRequest) -> ListVolumeActionsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListVolumeActions", method: "VolumeActions/ListVolumeActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListVolumeActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn list_volumes_actions(req: ListVolumesActionsRequest) -> ListVolumesAction
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListVolumesActions", method: "VolumeActions/ListVolumesActions", system: "hetzner-api", attributes: [("url.template", .Str("/volumes/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListVolumesActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -241,6 +247,7 @@ pub fn resize_volume(req: ResizeVolumeRequest) -> ResizeVolumeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}/actions/resize"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ResizeVolume", method: "VolumeActions/ResizeVolume", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ResizeVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

@@ -40,6 +40,7 @@ pub fn batch_get_stats_videos(req: BatchGetStatsVideosRequest) -> BatchGetStatsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.BatchGetStatsVideos", method: "youtube/BatchGetStatsVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos:batchGetStats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.told(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.told(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_stats_videos_match(f) }, { res, mode => distilled.json_body<BatchGetStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn bind_live_broadcasts(req: BindLiveBroadcastsRequest) -> LiveBroadcast
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.BindLiveBroadcasts", method: "youtube/BindLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts/bind"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("streamId", distilled.told(req.stream_id)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bind_live_broadcasts_match(f) }, { res, mode => distilled.json_body<LiveBroadcast>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn delete_captions(req: DeleteCaptionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteCaptions", method: "youtube/DeleteCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("id", distilled.to_value(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_captions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn delete_channel_sections(req: DeleteChannelSectionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteChannelSections", method: "youtube/DeleteChannelSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channelSections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_sections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn delete_comments(req: DeleteCommentsRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteComments", method: "youtube/DeleteComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_comments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn delete_live_broadcasts(req: DeleteLiveBroadcastsRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteLiveBroadcasts", method: "youtube/DeleteLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_broadcasts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn delete_live_chat_bans(req: DeleteLiveChatBansRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteLiveChatBans", method: "youtube/DeleteLiveChatBans", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/bans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_chat_bans_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn delete_live_chat_messages(req: DeleteLiveChatMessagesRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteLiveChatMessages", method: "youtube/DeleteLiveChatMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_chat_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +370,7 @@ pub fn delete_live_chat_moderators(req: DeleteLiveChatModeratorsRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteLiveChatModerators", method: "youtube/DeleteLiveChatModerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/moderators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_chat_moderators_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn delete_live_streams(req: DeleteLiveStreamsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteLiveStreams", method: "youtube/DeleteLiveStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_live_streams_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +454,7 @@ pub fn delete_playlist_images(req: DeletePlaylistImagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeletePlaylistImages", method: "youtube/DeletePlaylistImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.told(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_playlist_images_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +494,7 @@ pub fn delete_playlist_items(req: DeletePlaylistItemsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeletePlaylistItems", method: "youtube/DeletePlaylistItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_playlist_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +536,7 @@ pub fn delete_playlists(req: DeletePlaylistsRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeletePlaylists", method: "youtube/DeletePlaylists", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_playlists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +573,7 @@ pub fn delete_subscriptions(req: DeleteSubscriptionsRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteSubscriptions", method: "youtube/DeleteSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +613,7 @@ pub fn delete_third_party_links(req: DeleteThirdPartyLinksRequest) -> ()
     distilled.push_query(mut target, "linkingToken", "${req.linking_token.expose()}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteThirdPartyLinks", method: "youtube/DeleteThirdPartyLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/thirdPartyLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("type", distilled.to_value(req.r#type)), ("externalChannelId", distilled.told(req.external_channel_id)), ("part", distilled.told(req.part)), ("linkingToken", distilled.told_secret(true))], ["linkingToken"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_third_party_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +653,7 @@ pub fn delete_videos(req: DeleteVideosRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtube.DeleteVideos", method: "youtube/DeleteVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_videos_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +703,7 @@ pub fn download_captions(req: DownloadCaptionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.DownloadCaptions", method: "youtube/DownloadCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("tfmt", distilled.told(req.tfmt)), ("id", distilled.to_value(req.id)), ("tlang", distilled.told(req.tlang)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_captions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +739,7 @@ pub fn get_rating_videos(req: GetRatingVideosRequest) -> VideoGetRatingResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.GetRatingVideos", method: "youtube/GetRatingVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos/getRating"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rating_videos_match(f) }, { res, mode => distilled.json_body<VideoGetRatingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +774,7 @@ pub fn get_video_trainability(req: GetVideoTrainabilityRequest) -> VideoTrainabi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.GetVideoTrainability", method: "youtube/GetVideoTrainability", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videoTrainability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_trainability_match(f) }, { res, mode => distilled.json_body<VideoTrainability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +814,7 @@ pub fn insert_abuse_reports(req: InsertAbuseReportsRequest) -> AbuseReport
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertAbuseReports", method: "youtube/InsertAbuseReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/abuseReports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_abuse_reports_match(f) }, { res, mode => distilled.json_body<AbuseReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +880,7 @@ pub fn insert_captions(req: InsertCaptionsRequest) -> Caption
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.InsertCaptions", method: "youtube/InsertCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("sync", distilled.told(req.sync))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_captions_match(f) }, { res, mode => distilled.json_body<Caption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -905,6 +926,7 @@ pub fn insert_captions_open(req: InsertCaptionsRequest, file: distilled.SessionF
     let media_target: str = "upload/youtube/v3/captions"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.InsertCaptions", method: "youtube/InsertCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("sync", distilled.told(req.sync))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_captions_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1003,7 @@ pub fn insert_channel_banners(req: InsertChannelBannersRequest) -> ChannelBanner
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.InsertChannelBanners", method: "youtube/InsertChannelBanners", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channelBanners/insert"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("channelId", distilled.told(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_channel_banners_match(f) }, { res, mode => distilled.json_body<ChannelBannerResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1047,7 @@ pub fn insert_channel_banners_open(req: InsertChannelBannersRequest, file: disti
     let media_target: str = "upload/youtube/v3/channelBanners/insert"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.InsertChannelBanners", method: "youtube/InsertChannelBanners", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channelBanners/insert"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("channelId", distilled.told(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_channel_banners_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1125,7 @@ pub fn insert_channel_sections(req: InsertChannelSectionsRequest) -> ChannelSect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertChannelSections", method: "youtube/InsertChannelSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channelSections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_channel_sections_match(f) }, { res, mode => distilled.json_body<ChannelSection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1175,7 @@ pub fn insert_comments(req: InsertCommentsRequest) -> Comment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertComments", method: "youtube/InsertComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1203,6 +1229,7 @@ pub fn insert_comment_threads(req: InsertCommentThreadsRequest) -> CommentThread
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertCommentThreads", method: "youtube/InsertCommentThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/commentThreads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_comment_threads_match(f) }, { res, mode => distilled.json_body<CommentThread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1289,7 @@ pub fn insert_cuepoint_live_broadcasts(req: InsertCuepointLiveBroadcastsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertCuepointLiveBroadcasts", method: "youtube/InsertCuepointLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts/cuepoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("id", distilled.told(req.id)), ("part", distilled.told(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_cuepoint_live_broadcasts_match(f) }, { res, mode => distilled.json_body<Cuepoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1351,7 @@ pub fn insert_live_broadcasts(req: InsertLiveBroadcastsRequest) -> LiveBroadcast
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertLiveBroadcasts", method: "youtube/InsertLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_live_broadcasts_match(f) }, { res, mode => distilled.json_body<LiveBroadcast>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1404,7 @@ pub fn insert_live_chat_bans(req: InsertLiveChatBansRequest) -> LiveChatBan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertLiveChatBans", method: "youtube/InsertLiveChatBans", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/bans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_live_chat_bans_match(f) }, { res, mode => distilled.json_body<LiveChatBan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1458,7 @@ pub fn insert_live_chat_messages(req: InsertLiveChatMessagesRequest) -> LiveChat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertLiveChatMessages", method: "youtube/InsertLiveChatMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_live_chat_messages_match(f) }, { res, mode => distilled.json_body<LiveChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1510,7 @@ pub fn insert_live_chat_moderators(req: InsertLiveChatModeratorsRequest) -> Live
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertLiveChatModerators", method: "youtube/InsertLiveChatModerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/moderators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_live_chat_moderators_match(f) }, { res, mode => distilled.json_body<LiveChatModerator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1570,7 @@ pub fn insert_live_streams(req: InsertLiveStreamsRequest) -> LiveStream
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertLiveStreams", method: "youtube/InsertLiveStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_live_streams_match(f) }, { res, mode => distilled.json_body<LiveStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1634,7 @@ pub fn insert_playlist_images(req: InsertPlaylistImagesRequest) -> PlaylistImage
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.InsertPlaylistImages", method: "youtube/InsertPlaylistImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.told(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_playlist_images_match(f) }, { res, mode => distilled.json_body<PlaylistImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1678,7 @@ pub fn insert_playlist_images_open(req: InsertPlaylistImagesRequest, file: disti
     let media_target: str = "upload/youtube/v3/playlistImages"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.InsertPlaylistImages", method: "youtube/InsertPlaylistImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.told(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_playlist_images_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1751,7 @@ pub fn insert_playlist_items(req: InsertPlaylistItemsRequest) -> PlaylistItem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertPlaylistItems", method: "youtube/InsertPlaylistItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_playlist_items_match(f) }, { res, mode => distilled.json_body<PlaylistItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1777,6 +1813,7 @@ pub fn insert_playlists(req: InsertPlaylistsRequest) -> Playlist
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertPlaylists", method: "youtube/InsertPlaylists", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_playlists_match(f) }, { res, mode => distilled.json_body<Playlist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1866,7 @@ pub fn insert_subscriptions(req: InsertSubscriptionsRequest) -> Subscription
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertSubscriptions", method: "youtube/InsertSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1915,7 @@ pub fn insert_tests(req: InsertTestsRequest) -> TestItem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertTests", method: "youtube/InsertTests", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/tests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("externalChannelId", distilled.told(req.external_channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_tests_match(f) }, { res, mode => distilled.json_body<TestItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1922,6 +1961,7 @@ pub fn insert_third_party_links(req: InsertThirdPartyLinksRequest) -> ThirdParty
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.InsertThirdPartyLinks", method: "youtube/InsertThirdPartyLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/thirdPartyLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("externalChannelId", distilled.told(req.external_channel_id)), ("part", distilled.to_value(req.part))], ["linkingToken"], ["linkingToken"], []) }
     match move distilled.execute(op, to, call, { f => insert_third_party_links_match(f) }, { res, mode => distilled.json_body<ThirdPartyLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2054,7 @@ pub fn insert_videos(req: InsertVideosRequest) -> Video
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.InsertVideos", method: "youtube/InsertVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("stabilize", distilled.told(req.stabilize)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("autoLevels", distilled.told(req.auto_levels)), ("notifySubscribers", distilled.told(req.notify_subscribers)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_videos_match(f) }, { res, mode => distilled.json_body<Video>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2081,6 +2122,7 @@ pub fn insert_videos_open(req: InsertVideosRequest, file: distilled.SessionFile)
     let media_target: str = "upload/youtube/v3/videos"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.InsertVideos", method: "youtube/InsertVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("stabilize", distilled.told(req.stabilize)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("autoLevels", distilled.told(req.auto_levels)), ("notifySubscribers", distilled.told(req.notify_subscribers)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_videos_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2159,6 +2201,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> ActivityListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListActivities", method: "youtube/ListActivities", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("regionCode", distilled.told(req.region_code)), ("home", distilled.told(req.home)), ("mine", distilled.told(req.mine)), ("maxResults", distilled.told(req.max_results)), ("channelId", distilled.told(req.channel_id)), ("publishedAfter", distilled.told(req.published_after)), ("publishedBefore", distilled.told(req.published_before)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activities_match(f) }, { res, mode => distilled.json_body<ActivityListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2241,6 +2284,7 @@ pub fn list_captions(req: ListCaptionsRequest) -> CaptionListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListCaptions", method: "youtube/ListCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("videoId", distilled.to_value(req.video_id)), ("part", distilled.to_value(req.part)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_captions_match(f) }, { res, mode => distilled.json_body<CaptionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2318,6 +2362,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ChannelListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListChannels", method: "youtube/ListChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forHandle", distilled.told(req.for_handle)), ("forUsername", distilled.told(req.for_username)), ("hl", distilled.told(req.hl)), ("mine", distilled.told(req.mine)), ("categoryId", distilled.told(req.category_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("mySubscribers", distilled.told(req.my_subscribers)), ("id", distilled.told(req.id)), ("part", distilled.to_value(req.part)), ("managedByMe", distilled.told(req.managed_by_me)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ChannelListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2401,6 +2446,7 @@ pub fn list_channel_sections(req: ListChannelSectionsRequest) -> ChannelSectionL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListChannelSections", method: "youtube/ListChannelSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channelSections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.told(req.id)), ("channelId", distilled.told(req.channel_id)), ("mine", distilled.told(req.mine)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("hl", distilled.told(req.hl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channel_sections_match(f) }, { res, mode => distilled.json_body<ChannelSectionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2452,6 +2498,7 @@ pub fn list_comments(req: ListCommentsRequest) -> CommentListResponse
     for item in req.part { distilled.push_query(mut target, "part", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListComments", method: "youtube/ListComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("parentId", distilled.told(req.parent_id)), ("textFormat", distilled.told(req.text_format)), ("pageToken", distilled.told(req.page_token)), ("id", distilled.told(req.id)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_comments_match(f) }, { res, mode => distilled.json_body<CommentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2555,6 +2602,7 @@ pub fn list_comment_threads(req: ListCommentThreadsRequest) -> CommentThreadList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListCommentThreads", method: "youtube/ListCommentThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/commentThreads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("id", distilled.told(req.id)), ("order", distilled.told(req.order)), ("videoId", distilled.told(req.video_id)), ("channelId", distilled.told(req.channel_id)), ("moderationStatus", distilled.told(req.moderation_status)), ("allThreadsRelatedToChannelId", distilled.told(req.all_threads_related_to_channel_id)), ("part", distilled.to_value(req.part)), ("maxResults", distilled.told(req.max_results)), ("searchTerms", distilled.told(req.search_terms)), ("textFormat", distilled.told(req.text_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_comment_threads_match(f) }, { res, mode => distilled.json_body<CommentThreadListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2625,6 +2673,7 @@ pub fn list_i18n_languages(req: ListI18nLanguagesRequest) -> I18nLanguageListRes
     for item in req.part { distilled.push_query(mut target, "part", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListI18nLanguages", method: "youtube/ListI18nLanguages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/i18nLanguages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("hl", distilled.told(req.hl)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_i18n_languages_match(f) }, { res, mode => distilled.json_body<I18nLanguageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2660,6 +2709,7 @@ pub fn list_i18n_regions(req: ListI18nRegionsRequest) -> I18nRegionListResponse
     for item in req.part { distilled.push_query(mut target, "part", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListI18nRegions", method: "youtube/ListI18nRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/i18nRegions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("hl", distilled.told(req.hl)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_i18n_regions_match(f) }, { res, mode => distilled.json_body<I18nRegionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2716,6 +2766,7 @@ pub fn list_live_broadcasts(req: ListLiveBroadcastsRequest) -> LiveBroadcastList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListLiveBroadcasts", method: "youtube/ListLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mine", distilled.told(req.mine)), ("part", distilled.to_value(req.part)), ("maxResults", distilled.told(req.max_results)), ("broadcastType", distilled.told(req.broadcast_type)), ("id", distilled.told(req.id)), ("broadcastStatus", distilled.told(req.broadcast_status)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("pageToken", distilled.told(req.page_token)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_live_broadcasts_match(f) }, { res, mode => distilled.json_body<LiveBroadcastListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2803,6 +2854,7 @@ pub fn list_live_chat_messages(req: ListLiveChatMessagesRequest) -> LiveChatMess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListLiveChatMessages", method: "youtube/ListLiveChatMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("liveChatId", distilled.to_value(req.live_chat_id)), ("hl", distilled.told(req.hl)), ("part", distilled.to_value(req.part)), ("maxResults", distilled.told(req.max_results)), ("profileImageSize", distilled.told(req.profile_image_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_live_chat_messages_match(f) }, { res, mode => distilled.json_body<LiveChatMessageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2878,6 +2930,7 @@ pub fn list_live_chat_moderators(req: ListLiveChatModeratorsRequest) -> LiveChat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListLiveChatModerators", method: "youtube/ListLiveChatModerators", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/moderators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("part", distilled.to_value(req.part)), ("liveChatId", distilled.to_value(req.live_chat_id)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_live_chat_moderators_match(f) }, { res, mode => distilled.json_body<LiveChatModeratorListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2962,6 +3015,7 @@ pub fn list_live_streams(req: ListLiveStreamsRequest) -> LiveStreamListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListLiveStreams", method: "youtube/ListLiveStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("pageToken", distilled.told(req.page_token)), ("id", distilled.told(req.id)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("maxResults", distilled.told(req.max_results)), ("mine", distilled.told(req.mine))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_live_streams_match(f) }, { res, mode => distilled.json_body<LiveStreamListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3044,6 +3098,7 @@ pub fn list_members(req: ListMembersRequest) -> MemberListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListMembers", method: "youtube/ListMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mode", distilled.told(req.mode)), ("pageToken", distilled.told(req.page_token)), ("hasAccessToLevel", distilled.told(req.has_access_to_level)), ("filterByMemberChannelId", distilled.told(req.filter_by_member_channel_id)), ("part", distilled.to_value(req.part)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<MemberListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3171,7 @@ pub fn list_memberships_levels(req: ListMembershipsLevelsRequest) -> Memberships
     for item in req.part { distilled.push_query(mut target, "part", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListMembershipsLevels", method: "youtube/ListMembershipsLevels", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/membershipsLevels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memberships_levels_match(f) }, { res, mode => distilled.json_body<MembershipsLevelListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3167,6 +3223,7 @@ pub fn list_playlist_images(req: ListPlaylistImagesRequest) -> PlaylistImageList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListPlaylistImages", method: "youtube/ListPlaylistImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.told(req.part)), ("maxResults", distilled.told(req.max_results)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.told(req.parent)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_playlist_images_match(f) }, { res, mode => distilled.json_body<PlaylistImageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3254,6 +3311,7 @@ pub fn list_playlist_items(req: ListPlaylistItemsRequest) -> PlaylistItemListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListPlaylistItems", method: "youtube/ListPlaylistItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("playlistId", distilled.told(req.playlist_id)), ("pageToken", distilled.told(req.page_token)), ("id", distilled.told(req.id)), ("videoId", distilled.told(req.video_id)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_playlist_items_match(f) }, { res, mode => distilled.json_body<PlaylistItemListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3349,6 +3407,7 @@ pub fn list_playlists(req: ListPlaylistsRequest) -> PlaylistListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListPlaylists", method: "youtube/ListPlaylists", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("mine", distilled.told(req.mine)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("hl", distilled.told(req.hl)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("id", distilled.told(req.id)), ("channelId", distilled.told(req.channel_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_playlists_match(f) }, { res, mode => distilled.json_body<PlaylistListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3501,6 +3560,7 @@ pub fn list_search(req: ListSearchRequest) -> SearchListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListSearch", method: "youtube/ListSearch", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("videoType", distilled.told(req.video_type)), ("locationRadius", distilled.told(req.location_radius)), ("videoSyndicated", distilled.told(req.video_syndicated)), ("type", distilled.told(req.r#type)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("publishedBefore", distilled.told(req.published_before)), ("forContentOwner", distilled.told(req.for_content_owner)), ("relevanceLanguage", distilled.told(req.relevance_language)), ("publishedAfter", distilled.told(req.published_after)), ("videoDuration", distilled.told(req.video_duration)), ("videoDefinition", distilled.told(req.video_definition)), ("channelType", distilled.told(req.channel_type)), ("videoDimension", distilled.told(req.video_dimension)), ("maxResults", distilled.told(req.max_results)), ("location", distilled.told(req.location)), ("regionCode", distilled.told(req.region_code)), ("q", distilled.told(req.q)), ("forMine", distilled.told(req.for_mine)), ("videoEmbeddable", distilled.told(req.video_embeddable)), ("safeSearch", distilled.told(req.safe_search)), ("videoPaidProductPlacement", distilled.told(req.video_paid_product_placement)), ("topicId", distilled.told(req.topic_id)), ("eventType", distilled.told(req.event_type)), ("videoCategoryId", distilled.told(req.video_category_id)), ("videoLicense", distilled.told(req.video_license)), ("part", distilled.to_value(req.part)), ("videoCaption", distilled.told(req.video_caption)), ("forDeveloper", distilled.told(req.for_developer)), ("pageToken", distilled.told(req.page_token)), ("channelId", distilled.told(req.channel_id)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_search_match(f) }, { res, mode => distilled.json_body<SearchListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3602,6 +3662,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> SubscriptionListResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListSubscriptions", method: "youtube/ListSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mine", distilled.told(req.mine)), ("maxResults", distilled.told(req.max_results)), ("myRecentSubscribers", distilled.told(req.my_recent_subscribers)), ("forChannelId", distilled.told(req.for_channel_id)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("mySubscribers", distilled.told(req.my_subscribers)), ("channelId", distilled.told(req.channel_id)), ("order", distilled.told(req.order)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("pageToken", distilled.told(req.page_token)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<SubscriptionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3683,6 +3744,7 @@ pub fn list_super_chat_events(req: ListSuperChatEventsRequest) -> SuperChatEvent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListSuperChatEvents", method: "youtube/ListSuperChatEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/superChatEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("hl", distilled.told(req.hl)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_super_chat_events_match(f) }, { res, mode => distilled.json_body<SuperChatEventListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3754,6 +3816,7 @@ pub fn list_third_party_links(req: ListThirdPartyLinksRequest) -> ThirdPartyLink
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListThirdPartyLinks", method: "youtube/ListThirdPartyLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/thirdPartyLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("externalChannelId", distilled.told(req.external_channel_id)), ("part", distilled.to_value(req.part)), ("type", distilled.told(req.r#type)), ("linkingToken", distilled.told_secret(req.linking_token is .Some(_)))], ["linkingToken"], ["linkingToken"], []) }
     match move distilled.execute(op, to, call, { f => list_third_party_links_match(f) }, { res, mode => distilled.json_body<ThirdPartyLinkListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3789,6 +3852,7 @@ pub fn list_video_abuse_report_reasons(req: ListVideoAbuseReportReasonsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListVideoAbuseReportReasons", method: "youtube/ListVideoAbuseReportReasons", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videoAbuseReportReasons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("hl", distilled.told(req.hl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_video_abuse_report_reasons_match(f) }, { res, mode => distilled.json_body<VideoAbuseReportReasonListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3831,6 +3895,7 @@ pub fn list_video_categories(req: ListVideoCategoriesRequest) -> VideoCategoryLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListVideoCategories", method: "youtube/ListVideoCategories", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videoCategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("regionCode", distilled.told(req.region_code)), ("hl", distilled.told(req.hl)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_video_categories_match(f) }, { res, mode => distilled.json_body<VideoCategoryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3902,6 +3967,7 @@ pub fn list_videos(req: ListVideosRequest) -> VideoListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.ListVideos", method: "youtube/ListVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("pageToken", distilled.told(req.page_token)), ("part", distilled.to_value(req.part)), ("hl", distilled.told(req.hl)), ("videoCategoryId", distilled.told(req.video_category_id)), ("id", distilled.told(req.id)), ("maxResults", distilled.told(req.max_results)), ("myRating", distilled.told(req.my_rating)), ("maxHeight", distilled.told(req.max_height)), ("regionCode", distilled.told(req.region_code)), ("locale", distilled.told(req.locale)), ("chart", distilled.told(req.chart)), ("maxWidth", distilled.told(req.max_width))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_videos_match(f) }, { res, mode => distilled.json_body<VideoListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3966,6 +4032,7 @@ pub fn mark_as_spam_comments(req: MarkAsSpamCommentsRequest) -> ()
     for item in req.id { distilled.push_query(mut target, "id", item) }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.MarkAsSpamComments", method: "youtube/MarkAsSpamComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/comments/markAsSpam"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_as_spam_comments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4006,6 +4073,7 @@ pub fn rate_videos(req: RateVideosRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.RateVideos", method: "youtube/RateVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos/rate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("rating", distilled.to_value(req.rating)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rate_videos_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4053,6 +4121,7 @@ pub fn report_abuse_videos(req: ReportAbuseVideosRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.ReportAbuseVideos", method: "youtube/ReportAbuseVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos/reportAbuse"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => report_abuse_videos_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4096,6 +4165,7 @@ pub fn set_moderation_status_comments(req: SetModerationStatusCommentsRequest) -
     distilled.push_query(mut target, "moderationStatus", req.moderation_status.to_str())
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.SetModerationStatusComments", method: "youtube/SetModerationStatusComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/comments/setModerationStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("banAuthor", distilled.told(req.ban_author)), ("id", distilled.to_value(req.id)), ("moderationStatus", distilled.to_value(req.moderation_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_moderation_status_comments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4150,6 +4220,7 @@ pub fn set_thumbnails(req: SetThumbnailsRequest) -> ThumbnailSetResponse
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.SetThumbnails", method: "youtube/SetThumbnails", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/thumbnails/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("videoId", distilled.to_value(req.video_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_thumbnails_match(f) }, { res, mode => distilled.json_body<ThumbnailSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4180,6 +4251,7 @@ pub fn set_thumbnails_open(req: SetThumbnailsRequest, file: distilled.SessionFil
     let media_target: str = "upload/youtube/v3/thumbnails/set"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.SetThumbnails", method: "youtube/SetThumbnails", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/thumbnails/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("videoId", distilled.to_value(req.video_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_thumbnails_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4255,6 +4327,7 @@ pub fn set_watermarks(req: SetWatermarksRequest) -> ()
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.SetWatermarks", method: "youtube/SetWatermarks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/watermarks/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_watermarks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4295,6 +4368,7 @@ pub fn set_watermarks_open(req: SetWatermarksRequest, file: distilled.SessionFil
     let media_target: str = "upload/youtube/v3/watermarks/set"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.SetWatermarks", method: "youtube/SetWatermarks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/watermarks/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.to_value(req.channel_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_watermarks_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4371,6 +4445,7 @@ pub fn stream_youtube_v3_live_chat_messages(req: StreamYoutubeV3LiveChatMessages
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtube.StreamYoutubeV3LiveChatMessages", method: "youtube/StreamYoutubeV3LiveChatMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/messages/stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("hl", distilled.told(req.hl)), ("part", distilled.told(req.part)), ("profileImageSize", distilled.told(req.profile_image_size)), ("liveChatId", distilled.told(req.live_chat_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stream_youtube_v3_live_chat_messages_match(f) }, { res, mode => distilled.json_body<LiveChatMessageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4450,6 +4525,7 @@ pub fn transition_live_broadcasts(req: TransitionLiveBroadcastsRequest) -> LiveB
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.TransitionLiveBroadcasts", method: "youtube/TransitionLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts/transition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("part", distilled.to_value(req.part)), ("broadcastStatus", distilled.to_value(req.broadcast_status)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transition_live_broadcasts_match(f) }, { res, mode => distilled.json_body<LiveBroadcast>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4492,6 +4568,7 @@ pub fn transition_live_chat_messages(req: TransitionLiveChatMessagesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.TransitionLiveChatMessages", method: "youtube/TransitionLiveChatMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveChat/messages/transition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("status", distilled.told(req.status)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transition_live_chat_messages_match(f) }, { res, mode => distilled.json_body<LiveChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4532,6 +4609,7 @@ pub fn unset_watermarks(req: UnsetWatermarksRequest) -> ()
     distilled.push_query(mut target, "channelId", req.channel_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Youtube.UnsetWatermarks", method: "youtube/UnsetWatermarks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/watermarks/unset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unset_watermarks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4598,6 +4676,7 @@ pub fn update_captions(req: UpdateCaptionsRequest) -> Caption
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.UpdateCaptions", method: "youtube/UpdateCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("sync", distilled.told(req.sync)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_captions_match(f) }, { res, mode => distilled.json_body<Caption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4643,6 +4722,7 @@ pub fn update_captions_open(req: UpdateCaptionsRequest, file: distilled.SessionF
     let media_target: str = "upload/youtube/v3/captions"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.UpdateCaptions", method: "youtube/UpdateCaptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOf", distilled.told(req.on_behalf_of)), ("sync", distilled.told(req.sync)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_captions_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4732,6 +4812,7 @@ pub fn update_channels(req: UpdateChannelsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateChannels", method: "youtube/UpdateChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4792,6 +4873,7 @@ pub fn update_channel_sections(req: UpdateChannelSectionsRequest) -> ChannelSect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateChannelSections", method: "youtube/UpdateChannelSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/channelSections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_sections_match(f) }, { res, mode => distilled.json_body<ChannelSection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4841,6 +4923,7 @@ pub fn update_comments(req: UpdateCommentsRequest) -> Comment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateComments", method: "youtube/UpdateComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4911,6 +4994,7 @@ pub fn update_live_broadcasts(req: UpdateLiveBroadcastsRequest) -> LiveBroadcast
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateLiveBroadcasts", method: "youtube/UpdateLiveBroadcasts", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveBroadcasts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_live_broadcasts_match(f) }, { res, mode => distilled.json_body<LiveBroadcast>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4974,6 +5058,7 @@ pub fn update_live_streams(req: UpdateLiveStreamsRequest) -> LiveStream
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateLiveStreams", method: "youtube/UpdateLiveStreams", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/liveStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwnerChannel", distilled.told(req.on_behalf_of_content_owner_channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_live_streams_match(f) }, { res, mode => distilled.json_body<LiveStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5035,6 +5120,7 @@ pub fn update_playlist_images(req: UpdatePlaylistImagesRequest) -> PlaylistImage
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://youtube.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Youtube.UpdatePlaylistImages", method: "youtube/UpdatePlaylistImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.told(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_playlist_images_match(f) }, { res, mode => distilled.json_body<PlaylistImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5075,6 +5161,7 @@ pub fn update_playlist_images_open(req: UpdatePlaylistImagesRequest, file: disti
     let media_target: str = "upload/youtube/v3/playlistImages"
     call = distilled.open_session_call(mut to, call, media_target, "https://youtube.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Youtube.UpdatePlaylistImages", method: "youtube/UpdatePlaylistImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.told(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_playlist_images_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5150,6 +5237,7 @@ pub fn update_playlist_items(req: UpdatePlaylistItemsRequest) -> PlaylistItem
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdatePlaylistItems", method: "youtube/UpdatePlaylistItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlistItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_playlist_items_match(f) }, { res, mode => distilled.json_body<PlaylistItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5212,6 +5300,7 @@ pub fn update_playlists(req: UpdatePlaylistsRequest) -> Playlist
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdatePlaylists", method: "youtube/UpdatePlaylists", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/playlists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("part", distilled.to_value(req.part))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_playlists_match(f) }, { res, mode => distilled.json_body<Playlist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5257,6 +5346,7 @@ pub fn update_third_party_links(req: UpdateThirdPartyLinksRequest) -> ThirdParty
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateThirdPartyLinks", method: "youtube/UpdateThirdPartyLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/thirdPartyLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("externalChannelId", distilled.told(req.external_channel_id))], ["linkingToken"], ["linkingToken"], []) }
     match move distilled.execute(op, to, call, { f => update_third_party_links_match(f) }, { res, mode => distilled.json_body<ThirdPartyLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5336,6 +5426,7 @@ pub fn update_videos(req: UpdateVideosRequest) -> Video
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Youtube.UpdateVideos", method: "youtube/UpdateVideos", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtube")), ("url.template", .Str("youtube/v3/videos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("part", distilled.to_value(req.part)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_videos_match(f) }, { res, mode => distilled.json_body<Video>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

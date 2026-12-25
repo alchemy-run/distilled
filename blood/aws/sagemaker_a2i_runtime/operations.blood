@@ -31,6 +31,7 @@ pub fn delete_human_loop(req: DeleteHumanLoopRequest) -> ()
     distilled.push_label(mut target, "HumanLoopName", req.human_loop_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerA2IRuntime.DeleteHumanLoop", method: "SageMakerA2IRuntime/DeleteHumanLoop", system: "aws-api", attributes: [("url.template", .Str("/human-loops/{HumanLoopName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HumanLoopName", distilled.to_value(req.human_loop_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_human_loop_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn describe_human_loop(req: DescribeHumanLoopRequest) -> DescribeHumanLoopRe
     distilled.push_label(mut target, "HumanLoopName", req.human_loop_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerA2IRuntime.DescribeHumanLoop", method: "SageMakerA2IRuntime/DescribeHumanLoop", system: "aws-api", attributes: [("url.template", .Str("/human-loops/{HumanLoopName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("HumanLoopName", distilled.to_value(req.human_loop_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_human_loop_match(f) }, { res, mode => distilled.json_body<DescribeHumanLoopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn list_human_loops(req: ListHumanLoopsRequest) -> ListHumanLoopsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerA2IRuntime.ListHumanLoops", method: "SageMakerA2IRuntime/ListHumanLoops", system: "aws-api", attributes: [("url.template", .Str("/human-loops"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CreationTimeAfter", distilled.told(req.creation_time_after)), ("CreationTimeBefore", distilled.told(req.creation_time_before)), ("FlowDefinitionArn", distilled.to_value(req.flow_definition_arn)), ("SortOrder", distilled.told(req.sort_order)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_human_loops_match(f) }, { res, mode => distilled.json_body<ListHumanLoopsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +197,7 @@ pub fn start_human_loop(req: StartHumanLoopRequest) -> StartHumanLoopResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerA2IRuntime.StartHumanLoop", method: "SageMakerA2IRuntime/StartHumanLoop", system: "aws-api", attributes: [("url.template", .Str("/human-loops"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_human_loop_match(f) }, { res, mode => distilled.json_body<StartHumanLoopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +238,7 @@ pub fn stop_human_loop(req: StopHumanLoopRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerA2IRuntime.StopHumanLoop", method: "SageMakerA2IRuntime/StopHumanLoop", system: "aws-api", attributes: [("url.template", .Str("/human-loops/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_human_loop_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

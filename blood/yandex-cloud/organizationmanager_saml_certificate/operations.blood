@@ -24,6 +24,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> CreateCertificateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateCertificate", method: "CertificateService/CreateCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> DeleteCertificateRes
     distilled.push_label(mut target, "certificateId", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCertificate", method: "CertificateService/DeleteCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/certificates/{certificateId}")), ("yandex_cloud.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     distilled.push_label(mut target, "certificateId", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCertificate", method: "CertificateService/GetCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/certificates/{certificateId}")), ("yandex_cloud.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCertificates", method: "CertificateService/ListCertificates", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.told(req.federation_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "CertificateService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/certificates/{certificateId}/operations")), ("yandex_cloud.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.to_value(req.certificate_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -195,6 +200,7 @@ pub fn update_certificate(req: UpdateCertificateRequest) -> UpdateCertificateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateCertificate", method: "CertificateService/UpdateCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/saml/certificates/{certificateId}")), ("yandex_cloud.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

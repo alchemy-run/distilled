@@ -22,6 +22,7 @@ pub fn create_trunk_connection_ticket(req: CreateTrunkConnectionTicketRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateTrunkConnectionTicket", method: "TrunkConnectionTicketService/CreateTrunkConnectionTicket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnectionTickets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateTrunkConnectionTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn get_trunk_connection_ticket(req: GetTrunkConnectionTicketRequest) -> GetT
     distilled.push_label(mut target, "ticketId", req.ticket_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTrunkConnectionTicket", method: "TrunkConnectionTicketService/GetTrunkConnectionTicket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnectionTickets/{ticketId}")), ("yandex_cloud.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTrunkConnectionTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn list_trunk_connection_tickets(req: ListTrunkConnectionTicketsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTrunkConnectionTickets", method: "TrunkConnectionTicketService/ListTrunkConnectionTickets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnectionTickets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTrunkConnectionTicketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn revoke_trunk_connection_ticket(req: RevokeTrunkConnectionTicketRequest) -
     target.push(":revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.RevokeTrunkConnectionTicket", method: "TrunkConnectionTicketService/RevokeTrunkConnectionTicket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/trunkConnectionTickets/{ticketId}:revoke")), ("yandex_cloud.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticketId", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RevokeTrunkConnectionTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

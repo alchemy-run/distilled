@@ -43,6 +43,7 @@ pub fn create_accounts_custom_apps(req: CreateAccountsCustomAppsRequest) -> Cust
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://playcustomapp.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Playcustomapp.CreateAccountsCustomApps", method: "playcustomapp/CreateAccountsCustomApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("playcustomapp")), ("url.template", .Str("playcustomapp/v1/accounts/{account}/customApps")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_custom_apps_match(f) }, { res, mode => distilled.json_body<CustomApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_accounts_custom_apps_open(req: CreateAccountsCustomAppsRequest, fi
     media_target.push("/customApps")
     call = distilled.open_session_call(mut to, call, media_target, "https://playcustomapp.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Playcustomapp.CreateAccountsCustomApps", method: "playcustomapp/CreateAccountsCustomApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("playcustomapp")), ("url.template", .Str("playcustomapp/v1/accounts/{account}/customApps")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_custom_apps_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

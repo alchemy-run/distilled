@@ -33,6 +33,7 @@ pub fn troubleshoot_error_iam(req: TroubleshootErrorIamRequest) -> GoogleCloudPo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Policytroubleshooter.TroubleshootErrorIam", method: "policytroubleshooter/TroubleshootErrorIam", system: "gcp-api", attributes: [("gcp.client.service", .Str("policytroubleshooter")), ("url.template", .Str("v3beta/iam:troubleshootError"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => troubleshoot_error_iam_match(f) }, { res, mode => distilled.json_body<GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyErrorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn troubleshoot_iam(req: TroubleshootIamRequest) -> GoogleCloudPolicytrouble
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Policytroubleshooter.TroubleshootIam", method: "policytroubleshooter/TroubleshootIam", system: "gcp-api", attributes: [("gcp.client.service", .Str("policytroubleshooter")), ("url.template", .Str("v3beta/iam:troubleshoot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => troubleshoot_iam_match(f) }, { res, mode => distilled.json_body<GoogleCloudPolicytroubleshooterIamV3betaTroubleshootIamPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

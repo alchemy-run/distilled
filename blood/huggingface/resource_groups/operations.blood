@@ -27,6 +27,7 @@ pub fn add_users(req: AddUsersRequest) -> AddUsersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.AddUsers", method: "ResourceGroups/AddUsers", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/users")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<AddUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn change_user_role(req: ChangeUserRoleRequest) -> ChangeUserRoleResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ChangeUserRole", method: "ResourceGroups/ChangeUserRole", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/users/{username}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone())), ("huggingface.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ChangeUserRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn create_resource_group(req: CreateResourceGroupRequest) -> CreateResourceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateResourceGroup", method: "ResourceGroups/CreateResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn delete_resource_group(req: DeleteResourceGroupRequest) -> DeleteResourceG
     distilled.push_label(mut target, "resourceGroupId", req.resource_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteResourceGroup", method: "ResourceGroups/DeleteResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<DeleteResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn get_resource_group(req: GetResourceGroupRequest) -> GetResourceGroupRespo
     distilled.push_label(mut target, "resourceGroupId", req.resource_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetResourceGroup", method: "ResourceGroups/GetResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn get_resource_groups(req: GetResourceGroupsRequest) -> Vec<GetResourceGrou
     target.push("/resource-groups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetResourceGroups", method: "ResourceGroups/GetResourceGroups", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetResourceGroupsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn get_resource_group_settings(req: GetResourceGroupSettingsRequest) -> GetR
     target.push("/resource-groups/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetResourceGroupSettings", method: "ResourceGroups/GetResourceGroupSettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/settings")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetResourceGroupSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn invite_external_user(req: InviteExternalUserRequest) -> InviteExternalUse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.InviteExternalUser", method: "ResourceGroups/InviteExternalUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/invite")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<InviteExternalUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -204,6 +212,7 @@ pub fn join_configure_auto(req: JoinConfigureAutoRequest) -> JoinConfigureAutoRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.JoinConfigureAuto", method: "ResourceGroups/JoinConfigureAuto", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/settings")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<JoinConfigureAutoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -232,6 +241,7 @@ pub fn link_scim_group(req: LinkScimGroupRequest) -> Vec<LinkScimGroupResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.LinkScimGroup", method: "ResourceGroups/LinkScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<LinkScimGroupResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -250,6 +260,7 @@ pub fn list_pending_invitations(req: ListPendingInvitationsRequest) -> Vec<ListP
     target.push("/invitations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListPendingInvitations", method: "ResourceGroups/ListPendingInvitations", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/invitations")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListPendingInvitationsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -270,6 +281,7 @@ pub fn remove_user(req: RemoveUserRequest) -> RemoveUserResponse
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.RemoveUser", method: "ResourceGroups/RemoveUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/users/{username}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone())), ("huggingface.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<RemoveUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -290,6 +302,7 @@ pub fn resend_invitation(req: ResendInvitationRequest) -> ResendInvitationRespon
     target.push("/resend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.ResendInvitation", method: "ResourceGroups/ResendInvitation", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/invitation/{id}/resend")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ResendInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -309,6 +322,7 @@ pub fn revoke_invitation(req: RevokeInvitationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.RevokeInvitation", method: "ResourceGroups/RevokeInvitation", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}/invitation/{id}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone())), ("huggingface.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -329,6 +343,7 @@ pub fn unlink_scim_group(req: UnlinkScimGroupRequest) -> Vec<UnlinkScimGroupResp
     distilled.push_label(mut target, "resourceGroupId", req.resource_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.UnlinkScimGroup", method: "ResourceGroups/UnlinkScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<UnlinkScimGroupResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -356,6 +371,7 @@ pub fn update_resource_group(req: UpdateResourceGroupRequest) -> UpdateResourceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateResourceGroup", method: "ResourceGroups/UpdateResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/{resourceGroupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("resourceGroupId", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -381,6 +397,7 @@ pub fn update_resource_group_settings(req: UpdateResourceGroupSettingsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateResourceGroupSettings", method: "ResourceGroups/UpdateResourceGroupSettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/resource-groups/settings")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateResourceGroupSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

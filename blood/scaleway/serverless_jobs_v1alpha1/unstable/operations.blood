@@ -38,6 +38,7 @@ pub fn create_job_definition(req: CreateJobDefinitionRequest) -> JobDefinition
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateJobDefinition", method: "ServerlessJobsV1alpha1/CreateJobDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JobDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn create_job_definition_secrets(req: CreateJobDefinitionSecretsRequest) -> 
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateJobDefinitionSecrets", method: "ServerlessJobsV1alpha1/CreateJobDefinitionSecrets", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateJobDefinitionSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -89,6 +91,7 @@ pub fn delete_job_definition(req: DeleteJobDefinitionRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteJobDefinition", method: "ServerlessJobsV1alpha1/DeleteJobDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn delete_job_definition_secret(req: DeleteJobDefinitionSecretRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteJobDefinitionSecret", method: "ServerlessJobsV1alpha1/DeleteJobDefinitionSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn get_job_definition(req: GetJobDefinitionRequest) -> JobDefinition
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetJobDefinition", method: "ServerlessJobsV1alpha1/GetJobDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JobDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn get_job_definition_secret(req: GetJobDefinitionSecretRequest) -> Option<s
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetJobDefinitionSecret", method: "ServerlessJobsV1alpha1/GetJobDefinitionSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -181,6 +187,7 @@ pub fn get_job_run(req: GetJobRunRequest) -> JobRun
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetJobRun", method: "ServerlessJobsV1alpha1/GetJobRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_run_id", distilled.to_value(req.job_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JobRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -217,6 +224,7 @@ pub fn list_job_definitions(req: ListJobDefinitionsRequest) -> ListJobDefinition
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListJobDefinitions", method: "ServerlessJobsV1alpha1/ListJobDefinitions", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListJobDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -274,6 +282,7 @@ pub fn list_job_definition_secrets(req: ListJobDefinitionSecretsRequest) -> List
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListJobDefinitionSecrets", method: "ServerlessJobsV1alpha1/ListJobDefinitionSecrets", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListJobDefinitionSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -319,6 +328,7 @@ pub fn list_job_runs(req: ListJobRunsRequest) -> ListJobRunsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListJobRuns", method: "ServerlessJobsV1alpha1/ListJobRuns", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("job_definition_id", distilled.told(req.job_definition_id)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("state", distilled.told(req.state)), ("states", distilled.told(req.states))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListJobRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -384,6 +394,7 @@ pub fn start_job_definition(req: StartJobDefinitionRequest) -> StartJobDefinitio
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.StartJobDefinition", method: "ServerlessJobsV1alpha1/StartJobDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<StartJobDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -407,6 +418,7 @@ pub fn stop_job_run(req: StopJobRunRequest) -> JobRun
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.StopJobRun", method: "ServerlessJobsV1alpha1/StopJobRun", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_run_id", distilled.to_value(req.job_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JobRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -444,6 +456,7 @@ pub fn update_job_definition(req: UpdateJobDefinitionRequest) -> JobDefinition
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateJobDefinition", method: "ServerlessJobsV1alpha1/UpdateJobDefinition", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JobDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -476,6 +489,7 @@ pub fn update_job_definition_secret(req: UpdateJobDefinitionSecretRequest) -> Op
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateJobDefinitionSecret", method: "ServerlessJobsV1alpha1/UpdateJobDefinitionSecret", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("job_definition_id", distilled.to_value(req.job_definition_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

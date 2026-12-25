@@ -21,6 +21,7 @@ pub fn get_vrack_service_resource(req: GetVrackServiceResourceRequest) -> VrackS
     distilled.push_label(mut target, "vrackServicesId", req.vrack_services_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackServiceResource", method: "Vrackservices/GetVrackServiceResource", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/resource/{vrackServicesId}")), ("ovh.vrack_services_id", .Str(req.vrack_services_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrackServicesId", distilled.to_value(req.vrack_services_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vrack_service_resource_match(f) }, { res, mode => distilled.json_body<VrackServicesVrackServicesWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -46,6 +47,7 @@ pub fn get_vrack_service_resource_task(req: GetVrackServiceResourceTaskRequest) 
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackServiceResourceTask", method: "Vrackservices/GetVrackServiceResourceTask", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/resource/{vrackServicesId}/task/{taskId}")), ("ovh.vrack_services_id", .Str(req.vrack_services_id.clone())), ("ovh.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrackServicesId", distilled.to_value(req.vrack_services_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vrack_service_resource_task_match(f) }, { res, mode => distilled.json_body<CommonTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +73,7 @@ pub fn list_vrack_service_reference_compatible_managed_service_type(req: ListVra
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVrackServiceReferenceCompatibleManagedServiceType", method: "Vrackservices/ListVrackServiceReferenceCompatibleManagedServiceType", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/reference/compatibleManagedServiceType"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn list_vrack_service_reference_region(req: ListVrackServiceReferenceRegionR
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVrackServiceReferenceRegion", method: "Vrackservices/ListVrackServiceReferenceRegion", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/reference/region"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VrackServicesRegion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn list_vrack_service_resource(req: ListVrackServiceResourceRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVrackServiceResource", method: "Vrackservices/ListVrackServiceResource", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VrackServicesVrackServicesWithIAM>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn list_vrack_service_resource_eligible_managed_service(req: ListVrackServic
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVrackServiceResourceEligibleManagedService", method: "Vrackservices/ListVrackServiceResourceEligibleManagedService", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/resource/{vrackServicesId}/eligibleManagedService")), ("ovh.vrack_services_id", .Str(req.vrack_services_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrackServicesId", distilled.to_value(req.vrack_services_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VrackServicesEligibleManagedService>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn list_vrack_service_resource_task(req: ListVrackServiceResourceTaskRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVrackServiceResourceTask", method: "Vrackservices/ListVrackServiceResourceTask", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/resource/{vrackServicesId}/task")), ("ovh.vrack_services_id", .Str(req.vrack_services_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrackServicesId", distilled.to_value(req.vrack_services_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CommonTask>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -219,6 +226,7 @@ pub fn put_vrack_service_resource(req: PutVrackServiceResourceRequest) -> VrackS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVrackServiceResource", method: "Vrackservices/PutVrackServiceResource", system: "ovh-api", attributes: [("url.template", .Str("/vrackServices/resource/{vrackServicesId}")), ("ovh.vrack_services_id", .Str(req.vrack_services_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vrackServicesId", distilled.to_value(req.vrack_services_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_vrack_service_resource_match(f) }, { res, mode => distilled.json_body<VrackServicesVrackServices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

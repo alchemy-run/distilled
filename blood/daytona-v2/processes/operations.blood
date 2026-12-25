@@ -24,6 +24,7 @@ pub fn cleanup_process(req: CleanupProcessRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.CleanupProcess", method: "Processes/CleanupProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cleanup_process_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_process(req: CreateProcessRequest) -> CreateProcessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateProcess", method: "Processes/CreateProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("waitMs", distilled.told(req.wait_ms)), ("logs", distilled.told(req.logs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_process_match(f) }, { res, mode => distilled.json_body<CreateProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_process(req: GetProcessRequest) -> GetProcessResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProcess", method: "Processes/GetProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_process_match(f) }, { res, mode => distilled.json_body<GetProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +150,7 @@ pub fn get_process_logs(req: GetProcessLogsRequest) -> ProcessLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProcessLogs", method: "Processes/GetProcessLogs", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/logs")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("encoding", distilled.told(req.encoding))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_process_logs_match(f) }, { res, mode => distilled.json_body<ProcessLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +186,7 @@ pub fn kill_processes(req: KillProcessesRequest) -> KillProcessesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.KillProcesses", method: "Processes/KillProcesses", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes:kill"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kill_processes_match(f) }, { res, mode => distilled.json_body<KillProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn list_processes(req: ListProcessesRequest) -> ProcessListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListProcesses", method: "Processes/ListProcesses", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("kind", distilled.told(req.kind)), ("sessionId", distilled.told(req.session_id)), ("name", distilled.told(req.name)), ("pid", distilled.told(req.pid)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { res, mode => distilled.json_body<ProcessListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)
@@ -248,6 +254,7 @@ pub fn resize_process(req: ResizeProcessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.ResizeProcess", method: "Processes/ResizeProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/resize")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_process_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +294,7 @@ pub fn signal_process(req: SignalProcessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SignalProcess", method: "Processes/SignalProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/signals")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => signal_process_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +327,7 @@ pub fn wait_process(req: WaitProcessRequest) -> ExitResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.WaitProcess", method: "Processes/WaitProcess", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/wait")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("timeoutMs", distilled.told(req.timeout_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_process_match(f) }, { res, mode => distilled.json_body<ExitResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +364,7 @@ pub fn write_process_stdin(req: WriteProcessStdinRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.WriteProcessStdin", method: "Processes/WriteProcessStdin", system: "daytona-v2-api", attributes: [("url.template", .Str("/processes/{id}/stdin")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_process_stdin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

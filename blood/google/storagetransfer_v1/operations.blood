@@ -47,6 +47,7 @@ pub fn cancel_transfer_operations(req: CancelTransferOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.CancelTransferOperations", method: "storagetransfer/CancelTransferOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_transfer_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn create_projects_agent_pools(req: CreateProjectsAgentPoolsRequest) -> Agen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.CreateProjectsAgentPools", method: "storagetransfer/CreateProjectsAgentPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/projects/{+projectId}/agentPools")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("agentPoolId", distilled.told(req.agent_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_agent_pools_match(f) }, { res, mode => distilled.json_body<AgentPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_transfer_jobs(req: CreateTransferJobsRequest) -> TransferJob
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.CreateTransferJobs", method: "storagetransfer/CreateTransferJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/transferJobs"))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["accessKeyId", "sasToken", "secretAccessKey"], ["accessKeyId", "sasToken", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => create_transfer_jobs_match(f) }, { res, mode => distilled.json_body<TransferJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +184,7 @@ pub fn delete_projects_agent_pools(req: DeleteProjectsAgentPoolsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagetransfer.DeleteProjectsAgentPools", method: "storagetransfer/DeleteProjectsAgentPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_agent_pools_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn delete_transfer_jobs(req: DeleteTransferJobsRequest) -> ()
     distilled.push_query(mut target, "projectId", req.project_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagetransfer.DeleteTransferJobs", method: "storagetransfer/DeleteTransferJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+jobName}")), ("gcp.job_name", .Str(req.job_name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobName", distilled.to_value(req.job_name)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_transfer_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +257,7 @@ pub fn get_google_service_accounts(req: GetGoogleServiceAccountsRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.GetGoogleServiceAccounts", method: "storagetransfer/GetGoogleServiceAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/googleServiceAccounts/{projectId}")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_service_accounts_match(f) }, { res, mode => distilled.json_body<GoogleServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +288,7 @@ pub fn get_projects_agent_pools(req: GetProjectsAgentPoolsRequest) -> AgentPool
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.GetProjectsAgentPools", method: "storagetransfer/GetProjectsAgentPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_agent_pools_match(f) }, { res, mode => distilled.json_body<AgentPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +320,7 @@ pub fn get_transfer_jobs(req: GetTransferJobsRequest) -> TransferJob
     distilled.push_query(mut target, "projectId", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.GetTransferJobs", method: "storagetransfer/GetTransferJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+jobName}")), ("gcp.job_name", .Str(req.job_name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("jobName", distilled.to_value(req.job_name))], [], ["accessKeyId", "sasToken", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => get_transfer_jobs_match(f) }, { res, mode => distilled.json_body<TransferJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +352,7 @@ pub fn get_transfer_operations(req: GetTransferOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.GetTransferOperations", method: "storagetransfer/GetTransferOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transfer_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +393,7 @@ pub fn list_projects_agent_pools(req: ListProjectsAgentPoolsRequest) -> ListAgen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.ListProjectsAgentPools", method: "storagetransfer/ListProjectsAgentPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/projects/{+projectId}/agentPools")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_agent_pools_match(f) }, { res, mode => distilled.json_body<ListAgentPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +446,7 @@ pub fn list_transfer_jobs(req: ListTransferJobsRequest) -> ListTransferJobsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.ListTransferJobs", method: "storagetransfer/ListTransferJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/transferJobs"))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.to_value(req.filter)), ("pageToken", distilled.told(req.page_token))], [], ["accessKeyId", "sasToken", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => list_transfer_jobs_match(f) }, { res, mode => distilled.json_body<ListTransferJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +504,7 @@ pub fn list_transfer_operations(req: ListTransferOperationsRequest) -> ListOpera
     distilled.push_query(mut target, "filter", req.filter)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagetransfer.ListTransferOperations", method: "storagetransfer/ListTransferOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.to_value(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transfer_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +564,7 @@ pub fn patch_projects_agent_pools(req: PatchProjectsAgentPoolsRequest) -> AgentP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.PatchProjectsAgentPools", method: "storagetransfer/PatchProjectsAgentPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_agent_pools_match(f) }, { res, mode => distilled.json_body<AgentPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +609,7 @@ pub fn patch_transfer_jobs(req: PatchTransferJobsRequest) -> TransferJob
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.PatchTransferJobs", method: "storagetransfer/PatchTransferJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+jobName}")), ("gcp.job_name", .Str(req.job_name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobName", distilled.to_value(req.job_name))], ["accessKeyId", "sasToken", "secretAccessKey"], ["accessKeyId", "sasToken", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_transfer_jobs_match(f) }, { res, mode => distilled.json_body<TransferJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +650,7 @@ pub fn pause_transfer_operations(req: PauseTransferOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.PauseTransferOperations", method: "storagetransfer/PauseTransferOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}:pause")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_transfer_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +691,7 @@ pub fn resume_transfer_operations(req: ResumeTransferOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.ResumeTransferOperations", method: "storagetransfer/ResumeTransferOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+name}:resume")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_transfer_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -719,6 +735,7 @@ pub fn run_transfer_jobs(req: RunTransferJobsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagetransfer.RunTransferJobs", method: "storagetransfer/RunTransferJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("storagetransfer")), ("url.template", .Str("v1/{+jobName}:run")), ("gcp.job_name", .Str(req.job_name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_transfer_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn associate_attribute_group(req: AssociateAttributeGroupRequest) -> Associa
     distilled.push_label(mut target, "attributeGroup", req.attribute_group)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.AssociateAttributeGroup", method: "ServiceCatalogAppRegistry/AssociateAttributeGroup", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/attribute-groups/{attributeGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("attributeGroup", distilled.to_value(req.attribute_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_attribute_group_match(f) }, { res, mode => distilled.json_body<AssociateAttributeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +104,7 @@ pub fn associate_resource(req: AssociateResourceRequest) -> AssociateResourceRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.AssociateResource", method: "ServiceCatalogAppRegistry/AssociateResource", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/resources/{resourceType}/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("resourceType", distilled.to_value(req.resource_type)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resource_match(f) }, { res, mode => distilled.json_body<AssociateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.CreateApplication", method: "ServiceCatalogAppRegistry/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +200,7 @@ pub fn create_attribute_group(req: CreateAttributeGroupRequest) -> CreateAttribu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.CreateAttributeGroup", method: "ServiceCatalogAppRegistry/CreateAttributeGroup", system: "aws-api", attributes: [("url.template", .Str("/attribute-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_attribute_group_match(f) }, { res, mode => distilled.json_body<CreateAttributeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> DeleteApplicationRes
     distilled.push_label(mut target, "application", req.application)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.DeleteApplication", method: "ServiceCatalogAppRegistry/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { res, mode => distilled.json_body<DeleteApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +267,7 @@ pub fn delete_attribute_group(req: DeleteAttributeGroupRequest) -> DeleteAttribu
     distilled.push_label(mut target, "attributeGroup", req.attribute_group)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.DeleteAttributeGroup", method: "ServiceCatalogAppRegistry/DeleteAttributeGroup", system: "aws-api", attributes: [("url.template", .Str("/attribute-groups/{attributeGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("attributeGroup", distilled.to_value(req.attribute_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_attribute_group_match(f) }, { res, mode => distilled.json_body<DeleteAttributeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +303,7 @@ pub fn disassociate_attribute_group(req: DisassociateAttributeGroupRequest) -> D
     distilled.push_label(mut target, "attributeGroup", req.attribute_group)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.DisassociateAttributeGroup", method: "ServiceCatalogAppRegistry/DisassociateAttributeGroup", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/attribute-groups/{attributeGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("attributeGroup", distilled.to_value(req.attribute_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_attribute_group_match(f) }, { res, mode => distilled.json_body<DisassociateAttributeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn disassociate_resource(req: DisassociateResourceRequest) -> DisassociateRe
     distilled.push_label(mut target, "resource", req.resource)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.DisassociateResource", method: "ServiceCatalogAppRegistry/DisassociateResource", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/resources/{resourceType}/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("resourceType", distilled.to_value(req.resource_type)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resource_match(f) }, { res, mode => distilled.json_body<DisassociateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +397,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "application", req.application)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.GetApplication", method: "ServiceCatalogAppRegistry/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +443,7 @@ pub fn get_associated_resource(req: GetAssociatedResourceRequest) -> GetAssociat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.GetAssociatedResource", method: "ServiceCatalogAppRegistry/GetAssociatedResource", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/resources/{resourceType}/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("resourceType", distilled.to_value(req.resource_type)), ("resource", distilled.to_value(req.resource)), ("nextToken", distilled.told(req.next_token)), ("resourceTagStatus", distilled.told(req.resource_tag_status)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_associated_resource_match(f) }, { res, mode => distilled.json_body<GetAssociatedResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +478,7 @@ pub fn get_attribute_group(req: GetAttributeGroupRequest) -> GetAttributeGroupRe
     distilled.push_label(mut target, "attributeGroup", req.attribute_group)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.GetAttributeGroup", method: "ServiceCatalogAppRegistry/GetAttributeGroup", system: "aws-api", attributes: [("url.template", .Str("/attribute-groups/{attributeGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("attributeGroup", distilled.to_value(req.attribute_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attribute_group_match(f) }, { res, mode => distilled.json_body<GetAttributeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +506,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     let target: str = "/configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.GetConfiguration", method: "ServiceCatalogAppRegistry/GetConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +539,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.ListApplications", method: "ServiceCatalogAppRegistry/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +612,7 @@ pub fn list_associated_attribute_groups(req: ListAssociatedAttributeGroupsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.ListAssociatedAttributeGroups", method: "ServiceCatalogAppRegistry/ListAssociatedAttributeGroups", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/attribute-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_attribute_groups_match(f) }, { res, mode => distilled.json_body<ListAssociatedAttributeGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +688,7 @@ pub fn list_associated_resources(req: ListAssociatedResourcesRequest) -> ListAss
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.ListAssociatedResources", method: "ServiceCatalogAppRegistry/ListAssociatedResources", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_resources_match(f) }, { res, mode => distilled.json_body<ListAssociatedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +757,7 @@ pub fn list_attribute_groups(req: ListAttributeGroupsRequest) -> ListAttributeGr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.ListAttributeGroups", method: "ServiceCatalogAppRegistry/ListAttributeGroups", system: "aws-api", attributes: [("url.template", .Str("/attribute-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attribute_groups_match(f) }, { res, mode => distilled.json_body<ListAttributeGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +830,7 @@ pub fn list_attribute_groups_for_application(req: ListAttributeGroupsForApplicat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.ListAttributeGroupsForApplication", method: "ServiceCatalogAppRegistry/ListAttributeGroupsForApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}/attribute-group-details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attribute_groups_for_application_match(f) }, { res, mode => distilled.json_body<ListAttributeGroupsForApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +896,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.ListTagsForResource", method: "ServiceCatalogAppRegistry/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +933,7 @@ pub fn put_configuration(req: PutConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.PutConfiguration", method: "ServiceCatalogAppRegistry/PutConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +974,7 @@ pub fn sync_resource(req: SyncResourceRequest) -> SyncResourceResponse
     distilled.push_label(mut target, "resource", req.resource)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.SyncResource", method: "ServiceCatalogAppRegistry/SyncResource", system: "aws-api", attributes: [("url.template", .Str("/sync/{resourceType}/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_resource_match(f) }, { res, mode => distilled.json_body<SyncResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1017,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.TagResource", method: "ServiceCatalogAppRegistry/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1051,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.UntagResource", method: "ServiceCatalogAppRegistry/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1072,6 +1094,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.UpdateApplication", method: "ServiceCatalogAppRegistry/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{application}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("application", distilled.to_value(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1138,7 @@ pub fn update_attribute_group(req: UpdateAttributeGroupRequest) -> UpdateAttribu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalogAppRegistry.UpdateAttributeGroup", method: "ServiceCatalogAppRegistry/UpdateAttributeGroup", system: "aws-api", attributes: [("url.template", .Str("/attribute-groups/{attributeGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("attributeGroup", distilled.to_value(req.attribute_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attribute_group_match(f) }, { res, mode => distilled.json_body<UpdateAttributeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

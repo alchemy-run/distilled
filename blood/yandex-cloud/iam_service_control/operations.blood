@@ -23,6 +23,7 @@ pub fn disable_service(req: DisableServiceRequest) -> DisableServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DisableService", method: "ServiceControlService/DisableService", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/service/{serviceId}:disable")), ("yandex_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DisableServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn enable_service(req: EnableServiceRequest) -> EnableServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.EnableService", method: "ServiceControlService/EnableService", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/service/{serviceId}:enable")), ("yandex_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EnableServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetService", method: "ServiceControlService/GetService", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/services/{serviceId}")), ("yandex_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id)), ("resource", distilled.told(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListServices", method: "ServiceControlService/ListServices", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.told(req.resource)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn resolve_agent(req: ResolveAgentRequest) -> ResolveAgentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveAgent", method: "ServiceControlService/ResolveAgent", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/service/{serviceId}/microservice/{microserviceId}")), ("yandex_cloud.service_id", .Str(req.service_id.clone())), ("yandex_cloud.microservice_id", .Str(req.microservice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id)), ("microserviceId", distilled.to_value(req.microservice_id)), ("resource", distilled.told(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

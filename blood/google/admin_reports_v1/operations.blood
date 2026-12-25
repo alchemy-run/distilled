@@ -36,6 +36,7 @@ pub fn get_customer_usage_reports(req: GetCustomerUsageReportsRequest) -> UsageR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetCustomerUsageReports", method: "admin/GetCustomerUsageReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/reports/v1/usage/dates/{date}")), ("gcp.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id)), ("date", distilled.to_value(req.date)), ("parameters", distilled.told(req.parameters)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_usage_reports_match(f) }, { res, mode => distilled.json_body<UsageReports>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn get_entity_usage_reports(req: GetEntityUsageReportsRequest) -> UsageRepor
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/reports/v1/usage/{entityType}/{entityKey}/dates/{date}")), ("gcp.entity_key", .Str(req.entity_key.clone())), ("gcp.date", .Str(req.date.clone()))]
     distilled.set_fact(mut facts, "gcp.entity_type", .Str(req.entity_type.to_str()))
     let op = described(distilled.Operation { name: "Admin.GetEntityUsageReports", method: "admin/GetEntityUsageReports", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filters", distilled.told(req.filters)), ("customerId", distilled.told(req.customer_id)), ("entityKey", distilled.to_value(req.entity_key)), ("pageToken", distilled.told(req.page_token)), ("entityType", distilled.to_value(req.entity_type)), ("maxResults", distilled.told(req.max_results)), ("date", distilled.to_value(req.date)), ("parameters", distilled.told(req.parameters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entity_usage_reports_match(f) }, { res, mode => distilled.json_body<UsageReports>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +175,7 @@ pub fn get_user_usage_report(req: GetUserUsageReportRequest) -> UsageReports
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetUserUsageReport", method: "admin/GetUserUsageReport", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/reports/v1/usage/users/{userKey}/dates/{date}")), ("gcp.user_key", .Str(req.user_key.clone())), ("gcp.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filters", distilled.told(req.filters)), ("userKey", distilled.to_value(req.user_key)), ("parameters", distilled.told(req.parameters)), ("orgUnitID", distilled.told(req.org_unit_id)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("date", distilled.to_value(req.date)), ("groupIdFilter", distilled.told(req.group_id_filter)), ("customerId", distilled.told(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_usage_report_match(f) }, { res, mode => distilled.json_body<UsageReports>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +278,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> Activities
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/reports/v1/activity/users/{userKey}/applications/{applicationName}")), ("gcp.user_key", .Str(req.user_key.clone()))]
     distilled.set_fact(mut facts, "gcp.application_name", .Str(req.application_name.to_str()))
     let op = described(distilled.Operation { name: "Admin.ListActivities", method: "admin/ListActivities", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("eventName", distilled.told(req.event_name)), ("userKey", distilled.to_value(req.user_key)), ("customerId", distilled.told(req.customer_id)), ("applicationName", distilled.to_value(req.application_name)), ("startTime", distilled.told(req.start_time)), ("applicationInfoFilter", distilled.told(req.application_info_filter)), ("statusFilter", distilled.told(req.status_filter)), ("agentInfoFilter", distilled.told(req.agent_info_filter)), ("orgUnitID", distilled.told(req.org_unit_id)), ("maxResults", distilled.told(req.max_results)), ("includeSensitiveData", distilled.told(req.include_sensitive_data)), ("resourceDetailsFilter", distilled.told(req.resource_details_filter)), ("networkInfoFilter", distilled.told(req.network_info_filter)), ("pageToken", distilled.told(req.page_token)), ("deviceFilter", distilled.told(req.device_filter)), ("actorIpAddress", distilled.told(req.actor_ip_address)), ("groupIdFilter", distilled.told(req.group_id_filter)), ("filters", distilled.told(req.filters)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activities_match(f) }, { res, mode => distilled.json_body<Activities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +357,7 @@ pub fn stop_channels(req: StopChannelsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.StopChannels", method: "admin/StopChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/reports_v1/channels/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_channels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +441,7 @@ pub fn watch_activities(req: WatchActivitiesRequest) -> Channel
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/reports/v1/activity/users/{userKey}/applications/{applicationName}/watch")), ("gcp.user_key", .Str(req.user_key.clone()))]
     distilled.set_fact(mut facts, "gcp.application_name", .Str(req.application_name.to_str()))
     let op = described(distilled.Operation { name: "Admin.WatchActivities", method: "admin/WatchActivities", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orgUnitID", distilled.told(req.org_unit_id)), ("customerId", distilled.told(req.customer_id)), ("applicationName", distilled.to_value(req.application_name)), ("actorIpAddress", distilled.told(req.actor_ip_address)), ("startTime", distilled.told(req.start_time)), ("filters", distilled.told(req.filters)), ("groupIdFilter", distilled.told(req.group_id_filter)), ("userKey", distilled.to_value(req.user_key)), ("endTime", distilled.told(req.end_time)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("eventName", distilled.told(req.event_name))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_activities_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

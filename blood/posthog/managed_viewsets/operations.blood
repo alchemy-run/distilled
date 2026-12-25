@@ -27,6 +27,7 @@ pub fn get_managed_viewset(req: GetManagedViewsetRequest) -> DataWarehouseManage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/managed_viewsets/{kind}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.kind", .Str(req.kind.to_str()))
     let op = described(distilled.Operation { name: "PostHog.GetManagedViewset", method: "ManagedViewsets/GetManagedViewset", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("kind", distilled.to_value(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_viewset_match(f) }, { res, mode => distilled.json_body<DataWarehouseManagedViewSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn update_managed_viewset(req: UpdateManagedViewsetRequest) -> DataWarehouse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/managed_viewsets/{kind}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.kind", .Str(req.kind.to_str()))
     let op = described(distilled.Operation { name: "PostHog.UpdateManagedViewset", method: "ManagedViewsets/UpdateManagedViewset", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("kind", distilled.to_value(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_viewset_match(f) }, { res, mode => distilled.json_body<DataWarehouseManagedViewSetUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

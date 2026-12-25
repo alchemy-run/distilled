@@ -29,6 +29,7 @@ pub fn cancel_bounty(req: CancelBountyRequest) -> Bounty
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.CancelBounty", method: "Bounties/CancelBounty", system: "whop-api", attributes: [("url.template", .Str("/bounties/{id}/cancel")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_bounty_match(f) }, { res, mode => distilled.json_body<Bounty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_bounty(req: CreateBountyRequest) -> Bounty
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateBounty", method: "Bounties/CreateBounty", system: "whop-api", attributes: [("url.template", .Str("/bounties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bounty_match(f) }, { res, mode => distilled.json_body<Bounty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn get_bounty(req: GetBountyRequest) -> Bounty
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetBounty", method: "Bounties/GetBounty", system: "whop-api", attributes: [("url.template", .Str("/bounties/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bounty_match(f) }, { res, mode => distilled.json_body<Bounty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn get_public_bounty_submission(req: GetPublicBountySubmissionRequest) -> Pu
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPublicBountySubmission", method: "Bounties/GetPublicBountySubmission", system: "whop-api", attributes: [("url.template", .Str("/bounties/{bounty_id}/submissions/{id}")), ("whop.bounty_id", .Str(req.bounty_id.clone())), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bounty_id", distilled.to_value(req.bounty_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_bounty_submission_match(f) }, { res, mode => distilled.json_body<PublicBountySubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn list_bounties(req: ListBountiesRequest) -> ListBountiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListBounties", method: "Bounties/ListBounties", system: "whop-api", attributes: [("url.template", .Str("/bounties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id)), ("status", distilled.told(req.status)), ("business_goal_type", distilled.told(req.business_goal_type)), ("country", distilled.told(req.country)), ("experience_id", distilled.told(req.experience_id)), ("query", distilled.told(req.query)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bounties_match(f) }, { res, mode => distilled.json_body<ListBountiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn list_public_bounty_submissions(req: ListPublicBountySubmissionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPublicBountySubmissions", method: "Bounties/ListPublicBountySubmissions", system: "whop-api", attributes: [("url.template", .Str("/bounties/{bounty_id}/submissions")), ("whop.bounty_id", .Str(req.bounty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bounty_id", distilled.to_value(req.bounty_id)), ("status", distilled.told(req.status)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_bounty_submissions_match(f) }, { res, mode => distilled.json_body<ListPublicBountySubmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +372,7 @@ pub fn update_bounty(req: UpdateBountyRequest) -> Bounty
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateBounty", method: "Bounties/UpdateBounty", system: "whop-api", attributes: [("url.template", .Str("/bounties/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bounty_match(f) }, { res, mode => distilled.json_body<Bounty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

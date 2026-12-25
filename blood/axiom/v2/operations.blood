@@ -34,6 +34,7 @@ pub fn create_annotation(req: CreateAnnotationRequest) -> Annotation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateAnnotation", method: "Axiom/CreateAnnotation", system: "axiom-api", attributes: [("url.template", .Str("/v2/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_annotation_match(f) }, { res, mode => distilled.json_body<Annotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_api_token(req: CreateAPITokenRequest) -> CreateAPITokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateAPIToken", method: "Axiom/CreateAPIToken", system: "axiom-api", attributes: [("url.template", .Str("/v2/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_api_token_match(f) }, { res, mode => distilled.json_body<CreateAPITokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn create_correlation(req: CreateCorrelationRequest) -> Correlation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateCorrelation", method: "Axiom/CreateCorrelation", system: "axiom-api", attributes: [("url.template", .Str("/v2/correlations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_correlation_match(f) }, { res, mode => distilled.json_body<Correlation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> DashboardWriteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateDashboard", method: "Axiom/CreateDashboard", system: "axiom-api", attributes: [("url.template", .Str("/v2/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +180,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateGroup", method: "Axiom/CreateGroup", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +212,7 @@ pub fn create_label(req: CreateLabelRequest) -> LabelSummary
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateLabel", method: "Axiom/CreateLabel", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_label_match(f) }, { res, mode => distilled.json_body<LabelSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +247,7 @@ pub fn create_map_field(req: CreateMapFieldRequest) -> MapField
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateMapField", method: "Axiom/CreateMapField", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/mapfields")), ("axiom.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_map_field_match(f) }, { res, mode => distilled.json_body<MapField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +279,7 @@ pub fn create_org(req: CreateOrgRequest) -> Org
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateOrg", method: "Axiom/CreateOrg", system: "axiom-api", attributes: [("url.template", .Str("/v2/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_match(f) }, { res, mode => distilled.json_body<Org>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +315,7 @@ pub fn create_role(req: CreateRoleRequest) -> CreateRoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateRole", method: "Axiom/CreateRole", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_match(f) }, { res, mode => distilled.json_body<CreateRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +351,7 @@ pub fn create_starred(req: CreateStarredRequest) -> CreateStarredResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateStarred", method: "Axiom/CreateStarred", system: "axiom-api", attributes: [("url.template", .Str("/v2/apl-starred-queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_starred_match(f) }, { res, mode => distilled.json_body<CreateStarredResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +391,7 @@ pub fn create_view(req: CreateViewRequest) -> View
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateView", method: "Axiom/CreateView", system: "axiom-api", attributes: [("url.template", .Str("/v2/views"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +426,7 @@ pub fn create_virtual_field(req: CreateVirtualFieldRequest) -> CreateVirtualFiel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.CreateVirtualField", method: "Axiom/CreateVirtualField", system: "axiom-api", attributes: [("url.template", .Str("/v2/vfields"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_field_match(f) }, { res, mode => distilled.json_body<CreateVirtualFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +451,7 @@ pub fn delete_annotation(req: DeleteAnnotationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteAnnotation", method: "Axiom/DeleteAnnotation", system: "axiom-api", attributes: [("url.template", .Str("/v2/annotations/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_annotation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +476,7 @@ pub fn delete_api_token(req: DeleteAPITokenRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteAPIToken", method: "Axiom/DeleteAPIToken", system: "axiom-api", attributes: [("url.template", .Str("/v2/tokens/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +500,7 @@ pub fn delete_correlation(req: DeleteCorrelationRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteCorrelation", method: "Axiom/DeleteCorrelation", system: "axiom-api", attributes: [("url.template", .Str("/v2/correlations/{slug}")), ("axiom.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_correlation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +525,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> ()
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteDashboard", method: "Axiom/DeleteDashboard", system: "axiom-api", attributes: [("url.template", .Str("/v2/dashboards/uid/{uid}")), ("axiom.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +551,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteGroup", method: "Axiom/DeleteGroup", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/groups/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +576,7 @@ pub fn delete_label(req: DeleteLabelRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteLabel", method: "Axiom/DeleteLabel", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +604,7 @@ pub fn delete_map_field(req: DeleteMapFieldRequest) -> ()
     distilled.push_label(mut target, "map_field_name", req.map_field_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteMapField", method: "Axiom/DeleteMapField", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/mapfields/{map_field_name}")), ("axiom.dataset_id", .Str(req.dataset_id.clone())), ("axiom.map_field_name", .Str(req.map_field_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id)), ("map_field_name", distilled.to_value(req.map_field_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_map_field_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +629,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteRole", method: "Axiom/DeleteRole", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/roles/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +654,7 @@ pub fn delete_starred(req: DeleteStarredRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteStarred", method: "Axiom/DeleteStarred", system: "axiom-api", attributes: [("url.template", .Str("/v2/apl-starred-queries/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_starred_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +678,7 @@ pub fn delete_view(req: DeleteViewRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteView", method: "Axiom/DeleteView", system: "axiom-api", attributes: [("url.template", .Str("/v2/views/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_view_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +702,7 @@ pub fn delete_virtual_field(req: DeleteVirtualFieldRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Axiom.DeleteVirtualField", method: "Axiom/DeleteVirtualField", system: "axiom-api", attributes: [("url.template", .Str("/v2/vfields/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_field_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +727,7 @@ pub fn get_annotation(req: GetAnnotationRequest) -> Annotation
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetAnnotation", method: "Axiom/GetAnnotation", system: "axiom-api", attributes: [("url.template", .Str("/v2/annotations/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_annotation_match(f) }, { res, mode => distilled.json_body<Annotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +769,7 @@ pub fn get_annotations(req: GetAnnotationsRequest) -> Vec<Annotation>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetAnnotations", method: "Axiom/GetAnnotations", system: "axiom-api", attributes: [("url.template", .Str("/v2/annotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasets", distilled.told(req.datasets)), ("types", distilled.told(req.types)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_annotations_match(f) }, { res, mode => distilled.json_body<Vec<Annotation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +793,7 @@ pub fn get_api_token(req: GetAPITokenRequest) -> APIToken
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetAPIToken", method: "Axiom/GetAPIToken", system: "axiom-api", attributes: [("url.template", .Str("/v2/tokens/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_token_match(f) }, { res, mode => distilled.json_body<APIToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +812,7 @@ pub fn get_api_tokens(req: GetAPITokensRequest) -> Vec<APIToken>
     let target: str = "/v2/tokens"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetAPITokens", method: "Axiom/GetAPITokens", system: "axiom-api", attributes: [("url.template", .Str("/v2/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<APIToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -806,6 +833,7 @@ pub fn get_correlation(req: GetCorrelationRequest) -> Correlation
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetCorrelation", method: "Axiom/GetCorrelation", system: "axiom-api", attributes: [("url.template", .Str("/v2/correlations/{slug}")), ("axiom.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_correlation_match(f) }, { res, mode => distilled.json_body<Correlation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +862,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> DashboardResource
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetDashboard", method: "Axiom/GetDashboard", system: "axiom-api", attributes: [("url.template", .Str("/v2/dashboards/uid/{uid}")), ("axiom.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid)), ("exclude", distilled.told(req.exclude))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +888,7 @@ pub fn get_field_for_dataset(req: GetFieldForDatasetRequest) -> DatasetField
     distilled.push_label(mut target, "field_id", req.field_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetFieldForDataset", method: "Axiom/GetFieldForDataset", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/fields/{field_id}")), ("axiom.dataset_id", .Str(req.dataset_id.clone())), ("axiom.field_id", .Str(req.field_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id)), ("field_id", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_field_for_dataset_match(f) }, { res, mode => distilled.json_body<DatasetField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +916,7 @@ pub fn get_fields_for_dataset(req: GetFieldsForDatasetRequest) -> Vec<DatasetFie
     target.push("/fields")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetFieldsForDataset", method: "Axiom/GetFieldsForDataset", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/fields")), ("axiom.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fields_for_dataset_match(f) }, { res, mode => distilled.json_body<Vec<DatasetField>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +943,7 @@ pub fn get_group_by_id(req: GetGroupByIdRequest) -> GetGroupByIdResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetGroupById", method: "Axiom/GetGroupById", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/groups/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_by_id_match(f) }, { res, mode => distilled.json_body<GetGroupByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +968,7 @@ pub fn get_label(req: GetLabelRequest) -> LabelDetails
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetLabel", method: "Axiom/GetLabel", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_label_match(f) }, { res, mode => distilled.json_body<LabelDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +994,7 @@ pub fn get_map_fields(req: GetMapFieldsRequest) -> Vec<str>
     target.push("/mapfields")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetMapFields", method: "Axiom/GetMapFields", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/mapfields")), ("axiom.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_map_fields_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1022,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetMonitor", method: "Axiom/GetMonitor", system: "axiom-api", attributes: [("url.template", .Str("/v2/monitors/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("exclude", distilled.told(req.exclude))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<GetMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1047,7 @@ pub fn get_org(req: GetOrgRequest) -> Org
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetOrg", method: "Axiom/GetOrg", system: "axiom-api", attributes: [("url.template", .Str("/v2/orgs/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_match(f) }, { res, mode => distilled.json_body<Org>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1066,7 @@ pub fn get_orgs(req: GetOrgsRequest) -> Vec<Org>
     let target: str = "/v2/orgs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetOrgs", method: "Axiom/GetOrgs", system: "axiom-api", attributes: [("url.template", .Str("/v2/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<Org>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -1051,6 +1088,7 @@ pub fn get_role_by_id(req: GetRoleByIdRequest) -> GetRoleByIdResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetRoleById", method: "Axiom/GetRoleById", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/roles/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_by_id_match(f) }, { res, mode => distilled.json_body<GetRoleByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1112,7 @@ pub fn get_starred(req: GetStarredRequest) -> GetStarredResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetStarred", method: "Axiom/GetStarred", system: "axiom-api", attributes: [("url.template", .Str("/v2/apl-starred-queries/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_starred_match(f) }, { res, mode => distilled.json_body<GetStarredResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1152,7 @@ pub fn get_starred_queries(req: GetStarredQueriesRequest) -> Vec<StarredQueryWit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetStarredQueries", method: "Axiom/GetStarredQueries", system: "axiom-api", attributes: [("url.template", .Str("/v2/apl-starred-queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("dataset", distilled.told(req.dataset)), ("who", distilled.told(req.who)), ("qs", distilled.told(req.qs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_starred_queries_match(f) }, { res, mode => distilled.json_body<Vec<StarredQueryWithId>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1137,6 +1177,7 @@ pub fn get_view(req: GetViewRequest) -> View
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetView", method: "Axiom/GetView", system: "axiom-api", attributes: [("url.template", .Str("/v2/views/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1154,6 +1195,7 @@ pub fn get_views(req: GetViewsRequest) -> Vec<View>
     let target: str = "/v2/views"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetViews", method: "Axiom/GetViews", system: "axiom-api", attributes: [("url.template", .Str("/v2/views"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<View>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -1174,6 +1216,7 @@ pub fn get_virtual_field(req: GetVirtualFieldRequest) -> GetVirtualFieldResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetVirtualField", method: "Axiom/GetVirtualField", system: "axiom-api", attributes: [("url.template", .Str("/v2/vfields/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_field_match(f) }, { res, mode => distilled.json_body<GetVirtualFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1240,7 @@ pub fn get_virtual_fields(req: GetVirtualFieldsRequest) -> Vec<VirtualFieldWithI
     distilled.push_query(mut target, "dataset", req.dataset)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.GetVirtualFields", method: "Axiom/GetVirtualFields", system: "axiom-api", attributes: [("url.template", .Str("/v2/vfields"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_virtual_fields_match(f) }, { res, mode => distilled.json_body<Vec<VirtualFieldWithId>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1259,7 @@ pub fn list_correlations(req: ListCorrelationsRequest) -> Vec<Correlation>
     let target: str = "/v2/correlations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.ListCorrelations", method: "Axiom/ListCorrelations", system: "axiom-api", attributes: [("url.template", .Str("/v2/correlations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<Correlation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -1250,6 +1295,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> Vec<DashboardResource>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.ListDashboards", method: "Axiom/ListDashboards", system: "axiom-api", attributes: [("url.template", .Str("/v2/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("exclude", distilled.told(req.exclude)), ("labelIds", distilled.told(req.label_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dashboards_match(f) }, { res, mode => distilled.json_body<Vec<DashboardResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1314,7 @@ pub fn list_groups(req: ListGroupsRequest) -> Vec<GroupWithID>
     let target: str = "/v2/rbac/groups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.ListGroups", method: "Axiom/ListGroups", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<GroupWithID>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -1305,6 +1352,7 @@ pub fn list_label_assignments(req: ListLabelAssignmentsRequest) -> Vec<LabelAssi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.ListLabelAssignments", method: "Axiom/ListLabelAssignments", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels/assignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_label_assignments_match(f) }, { res, mode => distilled.json_body<Vec<LabelAssignmentResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1375,7 @@ pub fn list_labels(req: ListLabelsRequest) -> Vec<LabelSummary>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.ListLabels", method: "Axiom/ListLabels", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<LabelSummary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -1342,6 +1391,7 @@ pub fn list_roles(req: ListRolesRequest) -> Vec<RoleWithID>
     let target: str = "/v2/rbac/roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Axiom.ListRoles", method: "Axiom/ListRoles", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => axiom.api_match(f) }, { res, mode => distilled.json_body<Vec<RoleWithID>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail axiom.api_error(found.id, failure)
@@ -1376,6 +1426,7 @@ pub fn patch_dashboard_chart(req: PatchDashboardChartRequest) -> DashboardWriteR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.PatchDashboardChart", method: "Axiom/PatchDashboardChart", system: "axiom-api", attributes: [("url.template", .Str("/v2/dashboards/uid/{uid}/charts/{chartId}")), ("axiom.uid", .Str(req.uid.clone())), ("axiom.chart_id", .Str(req.chart_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid)), ("chartId", distilled.to_value(req.chart_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_dashboard_chart_match(f) }, { res, mode => distilled.json_body<DashboardWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1460,7 @@ pub fn provision_org(req: ProvisionOrgRequest) -> ProvisionOrgResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.ProvisionOrg", method: "Axiom/ProvisionOrg", system: "axiom-api", attributes: [("url.template", .Str("/v2/orgs/provision"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => provision_org_match(f) }, { res, mode => distilled.json_body<ProvisionOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1496,7 @@ pub fn regenerate_api_token(req: RegenerateAPITokenRequest) -> RegenerateAPIToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.RegenerateAPIToken", method: "Axiom/RegenerateAPIToken", system: "axiom-api", attributes: [("url.template", .Str("/v2/tokens/{id}/regenerate")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_api_token_match(f) }, { res, mode => distilled.json_body<RegenerateAPITokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1539,7 @@ pub fn replace_label_assignments(req: ReplaceLabelAssignmentsRequest) -> LabelAs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.ReplaceLabelAssignments", method: "Axiom/ReplaceLabelAssignments", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels/assignments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_label_assignments_match(f) }, { res, mode => distilled.json_body<LabelAssignmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1581,7 @@ pub fn update_annotation(req: UpdateAnnotationRequest) -> Annotation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateAnnotation", method: "Axiom/UpdateAnnotation", system: "axiom-api", attributes: [("url.template", .Str("/v2/annotations/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_annotation_match(f) }, { res, mode => distilled.json_body<Annotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1565,6 +1620,7 @@ pub fn update_correlation(req: UpdateCorrelationRequest) -> Correlation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateCorrelation", method: "Axiom/UpdateCorrelation", system: "axiom-api", attributes: [("url.template", .Str("/v2/correlations/{slug}")), ("axiom.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_correlation_match(f) }, { res, mode => distilled.json_body<Correlation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1659,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> DashboardWriteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateDashboard", method: "Axiom/UpdateDashboard", system: "axiom-api", attributes: [("url.template", .Str("/v2/dashboards/uid/{uid}")), ("axiom.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1641,6 +1698,7 @@ pub fn update_field_for_dataset(req: UpdateFieldForDatasetRequest) -> DatasetFie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateFieldForDataset", method: "Axiom/UpdateFieldForDataset", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/fields/{field_id}")), ("axiom.dataset_id", .Str(req.dataset_id.clone())), ("axiom.field_id", .Str(req.field_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id)), ("field_id", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_field_for_dataset_match(f) }, { res, mode => distilled.json_body<DatasetField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1735,7 @@ pub fn update_group(req: UpdateGroupRequest) -> UpdateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateGroup", method: "Axiom/UpdateGroup", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/groups/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { res, mode => distilled.json_body<UpdateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1770,7 @@ pub fn update_label(req: UpdateLabelRequest) -> LabelSummary
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateLabel", method: "Axiom/UpdateLabel", system: "axiom-api", attributes: [("url.template", .Str("/v2/labels/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_label_match(f) }, { res, mode => distilled.json_body<LabelSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1801,7 @@ pub fn update_map_fields(req: UpdateMapFieldsRequest) -> Vec<str>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateMapFields", method: "Axiom/UpdateMapFields", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/mapfields")), ("axiom.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_map_fields_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1771,6 +1832,7 @@ pub fn update_org(req: UpdateOrgRequest) -> Org
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateOrg", method: "Axiom/UpdateOrg", system: "axiom-api", attributes: [("url.template", .Str("/v2/orgs/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_match(f) }, { res, mode => distilled.json_body<Org>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1869,7 @@ pub fn update_role(req: UpdateRoleRequest) -> UpdateRoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateRole", method: "Axiom/UpdateRole", system: "axiom-api", attributes: [("url.template", .Str("/v2/rbac/roles/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { res, mode => distilled.json_body<UpdateRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1844,6 +1907,7 @@ pub fn update_starred(req: UpdateStarredRequest) -> UpdateStarredResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateStarred", method: "Axiom/UpdateStarred", system: "axiom-api", attributes: [("url.template", .Str("/v2/apl-starred-queries/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_starred_match(f) }, { res, mode => distilled.json_body<UpdateStarredResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1883,6 +1947,7 @@ pub fn update_view(req: UpdateViewRequest) -> View
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateView", method: "Axiom/UpdateView", system: "axiom-api", attributes: [("url.template", .Str("/v2/views/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_view_match(f) }, { res, mode => distilled.json_body<View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1985,7 @@ pub fn update_virtual_field(req: UpdateVirtualFieldRequest) -> UpdateVirtualFiel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Axiom.UpdateVirtualField", method: "Axiom/UpdateVirtualField", system: "axiom-api", attributes: [("url.template", .Str("/v2/vfields/{id}")), ("axiom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_field_match(f) }, { res, mode => distilled.json_body<UpdateVirtualFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1949,6 +2015,7 @@ pub fn vacuum_dataset(req: VacuumDatasetRequest) -> JobCreateResponse
     target.push("/vacuum")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Axiom.VacuumDataset", method: "Axiom/VacuumDataset", system: "axiom-api", attributes: [("url.template", .Str("/v2/datasets/{dataset_id}/vacuum")), ("axiom.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vacuum_dataset_match(f) }, { res, mode => distilled.json_body<JobCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -26,6 +26,7 @@ pub fn assign_team_to_org_role(req: AssignTeamToOrgRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}")), ("github.org", .Str(req.org.clone())), ("github.team_slug", .Str(req.team_slug.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.AssignTeamToOrgRole", method: "Orgs/AssignTeamToOrgRole", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("team_slug", distilled.to_value(req.team_slug)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn assign_user_to_org_role(req: AssignUserToOrgRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/users/{username}/{role_id}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.AssignUserToOrgRole", method: "Orgs/AssignUserToOrgRole", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn block_user(req: BlockUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "GitHub.BlockUser", method: "Orgs/BlockUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/blocks/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn bulk_review_pat_grant_requests_in(req: BulkReviewPatGrantRequestsInReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkReviewPatGrantRequestsIn", method: "Orgs/BulkReviewPatGrantRequestsIn", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/personal-access-token-requests")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn cancel_invitation(req: CancelInvitationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/invitations/{invitation_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.invitation_id", .Int(req.invitation_id))
     let op = described(distilled.Operation { name: "GitHub.CancelInvitation", method: "Orgs/CancelInvitation", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("invitation_id", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -136,6 +141,7 @@ pub fn check_blocked_user(req: CheckBlockedUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckBlockedUser", method: "Orgs/CheckBlockedUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/blocks/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -154,6 +160,7 @@ pub fn check_membership_for_user(req: CheckMembershipForUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckMembershipForUser", method: "Orgs/CheckMembershipForUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -172,6 +179,7 @@ pub fn check_public_membership_for_user(req: CheckPublicMembershipForUserRequest
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckPublicMembershipForUser", method: "Orgs/CheckPublicMembershipForUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/public_members/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -202,6 +210,7 @@ pub fn convert_member_to_outside_collaborator(req: ConvertMemberToOutsideCollabo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ConvertMemberToOutsideCollaborator", method: "Orgs/ConvertMemberToOutsideCollaborator", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/outside_collaborators/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn create_artifact_deployment_record(req: CreateArtifactDeploymentRecordRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateArtifactDeploymentRecord", method: "Orgs/CreateArtifactDeploymentRecord", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/artifacts/metadata/deployment-record")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateArtifactDeploymentRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -276,6 +286,7 @@ pub fn create_artifact_storage_record(req: CreateArtifactStorageRecordRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateArtifactStorageRecord", method: "Orgs/CreateArtifactStorageRecord", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/artifacts/metadata/storage-record")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateArtifactStorageRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -305,6 +316,7 @@ pub fn create_cluster_deployment_records_job(req: CreateClusterDeploymentRecords
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateClusterDeploymentRecordsJob", method: "Orgs/CreateClusterDeploymentRecordsJob", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs")), ("github.org", .Str(req.org.clone())), ("github.cluster", .Str(req.cluster.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("cluster", distilled.to_value(req.cluster))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -338,6 +350,7 @@ pub fn create_invitation(req: CreateInvitationRequest) -> OrganizationInvitation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateInvitation", method: "Orgs/CreateInvitation", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/invitations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -369,6 +382,7 @@ pub fn create_issue_field(req: CreateIssueFieldRequest) -> IssueField
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateIssueField", method: "Orgs/CreateIssueField", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/issue-fields")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -399,6 +413,7 @@ pub fn create_issue_type(req: CreateIssueTypeRequest) -> IssueType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateIssueType", method: "Orgs/CreateIssueType", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/issue-types")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -427,6 +442,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> OrgHook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateWebhook", method: "Orgs/CreateWebhook", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/hooks")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], ["password", "secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -461,6 +477,7 @@ pub fn custom_properties_for_repos_create_or_update_organization_definition(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposCreateOrUpdateOrganizationDefinition", method: "Orgs/CustomPropertiesForReposCreateOrUpdateOrganizationDefinition", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/schema/{custom_property_name}")), ("github.org", .Str(req.org.clone())), ("github.custom_property_name", .Str(req.custom_property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("custom_property_name", distilled.to_value(req.custom_property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CustomProperty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -490,6 +507,7 @@ pub fn custom_properties_for_repos_create_or_update_organization_definitions(req
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposCreateOrUpdateOrganizationDefinitions", method: "Orgs/CustomPropertiesForReposCreateOrUpdateOrganizationDefinitions", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/schema")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CustomProperty>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -520,6 +538,7 @@ pub fn custom_properties_for_repos_create_or_update_organization_values(req: Cus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposCreateOrUpdateOrganizationValues", method: "Orgs/CustomPropertiesForReposCreateOrUpdateOrganizationValues", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/values")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -540,6 +559,7 @@ pub fn custom_properties_for_repos_delete_organization_definition(req: CustomPro
     distilled.push_label(mut target, "custom_property_name", req.custom_property_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposDeleteOrganizationDefinition", method: "Orgs/CustomPropertiesForReposDeleteOrganizationDefinition", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/schema/{custom_property_name}")), ("github.org", .Str(req.org.clone())), ("github.custom_property_name", .Str(req.custom_property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("custom_property_name", distilled.to_value(req.custom_property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -558,6 +578,7 @@ pub fn custom_properties_for_repos_get_organization_definition(req: CustomProper
     distilled.push_label(mut target, "custom_property_name", req.custom_property_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposGetOrganizationDefinition", method: "Orgs/CustomPropertiesForReposGetOrganizationDefinition", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/schema/{custom_property_name}")), ("github.org", .Str(req.org.clone())), ("github.custom_property_name", .Str(req.custom_property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("custom_property_name", distilled.to_value(req.custom_property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CustomProperty>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -575,6 +596,7 @@ pub fn custom_properties_for_repos_get_organization_definitions(req: CustomPrope
     target.push("/properties/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposGetOrganizationDefinitions", method: "Orgs/CustomPropertiesForReposGetOrganizationDefinitions", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/schema")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<CustomProperty>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -604,6 +626,7 @@ priv fn custom_properties_for_repos_get_organization_values_linked(req: CustomPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CustomPropertiesForReposGetOrganizationValues", method: "Orgs/CustomPropertiesForReposGetOrganizationValues", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/values")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("repository_query", distilled.told(req.repository_query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => custom_properties_for_repos_get_organization_values_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -664,6 +687,7 @@ pub fn delete(req: DeleteRequest) -> ()
     distilled.push_label(mut target, "org", req.org)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.Delete", method: "Orgs/Delete", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -684,6 +708,7 @@ pub fn delete_attestations_bulk(req: DeleteAttestationsBulkRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.DeleteAttestationsBulk", method: "Orgs/DeleteAttestationsBulk", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/attestations/delete-request")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -704,6 +729,7 @@ pub fn delete_attestations_by_id(req: DeleteAttestationsByIdRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/attestations/{attestation_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.attestation_id", .Int(req.attestation_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteAttestationsById", method: "Orgs/DeleteAttestationsById", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("attestation_id", distilled.to_value(req.attestation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -721,6 +747,7 @@ pub fn delete_attestations_by_subject_digest(req: DeleteAttestationsBySubjectDig
     distilled.push_label(mut target, "subject_digest", req.subject_digest)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteAttestationsBySubjectDigest", method: "Orgs/DeleteAttestationsBySubjectDigest", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/attestations/digest/{subject_digest}")), ("github.org", .Str(req.org.clone())), ("github.subject_digest", .Str(req.subject_digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("subject_digest", distilled.to_value(req.subject_digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -745,6 +772,7 @@ pub fn delete_issue_field(req: DeleteIssueFieldRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/issue-fields/{issue_field_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.issue_field_id", .Int(req.issue_field_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteIssueField", method: "Orgs/DeleteIssueField", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("issue_field_id", distilled.to_value(req.issue_field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -769,6 +797,7 @@ pub fn delete_issue_type(req: DeleteIssueTypeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/issue-types/{issue_type_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.issue_type_id", .Int(req.issue_type_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteIssueType", method: "Orgs/DeleteIssueType", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("issue_type_id", distilled.to_value(req.issue_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -791,6 +820,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteWebhook", method: "Orgs/DeleteWebhook", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -814,6 +844,7 @@ pub fn disable_selected_repository_immutable_releases_organization(req: DisableS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/settings/immutable-releases/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.DisableSelectedRepositoryImmutableReleasesOrganization", method: "Orgs/DisableSelectedRepositoryImmutableReleasesOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -837,6 +868,7 @@ pub fn enable_selected_repository_immutable_releases_organization(req: EnableSel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/settings/immutable-releases/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.EnableSelectedRepositoryImmutableReleasesOrganization", method: "Orgs/EnableSelectedRepositoryImmutableReleasesOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -866,6 +898,7 @@ pub fn external_properties_for_repos_create_or_update_organization_values(req: E
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ExternalPropertiesForReposCreateOrUpdateOrganizationValues", method: "Orgs/ExternalPropertiesForReposCreateOrUpdateOrganizationValues", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/installations/values")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -896,6 +929,7 @@ pub fn external_properties_for_repos_create_or_update_values_for_organization_pr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty", method: "Orgs/ExternalPropertiesForReposCreateOrUpdateValuesForOrganizationProperty", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/installations/values/{property_name}")), ("github.org", .Str(req.org.clone())), ("github.property_name", .Str(req.property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("property_name", distilled.to_value(req.property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -916,6 +950,7 @@ pub fn external_properties_for_repos_delete_organization_values(req: ExternalPro
     distilled.push_label(mut target, "property_name", req.property_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.ExternalPropertiesForReposDeleteOrganizationValues", method: "Orgs/ExternalPropertiesForReposDeleteOrganizationValues", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/installations/values/{property_name}")), ("github.org", .Str(req.org.clone())), ("github.property_name", .Str(req.property_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("property_name", distilled.to_value(req.property_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -937,6 +972,7 @@ pub fn external_properties_for_repos_get_organization_app_installations(req: Ext
     target.push("/properties/installations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ExternalPropertiesForReposGetOrganizationAppInstallations", method: "Orgs/ExternalPropertiesForReposGetOrganizationAppInstallations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/installations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationExternalPropertyInstallation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -956,6 +992,7 @@ pub fn external_properties_for_repos_get_organization_definitions(req: ExternalP
     target.push("/properties/installations/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ExternalPropertiesForReposGetOrganizationDefinitions", method: "Orgs/ExternalPropertiesForReposGetOrganizationDefinitions", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/installations/schema")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ExternalProperty>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -992,6 +1029,7 @@ pub fn external_properties_for_repos_register_organization_app_installation(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ExternalPropertiesForReposRegisterOrganizationAppInstallation", method: "Orgs/ExternalPropertiesForReposRegisterOrganizationAppInstallation", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/properties/installations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationExternalPropertyInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1015,6 +1053,7 @@ pub fn get(req: GetRequest) -> OrganizationFull
     distilled.push_label(mut target, "org", req.org)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.Get", method: "Orgs/Get", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationFull>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1060,6 +1099,7 @@ priv fn get_api_insight_route_stats_by_actor_linked(req: GetApiInsightRouteStats
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     distilled.set_fact(mut facts, "github.actor_id", .Int(req.actor_id))
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightRouteStatsByActor", method: "Orgs/GetApiInsightRouteStatsByActor", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_id", distilled.to_value(req.actor_id)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("sort", distilled.told(req.sort)), ("api_route_substring", distilled.told(req.api_route_substring))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_api_insight_route_stats_by_actor_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1143,6 +1183,7 @@ priv fn get_api_insight_subject_stats_linked(req: GetApiInsightSubjectStatsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightSubjectStats", method: "Orgs/GetApiInsightSubjectStats", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/insights/api/subject-stats")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("sort", distilled.told(req.sort)), ("subject_name_substring", distilled.told(req.subject_name_substring))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_api_insight_subject_stats_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1210,6 +1251,7 @@ pub fn get_api_insight_summary_stats(req: GetApiInsightSummaryStatsRequest) -> A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightSummaryStats", method: "Orgs/GetApiInsightSummaryStats", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/insights/api/summary-stats")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ApiInsightsSummaryStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1240,6 +1282,7 @@ pub fn get_api_insight_summary_stats_by_actor(req: GetApiInsightSummaryStatsByAc
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     distilled.set_fact(mut facts, "github.actor_id", .Int(req.actor_id))
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightSummaryStatsByActor", method: "Orgs/GetApiInsightSummaryStatsByActor", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_id", distilled.to_value(req.actor_id)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ApiInsightsSummaryStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1263,6 +1306,7 @@ pub fn get_api_insight_summary_stats_by_user(req: GetApiInsightSummaryStatsByUse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightSummaryStatsByUser", method: "Orgs/GetApiInsightSummaryStatsByUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/insights/api/summary-stats/users/{user_id}")), ("github.org", .Str(req.org.clone())), ("github.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("user_id", distilled.to_value(req.user_id)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ApiInsightsSummaryStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1287,6 +1331,7 @@ pub fn get_api_insight_time_stats(req: GetApiInsightTimeStatsRequest) -> Vec<Api
     distilled.push_query(mut target, "timestamp_increment", req.timestamp_increment)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightTimeStats", method: "Orgs/GetApiInsightTimeStats", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/insights/api/time-stats")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp)), ("timestamp_increment", distilled.to_value(req.timestamp_increment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ApiInsightsTimeStatsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1317,6 +1362,7 @@ pub fn get_api_insight_time_stats_by_actor(req: GetApiInsightTimeStatsByActorReq
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     distilled.set_fact(mut facts, "github.actor_id", .Int(req.actor_id))
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightTimeStatsByActor", method: "Orgs/GetApiInsightTimeStatsByActor", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_id", distilled.to_value(req.actor_id)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp)), ("timestamp_increment", distilled.to_value(req.timestamp_increment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ApiInsightsTimeStatsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1342,6 +1388,7 @@ pub fn get_api_insight_time_stats_by_user(req: GetApiInsightTimeStatsByUserReque
     distilled.push_query(mut target, "timestamp_increment", req.timestamp_increment)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightTimeStatsByUser", method: "Orgs/GetApiInsightTimeStatsByUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/insights/api/time-stats/users/{user_id}")), ("github.org", .Str(req.org.clone())), ("github.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("user_id", distilled.to_value(req.user_id)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp)), ("timestamp_increment", distilled.to_value(req.timestamp_increment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ApiInsightsTimeStatsItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1382,6 +1429,7 @@ priv fn get_api_insight_user_stats_linked(req: GetApiInsightUserStatsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetApiInsightUserStats", method: "Orgs/GetApiInsightUserStats", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/insights/api/user-stats/{user_id}")), ("github.org", .Str(req.org.clone())), ("github.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("user_id", distilled.to_value(req.user_id)), ("min_timestamp", distilled.to_value(req.min_timestamp)), ("max_timestamp", distilled.told(req.max_timestamp)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("sort", distilled.told(req.sort)), ("actor_name_substring", distilled.told(req.actor_name_substring))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_api_insight_user_stats_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1448,6 +1496,7 @@ pub fn get_cluster_deployment_records_job(req: GetClusterDeploymentRecordsJobReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id}")), ("github.org", .Str(req.org.clone())), ("github.cluster", .Str(req.cluster.clone()))]
     distilled.set_fact(mut facts, "github.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "GitHub.GetClusterDeploymentRecordsJob", method: "Orgs/GetClusterDeploymentRecordsJob", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("cluster", distilled.to_value(req.cluster)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetClusterDeploymentRecordsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1466,6 +1515,7 @@ pub fn get_immutable_releases_settings(req: GetImmutableReleasesSettingsRequest)
     target.push("/settings/immutable-releases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetImmutableReleasesSettings", method: "Orgs/GetImmutableReleasesSettings", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/immutable-releases")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ImmutableReleasesOrganizationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1492,6 +1542,7 @@ priv fn get_immutable_releases_settings_repositories_linked(req: GetImmutableRel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetImmutableReleasesSettingsRepositories", method: "Orgs/GetImmutableReleasesSettingsRepositories", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/immutable-releases/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_immutable_releases_settings_repositories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1553,6 +1604,7 @@ pub fn get_membership_for_authenticated_user(req: GetMembershipForAuthenticatedU
     distilled.push_label(mut target, "org", req.org)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetMembershipForAuthenticatedUser", method: "Orgs/GetMembershipForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/memberships/orgs/{org}")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1572,6 +1624,7 @@ pub fn get_membership_for_user(req: GetMembershipForUserRequest) -> OrgMembershi
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetMembershipForUser", method: "Orgs/GetMembershipForUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/memberships/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1600,6 +1653,7 @@ pub fn get_org_role(req: GetOrgRoleRequest) -> OrganizationRole
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/{role_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.GetOrgRole", method: "Orgs/GetOrgRole", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1630,6 +1684,7 @@ priv fn get_org_ruleset_history_linked(req: GetOrgRulesetHistoryRequest) -> (Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/rulesets/{ruleset_id}/history")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.ruleset_id", .Int(req.ruleset_id))
     let op = described(distilled.Operation { name: "GitHub.GetOrgRulesetHistory", method: "Orgs/GetOrgRulesetHistory", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_org_ruleset_history_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1693,6 +1748,7 @@ pub fn get_org_ruleset_version(req: GetOrgRulesetVersionRequest) -> GetOrgRulese
     distilled.set_fact(mut facts, "github.ruleset_id", .Int(req.ruleset_id))
     distilled.set_fact(mut facts, "github.version_id", .Int(req.version_id))
     let op = described(distilled.Operation { name: "GitHub.GetOrgRulesetVersion", method: "Orgs/GetOrgRulesetVersion", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("ruleset_id", distilled.to_value(req.ruleset_id)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetOrgRulesetVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1717,6 +1773,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> OrgHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.GetWebhook", method: "Orgs/GetWebhook", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1743,6 +1800,7 @@ pub fn get_webhook_config_for_org(req: GetWebhookConfigForOrgRequest) -> Webhook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}/config")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.GetWebhookConfigForOrg", method: "Orgs/GetWebhookConfigForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WebhookConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1769,6 +1827,7 @@ pub fn get_webhook_delivery(req: GetWebhookDeliveryRequest) -> HookDelivery
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     distilled.set_fact(mut facts, "github.delivery_id", .Int(req.delivery_id))
     let op = described(distilled.Operation { name: "GitHub.GetWebhookDelivery", method: "Orgs/GetWebhookDelivery", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id)), ("delivery_id", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<HookDelivery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1792,6 +1851,7 @@ pub fn list(req: ListRequest) -> Vec<OrganizationSimple>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.List", method: "Orgs/List", system: "github-api", attributes: [("url.template", .Str("/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationSimple>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1818,6 +1878,7 @@ priv fn list_app_installations_linked(req: ListAppInstallationsRequest) -> (List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAppInstallations", method: "Orgs/ListAppInstallations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/installations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_app_installations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1881,6 +1942,7 @@ pub fn list_artifact_deployment_records(req: ListArtifactDeploymentRecordsReques
     target.push("/metadata/deployment-records")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListArtifactDeploymentRecords", method: "Orgs/ListArtifactDeploymentRecords", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records")), ("github.org", .Str(req.org.clone())), ("github.subject_digest", .Str(req.subject_digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("subject_digest", distilled.to_value(req.subject_digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListArtifactDeploymentRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1902,6 +1964,7 @@ pub fn list_artifact_storage_records(req: ListArtifactStorageRecordsRequest) -> 
     target.push("/metadata/storage-records")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListArtifactStorageRecords", method: "Orgs/ListArtifactStorageRecords", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/artifacts/{subject_digest}/metadata/storage-records")), ("github.org", .Str(req.org.clone())), ("github.subject_digest", .Str(req.subject_digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("subject_digest", distilled.to_value(req.subject_digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListArtifactStorageRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1932,6 +1995,7 @@ pub fn list_attestation_repositories(req: ListAttestationRepositoriesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAttestationRepositories", method: "Orgs/ListAttestationRepositories", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/attestations/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("predicate_type", distilled.told(req.predicate_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ListAttestationRepositoriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1972,6 +2036,7 @@ pub fn list_attestations(req: ListAttestationsRequest) -> ListAttestationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAttestations", method: "Orgs/ListAttestations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/attestations/{subject_digest}")), ("github.org", .Str(req.org.clone())), ("github.subject_digest", .Str(req.subject_digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("subject_digest", distilled.to_value(req.subject_digest)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("predicate_type", distilled.told(req.predicate_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListAttestationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2015,6 +2080,7 @@ pub fn list_attestations_bulk(req: ListAttestationsBulkRequest) -> ListAttestati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ListAttestationsBulk", method: "Orgs/ListAttestationsBulk", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/attestations/bulk-list")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListAttestationsBulkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2041,6 +2107,7 @@ priv fn list_blocked_users_linked(req: ListBlockedUsersRequest) -> (Vec<SimpleUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListBlockedUsers", method: "Orgs/ListBlockedUsers", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/blocks")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_blocked_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2108,6 +2175,7 @@ priv fn list_failed_invitations_linked(req: ListFailedInvitationsRequest) -> (Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListFailedInvitations", method: "Orgs/ListFailedInvitations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/failed_invitations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_failed_invitations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2174,6 +2242,7 @@ priv fn list_for_authenticated_user_linked(req: ListForAuthenticatedUserRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForAuthenticatedUser", method: "Orgs/ListForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2248,6 +2317,7 @@ priv fn list_for_user_linked(req: ListForUserRequest) -> (Vec<OrganizationSimple
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForUser", method: "Orgs/ListForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/orgs")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2325,6 +2395,7 @@ priv fn list_invitation_teams_linked(req: ListInvitationTeamsRequest) -> (Vec<Te
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/invitations/{invitation_id}/teams")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.invitation_id", .Int(req.invitation_id))
     let op = described(distilled.Operation { name: "GitHub.ListInvitationTeams", method: "Orgs/ListInvitationTeams", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("invitation_id", distilled.to_value(req.invitation_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_invitation_teams_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2384,6 +2455,7 @@ pub fn list_issue_fields(req: ListIssueFieldsRequest) -> Vec<Option<IssueField>>
     target.push("/issue-fields")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListIssueFields", method: "Orgs/ListIssueFields", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/issue-fields")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Option<IssueField>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2401,6 +2473,7 @@ pub fn list_issue_types(req: ListIssueTypesRequest) -> Vec<Option<IssueType>>
     target.push("/issue-types")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListIssueTypes", method: "Orgs/ListIssueTypes", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/issue-types")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Option<IssueType>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2433,6 +2506,7 @@ priv fn list_members_linked(req: ListMembersRequest) -> (Vec<SimpleUser>, Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListMembers", method: "Orgs/ListMembers", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("filter", distilled.told(req.filter)), ("role", distilled.told(req.role)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_members_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2503,6 +2577,7 @@ priv fn list_memberships_for_authenticated_user_linked(req: ListMembershipsForAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListMembershipsForAuthenticatedUser", method: "Orgs/ListMembershipsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/memberships/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_memberships_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2570,6 +2645,7 @@ pub fn list_org_roles(req: ListOrgRolesRequest) -> ListOrgRolesResponse
     target.push("/organization-roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgRoles", method: "Orgs/ListOrgRoles", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/organization-roles")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListOrgRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2600,6 +2676,7 @@ priv fn list_org_role_teams_linked(req: ListOrgRoleTeamsRequest) -> (Vec<TeamRol
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/{role_id}/teams")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.ListOrgRoleTeams", method: "Orgs/ListOrgRoleTeams", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("role_id", distilled.to_value(req.role_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_role_teams_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2675,6 +2752,7 @@ priv fn list_org_role_users_linked(req: ListOrgRoleUsersRequest) -> (Vec<UserRol
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/{role_id}/users")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.ListOrgRoleUsers", method: "Orgs/ListOrgRoleUsers", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("role_id", distilled.to_value(req.role_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_role_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2750,6 +2828,7 @@ priv fn list_outside_collaborators_linked(req: ListOutsideCollaboratorsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOutsideCollaborators", method: "Orgs/ListOutsideCollaborators", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/outside_collaborators")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("filter", distilled.told(req.filter)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_outside_collaborators_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2822,6 +2901,7 @@ priv fn list_pat_grant_repositories_linked(req: ListPatGrantRepositoriesRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/personal-access-tokens/{pat_id}/repositories")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.pat_id", .Int(req.pat_id))
     let op = described(distilled.Operation { name: "GitHub.ListPatGrantRepositories", method: "Orgs/ListPatGrantRepositories", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("pat_id", distilled.to_value(req.pat_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_pat_grant_repositories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2894,6 +2974,7 @@ priv fn list_pat_grant_request_repositories_linked(req: ListPatGrantRequestRepos
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/personal-access-token-requests/{pat_request_id}/repositories")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.pat_request_id", .Int(req.pat_request_id))
     let op = described(distilled.Operation { name: "GitHub.ListPatGrantRequestRepositories", method: "Orgs/ListPatGrantRequestRepositories", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("pat_request_id", distilled.to_value(req.pat_request_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_pat_grant_request_repositories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2987,6 +3068,7 @@ priv fn list_pat_grant_requests_linked(req: ListPatGrantRequestsRequest) -> (Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPatGrantRequests", method: "Orgs/ListPatGrantRequests", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/personal-access-token-requests")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("owner", distilled.told(req.owner)), ("repository", distilled.told(req.repository)), ("permission", distilled.told(req.permission)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("token_id", distilled.told(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_pat_grant_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3080,6 +3162,7 @@ priv fn list_pat_grants_linked(req: ListPatGrantsRequest) -> (Vec<OrganizationPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPatGrants", method: "Orgs/ListPatGrants", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/personal-access-tokens")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("owner", distilled.told(req.owner)), ("repository", distilled.told(req.repository)), ("permission", distilled.told(req.permission)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("token_id", distilled.told(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_pat_grants_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3155,6 +3238,7 @@ priv fn list_pending_invitations_linked(req: ListPendingInvitationsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPendingInvitations", method: "Orgs/ListPendingInvitations", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/invitations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("role", distilled.told(req.role)), ("invitation_source", distilled.told(req.invitation_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_pending_invitations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3225,6 +3309,7 @@ priv fn list_public_members_linked(req: ListPublicMembersRequest) -> (Vec<Simple
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPublicMembers", method: "Orgs/ListPublicMembers", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/public_members")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_public_members_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3300,6 +3385,7 @@ pub fn list_webhook_deliveries(req: ListWebhookDeliveriesRequest) -> Vec<HookDel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}/deliveries")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.ListWebhookDeliveries", method: "Orgs/ListWebhookDeliveries", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<HookDeliveryItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3326,6 +3412,7 @@ priv fn list_webhooks_linked(req: ListWebhooksRequest) -> (Vec<OrgHook>, Option<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListWebhooks", method: "Orgs/ListWebhooks", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/hooks")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_webhooks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3394,6 +3481,7 @@ pub fn ping_webhook(req: PingWebhookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}/pings")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.PingWebhook", method: "Orgs/PingWebhook", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3421,6 +3509,7 @@ pub fn redeliver_webhook_delivery(req: RedeliverWebhookDeliveryRequest) -> ()
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     distilled.set_fact(mut facts, "github.delivery_id", .Int(req.delivery_id))
     let op = described(distilled.Operation { name: "GitHub.RedeliverWebhookDelivery", method: "Orgs/RedeliverWebhookDelivery", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id)), ("delivery_id", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3442,6 +3531,7 @@ pub fn remove_member(req: RemoveMemberRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RemoveMember", method: "Orgs/RemoveMember", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3466,6 +3556,7 @@ pub fn remove_membership_for_user(req: RemoveMembershipForUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RemoveMembershipForUser", method: "Orgs/RemoveMembershipForUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/memberships/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3484,6 +3575,7 @@ pub fn remove_outside_collaborator(req: RemoveOutsideCollaboratorRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RemoveOutsideCollaborator", method: "Orgs/RemoveOutsideCollaborator", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/outside_collaborators/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3503,6 +3595,7 @@ pub fn remove_public_membership_for_authenticated_user(req: RemovePublicMembersh
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RemovePublicMembershipForAuthenticatedUser", method: "Orgs/RemovePublicMembershipForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/public_members/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3531,6 +3624,7 @@ pub fn review_pat_grant_request(req: ReviewPatGrantRequestRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/personal-access-token-requests/{pat_request_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.pat_request_id", .Int(req.pat_request_id))
     let op = described(distilled.Operation { name: "GitHub.ReviewPatGrantRequest", method: "Orgs/ReviewPatGrantRequest", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("pat_request_id", distilled.to_value(req.pat_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3552,6 +3646,7 @@ pub fn revoke_all_org_roles_team(req: RevokeAllOrgRolesTeamRequest) -> ()
     distilled.push_label(mut target, "team_slug", req.team_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RevokeAllOrgRolesTeam", method: "Orgs/RevokeAllOrgRolesTeam", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/organization-roles/teams/{team_slug}")), ("github.org", .Str(req.org.clone())), ("github.team_slug", .Str(req.team_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("team_slug", distilled.to_value(req.team_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3573,6 +3668,7 @@ pub fn revoke_all_org_roles_user(req: RevokeAllOrgRolesUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RevokeAllOrgRolesUser", method: "Orgs/RevokeAllOrgRolesUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/organization-roles/users/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3598,6 +3694,7 @@ pub fn revoke_org_role_team(req: RevokeOrgRoleTeamRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}")), ("github.org", .Str(req.org.clone())), ("github.team_slug", .Str(req.team_slug.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.RevokeOrgRoleTeam", method: "Orgs/RevokeOrgRoleTeam", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("team_slug", distilled.to_value(req.team_slug)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3623,6 +3720,7 @@ pub fn revoke_org_role_user(req: RevokeOrgRoleUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/organization-roles/users/{username}/{role_id}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.role_id", .Int(req.role_id))
     let op = described(distilled.Operation { name: "GitHub.RevokeOrgRoleUser", method: "Orgs/RevokeOrgRoleUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username)), ("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3658,6 +3756,7 @@ pub fn set_cluster_deployment_records(req: SetClusterDeploymentRecordsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetClusterDeploymentRecords", method: "Orgs/SetClusterDeploymentRecords", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}")), ("github.org", .Str(req.org.clone())), ("github.cluster", .Str(req.cluster.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("cluster", distilled.to_value(req.cluster))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetClusterDeploymentRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3683,6 +3782,7 @@ pub fn set_immutable_releases_settings(req: SetImmutableReleasesSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetImmutableReleasesSettings", method: "Orgs/SetImmutableReleasesSettings", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/immutable-releases")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3709,6 +3809,7 @@ pub fn set_immutable_releases_settings_repositories(req: SetImmutableReleasesSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetImmutableReleasesSettingsRepositories", method: "Orgs/SetImmutableReleasesSettingsRepositories", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/immutable-releases/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3743,6 +3844,7 @@ pub fn set_membership_for_user(req: SetMembershipForUserRequest) -> OrgMembershi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetMembershipForUser", method: "Orgs/SetMembershipForUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/memberships/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3763,6 +3865,7 @@ pub fn set_public_membership_for_authenticated_user(req: SetPublicMembershipForA
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "GitHub.SetPublicMembershipForAuthenticatedUser", method: "Orgs/SetPublicMembershipForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/public_members/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3781,6 +3884,7 @@ pub fn unblock_user(req: UnblockUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.UnblockUser", method: "Orgs/UnblockUser", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/blocks/{username}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3847,6 +3951,7 @@ pub fn update(req: UpdateRequest) -> OrganizationFull
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.Update", method: "Orgs/Update", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationFull>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3880,6 +3985,7 @@ pub fn update_issue_field(req: UpdateIssueFieldRequest) -> IssueField
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/issue-fields/{issue_field_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.issue_field_id", .Int(req.issue_field_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateIssueField", method: "Orgs/UpdateIssueField", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("issue_field_id", distilled.to_value(req.issue_field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueField>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3913,6 +4019,7 @@ pub fn update_issue_type(req: UpdateIssueTypeRequest) -> IssueType
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/issue-types/{issue_type_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.issue_type_id", .Int(req.issue_type_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateIssueType", method: "Orgs/UpdateIssueType", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("issue_type_id", distilled.to_value(req.issue_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<IssueType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3936,6 +4043,7 @@ pub fn update_membership_for_authenticated_user(req: UpdateMembershipForAuthenti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateMembershipForAuthenticatedUser", method: "Orgs/UpdateMembershipForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/memberships/orgs/{org}")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3964,6 +4072,7 @@ pub fn update_pat_access(req: UpdatePatAccessRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/personal-access-tokens/{pat_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.pat_id", .Int(req.pat_id))
     let op = described(distilled.Operation { name: "GitHub.UpdatePatAccess", method: "Orgs/UpdatePatAccess", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("pat_id", distilled.to_value(req.pat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3989,6 +4098,7 @@ pub fn update_pat_accesses(req: UpdatePatAccessesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdatePatAccesses", method: "Orgs/UpdatePatAccesses", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/personal-access-tokens")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4024,6 +4134,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> OrgHook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateWebhook", method: "Orgs/UpdateWebhook", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgHook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4059,6 +4170,7 @@ pub fn update_webhook_config_for_org(req: UpdateWebhookConfigForOrgRequest) -> W
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{hook_id}/config")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hook_id", .Int(req.hook_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateWebhookConfigForOrg", method: "Orgs/UpdateWebhookConfigForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hook_id", distilled.to_value(req.hook_id))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WebhookConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

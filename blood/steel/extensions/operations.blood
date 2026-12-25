@@ -20,6 +20,7 @@ pub fn delete_all_extensions(req: DeleteAllExtensionsRequest) -> DeleteResponse
     let target: str = "/v1/extensions"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteAllExtensions", method: "Extensions/DeleteAllExtensions", system: "steel-api", attributes: [("url.template", .Str("/v1/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_all_extensions_match(f) }, { res, mode => distilled.json_body<DeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -44,6 +45,7 @@ pub fn delete_extension(req: DeleteExtensionRequest) -> DeleteResponse
     distilled.push_label(mut target, "extensionId", req.extension_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteExtension", method: "Extensions/DeleteExtension", system: "steel-api", attributes: [("url.template", .Str("/v1/extensions/{extensionId}")), ("steel.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("extensionId", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_extension_match(f) }, { res, mode => distilled.json_body<DeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +72,7 @@ pub fn download_extension(req: DownloadExtensionRequest, f: ([u8]) -> () fails E
     distilled.push_label(mut target, "extensionId", req.extension_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Steel.DownloadExtension", method: "Extensions/DownloadExtension", system: "steel-api", attributes: [("url.template", .Str("/v1/extensions/{extensionId}")), ("steel.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("extensionId", distilled.to_value(req.extension_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_extension_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -93,6 +96,7 @@ pub fn list_extensions(req: ListExtensionsRequest) -> ExtensionList
     let target: str = "/v1/extensions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListExtensions", method: "Extensions/ListExtensions", system: "steel-api", attributes: [("url.template", .Str("/v1/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_extensions_match(f) }, { res, mode => distilled.json_body<ExtensionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +135,7 @@ pub fn update_extension(req: UpdateExtensionRequest) -> ExtensionUploadResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Steel.UpdateExtension", method: "Extensions/UpdateExtension", system: "steel-api", attributes: [("url.template", .Str("/v1/extensions/{extensionId}")), ("steel.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("extensionId", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_extension_match(f) }, { res, mode => distilled.json_body<ExtensionUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +175,7 @@ pub fn upload_extension(req: UploadExtensionRequest) -> ExtensionUploadResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Steel.UploadExtension", method: "Extensions/UploadExtension", system: "steel-api", attributes: [("url.template", .Str("/v1/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_extension_match(f) }, { res, mode => distilled.json_body<ExtensionUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

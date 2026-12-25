@@ -35,6 +35,7 @@ pub fn disputes_accept_claim(req: DisputesAcceptClaimRequest) -> SubsequentActio
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesAcceptClaim", method: "CustomerDisputesV1/DisputesAcceptClaim", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/accept-claim")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_accept_claim_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn disputes_accept_offer(req: DisputesAcceptOfferRequest) -> SubsequentActio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesAcceptOffer", method: "CustomerDisputesV1/DisputesAcceptOffer", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/accept-offer")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_accept_offer_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn disputes_acknowledge_return_item(req: DisputesAcknowledgeReturnItemReques
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesAcknowledgeReturnItem", method: "CustomerDisputesV1/DisputesAcknowledgeReturnItem", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/acknowledge-return-item")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_acknowledge_return_item_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn disputes_adjudicate(req: DisputesAdjudicateRequest) -> SubsequentAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesAdjudicate", method: "CustomerDisputesV1/DisputesAdjudicate", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/adjudicate")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_adjudicate_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +192,7 @@ pub fn disputes_appeal(req: DisputesAppealRequest) -> SubsequentAction
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesAppeal", method: "CustomerDisputesV1/DisputesAppeal", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/appeal")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_appeal_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn disputes_deny_offer(req: DisputesDenyOfferRequest) -> SubsequentAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesDenyOffer", method: "CustomerDisputesV1/DisputesDenyOffer", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/deny-offer")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_deny_offer_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +259,7 @@ pub fn disputes_escalate(req: DisputesEscalateRequest) -> EscalateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesEscalate", method: "CustomerDisputesV1/DisputesEscalate", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/escalate")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_escalate_match(f) }, { res, mode => distilled.json_body<EscalateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn disputes_make_offer(req: DisputesMakeOfferRequest) -> SubsequentAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesMakeOffer", method: "CustomerDisputesV1/DisputesMakeOffer", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/make-offer")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_make_offer_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn disputes_provide_evidence(req: DisputesProvideEvidenceRequest) -> Subsequ
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesProvideEvidence", method: "CustomerDisputesV1/DisputesProvideEvidence", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/provide-evidence")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_provide_evidence_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +399,7 @@ pub fn disputes_provide_supporting_info(req: DisputesProvideSupportingInfoReques
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesProvideSupportingInfo", method: "CustomerDisputesV1/DisputesProvideSupportingInfo", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/provide-supporting-info")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_provide_supporting_info_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +446,7 @@ pub fn disputes_require_evidence(req: DisputesRequireEvidenceRequest) -> Subsequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesRequireEvidence", method: "CustomerDisputesV1/DisputesRequireEvidence", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/require-evidence")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_require_evidence_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +490,7 @@ pub fn disputes_send_message(req: DisputesSendMessageRequest) -> SubsequentActio
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.DisputesSendMessage", method: "CustomerDisputesV1/DisputesSendMessage", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}/send-message")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disputes_send_message_match(f) }, { res, mode => distilled.json_body<SubsequentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +512,7 @@ pub fn get_dispute(req: GetDisputeRequest) -> Dispute
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetDispute", method: "CustomerDisputesV1/GetDispute", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -549,6 +562,7 @@ pub fn list_disputes(req: ListDisputesRequest) -> DisputeSearch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListDisputes", method: "CustomerDisputesV1/ListDisputes", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_time", distilled.told(req.start_time)), ("disputed_transaction_id", distilled.told(req.disputed_transaction_id)), ("page_size", distilled.told(req.page_size)), ("next_page_token", distilled.told(req.next_page_token)), ("dispute_state", distilled.told(req.dispute_state)), ("update_time_before", distilled.told(req.update_time_before)), ("update_time_after", distilled.told(req.update_time_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_disputes_match(f) }, { res, mode => distilled.json_body<DisputeSearch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +593,7 @@ pub fn patch_dispute(req: PatchDisputeRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PatchDispute", method: "CustomerDisputesV1/PatchDispute", system: "paypal-api", attributes: [("url.template", .Str("/v1/customer/disputes/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_dispute_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

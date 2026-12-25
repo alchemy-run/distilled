@@ -27,6 +27,7 @@ pub fn cancel_maker_quote(req: CancelMakerQuoteRequest) -> RFQSnapshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CancelMakerQuote", method: "CombosRfq/CancelMakerQuote", system: "polymarket-api", attributes: [("url.template", .Str("/v1/maker/quotes/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<RFQSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn get_combo_markets(req: GetComboMarketsRequest) -> ComboMarketsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetComboMarkets", method: "CombosRfq/GetComboMarkets", system: "polymarket-api", attributes: [("url.template", .Str("/v1/rfq/combo-markets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("exclude", distilled.told(req.exclude))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<ComboMarketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn submit_maker_confirmation(req: SubmitMakerConfirmationRequest) -> MakerCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.SubmitMakerConfirmation", method: "CombosRfq/SubmitMakerConfirmation", system: "polymarket-api", attributes: [("url.template", .Str("/v1/maker/confirmations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<MakerConfirmationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn submit_maker_quote(req: SubmitMakerQuoteRequest) -> RFQSnapshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.SubmitMakerQuote", method: "CombosRfq/SubmitMakerQuote", system: "polymarket-api", attributes: [("url.template", .Str("/v1/maker/quotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<RFQSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)

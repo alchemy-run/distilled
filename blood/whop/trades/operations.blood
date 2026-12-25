@@ -31,6 +31,7 @@ pub fn cancel_trade(req: CancelTradeRequest) -> Trade
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.CancelTrade", method: "Trades/CancelTrade", system: "whop-api", attributes: [("url.template", .Str("/trades/{id}/cancel")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_trade_match(f) }, { res, mode => distilled.json_body<Trade>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_trade(req: CreateTradeRequest) -> Trade
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateTrade", method: "Trades/CreateTrade", system: "whop-api", attributes: [("url.template", .Str("/trades"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trade_match(f) }, { res, mode => distilled.json_body<Trade>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn get_trade(req: GetTradeRequest) -> Trade
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetTrade", method: "Trades/GetTrade", system: "whop-api", attributes: [("url.template", .Str("/trades/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trade_match(f) }, { res, mode => distilled.json_body<Trade>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn list_candles(req: ListCandlesRequest) -> ListCandlesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCandles", method: "Trades/ListCandles", system: "whop-api", attributes: [("url.template", .Str("/trades/candles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("market", distilled.to_value(req.market)), ("interval", distilled.to_value(req.interval)), ("from", distilled.to_value(req.r#from)), ("to", distilled.told(req.to)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_candles_match(f) }, { res, mode => distilled.json_body<ListCandlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +242,7 @@ pub fn list_markets(req: ListMarketsRequest) -> ListMarketsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListMarkets", method: "Trades/ListMarkets", system: "whop-api", attributes: [("url.template", .Str("/trades/markets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_type", distilled.told(req.instrument_type)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_markets_match(f) }, { res, mode => distilled.json_body<ListMarketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +329,7 @@ pub fn list_trades(req: ListTradesRequest) -> ListTradesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListTrades", method: "Trades/ListTrades", system: "whop-api", attributes: [("url.template", .Str("/trades"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trades_match(f) }, { res, mode => distilled.json_body<ListTradesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn build(req: BuildRequest) -> BuildResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Build", method: "ImageService/Build", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.image.v1beta.ImageService/Build"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => build_match(f) }, { res, mode => distilled.json_body<BuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn create_blueprint(req: CreateBlueprintRequest) -> CreateBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateBlueprint", method: "ImageService/CreateBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.image.v1beta.ImageService/CreateBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_blueprint_match(f) }, { res, mode => distilled.json_body<CreateBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn fetch_blueprint(req: FetchBlueprintRequest) -> FetchBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FetchBlueprint", method: "ImageService/FetchBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.image.v1beta.ImageService/FetchBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_blueprint_match(f) }, { res, mode => distilled.json_body<FetchBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn list_blueprints(req: ListBlueprintsRequest) -> ListBlueprintsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListBlueprints", method: "ImageService/ListBlueprints", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.image.v1beta.ImageService/ListBlueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_blueprints_match(f) }, { res, mode => distilled.json_body<ListBlueprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn remove_blueprint(req: RemoveBlueprintRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RemoveBlueprint", method: "ImageService/RemoveBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.image.v1beta.ImageService/RemoveBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_blueprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

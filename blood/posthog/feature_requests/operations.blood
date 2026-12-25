@@ -27,6 +27,7 @@ pub fn create_feature_request(req: CreateFeatureRequestRequest) -> FeatureReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureRequest", method: "FeatureRequests/CreateFeatureRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_feature_requests_link_github(req: CreateFeatureRequestsLinkGithubR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureRequestsLinkGithub", method: "FeatureRequests/CreateFeatureRequestsLinkGithub", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/link_github/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn create_feature_requests_pause_github(req: CreateFeatureRequestsPauseGithu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureRequestsPauseGithub", method: "FeatureRequests/CreateFeatureRequestsPauseGithub", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/pause_github/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn feature_requests_add_account_create(req: FeatureRequestsAddAccountCreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsAddAccountCreate", method: "FeatureRequests/FeatureRequestsAddAccountCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/add_account/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn feature_requests_add_evidence_create(req: FeatureRequestsAddEvidenceCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsAddEvidenceCreate", method: "FeatureRequests/FeatureRequestsAddEvidenceCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/add_evidence/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn feature_requests_archive_create(req: FeatureRequestsArchiveCreateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsArchiveCreate", method: "FeatureRequests/FeatureRequestsArchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -177,6 +183,7 @@ pub fn feature_requests_remove_evidence_create(req: FeatureRequestsRemoveEvidenc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsRemoveEvidenceCreate", method: "FeatureRequests/FeatureRequestsRemoveEvidenceCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/remove_evidence/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +207,7 @@ pub fn feature_requests_restore_create(req: FeatureRequestsRestoreCreateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsRestoreCreate", method: "FeatureRequests/FeatureRequestsRestoreCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/restore/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -223,6 +231,7 @@ pub fn feature_requests_resume_github_create(req: FeatureRequestsResumeGithubCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsResumeGithubCreate", method: "FeatureRequests/FeatureRequestsResumeGithubCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/resume_github/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -246,6 +255,7 @@ pub fn feature_requests_unlink_github_create(req: FeatureRequestsUnlinkGithubCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsUnlinkGithubCreate", method: "FeatureRequests/FeatureRequestsUnlinkGithubCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/unlink_github/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -276,6 +286,7 @@ pub fn feature_requests_update_evidence_create(req: FeatureRequestsUpdateEvidenc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureRequestsUpdateEvidenceCreate", method: "FeatureRequests/FeatureRequestsUpdateEvidenceCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/update_evidence/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -293,6 +304,7 @@ pub fn get_feature_request(req: GetFeatureRequestRequest) -> FeatureRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFeatureRequest", method: "FeatureRequests/GetFeatureRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -338,6 +350,7 @@ pub fn list_feature_requests(req: ListFeatureRequestsRequest) -> PaginatedFeatur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFeatureRequests", method: "FeatureRequests/ListFeatureRequests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("account_ids", distilled.told(req.account_ids)), ("archive_state", distilled.told(req.archive_state)), ("created_by_ids", distilled.told(req.created_by_ids)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("priorities", distilled.told(req.priorities)), ("product_area_ids", distilled.told(req.product_area_ids)), ("request_ordering", distilled.told(req.request_ordering)), ("search", distilled.told(req.search)), ("statuses", distilled.told(req.statuses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedFeatureRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -355,6 +368,7 @@ pub fn list_feature_requests_history(req: ListFeatureRequestsHistoryRequest) -> 
     target.push("/history/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFeatureRequestsHistory", method: "FeatureRequests/ListFeatureRequestsHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FeatureRequestHistory>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -372,6 +386,7 @@ pub fn list_feature_requests_status_history(req: ListFeatureRequestsStatusHistor
     target.push("/status_history/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFeatureRequestsStatusHistory", method: "FeatureRequests/ListFeatureRequestsStatusHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/status_history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FeatureRequestStatusHistory>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -402,6 +417,7 @@ pub fn update_feature_request(req: UpdateFeatureRequestRequest) -> FeatureReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFeatureRequest", method: "FeatureRequests/UpdateFeatureRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -432,6 +448,7 @@ pub fn update_feature_requests_partial(req: UpdateFeatureRequestsPartialRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFeatureRequestsPartial", method: "FeatureRequests/UpdateFeatureRequestsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

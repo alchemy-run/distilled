@@ -41,6 +41,7 @@ pub fn create_key(req: CreateKeyRequest) -> Key
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateKey", method: "Kms/CreateKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_key_ring(req: CreateKeyRingRequest) -> KeyRing
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateKeyRing", method: "Kms/CreateKeyRing", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_ring_match(f) }, { res, mode => distilled.json_body<KeyRing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn create_wrapping_key(req: CreateWrappingKeyRequest) -> WrappingKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/wrappingkeys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateWrappingKey", method: "Kms/CreateWrappingKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wrapping_key_match(f) }, { res, mode => distilled.json_body<WrappingKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn decrypt(req: DecryptRequest) -> DecryptedData
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.Decrypt", method: "Kms/Decrypt", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => decrypt_match(f) }, { res, mode => distilled.json_body<DecryptedData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys/{keyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.key_id", .Str(req.key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteKey", method: "Kms/DeleteKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn delete_key_ring(req: DeleteKeyRingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteKeyRing", method: "Kms/DeleteKeyRing", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_ring_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +272,7 @@ pub fn delete_wrapping_key(req: DeleteWrappingKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/wrappingkeys/{wrappingKeyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.wrapping_key_id", .Str(req.wrapping_key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteWrappingKey", method: "Kms/DeleteWrappingKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("wrappingKeyId", distilled.to_value(req.wrapping_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wrapping_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +312,7 @@ pub fn destroy_version(req: DestroyVersionRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.DestroyVersion", method: "Kms/DestroyVersion", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => destroy_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +352,7 @@ pub fn disable_version(req: DisableVersionRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.DisableVersion", method: "Kms/DisableVersion", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn enable_version(req: EnableVersionRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.EnableVersion", method: "Kms/EnableVersion", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +438,7 @@ pub fn encrypt(req: EncryptRequest) -> EncryptedData
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.Encrypt", method: "Kms/Encrypt", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => encrypt_match(f) }, { res, mode => distilled.json_body<EncryptedData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +473,7 @@ pub fn get_key(req: GetKeyRequest) -> Key
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys/{keyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.key_id", .Str(req.key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetKey", method: "Kms/GetKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +505,7 @@ pub fn get_key_ring(req: GetKeyRingRequest) -> KeyRing
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetKeyRing", method: "Kms/GetKeyRing", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_ring_match(f) }, { res, mode => distilled.json_body<KeyRing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +542,7 @@ pub fn get_version(req: GetVersionRequest) -> Version
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.GetVersion", method: "Kms/GetVersion", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_version_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +576,7 @@ pub fn get_wrapping_key(req: GetWrappingKeyRequest) -> WrappingKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/wrappingkeys/{wrappingKeyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.wrapping_key_id", .Str(req.wrapping_key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetWrappingKey", method: "Kms/GetWrappingKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("wrappingKeyId", distilled.to_value(req.wrapping_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wrapping_key_match(f) }, { res, mode => distilled.json_body<WrappingKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +619,7 @@ pub fn import_key(req: ImportKeyRequest) -> Version
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys/{keyId}/import")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.key_id", .Str(req.key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ImportKey", method: "Kms/ImportKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_key_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +650,7 @@ pub fn list_key_rings(req: ListKeyRingsRequest) -> KeyRingList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListKeyRings", method: "Kms/ListKeyRings", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_key_rings_match(f) }, { res, mode => distilled.json_body<KeyRingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +682,7 @@ pub fn list_keys(req: ListKeysRequest) -> KeyList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListKeys", method: "Kms/ListKeys", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_keys_match(f) }, { res, mode => distilled.json_body<KeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +717,7 @@ pub fn list_versions(req: ListVersionsRequest) -> VersionList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys/{keyId}/versions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.key_id", .Str(req.key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListVersions", method: "Kms/ListVersions", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_versions_match(f) }, { res, mode => distilled.json_body<VersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +750,7 @@ pub fn list_wrapping_keys(req: ListWrappingKeysRequest) -> WrappingKeyList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/wrappingkeys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListWrappingKeys", method: "Kms/ListWrappingKeys", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_wrapping_keys_match(f) }, { res, mode => distilled.json_body<WrappingKeyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +786,7 @@ pub fn restore_key(req: RestoreKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys/{keyId}/restore")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.key_id", .Str(req.key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.RestoreKey", method: "Kms/RestoreKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -805,6 +826,7 @@ pub fn restore_version(req: RestoreVersionRequest) -> ()
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.RestoreVersion", method: "Kms/RestoreVersion", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +864,7 @@ pub fn rotate_key(req: RotateKeyRequest) -> Version
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/keyrings/{keyRingId}/keys/{keyId}/rotate")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.key_ring_id", .Str(req.key_ring_id.clone())), ("stackit.key_id", .Str(req.key_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.RotateKey", method: "Kms/RotateKey", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_key_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +911,7 @@ pub fn sign(req: SignRequest) -> SignedData
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.Sign", method: "Kms/Sign", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_match(f) }, { res, mode => distilled.json_body<SignedData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +958,7 @@ pub fn verify(req: VerifyRequest) -> VerifiedData
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     distilled.set_fact(mut facts, "stackit.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "STACKIT.Verify", method: "Kms/Verify", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("keyRingId", distilled.to_value(req.key_ring_id)), ("keyId", distilled.to_value(req.key_id)), ("versionNumber", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_match(f) }, { res, mode => distilled.json_body<VerifiedData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

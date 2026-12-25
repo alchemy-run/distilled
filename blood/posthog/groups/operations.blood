@@ -31,6 +31,7 @@ pub fn create_group(req: CreateGroupRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateGroup", method: "Groups/CreateGroup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_groups_activity(req: GetGroupsActivityRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetGroupsActivity", method: "Groups/GetGroupsActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.to_value(req.group_type_index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_activity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn get_groups_find(req: GetGroupsFindRequest) -> FindGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetGroupsFind", method: "Groups/GetGroupsFind", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/find/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_key", distilled.to_value(req.group_key)), ("group_type_index", distilled.to_value(req.group_type_index)), ("skip_create_notebook", distilled.told(req.skip_create_notebook))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_find_match(f) }, { res, mode => distilled.json_body<FindGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn get_groups_property_value(req: GetGroupsPropertyValueRequest) -> ()
     target.push("/groups/property_values/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetGroupsPropertyValue", method: "Groups/GetGroupsPropertyValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/property_values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_property_value_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn groups_delete_property_create(req: GroupsDeletePropertyCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GroupsDeletePropertyCreate", method: "Groups/GroupsDeletePropertyCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/delete_property/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_key", distilled.to_value(req.group_key)), ("group_type_index", distilled.to_value(req.group_type_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_delete_property_create_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +193,7 @@ pub fn groups_update_property_create(req: GroupsUpdatePropertyCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GroupsUpdatePropertyCreate", method: "Groups/GroupsUpdatePropertyCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/update_property/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_key", distilled.to_value(req.group_key)), ("group_type_index", distilled.to_value(req.group_type_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_update_property_create_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +235,7 @@ pub fn list_groups(req: ListGroupsRequest) -> Vec<Group>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListGroups", method: "Groups/ListGroups", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.to_value(req.group_type_index)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<Vec<Group>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +267,7 @@ pub fn list_groups_related(req: ListGroupsRelatedRequest) -> Vec<RelatedActor>
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListGroupsRelated", method: "Groups/ListGroupsRelated", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/groups/related/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_type_index", distilled.told(req.group_type_index)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_related_match(f) }, { res, mode => distilled.json_body<Vec<RelatedActor>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

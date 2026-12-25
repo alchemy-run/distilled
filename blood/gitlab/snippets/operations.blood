@@ -31,6 +31,7 @@ pub fn create_project_snippet(req: CreateProjectSnippetRequest) -> APIEntitiesPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectSnippet", method: "GitLabSnippets/CreateProjectSnippet", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/snippets")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_snippet(req: CreateSnippetRequest) -> APIEntitiesPersonalSnippet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSnippet", method: "GitLabSnippets/CreateSnippet", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn delete_project_snippet(req: DeleteProjectSnippetRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectSnippet", method: "GitLabSnippets/DeleteProjectSnippet", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn delete_snippet(req: DeleteSnippetRequest) -> APIEntitiesPersonalSnippet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippets/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteSnippet", method: "GitLabSnippets/DeleteSnippet", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn get_project_snippet(req: GetProjectSnippetRequest) -> APIEntitiesProjectS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippet", method: "GitLabSnippets/GetProjectSnippet", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn get_project_snippet_file_raw(req: GetProjectSnippetFileRawRequest) -> API
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}/files/{ref}/{file_path}/raw")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.ref", .Str(req.ref.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetFileRaw", method: "GitLabSnippets/GetProjectSnippetFileRaw", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id)), ("ref", distilled.to_value(req.ref)), ("file_path", distilled.to_value(req.file_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn get_project_snippet_raw(req: GetProjectSnippetRawRequest) -> APIEntitiesP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}/raw")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetRaw", method: "GitLabSnippets/GetProjectSnippetRaw", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -186,6 +193,7 @@ priv fn get_project_snippets_linked(req: GetProjectSnippetsRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippets", method: "GitLabSnippets/GetProjectSnippets", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/snippets")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_snippets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -248,6 +256,7 @@ pub fn get_project_snippet_user_agent_detail(req: GetProjectSnippetUserAgentDeta
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}/user_agent_detail")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSnippetUserAgentDetail", method: "GitLabSnippets/GetProjectSnippetUserAgentDetail", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesUserAgentDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn get_snippet(req: GetSnippetRequest) -> APIEntitiesPersonalSnippet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippets/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSnippet", method: "GitLabSnippets/GetSnippet", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -285,6 +295,7 @@ pub fn get_snippet_file_raw(req: GetSnippetFileRawRequest) -> ()
     target.push("/raw")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetFileRaw", method: "GitLabSnippets/GetSnippetFileRaw", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets/{id}/files/{ref}/{file_path}/raw")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.ref", .Str(req.ref.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("ref", distilled.to_value(req.ref)), ("file_path", distilled.to_value(req.file_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -303,6 +314,7 @@ pub fn get_snippet_raw(req: GetSnippetRawRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippets/{id}/raw"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetRaw", method: "GitLabSnippets/GetSnippetRaw", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -333,6 +345,7 @@ priv fn get_snippets_linked(req: GetSnippetsRequest) -> (Vec<APIEntitiesSnippet>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSnippets", method: "GitLabSnippets/GetSnippets", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_snippets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -404,6 +417,7 @@ priv fn get_snippets2_linked(req: GetSnippetsRequest2) -> (Vec<APIEntitiesPerson
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSnippets2", method: "GitLabSnippets/GetSnippets2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets/public"))] })
+    if distilled.Telemetry.verbose() { op.tell([("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_snippets2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -479,6 +493,7 @@ priv fn get_snippets_all_linked(req: GetSnippetsAllRequest) -> (Vec<APIEntitiesS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetsAll", method: "GitLabSnippets/GetSnippetsAll", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/snippets/all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("repository_storage", distilled.told(req.repository_storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_snippets_all_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -541,6 +556,7 @@ pub fn get_snippet_user_agent_detail(req: GetSnippetUserAgentDetailRequest) -> A
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippets/{id}/user_agent_detail"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSnippetUserAgentDetail", method: "GitLabSnippets/GetSnippetUserAgentDetail", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesUserAgentDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -572,6 +588,7 @@ pub fn put_project_snippet(req: PutProjectSnippetRequest) -> APIEntitiesProjectS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/snippets/{snippet_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.snippet_id", .Int(req.snippet_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectSnippet", method: "GitLabSnippets/PutProjectSnippet", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("snippet_id", distilled.to_value(req.snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -600,6 +617,7 @@ pub fn put_snippet(req: PutSnippetRequest) -> APIEntitiesPersonalSnippet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/snippets/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutSnippet", method: "GitLabSnippets/PutSnippet", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

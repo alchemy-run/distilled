@@ -23,6 +23,7 @@ pub fn add_certificate(req: AddCertificateRequest) -> AddCertificateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddCertificate", method: "BrokerService/AddCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/certificates")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn add_password(req: AddPasswordRequest) -> AddPasswordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddPassword", method: "BrokerService/AddPassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/passwords")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_broker(req: CreateBrokerRequest) -> CreateBrokerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBroker", method: "BrokerService/CreateBroker", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn delete_broker(req: DeleteBrokerRequest) -> DeleteBrokerResponse
     distilled.push_label(mut target, "brokerId", req.broker_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBroker", method: "BrokerService/DeleteBroker", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> DeleteCertificateRes
     distilled.push_label(mut target, "fingerprint", req.fingerprint)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCertificate", method: "BrokerService/DeleteCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/certificates/{fingerprint}")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone())), ("yandex_cloud.fingerprint", .Str(req.fingerprint.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id)), ("fingerprint", distilled.to_value(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn delete_password(req: DeletePasswordRequest) -> DeletePasswordResponse
     distilled.push_label(mut target, "passwordId", "${req.password_id.expose()}")?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePassword", method: "BrokerService/DeletePassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/passwords/{passwordId}")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id)), ("passwordId", distilled.told_secret(true))], ["passwordId"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -135,6 +141,7 @@ pub fn get_broker(req: GetBrokerRequest) -> GetBrokerResponse
     distilled.push_label(mut target, "brokerId", req.broker_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBroker", method: "BrokerService/GetBroker", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -158,6 +165,7 @@ pub fn list_brokers(req: ListBrokersRequest) -> ListBrokersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBrokers", method: "BrokerService/ListBrokers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBrokersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     target.push("/certificates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCertificates", method: "BrokerService/ListCertificates", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/certificates")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -233,6 +242,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "BrokerService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/operations")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -283,6 +293,7 @@ pub fn list_passwords(req: ListPasswordsRequest) -> ListPasswordsResponse
     target.push("/passwords")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPasswords", method: "BrokerService/ListPasswords", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}/passwords")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], ["passwords"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPasswordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -308,6 +319,7 @@ pub fn update_broker(req: UpdateBrokerRequest) -> UpdateBrokerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateBroker", method: "BrokerService/UpdateBroker", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-broker/v1/brokers/{brokerId}")), ("yandex_cloud.broker_id", .Str(req.broker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("brokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

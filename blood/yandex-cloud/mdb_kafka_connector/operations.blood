@@ -23,6 +23,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> CreateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateConnector", method: "ConnectorService/CreateConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], ["accessKeyId", "saslPassword", "secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> DeleteConnectorResponse
     distilled.push_label(mut target, "connectorName", req.connector_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteConnector", method: "ConnectorService/DeleteConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors/{connectorName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     distilled.push_label(mut target, "connectorName", req.connector_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetConnector", method: "ConnectorService/GetConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors/{connectorName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("connectorName", distilled.to_value(req.connector_name))], [], ["accessKeyId"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConnectors", method: "ConnectorService/ListConnectors", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["accessKeyId"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn pause_connector(req: PauseConnectorRequest) -> PauseConnectorResponse
     distilled.push_label(mut target, "connectorName", req.connector_name)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.PauseConnector", method: "ConnectorService/PauseConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors/pause/{connectorName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PauseConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -147,6 +152,7 @@ pub fn resume_connector(req: ResumeConnectorRequest) -> ResumeConnectorResponse
     distilled.push_label(mut target, "connectorName", req.connector_name)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResumeConnector", method: "ConnectorService/ResumeConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors/resume/{connectorName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResumeConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateConnector", method: "ConnectorService/UpdateConnector", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/connectors/{connectorName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("connectorName", distilled.to_value(req.connector_name))], ["accessKeyId", "saslPassword", "secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

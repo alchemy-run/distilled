@@ -37,6 +37,7 @@ pub fn add_services_dns_record_sets(req: AddServicesDnsRecordSetsRequest) -> Ope
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.AddServicesDnsRecordSets", method: "servicenetworking/AddServicesDnsRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsRecordSets:add")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_services_dns_record_sets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn add_services_dns_zones(req: AddServicesDnsZonesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.AddServicesDnsZones", method: "servicenetworking/AddServicesDnsZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsZones:add")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_services_dns_zones_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn add_services_roles(req: AddServicesRolesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.AddServicesRoles", method: "servicenetworking/AddServicesRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/roles:add")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_services_roles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn add_subnetwork_services(req: AddSubnetworkServicesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.AddSubnetworkServices", method: "servicenetworking/AddSubnetworkServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}:addSubnetwork")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_subnetwork_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.CancelOperations", method: "servicenetworking/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +282,7 @@ pub fn create_services_connections(req: CreateServicesConnectionsRequest) -> Ope
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.CreateServicesConnections", method: "servicenetworking/CreateServicesConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_services_connections_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +325,7 @@ pub fn create_services_projects_global_networks_peered_dns_domains(req: CreateSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.CreateServicesProjectsGlobalNetworksPeeredDnsDomains", method: "servicenetworking/CreateServicesProjectsGlobalNetworksPeeredDnsDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/peeredDnsDomains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_services_projects_global_networks_peered_dns_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +364,7 @@ pub fn delete_connection_services_connections(req: DeleteConnectionServicesConne
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteConnectionServicesConnections", method: "servicenetworking/DeleteConnectionServicesConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_services_connections_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +399,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteOperations", method: "servicenetworking/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +432,7 @@ pub fn delete_services_projects_global_networks_peered_dns_domains(req: DeleteSe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteServicesProjectsGlobalNetworksPeeredDnsDomains", method: "servicenetworking/DeleteServicesProjectsGlobalNetworksPeeredDnsDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_services_projects_global_networks_peered_dns_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +472,7 @@ pub fn disable_vpc_service_controls_services(req: DisableVpcServiceControlsServi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.DisableVpcServiceControlsServices", method: "servicenetworking/DisableVpcServiceControlsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}:disableVpcServiceControls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_vpc_service_controls_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +512,7 @@ pub fn enable_vpc_service_controls_services(req: EnableVpcServiceControlsService
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.EnableVpcServiceControlsServices", method: "servicenetworking/EnableVpcServiceControlsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}:enableVpcServiceControls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_vpc_service_controls_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +544,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetOperations", method: "servicenetworking/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +587,7 @@ pub fn get_services_dns_record_sets(req: GetServicesDnsRecordSetsRequest) -> Dns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetServicesDnsRecordSets", method: "servicenetworking/GetServicesDnsRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsRecordSets:get")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("zone", distilled.told(req.zone)), ("domain", distilled.told(req.domain)), ("parent", distilled.to_value(req.parent)), ("type", distilled.told(req.r#type)), ("consumerNetwork", distilled.told(req.consumer_network))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_dns_record_sets_match(f) }, { res, mode => distilled.json_body<DnsRecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +620,7 @@ pub fn get_services_projects_global_networks(req: GetServicesProjectsGlobalNetwo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetServicesProjectsGlobalNetworks", method: "servicenetworking/GetServicesProjectsGlobalNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeUsedIpRanges", distilled.told(req.include_used_ip_ranges)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_projects_global_networks_match(f) }, { res, mode => distilled.json_body<ConsumerConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +650,7 @@ pub fn get_services_projects_global_networks_dns_zones(req: GetServicesProjectsG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetServicesProjectsGlobalNetworksDnsZones", method: "servicenetworking/GetServicesProjectsGlobalNetworksDnsZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_projects_global_networks_dns_zones_match(f) }, { res, mode => distilled.json_body<GetDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +681,7 @@ pub fn get_vpc_service_controls_services_projects_global_networks(req: GetVpcSer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetVpcServiceControlsServicesProjectsGlobalNetworks", method: "servicenetworking/GetVpcServiceControlsServicesProjectsGlobalNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}/vpcServiceControls")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_service_controls_services_projects_global_networks_match(f) }, { res, mode => distilled.json_body<VpcServiceControls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +723,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.ListOperations", method: "servicenetworking/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +772,7 @@ pub fn list_services_connections(req: ListServicesConnectionsRequest) -> ListCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.ListServicesConnections", method: "servicenetworking/ListServicesConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/connections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("network", distilled.told(req.network))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +809,7 @@ pub fn list_services_dns_record_sets(req: ListServicesDnsRecordSetsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.ListServicesDnsRecordSets", method: "servicenetworking/ListServicesDnsRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsRecordSets:list")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("zone", distilled.told(req.zone)), ("consumerNetwork", distilled.told(req.consumer_network))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_dns_record_sets_match(f) }, { res, mode => distilled.json_body<ListDnsRecordSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +840,7 @@ pub fn list_services_projects_global_networks_dns_zones(req: ListServicesProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.ListServicesProjectsGlobalNetworksDnsZones", method: "servicenetworking/ListServicesProjectsGlobalNetworksDnsZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsZones:list")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_projects_global_networks_dns_zones_match(f) }, { res, mode => distilled.json_body<ListDnsZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +870,7 @@ pub fn list_services_projects_global_networks_peered_dns_domains(req: ListServic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.ListServicesProjectsGlobalNetworksPeeredDnsDomains", method: "servicenetworking/ListServicesProjectsGlobalNetworksPeeredDnsDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/peeredDnsDomains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_projects_global_networks_peered_dns_domains_match(f) }, { res, mode => distilled.json_body<ListPeeredDnsDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +919,7 @@ pub fn patch_services_connections(req: PatchServicesConnectionsRequest) -> Opera
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.PatchServicesConnections", method: "servicenetworking/PatchServicesConnections", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_services_connections_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +963,7 @@ pub fn remove_services_dns_record_sets(req: RemoveServicesDnsRecordSetsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.RemoveServicesDnsRecordSets", method: "servicenetworking/RemoveServicesDnsRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsRecordSets:remove")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_services_dns_record_sets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1005,7 @@ pub fn remove_services_dns_zones(req: RemoveServicesDnsZonesRequest) -> Operatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.RemoveServicesDnsZones", method: "servicenetworking/RemoveServicesDnsZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsZones:remove")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_services_dns_zones_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1049,7 @@ pub fn search_range_services(req: SearchRangeServicesRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.SearchRangeServices", method: "servicenetworking/SearchRangeServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}:searchRange")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_range_services_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1064,6 +1090,7 @@ pub fn update_consumer_config_services_projects_global_networks(req: UpdateConsu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdateConsumerConfigServicesProjectsGlobalNetworks", method: "servicenetworking/UpdateConsumerConfigServicesProjectsGlobalNetworks", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}:updateConsumerConfig")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_consumer_config_services_projects_global_networks_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1134,7 @@ pub fn update_services_dns_record_sets(req: UpdateServicesDnsRecordSetsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdateServicesDnsRecordSets", method: "servicenetworking/UpdateServicesDnsRecordSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}/dnsRecordSets:update")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_services_dns_record_sets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1181,7 @@ pub fn validate_services(req: ValidateServicesRequest) -> ValidateConsumerConfig
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.ValidateServices", method: "servicenetworking/ValidateServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("servicenetworking")), ("url.template", .Str("v1/{+parent}:validate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_services_match(f) }, { res, mode => distilled.json_body<ValidateConsumerConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn create_agreement_acceptance(req: CreateAgreementAcceptanceRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAgreementAcceptance", method: "AgreementAcceptances/CreateAgreementAcceptance", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreementAcceptances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAgreementAcceptanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn delete_agreement_acceptance(req: DeleteAgreementAcceptanceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAgreementAcceptance", method: "AgreementAcceptances/DeleteAgreementAcceptance", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreementAcceptances/{agreementAcceptanceId}")), ("microsoft_graph.agreement_acceptance_id", .Str(req.agreement_acceptance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementAcceptanceId", distilled.to_value(req.agreement_acceptance_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn get_agreement_acceptance(req: GetAgreementAcceptanceRequest) -> GetAgreem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAgreementAcceptance", method: "AgreementAcceptances/GetAgreementAcceptance", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreementAcceptances/{agreementAcceptanceId}")), ("microsoft_graph.agreement_acceptance_id", .Str(req.agreement_acceptance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementAcceptanceId", distilled.to_value(req.agreement_acceptance_id)), ("$$select", distilled.told(req.select))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAgreementAcceptanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn list_agreement_acceptance(req: ListAgreementAcceptanceRequest) -> ListAgr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAgreementAcceptance", method: "AgreementAcceptances/ListAgreementAcceptance", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreementAcceptances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAgreementAcceptanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn update_agreement_acceptance(req: UpdateAgreementAcceptanceRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAgreementAcceptance", method: "AgreementAcceptances/UpdateAgreementAcceptance", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreementAcceptances/{agreementAcceptanceId}")), ("microsoft_graph.agreement_acceptance_id", .Str(req.agreement_acceptance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementAcceptanceId", distilled.to_value(req.agreement_acceptance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAgreementAcceptanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

@@ -32,15 +32,21 @@ pub fn Auth.from_env() -> Auth needs { std.sys.Env } fails { distilled.ConfigErr
     fail distilled.ConfigError { message: "MONGODB_ATLAS_ACCESS_TOKEN, or MONGODB_ATLAS_CLIENT_ID and MONGODB_ATLAS_CLIENT_SECRET is required", key: .Some("MONGODB_ATLAS_ACCESS_TOKEN") }
 }
 
+/// For a program without credentials: what the operations that take none are called with.
+pub fn Config.signed_out() -> Config { Config { auth: .AccessToken(distilled.Secret.new("")) } }
+
 /// Where every call reads its credentials and endpoint.
 pub shareable service Credentials {
     fn resolve() -> Config fails { distilled.CredentialsError }
+    /// The same, without a token traded for: all a call that brings its own needs.
+    fn unsigned() -> Config
 }
 
 /// Credentials from a `Config`. A sign-in that trades for a token does so when a call first needs
 /// one, and again before it expires; calls that need it at once share the request.
 pub layer Credentials.Of(move config: Config): Credentials needs { http.Client, std.sys.Clock } {
     let cache: std.sync.Shared<std.sync.Mutex<distilled.TokenState>> = distilled.token_cache()
+    fn unsigned() -> Config { config.clone() }
     fn resolve() -> Config fails { distilled.CredentialsError } {
         if !config.auth.is_traded() { return config.clone() }
         let t = match distilled.refreshing<distilled.CredentialsError>(cache, { => try {
@@ -81,6 +87,11 @@ pub layer Credentials.With(move headers: Vec<(str, str)>): Credentials needs { C
         for h in headers { config.headers.push(h.clone()) }
         config
     }
+    fn unsigned() -> Config {
+        let config = Credentials.unsigned()
+        for h in headers { config.headers.push(h.clone()) }
+        config
+    }
 }
 
 /// The API's base URL, for `config`.
@@ -91,7 +102,18 @@ pub fn Config.base(config: Config) -> str {
 
 /// Where requests go, and how the API words a failure.
 pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
-    let config = Credentials.resolve()?
+    endpoint_from(Credentials.resolve()?)
+}
+
+/// [[endpoint]], for a call that can bring its own token and then needs no other.
+pub fn endpoint_with(token: Option<distilled.Secret>) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
+    if token is .Some(_) { endpoint_from(Credentials.unsigned()) } else { endpoint()? }
+}
+
+/// [[endpoint]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_unsigned() -> distilled.Endpoint needs { Credentials } { endpoint_from(Credentials.unsigned()) }
+
+priv fn endpoint_from(config: Config) -> distilled.Endpoint {
     let to = distilled.Endpoint {
         base_url: config.base(),
         headers: [("accept", "application/vnd.atlas.2023-01-01+json")],
@@ -110,6 +132,14 @@ pub fn endpoint() -> distilled.Endpoint needs { Credentials } fails { distilled.
 /// [[endpoint]], for operations served from `place`: a host the API names, or a base URL.
 pub fn endpoint_at(place: str) -> distilled.Endpoint needs { Credentials } fails { distilled.CredentialsError } {
     let to = endpoint()?
+
+    if place.starts_with("https://") && place != "https://cloud.mongodb.com" { to.base_url = place.clone() }
+    to
+}
+
+/// [[endpoint_at]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_at_unsigned(place: str) -> distilled.Endpoint needs { Credentials } {
+    let to = endpoint_unsigned()
 
     if place.starts_with("https://") && place != "https://cloud.mongodb.com" { to.base_url = place.clone() }
     to

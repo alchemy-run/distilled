@@ -34,6 +34,7 @@ pub fn create_reserved_instance_pool(req: CreateReservedInstancePoolRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateReservedInstancePool", method: "ReservedInstancePoolService/CreateReservedInstancePool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateReservedInstancePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_reserved_instance_pool(req: DeleteReservedInstancePoolRequest) -> 
     distilled.push_label(mut target, "reservedInstancePoolId", req.reserved_instance_pool_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteReservedInstancePool", method: "ReservedInstancePoolService/DeleteReservedInstancePool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{reservedInstancePoolId}")), ("yandex_cloud.reserved_instance_pool_id", .Str(req.reserved_instance_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservedInstancePoolId", distilled.to_value(req.reserved_instance_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteReservedInstancePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_reserved_instance_pool(req: GetReservedInstancePoolRequest) -> GetRes
     distilled.push_label(mut target, "reservedInstancePoolId", req.reserved_instance_pool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetReservedInstancePool", method: "ReservedInstancePoolService/GetReservedInstancePool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{reservedInstancePoolId}")), ("yandex_cloud.reserved_instance_pool_id", .Str(req.reserved_instance_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservedInstancePoolId", distilled.to_value(req.reserved_instance_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetReservedInstancePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "ReservedInstancePoolService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListInstances", method: "ReservedInstancePoolService/ListInstances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{reservedInstancePoolId}/instances")), ("yandex_cloud.reserved_instance_pool_id", .Str(req.reserved_instance_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservedInstancePoolId", distilled.to_value(req.reserved_instance_pool_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -199,6 +204,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "ReservedInstancePoolService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{reservedInstancePoolId}/operations")), ("yandex_cloud.reserved_instance_pool_id", .Str(req.reserved_instance_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservedInstancePoolId", distilled.to_value(req.reserved_instance_pool_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -262,6 +268,7 @@ pub fn list_reserved_instance_pools(req: ListReservedInstancePoolsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListReservedInstancePools", method: "ReservedInstancePoolService/ListReservedInstancePools", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListReservedInstancePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -318,6 +325,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "ReservedInstancePoolService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -340,6 +348,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "ReservedInstancePoolService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -367,6 +376,7 @@ pub fn update_reserved_instance_pool(req: UpdateReservedInstancePoolRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateReservedInstancePool", method: "ReservedInstancePoolService/UpdateReservedInstancePool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/reservedInstancePools/{reservedInstancePoolId}")), ("yandex_cloud.reserved_instance_pool_id", .Str(req.reserved_instance_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservedInstancePoolId", distilled.to_value(req.reserved_instance_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateReservedInstancePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

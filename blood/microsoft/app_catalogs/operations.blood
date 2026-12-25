@@ -36,6 +36,7 @@ pub fn create_app_definitions(req: CreateAppDefinitionsRequest) -> CreateAppDefi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAppDefinitions", method: "AppCatalogs/CreateAppDefinitions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsApp_id}/appDefinitions")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsApp_id", distilled.to_value(req.teams_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAppDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn create_teams_apps(req: CreateTeamsAppsRequest) -> CreateTeamsAppsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTeamsApps", method: "AppCatalogs/CreateTeamsApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTeamsAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn delete_app_definitions(req: DeleteAppDefinitionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAppDefinitions", method: "AppCatalogs/DeleteAppDefinitions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions/{teamsAppDefinitionId}")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone())), ("microsoft_graph.teams_app_definition_id", .Str(req.teams_app_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("teamsAppDefinitionId", distilled.to_value(req.teams_app_definition_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn delete_bot(req: DeleteBotRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBot", method: "AppCatalogs/DeleteBot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions/{teamsAppDefinitionId}/bot")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone())), ("microsoft_graph.teams_app_definition_id", .Str(req.teams_app_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("teamsAppDefinitionId", distilled.to_value(req.teams_app_definition_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -128,6 +132,7 @@ pub fn delete_teams_apps(req: DeleteTeamsAppsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTeamsApps", method: "AppCatalogs/DeleteTeamsApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn get_app_catalogs(req: GetAppCatalogsRequest) -> GetAppCatalogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAppCatalogs", method: "AppCatalogs/GetAppCatalogs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAppCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -179,6 +185,7 @@ pub fn get_app_definitions(req: GetAppDefinitionsRequest) -> GetAppDefinitionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAppDefinitions", method: "AppCatalogs/GetAppDefinitions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions/{teamsAppDefinitionId}")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone())), ("microsoft_graph.teams_app_definition_id", .Str(req.teams_app_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("teamsAppDefinitionId", distilled.to_value(req.teams_app_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAppDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -201,6 +208,7 @@ pub fn get_app_definitions_count(req: GetAppDefinitionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAppDefinitionsCount", method: "AppCatalogs/GetAppDefinitionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions/$$count")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -229,6 +237,7 @@ pub fn get_bot(req: GetBotRequest) -> GetBotResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBot", method: "AppCatalogs/GetBot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions/{teamsAppDefinitionId}/bot")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone())), ("microsoft_graph.teams_app_definition_id", .Str(req.teams_app_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("teamsAppDefinitionId", distilled.to_value(req.teams_app_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -249,6 +258,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "AppCatalogs/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -274,6 +284,7 @@ pub fn get_teams_apps(req: GetTeamsAppsRequest) -> GetTeamsAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsApps", method: "AppCatalogs/GetTeamsApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamsAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -321,6 +332,7 @@ pub fn list_app_definitions(req: ListAppDefinitionsRequest) -> ListAppDefinition
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAppDefinitions", method: "AppCatalogs/ListAppDefinitions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAppDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -403,6 +415,7 @@ pub fn list_teams_apps(req: ListTeamsAppsRequest) -> ListTeamsAppsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTeamsApps", method: "AppCatalogs/ListTeamsApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTeamsAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -458,6 +471,7 @@ pub fn update_app_catalogs(req: UpdateAppCatalogsRequest) -> UpdateAppCatalogsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAppCatalogs", method: "AppCatalogs/UpdateAppCatalogs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAppCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -495,6 +509,7 @@ pub fn update_app_definitions(req: UpdateAppDefinitionsRequest) -> UpdateAppDefi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAppDefinitions", method: "AppCatalogs/UpdateAppDefinitions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsApp_id}/appDefinitions/{teamsAppDefinitionId}")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone())), ("microsoft_graph.teams_app_definition_id", .Str(req.teams_app_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsApp_id", distilled.to_value(req.teams_app_id)), ("teamsAppDefinitionId", distilled.to_value(req.teams_app_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAppDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -520,6 +535,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBot", method: "AppCatalogs/UpdateBot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}/appDefinitions/{teamsAppDefinitionId}/bot")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone())), ("microsoft_graph.teams_app_definition_id", .Str(req.teams_app_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id)), ("teamsAppDefinitionId", distilled.to_value(req.teams_app_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -545,6 +561,7 @@ pub fn update_teams_apps(req: UpdateTeamsAppsRequest) -> UpdateTeamsAppsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTeamsApps", method: "AppCatalogs/UpdateTeamsApps", system: "microsoft-graph-api", attributes: [("url.template", .Str("/appCatalogs/teamsApps/{teamsAppId}")), ("microsoft_graph.teams_app_id", .Str(req.teams_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsAppId", distilled.to_value(req.teams_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTeamsAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

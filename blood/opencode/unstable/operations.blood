@@ -30,6 +30,7 @@ pub fn add_experimental_integration_wellknown(req: AddExperimentalIntegrationWel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.AddExperimentalIntegrationWellknown", method: "Opencode/AddExperimentalIntegrationWellknown", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/integration/wellknown"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_experimental_integration_wellknown_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn add_experimental_machine(req: AddExperimentalMachineRequest) -> AddExperi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.AddExperimentalMachine", method: "Opencode/AddExperimentalMachine", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_experimental_machine_match(f) }, { res, mode => distilled.json_body<AddExperimentalMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn add_experimental_mcp(req: AddExperimentalMcpRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.AddExperimentalMcp", method: "Opencode/AddExperimentalMcp", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/mcp/{server}")), ("opencode.server", .Str(req.server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.to_value(req.server)), ("location", distilled.told(req.location))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => add_experimental_mcp_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +137,7 @@ pub fn cancel_experimental_job(req: CancelExperimentalJobRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.CancelExperimentalJob", method: "Opencode/CancelExperimentalJob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/job/{id}/cancel")), ("opencode.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("quiet", distilled.told(req.quiet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_experimental_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn connect_experimental_mcp(req: ConnectExperimentalMcpRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ConnectExperimentalMcp", method: "Opencode/ConnectExperimentalMcp", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/mcp/{server}/connect")), ("opencode.server", .Str(req.server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.to_value(req.server)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_experimental_mcp_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn connect_experimental_persistent_pty(req: ConnectExperimentalPersistentPty
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ConnectExperimentalPersistentPty", method: "Opencode/ConnectExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/{ptyID}/connect")), ("opencode.pty_id", .Str(req.pty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptyID", distilled.to_value(req.pty_id)), ("attachment_id", distilled.told(req.attachment_id)), ("cursor", distilled.told(req.cursor)), ("role", distilled.told(req.role)), ("takeover", distilled.told(req.takeover)), ("input_protocol", distilled.told(req.input_protocol)), ("ticket", distilled.told(req.ticket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_experimental_persistent_pty_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +256,7 @@ pub fn create_experimental_artifact(req: CreateExperimentalArtifactRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.CreateExperimentalArtifact", method: "Opencode/CreateExperimentalArtifact", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experimental_artifact_match(f) }, { res, mode => distilled.json_body<CreateExperimentalArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +300,7 @@ pub fn create_experimental_automation(req: CreateExperimentalAutomationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.CreateExperimentalAutomation", method: "Opencode/CreateExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experimental_automation_match(f) }, { res, mode => distilled.json_body<CreateExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +334,7 @@ pub fn create_experimental_blob(req: CreateExperimentalBlobRequest) -> CreateExp
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.CreateExperimentalBlob", method: "Opencode/CreateExperimentalBlob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/blob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("sessionID", distilled.told(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experimental_blob_match(f) }, { res, mode => distilled.json_body<CreateExperimentalBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +370,7 @@ pub fn create_experimental_persistent_pty(req: CreateExperimentalPersistentPtyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.CreateExperimentalPersistentPty", method: "Opencode/CreateExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/terminal")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experimental_persistent_pty_match(f) }, { res, mode => distilled.json_body<CreateExperimentalPersistentPtyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +400,7 @@ pub fn delete_experimental_artifact(req: DeleteExperimentalArtifactRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.DeleteExperimentalArtifact", method: "Opencode/DeleteExperimentalArtifact", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts/{artifactID}")), ("opencode.artifact_id", .Str(req.artifact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("artifactID", distilled.to_value(req.artifact_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experimental_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +429,7 @@ pub fn delete_experimental_automation(req: DeleteExperimentalAutomationRequest) 
     distilled.push_label(mut target, "automationID", req.automation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.DeleteExperimentalAutomation", method: "Opencode/DeleteExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation/{automationID}")), ("opencode.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automationID", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experimental_automation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +460,7 @@ pub fn disconnect_experimental_mcp(req: DisconnectExperimentalMcpRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.DisconnectExperimentalMcp", method: "Opencode/DisconnectExperimentalMcp", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/mcp/{server}/disconnect")), ("opencode.server", .Str(req.server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.to_value(req.server)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_experimental_mcp_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +490,7 @@ pub fn experimental_artifacts_providers(req: ExperimentalArtifactsProvidersReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalArtifactsProviders", method: "Opencode/ExperimentalArtifactsProviders", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_artifacts_providers_match(f) }, { res, mode => distilled.json_body<ExperimentalArtifactsProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +523,7 @@ pub fn experimental_artifacts_view(req: ExperimentalArtifactsViewRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalArtifactsView", method: "Opencode/ExperimentalArtifactsView", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts/{artifactID}/view/*")), ("opencode.artifact_id", .Str(req.artifact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("artifactID", distilled.to_value(req.artifact_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_artifacts_view_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +553,7 @@ pub fn experimental_blob_content(req: ExperimentalBlobContentRequest) -> ()
     target.push("/content")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalBlobContent", method: "Opencode/ExperimentalBlobContent", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/blob/{blobID}/content")), ("opencode.blob_id", .Str(req.blob_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("blobID", distilled.to_value(req.blob_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_blob_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +582,7 @@ pub fn experimental_browser_tunnel(req: ExperimentalBrowserTunnelRequest) -> boo
     let target: str = "/api/experimental/browser/tunnel"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalBrowserTunnel", method: "Opencode/ExperimentalBrowserTunnel", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/browser/tunnel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_browser_tunnel_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +617,7 @@ pub fn experimental_fs_unwatch(req: ExperimentalFsUnwatchRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalFsUnwatch", method: "Opencode/ExperimentalFsUnwatch", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/fs/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_fs_unwatch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +649,7 @@ pub fn experimental_fs_write(req: ExperimentalFsWriteRequest) -> ExperimentalFsW
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalFsWrite", method: "Opencode/ExperimentalFsWrite", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/fs/write"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_fs_write_match(f) }, { res, mode => distilled.json_body<ExperimentalFsWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +685,7 @@ pub fn experimental_generate_decisions(req: ExperimentalGenerateDecisionsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateDecisions", method: "Opencode/ExperimentalGenerateDecisions", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/decisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_decisions_match(f) }, { res, mode => distilled.json_body<GenerateDecisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +724,7 @@ pub fn experimental_generate_image(req: ExperimentalGenerateImageRequest) -> Gen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateImage", method: "Opencode/ExperimentalGenerateImage", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/image"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_image_match(f) }, { res, mode => distilled.json_body<GenerateImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +765,7 @@ pub fn experimental_generate_speech(req: ExperimentalGenerateSpeechRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateSpeech", method: "Opencode/ExperimentalGenerateSpeech", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/speech"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_speech_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +800,7 @@ pub fn experimental_generate_text(req: ExperimentalGenerateTextRequest) -> Gener
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateText", method: "Opencode/ExperimentalGenerateText", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/text"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_text_match(f) }, { res, mode => distilled.json_body<GenerateTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +842,7 @@ pub fn experimental_generate_transcription(req: ExperimentalGenerateTranscriptio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateTranscription", method: "Opencode/ExperimentalGenerateTranscription", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/transcription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_transcription_match(f) }, { res, mode => distilled.json_body<GenerateTranscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +887,7 @@ pub fn experimental_generate_video_create(req: ExperimentalGenerateVideoCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateVideoCreate", method: "Opencode/ExperimentalGenerateVideoCreate", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/video"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_video_create_match(f) }, { res, mode => distilled.json_body<GenerateVideoCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +917,7 @@ pub fn experimental_generate_video_get(req: ExperimentalGenerateVideoGetRequest)
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalGenerateVideoGet", method: "Opencode/ExperimentalGenerateVideoGet", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/generate/video/{id}")), ("opencode.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_generate_video_get_match(f) }, { res, mode => distilled.json_body<GenerateVideoGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +944,7 @@ pub fn experimental_location_scratch(req: ExperimentalLocationScratchRequest) ->
     let target: str = "/api/experimental/location/scratch"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalLocationScratch", method: "Opencode/ExperimentalLocationScratch", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/location/scratch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_location_scratch_match(f) }, { res, mode => distilled.json_body<LocationPublicRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -948,6 +975,7 @@ pub fn experimental_machine_file_ticket(req: ExperimentalMachineFileTicketReques
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMachineFileTicket", method: "Opencode/ExperimentalMachineFileTicket", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine/file/ticket"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_machine_file_ticket_match(f) }, { res, mode => distilled.json_body<ExperimentalMachineFileTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +1004,7 @@ pub fn experimental_machine_link(req: ExperimentalMachineLinkRequest) -> bool
     let target: str = "/api/experimental/machine/link"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMachineLink", method: "Opencode/ExperimentalMachineLink", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine/link"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_machine_link_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1045,7 @@ pub fn experimental_mcp_app_call(req: ExperimentalMcpAppCallRequest) -> Experime
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMcpAppCall", method: "Opencode/ExperimentalMcpAppCall", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/mcp/{server}/app/call")), ("opencode.server", .Str(req.server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.to_value(req.server)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_mcp_app_call_match(f) }, { res, mode => distilled.json_body<ExperimentalMcpAppCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1057,6 +1087,7 @@ pub fn experimental_mcp_app_resource(req: ExperimentalMcpAppResourceRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMcpAppResource", method: "Opencode/ExperimentalMcpAppResource", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/mcp/{server}/app/resource")), ("opencode.server", .Str(req.server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.to_value(req.server)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_mcp_app_resource_match(f) }, { res, mode => distilled.json_body<ExperimentalMcpAppResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1123,7 @@ pub fn experimental_mcp_client(req: ExperimentalMcpClientRequest) -> bool
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMcpClient", method: "Opencode/ExperimentalMcpClient", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/client-mcp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location)), ("name", distilled.to_value(req.name)), ("ticket", distilled.told(req.ticket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_mcp_client_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1123,6 +1155,7 @@ pub fn experimental_mcp_client_token(req: ExperimentalMcpClientTokenRequest) -> 
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMcpClientToken", method: "Opencode/ExperimentalMcpClientToken", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/client-mcp/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_mcp_client_token_match(f) }, { res, mode => distilled.json_body<ExperimentalMcpClientTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1180,7 @@ pub fn experimental_migration_v1_status(req: ExperimentalMigrationV1StatusReques
     let target: str = "/api/experimental/migration/v1"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalMigrationV1Status", method: "Opencode/ExperimentalMigrationV1Status", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/migration/v1"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_migration_v1_status_match(f) }, { res, mode => distilled.json_body<ExperimentalMigrationV1StatusResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1172,6 +1206,7 @@ pub fn experimental_persistent_pty_connect_token(req: ExperimentalPersistentPtyC
     target.push("/connect-token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalPersistentPtyConnectToken", method: "Opencode/ExperimentalPersistentPtyConnectToken", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/{ptyID}/connect-token")), ("opencode.pty_id", .Str(req.pty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptyID", distilled.to_value(req.pty_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_persistent_pty_connect_token_match(f) }, { res, mode => distilled.json_body<ExperimentalPersistentPtyConnectTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1230,7 @@ pub fn experimental_persistent_pty_handoff(req: ExperimentalPersistentPtyHandoff
     let target: str = "/api/experimental/persistent-pty/handoff"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalPersistentPtyHandoff", method: "Opencode/ExperimentalPersistentPtyHandoff", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/handoff"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_persistent_pty_handoff_match(f) }, { res, mode => distilled.json_body<ExperimentalPersistentPtyHandoffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1252,7 @@ pub fn experimental_persistent_pty_shutdown(req: ExperimentalPersistentPtyShutdo
     let target: str = "/api/experimental/persistent-pty/shutdown"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalPersistentPtyShutdown", method: "Opencode/ExperimentalPersistentPtyShutdown", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/shutdown"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_persistent_pty_shutdown_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1277,7 @@ pub fn experimental_persistent_pty_snapshot(req: ExperimentalPersistentPtySnapsh
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalPersistentPtySnapshot", method: "Opencode/ExperimentalPersistentPtySnapshot", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/{ptyID}/snapshot")), ("opencode.pty_id", .Str(req.pty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptyID", distilled.to_value(req.pty_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_persistent_pty_snapshot_match(f) }, { res, mode => distilled.json_body<ExperimentalPersistentPtySnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1336,7 @@ pub fn experimental_session_asset(req: ExperimentalSessionAssetRequest) -> Sessi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSessionAsset", method: "Opencode/ExperimentalSessionAsset", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/asset")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("type", distilled.told(req.r#type)), ("order", distilled.told(req.order)), ("counts", distilled.told(req.counts)), ("source", distilled.told(req.source)), ("messageID", distilled.told(req.message_id)), ("distinct", distilled.told(req.distinct)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_session_asset_match(f) }, { res, mode => distilled.json_body<SessionAssetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1329,6 +1368,7 @@ pub fn experimental_session_context_raw(req: ExperimentalSessionContextRawReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSessionContextRaw", method: "Opencode/ExperimentalSessionContextRaw", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/context/raw")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("includePrompt", distilled.told(req.include_prompt))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_session_context_raw_match(f) }, { res, mode => distilled.json_body<ExperimentalSessionContextRawResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1402,7 @@ pub fn experimental_session_context_usage(req: ExperimentalSessionContextUsageRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSessionContextUsage", method: "Opencode/ExperimentalSessionContextUsage", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/context/usage")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("topItems", distilled.told(req.top_items)), ("includeText", distilled.told(req.include_text))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_session_context_usage_match(f) }, { res, mode => distilled.json_body<ExperimentalSessionContextUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1437,7 @@ pub fn experimental_session_log(req: ExperimentalSessionLogRequest, f: (move Exp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSessionLog", method: "Opencode/ExperimentalSessionLog", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/log")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("after", distilled.told(req.after)), ("follow", distilled.told(req.follow))], [], [], []) }
     match move distilled.stream<ExperimentalSessionLogResponseItemsItem>(op, to, call, { f => experimental_session_log_match(f) }, .Sse(distilled.SseOptions { done: .Some("[DONE]"), envelope: true }), { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1473,7 @@ pub fn experimental_session_skill(req: ExperimentalSessionSkillRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSessionSkill", method: "Opencode/ExperimentalSessionSkill", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/skill")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_session_skill_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1514,7 @@ pub fn experimental_session_stats(req: ExperimentalSessionStatsRequest) -> Exper
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSessionStats", method: "Opencode/ExperimentalSessionStats", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("project", distilled.told(req.project)), ("timezone", distilled.told(req.timezone)), ("tools", distilled.told(req.tools))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_session_stats_match(f) }, { res, mode => distilled.json_body<ExperimentalSessionStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1501,6 +1545,7 @@ pub fn experimental_skill_file(req: ExperimentalSkillFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSkillFile", method: "Opencode/ExperimentalSkillFile", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/skill/{skillID}/file/*")), ("opencode.skill_id", .Str(req.skill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("skillID", distilled.to_value(req.skill_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_skill_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1587,7 @@ pub fn experimental_space_write(req: ExperimentalSpaceWriteRequest) -> Experimen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalSpaceWrite", method: "Opencode/ExperimentalSpaceWrite", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/space/write"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_space_write_match(f) }, { res, mode => distilled.json_body<ExperimentalSpaceWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1615,7 @@ pub fn experimental_usage_limits(req: ExperimentalUsageLimitsRequest) -> Experim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalUsageLimits", method: "Opencode/ExperimentalUsageLimits", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/usage/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_usage_limits_match(f) }, { res, mode => distilled.json_body<ExperimentalUsageLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1594,6 +1641,7 @@ pub fn experimental_voice_models(req: ExperimentalVoiceModelsRequest) -> VoiceMo
     let target: str = "/api/experimental/voice/models"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalVoiceModels", method: "Opencode/ExperimentalVoiceModels", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/voice/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => experimental_voice_models_match(f) }, { res, mode => distilled.json_body<VoiceModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1627,6 +1675,7 @@ pub fn experimental_voice_session(req: ExperimentalVoiceSessionRequest) -> Voice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ExperimentalVoiceSession", method: "Opencode/ExperimentalVoiceSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/voice/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => experimental_voice_session_match(f) }, { res, mode => distilled.json_body<VoiceSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1656,6 +1705,7 @@ pub fn export_experimental_session(req: ExportExperimentalSessionRequest) -> Exp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ExportExperimentalSession", method: "Opencode/ExportExperimentalSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/export")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("sanitize", distilled.told(req.sanitize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_experimental_session_match(f) }, { res, mode => distilled.json_body<ExportExperimentalSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1736,7 @@ pub fn get_experimental_artifact(req: GetExperimentalArtifactRequest) -> GetExpe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalArtifact", method: "Opencode/GetExperimentalArtifact", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts/{artifactID}")), ("opencode.artifact_id", .Str(req.artifact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("artifactID", distilled.to_value(req.artifact_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_artifact_match(f) }, { res, mode => distilled.json_body<GetExperimentalArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1765,7 @@ pub fn get_experimental_automation(req: GetExperimentalAutomationRequest) -> Get
     distilled.push_label(mut target, "automationID", req.automation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalAutomation", method: "Opencode/GetExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation/{automationID}")), ("opencode.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automationID", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_automation_match(f) }, { res, mode => distilled.json_body<GetExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1793,7 @@ pub fn get_experimental_blob(req: GetExperimentalBlobRequest) -> GetExperimental
     distilled.push_label(mut target, "blobID", req.blob_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalBlob", method: "Opencode/GetExperimentalBlob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/blob/{blobID}")), ("opencode.blob_id", .Str(req.blob_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("blobID", distilled.to_value(req.blob_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_blob_match(f) }, { res, mode => distilled.json_body<GetExperimentalBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1822,7 @@ pub fn get_experimental_flag(req: GetExperimentalFlagRequest) -> GetExperimental
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalFlag", method: "Opencode/GetExperimentalFlag", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/flag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_flag_match(f) }, { res, mode => distilled.json_body<GetExperimentalFlagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1796,6 +1850,7 @@ pub fn get_experimental_media(req: GetExperimentalMediaRequest) -> ()
     distilled.push_label(mut target, "hash", req.hash)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalMedia", method: "Opencode/GetExperimentalMedia", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/media/{hash}")), ("opencode.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_media_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1875,7 @@ pub fn get_experimental_persistent_pty(req: GetExperimentalPersistentPtyRequest)
     distilled.push_label(mut target, "ptyID", req.pty_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalPersistentPty", method: "Opencode/GetExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/{ptyID}")), ("opencode.pty_id", .Str(req.pty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptyID", distilled.to_value(req.pty_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_persistent_pty_match(f) }, { res, mode => distilled.json_body<GetExperimentalPersistentPtyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1845,6 +1901,7 @@ pub fn get_experimental_push(req: GetExperimentalPushRequest) -> GetExperimental
     let target: str = "/api/experimental/push"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.GetExperimentalPush", method: "Opencode/GetExperimentalPush", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimental_push_match(f) }, { res, mode => distilled.json_body<GetExperimentalPushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1879,6 +1936,7 @@ pub fn import_experimental_session(req: ImportExperimentalSessionRequest) -> Imp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.ImportExperimentalSession", method: "Opencode/ImportExperimentalSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_experimental_session_match(f) }, { res, mode => distilled.json_body<ImportExperimentalSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1915,6 +1973,7 @@ pub fn list_experimental_artifacts(req: ListExperimentalArtifactsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalArtifacts", method: "Opencode/ListExperimentalArtifacts", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location)), ("sessionID", distilled.told(req.session_id)), ("provider", distilled.told(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_artifacts_match(f) }, { res, mode => distilled.json_body<ListExperimentalArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1948,6 +2007,7 @@ pub fn list_experimental_automation(req: ListExperimentalAutomationRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalAutomation", method: "Opencode/ListExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.told(req.session_id)), ("directory", distilled.told(req.directory))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_automation_match(f) }, { res, mode => distilled.json_body<ListExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2046,7 @@ pub fn list_experimental_blob(req: ListExperimentalBlobRequest) -> BlobListRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalBlob", method: "Opencode/ListExperimentalBlob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/blob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.told(req.session_id)), ("mime", distilled.told(req.mime)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_blob_match(f) }, { res, mode => distilled.json_body<BlobListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2083,7 @@ pub fn list_experimental_job(req: ListExperimentalJobRequest) -> ListExperimenta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalJob", method: "Opencode/ListExperimentalJob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.told(req.session_id)), ("kind", distilled.told(req.kind)), ("status", distilled.told(req.status)), ("descendants", distilled.told(req.descendants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_job_match(f) }, { res, mode => distilled.json_body<ListExperimentalJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2047,6 +2109,7 @@ pub fn list_experimental_machine(req: ListExperimentalMachineRequest) -> ListExp
     let target: str = "/api/experimental/machine"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalMachine", method: "Opencode/ListExperimentalMachine", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_machine_match(f) }, { res, mode => distilled.json_body<ListExperimentalMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2077,6 +2140,7 @@ pub fn list_experimental_machine_file(req: ListExperimentalMachineFileRequest) -
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalMachineFile", method: "Opencode/ListExperimentalMachineFile", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine/file/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_machine_file_match(f) }, { res, mode => distilled.json_body<ListExperimentalMachineFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2103,6 +2167,7 @@ pub fn list_experimental_persistent_pty(req: ListExperimentalPersistentPtyReques
     target.push("/terminal")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalPersistentPty", method: "Opencode/ListExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/terminal")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_persistent_pty_match(f) }, { res, mode => distilled.json_body<ListExperimentalPersistentPtyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2193,7 @@ pub fn list_experimental_session_instructions_entry(req: ListExperimentalSession
     target.push("/instructions/entries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ListExperimentalSessionInstructionsEntry", method: "Opencode/ListExperimentalSessionInstructionsEntry", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/instructions/entries")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experimental_session_instructions_entry_match(f) }, { res, mode => distilled.json_body<ListExperimentalSessionInstructionsEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2223,7 @@ pub fn pause_experimental_automation(req: PauseExperimentalAutomationRequest) ->
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.PauseExperimentalAutomation", method: "Opencode/PauseExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation/{automationID}/pause")), ("opencode.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automationID", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_experimental_automation_match(f) }, { res, mode => distilled.json_body<PauseExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2192,6 +2259,7 @@ pub fn put_experimental_session_instructions_entry(req: PutExperimentalSessionIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.PutExperimentalSessionInstructionsEntry", method: "Opencode/PutExperimentalSessionInstructionsEntry", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/instructions/entries/{key}")), ("opencode.session_id", .Str(req.session_id.clone())), ("opencode.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_experimental_session_instructions_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2297,7 @@ pub fn read_experimental_machine_file(req: ReadExperimentalMachineFileRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ReadExperimentalMachineFile", method: "Opencode/ReadExperimentalMachineFile", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine/file/read"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path)), ("ticket", distilled.told(req.ticket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_experimental_machine_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2263,6 +2332,7 @@ pub fn read_experimental_persistent_pty(req: ReadExperimentalPersistentPtyReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OpenCode.ReadExperimentalPersistentPty", method: "Opencode/ReadExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/terminal/read")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("lines", distilled.told(req.lines))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_experimental_persistent_pty_match(f) }, { res, mode => distilled.json_body<ReadExperimentalPersistentPtyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2299,6 +2369,7 @@ pub fn register_experimental_push_device(req: RegisterExperimentalPushDeviceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.RegisterExperimentalPushDevice", method: "Opencode/RegisterExperimentalPushDevice", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/device/{deviceID}")), ("opencode.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceID", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_experimental_push_device_match(f) }, { res, mode => distilled.json_body<RegisterExperimentalPushDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2325,6 +2396,7 @@ pub fn remove_experimental_blob(req: RemoveExperimentalBlobRequest) -> ()
     distilled.push_label(mut target, "blobID", req.blob_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalBlob", method: "Opencode/RemoveExperimentalBlob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/blob/{blobID}")), ("opencode.blob_id", .Str(req.blob_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("blobID", distilled.to_value(req.blob_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_blob_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2353,6 +2425,7 @@ pub fn remove_experimental_machine(req: RemoveExperimentalMachineRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalMachine", method: "Opencode/RemoveExperimentalMachine", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine/{name}")), ("opencode.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_machine_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2382,6 +2455,7 @@ pub fn remove_experimental_mcp(req: RemoveExperimentalMcpRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalMcp", method: "Opencode/RemoveExperimentalMcp", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/mcp/{server}")), ("opencode.server", .Str(req.server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("server", distilled.to_value(req.server)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_mcp_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2480,7 @@ pub fn remove_experimental_persistent_pty(req: RemoveExperimentalPersistentPtyRe
     distilled.push_label(mut target, "ptyID", req.pty_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalPersistentPty", method: "Opencode/RemoveExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/{ptyID}")), ("opencode.pty_id", .Str(req.pty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptyID", distilled.to_value(req.pty_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_persistent_pty_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2431,6 +2506,7 @@ pub fn remove_experimental_push_device(req: RemoveExperimentalPushDeviceRequest)
     distilled.push_label(mut target, "deviceID", req.device_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalPushDevice", method: "Opencode/RemoveExperimentalPushDevice", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/device/{deviceID}")), ("opencode.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceID", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_push_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2458,6 +2534,7 @@ pub fn remove_experimental_push_device_session(req: RemoveExperimentalPushDevice
     distilled.push_label(mut target, "sessionID", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalPushDeviceSession", method: "Opencode/RemoveExperimentalPushDeviceSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/device/{deviceID}/session/{sessionID}")), ("opencode.device_id", .Str(req.device_id.clone())), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceID", distilled.to_value(req.device_id)), ("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_push_device_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2483,6 +2560,7 @@ pub fn remove_experimental_push_session(req: RemoveExperimentalPushSessionReques
     distilled.push_label(mut target, "sessionID", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalPushSession", method: "Opencode/RemoveExperimentalPushSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/session/{sessionID}")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_push_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2510,6 +2588,7 @@ pub fn remove_experimental_session_instructions_entry(req: RemoveExperimentalSes
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OpenCode.RemoveExperimentalSessionInstructionsEntry", method: "Opencode/RemoveExperimentalSessionInstructionsEntry", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/instructions/entries/{key}")), ("opencode.session_id", .Str(req.session_id.clone())), ("opencode.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_experimental_session_instructions_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2542,6 +2621,7 @@ pub fn reset_experimental_space(req: ResetExperimentalSpaceRequest) -> ()
     let target: str = "/api/experimental/space/reset"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ResetExperimentalSpace", method: "Opencode/ResetExperimentalSpace", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/space/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_experimental_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2571,6 +2651,7 @@ pub fn resume_experimental_automation(req: ResumeExperimentalAutomationRequest) 
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.ResumeExperimentalAutomation", method: "Opencode/ResumeExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation/{automationID}/resume")), ("opencode.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automationID", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_experimental_automation_match(f) }, { res, mode => distilled.json_body<ResumeExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2602,6 +2683,7 @@ pub fn run_experimental_automation(req: RunExperimentalAutomationRequest) -> Run
     target.push("/run")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.RunExperimentalAutomation", method: "Opencode/RunExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation/{automationID}/run")), ("opencode.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automationID", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_experimental_automation_match(f) }, { res, mode => distilled.json_body<RunExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2638,6 +2720,7 @@ pub fn set_experimental_push_device_session(req: SetExperimentalPushDeviceSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.SetExperimentalPushDeviceSession", method: "Opencode/SetExperimentalPushDeviceSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/device/{deviceID}/session/{sessionID}")), ("opencode.device_id", .Str(req.device_id.clone())), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceID", distilled.to_value(req.device_id)), ("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_experimental_push_device_session_match(f) }, { res, mode => distilled.json_body<SetExperimentalPushDeviceSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2670,6 +2753,7 @@ pub fn set_experimental_push_session(req: SetExperimentalPushSessionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.SetExperimentalPushSession", method: "Opencode/SetExperimentalPushSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/session/{sessionID}")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_experimental_push_session_match(f) }, { res, mode => distilled.json_body<SetExperimentalPushSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2784,7 @@ pub fn set_experimental_push_settings(req: SetExperimentalPushSettingsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.SetExperimentalPushSettings", method: "Opencode/SetExperimentalPushSettings", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_experimental_push_settings_match(f) }, { res, mode => distilled.json_body<SetExperimentalPushSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2740,6 +2825,7 @@ pub fn subscribe_experimental_space(req: SubscribeExperimentalSpaceRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.SubscribeExperimentalSpace", method: "Opencode/SubscribeExperimentalSpace", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/space/subscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_experimental_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2780,6 +2866,7 @@ pub fn sync_experimental_space(req: SyncExperimentalSpaceRequest) -> SyncExperim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.SyncExperimentalSpace", method: "Opencode/SyncExperimentalSpace", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/space/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_experimental_space_match(f) }, { res, mode => distilled.json_body<SyncExperimentalSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2816,6 +2903,7 @@ pub fn unsubscribe_experimental_space(req: UnsubscribeExperimentalSpaceRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UnsubscribeExperimentalSpace", method: "Opencode/UnsubscribeExperimentalSpace", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/space/unsubscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unsubscribe_experimental_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2854,6 +2942,7 @@ pub fn update_experimental_artifact(req: UpdateExperimentalArtifactRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalArtifact", method: "Opencode/UpdateExperimentalArtifact", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/artifacts/{artifactID}")), ("opencode.artifact_id", .Str(req.artifact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("artifactID", distilled.to_value(req.artifact_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_artifact_match(f) }, { res, mode => distilled.json_body<UpdateExperimentalArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2896,6 +2985,7 @@ pub fn update_experimental_automation(req: UpdateExperimentalAutomationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalAutomation", method: "Opencode/UpdateExperimentalAutomation", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/automation/{automationID}")), ("opencode.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("automationID", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_automation_match(f) }, { res, mode => distilled.json_body<UpdateExperimentalAutomationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2930,6 +3020,7 @@ pub fn update_experimental_blob(req: UpdateExperimentalBlobRequest) -> UpdateExp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalBlob", method: "Opencode/UpdateExperimentalBlob", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/blob/{blobID}")), ("opencode.blob_id", .Str(req.blob_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("blobID", distilled.to_value(req.blob_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_blob_match(f) }, { res, mode => distilled.json_body<UpdateExperimentalBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2963,6 +3054,7 @@ pub fn update_experimental_config(req: UpdateExperimentalConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalConfig", method: "Opencode/UpdateExperimentalConfig", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3004,6 +3096,7 @@ pub fn update_experimental_machine(req: UpdateExperimentalMachineRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalMachine", method: "Opencode/UpdateExperimentalMachine", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/machine/{name}/update")), ("opencode.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_machine_match(f) }, { res, mode => distilled.json_body<UpdateExperimentalMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3041,6 +3134,7 @@ pub fn update_experimental_persistent_pty(req: UpdateExperimentalPersistentPtyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalPersistentPty", method: "Opencode/UpdateExperimentalPersistentPty", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/persistent-pty/{ptyID}")), ("opencode.pty_id", .Str(req.pty_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptyID", distilled.to_value(req.pty_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_persistent_pty_match(f) }, { res, mode => distilled.json_body<UpdateExperimentalPersistentPtyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3074,6 +3168,7 @@ pub fn update_experimental_push_device(req: UpdateExperimentalPushDeviceRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.UpdateExperimentalPushDevice", method: "Opencode/UpdateExperimentalPushDevice", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/push/device/{deviceID}")), ("opencode.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceID", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experimental_push_device_match(f) }, { res, mode => distilled.json_body<UpdateExperimentalPushDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3101,6 +3196,7 @@ pub fn wait_experimental_session(req: WaitExperimentalSessionRequest) -> ()
     target.push("/wait")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OpenCode.WaitExperimentalSession", method: "Opencode/WaitExperimentalSession", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/session/{sessionID}/wait")), ("opencode.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionID", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_experimental_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3137,6 +3233,7 @@ pub fn watch_experimental_fs(req: WatchExperimentalFsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OpenCode.WatchExperimentalFs", method: "Opencode/WatchExperimentalFs", system: "opencode-api", attributes: [("url.template", .Str("/api/experimental/fs/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => watch_experimental_fs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

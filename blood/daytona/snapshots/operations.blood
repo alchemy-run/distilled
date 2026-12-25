@@ -26,6 +26,7 @@ pub fn activate_snapshot(req: ActivateSnapshotRequest) -> SnapshotDto
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ActivateSnapshot", method: "Snapshots/ActivateSnapshot", system: "daytona-api", attributes: [("url.template", .Str("/snapshots/{id}/activate")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_snapshot_match(f) }, { res, mode => distilled.json_body<SnapshotDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> SnapshotDto
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateSnapshot", method: "Snapshots/CreateSnapshot", system: "daytona-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => distilled.json_body<SnapshotDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn deactivate_snapshot(req: DeactivateSnapshotRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeactivateSnapshot", method: "Snapshots/DeactivateSnapshot", system: "daytona-api", attributes: [("url.template", .Str("/snapshots/{id}/deactivate")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn get_all_snapshots(req: GetAllSnapshotsRequest) -> PaginatedSnapshots
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetAllSnapshots", method: "Snapshots/GetAllSnapshots", system: "daytona-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name)), ("sourceSandboxId", distilled.told(req.source_sandbox_id)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PaginatedSnapshots>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -193,6 +197,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> SnapshotDto
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSnapshot", method: "Snapshots/GetSnapshot", system: "daytona-api", attributes: [("url.template", .Str("/snapshots/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_match(f) }, { res, mode => distilled.json_body<SnapshotDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn get_snapshot_build_logs_url(req: GetSnapshotBuildLogsUrlRequest) -> Url
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetSnapshotBuildLogsUrl", method: "Snapshots/GetSnapshotBuildLogsUrl", system: "daytona-api", attributes: [("url.template", .Str("/snapshots/{id}/build-logs-url")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_build_logs_url_match(f) }, { res, mode => distilled.json_body<Url>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +254,7 @@ pub fn remove_snapshot(req: RemoveSnapshotRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RemoveSnapshot", method: "Snapshots/RemoveSnapshot", system: "daytona-api", attributes: [("url.template", .Str("/snapshots/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

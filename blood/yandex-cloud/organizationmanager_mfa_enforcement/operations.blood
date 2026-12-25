@@ -18,6 +18,7 @@ pub fn activate_mfa_enforcement(req: ActivateMfaEnforcementRequest) -> ActivateM
     target.push(":activate")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateMfaEnforcement", method: "MfaEnforcementService/ActivateMfaEnforcement", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}:activate")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateMfaEnforcementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_mfa_enforcement(req: CreateMfaEnforcementRequest) -> CreateMfaEnfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateMfaEnforcement", method: "MfaEnforcementService/CreateMfaEnforcement", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateMfaEnforcementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn deactivate_mfa_enforcement(req: DeactivateMfaEnforcementRequest) -> Deact
     target.push(":deactivate")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeactivateMfaEnforcement", method: "MfaEnforcementService/DeactivateMfaEnforcement", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}:deactivate")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeactivateMfaEnforcementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn delete_mfa_enforcement(req: DeleteMfaEnforcementRequest) -> DeleteMfaEnfo
     distilled.push_label(mut target, "mfaEnforcementId", req.mfa_enforcement_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteMfaEnforcement", method: "MfaEnforcementService/DeleteMfaEnforcement", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteMfaEnforcementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -93,6 +97,7 @@ pub fn get_mfa_enforcement(req: GetMfaEnforcementRequest) -> GetMfaEnforcementRe
     distilled.push_label(mut target, "mfaEnforcementId", req.mfa_enforcement_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetMfaEnforcement", method: "MfaEnforcementService/GetMfaEnforcement", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetMfaEnforcementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -115,6 +120,7 @@ pub fn list_audience(req: ListAudienceRequest) -> ListAudienceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAudience", method: "MfaEnforcementService/ListAudience", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}:listAudience")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn list_excluded_audience(req: ListExcludedAudienceRequest) -> ListExcludedA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListExcludedAudience", method: "MfaEnforcementService/ListExcludedAudience", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}:listExcludedAudience")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListExcludedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn list_mfa_enforcements(req: ListMfaEnforcementsRequest) -> ListMfaEnforcem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListMfaEnforcements", method: "MfaEnforcementService/ListMfaEnforcements", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.told(req.organization_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListMfaEnforcementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -285,6 +293,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> UpdateAudienceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAudience", method: "MfaEnforcementService/UpdateAudience", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}:updateAudience")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -308,6 +317,7 @@ pub fn update_excluded_audience(req: UpdateExcludedAudienceRequest) -> UpdateExc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateExcludedAudience", method: "MfaEnforcementService/UpdateExcludedAudience", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}:updateExcludedAudience")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateExcludedAudienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -337,6 +347,7 @@ pub fn update_mfa_enforcement(req: UpdateMfaEnforcementRequest) -> UpdateMfaEnfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateMfaEnforcement", method: "MfaEnforcementService/UpdateMfaEnforcement", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/mfaEnforcements/{mfaEnforcementId}")), ("yandex_cloud.mfa_enforcement_id", .Str(req.mfa_enforcement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mfaEnforcementId", distilled.to_value(req.mfa_enforcement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateMfaEnforcementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

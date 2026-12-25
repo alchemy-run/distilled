@@ -18,6 +18,7 @@ pub fn get_api_endpoint_vulnerability_connectors(req: GetApiEndpointVulnerabilit
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetApiEndpointVulnerabilityConnectors", method: "BuildIntegrations/GetApiEndpointVulnerabilityConnectors", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/api_endpoint_vulnerability_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetApiEndpointVulnerabilityConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn get_background_check_connector(req: GetBackgroundCheckConnectorRequest) -
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetBackgroundCheckConnector", method: "BuildIntegrations/GetBackgroundCheckConnector", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/background_check_connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetBackgroundCheckConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_custom_resource(req: GetCustomResourceRequest) -> GetCustomResourceRe
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetCustomResource", method: "BuildIntegrations/GetCustomResource", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/custom_resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetCustomResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -69,6 +72,7 @@ pub fn get_macos_user_computer(req: GetMacosUserComputerRequest) -> GetMacosUser
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetMacosUserComputer", method: "BuildIntegrations/GetMacosUserComputer", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/macos_user_computer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetMacosUserComputerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -86,6 +90,7 @@ pub fn get_package_vulnerability_connectors(req: GetPackageVulnerabilityConnecto
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetPackageVulnerabilityConnectors", method: "BuildIntegrations/GetPackageVulnerabilityConnectors", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/package_vulnerability_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetPackageVulnerabilityConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -102,6 +107,7 @@ pub fn get_secret(req: GetSecretRequest) -> GetSecretResponse
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetSecret", method: "BuildIntegrations/GetSecret", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -118,6 +124,7 @@ pub fn get_security_task(req: GetSecurityTaskRequest) -> GetSecurityTaskResponse
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetSecurityTask", method: "BuildIntegrations/GetSecurityTask", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/security_task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetSecurityTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -135,6 +142,7 @@ pub fn get_static_analysis_code_vulnerability_connectors(req: GetStaticAnalysisC
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetStaticAnalysisCodeVulnerabilityConnectors", method: "BuildIntegrations/GetStaticAnalysisCodeVulnerabilityConnectors", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/static_analysis_code_vulnerability_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetStaticAnalysisCodeVulnerabilityConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -151,6 +159,7 @@ pub fn get_user_account(req: GetUserAccountRequest) -> GetUserAccountResponse
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetUserAccount", method: "BuildIntegrations/GetUserAccount", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/user_account"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], ["lastPasswordResetTimestamp"], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -168,6 +177,7 @@ pub fn get_user_security_training_status(req: GetUserSecurityTrainingStatusReque
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetUserSecurityTrainingStatus", method: "BuildIntegrations/GetUserSecurityTrainingStatus", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/user_security_training_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetUserSecurityTrainingStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -185,6 +195,7 @@ pub fn get_vulnerable_component(req: GetVulnerableComponentRequest) -> GetVulner
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetVulnerableComponent", method: "BuildIntegrations/GetVulnerableComponent", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/vulnerable_component"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetVulnerableComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -202,6 +213,7 @@ pub fn get_windows_user_computer(req: GetWindowsUserComputerRequest) -> GetWindo
     distilled.push_query(mut target, "resourceId", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetWindowsUserComputer", method: "BuildIntegrations/GetWindowsUserComputer", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/windows_user_computer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<GetWindowsUserComputerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -232,6 +244,7 @@ pub fn put_api_endpoint_vulnerability_connectors(req: PutApiEndpointVulnerabilit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutApiEndpointVulnerabilityConnectors", method: "BuildIntegrations/PutApiEndpointVulnerabilityConnectors", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/api_endpoint_vulnerability_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutApiEndpointVulnerabilityConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -261,6 +274,7 @@ pub fn put_background_check_connector(req: PutBackgroundCheckConnectorRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutBackgroundCheckConnector", method: "BuildIntegrations/PutBackgroundCheckConnector", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/background_check_connector"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutBackgroundCheckConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -289,6 +303,7 @@ pub fn put_custom_resource(req: PutCustomResourceRequest) -> PutCustomResourceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutCustomResource", method: "BuildIntegrations/PutCustomResource", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/custom_resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutCustomResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -319,6 +334,7 @@ pub fn put_macos_user_computer(req: PutMacosUserComputerRequest) -> PutMacosUser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutMacosUserComputer", method: "BuildIntegrations/PutMacosUserComputer", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/macos_user_computer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutMacosUserComputerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -348,6 +364,7 @@ pub fn put_package_vulnerability_connectors(req: PutPackageVulnerabilityConnecto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutPackageVulnerabilityConnectors", method: "BuildIntegrations/PutPackageVulnerabilityConnectors", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/package_vulnerability_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutPackageVulnerabilityConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -375,6 +392,7 @@ pub fn put_secret(req: PutSecretRequest) -> PutSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutSecret", method: "BuildIntegrations/PutSecret", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -404,6 +422,7 @@ pub fn put_security_task(req: PutSecurityTaskRequest) -> PutSecurityTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutSecurityTask", method: "BuildIntegrations/PutSecurityTask", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/security_task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutSecurityTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -434,6 +453,7 @@ pub fn put_static_analysis_code_vulnerability_connectors(req: PutStaticAnalysisC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutStaticAnalysisCodeVulnerabilityConnectors", method: "BuildIntegrations/PutStaticAnalysisCodeVulnerabilityConnectors", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/static_analysis_code_vulnerability_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutStaticAnalysisCodeVulnerabilityConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -465,6 +485,7 @@ pub fn put_user_account(req: PutUserAccountRequest) -> PutUserAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutUserAccount", method: "BuildIntegrations/PutUserAccount", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/user_account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["lastPasswordResetTimestamp"], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -494,6 +515,7 @@ pub fn put_user_security_training_status(req: PutUserSecurityTrainingStatusReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutUserSecurityTrainingStatus", method: "BuildIntegrations/PutUserSecurityTrainingStatus", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/user_security_training_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutUserSecurityTrainingStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -522,6 +544,7 @@ pub fn put_vulnerable_component(req: PutVulnerableComponentRequest) -> PutVulner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutVulnerableComponent", method: "BuildIntegrations/PutVulnerableComponent", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/vulnerable_component"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutVulnerableComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -552,6 +575,7 @@ pub fn put_windows_user_computer(req: PutWindowsUserComputerRequest) -> PutWindo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.PutWindowsUserComputer", method: "BuildIntegrations/PutWindowsUserComputer", system: "vanta-api", attributes: [("url.template", .Str("/v1/resources/windows_user_computer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PutWindowsUserComputerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -580,6 +604,7 @@ pub fn upload_file_for_document(req: UploadFileForDocumentRequest) -> UploadedFi
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Vanta.UploadFileForDocument", method: "BuildIntegrations/UploadFileForDocument", system: "vanta-api", attributes: [("url.template", .Str("/v1/documents/{documentId}/uploads")), ("vanta.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("documentId", distilled.to_value(req.document_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<UploadedFileT>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)

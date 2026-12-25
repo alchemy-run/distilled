@@ -30,6 +30,7 @@ pub fn delete_request(req: DeleteRequestRequest) -> DeleteRequestResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DeleteRequest", method: "User/DeleteRequest", system: "vercel-api", attributes: [("url.template", .Str("/v1/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_request_match(f) }, { res, mode => distilled.json_body<DeleteRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn get_auth_user(req: GetAuthUserRequest) -> GetAuthUserResponse
     let target: str = "/v2/user"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAuthUser", method: "User/GetAuthUser", system: "vercel-api", attributes: [("url.template", .Str("/v2/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auth_user_match(f) }, { res, mode => distilled.json_body<GetAuthUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn list_event_types(req: ListEventTypesRequest) -> ListEventTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListEventTypes", method: "User/ListEventTypes", system: "vercel-api", attributes: [("url.template", .Str("/v1/events/types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_types_match(f) }, { res, mode => distilled.json_body<ListEventTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn list_user_events(req: ListUserEventsRequest) -> ListUserEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListUserEvents", method: "User/ListUserEvents", system: "vercel-api", attributes: [("url.template", .Str("/v3/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("types", distilled.told(req.types)), ("userId", distilled.told(req.user_id)), ("principalId", distilled.told(req.principal_id)), ("projectIds", distilled.told(req.project_ids)), ("entityId", distilled.told(req.entity_id)), ("withPayload", distilled.told(req.with_payload)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => list_user_events_match(f) }, { res, mode => distilled.json_body<ListUserEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

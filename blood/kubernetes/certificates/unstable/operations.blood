@@ -42,6 +42,7 @@ pub fn create_certificates_v1beta1_cluster_trust_bundle(req: CreateCertificatesV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateCertificatesV1beta1ClusterTrustBundle", method: "Certificates/CreateCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificates_v1beta1_cluster_trust_bundle_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1ClusterTrustBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_certificates_v1beta1_namespaced_pod_certificate_request(req: Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/CreateCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificates_v1beta1_namespaced_pod_certificate_request_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn delete_certificates_v1beta1_cluster_trust_bundle(req: DeleteCertificatesV
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteCertificatesV1beta1ClusterTrustBundle", method: "Certificates/DeleteCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificates_v1beta1_cluster_trust_bundle_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +215,7 @@ pub fn delete_certificates_v1beta1_collection_cluster_trust_bundle(req: DeleteCe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteCertificatesV1beta1CollectionClusterTrustBundle", method: "Certificates/DeleteCertificatesV1beta1CollectionClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -281,6 +285,7 @@ pub fn delete_certificates_v1beta1_collection_namespaced_pod_certificate_request
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteCertificatesV1beta1CollectionNamespacedPodCertificateRequest", method: "Certificates/DeleteCertificatesV1beta1CollectionNamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -330,6 +335,7 @@ pub fn delete_certificates_v1beta1_namespaced_pod_certificate_request(req: Delet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/DeleteCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificates_v1beta1_namespaced_pod_certificate_request_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +354,7 @@ pub fn get_certificates_v1beta1_api_resources(req: GetCertificatesV1beta1APIReso
     let target: str = "/apis/certificates.k8s.io/v1beta1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetCertificatesV1beta1APIResources", method: "Certificates/GetCertificatesV1beta1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -398,6 +405,7 @@ pub fn list_certificates_v1beta1_cluster_trust_bundle(req: ListCertificatesV1bet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListCertificatesV1beta1ClusterTrustBundle", method: "Certificates/ListCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1ClusterTrustBundleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -450,6 +458,7 @@ pub fn list_certificates_v1beta1_namespaced_pod_certificate_request(req: ListCer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/ListCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -500,6 +509,7 @@ pub fn list_certificates_v1beta1_pod_certificate_request_for_all_namespaces(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListCertificatesV1beta1PodCertificateRequestForAllNamespaces", method: "Certificates/ListCertificatesV1beta1PodCertificateRequestForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/podcertificaterequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -551,6 +561,7 @@ pub fn patch_certificates_v1beta1_cluster_trust_bundle(req: PatchCertificatesV1b
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchCertificatesV1beta1ClusterTrustBundle", method: "Certificates/PatchCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_certificates_v1beta1_cluster_trust_bundle_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1ClusterTrustBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +621,7 @@ pub fn patch_certificates_v1beta1_namespaced_pod_certificate_request(req: PatchC
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/PatchCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_certificates_v1beta1_namespaced_pod_certificate_request_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +682,7 @@ pub fn patch_certificates_v1beta1_namespaced_pod_certificate_request_status(req:
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchCertificatesV1beta1NamespacedPodCertificateRequestStatus", method: "Certificates/PatchCertificatesV1beta1NamespacedPodCertificateRequestStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_certificates_v1beta1_namespaced_pod_certificate_request_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +711,7 @@ pub fn read_certificates_v1beta1_cluster_trust_bundle(req: ReadCertificatesV1bet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadCertificatesV1beta1ClusterTrustBundle", method: "Certificates/ReadCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_certificates_v1beta1_cluster_trust_bundle_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1ClusterTrustBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +740,7 @@ pub fn read_certificates_v1beta1_namespaced_pod_certificate_request(req: ReadCer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/ReadCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_certificates_v1beta1_namespaced_pod_certificate_request_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +770,7 @@ pub fn read_certificates_v1beta1_namespaced_pod_certificate_request_status(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadCertificatesV1beta1NamespacedPodCertificateRequestStatus", method: "Certificates/ReadCertificatesV1beta1NamespacedPodCertificateRequestStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_certificates_v1beta1_namespaced_pod_certificate_request_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +817,7 @@ pub fn replace_certificates_v1beta1_cluster_trust_bundle(req: ReplaceCertificate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceCertificatesV1beta1ClusterTrustBundle", method: "Certificates/ReplaceCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/clustertrustbundles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_certificates_v1beta1_cluster_trust_bundle_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1ClusterTrustBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +869,7 @@ pub fn replace_certificates_v1beta1_namespaced_pod_certificate_request(req: Repl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/ReplaceCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_certificates_v1beta1_namespaced_pod_certificate_request_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +922,7 @@ pub fn replace_certificates_v1beta1_namespaced_pod_certificate_request_status(re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceCertificatesV1beta1NamespacedPodCertificateRequestStatus", method: "Certificates/ReplaceCertificatesV1beta1NamespacedPodCertificateRequestStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/namespaces/{namespace}/podcertificaterequests/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_certificates_v1beta1_namespaced_pod_certificate_request_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiCertificatesV1beta1PodCertificateRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +980,7 @@ pub fn watch_certificates_v1beta1_cluster_trust_bundle(req: WatchCertificatesV1b
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCertificatesV1beta1ClusterTrustBundle", method: "Certificates/WatchCertificatesV1beta1ClusterTrustBundle", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/watch/clustertrustbundles/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1012,6 +1032,7 @@ pub fn watch_certificates_v1beta1_cluster_trust_bundle_list(req: WatchCertificat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCertificatesV1beta1ClusterTrustBundleList", method: "Certificates/WatchCertificatesV1beta1ClusterTrustBundleList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/watch/clustertrustbundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1066,6 +1087,7 @@ pub fn watch_certificates_v1beta1_namespaced_pod_certificate_request(req: WatchC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCertificatesV1beta1NamespacedPodCertificateRequest", method: "Certificates/WatchCertificatesV1beta1NamespacedPodCertificateRequest", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/watch/namespaces/{namespace}/podcertificaterequests/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1119,6 +1141,7 @@ pub fn watch_certificates_v1beta1_namespaced_pod_certificate_request_list(req: W
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCertificatesV1beta1NamespacedPodCertificateRequestList", method: "Certificates/WatchCertificatesV1beta1NamespacedPodCertificateRequestList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/watch/namespaces/{namespace}/podcertificaterequests")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1170,6 +1193,7 @@ pub fn watch_certificates_v1beta1_pod_certificate_request_list_for_all_namespace
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCertificatesV1beta1PodCertificateRequestListForAllNamespaces", method: "Certificates/WatchCertificatesV1beta1PodCertificateRequestListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/certificates.k8s.io/v1beta1/watch/podcertificaterequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

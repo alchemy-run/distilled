@@ -47,6 +47,7 @@ pub fn create_projects_releases(req: CreateProjectsReleasesRequest) -> Release
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaserules.CreateProjectsReleases", method: "firebaserules/CreateProjectsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn create_projects_rulesets(req: CreateProjectsRulesetsRequest) -> Ruleset
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaserules.CreateProjectsRulesets", method: "firebaserules/CreateProjectsRulesets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}/rulesets")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_rulesets_match(f) }, { res, mode => distilled.json_body<Ruleset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn delete_projects_releases(req: DeleteProjectsReleasesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaserules.DeleteProjectsReleases", method: "firebaserules/DeleteProjectsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_releases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn delete_projects_rulesets(req: DeleteProjectsRulesetsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaserules.DeleteProjectsRulesets", method: "firebaserules/DeleteProjectsRulesets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_rulesets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn get_executable_projects_releases(req: GetExecutableProjectsReleasesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaserules.GetExecutableProjectsReleases", method: "firebaserules/GetExecutableProjectsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}:getExecutable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executableVersion", distilled.told(req.executable_version)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_executable_projects_releases_match(f) }, { res, mode => distilled.json_body<GetReleaseExecutableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn get_projects_releases(req: GetProjectsReleasesRequest) -> Release
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaserules.GetProjectsReleases", method: "firebaserules/GetProjectsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +255,7 @@ pub fn get_projects_rulesets(req: GetProjectsRulesetsRequest) -> Ruleset
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaserules.GetProjectsRulesets", method: "firebaserules/GetProjectsRulesets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_rulesets_match(f) }, { res, mode => distilled.json_body<Ruleset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +295,7 @@ pub fn list_projects_releases(req: ListProjectsReleasesRequest) -> ListReleasesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaserules.ListProjectsReleases", method: "firebaserules/ListProjectsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}/releases")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +351,7 @@ pub fn list_projects_rulesets(req: ListProjectsRulesetsRequest) -> ListRulesetsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaserules.ListProjectsRulesets", method: "firebaserules/ListProjectsRulesets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}/rulesets")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_rulesets_match(f) }, { res, mode => distilled.json_body<ListRulesetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +406,7 @@ pub fn patch_projects_releases(req: PatchProjectsReleasesRequest) -> Release
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaserules.PatchProjectsReleases", method: "firebaserules/PatchProjectsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +455,7 @@ pub fn test_projects(req: TestProjectsRequest) -> TestRulesetResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaserules.TestProjects", method: "firebaserules/TestProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaserules")), ("url.template", .Str("v1/{+name}:test")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_projects_match(f) }, { res, mode => distilled.json_body<TestRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

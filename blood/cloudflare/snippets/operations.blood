@@ -24,6 +24,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> Option<Vec<SnippetRule>>
     target.push("/snippets/snippet_rules")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRule", method: "Snippets/DeleteRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/snippet_rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { res, mode => distilled.json_body<Option<Vec<SnippetRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn delete_snippet(req: DeleteSnippetRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "snippet_name", req.snippet_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSnippet", method: "Snippets/DeleteSnippet", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/{snippet_name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.snippet_name", .Str(req.snippet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("snippet_name", distilled.to_value(req.snippet_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snippet_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +79,7 @@ pub fn get_content(req: GetContentRequest) -> ()
     target.push("/content")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetContent", method: "Snippets/GetContent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/{snippet_name}/content")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.snippet_name", .Str(req.snippet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("snippet_name", distilled.to_value(req.snippet_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn get_snippet(req: GetSnippetRequest) -> GetSnippetResponse
     distilled.push_label(mut target, "snippet_name", req.snippet_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSnippet", method: "Snippets/GetSnippet", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/{snippet_name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.snippet_name", .Str(req.snippet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("snippet_name", distilled.to_value(req.snippet_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snippet_match(f) }, { res, mode => distilled.json_body<GetSnippetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +129,7 @@ pub fn list_rules(req: ListRulesRequest) -> Option<Vec<SnippetRule>>
     target.push("/snippets/snippet_rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRules", method: "Snippets/ListRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/snippet_rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<Option<Vec<SnippetRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +165,7 @@ priv fn list_snippets_linked(req: ListSnippetsRequest) -> (Option<Vec<Snippet>>,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSnippets", method: "Snippets/ListSnippets", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snippets_match(f) }, { res, mode => list_snippets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +232,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> Option<Vec<SnippetRule>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRule", method: "Snippets/UpdateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/snippet_rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SnippetRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -252,6 +259,7 @@ pub fn update_snippet(req: UpdateSnippetRequest) -> UpdateSnippetResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSnippet", method: "Snippets/UpdateSnippet", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/snippets/{snippet_name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.snippet_name", .Str(req.snippet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("snippet_name", distilled.to_value(req.snippet_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSnippetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

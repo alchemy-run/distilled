@@ -47,6 +47,7 @@ pub fn batch_delete_recipe_version(req: BatchDeleteRecipeVersionRequest) -> Batc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.BatchDeleteRecipeVersion", method: "DataBrew/BatchDeleteRecipeVersion", system: "aws-api", attributes: [("url.template", .Str("/recipes/{Name}/batchDeleteRecipeVersion"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_recipe_version_match(f) }, { res, mode => distilled.json_body<BatchDeleteRecipeVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateDataset", method: "DataBrew/CreateDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +151,7 @@ pub fn create_profile_job(req: CreateProfileJobRequest) -> CreateProfileJobRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateProfileJob", method: "DataBrew/CreateProfileJob", system: "aws-api", attributes: [("url.template", .Str("/profileJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_job_match(f) }, { res, mode => distilled.json_body<CreateProfileJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +201,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateProject", method: "DataBrew/CreateProject", system: "aws-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +245,7 @@ pub fn create_recipe(req: CreateRecipeRequest) -> CreateRecipeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateRecipe", method: "DataBrew/CreateRecipe", system: "aws-api", attributes: [("url.template", .Str("/recipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recipe_match(f) }, { res, mode => distilled.json_body<CreateRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn create_recipe_job(req: CreateRecipeJobRequest) -> CreateRecipeJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateRecipeJob", method: "DataBrew/CreateRecipeJob", system: "aws-api", attributes: [("url.template", .Str("/recipeJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recipe_job_match(f) }, { res, mode => distilled.json_body<CreateRecipeJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn create_ruleset(req: CreateRulesetRequest) -> CreateRulesetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateRuleset", method: "DataBrew/CreateRuleset", system: "aws-api", attributes: [("url.template", .Str("/rulesets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ruleset_match(f) }, { res, mode => distilled.json_body<CreateRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +394,7 @@ pub fn create_schedule(req: CreateScheduleRequest) -> CreateScheduleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.CreateSchedule", method: "DataBrew/CreateSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_match(f) }, { res, mode => distilled.json_body<CreateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +428,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> DeleteDatasetResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DeleteDataset", method: "DataBrew/DeleteDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { res, mode => distilled.json_body<DeleteDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +462,7 @@ pub fn delete_job(req: DeleteJobRequest) -> DeleteJobResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DeleteJob", method: "DataBrew/DeleteJob", system: "aws-api", attributes: [("url.template", .Str("/jobs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_match(f) }, { res, mode => distilled.json_body<DeleteJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +496,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> DeleteProjectResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DeleteProject", method: "DataBrew/DeleteProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<DeleteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +532,7 @@ pub fn delete_recipe_version(req: DeleteRecipeVersionRequest) -> DeleteRecipeVer
     distilled.push_label(mut target, "RecipeVersion", req.recipe_version)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DeleteRecipeVersion", method: "DataBrew/DeleteRecipeVersion", system: "aws-api", attributes: [("url.template", .Str("/recipes/{Name}/recipeVersion/{RecipeVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("RecipeVersion", distilled.to_value(req.recipe_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recipe_version_match(f) }, { res, mode => distilled.json_body<DeleteRecipeVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn delete_ruleset(req: DeleteRulesetRequest) -> DeleteRulesetResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DeleteRuleset", method: "DataBrew/DeleteRuleset", system: "aws-api", attributes: [("url.template", .Str("/rulesets/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ruleset_match(f) }, { res, mode => distilled.json_body<DeleteRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +598,7 @@ pub fn delete_schedule(req: DeleteScheduleRequest) -> DeleteScheduleResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DeleteSchedule", method: "DataBrew/DeleteSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_match(f) }, { res, mode => distilled.json_body<DeleteScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +629,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeDataset", method: "DataBrew/DescribeDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +660,7 @@ pub fn describe_job(req: DescribeJobRequest) -> DescribeJobResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeJob", method: "DataBrew/DescribeJob", system: "aws-api", attributes: [("url.template", .Str("/jobs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_match(f) }, { res, mode => distilled.json_body<DescribeJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +693,7 @@ pub fn describe_job_run(req: DescribeJobRunRequest) -> DescribeJobRunResponse
     distilled.push_label(mut target, "RunId", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeJobRun", method: "DataBrew/DescribeJobRun", system: "aws-api", attributes: [("url.template", .Str("/jobs/{Name}/jobRun/{RunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("RunId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_run_match(f) }, { res, mode => distilled.json_body<DescribeJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +724,7 @@ pub fn describe_project(req: DescribeProjectRequest) -> DescribeProjectResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeProject", method: "DataBrew/DescribeProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_project_match(f) }, { res, mode => distilled.json_body<DescribeProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +759,7 @@ pub fn describe_recipe(req: DescribeRecipeRequest) -> DescribeRecipeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeRecipe", method: "DataBrew/DescribeRecipe", system: "aws-api", attributes: [("url.template", .Str("/recipes/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("recipeVersion", distilled.told(req.recipe_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recipe_match(f) }, { res, mode => distilled.json_body<DescribeRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +790,7 @@ pub fn describe_ruleset(req: DescribeRulesetRequest) -> DescribeRulesetResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeRuleset", method: "DataBrew/DescribeRuleset", system: "aws-api", attributes: [("url.template", .Str("/rulesets/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ruleset_match(f) }, { res, mode => distilled.json_body<DescribeRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +821,7 @@ pub fn describe_schedule(req: DescribeScheduleRequest) -> DescribeScheduleRespon
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.DescribeSchedule", method: "DataBrew/DescribeSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_schedule_match(f) }, { res, mode => distilled.json_body<DescribeScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +855,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListDatasets", method: "DataBrew/ListDatasets", system: "aws-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +926,7 @@ pub fn list_job_runs(req: ListJobRunsRequest) -> ListJobRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListJobRuns", method: "DataBrew/ListJobRuns", system: "aws-api", attributes: [("url.template", .Str("/jobs/{Name}/jobRuns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_job_runs_match(f) }, { res, mode => distilled.json_body<ListJobRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +1000,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListJobs", method: "DataBrew/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetName", distilled.told(req.dataset_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("projectName", distilled.told(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1067,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListProjects", method: "DataBrew/ListProjects", system: "aws-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1137,7 @@ pub fn list_recipes(req: ListRecipesRequest) -> ListRecipesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListRecipes", method: "DataBrew/ListRecipes", system: "aws-api", attributes: [("url.template", .Str("/recipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("recipeVersion", distilled.told(req.recipe_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipes_match(f) }, { res, mode => distilled.json_body<ListRecipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1182,6 +1208,7 @@ pub fn list_recipe_versions(req: ListRecipeVersionsRequest) -> ListRecipeVersion
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListRecipeVersions", method: "DataBrew/ListRecipeVersions", system: "aws-api", attributes: [("url.template", .Str("/recipeVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipe_versions_match(f) }, { res, mode => distilled.json_body<ListRecipeVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1282,7 @@ pub fn list_rulesets(req: ListRulesetsRequest) -> ListRulesetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListRulesets", method: "DataBrew/ListRulesets", system: "aws-api", attributes: [("url.template", .Str("/rulesets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetArn", distilled.told(req.target_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rulesets_match(f) }, { res, mode => distilled.json_body<ListRulesetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1353,7 @@ pub fn list_schedules(req: ListSchedulesRequest) -> ListSchedulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListSchedules", method: "DataBrew/ListSchedules", system: "aws-api", attributes: [("url.template", .Str("/schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobName", distilled.told(req.job_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schedules_match(f) }, { res, mode => distilled.json_body<ListSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1419,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.ListTagsForResource", method: "DataBrew/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1460,7 @@ pub fn publish_recipe(req: PublishRecipeRequest) -> PublishRecipeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.PublishRecipe", method: "DataBrew/PublishRecipe", system: "aws-api", attributes: [("url.template", .Str("/recipes/{Name}/publishRecipe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_recipe_match(f) }, { res, mode => distilled.json_body<PublishRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1504,7 @@ pub fn send_project_session_action(req: SendProjectSessionActionRequest) -> Send
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.SendProjectSessionAction", method: "DataBrew/SendProjectSessionAction", system: "aws-api", attributes: [("url.template", .Str("/projects/{Name}/sendProjectSessionAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["ClientSessionId"], [], []) }
     match move distilled.execute(op, to, call, { f => send_project_session_action_match(f) }, { res, mode => distilled.json_body<SendProjectSessionActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1540,7 @@ pub fn start_job_run(req: StartJobRunRequest) -> StartJobRunResponse
     target.push("/startJobRun")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.StartJobRun", method: "DataBrew/StartJobRun", system: "aws-api", attributes: [("url.template", .Str("/jobs/{Name}/startJobRun"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_job_run_match(f) }, { res, mode => distilled.json_body<StartJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1583,7 @@ pub fn start_project_session(req: StartProjectSessionRequest) -> StartProjectSes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.StartProjectSession", method: "DataBrew/StartProjectSession", system: "aws-api", attributes: [("url.template", .Str("/projects/{Name}/startProjectSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["ClientSessionId"], []) }
     match move distilled.execute(op, to, call, { f => start_project_session_match(f) }, { res, mode => distilled.json_body<StartProjectSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1618,7 @@ pub fn stop_job_run(req: StopJobRunRequest) -> StopJobRunResponse
     target.push("/stopJobRun")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.StopJobRun", method: "DataBrew/StopJobRun", system: "aws-api", attributes: [("url.template", .Str("/jobs/{Name}/jobRun/{RunId}/stopJobRun"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("RunId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_job_run_match(f) }, { res, mode => distilled.json_body<StopJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1658,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.TagResource", method: "DataBrew/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1657,6 +1693,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UntagResource", method: "DataBrew/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1736,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateDataset", method: "DataBrew/UpdateDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_match(f) }, { res, mode => distilled.json_body<UpdateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1749,6 +1787,7 @@ pub fn update_profile_job(req: UpdateProfileJobRequest) -> UpdateProfileJobRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateProfileJob", method: "DataBrew/UpdateProfileJob", system: "aws-api", attributes: [("url.template", .Str("/profileJobs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_job_match(f) }, { res, mode => distilled.json_body<UpdateProfileJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1828,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateProject", method: "DataBrew/UpdateProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1827,6 +1867,7 @@ pub fn update_recipe(req: UpdateRecipeRequest) -> UpdateRecipeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateRecipe", method: "DataBrew/UpdateRecipe", system: "aws-api", attributes: [("url.template", .Str("/recipes/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recipe_match(f) }, { res, mode => distilled.json_body<UpdateRecipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1916,7 @@ pub fn update_recipe_job(req: UpdateRecipeJobRequest) -> UpdateRecipeJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateRecipeJob", method: "DataBrew/UpdateRecipeJob", system: "aws-api", attributes: [("url.template", .Str("/recipeJobs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recipe_job_match(f) }, { res, mode => distilled.json_body<UpdateRecipeJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1956,7 @@ pub fn update_ruleset(req: UpdateRulesetRequest) -> UpdateRulesetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateRuleset", method: "DataBrew/UpdateRuleset", system: "aws-api", attributes: [("url.template", .Str("/rulesets/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ruleset_match(f) }, { res, mode => distilled.json_body<UpdateRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1996,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> UpdateScheduleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataBrew.UpdateSchedule", method: "DataBrew/UpdateSchedule", system: "aws-api", attributes: [("url.template", .Str("/schedules/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schedule_match(f) }, { res, mode => distilled.json_body<UpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

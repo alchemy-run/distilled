@@ -33,6 +33,7 @@ pub fn add_instance_fleet(req: AddInstanceFleetInput) -> AddInstanceFleetOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.AddInstanceFleet", method: "EMR/AddInstanceFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_instance_fleet_match(f) }, { res, mode => distilled.json_body<AddInstanceFleetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn add_instance_groups(req: AddInstanceGroupsInput) -> AddInstanceGroupsOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.AddInstanceGroups", method: "EMR/AddInstanceGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_instance_groups_match(f) }, { res, mode => distilled.json_body<AddInstanceGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn add_job_flow_steps(req: AddJobFlowStepsInput) -> AddJobFlowStepsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.AddJobFlowSteps", method: "EMR/AddJobFlowSteps", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_job_flow_steps_match(f) }, { res, mode => distilled.json_body<AddJobFlowStepsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn add_tags(req: AddTagsInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.AddTags", method: "EMR/AddTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn cancel_steps(req: CancelStepsInput) -> CancelStepsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.CancelSteps", method: "EMR/CancelSteps", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_steps_match(f) }, { res, mode => distilled.json_body<CancelStepsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn create_persistent_app_ui(req: CreatePersistentAppUIInput) -> CreatePersis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.CreatePersistentAppUI", method: "EMR/CreatePersistentAppUI", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_persistent_app_ui_match(f) }, { res, mode => distilled.json_body<CreatePersistentAppUIOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +273,7 @@ pub fn create_security_configuration(req: CreateSecurityConfigurationInput) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.CreateSecurityConfiguration", method: "EMR/CreateSecurityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_configuration_match(f) }, { res, mode => distilled.json_body<CreateSecurityConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn create_studio(req: CreateStudioInput) -> CreateStudioOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.CreateStudio", method: "EMR/CreateStudio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_studio_match(f) }, { res, mode => distilled.json_body<CreateStudioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +373,7 @@ pub fn create_studio_session_mapping(req: CreateStudioSessionMappingInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.CreateStudioSessionMapping", method: "EMR/CreateStudioSessionMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_studio_session_mapping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +408,7 @@ pub fn delete_security_configuration(req: DeleteSecurityConfigurationInput) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DeleteSecurityConfiguration", method: "EMR/DeleteSecurityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +444,7 @@ pub fn delete_studio(req: DeleteStudioInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DeleteStudio", method: "EMR/DeleteStudio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_studio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +483,7 @@ pub fn delete_studio_session_mapping(req: DeleteStudioSessionMappingInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DeleteStudioSessionMapping", method: "EMR/DeleteStudioSessionMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_studio_session_mapping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +519,7 @@ pub fn describe_cluster(req: DescribeClusterInput) -> DescribeClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeCluster", method: "EMR/DescribeCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ADDomainJoinPassword", "CrossRealmTrustPrincipalPassword", "KdcAdminPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_cluster_match(f) }, { res, mode => distilled.json_body<DescribeClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +567,7 @@ pub fn describe_job_flows(req: DescribeJobFlowsInput) -> DescribeJobFlowsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeJobFlows", method: "EMR/DescribeJobFlows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_flows_match(f) }, { res, mode => distilled.json_body<DescribeJobFlowsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +601,7 @@ pub fn describe_notebook_execution(req: DescribeNotebookExecutionInput) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeNotebookExecution", method: "EMR/DescribeNotebookExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notebook_execution_match(f) }, { res, mode => distilled.json_body<DescribeNotebookExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +635,7 @@ pub fn describe_persistent_app_ui(req: DescribePersistentAppUIInput) -> Describe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribePersistentAppUI", method: "EMR/DescribePersistentAppUI", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_persistent_app_ui_match(f) }, { res, mode => distilled.json_body<DescribePersistentAppUIOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +673,7 @@ pub fn describe_release_label(req: DescribeReleaseLabelInput) -> DescribeRelease
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeReleaseLabel", method: "EMR/DescribeReleaseLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_release_label_match(f) }, { res, mode => distilled.json_body<DescribeReleaseLabelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +708,7 @@ pub fn describe_security_configuration(req: DescribeSecurityConfigurationInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeSecurityConfiguration", method: "EMR/DescribeSecurityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_security_configuration_match(f) }, { res, mode => distilled.json_body<DescribeSecurityConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +744,7 @@ pub fn describe_step(req: DescribeStepInput) -> DescribeStepOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeStep", method: "EMR/DescribeStep", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_step_match(f) }, { res, mode => distilled.json_body<DescribeStepOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +780,7 @@ pub fn describe_studio(req: DescribeStudioInput) -> DescribeStudioOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.DescribeStudio", method: "EMR/DescribeStudio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_studio_match(f) }, { res, mode => distilled.json_body<DescribeStudioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +809,7 @@ pub fn get_auto_termination_policy(req: GetAutoTerminationPolicyInput) -> GetAut
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetAutoTerminationPolicy", method: "EMR/GetAutoTerminationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<GetAutoTerminationPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -816,6 +837,7 @@ pub fn get_block_public_access_configuration(req: GetBlockPublicAccessConfigurat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetBlockPublicAccessConfiguration", method: "EMR/GetBlockPublicAccessConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_block_public_access_configuration_match(f) }, { res, mode => distilled.json_body<GetBlockPublicAccessConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +875,7 @@ pub fn get_cluster_session_credentials(req: GetClusterSessionCredentialsInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetClusterSessionCredentials", method: "EMR/GetClusterSessionCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["UsernamePassword"], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_session_credentials_match(f) }, { res, mode => distilled.json_body<GetClusterSessionCredentialsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +903,7 @@ pub fn get_managed_scaling_policy(req: GetManagedScalingPolicyInput) -> GetManag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetManagedScalingPolicy", method: "EMR/GetManagedScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<GetManagedScalingPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -914,6 +938,7 @@ pub fn get_on_cluster_app_ui_presigned_url(req: GetOnClusterAppUIPresignedURLInp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetOnClusterAppUIPresignedURL", method: "EMR/GetOnClusterAppUIPresignedURL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_on_cluster_app_ui_presigned_url_match(f) }, { res, mode => distilled.json_body<GetOnClusterAppUIPresignedURLOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +977,7 @@ pub fn get_persistent_app_ui_presigned_url(req: GetPersistentAppUIPresignedURLIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetPersistentAppUIPresignedURL", method: "EMR/GetPersistentAppUIPresignedURL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_persistent_app_ui_presigned_url_match(f) }, { res, mode => distilled.json_body<GetPersistentAppUIPresignedURLOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1012,7 @@ pub fn get_session(req: GetSessionInput) -> GetSessionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetSession", method: "EMR/GetSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1049,7 @@ pub fn get_session_endpoint(req: GetSessionEndpointInput) -> GetSessionEndpointO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetSessionEndpoint", method: "EMR/GetSessionEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AuthToken", "UsernamePassword"], []) }
     match move distilled.execute(op, to, call, { f => get_session_endpoint_match(f) }, { res, mode => distilled.json_body<GetSessionEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1087,7 @@ pub fn get_studio_session_mapping(req: GetStudioSessionMappingInput) -> GetStudi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetStudioSessionMapping", method: "EMR/GetStudioSessionMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_studio_session_mapping_match(f) }, { res, mode => distilled.json_body<GetStudioSessionMappingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1125,7 @@ pub fn get_system_tables_configuration(req: GetSystemTablesConfigurationInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.GetSystemTablesConfiguration", method: "EMR/GetSystemTablesConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_system_tables_configuration_match(f) }, { res, mode => distilled.json_body<GetSystemTablesConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1162,7 @@ pub fn list_bootstrap_actions(req: ListBootstrapActionsInput) -> ListBootstrapAc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListBootstrapActions", method: "EMR/ListBootstrapActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bootstrap_actions_match(f) }, { res, mode => distilled.json_body<ListBootstrapActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1237,7 @@ pub fn list_clusters(req: ListClustersInput) -> ListClustersOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListClusters", method: "EMR/ListClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1308,7 @@ pub fn list_instance_fleets(req: ListInstanceFleetsInput) -> ListInstanceFleetsO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListInstanceFleets", method: "EMR/ListInstanceFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_fleets_match(f) }, { res, mode => distilled.json_body<ListInstanceFleetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1377,7 @@ pub fn list_instance_groups(req: ListInstanceGroupsInput) -> ListInstanceGroupsO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListInstanceGroups", method: "EMR/ListInstanceGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_groups_match(f) }, { res, mode => distilled.json_body<ListInstanceGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1453,7 @@ pub fn list_instances(req: ListInstancesInput) -> ListInstancesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListInstances", method: "EMR/ListInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1495,6 +1530,7 @@ pub fn list_notebook_executions(req: ListNotebookExecutionsInput) -> ListNoteboo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListNotebookExecutions", method: "EMR/ListNotebookExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notebook_executions_match(f) }, { res, mode => distilled.json_body<ListNotebookExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1600,7 @@ pub fn list_release_labels(req: ListReleaseLabelsInput) -> ListReleaseLabelsOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListReleaseLabels", method: "EMR/ListReleaseLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_release_labels_match(f) }, { res, mode => distilled.json_body<ListReleaseLabelsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1653,7 @@ pub fn list_security_configurations(req: ListSecurityConfigurationsInput) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListSecurityConfigurations", method: "EMR/ListSecurityConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_configurations_match(f) }, { res, mode => distilled.json_body<ListSecurityConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1687,6 +1725,7 @@ pub fn list_sessions(req: ListSessionsInput) -> ListSessionsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListSessions", method: "EMR/ListSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1801,7 @@ pub fn list_steps(req: ListStepsInput) -> ListStepsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListSteps", method: "EMR/ListSteps", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_steps_match(f) }, { res, mode => distilled.json_body<ListStepsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1870,7 @@ pub fn list_studios(req: ListStudiosInput) -> ListStudiosOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListStudios", method: "EMR/ListStudios", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_studios_match(f) }, { res, mode => distilled.json_body<ListStudiosOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1942,7 @@ pub fn list_studio_session_mappings(req: ListStudioSessionMappingsInput) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListStudioSessionMappings", method: "EMR/ListStudioSessionMappings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_studio_session_mappings_match(f) }, { res, mode => distilled.json_body<ListStudioSessionMappingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1970,6 +2012,7 @@ pub fn list_supported_instance_types(req: ListSupportedInstanceTypesInput) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ListSupportedInstanceTypes", method: "EMR/ListSupportedInstanceTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supported_instance_types_match(f) }, { res, mode => distilled.json_body<ListSupportedInstanceTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2066,7 @@ pub fn modify_cluster(req: ModifyClusterInput) -> ModifyClusterOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ModifyCluster", method: "EMR/ModifyCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_cluster_match(f) }, { res, mode => distilled.json_body<ModifyClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2060,6 +2104,7 @@ pub fn modify_instance_fleet(req: ModifyInstanceFleetInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ModifyInstanceFleet", method: "EMR/ModifyInstanceFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_instance_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2096,6 +2141,7 @@ pub fn modify_instance_groups(req: ModifyInstanceGroupsInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.ModifyInstanceGroups", method: "EMR/ModifyInstanceGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_instance_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2173,7 @@ pub fn put_auto_scaling_policy(req: PutAutoScalingPolicyInput) -> PutAutoScaling
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.PutAutoScalingPolicy", method: "EMR/PutAutoScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<PutAutoScalingPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2159,6 +2206,7 @@ pub fn put_auto_termination_policy(req: PutAutoTerminationPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.PutAutoTerminationPolicy", method: "EMR/PutAutoTerminationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2191,6 +2239,7 @@ pub fn put_block_public_access_configuration(req: PutBlockPublicAccessConfigurat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.PutBlockPublicAccessConfiguration", method: "EMR/PutBlockPublicAccessConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_block_public_access_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2222,6 +2271,7 @@ pub fn put_managed_scaling_policy(req: PutManagedScalingPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.PutManagedScalingPolicy", method: "EMR/PutManagedScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2264,6 +2314,7 @@ pub fn put_system_tables_configuration(req: PutSystemTablesConfigurationInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.PutSystemTablesConfiguration", method: "EMR/PutSystemTablesConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_system_tables_configuration_match(f) }, { res, mode => distilled.json_body<PutSystemTablesConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2296,6 +2347,7 @@ pub fn remove_auto_scaling_policy(req: RemoveAutoScalingPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.RemoveAutoScalingPolicy", method: "EMR/RemoveAutoScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2319,6 +2371,7 @@ pub fn remove_auto_termination_policy(req: RemoveAutoTerminationPolicyInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.RemoveAutoTerminationPolicy", method: "EMR/RemoveAutoTerminationPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2342,6 +2395,7 @@ pub fn remove_managed_scaling_policy(req: RemoveManagedScalingPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.RemoveManagedScalingPolicy", method: "EMR/RemoveManagedScalingPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2378,6 +2432,7 @@ pub fn remove_tags(req: RemoveTagsInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.RemoveTags", method: "EMR/RemoveTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2517,7 @@ pub fn run_job_flow(req: RunJobFlowInput) -> RunJobFlowOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.RunJobFlow", method: "EMR/RunJobFlow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ADDomainJoinPassword", "CrossRealmTrustPrincipalPassword", "KdcAdminPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => run_job_flow_match(f) }, { res, mode => distilled.json_body<RunJobFlowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2503,6 +2559,7 @@ pub fn set_keep_job_flow_alive_when_no_steps(req: SetKeepJobFlowAliveWhenNoSteps
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.SetKeepJobFlowAliveWhenNoSteps", method: "EMR/SetKeepJobFlowAliveWhenNoSteps", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_keep_job_flow_alive_when_no_steps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2549,6 +2606,7 @@ pub fn set_termination_protection(req: SetTerminationProtectionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.SetTerminationProtection", method: "EMR/SetTerminationProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_termination_protection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2593,6 +2651,7 @@ pub fn set_unhealthy_node_replacement(req: SetUnhealthyNodeReplacementInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.SetUnhealthyNodeReplacement", method: "EMR/SetUnhealthyNodeReplacement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_unhealthy_node_replacement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2639,6 +2698,7 @@ pub fn set_visible_to_all_users(req: SetVisibleToAllUsersInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.SetVisibleToAllUsers", method: "EMR/SetVisibleToAllUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_visible_to_all_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2682,6 +2742,7 @@ pub fn start_notebook_execution(req: StartNotebookExecutionInput) -> StartNotebo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.StartNotebookExecution", method: "EMR/StartNotebookExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_notebook_execution_match(f) }, { res, mode => distilled.json_body<StartNotebookExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2724,6 +2785,7 @@ pub fn start_session(req: StartSessionInput) -> StartSessionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.StartSession", method: "EMR/StartSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_session_match(f) }, { res, mode => distilled.json_body<StartSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2758,6 +2820,7 @@ pub fn stop_notebook_execution(req: StopNotebookExecutionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.StopNotebookExecution", method: "EMR/StopNotebookExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_notebook_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2798,6 +2861,7 @@ pub fn terminate_job_flows(req: TerminateJobFlowsInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.TerminateJobFlows", method: "EMR/TerminateJobFlows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_job_flows_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2833,6 +2897,7 @@ pub fn terminate_session(req: TerminateSessionInput) -> TerminateSessionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.TerminateSession", method: "EMR/TerminateSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_session_match(f) }, { res, mode => distilled.json_body<TerminateSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2873,6 +2938,7 @@ pub fn update_studio(req: UpdateStudioInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.UpdateStudio", method: "EMR/UpdateStudio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_studio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2913,6 +2979,7 @@ pub fn update_studio_session_mapping(req: UpdateStudioSessionMappingInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMR.UpdateStudioSessionMapping", method: "EMR/UpdateStudioSessionMapping", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_studio_session_mapping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

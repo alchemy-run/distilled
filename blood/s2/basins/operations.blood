@@ -25,6 +25,7 @@ pub fn create_basin(req: CreateBasinRequest) -> BasinInfo
     headers.push(("s2-request-token", distilled.idempotency_key(req.s2_request_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "S2.CreateBasin", method: "Basins/CreateBasin", system: "s2-api", attributes: [("url.template", .Str("/basins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("s2-request-token", distilled.told(req.s2_request_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<BasinInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_basin(req: DeleteBasinRequest) -> ()
     distilled.push_label(mut target, "basin", req.basin)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "S2.DeleteBasin", method: "Basins/DeleteBasin", system: "s2-api", attributes: [("url.template", .Str("/basins/{basin}")), ("s2.basin", .Str(req.basin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("basin", distilled.to_value(req.basin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn ensure_basin(req: EnsureBasinRequest2) -> BasinInfo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "S2.EnsureBasin", method: "Basins/EnsureBasin", system: "s2-api", attributes: [("url.template", .Str("/basins/{basin}")), ("s2.basin", .Str(req.basin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("basin", distilled.to_value(req.basin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<BasinInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn get_basin_config(req: GetBasinConfigRequest) -> BasinConfig
     distilled.push_label(mut target, "basin", req.basin)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.GetBasinConfig", method: "Basins/GetBasinConfig", system: "s2-api", attributes: [("url.template", .Str("/basins/{basin}")), ("s2.basin", .Str(req.basin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("basin", distilled.to_value(req.basin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<BasinConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn list_basins(req: ListBasinsRequest) -> ListBasinsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "S2.ListBasins", method: "Basins/ListBasins", system: "s2-api", attributes: [("url.template", .Str("/basins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("prefix", distilled.told(req.prefix)), ("start_after", distilled.told(req.start_after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<ListBasinsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn reconfigure_basin(req: ReconfigureBasinRequest) -> BasinConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "S2.ReconfigureBasin", method: "Basins/ReconfigureBasin", system: "s2-api", attributes: [("url.template", .Str("/basins/{basin}")), ("s2.basin", .Str(req.basin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("basin", distilled.to_value(req.basin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<BasinConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)

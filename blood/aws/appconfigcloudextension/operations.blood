@@ -42,6 +42,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppConfigCloudExtension.GetConfiguration", method: "AppConfigCloudExtension/GetConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn get_flag(req: GetFlagRequest) -> GetFlagResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppConfigCloudExtension.GetFlag", method: "AppConfigCloudExtension/GetFlag", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_match(f) }, { res, mode => distilled.json_body<GetFlagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

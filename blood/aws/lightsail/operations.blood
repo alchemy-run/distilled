@@ -37,6 +37,7 @@ pub fn allocate_static_ip(req: AllocateStaticIpRequest) -> AllocateStaticIpResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.AllocateStaticIp", method: "Lightsail/AllocateStaticIp", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/AllocateStaticIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_static_ip_match(f) }, { res, mode => distilled.json_body<AllocateStaticIpResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn attach_certificate_to_distribution(req: AttachCertificateToDistributionRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.AttachCertificateToDistribution", method: "Lightsail/AttachCertificateToDistribution", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/AttachCertificateToDistribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_certificate_to_distribution_match(f) }, { res, mode => distilled.json_body<AttachCertificateToDistributionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +142,7 @@ pub fn attach_disk(req: AttachDiskRequest) -> AttachDiskResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.AttachDisk", method: "Lightsail/AttachDisk", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/AttachDisk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_disk_match(f) }, { res, mode => distilled.json_body<AttachDiskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn attach_instances_to_load_balancer(req: AttachInstancesToLoadBalancerReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.AttachInstancesToLoadBalancer", method: "Lightsail/AttachInstancesToLoadBalancer", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/AttachInstancesToLoadBalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_instances_to_load_balancer_match(f) }, { res, mode => distilled.json_body<AttachInstancesToLoadBalancerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +251,7 @@ pub fn attach_load_balancer_tls_certificate(req: AttachLoadBalancerTlsCertificat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.AttachLoadBalancerTlsCertificate", method: "Lightsail/AttachLoadBalancerTlsCertificate", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/AttachLoadBalancerTlsCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_load_balancer_tls_certificate_match(f) }, { res, mode => distilled.json_body<AttachLoadBalancerTlsCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +298,7 @@ pub fn attach_static_ip(req: AttachStaticIpRequest) -> AttachStaticIpResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.AttachStaticIp", method: "Lightsail/AttachStaticIp", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/AttachStaticIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_static_ip_match(f) }, { res, mode => distilled.json_body<AttachStaticIpResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +344,7 @@ pub fn check_subdomain_availability(req: CheckSubdomainAvailabilityRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CheckSubdomainAvailability", method: "Lightsail/CheckSubdomainAvailability", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CheckSubdomainAvailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_subdomain_availability_match(f) }, { res, mode => distilled.json_body<CheckSubdomainAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +393,7 @@ pub fn close_instance_public_ports(req: CloseInstancePublicPortsRequest) -> Clos
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CloseInstancePublicPorts", method: "Lightsail/CloseInstancePublicPorts", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CloseInstancePublicPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_instance_public_ports_match(f) }, { res, mode => distilled.json_body<CloseInstancePublicPortsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn copy_snapshot(req: CopySnapshotRequest) -> CopySnapshotResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CopySnapshot", method: "Lightsail/CopySnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CopySnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_snapshot_match(f) }, { res, mode => distilled.json_body<CopySnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +502,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateBucket", method: "Lightsail/CreateBucket", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => distilled.json_body<CreateBucketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +555,7 @@ pub fn create_bucket_access_key(req: CreateBucketAccessKeyRequest) -> CreateBuck
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateBucketAccessKey", method: "Lightsail/CreateBucketAccessKey", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateBucketAccessKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accessKeyId", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_access_key_match(f) }, { res, mode => distilled.json_body<CreateBucketAccessKeyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +608,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> CreateCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateCertificate", method: "Lightsail/CreateCertificate", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_match(f) }, { res, mode => distilled.json_body<CreateCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +658,7 @@ pub fn create_cloud_formation_stack(req: CreateCloudFormationStackRequest) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateCloudFormationStack", method: "Lightsail/CreateCloudFormationStack", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateCloudFormationStack"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_formation_stack_match(f) }, { res, mode => distilled.json_body<CreateCloudFormationStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +714,7 @@ pub fn create_contact_method(req: CreateContactMethodRequest) -> CreateContactMe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateContactMethod", method: "Lightsail/CreateContactMethod", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateContactMethod"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_method_match(f) }, { res, mode => distilled.json_body<CreateContactMethodResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +766,7 @@ pub fn create_container_service(req: CreateContainerServiceRequest) -> CreateCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateContainerService", method: "Lightsail/CreateContainerService", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_container_service_match(f) }, { res, mode => distilled.json_body<CreateContainerServiceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +819,7 @@ pub fn create_container_service_deployment(req: CreateContainerServiceDeployment
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateContainerServiceDeployment", method: "Lightsail/CreateContainerServiceDeployment", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_container_service_deployment_match(f) }, { res, mode => distilled.json_body<CreateContainerServiceDeploymentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +871,7 @@ pub fn create_container_service_registry_login(req: CreateContainerServiceRegist
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateContainerServiceRegistryLogin", method: "Lightsail/CreateContainerServiceRegistryLogin", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-registry-login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_container_service_registry_login_match(f) }, { res, mode => distilled.json_body<CreateContainerServiceRegistryLoginResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +923,7 @@ pub fn create_disk(req: CreateDiskRequest) -> CreateDiskResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateDisk", method: "Lightsail/CreateDisk", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateDisk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_disk_match(f) }, { res, mode => distilled.json_body<CreateDiskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +983,7 @@ pub fn create_disk_from_snapshot(req: CreateDiskFromSnapshotRequest) -> CreateDi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateDiskFromSnapshot", method: "Lightsail/CreateDiskFromSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateDiskFromSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_disk_from_snapshot_match(f) }, { res, mode => distilled.json_body<CreateDiskFromSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1051,7 @@ pub fn create_disk_snapshot(req: CreateDiskSnapshotRequest) -> CreateDiskSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateDiskSnapshot", method: "Lightsail/CreateDiskSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateDiskSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_disk_snapshot_match(f) }, { res, mode => distilled.json_body<CreateDiskSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1114,7 @@ pub fn create_distribution(req: CreateDistributionRequest) -> CreateDistribution
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateDistribution", method: "Lightsail/CreateDistribution", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateDistribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_distribution_match(f) }, { res, mode => distilled.json_body<CreateDistributionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1163,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateDomain", method: "Lightsail/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1216,7 @@ pub fn create_domain_entry(req: CreateDomainEntryRequest) -> CreateDomainEntryRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateDomainEntry", method: "Lightsail/CreateDomainEntry", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateDomainEntry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_entry_match(f) }, { res, mode => distilled.json_body<CreateDomainEntryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1263,7 @@ pub fn create_gui_session_access_details(req: CreateGUISessionAccessDetailsReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateGUISessionAccessDetails", method: "Lightsail/CreateGUISessionAccessDetails", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/create-gui-session-access-details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_gui_session_access_details_match(f) }, { res, mode => distilled.json_body<CreateGUISessionAccessDetailsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1319,7 @@ pub fn create_instances(req: CreateInstancesRequest) -> CreateInstancesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateInstances", method: "Lightsail/CreateInstances", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instances_match(f) }, { res, mode => distilled.json_body<CreateInstancesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1357,6 +1382,7 @@ pub fn create_instances_from_snapshot(req: CreateInstancesFromSnapshotRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateInstancesFromSnapshot", method: "Lightsail/CreateInstancesFromSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateInstancesFromSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instances_from_snapshot_match(f) }, { res, mode => distilled.json_body<CreateInstancesFromSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1435,7 @@ pub fn create_instance_snapshot(req: CreateInstanceSnapshotRequest) -> CreateIns
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateInstanceSnapshot", method: "Lightsail/CreateInstanceSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateInstanceSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_snapshot_match(f) }, { res, mode => distilled.json_body<CreateInstanceSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1462,6 +1489,7 @@ pub fn create_key_pair(req: CreateKeyPairRequest) -> CreateKeyPairResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateKeyPair", method: "Lightsail/CreateKeyPair", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privateKeyBase64"], []) }
     match move distilled.execute(op, to, call, { f => create_key_pair_match(f) }, { res, mode => distilled.json_body<CreateKeyPairResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1552,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> CreateLoadBalance
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateLoadBalancer", method: "Lightsail/CreateLoadBalancer", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateLoadBalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_match(f) }, { res, mode => distilled.json_body<CreateLoadBalancerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1579,6 +1608,7 @@ pub fn create_load_balancer_tls_certificate(req: CreateLoadBalancerTlsCertificat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateLoadBalancerTlsCertificate", method: "Lightsail/CreateLoadBalancerTlsCertificate", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateLoadBalancerTlsCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_tls_certificate_match(f) }, { res, mode => distilled.json_body<CreateLoadBalancerTlsCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1668,7 @@ pub fn create_relational_database(req: CreateRelationalDatabaseRequest) -> Creat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateRelationalDatabase", method: "Lightsail/CreateRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["masterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_relational_database_match(f) }, { res, mode => distilled.json_body<CreateRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1729,7 @@ pub fn create_relational_database_from_snapshot(req: CreateRelationalDatabaseFro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateRelationalDatabaseFromSnapshot", method: "Lightsail/CreateRelationalDatabaseFromSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateRelationalDatabaseFromSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_relational_database_from_snapshot_match(f) }, { res, mode => distilled.json_body<CreateRelationalDatabaseFromSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1782,7 @@ pub fn create_relational_database_snapshot(req: CreateRelationalDatabaseSnapshot
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateRelationalDatabaseSnapshot", method: "Lightsail/CreateRelationalDatabaseSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateRelationalDatabaseSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_relational_database_snapshot_match(f) }, { res, mode => distilled.json_body<CreateRelationalDatabaseSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1802,6 +1835,7 @@ pub fn create_subdomain(req: CreateSubdomainRequest) -> CreateSubdomainResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.CreateSubdomain", method: "Lightsail/CreateSubdomain", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/CreateSubdomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subdomain_match(f) }, { res, mode => distilled.json_body<CreateSubdomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1848,6 +1882,7 @@ pub fn delete_alarm(req: DeleteAlarmRequest) -> DeleteAlarmResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteAlarm", method: "Lightsail/DeleteAlarm", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteAlarm/{alarmName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alarm_match(f) }, { res, mode => distilled.json_body<DeleteAlarmResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1929,7 @@ pub fn delete_auto_snapshot(req: DeleteAutoSnapshotRequest) -> DeleteAutoSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteAutoSnapshot", method: "Lightsail/DeleteAutoSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteAutoSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_auto_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteAutoSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1939,6 +1975,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> DeleteBucketResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteBucket", method: "Lightsail/DeleteBucket", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_match(f) }, { res, mode => distilled.json_body<DeleteBucketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2023,7 @@ pub fn delete_bucket_access_key(req: DeleteBucketAccessKeyRequest) -> DeleteBuck
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteBucketAccessKey", method: "Lightsail/DeleteBucketAccessKey", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteBucketAccessKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_access_key_match(f) }, { res, mode => distilled.json_body<DeleteBucketAccessKeyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2030,6 +2068,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> DeleteCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteCertificate", method: "Lightsail/DeleteCertificate", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_match(f) }, { res, mode => distilled.json_body<DeleteCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2117,7 @@ pub fn delete_contact_method(req: DeleteContactMethodRequest) -> DeleteContactMe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteContactMethod", method: "Lightsail/DeleteContactMethod", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteContactMethod"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_method_match(f) }, { res, mode => distilled.json_body<DeleteContactMethodResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2121,6 +2161,7 @@ pub fn delete_container_image(req: DeleteContainerImageRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteContainerImage", method: "Lightsail/DeleteContainerImage", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/images/{image}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2162,6 +2203,7 @@ pub fn delete_container_service(req: DeleteContainerServiceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteContainerService", method: "Lightsail/DeleteContainerService", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2212,6 +2254,7 @@ pub fn delete_disk(req: DeleteDiskRequest) -> DeleteDiskResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteDisk", method: "Lightsail/DeleteDisk", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteDisk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_disk_match(f) }, { res, mode => distilled.json_body<DeleteDiskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2266,6 +2309,7 @@ pub fn delete_disk_snapshot(req: DeleteDiskSnapshotRequest) -> DeleteDiskSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteDiskSnapshot", method: "Lightsail/DeleteDiskSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteDiskSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_disk_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteDiskSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2309,6 +2353,7 @@ pub fn delete_distribution(req: DeleteDistributionRequest) -> DeleteDistribution
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteDistribution", method: "Lightsail/DeleteDistribution", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteDistribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_distribution_match(f) }, { res, mode => distilled.json_body<DeleteDistributionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2356,6 +2401,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteDomain", method: "Lightsail/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2452,7 @@ pub fn delete_domain_entry(req: DeleteDomainEntryRequest) -> DeleteDomainEntryRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteDomainEntry", method: "Lightsail/DeleteDomainEntry", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteDomainEntry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_entry_match(f) }, { res, mode => distilled.json_body<DeleteDomainEntryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2456,6 +2503,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteInstance", method: "Lightsail/DeleteInstance", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { res, mode => distilled.json_body<DeleteInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2506,6 +2554,7 @@ pub fn delete_instance_snapshot(req: DeleteInstanceSnapshotRequest) -> DeleteIns
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteInstanceSnapshot", method: "Lightsail/DeleteInstanceSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteInstanceSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteInstanceSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2564,6 +2613,7 @@ pub fn delete_key_pair(req: DeleteKeyPairRequest) -> DeleteKeyPairResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteKeyPair", method: "Lightsail/DeleteKeyPair", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_pair_match(f) }, { res, mode => distilled.json_body<DeleteKeyPairResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2616,6 +2666,7 @@ pub fn delete_known_host_keys(req: DeleteKnownHostKeysRequest) -> DeleteKnownHos
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteKnownHostKeys", method: "Lightsail/DeleteKnownHostKeys", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteKnownHostKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_known_host_keys_match(f) }, { res, mode => distilled.json_body<DeleteKnownHostKeysResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2667,6 +2718,7 @@ pub fn delete_load_balancer(req: DeleteLoadBalancerRequest) -> DeleteLoadBalance
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteLoadBalancer", method: "Lightsail/DeleteLoadBalancer", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteLoadBalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_match(f) }, { res, mode => distilled.json_body<DeleteLoadBalancerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2719,6 +2771,7 @@ pub fn delete_load_balancer_tls_certificate(req: DeleteLoadBalancerTlsCertificat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteLoadBalancerTlsCertificate", method: "Lightsail/DeleteLoadBalancerTlsCertificate", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteLoadBalancerTlsCertificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_tls_certificate_match(f) }, { res, mode => distilled.json_body<DeleteLoadBalancerTlsCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2823,7 @@ pub fn delete_relational_database(req: DeleteRelationalDatabaseRequest) -> Delet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteRelationalDatabase", method: "Lightsail/DeleteRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_relational_database_match(f) }, { res, mode => distilled.json_body<DeleteRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2819,6 +2873,7 @@ pub fn delete_relational_database_snapshot(req: DeleteRelationalDatabaseSnapshot
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteRelationalDatabaseSnapshot", method: "Lightsail/DeleteRelationalDatabaseSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteRelationalDatabaseSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_relational_database_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteRelationalDatabaseSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2868,6 +2923,7 @@ pub fn delete_subdomain(req: DeleteSubdomainRequest) -> DeleteSubdomainResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DeleteSubdomain", method: "Lightsail/DeleteSubdomain", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DeleteSubdomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subdomain_match(f) }, { res, mode => distilled.json_body<DeleteSubdomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2911,6 +2967,7 @@ pub fn detach_certificate_from_distribution(req: DetachCertificateFromDistributi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DetachCertificateFromDistribution", method: "Lightsail/DetachCertificateFromDistribution", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DetachCertificateFromDistribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_certificate_from_distribution_match(f) }, { res, mode => distilled.json_body<DetachCertificateFromDistributionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3017,7 @@ pub fn detach_disk(req: DetachDiskRequest) -> DetachDiskResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DetachDisk", method: "Lightsail/DetachDisk", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DetachDisk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_disk_match(f) }, { res, mode => distilled.json_body<DetachDiskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3012,6 +3070,7 @@ pub fn detach_instances_from_load_balancer(req: DetachInstancesFromLoadBalancerR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DetachInstancesFromLoadBalancer", method: "Lightsail/DetachInstancesFromLoadBalancer", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DetachInstancesFromLoadBalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_instances_from_load_balancer_match(f) }, { res, mode => distilled.json_body<DetachInstancesFromLoadBalancerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3057,6 +3116,7 @@ pub fn detach_static_ip(req: DetachStaticIpRequest) -> DetachStaticIpResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DetachStaticIp", method: "Lightsail/DetachStaticIp", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DetachStaticIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_static_ip_match(f) }, { res, mode => distilled.json_body<DetachStaticIpResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3104,6 +3164,7 @@ pub fn disable_add_on(req: DisableAddOnRequest) -> DisableAddOnResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DisableAddOn", method: "Lightsail/DisableAddOn", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DisableAddOn"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_add_on_match(f) }, { res, mode => distilled.json_body<DisableAddOnResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3145,6 +3206,7 @@ pub fn download_default_key_pair(req: DownloadDefaultKeyPairRequest) -> Download
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.DownloadDefaultKeyPair", method: "Lightsail/DownloadDefaultKeyPair", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/DownloadDefaultKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privateKeyBase64"], []) }
     match move distilled.execute(op, to, call, { f => download_default_key_pair_match(f) }, { res, mode => distilled.json_body<DownloadDefaultKeyPairResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3193,6 +3255,7 @@ pub fn enable_add_on(req: EnableAddOnRequest) -> EnableAddOnResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.EnableAddOn", method: "Lightsail/EnableAddOn", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/EnableAddOn"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_add_on_match(f) }, { res, mode => distilled.json_body<EnableAddOnResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3250,6 +3313,7 @@ pub fn export_snapshot(req: ExportSnapshotRequest) -> ExportSnapshotResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.ExportSnapshot", method: "Lightsail/ExportSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/ExportSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_snapshot_match(f) }, { res, mode => distilled.json_body<ExportSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3295,6 +3359,7 @@ pub fn get_active_names(req: GetActiveNamesRequest) -> GetActiveNamesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetActiveNames", method: "Lightsail/GetActiveNames", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetActiveNames"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_names_match(f) }, { res, mode => distilled.json_body<GetActiveNamesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3348,6 +3413,7 @@ pub fn get_alarms(req: GetAlarmsRequest) -> GetAlarmsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetAlarms", method: "Lightsail/GetAlarms", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetAlarms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alarms_match(f) }, { res, mode => distilled.json_body<GetAlarmsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3394,6 +3460,7 @@ pub fn get_auto_snapshots(req: GetAutoSnapshotsRequest) -> GetAutoSnapshotsResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetAutoSnapshots", method: "Lightsail/GetAutoSnapshots", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetAutoSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auto_snapshots_match(f) }, { res, mode => distilled.json_body<GetAutoSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3446,6 +3513,7 @@ pub fn get_blueprints(req: GetBlueprintsRequest) -> GetBlueprintsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetBlueprints", method: "Lightsail/GetBlueprints", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetBlueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blueprints_match(f) }, { res, mode => distilled.json_body<GetBlueprintsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3493,6 +3561,7 @@ pub fn get_bucket_access_keys(req: GetBucketAccessKeysRequest) -> GetBucketAcces
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetBucketAccessKeys", method: "Lightsail/GetBucketAccessKeys", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetBucketAccessKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accessKeyId", "secretAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_access_keys_match(f) }, { res, mode => distilled.json_body<GetBucketAccessKeysResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3537,6 +3606,7 @@ pub fn get_bucket_bundles(req: GetBucketBundlesRequest) -> GetBucketBundlesResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetBucketBundles", method: "Lightsail/GetBucketBundles", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetBucketBundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_bundles_match(f) }, { res, mode => distilled.json_body<GetBucketBundlesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3586,6 +3656,7 @@ pub fn get_bucket_metric_data(req: GetBucketMetricDataRequest) -> GetBucketMetri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetBucketMetricData", method: "Lightsail/GetBucketMetricData", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetBucketMetricData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_metric_data_match(f) }, { res, mode => distilled.json_body<GetBucketMetricDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3635,6 +3706,7 @@ pub fn get_buckets(req: GetBucketsRequest) -> GetBucketsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetBuckets", method: "Lightsail/GetBuckets", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetBuckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buckets_match(f) }, { res, mode => distilled.json_body<GetBucketsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3684,6 +3756,7 @@ pub fn get_bundles(req: GetBundlesRequest) -> GetBundlesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetBundles", method: "Lightsail/GetBundles", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetBundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bundles_match(f) }, { res, mode => distilled.json_body<GetBundlesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3733,6 +3806,7 @@ pub fn get_certificates(req: GetCertificatesRequest) -> GetCertificatesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetCertificates", method: "Lightsail/GetCertificates", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetCertificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificates_match(f) }, { res, mode => distilled.json_body<GetCertificatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3778,6 +3852,7 @@ pub fn get_cloud_formation_stack_records(req: GetCloudFormationStackRecordsReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetCloudFormationStackRecords", method: "Lightsail/GetCloudFormationStackRecords", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetCloudFormationStackRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_formation_stack_records_match(f) }, { res, mode => distilled.json_body<GetCloudFormationStackRecordsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3829,6 +3904,7 @@ pub fn get_contact_methods(req: GetContactMethodsRequest) -> GetContactMethodsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContactMethods", method: "Lightsail/GetContactMethods", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetContactMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_methods_match(f) }, { res, mode => distilled.json_body<GetContactMethodsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3865,6 +3941,7 @@ pub fn get_container_api_metadata(req: GetContainerAPIMetadataRequest) -> GetCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerAPIMetadata", method: "Lightsail/GetContainerAPIMetadata", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-api-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_api_metadata_match(f) }, { res, mode => distilled.json_body<GetContainerAPIMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3907,6 +3984,7 @@ pub fn get_container_images(req: GetContainerImagesRequest) -> GetContainerImage
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerImages", method: "Lightsail/GetContainerImages", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_images_match(f) }, { res, mode => distilled.json_body<GetContainerImagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3959,6 +4037,7 @@ pub fn get_container_log(req: GetContainerLogRequest) -> GetContainerLogResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerLog", method: "Lightsail/GetContainerLog", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/containers/{containerName}/log"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_log_match(f) }, { res, mode => distilled.json_body<GetContainerLogResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4006,6 +4085,7 @@ pub fn get_container_service_deployments(req: GetContainerServiceDeploymentsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerServiceDeployments", method: "Lightsail/GetContainerServiceDeployments", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_service_deployments_match(f) }, { res, mode => distilled.json_body<GetContainerServiceDeploymentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4054,6 +4134,7 @@ pub fn get_container_service_metric_data(req: GetContainerServiceMetricDataReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerServiceMetricData", method: "Lightsail/GetContainerServiceMetricData", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_service_metric_data_match(f) }, { res, mode => distilled.json_body<GetContainerServiceMetricDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4092,6 +4173,7 @@ pub fn get_container_service_powers(req: GetContainerServicePowersRequest) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerServicePowers", method: "Lightsail/GetContainerServicePowers", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-service-powers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_service_powers_match(f) }, { res, mode => distilled.json_body<GetContainerServicePowersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4133,6 +4215,7 @@ pub fn get_container_services(req: GetContainerServicesRequest) -> ContainerServ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetContainerServices", method: "Lightsail/GetContainerServices", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_services_match(f) }, { res, mode => distilled.json_body<ContainerServicesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4177,6 +4260,7 @@ pub fn get_cost_estimate(req: GetCostEstimateRequest) -> GetCostEstimateResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetCostEstimate", method: "Lightsail/GetCostEstimate", system: "aws-api", attributes: [("url.template", .Str("/budgettracker/getCostEstimate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_estimate_match(f) }, { res, mode => distilled.json_body<GetCostEstimateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4220,6 +4304,7 @@ pub fn get_disk(req: GetDiskRequest) -> GetDiskResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDisk", method: "Lightsail/GetDisk", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDisk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_disk_match(f) }, { res, mode => distilled.json_body<GetDiskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4265,6 +4350,7 @@ pub fn get_disks(req: GetDisksRequest) -> GetDisksResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDisks", method: "Lightsail/GetDisks", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDisks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_disks_match(f) }, { res, mode => distilled.json_body<GetDisksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4310,6 +4396,7 @@ pub fn get_disk_snapshot(req: GetDiskSnapshotRequest) -> GetDiskSnapshotResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDiskSnapshot", method: "Lightsail/GetDiskSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDiskSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_disk_snapshot_match(f) }, { res, mode => distilled.json_body<GetDiskSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4356,6 +4443,7 @@ pub fn get_disk_snapshots(req: GetDiskSnapshotsRequest) -> GetDiskSnapshotsResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDiskSnapshots", method: "Lightsail/GetDiskSnapshots", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDiskSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_disk_snapshots_match(f) }, { res, mode => distilled.json_body<GetDiskSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4396,6 +4484,7 @@ pub fn get_distribution_bundles(req: GetDistributionBundlesRequest) -> GetDistri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDistributionBundles", method: "Lightsail/GetDistributionBundles", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDistributionBundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_distribution_bundles_match(f) }, { res, mode => distilled.json_body<GetDistributionBundlesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4438,6 +4527,7 @@ pub fn get_distribution_latest_cache_reset(req: GetDistributionLatestCacheResetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDistributionLatestCacheReset", method: "Lightsail/GetDistributionLatestCacheReset", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDistributionLatestCacheReset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_distribution_latest_cache_reset_match(f) }, { res, mode => distilled.json_body<GetDistributionLatestCacheResetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4488,6 +4578,7 @@ pub fn get_distribution_metric_data(req: GetDistributionMetricDataRequest) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDistributionMetricData", method: "Lightsail/GetDistributionMetricData", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDistributionMetricData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_distribution_metric_data_match(f) }, { res, mode => distilled.json_body<GetDistributionMetricDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4535,6 +4626,7 @@ pub fn get_distributions(req: GetDistributionsRequest) -> GetDistributionsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDistributions", method: "Lightsail/GetDistributions", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDistributions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_distributions_match(f) }, { res, mode => distilled.json_body<GetDistributionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4578,6 +4670,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDomain", method: "Lightsail/GetDomain", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4623,6 +4716,7 @@ pub fn get_domains(req: GetDomainsRequest) -> GetDomainsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetDomains", method: "Lightsail/GetDomains", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetDomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domains_match(f) }, { res, mode => distilled.json_body<GetDomainsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4672,6 +4766,7 @@ pub fn get_export_snapshot_records(req: GetExportSnapshotRecordsRequest) -> GetE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetExportSnapshotRecords", method: "Lightsail/GetExportSnapshotRecords", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetExportSnapshotRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_snapshot_records_match(f) }, { res, mode => distilled.json_body<GetExportSnapshotRecordsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4719,6 +4814,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstance", method: "Lightsail/GetInstance", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<GetInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4770,6 +4866,7 @@ pub fn get_instance_access_details(req: GetInstanceAccessDetailsRequest) -> GetI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstanceAccessDetails", method: "Lightsail/GetInstanceAccessDetails", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstanceAccessDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ciphertext", "password", "privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_instance_access_details_match(f) }, { res, mode => distilled.json_body<GetInstanceAccessDetailsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4824,6 +4921,7 @@ pub fn get_instance_metric_data(req: GetInstanceMetricDataRequest) -> GetInstanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstanceMetricData", method: "Lightsail/GetInstanceMetricData", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstanceMetricData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_metric_data_match(f) }, { res, mode => distilled.json_body<GetInstanceMetricDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4870,6 +4968,7 @@ pub fn get_instance_port_states(req: GetInstancePortStatesRequest) -> GetInstanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstancePortStates", method: "Lightsail/GetInstancePortStates", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstancePortStates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_port_states_match(f) }, { res, mode => distilled.json_body<GetInstancePortStatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4917,6 +5016,7 @@ pub fn get_instances(req: GetInstancesRequest) -> GetInstancesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstances", method: "Lightsail/GetInstances", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instances_match(f) }, { res, mode => distilled.json_body<GetInstancesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4962,6 +5062,7 @@ pub fn get_instance_snapshot(req: GetInstanceSnapshotRequest) -> GetInstanceSnap
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstanceSnapshot", method: "Lightsail/GetInstanceSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstanceSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_snapshot_match(f) }, { res, mode => distilled.json_body<GetInstanceSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5007,6 +5108,7 @@ pub fn get_instance_snapshots(req: GetInstanceSnapshotsRequest) -> GetInstanceSn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstanceSnapshots", method: "Lightsail/GetInstanceSnapshots", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstanceSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_snapshots_match(f) }, { res, mode => distilled.json_body<GetInstanceSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5052,6 +5154,7 @@ pub fn get_instance_state(req: GetInstanceStateRequest) -> GetInstanceStateResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetInstanceState", method: "Lightsail/GetInstanceState", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetInstanceState"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_state_match(f) }, { res, mode => distilled.json_body<GetInstanceStateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5097,6 +5200,7 @@ pub fn get_key_pair(req: GetKeyPairRequest) -> GetKeyPairResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetKeyPair", method: "Lightsail/GetKeyPair", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_pair_match(f) }, { res, mode => distilled.json_body<GetKeyPairResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5143,6 +5247,7 @@ pub fn get_key_pairs(req: GetKeyPairsRequest) -> GetKeyPairsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetKeyPairs", method: "Lightsail/GetKeyPairs", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetKeyPairs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_pairs_match(f) }, { res, mode => distilled.json_body<GetKeyPairsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5188,6 +5293,7 @@ pub fn get_load_balancer(req: GetLoadBalancerRequest) -> GetLoadBalancerResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetLoadBalancer", method: "Lightsail/GetLoadBalancer", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetLoadBalancer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5242,6 +5348,7 @@ pub fn get_load_balancer_metric_data(req: GetLoadBalancerMetricDataRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetLoadBalancerMetricData", method: "Lightsail/GetLoadBalancerMetricData", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetLoadBalancerMetricData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_metric_data_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerMetricDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5287,6 +5394,7 @@ pub fn get_load_balancers(req: GetLoadBalancersRequest) -> GetLoadBalancersResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetLoadBalancers", method: "Lightsail/GetLoadBalancers", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetLoadBalancers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancers_match(f) }, { res, mode => distilled.json_body<GetLoadBalancersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5335,6 +5443,7 @@ pub fn get_load_balancer_tls_certificates(req: GetLoadBalancerTlsCertificatesReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetLoadBalancerTlsCertificates", method: "Lightsail/GetLoadBalancerTlsCertificates", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetLoadBalancerTlsCertificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_tls_certificates_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerTlsCertificatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5382,6 +5491,7 @@ pub fn get_load_balancer_tls_policies(req: GetLoadBalancerTlsPoliciesRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetLoadBalancerTlsPolicies", method: "Lightsail/GetLoadBalancerTlsPolicies", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetLoadBalancerTlsPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_tls_policies_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerTlsPoliciesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5426,6 +5536,7 @@ pub fn get_operation(req: GetOperationRequest) -> GetOperationResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetOperation", method: "Lightsail/GetOperation", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetOperation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operation_match(f) }, { res, mode => distilled.json_body<GetOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5474,6 +5585,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GetOperationsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetOperations", method: "Lightsail/GetOperations", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetOperations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<GetOperationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5520,6 +5632,7 @@ pub fn get_operations_for_resource(req: GetOperationsForResourceRequest) -> GetO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetOperationsForResource", method: "Lightsail/GetOperationsForResource", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetOperationsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_for_resource_match(f) }, { res, mode => distilled.json_body<GetOperationsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5559,6 +5672,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetProfile", method: "Lightsail/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetProfile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5603,6 +5717,7 @@ pub fn get_regions(req: GetRegionsRequest) -> GetRegionsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRegions", method: "Lightsail/GetRegions", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRegions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_regions_match(f) }, { res, mode => distilled.json_body<GetRegionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5648,6 +5763,7 @@ pub fn get_relational_database(req: GetRelationalDatabaseRequest) -> GetRelation
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabase", method: "Lightsail/GetRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["masterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5695,6 +5811,7 @@ pub fn get_relational_database_blueprints(req: GetRelationalDatabaseBlueprintsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseBlueprints", method: "Lightsail/GetRelationalDatabaseBlueprints", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseBlueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_blueprints_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseBlueprintsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5743,6 +5860,7 @@ pub fn get_relational_database_bundles(req: GetRelationalDatabaseBundlesRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseBundles", method: "Lightsail/GetRelationalDatabaseBundles", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseBundles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_bundles_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseBundlesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5790,6 +5908,7 @@ pub fn get_relational_database_events(req: GetRelationalDatabaseEventsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseEvents", method: "Lightsail/GetRelationalDatabaseEvents", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_events_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseEventsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5840,6 +5959,7 @@ pub fn get_relational_database_log_events(req: GetRelationalDatabaseLogEventsReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseLogEvents", method: "Lightsail/GetRelationalDatabaseLogEvents", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseLogEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_log_events_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseLogEventsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5885,6 +6005,7 @@ pub fn get_relational_database_log_streams(req: GetRelationalDatabaseLogStreamsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseLogStreams", method: "Lightsail/GetRelationalDatabaseLogStreams", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseLogStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_log_streams_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseLogStreamsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5934,6 +6055,7 @@ pub fn get_relational_database_master_user_password(req: GetRelationalDatabaseMa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseMasterUserPassword", method: "Lightsail/GetRelationalDatabaseMasterUserPassword", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseMasterUserPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["masterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_master_user_password_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseMasterUserPasswordResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5988,6 +6110,7 @@ pub fn get_relational_database_metric_data(req: GetRelationalDatabaseMetricDataR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseMetricData", method: "Lightsail/GetRelationalDatabaseMetricData", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseMetricData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_metric_data_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseMetricDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6038,6 +6161,7 @@ pub fn get_relational_database_parameters(req: GetRelationalDatabaseParametersRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseParameters", method: "Lightsail/GetRelationalDatabaseParameters", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseParameters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_parameters_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseParametersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6083,6 +6207,7 @@ pub fn get_relational_databases(req: GetRelationalDatabasesRequest) -> GetRelati
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabases", method: "Lightsail/GetRelationalDatabases", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["masterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_relational_databases_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabasesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6128,6 +6253,7 @@ pub fn get_relational_database_snapshot(req: GetRelationalDatabaseSnapshotReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseSnapshot", method: "Lightsail/GetRelationalDatabaseSnapshot", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_snapshot_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseSnapshotResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6173,6 +6299,7 @@ pub fn get_relational_database_snapshots(req: GetRelationalDatabaseSnapshotsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetRelationalDatabaseSnapshots", method: "Lightsail/GetRelationalDatabaseSnapshots", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetRelationalDatabaseSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relational_database_snapshots_match(f) }, { res, mode => distilled.json_body<GetRelationalDatabaseSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6218,6 +6345,7 @@ pub fn get_setup_history(req: GetSetupHistoryRequest) -> GetSetupHistoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetSetupHistory", method: "Lightsail/GetSetupHistory", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/get-setup-history"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_setup_history_match(f) }, { res, mode => distilled.json_body<GetSetupHistoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6261,6 +6389,7 @@ pub fn get_static_ip(req: GetStaticIpRequest) -> GetStaticIpResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetStaticIp", method: "Lightsail/GetStaticIp", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetStaticIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_static_ip_match(f) }, { res, mode => distilled.json_body<GetStaticIpResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6306,6 +6435,7 @@ pub fn get_static_ips(req: GetStaticIpsRequest) -> GetStaticIpsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetStaticIps", method: "Lightsail/GetStaticIps", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetStaticIps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_static_ips_match(f) }, { res, mode => distilled.json_body<GetStaticIpsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6352,6 +6482,7 @@ pub fn get_subdomains(req: GetSubdomainsRequest) -> GetSubdomainsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.GetSubdomains", method: "Lightsail/GetSubdomains", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/GetSubdomains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subdomains_match(f) }, { res, mode => distilled.json_body<GetSubdomainsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6395,6 +6526,7 @@ pub fn import_key_pair(req: ImportKeyPairRequest) -> ImportKeyPairResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.ImportKeyPair", method: "Lightsail/ImportKeyPair", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/ImportKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_key_pair_match(f) }, { res, mode => distilled.json_body<ImportKeyPairResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6435,6 +6567,7 @@ pub fn is_vpc_peered(req: IsVpcPeeredRequest) -> IsVpcPeeredResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.IsVpcPeered", method: "Lightsail/IsVpcPeered", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/IsVpcPeered"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => is_vpc_peered_match(f) }, { res, mode => distilled.json_body<IsVpcPeeredResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6487,6 +6620,7 @@ pub fn open_instance_public_ports(req: OpenInstancePublicPortsRequest) -> OpenIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.OpenInstancePublicPorts", method: "Lightsail/OpenInstancePublicPorts", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/OpenInstancePublicPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => open_instance_public_ports_match(f) }, { res, mode => distilled.json_body<OpenInstancePublicPortsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6527,6 +6661,7 @@ pub fn peer_vpc(req: PeerVpcRequest) -> PeerVpcResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.PeerVpc", method: "Lightsail/PeerVpc", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/PeerVpc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => peer_vpc_match(f) }, { res, mode => distilled.json_body<PeerVpcResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6595,6 +6730,7 @@ pub fn put_alarm(req: PutAlarmRequest) -> PutAlarmResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.PutAlarm", method: "Lightsail/PutAlarm", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/PutAlarm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_alarm_match(f) }, { res, mode => distilled.json_body<PutAlarmResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6649,6 +6785,7 @@ pub fn put_instance_public_ports(req: PutInstancePublicPortsRequest) -> PutInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.PutInstancePublicPorts", method: "Lightsail/PutInstancePublicPorts", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/PutInstancePublicPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_instance_public_ports_match(f) }, { res, mode => distilled.json_body<PutInstancePublicPortsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6698,6 +6835,7 @@ pub fn reboot_instance(req: RebootInstanceRequest) -> RebootInstanceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.RebootInstance", method: "Lightsail/RebootInstance", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/RebootInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_instance_match(f) }, { res, mode => distilled.json_body<RebootInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6747,6 +6885,7 @@ pub fn reboot_relational_database(req: RebootRelationalDatabaseRequest) -> Reboo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.RebootRelationalDatabase", method: "Lightsail/RebootRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/RebootRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_relational_database_match(f) }, { res, mode => distilled.json_body<RebootRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6797,6 +6936,7 @@ pub fn register_container_image(req: RegisterContainerImageRequest) -> RegisterC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.RegisterContainerImage", method: "Lightsail/RegisterContainerImage", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_container_image_match(f) }, { res, mode => distilled.json_body<RegisterContainerImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6840,6 +6980,7 @@ pub fn release_static_ip(req: ReleaseStaticIpRequest) -> ReleaseStaticIpResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.ReleaseStaticIp", method: "Lightsail/ReleaseStaticIp", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/ReleaseStaticIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_static_ip_match(f) }, { res, mode => distilled.json_body<ReleaseStaticIpResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6885,6 +7026,7 @@ pub fn reset_distribution_cache(req: ResetDistributionCacheRequest) -> ResetDist
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.ResetDistributionCache", method: "Lightsail/ResetDistributionCache", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/ResetDistributionCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_distribution_cache_match(f) }, { res, mode => distilled.json_body<ResetDistributionCacheResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6937,6 +7079,7 @@ pub fn send_contact_method_verification(req: SendContactMethodVerificationReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.SendContactMethodVerification", method: "Lightsail/SendContactMethodVerification", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/SendContactMethodVerification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_contact_method_verification_match(f) }, { res, mode => distilled.json_body<SendContactMethodVerificationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6986,6 +7129,7 @@ pub fn set_ip_address_type(req: SetIpAddressTypeRequest) -> SetIpAddressTypeResu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.SetIpAddressType", method: "Lightsail/SetIpAddressType", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/SetIpAddressType"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ip_address_type_match(f) }, { res, mode => distilled.json_body<SetIpAddressTypeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7033,6 +7177,7 @@ pub fn set_resource_access_for_bucket(req: SetResourceAccessForBucketRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.SetResourceAccessForBucket", method: "Lightsail/SetResourceAccessForBucket", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/SetResourceAccessForBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_resource_access_for_bucket_match(f) }, { res, mode => distilled.json_body<SetResourceAccessForBucketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7080,6 +7225,7 @@ pub fn setup_instance_https(req: SetupInstanceHttpsRequest) -> SetupInstanceHttp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.SetupInstanceHttps", method: "Lightsail/SetupInstanceHttps", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/setup-instance-https"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["emailAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => setup_instance_https_match(f) }, { res, mode => distilled.json_body<SetupInstanceHttpsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7123,6 +7269,7 @@ pub fn start_gui_session(req: StartGUISessionRequest) -> StartGUISessionResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.StartGUISession", method: "Lightsail/StartGUISession", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/start-gui-session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_gui_session_match(f) }, { res, mode => distilled.json_body<StartGUISessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7177,6 +7324,7 @@ pub fn start_instance(req: StartInstanceRequest) -> StartInstanceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.StartInstance", method: "Lightsail/StartInstance", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/StartInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_instance_match(f) }, { res, mode => distilled.json_body<StartInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7227,6 +7375,7 @@ pub fn start_relational_database(req: StartRelationalDatabaseRequest) -> StartRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.StartRelationalDatabase", method: "Lightsail/StartRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/StartRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_relational_database_match(f) }, { res, mode => distilled.json_body<StartRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7271,6 +7420,7 @@ pub fn stop_gui_session(req: StopGUISessionRequest) -> StopGUISessionResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.StopGUISession", method: "Lightsail/StopGUISession", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/stop-gui-session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_gui_session_match(f) }, { res, mode => distilled.json_body<StopGUISessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7324,6 +7474,7 @@ pub fn stop_instance(req: StopInstanceRequest) -> StopInstanceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.StopInstance", method: "Lightsail/StopInstance", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/StopInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_instance_match(f) }, { res, mode => distilled.json_body<StopInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7378,6 +7529,7 @@ pub fn stop_relational_database(req: StopRelationalDatabaseRequest) -> StopRelat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.StopRelationalDatabase", method: "Lightsail/StopRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/StopRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_relational_database_match(f) }, { res, mode => distilled.json_body<StopRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7433,6 +7585,7 @@ pub fn tag_resource(req: TagResourceRequest) -> TagResourceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.TagResource", method: "Lightsail/TagResource", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { res, mode => distilled.json_body<TagResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7485,6 +7638,7 @@ pub fn test_alarm(req: TestAlarmRequest) -> TestAlarmResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.TestAlarm", method: "Lightsail/TestAlarm", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/TestAlarm/{alarmName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_alarm_match(f) }, { res, mode => distilled.json_body<TestAlarmResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7524,6 +7678,7 @@ pub fn unpeer_vpc(req: UnpeerVpcRequest) -> UnpeerVpcResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UnpeerVpc", method: "Lightsail/UnpeerVpc", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UnpeerVpc"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpeer_vpc_match(f) }, { res, mode => distilled.json_body<UnpeerVpcResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7576,6 +7731,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> UntagResourceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UntagResource", method: "Lightsail/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { res, mode => distilled.json_body<UntagResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7626,6 +7782,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> UpdateBucketResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateBucket", method: "Lightsail/UpdateBucket", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateBucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_match(f) }, { res, mode => distilled.json_body<UpdateBucketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7680,6 +7837,7 @@ pub fn update_bucket_bundle(req: UpdateBucketBundleRequest) -> UpdateBucketBundl
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateBucketBundle", method: "Lightsail/UpdateBucketBundle", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateBucketBundle"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_bundle_match(f) }, { res, mode => distilled.json_body<UpdateBucketBundleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7727,6 +7885,7 @@ pub fn update_container_service(req: UpdateContainerServiceRequest) -> UpdateCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateContainerService", method: "Lightsail/UpdateContainerService", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/container-services/{serviceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_service_match(f) }, { res, mode => distilled.json_body<UpdateContainerServiceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7782,6 +7941,7 @@ pub fn update_distribution(req: UpdateDistributionRequest) -> UpdateDistribution
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateDistribution", method: "Lightsail/UpdateDistribution", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateDistribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_distribution_match(f) }, { res, mode => distilled.json_body<UpdateDistributionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7831,6 +7991,7 @@ pub fn update_distribution_bundle(req: UpdateDistributionBundleRequest) -> Updat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateDistributionBundle", method: "Lightsail/UpdateDistributionBundle", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateDistributionBundle"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_distribution_bundle_match(f) }, { res, mode => distilled.json_body<UpdateDistributionBundleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7879,6 +8040,7 @@ pub fn update_domain_entry(req: UpdateDomainEntryRequest) -> UpdateDomainEntryRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateDomainEntry", method: "Lightsail/UpdateDomainEntry", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateDomainEntry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_entry_match(f) }, { res, mode => distilled.json_body<UpdateDomainEntryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7935,6 +8097,7 @@ pub fn update_instance_metadata_options(req: UpdateInstanceMetadataOptionsReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateInstanceMetadataOptions", method: "Lightsail/UpdateInstanceMetadataOptions", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateInstanceMetadataOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_metadata_options_match(f) }, { res, mode => distilled.json_body<UpdateInstanceMetadataOptionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7987,6 +8150,7 @@ pub fn update_load_balancer_attribute(req: UpdateLoadBalancerAttributeRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateLoadBalancerAttribute", method: "Lightsail/UpdateLoadBalancerAttribute", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateLoadBalancerAttribute"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_balancer_attribute_match(f) }, { res, mode => distilled.json_body<UpdateLoadBalancerAttributeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8048,6 +8212,7 @@ pub fn update_relational_database(req: UpdateRelationalDatabaseRequest) -> Updat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateRelationalDatabase", method: "Lightsail/UpdateRelationalDatabase", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateRelationalDatabase"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["masterUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_relational_database_match(f) }, { res, mode => distilled.json_body<UpdateRelationalDatabaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8104,6 +8269,7 @@ pub fn update_relational_database_parameters(req: UpdateRelationalDatabaseParame
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateRelationalDatabaseParameters", method: "Lightsail/UpdateRelationalDatabaseParameters", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateRelationalDatabaseParameters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_relational_database_parameters_match(f) }, { res, mode => distilled.json_body<UpdateRelationalDatabaseParametersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8159,6 +8325,7 @@ pub fn update_subdomain_association(req: UpdateSubdomainAssociationRequest) -> U
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Lightsail.UpdateSubdomainAssociation", method: "Lightsail/UpdateSubdomainAssociation", system: "aws-api", attributes: [("url.template", .Str("/ls/api/2016-11-28/UpdateSubdomainAssociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subdomain_association_match(f) }, { res, mode => distilled.json_body<UpdateSubdomainAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn create_peer_job(req: CreatePeerJobRequest) -> JobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreatePeerJob", method: "NetBird/CreatePeerJob", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}/jobs")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], ["upload_key"], []) }
     match move distilled.execute(op, to, call, { f => create_peer_job_match(f) }, { res, mode => distilled.json_body<JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn get_event_network_traffic(req: GetEventNetworkTrafficRequest) -> NetworkT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetEventNetworkTraffic", method: "NetBird/GetEventNetworkTraffic", system: "netbird-api", attributes: [("url.template", .Str("/api/events/network-traffic"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("user_id", distilled.told(req.user_id)), ("reporter_id", distilled.told(req.reporter_id)), ("source_id", distilled.told(req.source_id)), ("destination_id", distilled.told(req.destination_id)), ("protocol", distilled.told(req.protocol)), ("type", distilled.told(req.r#type)), ("connection_type", distilled.told(req.connection_type)), ("direction", distilled.told(req.direction)), ("search", distilled.told(req.search)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_network_traffic_match(f) }, { res, mode => distilled.json_body<NetworkTrafficEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn get_peer_job(req: GetPeerJobRequest) -> JobResponse
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetPeerJob", method: "NetBird/GetPeerJob", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}/jobs/{jobId}")), ("netbird.peer_id", .Str(req.peer_id.clone())), ("netbird.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id)), ("jobId", distilled.to_value(req.job_id))], [], ["upload_key"], []) }
     match move distilled.execute(op, to, call, { f => get_peer_job_match(f) }, { res, mode => distilled.json_body<JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +148,7 @@ pub fn list_peer_jobs(req: ListPeerJobsRequest) -> Vec<JobResponse>
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListPeerJobs", method: "NetBird/ListPeerJobs", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}/jobs")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], ["upload_key"], []) }
     match move distilled.execute(op, to, call, { f => list_peer_jobs_match(f) }, { res, mode => distilled.json_body<Vec<JobResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

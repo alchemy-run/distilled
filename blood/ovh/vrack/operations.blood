@@ -26,6 +26,7 @@ pub fn confirm_vrack_termination(req: ConfirmVrackTerminationRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmVrackTermination", method: "Vrack/ConfirmVrackTermination", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_vrack_change_contact(req: CreateVrackChangeContactRequest) -> Vec<
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackChangeContact", method: "Vrack/CreateVrackChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn create_vrack_cloud_project(req: CreateVrackCloudProjectRequest) -> VrackT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackCloudProject", method: "Vrack/CreateVrackCloudProject", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/cloudProject")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn create_vrack_dedicated_cloud(req: CreateVrackDedicatedCloudRequest) -> Vr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackDedicatedCloud", method: "Vrack/CreateVrackDedicatedCloud", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloud")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn create_vrack_dedicated_connect(req: CreateVrackDedicatedConnectRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackDedicatedConnect", method: "Vrack/CreateVrackDedicatedConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedConnect")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn create_vrack_dedicated_server(req: CreateVrackDedicatedServerRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackDedicatedServer", method: "Vrack/CreateVrackDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServer")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn create_vrack_dedicated_server_interface(req: CreateVrackDedicatedServerIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackDedicatedServerInterface", method: "Vrack/CreateVrackDedicatedServerInterface", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServerInterface")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -185,6 +192,7 @@ pub fn create_vrack_ip(req: CreateVrackIpRequest) -> VrackTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackIp", method: "Vrack/CreateVrackIp", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ip")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -207,6 +215,7 @@ pub fn create_vrack_ip_loadbalancing(req: CreateVrackIpLoadbalancingRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackIpLoadbalancing", method: "Vrack/CreateVrackIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipLoadbalancing")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -229,6 +238,7 @@ pub fn create_vrack_ipv6(req: CreateVrackIpv6Request) -> VrackTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackIpv6", method: "Vrack/CreateVrackIpv6", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -254,6 +264,7 @@ pub fn create_vrack_ipv6_routed_subrange(req: CreateVrackIpv6RoutedSubrangeReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackIpv6RoutedSubrange", method: "Vrack/CreateVrackIpv6RoutedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -276,6 +287,7 @@ pub fn create_vrack_legacy_vrack(req: CreateVrackLegacyVrackRequest) -> VrackTas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackLegacyVrack", method: "Vrack/CreateVrackLegacyVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/legacyVrack")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -298,6 +310,7 @@ pub fn create_vrack_ovh_cloud_connect(req: CreateVrackOvhCloudConnectRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackOvhCloudConnect", method: "Vrack/CreateVrackOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ovhCloudConnect")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -320,6 +333,7 @@ pub fn create_vrack_vmware_cloud_director_virtual_data_center(req: CreateVrackVm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackVmwareCloudDirectorVirtualDataCenter", method: "Vrack/CreateVrackVmwareCloudDirectorVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vmwareCloudDirectorVirtualDataCenter")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -342,6 +356,7 @@ pub fn create_vrack_vrack_service(req: CreateVrackVrackServiceRequest) -> VrackT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVrackVrackService", method: "Vrack/CreateVrackVrackService", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vrackServices")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -359,6 +374,7 @@ pub fn delete_vrack_cloud_project(req: DeleteVrackCloudProjectRequest) -> VrackT
     distilled.push_label(mut target, "project", req.project)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackCloudProject", method: "Vrack/DeleteVrackCloudProject", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/cloudProject/{project}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -376,6 +392,7 @@ pub fn delete_vrack_dedicated_cloud(req: DeleteVrackDedicatedCloudRequest) -> Vr
     distilled.push_label(mut target, "dedicatedCloud", req.dedicated_cloud)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackDedicatedCloud", method: "Vrack/DeleteVrackDedicatedCloud", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloud/{dedicatedCloud}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dedicated_cloud", .Str(req.dedicated_cloud.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dedicatedCloud", distilled.to_value(req.dedicated_cloud))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -393,6 +410,7 @@ pub fn delete_vrack_dedicated_connect(req: DeleteVrackDedicatedConnectRequest) -
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackDedicatedConnect", method: "Vrack/DeleteVrackDedicatedConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedConnect/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -410,6 +428,7 @@ pub fn delete_vrack_dedicated_server(req: DeleteVrackDedicatedServerRequest) -> 
     distilled.push_label(mut target, "dedicatedServer", req.dedicated_server)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackDedicatedServer", method: "Vrack/DeleteVrackDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServer/{dedicatedServer}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dedicated_server", .Str(req.dedicated_server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dedicatedServer", distilled.to_value(req.dedicated_server))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -427,6 +446,7 @@ pub fn delete_vrack_dedicated_server_interface(req: DeleteVrackDedicatedServerIn
     distilled.push_label(mut target, "dedicatedServerInterface", req.dedicated_server_interface)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackDedicatedServerInterface", method: "Vrack/DeleteVrackDedicatedServerInterface", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServerInterface/{dedicatedServerInterface}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dedicated_server_interface", .Str(req.dedicated_server_interface.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dedicatedServerInterface", distilled.to_value(req.dedicated_server_interface))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -444,6 +464,7 @@ pub fn delete_vrack_ip(req: DeleteVrackIpRequest) -> VrackTask
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackIp", method: "Vrack/DeleteVrackIp", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ip/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -461,6 +482,7 @@ pub fn delete_vrack_ip_loadbalancing(req: DeleteVrackIpLoadbalancingRequest) -> 
     distilled.push_label(mut target, "ipLoadbalancing", req.ip_loadbalancing)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackIpLoadbalancing", method: "Vrack/DeleteVrackIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipLoadbalancing/{ipLoadbalancing}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_loadbalancing", .Str(req.ip_loadbalancing.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipLoadbalancing", distilled.to_value(req.ip_loadbalancing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -478,6 +500,7 @@ pub fn delete_vrack_ipv6(req: DeleteVrackIpv6Request) -> VrackTask
     distilled.push_label(mut target, "ipv6", req.ipv6)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackIpv6", method: "Vrack/DeleteVrackIpv6", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -497,6 +520,7 @@ pub fn delete_vrack_ipv6_routed_subrange(req: DeleteVrackIpv6RoutedSubrangeReque
     distilled.push_label(mut target, "routedSubrange", req.routed_subrange)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackIpv6RoutedSubrange", method: "Vrack/DeleteVrackIpv6RoutedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange/{routedSubrange}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone())), ("ovh.routed_subrange", .Str(req.routed_subrange.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6)), ("routedSubrange", distilled.to_value(req.routed_subrange))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -514,6 +538,7 @@ pub fn delete_vrack_legacy_vrack(req: DeleteVrackLegacyVrackRequest) -> VrackTas
     distilled.push_label(mut target, "legacyVrack", req.legacy_vrack)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackLegacyVrack", method: "Vrack/DeleteVrackLegacyVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/legacyVrack/{legacyVrack}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.legacy_vrack", .Str(req.legacy_vrack.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("legacyVrack", distilled.to_value(req.legacy_vrack))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -531,6 +556,7 @@ pub fn delete_vrack_ovh_cloud_connect(req: DeleteVrackOvhCloudConnectRequest) ->
     distilled.push_label(mut target, "ovhCloudConnect", req.ovh_cloud_connect)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackOvhCloudConnect", method: "Vrack/DeleteVrackOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ovhCloudConnect/{ovhCloudConnect}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ovh_cloud_connect", .Str(req.ovh_cloud_connect.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ovhCloudConnect", distilled.to_value(req.ovh_cloud_connect))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -548,6 +574,7 @@ pub fn delete_vrack_vmware_cloud_director_virtual_data_center(req: DeleteVrackVm
     distilled.push_label(mut target, "vmwareCloudDirectorVirtualDataCenter", req.vmware_cloud_director_virtual_data_center)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackVmwareCloudDirectorVirtualDataCenter", method: "Vrack/DeleteVrackVmwareCloudDirectorVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vmwareCloudDirectorVirtualDataCenter/{vmwareCloudDirectorVirtualDataCenter}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.vmware_cloud_director_virtual_data_center", .Str(req.vmware_cloud_director_virtual_data_center.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vmwareCloudDirectorVirtualDataCenter", distilled.to_value(req.vmware_cloud_director_virtual_data_center))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -565,6 +592,7 @@ pub fn delete_vrack_vrack_service(req: DeleteVrackVrackServiceRequest) -> VrackT
     distilled.push_label(mut target, "vrackServices", req.vrack_services)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVrackVrackService", method: "Vrack/DeleteVrackVrackService", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vrackServices/{vrackServices}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.vrack_services", .Str(req.vrack_services.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackServices", distilled.to_value(req.vrack_services))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -580,6 +608,7 @@ pub fn get_vrack(req: GetVrackRequest) -> VrackVrackWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrack", method: "Vrack/GetVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackVrackWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -597,6 +626,7 @@ pub fn get_vrack_cloud_project(req: GetVrackCloudProjectRequest) -> VrackCloudPr
     distilled.push_label(mut target, "project", req.project)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackCloudProject", method: "Vrack/GetVrackCloudProject", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/cloudProject/{project}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackCloudProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -614,6 +644,7 @@ pub fn get_vrack_dedicated_cloud(req: GetVrackDedicatedCloudRequest) -> VrackDed
     distilled.push_label(mut target, "dedicatedCloud", req.dedicated_cloud)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackDedicatedCloud", method: "Vrack/GetVrackDedicatedCloud", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloud/{dedicatedCloud}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dedicated_cloud", .Str(req.dedicated_cloud.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dedicatedCloud", distilled.to_value(req.dedicated_cloud))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackDedicatedCloud>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -631,6 +662,7 @@ pub fn get_vrack_dedicated_cloud_datacenter(req: GetVrackDedicatedCloudDatacente
     distilled.push_label(mut target, "datacenter", req.datacenter)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackDedicatedCloudDatacenter", method: "Vrack/GetVrackDedicatedCloudDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.datacenter", .Str(req.datacenter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("datacenter", distilled.to_value(req.datacenter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackPccDatacenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -648,6 +680,7 @@ pub fn get_vrack_dedicated_connect(req: GetVrackDedicatedConnectRequest) -> Vrac
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackDedicatedConnect", method: "Vrack/GetVrackDedicatedConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedConnect/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackDedicatedConnect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -665,6 +698,7 @@ pub fn get_vrack_dedicated_server(req: GetVrackDedicatedServerRequest) -> VrackD
     distilled.push_label(mut target, "dedicatedServer", req.dedicated_server)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackDedicatedServer", method: "Vrack/GetVrackDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServer/{dedicatedServer}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dedicated_server", .Str(req.dedicated_server.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dedicatedServer", distilled.to_value(req.dedicated_server))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackDedicatedServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -682,6 +716,7 @@ pub fn get_vrack_dedicated_server_interface(req: GetVrackDedicatedServerInterfac
     distilled.push_label(mut target, "dedicatedServerInterface", req.dedicated_server_interface)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackDedicatedServerInterface", method: "Vrack/GetVrackDedicatedServerInterface", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServerInterface/{dedicatedServerInterface}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dedicated_server_interface", .Str(req.dedicated_server_interface.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dedicatedServerInterface", distilled.to_value(req.dedicated_server_interface))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackDedicatedServerInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -699,6 +734,7 @@ pub fn get_vrack_ip(req: GetVrackIpRequest) -> VrackIp
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackIp", method: "Vrack/GetVrackIp", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ip/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -716,6 +752,7 @@ pub fn get_vrack_ip_loadbalancing(req: GetVrackIpLoadbalancingRequest) -> VrackI
     distilled.push_label(mut target, "ipLoadbalancing", req.ip_loadbalancing)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackIpLoadbalancing", method: "Vrack/GetVrackIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipLoadbalancing/{ipLoadbalancing}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_loadbalancing", .Str(req.ip_loadbalancing.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipLoadbalancing", distilled.to_value(req.ip_loadbalancing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackIplb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -733,6 +770,7 @@ pub fn get_vrack_ipv6(req: GetVrackIpv6Request) -> VrackIpv6
     distilled.push_label(mut target, "ipv6", req.ipv6)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackIpv6", method: "Vrack/GetVrackIpv6", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackIpv6>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -752,6 +790,7 @@ pub fn get_vrack_ipv6_bridged_subrange(req: GetVrackIpv6BridgedSubrangeRequest) 
     distilled.push_label(mut target, "bridgedSubrange", req.bridged_subrange)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackIpv6BridgedSubrange", method: "Vrack/GetVrackIpv6BridgedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange/{bridgedSubrange}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone())), ("ovh.bridged_subrange", .Str(req.bridged_subrange.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6)), ("bridgedSubrange", distilled.to_value(req.bridged_subrange))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackBridgedSubrange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -771,6 +810,7 @@ pub fn get_vrack_ipv6_routed_subrange(req: GetVrackIpv6RoutedSubrangeRequest) ->
     distilled.push_label(mut target, "routedSubrange", req.routed_subrange)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackIpv6RoutedSubrange", method: "Vrack/GetVrackIpv6RoutedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange/{routedSubrange}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone())), ("ovh.routed_subrange", .Str(req.routed_subrange.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6)), ("routedSubrange", distilled.to_value(req.routed_subrange))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackRoutedSubrange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -788,6 +828,7 @@ pub fn get_vrack_legacy_vrack(req: GetVrackLegacyVrackRequest) -> VrackLegacyVra
     distilled.push_label(mut target, "legacyVrack", req.legacy_vrack)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackLegacyVrack", method: "Vrack/GetVrackLegacyVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/legacyVrack/{legacyVrack}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.legacy_vrack", .Str(req.legacy_vrack.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("legacyVrack", distilled.to_value(req.legacy_vrack))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackLegacyVrack>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -805,6 +846,7 @@ pub fn get_vrack_ovh_cloud_connect(req: GetVrackOvhCloudConnectRequest) -> Vrack
     distilled.push_label(mut target, "ovhCloudConnect", req.ovh_cloud_connect)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackOvhCloudConnect", method: "Vrack/GetVrackOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ovhCloudConnect/{ovhCloudConnect}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ovh_cloud_connect", .Str(req.ovh_cloud_connect.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ovhCloudConnect", distilled.to_value(req.ovh_cloud_connect))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackOvhCloudConnect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -821,6 +863,7 @@ pub fn get_vrack_public_routing_option(req: GetVrackPublicRoutingOptionRequest) 
     target.push("/publicRoutingOption")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackPublicRoutingOption", method: "Vrack/GetVrackPublicRoutingOption", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/publicRoutingOption")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackPublicRoutingOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -837,6 +880,7 @@ pub fn get_vrack_service_infos(req: GetVrackServiceInfosRequest) -> ServicesNonE
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackServiceInfos", method: "Vrack/GetVrackServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesNonExpiringService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -856,6 +900,7 @@ pub fn get_vrack_task(req: GetVrackTaskRequest) -> VrackTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vrack/{serviceName}/task/{taskId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.GetVrackTask", method: "Vrack/GetVrackTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -873,6 +918,7 @@ pub fn get_vrack_vmware_cloud_director_virtual_data_center(req: GetVrackVmwareCl
     distilled.push_label(mut target, "vmwareCloudDirectorVirtualDataCenter", req.vmware_cloud_director_virtual_data_center)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackVmwareCloudDirectorVirtualDataCenter", method: "Vrack/GetVrackVmwareCloudDirectorVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vmwareCloudDirectorVirtualDataCenter/{vmwareCloudDirectorVirtualDataCenter}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.vmware_cloud_director_virtual_data_center", .Str(req.vmware_cloud_director_virtual_data_center.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vmwareCloudDirectorVirtualDataCenter", distilled.to_value(req.vmware_cloud_director_virtual_data_center))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackVmwareCloudDirectorVirtualDataCenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -890,6 +936,7 @@ pub fn get_vrack_vrack_service(req: GetVrackVrackServiceRequest) -> VrackVrackSe
     distilled.push_label(mut target, "vrackServices", req.vrack_services)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVrackVrackService", method: "Vrack/GetVrackVrackService", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vrackServices/{vrackServices}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.vrack_services", .Str(req.vrack_services.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackServices", distilled.to_value(req.vrack_services))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackVrackServices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -907,6 +954,7 @@ pub fn list_vrack(req: ListVrackRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrack", method: "Vrack/ListVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -926,6 +974,7 @@ pub fn list_vrack_allowed_services(req: ListVrackAllowedServicesRequest) -> Vrac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackAllowedServices", method: "Vrack/ListVrackAllowedServices", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/allowedServices")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceFamily", distilled.told(req.service_family))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackAllowedServices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -942,6 +991,7 @@ pub fn list_vrack_cloud_project(req: ListVrackCloudProjectRequest) -> Vec<str>
     target.push("/cloudProject")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackCloudProject", method: "Vrack/ListVrackCloudProject", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/cloudProject")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -958,6 +1008,7 @@ pub fn list_vrack_dedicated_cloud(req: ListVrackDedicatedCloudRequest) -> Vec<st
     target.push("/dedicatedCloud")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedCloud", method: "Vrack/ListVrackDedicatedCloud", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloud")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -974,6 +1025,7 @@ pub fn list_vrack_dedicated_cloud_datacenter(req: ListVrackDedicatedCloudDatacen
     target.push("/dedicatedCloudDatacenter")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedCloudDatacenter", method: "Vrack/ListVrackDedicatedCloudDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloudDatacenter")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -992,6 +1044,7 @@ pub fn list_vrack_dedicated_cloud_datacenter_allowed_vrack(req: ListVrackDedicat
     target.push("/allowedVrack")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedCloudDatacenterAllowedVrack", method: "Vrack/ListVrackDedicatedCloudDatacenterAllowedVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}/allowedVrack")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.datacenter", .Str(req.datacenter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("datacenter", distilled.to_value(req.datacenter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1008,6 +1061,7 @@ pub fn list_vrack_dedicated_connect(req: ListVrackDedicatedConnectRequest) -> Ve
     target.push("/dedicatedConnect")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedConnect", method: "Vrack/ListVrackDedicatedConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedConnect")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1024,6 +1078,7 @@ pub fn list_vrack_dedicated_server(req: ListVrackDedicatedServerRequest) -> Vec<
     target.push("/dedicatedServer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedServer", method: "Vrack/ListVrackDedicatedServer", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServer")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1040,6 +1095,7 @@ pub fn list_vrack_dedicated_server_interface(req: ListVrackDedicatedServerInterf
     target.push("/dedicatedServerInterface")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedServerInterface", method: "Vrack/ListVrackDedicatedServerInterface", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServerInterface")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1056,6 +1112,7 @@ pub fn list_vrack_dedicated_server_interface_details(req: ListVrackDedicatedServ
     target.push("/dedicatedServerInterfaceDetails")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackDedicatedServerInterfaceDetails", method: "Vrack/ListVrackDedicatedServerInterfaceDetails", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedServerInterfaceDetails")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VrackAllowedDedicatedServerInterfaces>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1076,6 +1133,7 @@ pub fn list_vrack_eligible_services(req: ListVrackEligibleServicesRequest) -> Vr
     target.push("/eligibleServices")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackEligibleServices", method: "Vrack/ListVrackEligibleServices", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/eligibleServices")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackEligibleServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1092,6 +1150,7 @@ pub fn list_vrack_ip(req: ListVrackIpRequest) -> Vec<str>
     target.push("/ip")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackIp", method: "Vrack/ListVrackIp", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ip")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1108,6 +1167,7 @@ pub fn list_vrack_ip_loadbalancing(req: ListVrackIpLoadbalancingRequest) -> Vec<
     target.push("/ipLoadbalancing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackIpLoadbalancing", method: "Vrack/ListVrackIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipLoadbalancing")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1124,6 +1184,7 @@ pub fn list_vrack_ipv6(req: ListVrackIpv6Request) -> Vec<str>
     target.push("/ipv6")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackIpv6", method: "Vrack/ListVrackIpv6", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1142,6 +1203,7 @@ pub fn list_vrack_ipv6_bridged_subrange(req: ListVrackIpv6BridgedSubrangeRequest
     target.push("/bridgedSubrange")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackIpv6BridgedSubrange", method: "Vrack/ListVrackIpv6BridgedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1160,6 +1222,7 @@ pub fn list_vrack_ipv6_routed_subrange(req: ListVrackIpv6RoutedSubrangeRequest) 
     target.push("/routedSubrange")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackIpv6RoutedSubrange", method: "Vrack/ListVrackIpv6RoutedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1176,6 +1239,7 @@ pub fn list_vrack_legacy_vrack(req: ListVrackLegacyVrackRequest) -> Vec<str>
     target.push("/legacyVrack")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackLegacyVrack", method: "Vrack/ListVrackLegacyVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/legacyVrack")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1192,6 +1256,7 @@ pub fn list_vrack_ovh_cloud_connect(req: ListVrackOvhCloudConnectRequest) -> Vec
     target.push("/ovhCloudConnect")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackOvhCloudConnect", method: "Vrack/ListVrackOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ovhCloudConnect")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1208,6 +1273,7 @@ pub fn list_vrack_task(req: ListVrackTaskRequest) -> Vec<i64>
     target.push("/task")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackTask", method: "Vrack/ListVrackTask", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1224,6 +1290,7 @@ pub fn list_vrack_vmware_cloud_director_virtual_data_center(req: ListVrackVmware
     target.push("/vmwareCloudDirectorVirtualDataCenter")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackVmwareCloudDirectorVirtualDataCenter", method: "Vrack/ListVrackVmwareCloudDirectorVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vmwareCloudDirectorVirtualDataCenter")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1240,6 +1307,7 @@ pub fn list_vrack_vrack_services(req: ListVrackVrackServicesRequest) -> Vec<str>
     target.push("/vrackServices")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVrackVrackServices", method: "Vrack/ListVrackVrackServices", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/vrackServices")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1264,6 +1332,7 @@ pub fn move_vrack_dedicated_cloud_datacenter(req: MoveVrackDedicatedCloudDatacen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.MoveVrackDedicatedCloudDatacenter", method: "Vrack/MoveVrackDedicatedCloudDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}/move")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.datacenter", .Str(req.datacenter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("datacenter", distilled.to_value(req.datacenter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1286,6 +1355,7 @@ pub fn put_vrack(req: PutVrackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVrack", method: "Vrack/PutVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1303,6 +1373,7 @@ pub fn put_vrack_dedicated_connect(req: PutVrackDedicatedConnectRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "OVH.PutVrackDedicatedConnect", method: "Vrack/PutVrackDedicatedConnect", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/dedicatedConnect/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1328,6 +1399,7 @@ pub fn put_vrack_ipv6_bridged_subrange(req: PutVrackIpv6BridgedSubrangeRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVrackIpv6BridgedSubrange", method: "Vrack/PutVrackIpv6BridgedSubrange", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange/{bridgedSubrange}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ipv6", .Str(req.ipv6.clone())), ("ovh.bridged_subrange", .Str(req.bridged_subrange.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipv6", distilled.to_value(req.ipv6)), ("bridgedSubrange", distilled.to_value(req.bridged_subrange))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VrackTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1346,6 +1418,7 @@ pub fn terminate_vrack(req: TerminateVrackRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateVrack", method: "Vrack/TerminateVrack", system: "ovh-api", attributes: [("url.template", .Str("/vrack/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

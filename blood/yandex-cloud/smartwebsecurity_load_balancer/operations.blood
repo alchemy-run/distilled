@@ -31,6 +31,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> CreateLoadBalance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateLoadBalancer", method: "LoadBalancerService/CreateLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_load_balancer(req: DeleteLoadBalancerRequest) -> DeleteLoadBalance
     distilled.push_label(mut target, "loadBalancerId", req.load_balancer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteLoadBalancer", method: "LoadBalancerService/DeleteLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_load_balancer(req: GetLoadBalancerRequest) -> GetLoadBalancerResponse
     distilled.push_label(mut target, "loadBalancerId", req.load_balancer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLoadBalancer", method: "LoadBalancerService/GetLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn list_load_balancers(req: ListLoadBalancersRequest) -> ListLoadBalancersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLoadBalancers", method: "LoadBalancerService/ListLoadBalancers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLoadBalancersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -94,6 +98,7 @@ pub fn start_load_balancer(req: StartLoadBalancerRequest) -> StartLoadBalancerRe
     target.push(":start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartLoadBalancer", method: "LoadBalancerService/StartLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}:start")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -110,6 +115,7 @@ pub fn stop_load_balancer(req: StopLoadBalancerRequest) -> StopLoadBalancerRespo
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopLoadBalancer", method: "LoadBalancerService/StopLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}:stop")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +146,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> UpdateLoadBalance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateLoadBalancer", method: "LoadBalancerService/UpdateLoadBalancer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateLoadBalancerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

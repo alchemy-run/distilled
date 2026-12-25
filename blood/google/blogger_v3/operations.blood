@@ -32,6 +32,7 @@ pub fn approve_comments(req: ApproveCommentsRequest) -> Comment
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.ApproveComments", method: "blogger/ApproveComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/comments/{commentId}/approve")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.to_value(req.post_id)), ("commentId", distilled.to_value(req.comment_id)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn delete_comments(req: DeleteCommentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Blogger.DeleteComments", method: "blogger/DeleteComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/comments/{commentId}")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("commentId", distilled.to_value(req.comment_id)), ("postId", distilled.to_value(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_comments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn delete_pages(req: DeletePagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Blogger.DeletePages", method: "blogger/DeletePages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages/{pageId}")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("pageId", distilled.to_value(req.page_id)), ("useTrash", distilled.told(req.use_trash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn delete_posts(req: DeletePostsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Blogger.DeletePosts", method: "blogger/DeletePosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.to_value(req.post_id)), ("blogId", distilled.to_value(req.blog_id)), ("useTrash", distilled.told(req.use_trash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_posts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn get_blogs(req: GetBlogsRequest) -> Blog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetBlogs", method: "blogger/GetBlogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxPosts", distilled.told(req.max_posts)), ("blogId", distilled.to_value(req.blog_id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blogs_match(f) }, { res, mode => distilled.json_body<Blog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +216,7 @@ pub fn get_blog_user_infos(req: GetBlogUserInfosRequest) -> BlogUserInfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetBlogUserInfos", method: "blogger/GetBlogUserInfos", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/users/{userId}/blogs/{blogId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("maxPosts", distilled.told(req.max_posts)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blog_user_infos_match(f) }, { res, mode => distilled.json_body<BlogUserInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +253,7 @@ pub fn get_by_path_posts(req: GetByPathPostsRequest) -> Post
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetByPathPosts", method: "blogger/GetByPathPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/bypath")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("maxComments", distilled.told(req.max_comments)), ("path", distilled.to_value(req.path)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_by_path_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +285,7 @@ pub fn get_by_url_blogs(req: GetByUrlBlogsRequest) -> Blog
     distilled.push_query(mut target, "url", req.url)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetByUrlBlogs", method: "blogger/GetByUrlBlogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/byurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("url", distilled.to_value(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_by_url_blogs_match(f) }, { res, mode => distilled.json_body<Blog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +321,7 @@ pub fn get_comments(req: GetCommentsRequest) -> Comment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetComments", method: "blogger/GetComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/comments/{commentId}")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("commentId", distilled.to_value(req.comment_id)), ("postId", distilled.to_value(req.post_id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +355,7 @@ pub fn get_pages(req: GetPagesRequest) -> Page
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetPages", method: "blogger/GetPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages/{pageId}")), ("gcp.page_id", .Str(req.page_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("pageId", distilled.to_value(req.page_id)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +388,7 @@ pub fn get_page_views(req: GetPageViewsRequest) -> Pageviews
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetPageViews", method: "blogger/GetPageViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pageviews")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("range", distilled.told(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_page_views_match(f) }, { res, mode => distilled.json_body<Pageviews>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +431,7 @@ pub fn get_posts(req: GetPostsRequest) -> Post
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetPosts", method: "blogger/GetPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fetchImages", distilled.told(req.fetch_images)), ("view", distilled.told(req.r#view)), ("postId", distilled.to_value(req.post_id)), ("blogId", distilled.to_value(req.blog_id)), ("maxComments", distilled.told(req.max_comments)), ("fetchBody", distilled.told(req.fetch_body))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +467,7 @@ pub fn get_post_user_infos(req: GetPostUserInfosRequest) -> PostUserInfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetPostUserInfos", method: "blogger/GetPostUserInfos", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/users/{userId}/blogs/{blogId}/posts/{postId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.to_value(req.post_id)), ("blogId", distilled.to_value(req.blog_id)), ("userId", distilled.to_value(req.user_id)), ("maxComments", distilled.told(req.max_comments))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_post_user_infos_match(f) }, { res, mode => distilled.json_body<PostUserInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +496,7 @@ pub fn get_users(req: GetUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.GetUsers", method: "blogger/GetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/users/{userId}")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +549,7 @@ pub fn insert_pages(req: InsertPagesRequest) -> Page
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Blogger.InsertPages", method: "blogger/InsertPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("isDraft", distilled.told(req.is_draft))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +617,7 @@ pub fn insert_posts(req: InsertPostsRequest) -> Post
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Blogger.InsertPosts", method: "blogger/InsertPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fetchBody", distilled.told(req.fetch_body)), ("blogId", distilled.to_value(req.blog_id)), ("isDraft", distilled.told(req.is_draft)), ("fetchImages", distilled.told(req.fetch_images))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +667,7 @@ pub fn list_by_blog_comments(req: ListByBlogCommentsRequest) -> CommentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.ListByBlogComments", method: "blogger/ListByBlogComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/comments")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("startDate", distilled.told(req.start_date)), ("status", distilled.told(req.status)), ("pageToken", distilled.told(req.page_token)), ("fetchBodies", distilled.told(req.fetch_bodies)), ("blogId", distilled.to_value(req.blog_id)), ("endDate", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_by_blog_comments_match(f) }, { res, mode => distilled.json_body<CommentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +743,7 @@ pub fn list_by_user_blogs(req: ListByUserBlogsRequest) -> BlogList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.ListByUserBlogs", method: "blogger/ListByUserBlogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/users/{userId}/blogs")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("role", distilled.told(req.role)), ("view", distilled.told(req.r#view)), ("fetchUserInfo", distilled.told(req.fetch_user_info)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_by_user_blogs_match(f) }, { res, mode => distilled.json_body<BlogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +796,7 @@ pub fn list_comments(req: ListCommentsRequest) -> CommentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.ListComments", method: "blogger/ListComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/comments")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("maxResults", distilled.told(req.max_results)), ("view", distilled.told(req.r#view)), ("fetchBodies", distilled.told(req.fetch_bodies)), ("startDate", distilled.told(req.start_date)), ("status", distilled.told(req.status)), ("pageToken", distilled.told(req.page_token)), ("endDate", distilled.told(req.end_date)), ("postId", distilled.to_value(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_comments_match(f) }, { res, mode => distilled.json_body<CommentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +875,7 @@ pub fn list_pages(req: ListPagesRequest) -> PageList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.ListPages", method: "blogger/ListPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status)), ("blogId", distilled.to_value(req.blog_id)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("fetchBodies", distilled.told(req.fetch_bodies))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pages_match(f) }, { res, mode => distilled.json_body<PageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +972,7 @@ pub fn list_posts(req: ListPostsRequest) -> PostList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.ListPosts", method: "blogger/ListPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("endDate", distilled.told(req.end_date)), ("blogId", distilled.to_value(req.blog_id)), ("startDate", distilled.told(req.start_date)), ("fetchImages", distilled.told(req.fetch_images)), ("sortOption", distilled.told(req.sort_option)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("labels", distilled.told(req.labels)), ("view", distilled.told(req.r#view)), ("maxResults", distilled.told(req.max_results)), ("fetchBodies", distilled.told(req.fetch_bodies)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_posts_match(f) }, { res, mode => distilled.json_body<PostList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1065,7 @@ pub fn list_post_user_infos(req: ListPostUserInfosRequest) -> PostUserInfosList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.ListPostUserInfos", method: "blogger/ListPostUserInfos", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/users/{userId}/blogs/{blogId}/posts")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("labels", distilled.told(req.labels)), ("endDate", distilled.told(req.end_date)), ("status", distilled.told(req.status)), ("view", distilled.told(req.r#view)), ("blogId", distilled.to_value(req.blog_id)), ("fetchBodies", distilled.told(req.fetch_bodies)), ("startDate", distilled.told(req.start_date)), ("orderBy", distilled.told(req.order_by)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_post_user_infos_match(f) }, { res, mode => distilled.json_body<PostUserInfosList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1135,7 @@ pub fn mark_as_spam_comments(req: MarkAsSpamCommentsRequest) -> Comment
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.MarkAsSpamComments", method: "blogger/MarkAsSpamComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/comments/{commentId}/spam")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("postId", distilled.to_value(req.post_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_as_spam_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1194,7 @@ pub fn patch_pages(req: PatchPagesRequest) -> Page
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Blogger.PatchPages", method: "blogger/PatchPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages/{pageId}")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("publish", distilled.told(req.publish)), ("pageId", distilled.to_value(req.page_id)), ("revert", distilled.told(req.revert))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1269,7 @@ pub fn patch_posts(req: PatchPostsRequest) -> Post
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Blogger.PatchPosts", method: "blogger/PatchPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fetchBody", distilled.told(req.fetch_body)), ("revert", distilled.told(req.revert)), ("fetchImages", distilled.told(req.fetch_images)), ("publish", distilled.told(req.publish)), ("maxComments", distilled.told(req.max_comments)), ("postId", distilled.to_value(req.post_id)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1305,7 @@ pub fn publish_pages(req: PublishPagesRequest) -> Page
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.PublishPages", method: "blogger/PublishPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages/{pageId}/publish")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1344,7 @@ pub fn publish_posts(req: PublishPostsRequest) -> Post
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.PublishPosts", method: "blogger/PublishPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/publish")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("publishDate", distilled.told(req.publish_date)), ("postId", distilled.to_value(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1382,7 @@ pub fn remove_content_comments(req: RemoveContentCommentsRequest) -> Comment
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.RemoveContentComments", method: "blogger/RemoveContentComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/comments/{commentId}/removecontent")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.post_id", .Str(req.post_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("commentId", distilled.to_value(req.comment_id)), ("postId", distilled.to_value(req.post_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_content_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1418,7 @@ pub fn revert_pages(req: RevertPagesRequest) -> Page
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.RevertPages", method: "blogger/RevertPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages/{pageId}/revert")), ("gcp.blog_id", .Str(req.blog_id.clone())), ("gcp.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("pageId", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revert_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1425,6 +1454,7 @@ pub fn revert_posts(req: RevertPostsRequest) -> Post
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Blogger.RevertPosts", method: "blogger/RevertPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}/revert")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("postId", distilled.to_value(req.post_id)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revert_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1493,7 @@ pub fn search_posts(req: SearchPostsRequest) -> PostList
     distilled.push_query(mut target, "q", req.q)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Blogger.SearchPosts", method: "blogger/SearchPosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/search")), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("blogId", distilled.to_value(req.blog_id)), ("fetchBodies", distilled.told(req.fetch_bodies)), ("orderBy", distilled.told(req.order_by)), ("q", distilled.to_value(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_posts_match(f) }, { res, mode => distilled.json_body<PostList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1550,7 @@ pub fn update_pages(req: UpdatePagesRequest) -> Page
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Blogger.UpdatePages", method: "blogger/UpdatePages", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/pages/{pageId}")), ("gcp.page_id", .Str(req.page_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("publish", distilled.told(req.publish)), ("pageId", distilled.to_value(req.page_id)), ("revert", distilled.told(req.revert)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1593,6 +1625,7 @@ pub fn update_posts(req: UpdatePostsRequest) -> Post
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Blogger.UpdatePosts", method: "blogger/UpdatePosts", system: "gcp-api", attributes: [("gcp.client.service", .Str("blogger")), ("url.template", .Str("v3/blogs/{blogId}/posts/{postId}")), ("gcp.post_id", .Str(req.post_id.clone())), ("gcp.blog_id", .Str(req.blog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("revert", distilled.told(req.revert)), ("fetchBody", distilled.told(req.fetch_body)), ("maxComments", distilled.told(req.max_comments)), ("publish", distilled.told(req.publish)), ("postId", distilled.to_value(req.post_id)), ("fetchImages", distilled.told(req.fetch_images)), ("blogId", distilled.to_value(req.blog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_posts_match(f) }, { res, mode => distilled.json_body<Post>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

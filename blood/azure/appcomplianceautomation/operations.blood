@@ -27,6 +27,7 @@ pub fn check_provider_action_name_availability(req: CheckProviderActionNameAvail
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.CheckProviderActionNameAvailability", method: "Appcomplianceautomation/CheckProviderActionNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckProviderActionNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_evidence(req: DeleteEvidenceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.DeleteEvidence", method: "Appcomplianceautomation/DeleteEvidence", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/evidences/{evidenceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.evidence_name", .Str(req.evidence_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("evidenceName", distilled.to_value(req.evidence_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn delete_report(req: DeleteReportRequest) -> DeleteReportResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.DeleteReport", method: "Appcomplianceautomation/DeleteReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_report_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn delete_scoping_configuration(req: DeleteScopingConfigurationRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.DeleteScopingConfiguration", method: "Appcomplianceautomation/DeleteScopingConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/scopingConfigurations/{scopingConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.scoping_configuration_name", .Str(req.scoping_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("scopingConfigurationName", distilled.to_value(req.scoping_configuration_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.DeleteWebhook", method: "Appcomplianceautomation/DeleteWebhook", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("webhookName", distilled.to_value(req.webhook_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn download_evidence(req: DownloadEvidenceRequest) -> EvidenceFileDownloadRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.DownloadEvidence", method: "Appcomplianceautomation/DownloadEvidence", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/evidences/{evidenceName}/download")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.evidence_name", .Str(req.evidence_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("evidenceName", distilled.to_value(req.evidence_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EvidenceFileDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -189,6 +195,7 @@ pub fn download_snapshot(req: DownloadSnapshotRequest) -> DownloadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.DownloadSnapshot", method: "Appcomplianceautomation/DownloadSnapshot", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/snapshots/{snapshotName}/download")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("snapshotName", distilled.to_value(req.snapshot_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => download_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +230,7 @@ pub fn evidence_create_or_update(req: EvidenceCreateOrUpdateRequest) -> Evidence
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.EvidenceCreateOrUpdate", method: "Appcomplianceautomation/EvidenceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/evidences/{evidenceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.evidence_name", .Str(req.evidence_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("evidenceName", distilled.to_value(req.evidence_name)), ("offerGuid", distilled.told(req.offer_guid)), ("reportCreatorTenantId", distilled.told(req.report_creator_tenant_id)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EvidenceCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +253,7 @@ pub fn get_evidence(req: GetEvidenceRequest) -> GetEvidenceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetEvidence", method: "Appcomplianceautomation/GetEvidence", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/evidences/{evidenceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.evidence_name", .Str(req.evidence_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("evidenceName", distilled.to_value(req.evidence_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEvidenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -270,6 +279,7 @@ pub fn get_provider_action_collection_count(req: GetProviderActionCollectionCoun
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetProviderActionCollectionCount", method: "Appcomplianceautomation/GetProviderActionCollectionCount", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/getCollectionCount")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCollectionCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -295,6 +305,7 @@ pub fn get_provider_action_overview_status(req: GetProviderActionOverviewStatusR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetProviderActionOverviewStatus", method: "Appcomplianceautomation/GetProviderActionOverviewStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/getOverviewStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOverviewStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetReport", method: "Appcomplianceautomation/GetReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -337,6 +349,7 @@ pub fn get_report_scoping_questions(req: GetReportScopingQuestionsRequest) -> Sc
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetReportScopingQuestions", method: "Appcomplianceautomation/GetReportScopingQuestions", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/getScopingQuestions")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScopingQuestions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -359,6 +372,7 @@ pub fn get_scoping_configuration(req: GetScopingConfigurationRequest) -> GetScop
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetScopingConfiguration", method: "Appcomplianceautomation/GetScopingConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/scopingConfigurations/{scopingConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.scoping_configuration_name", .Str(req.scoping_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("scopingConfigurationName", distilled.to_value(req.scoping_configuration_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScopingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -381,6 +395,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> GetSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetSnapshot", method: "Appcomplianceautomation/GetSnapshot", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/snapshots/{snapshotName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("snapshotName", distilled.to_value(req.snapshot_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -403,6 +418,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.GetWebhook", method: "Appcomplianceautomation/GetWebhook", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("webhookName", distilled.to_value(req.webhook_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -446,6 +462,7 @@ pub fn list_evidence_by_report(req: ListEvidenceByReportRequest) -> EvidenceReso
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-27")? }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListEvidenceByReport", method: "Appcomplianceautomation/ListEvidenceByReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/evidences")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("offerGuid", distilled.told(req.offer_guid)), ("reportCreatorTenantId", distilled.told(req.report_creator_tenant_id)), ("nextLink", distilled.told(req.next_link)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EvidenceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -496,6 +513,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-27")? }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListOperations", method: "Appcomplianceautomation/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -555,6 +573,7 @@ pub fn list_provider_action_in_use_storage_accounts(req: ListProviderActionInUse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListProviderActionInUseStorageAccounts", method: "Appcomplianceautomation/ListProviderActionInUseStorageAccounts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/listInUseStorageAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListInUseStorageAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -596,6 +615,7 @@ pub fn list_report(req: ListReportRequest) -> ReportResourceListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-27")? }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListReport", method: "Appcomplianceautomation/ListReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("offerGuid", distilled.told(req.offer_guid)), ("reportCreatorTenantId", distilled.told(req.report_creator_tenant_id)), ("nextLink", distilled.told(req.next_link)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -652,6 +672,7 @@ pub fn list_scoping_configuration(req: ListScopingConfigurationRequest) -> Scopi
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-27")? }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListScopingConfiguration", method: "Appcomplianceautomation/ListScopingConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/scopingConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("nextLink", distilled.told(req.next_link)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScopingConfigurationResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -729,6 +750,7 @@ pub fn list_snapshot(req: ListSnapshotRequest) -> SnapshotResourceListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-27")? }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListSnapshot", method: "Appcomplianceautomation/ListSnapshot", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/snapshots")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("offerGuid", distilled.told(req.offer_guid)), ("reportCreatorTenantId", distilled.told(req.report_creator_tenant_id)), ("nextLink", distilled.told(req.next_link)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SnapshotResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -806,6 +828,7 @@ pub fn list_webhook(req: ListWebhookRequest) -> WebhookResourceListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-27")? }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ListWebhook", method: "Appcomplianceautomation/ListWebhook", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/webhooks")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$top", distilled.told(req.top)), ("$$select", distilled.told(req.select)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("offerGuid", distilled.told(req.offer_guid)), ("reportCreatorTenantId", distilled.told(req.report_creator_tenant_id)), ("nextLink", distilled.told(req.next_link)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebhookResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -873,6 +896,7 @@ pub fn provider_actions_onboard(req: ProviderActionsOnboardRequest) -> OnboardRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ProviderActionsOnboard", method: "Appcomplianceautomation/ProviderActionsOnboard", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/onboard")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => provider_actions_onboard_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -906,6 +930,7 @@ pub fn report_create_or_update(req: ReportCreateOrUpdateRequest) -> ReportCreate
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ReportCreateOrUpdate", method: "Appcomplianceautomation/ReportCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => report_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -936,6 +961,7 @@ pub fn report_fix(req: ReportFixRequest) -> ReportFixResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ReportFix", method: "Appcomplianceautomation/ReportFix", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/fix")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => report_fix_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -964,6 +990,7 @@ pub fn report_nested_resource_check_name_availability(req: ReportNestedResourceC
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ReportNestedResourceCheckNameAvailability", method: "Appcomplianceautomation/ReportNestedResourceCheckNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportNestedResourceCheckNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -992,6 +1019,7 @@ pub fn scoping_configuration_create_or_update(req: ScopingConfigurationCreateOrU
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.ScopingConfigurationCreateOrUpdate", method: "Appcomplianceautomation/ScopingConfigurationCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/scopingConfigurations/{scopingConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.scoping_configuration_name", .Str(req.scoping_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("scopingConfigurationName", distilled.to_value(req.scoping_configuration_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScopingConfigurationCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1027,6 +1055,7 @@ pub fn sync_report_cert_record(req: SyncReportCertRecordRequest) -> SyncCertReco
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.SyncReportCertRecord", method: "Appcomplianceautomation/SyncReportCertRecord", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/syncCertRecord")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sync_report_cert_record_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1060,6 +1089,7 @@ pub fn trigger_provider_action_evaluation(req: TriggerProviderActionEvaluationRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.TriggerProviderActionEvaluation", method: "Appcomplianceautomation/TriggerProviderActionEvaluation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/triggerEvaluation")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_provider_action_evaluation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1094,6 +1124,7 @@ pub fn update_report(req: UpdateReportRequest) -> UpdateReportResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.UpdateReport", method: "Appcomplianceautomation/UpdateReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_report_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1122,6 +1153,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.UpdateWebhook", method: "Appcomplianceautomation/UpdateWebhook", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("webhookName", distilled.to_value(req.webhook_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1151,6 +1183,7 @@ pub fn verify_report(req: VerifyReportRequest) -> ReportVerificationResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.VerifyReport", method: "Appcomplianceautomation/VerifyReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/verify")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => verify_report_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1180,6 +1213,7 @@ pub fn webhook_create_or_update(req: WebhookCreateOrUpdateRequest) -> WebhookCre
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Appcomplianceautomation.WebhookCreateOrUpdate", method: "Appcomplianceautomation/WebhookCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AppComplianceAutomation/reports/{reportName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AppComplianceAutomation")), ("azure.report_name", .Str(req.report_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportName", distilled.to_value(req.report_name)), ("webhookName", distilled.to_value(req.webhook_name)), ("x-ms-aad-user-token", distilled.told_secret(req.user_token is .Some(_)))], ["x-ms-aad-user-token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebhookCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

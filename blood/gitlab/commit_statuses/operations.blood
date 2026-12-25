@@ -50,6 +50,7 @@ priv fn get_project_repository_commit_statuses_linked(req: GetProjectRepositoryC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryCommitStatuses", method: "GitLabCommitStatuses/GetProjectRepositoryCommitStatuses", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/commits/{sha}/statuses")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha", distilled.to_value(req.sha)), ("ref", distilled.told(req.ref)), ("stage", distilled.told(req.stage)), ("name", distilled.told(req.name)), ("pipeline_id", distilled.told(req.pipeline_id)), ("all", distilled.told(req.r#all)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_commit_statuses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -129,6 +130,7 @@ pub fn update_project_status(req: UpdateProjectStatusRequest) -> APIEntitiesComm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectStatus", method: "GitLabCommitStatuses/UpdateProjectStatus", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/statuses/{sha}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCommitStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

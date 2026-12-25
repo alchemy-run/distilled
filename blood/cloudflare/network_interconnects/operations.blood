@@ -28,6 +28,7 @@ pub fn create_cnis(req: CreateCnisRequest) -> CreateCnisResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCnis", method: "NetworkInterconnects/CreateCnis", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/cnis")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCnisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_interconnect(req: CreateInterconnectRequest) -> Option<NscIntercon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateInterconnect", method: "NetworkInterconnects/CreateInterconnect", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<NscInterconnect>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn delete_cnis(req: DeleteCnisRequest) -> ()
     distilled.push_label(mut target, "cni", req.cni)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCnis", method: "NetworkInterconnects/DeleteCnis", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/cnis/{cni}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cni", .Str(req.cni.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cni", distilled.to_value(req.cni))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn delete_interconnect(req: DeleteInterconnectRequest) -> ()
     distilled.push_label(mut target, "icon", req.icon)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteInterconnect", method: "NetworkInterconnects/DeleteInterconnect", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects/{icon}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.icon", .Str(req.icon.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("icon", distilled.to_value(req.icon))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn get_cnis(req: GetCnisRequest) -> CreateCnisResponse
     distilled.push_label(mut target, "cni", req.cni)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCnis", method: "NetworkInterconnects/GetCnis", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/cnis/{cni}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cni", .Str(req.cni.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cni", distilled.to_value(req.cni))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCnisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_interconnect(req: GetInterconnectRequest) -> Option<NscInterconnect>
     distilled.push_label(mut target, "icon", req.icon)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInterconnect", method: "NetworkInterconnects/GetInterconnect", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects/{icon}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.icon", .Str(req.icon.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("icon", distilled.to_value(req.icon))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<NscInterconnect>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -152,6 +158,7 @@ pub fn get_interconnect_loa(req: GetInterconnectLoaRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInterconnectLoa", method: "NetworkInterconnects/GetInterconnectLoa", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects/{icon}/loa")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.icon", .Str(req.icon.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("icon", distilled.to_value(req.icon)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -172,6 +179,7 @@ pub fn get_interconnect_loa_default_name(req: GetInterconnectLoaDefaultNameReque
     target.push("/loa/default")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInterconnectLoaDefaultName", method: "NetworkInterconnects/GetInterconnectLoaDefaultName", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects/{icon}/loa/default")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.icon", .Str(req.icon.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("icon", distilled.to_value(req.icon))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetInterconnectLoaDefaultNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -191,6 +199,7 @@ pub fn get_interconnect_status(req: GetInterconnectStatusRequest) -> Option<Stat
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInterconnectStatus", method: "NetworkInterconnects/GetInterconnectStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects/{icon}/status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.icon", .Str(req.icon.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("icon", distilled.to_value(req.icon))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<StatusInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -213,6 +222,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     target.push("/cni/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettings", method: "NetworkInterconnects/GetSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +244,7 @@ pub fn get_slot(req: GetSlotRequest) -> GetSlotResponse
     distilled.push_label(mut target, "slot", req.slot)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSlot", method: "NetworkInterconnects/GetSlot", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/slots/{slot}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.slot", .Str(req.slot.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("slot", distilled.to_value(req.slot))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSlotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -263,6 +274,7 @@ pub fn list_cnis(req: ListCnisRequest) -> ListCnisResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCnis", method: "NetworkInterconnects/ListCnis", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/cnis")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("slot", distilled.told(req.slot)), ("tunnel_id", distilled.told(req.tunnel_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListCnisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -293,6 +305,7 @@ pub fn list_interconnects(req: ListInterconnectsRequest) -> ListInterconnectsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInterconnects", method: "NetworkInterconnects/ListInterconnects", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/interconnects")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site", distilled.told(req.site)), ("type", distilled.told(req.r#type)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListInterconnectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -328,6 +341,7 @@ pub fn list_slots(req: ListSlotsRequest) -> ListSlotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSlots", method: "NetworkInterconnects/ListSlots", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/slots")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("address_contains", distilled.told(req.address_contains)), ("site", distilled.told(req.site)), ("speed", distilled.told(req.speed)), ("occupied", distilled.told(req.occupied)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListSlotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -359,6 +373,7 @@ pub fn update_cnis(req: UpdateCnisRequest) -> CreateCnisResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCnis", method: "NetworkInterconnects/UpdateCnis", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/cnis/{cni}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cni", .Str(req.cni.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cni", distilled.to_value(req.cni))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCnisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -387,6 +402,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> GetSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSettings", method: "NetworkInterconnects/UpdateSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cni/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

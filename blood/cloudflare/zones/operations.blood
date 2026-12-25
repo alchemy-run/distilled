@@ -18,6 +18,7 @@ pub fn activate_activation_check(req: ActivateActivationCheckRequest) -> Activat
     target.push("/activation_check")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.ActivateActivationCheck", method: "Zones/ActivateActivationCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/activation_check")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ActivateActivationCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn bulk_edit_settings(req: BulkEditSettingsRequest) -> Option<Vec<BulkEditSe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditSettings", method: "Zones/BulkEditSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<BulkEditSettingsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEnvironment", method: "Zones/CreateEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn create_hold(req: CreateHoldRequest) -> CreateHoldResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHold", method: "Zones/CreateHold", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/hold")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("include_subdomains", distilled.told(req.include_subdomains))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hold_match(f) }, { res, mode => distilled.json_body<CreateHoldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +122,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSubscription", method: "Zones/CreateSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/subscription")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn create_zone(req: CreateZoneRequest) -> CreateZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateZone", method: "Zones/CreateZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_zone_match(f) }, { res, mode => distilled.json_body<CreateZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +185,7 @@ pub fn delete_aegis(req: DeleteAegisRequest) -> DeleteAegisResponse
     target.push("/settings/aegis")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAegis", method: "Zones/DeleteAegis", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/aegis")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteAegisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -196,6 +203,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> DeleteEnvironmentRes
     distilled.push_label(mut target, "environment_id", req.environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteEnvironment", method: "Zones/DeleteEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments/{environment_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -224,6 +232,7 @@ pub fn delete_hold(req: DeleteHoldRequest) -> DeleteHoldResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHold", method: "Zones/DeleteHold", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/hold")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("hold_after", distilled.told(req.hold_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hold_match(f) }, { res, mode => distilled.json_body<DeleteHoldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +265,7 @@ pub fn delete_hostname_settings_tls(req: DeleteHostnameSettingsTlsRequest) -> De
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))]
     distilled.set_fact(mut facts, "cloudflare.setting_id", .Str(req.setting_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHostnameSettingsTls", method: "Zones/DeleteHostnameSettingsTls", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("setting_id", distilled.to_value(req.setting_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hostname_settings_tls_match(f) }, { res, mode => distilled.json_body<DeleteHostnameSettingsTlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +290,7 @@ pub fn delete_origin_tls_compliance_mode(req: DeleteOriginTlsComplianceModeReque
     target.push("/settings/origin_tls_compliance_modes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOriginTlsComplianceMode", method: "Zones/DeleteOriginTlsComplianceMode", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_tls_compliance_modes")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteOriginTlsComplianceModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -296,6 +307,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> DeleteSubscription
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSubscription", method: "Zones/DeleteSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/subscription")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -313,6 +325,7 @@ pub fn delete_subscription_bulk(req: DeleteSubscriptionBulkRequest) -> DeleteSub
     target.push("/subscriptions")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSubscriptionBulk", method: "Zones/DeleteSubscriptionBulk", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/subscriptions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSubscriptionBulkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -333,6 +346,7 @@ pub fn delete_zone(req: DeleteZoneRequest) -> DeleteZoneResponse
     distilled.push_label(mut target, "zone_id", req.zone_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteZone", method: "Zones/DeleteZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_match(f) }, { res, mode => distilled.json_body<DeleteZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +379,7 @@ pub fn edit_aegis(req: EditAegisRequest) -> EditAegisResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditAegis", method: "Zones/EditAegis", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/aegis")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditAegisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -395,6 +410,7 @@ pub fn edit_automatic_platform_optimization(req: EditAutomaticPlatformOptimizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditAutomaticPlatformOptimization", method: "Zones/EditAutomaticPlatformOptimization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/automatic_platform_optimization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditAutomaticPlatformOptimizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -419,6 +435,7 @@ pub fn edit_binary_ast(req: EditBinaryAstRequest) -> EditBinaryAstResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditBinaryAst", method: "Zones/EditBinaryAst", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/binary_ast")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditBinaryAstResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -441,6 +458,7 @@ pub fn edit_environment(req: EditEnvironmentRequest) -> EditEnvironmentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditEnvironment", method: "Zones/EditEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -465,6 +483,7 @@ pub fn edit_font(req: EditFontRequest) -> EditFontResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditFont", method: "Zones/EditFont", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/fonts")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditFontResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -489,6 +508,7 @@ pub fn edit_h2_prioritization(req: EditH2PrioritizationRequest) -> EditH2Priorit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditH2Prioritization", method: "Zones/EditH2Prioritization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/h2_prioritization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditH2PrioritizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -524,6 +544,7 @@ pub fn edit_hold(req: EditHoldRequest) -> EditHoldResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditHold", method: "Zones/EditHold", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/hold")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_hold_match(f) }, { res, mode => distilled.json_body<EditHoldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +574,7 @@ pub fn edit_image_resizing(req: EditImageResizingRequest) -> EditImageResizingRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditImageResizing", method: "Zones/EditImageResizing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/image_resizing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditImageResizingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -577,6 +599,7 @@ pub fn edit_nel_setting(req: EditNelSettingRequest) -> EditNelSettingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditNelSetting", method: "Zones/EditNelSetting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/nel")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditNelSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -604,6 +627,7 @@ pub fn edit_origin_h2_max_stream(req: EditOriginH2MaxStreamRequest) -> EditOrigi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditOriginH2MaxStream", method: "Zones/EditOriginH2MaxStream", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_h2_max_streams")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditOriginH2MaxStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -630,6 +654,7 @@ pub fn edit_origin_max_http_version(req: EditOriginMaxHttpVersionRequest) -> Edi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditOriginMaxHttpVersion", method: "Zones/EditOriginMaxHttpVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_max_http_version")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditOriginMaxHttpVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -658,6 +683,7 @@ pub fn edit_origin_tls_compliance_mode(req: EditOriginTlsComplianceModeRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditOriginTlsComplianceMode", method: "Zones/EditOriginTlsComplianceMode", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_tls_compliance_modes")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditOriginTlsComplianceModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -680,6 +706,7 @@ pub fn edit_rum(req: EditRumRequest) -> EditRumResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRum", method: "Zones/EditRum", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/rum")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditRumResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -710,6 +737,7 @@ pub fn edit_settings(req: EditSettingsRequest) -> Option<ZonesSetting>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettings", method: "Zones/EditSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/{setting_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.setting_id", .Str(req.setting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("setting_id", distilled.to_value(req.setting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_match(f) }, { res, mode => distilled.json_body<Option<ZonesSetting>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +766,7 @@ pub fn edit_speed_brain(req: EditSpeedBrainRequest) -> EditSpeedBrainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSpeedBrain", method: "Zones/EditSpeedBrain", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/speed_brain")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSpeedBrainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -763,6 +792,7 @@ pub fn edit_transformations_allowed_origin(req: EditTransformationsAllowedOrigin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTransformationsAllowedOrigin", method: "Zones/EditTransformationsAllowedOrigin", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/transformations_allowed_origins")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditTransformationsAllowedOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -787,6 +817,7 @@ pub fn edit_transformations_c2pa(req: EditTransformationsC2paRequest) -> EditTra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTransformationsC2pa", method: "Zones/EditTransformationsC2pa", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/transformations_c2pa")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditTransformationsC2paResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -811,6 +842,7 @@ pub fn edit_transformations_config(req: EditTransformationsConfigRequest) -> Edi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTransformationsConfig", method: "Zones/EditTransformationsConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/transformations_config")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditTransformationsConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -840,6 +872,7 @@ pub fn edit_zone(req: EditZoneRequest) -> EditZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditZone", method: "Zones/EditZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_zone_match(f) }, { res, mode => distilled.json_body<EditZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +895,7 @@ pub fn get_aegis(req: GetAegisRequest) -> GetAegisResponse
     target.push("/settings/aegis")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAegis", method: "Zones/GetAegis", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/aegis")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAegisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -880,6 +914,7 @@ pub fn get_automatic_platform_optimization(req: GetAutomaticPlatformOptimization
     target.push("/settings/automatic_platform_optimization")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAutomaticPlatformOptimization", method: "Zones/GetAutomaticPlatformOptimization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/automatic_platform_optimization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAutomaticPlatformOptimizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -898,6 +933,7 @@ pub fn get_binary_ast(req: GetBinaryAstRequest) -> GetBinaryAstResponse
     target.push("/settings/binary_ast")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBinaryAst", method: "Zones/GetBinaryAst", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/binary_ast")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBinaryAstResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -916,6 +952,7 @@ pub fn get_font(req: GetFontRequest) -> GetFontResponse
     target.push("/settings/fonts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetFont", method: "Zones/GetFont", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/fonts")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetFontResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -934,6 +971,7 @@ pub fn get_h2_prioritization(req: GetH2PrioritizationRequest) -> GetH2Prioritiza
     target.push("/settings/h2_prioritization")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetH2Prioritization", method: "Zones/GetH2Prioritization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/h2_prioritization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetH2PrioritizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -956,6 +994,7 @@ pub fn get_hold(req: GetHoldRequest) -> GetHoldResponse
     target.push("/hold")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHold", method: "Zones/GetHold", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/hold")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hold_match(f) }, { res, mode => distilled.json_body<GetHoldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1034,7 @@ priv fn get_hostname_settings_tls_linked(req: GetHostnameSettingsTlsRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/hostnames/settings/{setting_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.setting_id", .Str(req.setting_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetHostnameSettingsTls", method: "Zones/GetHostnameSettingsTls", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("setting_id", distilled.to_value(req.setting_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => get_hostname_settings_tls_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1063,6 +1103,7 @@ pub fn get_hostname_settings_tls_single(req: GetHostnameSettingsTlsSingleRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))]
     distilled.set_fact(mut facts, "cloudflare.setting_id", .Str(req.setting_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetHostnameSettingsTlsSingle", method: "Zones/GetHostnameSettingsTlsSingle", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("setting_id", distilled.to_value(req.setting_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hostname_settings_tls_single_match(f) }, { res, mode => distilled.json_body<GetHostnameSettingsTlsSingleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1125,7 @@ pub fn get_image_resizing(req: GetImageResizingRequest) -> GetImageResizingRespo
     target.push("/settings/image_resizing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetImageResizing", method: "Zones/GetImageResizing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/image_resizing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetImageResizingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1103,6 +1145,7 @@ pub fn get_nel_setting(req: GetNelSettingRequest) -> GetNelSettingResponse
     target.push("/settings/nel")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNelSetting", method: "Zones/GetNelSetting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/nel")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNelSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1123,6 +1166,7 @@ pub fn get_origin_h2_max_stream(req: GetOriginH2MaxStreamRequest) -> GetOriginH2
     target.push("/settings/origin_h2_max_streams")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginH2MaxStream", method: "Zones/GetOriginH2MaxStream", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_h2_max_streams")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetOriginH2MaxStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1143,6 +1187,7 @@ pub fn get_origin_max_http_version(req: GetOriginMaxHttpVersionRequest) -> GetOr
     target.push("/settings/origin_max_http_version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginMaxHttpVersion", method: "Zones/GetOriginMaxHttpVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_max_http_version")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetOriginMaxHttpVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1163,6 +1208,7 @@ pub fn get_origin_tls_compliance_mode(req: GetOriginTlsComplianceModeRequest) ->
     target.push("/settings/origin_tls_compliance_modes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginTlsComplianceMode", method: "Zones/GetOriginTlsComplianceMode", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_tls_compliance_modes")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetOriginTlsComplianceModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1180,6 +1226,7 @@ pub fn get_plan(req: GetPlanRequest) -> GetPlanResponse
     distilled.push_label(mut target, "plan_identifier", req.plan_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPlan", method: "Zones/GetPlan", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/available_plans/{plan_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.plan_identifier", .Str(req.plan_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("plan_identifier", distilled.to_value(req.plan_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1196,6 +1243,7 @@ pub fn get_rum(req: GetRumRequest) -> GetRumResponse
     target.push("/settings/rum")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRum", method: "Zones/GetRum", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/rum")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRumResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1219,6 +1267,7 @@ pub fn get_settings(req: GetSettingsRequest) -> Option<ZonesSetting>
     distilled.push_label(mut target, "setting_id", req.setting_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettings", method: "Zones/GetSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/{setting_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.setting_id", .Str(req.setting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("setting_id", distilled.to_value(req.setting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<Option<ZonesSetting>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1290,7 @@ pub fn get_speed_brain(req: GetSpeedBrainRequest) -> GetSpeedBrainResponse
     target.push("/settings/speed_brain")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSpeedBrain", method: "Zones/GetSpeedBrain", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/speed_brain")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSpeedBrainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1258,6 +1308,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSubscription", method: "Zones/GetSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/subscription")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1277,6 +1328,7 @@ pub fn get_transformations_allowed_origin(req: GetTransformationsAllowedOriginRe
     target.push("/settings/transformations_allowed_origins")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTransformationsAllowedOrigin", method: "Zones/GetTransformationsAllowedOrigin", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/transformations_allowed_origins")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTransformationsAllowedOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1295,6 +1347,7 @@ pub fn get_transformations_c2pa(req: GetTransformationsC2paRequest) -> GetTransf
     target.push("/settings/transformations_c2pa")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTransformationsC2pa", method: "Zones/GetTransformationsC2pa", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/transformations_c2pa")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTransformationsC2paResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1313,6 +1366,7 @@ pub fn get_transformations_config(req: GetTransformationsConfigRequest) -> GetTr
     target.push("/settings/transformations_config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTransformationsConfig", method: "Zones/GetTransformationsConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/transformations_config")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTransformationsConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1334,6 +1388,7 @@ pub fn get_zone(req: GetZoneRequest) -> GetZoneResponse
     distilled.push_label(mut target, "zone_id", req.zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZone", method: "Zones/GetZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_match(f) }, { res, mode => distilled.json_body<GetZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1408,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     target.push("/environments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEnvironments", method: "Zones/ListEnvironments", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1369,6 +1425,7 @@ pub fn list_plans(req: ListPlansRequest) -> Option<Vec<AvailableRatePlan>>
     target.push("/available_plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPlans", method: "Zones/ListPlans", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/available_plans")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AvailableRatePlan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1385,6 +1442,7 @@ pub fn list_rate_plans(req: ListRatePlansRequest) -> Option<Vec<PlanRatePlan>>
     target.push("/available_rate_plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRatePlans", method: "Zones/ListRatePlans", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/available_rate_plans")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<PlanRatePlan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1401,6 +1459,7 @@ pub fn list_settings(req: ListSettingsRequest) -> Option<Vec<ListSettingsRespons
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSettings", method: "Zones/ListSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListSettingsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1448,6 +1507,7 @@ priv fn list_zones_linked(req: ListZonesRequest) -> (Option<Vec<Zone>>, Option<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListZones", method: "Zones/ListZones", system: "cloudflare-api", attributes: [("url.template", .Str("/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("match", distilled.told(req.r#match)), ("account", distilled.told(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_zones_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1508,6 +1568,7 @@ pub fn rollback_environment(req: RollbackEnvironmentRequest) -> RollbackEnvironm
     target.push("/rollback")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.RollbackEnvironment", method: "Zones/RollbackEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments/{environment_id}/rollback")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RollbackEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1542,6 +1603,7 @@ pub fn update_custom_nameserver(req: UpdateCustomNameserverRequest) -> Option<Ve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomNameserver", method: "Zones/UpdateCustomNameserver", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_ns")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_nameserver_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1631,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> UpdateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateEnvironment", method: "Zones/UpdateEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1602,6 +1665,7 @@ pub fn update_hostname_settings_tls(req: UpdateHostnameSettingsTlsRequest) -> Up
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.hostname", .Str(req.hostname.clone()))]
     distilled.set_fact(mut facts, "cloudflare.setting_id", .Str(req.setting_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateHostnameSettingsTls", method: "Zones/UpdateHostnameSettingsTls", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("setting_id", distilled.to_value(req.setting_id)), ("hostname", distilled.to_value(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hostname_settings_tls_match(f) }, { res, mode => distilled.json_body<UpdateHostnameSettingsTlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1633,6 +1697,7 @@ pub fn update_origin_tls_compliance_mode(req: UpdateOriginTlsComplianceModeReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOriginTlsComplianceMode", method: "Zones/UpdateOriginTlsComplianceMode", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/origin_tls_compliance_modes")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateOriginTlsComplianceModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1661,6 +1726,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> UpdateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSubscription", method: "Zones/UpdateSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/subscription")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1688,6 +1754,7 @@ pub fn update_subscription_bulk(req: UpdateSubscriptionBulkRequest) -> UpdateSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSubscriptionBulk", method: "Zones/UpdateSubscriptionBulk", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/subscriptions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionBulkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

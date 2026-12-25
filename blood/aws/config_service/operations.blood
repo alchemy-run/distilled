@@ -39,6 +39,7 @@ pub fn associate_resource_types(req: AssociateResourceTypesRequest) -> Associate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.AssociateResourceTypes", method: "ConfigService/AssociateResourceTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resource_types_match(f) }, { res, mode => distilled.json_body<AssociateResourceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn batch_get_aggregate_resource_config(req: BatchGetAggregateResourceConfigR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.BatchGetAggregateResourceConfig", method: "ConfigService/BatchGetAggregateResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_aggregate_resource_config_match(f) }, { res, mode => distilled.json_body<BatchGetAggregateResourceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn batch_get_resource_config(req: BatchGetResourceConfigRequest) -> BatchGet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.BatchGetResourceConfig", method: "ConfigService/BatchGetResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_resource_config_match(f) }, { res, mode => distilled.json_body<BatchGetResourceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn delete_aggregation_authorization(req: DeleteAggregationAuthorizationReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteAggregationAuthorization", method: "ConfigService/DeleteAggregationAuthorization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_aggregation_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn delete_config_rule(req: DeleteConfigRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteConfigRule", method: "ConfigService/DeleteConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_config_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn delete_configuration_aggregator(req: DeleteConfigurationAggregatorRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteConfigurationAggregator", method: "ConfigService/DeleteConfigurationAggregator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_aggregator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +274,7 @@ pub fn delete_configuration_recorder(req: DeleteConfigurationRecorderRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteConfigurationRecorder", method: "ConfigService/DeleteConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_recorder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +321,7 @@ pub fn delete_conformance_pack(req: DeleteConformancePackRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteConformancePack", method: "ConfigService/DeleteConformancePack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_conformance_pack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +355,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteConnector", method: "ConfigService/DeleteConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn delete_delivery_channel(req: DeleteDeliveryChannelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteDeliveryChannel", method: "ConfigService/DeleteDeliveryChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_delivery_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +429,7 @@ pub fn delete_evaluation_results(req: DeleteEvaluationResultsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteEvaluationResults", method: "ConfigService/DeleteEvaluationResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_evaluation_results_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +480,7 @@ pub fn delete_organization_config_rule(req: DeleteOrganizationConfigRuleRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteOrganizationConfigRule", method: "ConfigService/DeleteOrganizationConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_config_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +532,7 @@ pub fn delete_organization_conformance_pack(req: DeleteOrganizationConformancePa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteOrganizationConformancePack", method: "ConfigService/DeleteOrganizationConformancePack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_conformance_pack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +568,7 @@ pub fn delete_pending_aggregation_request(req: DeletePendingAggregationRequestRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeletePendingAggregationRequest", method: "ConfigService/DeletePendingAggregationRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pending_aggregation_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +604,7 @@ pub fn delete_remediation_configuration(req: DeleteRemediationConfigurationReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteRemediationConfiguration", method: "ConfigService/DeleteRemediationConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_remediation_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +643,7 @@ pub fn delete_remediation_exceptions(req: DeleteRemediationExceptionsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteRemediationExceptions", method: "ConfigService/DeleteRemediationExceptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_remediation_exceptions_match(f) }, { res, mode => distilled.json_body<DeleteRemediationExceptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +679,7 @@ pub fn delete_resource_config(req: DeleteResourceConfigRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteResourceConfig", method: "ConfigService/DeleteResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +713,7 @@ pub fn delete_retention_configuration(req: DeleteRetentionConfigurationRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteRetentionConfiguration", method: "ConfigService/DeleteRetentionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_retention_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +758,7 @@ pub fn delete_service_linked_configuration_recorder(req: DeleteServiceLinkedConf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteServiceLinkedConfigurationRecorder", method: "ConfigService/DeleteServiceLinkedConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_linked_configuration_recorder_match(f) }, { res, mode => distilled.json_body<DeleteServiceLinkedConfigurationRecorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +794,7 @@ pub fn delete_stored_query(req: DeleteStoredQueryRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeleteStoredQuery", method: "ConfigService/DeleteStoredQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stored_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +834,7 @@ pub fn deliver_config_snapshot(req: DeliverConfigSnapshotRequest) -> DeliverConf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DeliverConfigSnapshot", method: "ConfigService/DeliverConfigSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deliver_config_snapshot_match(f) }, { res, mode => distilled.json_body<DeliverConfigSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +877,7 @@ pub fn describe_aggregate_compliance_by_config_rules(req: DescribeAggregateCompl
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeAggregateComplianceByConfigRules", method: "ConfigService/DescribeAggregateComplianceByConfigRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_aggregate_compliance_by_config_rules_match(f) }, { res, mode => distilled.json_body<DescribeAggregateComplianceByConfigRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +939,7 @@ pub fn describe_aggregate_compliance_by_conformance_packs(req: DescribeAggregate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeAggregateComplianceByConformancePacks", method: "ConfigService/DescribeAggregateComplianceByConformancePacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_aggregate_compliance_by_conformance_packs_match(f) }, { res, mode => distilled.json_body<DescribeAggregateComplianceByConformancePacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1011,7 @@ pub fn describe_aggregation_authorizations(req: DescribeAggregationAuthorization
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeAggregationAuthorizations", method: "ConfigService/DescribeAggregationAuthorizations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_aggregation_authorizations_match(f) }, { res, mode => distilled.json_body<DescribeAggregationAuthorizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1097,7 @@ pub fn describe_compliance_by_config_rule(req: DescribeComplianceByConfigRuleReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeComplianceByConfigRule", method: "ConfigService/DescribeComplianceByConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_compliance_by_config_rule_match(f) }, { res, mode => distilled.json_body<DescribeComplianceByConfigRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1185,7 @@ pub fn describe_compliance_by_resource(req: DescribeComplianceByResourceRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeComplianceByResource", method: "ConfigService/DescribeComplianceByResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_compliance_by_resource_match(f) }, { res, mode => distilled.json_body<DescribeComplianceByResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1232,6 +1258,7 @@ pub fn describe_config_rule_evaluation_status(req: DescribeConfigRuleEvaluationS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConfigRuleEvaluationStatus", method: "ConfigService/DescribeConfigRuleEvaluationStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_config_rule_evaluation_status_match(f) }, { res, mode => distilled.json_body<DescribeConfigRuleEvaluationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1330,7 @@ pub fn describe_config_rules(req: DescribeConfigRulesRequest) -> DescribeConfigR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConfigRules", method: "ConfigService/DescribeConfigRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_config_rules_match(f) }, { res, mode => distilled.json_body<DescribeConfigRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1405,7 @@ pub fn describe_configuration_aggregators(req: DescribeConfigurationAggregatorsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConfigurationAggregators", method: "ConfigService/DescribeConfigurationAggregators", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_aggregators_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationAggregatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1453,6 +1482,7 @@ pub fn describe_configuration_aggregator_sources_status(req: DescribeConfigurati
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConfigurationAggregatorSourcesStatus", method: "ConfigService/DescribeConfigurationAggregatorSourcesStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_aggregator_sources_status_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationAggregatorSourcesStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1557,7 @@ pub fn describe_configuration_recorders(req: DescribeConfigurationRecordersReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConfigurationRecorders", method: "ConfigService/DescribeConfigurationRecorders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_recorders_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationRecordersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1568,6 +1599,7 @@ pub fn describe_configuration_recorder_status(req: DescribeConfigurationRecorder
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConfigurationRecorderStatus", method: "ConfigService/DescribeConfigurationRecorderStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_recorder_status_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationRecorderStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1640,7 @@ pub fn describe_conformance_pack_compliance(req: DescribeConformancePackComplian
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConformancePackCompliance", method: "ConfigService/DescribeConformancePackCompliance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_conformance_pack_compliance_match(f) }, { res, mode => distilled.json_body<DescribeConformancePackComplianceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1716,7 @@ pub fn describe_conformance_packs(req: DescribeConformancePacksRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConformancePacks", method: "ConfigService/DescribeConformancePacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_conformance_packs_match(f) }, { res, mode => distilled.json_body<DescribeConformancePacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1791,7 @@ pub fn describe_conformance_pack_status(req: DescribeConformancePackStatusReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeConformancePackStatus", method: "ConfigService/DescribeConformancePackStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_conformance_pack_status_match(f) }, { res, mode => distilled.json_body<DescribeConformancePackStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1827,6 +1862,7 @@ pub fn describe_delivery_channels(req: DescribeDeliveryChannelsRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeDeliveryChannels", method: "ConfigService/DescribeDeliveryChannels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_delivery_channels_match(f) }, { res, mode => distilled.json_body<DescribeDeliveryChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1897,7 @@ pub fn describe_delivery_channel_status(req: DescribeDeliveryChannelStatusReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeDeliveryChannelStatus", method: "ConfigService/DescribeDeliveryChannelStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_delivery_channel_status_match(f) }, { res, mode => distilled.json_body<DescribeDeliveryChannelStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1947,7 @@ pub fn describe_organization_config_rules(req: DescribeOrganizationConfigRulesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeOrganizationConfigRules", method: "ConfigService/DescribeOrganizationConfigRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_config_rules_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConfigRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2026,7 @@ pub fn describe_organization_config_rule_statuses(req: DescribeOrganizationConfi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeOrganizationConfigRuleStatuses", method: "ConfigService/DescribeOrganizationConfigRuleStatuses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_config_rule_statuses_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConfigRuleStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2113,7 @@ pub fn describe_organization_conformance_packs(req: DescribeOrganizationConforma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeOrganizationConformancePacks", method: "ConfigService/DescribeOrganizationConformancePacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_conformance_packs_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConformancePacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2152,6 +2192,7 @@ pub fn describe_organization_conformance_pack_statuses(req: DescribeOrganization
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeOrganizationConformancePackStatuses", method: "ConfigService/DescribeOrganizationConformancePackStatuses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_conformance_pack_statuses_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConformancePackStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2223,6 +2264,7 @@ pub fn describe_pending_aggregation_requests(req: DescribePendingAggregationRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribePendingAggregationRequests", method: "ConfigService/DescribePendingAggregationRequests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pending_aggregation_requests_match(f) }, { res, mode => distilled.json_body<DescribePendingAggregationRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2285,6 +2327,7 @@ pub fn describe_remediation_configurations(req: DescribeRemediationConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeRemediationConfigurations", method: "ConfigService/DescribeRemediationConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeRemediationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2324,6 +2367,7 @@ pub fn describe_remediation_exceptions(req: DescribeRemediationExceptionsRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeRemediationExceptions", method: "ConfigService/DescribeRemediationExceptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_remediation_exceptions_match(f) }, { res, mode => distilled.json_body<DescribeRemediationExceptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2380,6 +2424,7 @@ pub fn describe_remediation_execution_status(req: DescribeRemediationExecutionSt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeRemediationExecutionStatus", method: "ConfigService/DescribeRemediationExecutionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_remediation_execution_status_match(f) }, { res, mode => distilled.json_body<DescribeRemediationExecutionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2453,6 +2498,7 @@ pub fn describe_retention_configurations(req: DescribeRetentionConfigurationsReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DescribeRetentionConfigurations", method: "ConfigService/DescribeRetentionConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_retention_configurations_match(f) }, { res, mode => distilled.json_body<DescribeRetentionConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2529,6 +2575,7 @@ pub fn disassociate_resource_types(req: DisassociateResourceTypesRequest) -> Dis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.DisassociateResourceTypes", method: "ConfigService/DisassociateResourceTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resource_types_match(f) }, { res, mode => distilled.json_body<DisassociateResourceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2575,6 +2622,7 @@ pub fn get_aggregate_compliance_details_by_config_rule(req: GetAggregateComplian
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetAggregateComplianceDetailsByConfigRule", method: "ConfigService/GetAggregateComplianceDetailsByConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aggregate_compliance_details_by_config_rule_match(f) }, { res, mode => distilled.json_body<GetAggregateComplianceDetailsByConfigRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2652,6 +2700,7 @@ pub fn get_aggregate_config_rule_compliance_summary(req: GetAggregateConfigRuleC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetAggregateConfigRuleComplianceSummary", method: "ConfigService/GetAggregateConfigRuleComplianceSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aggregate_config_rule_compliance_summary_match(f) }, { res, mode => distilled.json_body<GetAggregateConfigRuleComplianceSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2713,6 +2762,7 @@ pub fn get_aggregate_conformance_pack_compliance_summary(req: GetAggregateConfor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetAggregateConformancePackComplianceSummary", method: "ConfigService/GetAggregateConformancePackComplianceSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aggregate_conformance_pack_compliance_summary_match(f) }, { res, mode => distilled.json_body<GetAggregateConformancePackComplianceSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2775,6 +2825,7 @@ pub fn get_aggregate_discovered_resource_counts(req: GetAggregateDiscoveredResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetAggregateDiscoveredResourceCounts", method: "ConfigService/GetAggregateDiscoveredResourceCounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aggregate_discovered_resource_counts_match(f) }, { res, mode => distilled.json_body<GetAggregateDiscoveredResourceCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2831,6 +2882,7 @@ pub fn get_aggregate_resource_config(req: GetAggregateResourceConfigRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetAggregateResourceConfig", method: "ConfigService/GetAggregateResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aggregate_resource_config_match(f) }, { res, mode => distilled.json_body<GetAggregateResourceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2924,7 @@ pub fn get_compliance_details_by_config_rule(req: GetComplianceDetailsByConfigRu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetComplianceDetailsByConfigRule", method: "ConfigService/GetComplianceDetailsByConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_details_by_config_rule_match(f) }, { res, mode => distilled.json_body<GetComplianceDetailsByConfigRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2945,6 +2998,7 @@ pub fn get_compliance_details_by_resource(req: GetComplianceDetailsByResourceReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetComplianceDetailsByResource", method: "ConfigService/GetComplianceDetailsByResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_details_by_resource_match(f) }, { res, mode => distilled.json_body<GetComplianceDetailsByResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3001,6 +3055,7 @@ pub fn get_compliance_summary_by_config_rule(req: GetComplianceSummaryByConfigRu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetComplianceSummaryByConfigRule", method: "ConfigService/GetComplianceSummaryByConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<GetComplianceSummaryByConfigRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3031,6 +3086,7 @@ pub fn get_compliance_summary_by_resource_type(req: GetComplianceSummaryByResour
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetComplianceSummaryByResourceType", method: "ConfigService/GetComplianceSummaryByResourceType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_summary_by_resource_type_match(f) }, { res, mode => distilled.json_body<GetComplianceSummaryByResourceTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3070,6 +3126,7 @@ pub fn get_conformance_pack_compliance_details(req: GetConformancePackCompliance
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetConformancePackComplianceDetails", method: "ConfigService/GetConformancePackComplianceDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conformance_pack_compliance_details_match(f) }, { res, mode => distilled.json_body<GetConformancePackComplianceDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3126,6 +3183,7 @@ pub fn get_conformance_pack_compliance_summary(req: GetConformancePackCompliance
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetConformancePackComplianceSummary", method: "ConfigService/GetConformancePackComplianceSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conformance_pack_compliance_summary_match(f) }, { res, mode => distilled.json_body<GetConformancePackComplianceSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3194,6 +3252,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetConnector", method: "ConfigService/GetConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3226,6 +3285,7 @@ pub fn get_custom_rule_policy(req: GetCustomRulePolicyRequest) -> GetCustomRuleP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetCustomRulePolicy", method: "ConfigService/GetCustomRulePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_rule_policy_match(f) }, { res, mode => distilled.json_body<GetCustomRulePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3278,6 +3338,7 @@ pub fn get_discovered_resource_counts(req: GetDiscoveredResourceCountsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetDiscoveredResourceCounts", method: "ConfigService/GetDiscoveredResourceCounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discovered_resource_counts_match(f) }, { res, mode => distilled.json_body<GetDiscoveredResourceCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3334,6 +3395,7 @@ pub fn get_organization_config_rule_detailed_status(req: GetOrganizationConfigRu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetOrganizationConfigRuleDetailedStatus", method: "ConfigService/GetOrganizationConfigRuleDetailedStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_config_rule_detailed_status_match(f) }, { res, mode => distilled.json_body<GetOrganizationConfigRuleDetailedStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3409,6 +3471,7 @@ pub fn get_organization_conformance_pack_detailed_status(req: GetOrganizationCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetOrganizationConformancePackDetailedStatus", method: "ConfigService/GetOrganizationConformancePackDetailedStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_conformance_pack_detailed_status_match(f) }, { res, mode => distilled.json_body<GetOrganizationConformancePackDetailedStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3479,6 +3542,7 @@ pub fn get_organization_custom_rule_policy(req: GetOrganizationCustomRulePolicyR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetOrganizationCustomRulePolicy", method: "ConfigService/GetOrganizationCustomRulePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_custom_rule_policy_match(f) }, { res, mode => distilled.json_body<GetOrganizationCustomRulePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3537,6 +3601,7 @@ pub fn get_resource_config_history(req: GetResourceConfigHistoryRequest) -> GetR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetResourceConfigHistory", method: "ConfigService/GetResourceConfigHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_config_history_match(f) }, { res, mode => distilled.json_body<GetResourceConfigHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3616,6 +3681,7 @@ pub fn get_resource_evaluation_summary(req: GetResourceEvaluationSummaryRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetResourceEvaluationSummary", method: "ConfigService/GetResourceEvaluationSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_evaluation_summary_match(f) }, { res, mode => distilled.json_body<GetResourceEvaluationSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3648,6 +3714,7 @@ pub fn get_stored_query(req: GetStoredQueryRequest) -> GetStoredQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.GetStoredQuery", method: "ConfigService/GetStoredQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stored_query_match(f) }, { res, mode => distilled.json_body<GetStoredQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3694,6 +3761,7 @@ pub fn list_aggregate_discovered_resources(req: ListAggregateDiscoveredResources
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListAggregateDiscoveredResources", method: "ConfigService/ListAggregateDiscoveredResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aggregate_discovered_resources_match(f) }, { res, mode => distilled.json_body<ListAggregateDiscoveredResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3764,6 +3832,7 @@ pub fn list_configuration_recorders(req: ListConfigurationRecordersRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListConfigurationRecorders", method: "ConfigService/ListConfigurationRecorders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_recorders_match(f) }, { res, mode => distilled.json_body<ListConfigurationRecordersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3841,6 +3910,7 @@ pub fn list_conformance_pack_compliance_scores(req: ListConformancePackComplianc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListConformancePackComplianceScores", method: "ConfigService/ListConformancePackComplianceScores", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_conformance_pack_compliance_scores_match(f) }, { res, mode => distilled.json_body<ListConformancePackComplianceScoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3892,6 +3962,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> ListConnectorsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListConnectors", method: "ConfigService/ListConnectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3981,6 +4052,7 @@ pub fn list_discovered_resources(req: ListDiscoveredResourcesRequest) -> ListDis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListDiscoveredResources", method: "ConfigService/ListDiscoveredResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discovered_resources_match(f) }, { res, mode => distilled.json_body<ListDiscoveredResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4053,6 +4125,7 @@ pub fn list_resource_evaluations(req: ListResourceEvaluationsRequest) -> ListRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListResourceEvaluations", method: "ConfigService/ListResourceEvaluations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_evaluations_match(f) }, { res, mode => distilled.json_body<ListResourceEvaluationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4123,6 +4196,7 @@ pub fn list_stored_queries(req: ListStoredQueriesRequest) -> ListStoredQueriesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListStoredQueries", method: "ConfigService/ListStoredQueries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stored_queries_match(f) }, { res, mode => distilled.json_body<ListStoredQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4176,6 +4250,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.ListTagsForResource", method: "ConfigService/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4256,6 +4331,7 @@ pub fn put_aggregation_authorization(req: PutAggregationAuthorizationRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutAggregationAuthorization", method: "ConfigService/PutAggregationAuthorization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_aggregation_authorization_match(f) }, { res, mode => distilled.json_body<PutAggregationAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4333,6 +4409,7 @@ pub fn put_config_rule(req: PutConfigRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutConfigRule", method: "ConfigService/PutConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_config_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4400,6 +4477,7 @@ pub fn put_configuration_aggregator(req: PutConfigurationAggregatorRequest) -> P
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutConfigurationAggregator", method: "ConfigService/PutConfigurationAggregator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_aggregator_match(f) }, { res, mode => distilled.json_body<PutConfigurationAggregatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4466,6 +4544,7 @@ pub fn put_configuration_recorder(req: PutConfigurationRecorderRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutConfigurationRecorder", method: "ConfigService/PutConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_recorder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4542,6 +4621,7 @@ pub fn put_conformance_pack(req: PutConformancePackRequest) -> PutConformancePac
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutConformancePack", method: "ConfigService/PutConformancePack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_conformance_pack_match(f) }, { res, mode => distilled.json_body<PutConformancePackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4595,6 +4675,7 @@ pub fn put_connector(req: PutConnectorRequest) -> PutConnectorResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutConnector", method: "ConfigService/PutConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_connector_match(f) }, { res, mode => distilled.json_body<PutConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4643,6 +4724,7 @@ pub fn put_delivery_channel(req: PutDeliveryChannelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutDeliveryChannel", method: "ConfigService/PutDeliveryChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_delivery_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4686,6 +4768,7 @@ pub fn put_evaluations(req: PutEvaluationsRequest) -> PutEvaluationsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutEvaluations", method: "ConfigService/PutEvaluations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_evaluations_match(f) }, { res, mode => distilled.json_body<PutEvaluationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4722,6 +4805,7 @@ pub fn put_external_evaluation(req: PutExternalEvaluationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutExternalEvaluation", method: "ConfigService/PutExternalEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_external_evaluation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4806,6 +4890,7 @@ pub fn put_organization_config_rule(req: PutOrganizationConfigRuleRequest) -> Pu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutOrganizationConfigRule", method: "ConfigService/PutOrganizationConfigRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_config_rule_match(f) }, { res, mode => distilled.json_body<PutOrganizationConfigRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4887,6 +4972,7 @@ pub fn put_organization_conformance_pack(req: PutOrganizationConformancePackRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutOrganizationConformancePack", method: "ConfigService/PutOrganizationConformancePack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_conformance_pack_match(f) }, { res, mode => distilled.json_body<PutOrganizationConformancePackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4950,6 +5036,7 @@ pub fn put_remediation_configurations(req: PutRemediationConfigurationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutRemediationConfigurations", method: "ConfigService/PutRemediationConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_remediation_configurations_match(f) }, { res, mode => distilled.json_body<PutRemediationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5017,6 +5104,7 @@ pub fn put_remediation_exceptions(req: PutRemediationExceptionsRequest) -> PutRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutRemediationExceptions", method: "ConfigService/PutRemediationExceptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_remediation_exceptions_match(f) }, { res, mode => distilled.json_body<PutRemediationExceptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5065,6 +5153,7 @@ pub fn put_resource_config(req: PutResourceConfigRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutResourceConfig", method: "ConfigService/PutResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5105,6 +5194,7 @@ pub fn put_retention_configuration(req: PutRetentionConfigurationRequest) -> Put
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutRetentionConfiguration", method: "ConfigService/PutRetentionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_retention_configuration_match(f) }, { res, mode => distilled.json_body<PutRetentionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5159,6 +5249,7 @@ pub fn put_service_linked_configuration_recorder(req: PutServiceLinkedConfigurat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutServiceLinkedConfigurationRecorder", method: "ConfigService/PutServiceLinkedConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_service_linked_configuration_recorder_match(f) }, { res, mode => distilled.json_body<PutServiceLinkedConfigurationRecorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5204,6 +5295,7 @@ pub fn put_stored_query(req: PutStoredQueryRequest) -> PutStoredQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutStoredQuery", method: "ConfigService/PutStoredQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_stored_query_match(f) }, { res, mode => distilled.json_body<PutStoredQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5256,6 +5348,7 @@ pub fn put_third_party_service_linked_configuration_recorder(req: PutThirdPartyS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.PutThirdPartyServiceLinkedConfigurationRecorder", method: "ConfigService/PutThirdPartyServiceLinkedConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_third_party_service_linked_configuration_recorder_match(f) }, { res, mode => distilled.json_body<PutThirdPartyServiceLinkedConfigurationRecorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5309,6 +5402,7 @@ pub fn select_aggregate_resource_config(req: SelectAggregateResourceConfigReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.SelectAggregateResourceConfig", method: "ConfigService/SelectAggregateResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => select_aggregate_resource_config_match(f) }, { res, mode => distilled.json_body<SelectAggregateResourceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5385,6 +5479,7 @@ pub fn select_resource_config(req: SelectResourceConfigRequest) -> SelectResourc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.SelectResourceConfig", method: "ConfigService/SelectResourceConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => select_resource_config_match(f) }, { res, mode => distilled.json_body<SelectResourceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5472,6 +5567,7 @@ pub fn start_config_rules_evaluation(req: StartConfigRulesEvaluationRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.StartConfigRulesEvaluation", method: "ConfigService/StartConfigRulesEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_config_rules_evaluation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5513,6 +5609,7 @@ pub fn start_configuration_recorder(req: StartConfigurationRecorderRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.StartConfigurationRecorder", method: "ConfigService/StartConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_configuration_recorder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5553,6 +5650,7 @@ pub fn start_remediation_execution(req: StartRemediationExecutionRequest) -> Sta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.StartRemediationExecution", method: "ConfigService/StartRemediationExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_remediation_execution_match(f) }, { res, mode => distilled.json_body<StartRemediationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5605,6 +5703,7 @@ pub fn start_resource_evaluation(req: StartResourceEvaluationRequest) -> StartRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.StartResourceEvaluation", method: "ConfigService/StartResourceEvaluation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_evaluation_match(f) }, { res, mode => distilled.json_body<StartResourceEvaluationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5640,6 +5739,7 @@ pub fn stop_configuration_recorder(req: StopConfigurationRecorderRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.StopConfigurationRecorder", method: "ConfigService/StopConfigurationRecorder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_configuration_recorder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5678,6 +5778,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.TagResource", method: "ConfigService/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5713,6 +5814,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConfigService.UntagResource", method: "ConfigService/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

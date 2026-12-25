@@ -23,6 +23,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> CreateService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateServiceAccount", method: "ServiceAccounts/CreateServiceAccount", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_service_account_token(req: CreateServiceAccountTokenRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateServiceAccountToken", method: "ServiceAccounts/CreateServiceAccountToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/tokens")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateServiceAccountTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn create_service_account_trusted_publisher(req: CreateServiceAccountTrusted
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateServiceAccountTrustedPublisher", method: "ServiceAccounts/CreateServiceAccountTrustedPublisher", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/trusted-publishers")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateServiceAccountTrustedPublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn delete_service_account(req: DeleteServiceAccountRequest) -> std.json.Valu
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteServiceAccount", method: "ServiceAccounts/DeleteServiceAccount", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn delete_service_account_token(req: DeleteServiceAccountTokenRequest) -> st
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteServiceAccountToken", method: "ServiceAccounts/DeleteServiceAccountToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/tokens/{tokenId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone())), ("huggingface.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn delete_service_account_trusted_publisher(req: DeleteServiceAccountTrusted
     distilled.push_label(mut target, "publisherId", req.publisher_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteServiceAccountTrustedPublisher", method: "ServiceAccounts/DeleteServiceAccountTrustedPublisher", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/trusted-publishers/{publisherId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone())), ("huggingface.publisher_id", .Str(req.publisher_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("publisherId", distilled.to_value(req.publisher_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -159,6 +165,7 @@ pub fn get_service_account(req: GetServiceAccountRequest) -> GetServiceAccountRe
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetServiceAccount", method: "ServiceAccounts/GetServiceAccount", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -175,6 +182,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> Vec<ListService
     target.push("/service-accounts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListServiceAccounts", method: "ServiceAccounts/ListServiceAccounts", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListServiceAccountsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -194,6 +202,7 @@ pub fn list_service_account_trusted_publishers(req: ListServiceAccountTrustedPub
     target.push("/trusted-publishers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListServiceAccountTrustedPublishers", method: "ServiceAccounts/ListServiceAccountTrustedPublishers", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/trusted-publishers")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListServiceAccountTrustedPublishersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -215,6 +224,7 @@ pub fn rotate_service_account_token(req: RotateServiceAccountTokenRequest) -> Ro
     target.push("/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.RotateServiceAccountToken", method: "ServiceAccounts/RotateServiceAccountToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/tokens/{tokenId}/rotate")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone())), ("huggingface.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("tokenId", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<RotateServiceAccountTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -250,6 +260,7 @@ pub fn update_service_account_token(req: UpdateServiceAccountTokenRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateServiceAccountToken", method: "ServiceAccounts/UpdateServiceAccountToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/service-accounts/{serviceAccountId}/tokens/{tokenId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.service_account_id", .Str(req.service_account_id.clone())), ("huggingface.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceAccountTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

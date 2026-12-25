@@ -51,6 +51,7 @@ pub fn create_projects_locations_capacity_commitments(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.CreateProjectsLocationsCapacityCommitments", method: "bigqueryreservation/CreateProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/capacityCommitments")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enforceSingleAdminProjectPerOrg", distilled.told(req.enforce_single_admin_project_per_org)), ("parent", distilled.to_value(req.parent)), ("capacityCommitmentId", distilled.told(req.capacity_commitment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_capacity_commitments_match(f) }, { res, mode => distilled.json_body<CapacityCommitment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn create_projects_locations_reservation_groups(req: CreateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.CreateProjectsLocationsReservationGroups", method: "bigqueryreservation/CreateProjectsLocationsReservationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/reservationGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reservationGroupId", distilled.told(req.reservation_group_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_reservation_groups_match(f) }, { res, mode => distilled.json_body<ReservationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +162,7 @@ pub fn create_projects_locations_reservations(req: CreateProjectsLocationsReserv
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.CreateProjectsLocationsReservations", method: "bigqueryreservation/CreateProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/reservations")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("reservationId", distilled.told(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +229,7 @@ pub fn create_projects_locations_reservations_assignments(req: CreateProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.CreateProjectsLocationsReservationsAssignments", method: "bigqueryreservation/CreateProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/assignments")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("assignmentId", distilled.told(req.assignment_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<Assignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +267,7 @@ pub fn delete_projects_locations_capacity_commitments(req: DeleteProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.DeleteProjectsLocationsCapacityCommitments", method: "bigqueryreservation/DeleteProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_capacity_commitments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +302,7 @@ pub fn delete_projects_locations_reservation_groups(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.DeleteProjectsLocationsReservationGroups", method: "bigqueryreservation/DeleteProjectsLocationsReservationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_reservation_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +336,7 @@ pub fn delete_projects_locations_reservations(req: DeleteProjectsLocationsReserv
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.DeleteProjectsLocationsReservations", method: "bigqueryreservation/DeleteProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_reservations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +374,7 @@ pub fn delete_projects_locations_reservations_assignments(req: DeleteProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.DeleteProjectsLocationsReservationsAssignments", method: "bigqueryreservation/DeleteProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_reservations_assignments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +417,7 @@ pub fn failover_reservation_projects_locations_reservations(req: FailoverReserva
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.FailoverReservationProjectsLocationsReservations", method: "bigqueryreservation/FailoverReservationProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}:failoverReservation")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_reservation_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +448,7 @@ pub fn get_bi_reservation_projects_locations(req: GetBiReservationProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.GetBiReservationProjectsLocations", method: "bigqueryreservation/GetBiReservationProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bi_reservation_projects_locations_match(f) }, { res, mode => distilled.json_body<BiReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +485,7 @@ pub fn get_iam_policy_projects_locations_reservations(req: GetIamPolicyProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.GetIamPolicyProjectsLocationsReservations", method: "bigqueryreservation/GetIamPolicyProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +522,7 @@ pub fn get_iam_policy_projects_locations_reservations_assignments(req: GetIamPol
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.GetIamPolicyProjectsLocationsReservationsAssignments", method: "bigqueryreservation/GetIamPolicyProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +551,7 @@ pub fn get_projects_locations_capacity_commitments(req: GetProjectsLocationsCapa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.GetProjectsLocationsCapacityCommitments", method: "bigqueryreservation/GetProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_capacity_commitments_match(f) }, { res, mode => distilled.json_body<CapacityCommitment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +580,7 @@ pub fn get_projects_locations_reservation_groups(req: GetProjectsLocationsReserv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.GetProjectsLocationsReservationGroups", method: "bigqueryreservation/GetProjectsLocationsReservationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_reservation_groups_match(f) }, { res, mode => distilled.json_body<ReservationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +609,7 @@ pub fn get_projects_locations_reservations(req: GetProjectsLocationsReservations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.GetProjectsLocationsReservations", method: "bigqueryreservation/GetProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +645,7 @@ pub fn list_projects_locations_capacity_commitments(req: ListProjectsLocationsCa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.ListProjectsLocationsCapacityCommitments", method: "bigqueryreservation/ListProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/capacityCommitments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_capacity_commitments_match(f) }, { res, mode => distilled.json_body<ListCapacityCommitmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +697,7 @@ pub fn list_projects_locations_reservation_groups(req: ListProjectsLocationsRese
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.ListProjectsLocationsReservationGroups", method: "bigqueryreservation/ListProjectsLocationsReservationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/reservationGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_reservation_groups_match(f) }, { res, mode => distilled.json_body<ListReservationGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +752,7 @@ pub fn list_projects_locations_reservations(req: ListProjectsLocationsReservatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.ListProjectsLocationsReservations", method: "bigqueryreservation/ListProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/reservations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<ListReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +811,7 @@ pub fn list_projects_locations_reservations_assignments(req: ListProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.ListProjectsLocationsReservationsAssignments", method: "bigqueryreservation/ListProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/assignments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<ListAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +869,7 @@ pub fn merge_projects_locations_capacity_commitments(req: MergeProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.MergeProjectsLocationsCapacityCommitments", method: "bigqueryreservation/MergeProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}/capacityCommitments:merge")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_projects_locations_capacity_commitments_match(f) }, { res, mode => distilled.json_body<CapacityCommitment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +912,7 @@ pub fn move_projects_locations_reservations_assignments(req: MoveProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.MoveProjectsLocationsReservationsAssignments", method: "bigqueryreservation/MoveProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}:move")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<Assignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +966,7 @@ pub fn patch_projects_locations_capacity_commitments(req: PatchProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.PatchProjectsLocationsCapacityCommitments", method: "bigqueryreservation/PatchProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_capacity_commitments_match(f) }, { res, mode => distilled.json_body<CapacityCommitment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1010,7 @@ pub fn patch_projects_locations_reservation_groups(req: PatchProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.PatchProjectsLocationsReservationGroups", method: "bigqueryreservation/PatchProjectsLocationsReservationGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_reservation_groups_match(f) }, { res, mode => distilled.json_body<ReservationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1070,7 @@ pub fn patch_projects_locations_reservations(req: PatchProjectsLocationsReservat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.PatchProjectsLocationsReservations", method: "bigqueryreservation/PatchProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1120,7 @@ pub fn patch_projects_locations_reservations_assignments(req: PatchProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.PatchProjectsLocationsReservationsAssignments", method: "bigqueryreservation/PatchProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<Assignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1169,7 @@ pub fn search_all_assignments_projects_locations(req: SearchAllAssignmentsProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.SearchAllAssignmentsProjectsLocations", method: "bigqueryreservation/SearchAllAssignmentsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}:searchAllAssignments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_all_assignments_projects_locations_match(f) }, { res, mode => distilled.json_body<SearchAllAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1207,6 +1233,7 @@ pub fn search_assignments_projects_locations(req: SearchAssignmentsProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigqueryreservation.SearchAssignmentsProjectsLocations", method: "bigqueryreservation/SearchAssignmentsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}:searchAssignments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_assignments_projects_locations_match(f) }, { res, mode => distilled.json_body<SearchAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1290,7 @@ pub fn set_iam_policy_projects_locations_reservations(req: SetIamPolicyProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.SetIamPolicyProjectsLocationsReservations", method: "bigqueryreservation/SetIamPolicyProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1305,6 +1333,7 @@ pub fn set_iam_policy_projects_locations_reservations_assignments(req: SetIamPol
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.SetIamPolicyProjectsLocationsReservationsAssignments", method: "bigqueryreservation/SetIamPolicyProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1376,7 @@ pub fn split_projects_locations_capacity_commitments(req: SplitProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.SplitProjectsLocationsCapacityCommitments", method: "bigqueryreservation/SplitProjectsLocationsCapacityCommitments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}:split")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => split_projects_locations_capacity_commitments_match(f) }, { res, mode => distilled.json_body<SplitCapacityCommitmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1388,6 +1418,7 @@ pub fn test_iam_permissions_projects_locations_reservations(req: TestIamPermissi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.TestIamPermissionsProjectsLocationsReservations", method: "bigqueryreservation/TestIamPermissionsProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1460,7 @@ pub fn test_iam_permissions_projects_locations_reservations_assignments(req: Tes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.TestIamPermissionsProjectsLocationsReservationsAssignments", method: "bigqueryreservation/TestIamPermissionsProjectsLocationsReservationsAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_reservations_assignments_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1507,7 @@ pub fn update_bi_reservation_projects_locations(req: UpdateBiReservationProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.UpdateBiReservationProjectsLocations", method: "bigqueryreservation/UpdateBiReservationProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bi_reservation_projects_locations_match(f) }, { res, mode => distilled.json_body<BiReservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1557,7 @@ pub fn upgrade_edition_projects_locations(req: UpgradeEditionProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigqueryreservation.UpgradeEditionProjectsLocations", method: "bigqueryreservation/UpgradeEditionProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigqueryreservation")), ("url.template", .Str("v1/{+parent}:upgradeEdition")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_edition_projects_locations_match(f) }, { res, mode => distilled.json_body<UpgradeEditionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

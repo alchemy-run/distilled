@@ -26,6 +26,7 @@ pub fn delete_git_provider(req: DeleteGitProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteGitProvider", method: "GitProvider/DeleteGitProvider", system: "dokploy-api", attributes: [("url.template", .Str("/gitProvider.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_git_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -51,6 +52,7 @@ pub fn get_git_provider_repository_exclusions(req: GetGitProviderRepositoryExclu
     distilled.push_query(mut target, "gitProviderId", req.git_provider_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetGitProviderRepositoryExclusions", method: "GitProvider/GetGitProviderRepositoryExclusions", system: "dokploy-api", attributes: [("url.template", .Str("/gitProvider.repositoryExclusions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gitProviderId", distilled.to_value(req.git_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_git_provider_repository_exclusions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +78,7 @@ pub fn list_git_providers(req: ListGitProvidersRequest) -> std.json.Value
     let target: str = "/gitProvider.getAll"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListGitProviders", method: "GitProvider/ListGitProviders", system: "dokploy-api", attributes: [("url.template", .Str("/gitProvider.getAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_git_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +104,7 @@ pub fn list_git_providers_for_permissions(req: ListGitProvidersForPermissionsReq
     let target: str = "/gitProvider.allForPermissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListGitProvidersForPermissions", method: "GitProvider/ListGitProvidersForPermissions", system: "dokploy-api", attributes: [("url.template", .Str("/gitProvider.allForPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_git_providers_for_permissions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +136,7 @@ pub fn toggle_git_provider_share(req: ToggleGitProviderShareRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ToggleGitProviderShare", method: "GitProvider/ToggleGitProviderShare", system: "dokploy-api", attributes: [("url.template", .Str("/gitProvider.toggleShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_git_provider_share_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +167,7 @@ pub fn update_git_provider_repository_exclusions(req: UpdateGitProviderRepositor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateGitProviderRepositoryExclusions", method: "GitProvider/UpdateGitProviderRepositoryExclusions", system: "dokploy-api", attributes: [("url.template", .Str("/gitProvider.updateRepositoryExclusions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_git_provider_repository_exclusions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

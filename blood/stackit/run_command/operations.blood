@@ -34,6 +34,7 @@ pub fn create_command(req: CreateCommandRequest) -> NewCommandResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateCommand", method: "RunCommand/CreateCommand", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/commands")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_command_match(f) }, { res, mode => distilled.json_body<NewCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn get_command(req: GetCommandRequest) -> CommandDetails
     distilled.push_label(mut target, "commandId", req.command_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCommand", method: "RunCommand/GetCommand", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/commands/{commandId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.command_id", .Str(req.command_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("commandId", distilled.to_value(req.command_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_command_match(f) }, { res, mode => distilled.json_body<CommandDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn get_command_template(req: GetCommandTemplateRequest) -> CommandTemplateSc
     distilled.push_label(mut target, "commandTemplateName", req.command_template_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCommandTemplate", method: "RunCommand/GetCommandTemplate", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/command-templates/{commandTemplateName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.command_template_name", .Str(req.command_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("commandTemplateName", distilled.to_value(req.command_template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_command_template_match(f) }, { res, mode => distilled.json_body<CommandTemplateSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn list_commands(req: ListCommandsRequest) -> GetCommandsResponse
     target.push("/commands")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCommands", method: "RunCommand/ListCommands", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/commands")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_commands_match(f) }, { res, mode => distilled.json_body<GetCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn list_command_templates(req: ListCommandTemplatesRequest) -> CommandTempla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCommandTemplates", method: "RunCommand/ListCommandTemplates", system: "stackit-api", attributes: [("url.template", .Str("/v2/command-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("osType", distilled.told(req.os_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_command_templates_match(f) }, { res, mode => distilled.json_body<CommandTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

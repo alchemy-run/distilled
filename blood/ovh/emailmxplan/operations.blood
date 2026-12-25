@@ -25,6 +25,7 @@ pub fn create_email_mxplan_account_alias(req: CreateEmailMxplanAccountAliasReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailMxplanAccountAlias", method: "Emailmxplan/CreateEmailMxplanAccountAlias", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/alias")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_email_mxplan_account_change_password(req: CreateEmailMxplanAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailMxplanAccountChangePassword", method: "Emailmxplan/CreateEmailMxplanAccountChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/changePassword")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_email_mxplan_account_diagnostic(req: CreateEmailMxplanAccountDiagn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailMxplanAccountDiagnostic", method: "Emailmxplan/CreateEmailMxplanAccountDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/diagnostic")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn create_email_mxplan_account_full_access(req: CreateEmailMxplanAccountFull
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailMxplanAccountFullAccess", method: "Emailmxplan/CreateEmailMxplanAccountFullAccess", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/fullAccess")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn create_email_mxplan_domain_disclaimer(req: CreateEmailMxplanDomainDisclai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailMxplanDomainDisclaimer", method: "Emailmxplan/CreateEmailMxplanDomainDisclaimer", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}/disclaimer")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn create_email_mxplan_external_contact(req: CreateEmailMxplanExternalContac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateEmailMxplanExternalContact", method: "Emailmxplan/CreateEmailMxplanExternalContact", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/externalContact")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -166,6 +172,7 @@ pub fn delete_email_mxplan_account(req: DeleteEmailMxplanAccountRequest) -> Emai
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanAccount", method: "Emailmxplan/DeleteEmailMxplanAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -185,6 +192,7 @@ pub fn delete_email_mxplan_account_alias(req: DeleteEmailMxplanAccountAliasReque
     distilled.push_label(mut target, "alias", req.alias)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanAccountAlias", method: "Emailmxplan/DeleteEmailMxplanAccountAlias", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/alias/{alias}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone())), ("ovh.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -206,6 +214,7 @@ pub fn delete_email_mxplan_account_full_access(req: DeleteEmailMxplanAccountFull
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/fullAccess/{allowedAccountId}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.allowed_account_id", .Int(req.allowed_account_id))
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanAccountFullAccess", method: "Emailmxplan/DeleteEmailMxplanAccountFullAccess", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("allowedAccountId", distilled.to_value(req.allowed_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn delete_email_mxplan_account_send_as(req: DeleteEmailMxplanAccountSendAsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendAs/{allowedAccountId}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.allowed_account_id", .Int(req.allowed_account_id))
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanAccountSendAs", method: "Emailmxplan/DeleteEmailMxplanAccountSendAs", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("allowedAccountId", distilled.to_value(req.allowed_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -248,6 +258,7 @@ pub fn delete_email_mxplan_account_send_on_behalf_to(req: DeleteEmailMxplanAccou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendOnBehalfTo/{allowedAccountId}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.allowed_account_id", .Int(req.allowed_account_id))
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanAccountSendOnBehalfTo", method: "Emailmxplan/DeleteEmailMxplanAccountSendOnBehalfTo", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("allowedAccountId", distilled.to_value(req.allowed_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -266,6 +277,7 @@ pub fn delete_email_mxplan_domain_disclaimer(req: DeleteEmailMxplanDomainDisclai
     target.push("/disclaimer")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanDomainDisclaimer", method: "Emailmxplan/DeleteEmailMxplanDomainDisclaimer", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}/disclaimer")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -283,6 +295,7 @@ pub fn delete_email_mxplan_external_contact(req: DeleteEmailMxplanExternalContac
     distilled.push_label(mut target, "externalEmailAddress", req.external_email_address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteEmailMxplanExternalContact", method: "Emailmxplan/DeleteEmailMxplanExternalContact", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/externalContact/{externalEmailAddress}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.external_email_address", .Str(req.external_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("externalEmailAddress", distilled.to_value(req.external_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -298,6 +311,7 @@ pub fn get_email_mxplan(req: GetEmailMxplanRequest) -> EmailMxplanServiceWithIAM
     distilled.push_label(mut target, "service", req.r#service)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplan", method: "Emailmxplan/GetEmailMxplan", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -315,6 +329,7 @@ pub fn get_email_mxplan_account(req: GetEmailMxplanAccountRequest) -> EmailMxpla
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccount", method: "Emailmxplan/GetEmailMxplanAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], ["passwordLastUpdate"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -334,6 +349,7 @@ pub fn get_email_mxplan_account_alias(req: GetEmailMxplanAccountAliasRequest) ->
     distilled.push_label(mut target, "alias", req.alias)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccountAlias", method: "Emailmxplan/GetEmailMxplanAccountAlias", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/alias/{alias}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone())), ("ovh.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccountAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -352,6 +368,7 @@ pub fn get_email_mxplan_account_diagnostic(req: GetEmailMxplanAccountDiagnosticR
     target.push("/diagnostic")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccountDiagnostic", method: "Emailmxplan/GetEmailMxplanAccountDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/diagnostic")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccountDiagnosis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -373,6 +390,7 @@ pub fn get_email_mxplan_account_full_access(req: GetEmailMxplanAccountFullAccess
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/fullAccess/{allowedAccountId}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.allowed_account_id", .Int(req.allowed_account_id))
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccountFullAccess", method: "Emailmxplan/GetEmailMxplanAccountFullAccess", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("allowedAccountId", distilled.to_value(req.allowed_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccountFullAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -394,6 +412,7 @@ pub fn get_email_mxplan_account_send_as(req: GetEmailMxplanAccountSendAsRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendAs/{allowedAccountId}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.allowed_account_id", .Int(req.allowed_account_id))
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccountSendAs", method: "Emailmxplan/GetEmailMxplanAccountSendAs", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("allowedAccountId", distilled.to_value(req.allowed_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccountSendAs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -415,6 +434,7 @@ pub fn get_email_mxplan_account_send_on_behalf_to(req: GetEmailMxplanAccountSend
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendOnBehalfTo/{allowedAccountId}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.allowed_account_id", .Int(req.allowed_account_id))
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccountSendOnBehalfTo", method: "Emailmxplan/GetEmailMxplanAccountSendOnBehalfTo", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("allowedAccountId", distilled.to_value(req.allowed_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccountSendOnBehalfTo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -436,6 +456,7 @@ pub fn get_email_mxplan_account_task(req: GetEmailMxplanAccountTaskRequest) -> E
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/account/{email}/task/{id}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanAccountTask", method: "Emailmxplan/GetEmailMxplanAccountTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -453,6 +474,7 @@ pub fn get_email_mxplan_domain(req: GetEmailMxplanDomainRequest) -> EmailMxplanD
     distilled.push_label(mut target, "domainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanDomain", method: "Emailmxplan/GetEmailMxplanDomain", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -471,6 +493,7 @@ pub fn get_email_mxplan_domain_disclaimer(req: GetEmailMxplanDomainDisclaimerReq
     target.push("/disclaimer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanDomainDisclaimer", method: "Emailmxplan/GetEmailMxplanDomainDisclaimer", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}/disclaimer")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProDisclaimer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -488,6 +511,7 @@ pub fn get_email_mxplan_external_contact(req: GetEmailMxplanExternalContactReque
     distilled.push_label(mut target, "externalEmailAddress", req.external_email_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanExternalContact", method: "Emailmxplan/GetEmailMxplanExternalContact", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/externalContact/{externalEmailAddress}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.external_email_address", .Str(req.external_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("externalEmailAddress", distilled.to_value(req.external_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanExternalContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -504,6 +528,7 @@ pub fn get_email_mxplan_server(req: GetEmailMxplanServerRequest) -> EmailMxplanS
     target.push("/server")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanServer", method: "Emailmxplan/GetEmailMxplanServer", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/server")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -523,6 +548,7 @@ pub fn get_email_mxplan_task(req: GetEmailMxplanTaskRequest) -> EmailProTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/email/mxplan/{service}/task/{id}")), ("ovh.service", .Str(req.r#service.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetEmailMxplanTask", method: "Emailmxplan/GetEmailMxplanTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -540,6 +566,7 @@ pub fn list_email_mxplan(req: ListEmailMxplanRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplan", method: "Emailmxplan/ListEmailMxplan", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -562,6 +589,7 @@ pub fn list_email_mxplan_account(req: ListEmailMxplanAccountRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccount", method: "Emailmxplan/ListEmailMxplanAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("id", distilled.told(req.id)), ("primaryEmailAddress", distilled.told(req.primary_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -580,6 +608,7 @@ pub fn list_email_mxplan_account_alias(req: ListEmailMxplanAccountAliasRequest) 
     target.push("/alias")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccountAlias", method: "Emailmxplan/ListEmailMxplanAccountAlias", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/alias")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -598,6 +627,7 @@ pub fn list_email_mxplan_account_capabilities(req: ListEmailMxplanAccountCapabil
     target.push("/capabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccountCapabilities", method: "Emailmxplan/ListEmailMxplanAccountCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/capabilities")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailMxplanAccountCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -616,6 +646,7 @@ pub fn list_email_mxplan_account_full_access(req: ListEmailMxplanAccountFullAcce
     target.push("/fullAccess")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccountFullAccess", method: "Emailmxplan/ListEmailMxplanAccountFullAccess", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/fullAccess")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -634,6 +665,7 @@ pub fn list_email_mxplan_account_send_as(req: ListEmailMxplanAccountSendAsReques
     target.push("/sendAs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccountSendAs", method: "Emailmxplan/ListEmailMxplanAccountSendAs", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendAs")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -652,6 +684,7 @@ pub fn list_email_mxplan_account_send_on_behalf_to(req: ListEmailMxplanAccountSe
     target.push("/sendOnBehalfTo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccountSendOnBehalfTo", method: "Emailmxplan/ListEmailMxplanAccountSendOnBehalfTo", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendOnBehalfTo")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -670,6 +703,7 @@ pub fn list_email_mxplan_account_task(req: ListEmailMxplanAccountTaskRequest) ->
     target.push("/task")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanAccountTask", method: "Emailmxplan/ListEmailMxplanAccountTask", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/task")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -689,6 +723,7 @@ pub fn list_email_mxplan_domain(req: ListEmailMxplanDomainRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanDomain", method: "Emailmxplan/ListEmailMxplanDomain", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -707,6 +742,7 @@ pub fn list_email_mxplan_domain_disclaimer_attribute(req: ListEmailMxplanDomainD
     target.push("/disclaimerAttribute")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanDomainDisclaimerAttribute", method: "Emailmxplan/ListEmailMxplanDomainDisclaimerAttribute", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}/disclaimerAttribute")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<EmailProDisclaimerAttributeEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -738,6 +774,7 @@ pub fn list_email_mxplan_external_contact(req: ListEmailMxplanExternalContactReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanExternalContact", method: "Emailmxplan/ListEmailMxplanExternalContact", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/externalContact")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("displayName", distilled.told(req.display_name)), ("externalEmailAddress", distilled.told(req.external_email_address)), ("firstName", distilled.told(req.first_name)), ("id", distilled.told(req.id)), ("lastName", distilled.told(req.last_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -754,6 +791,7 @@ pub fn list_email_mxplan_task(req: ListEmailMxplanTaskRequest) -> Vec<i64>
     target.push("/task")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListEmailMxplanTask", method: "Emailmxplan/ListEmailMxplanTask", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/task")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -785,6 +823,7 @@ pub fn put_email_mxplan(req: PutEmailMxplanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailMxplan", method: "Emailmxplan/PutEmailMxplan", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -819,6 +858,7 @@ pub fn put_email_mxplan_account(req: PutEmailMxplanAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailMxplanAccount", method: "Emailmxplan/PutEmailMxplanAccount", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -843,6 +883,7 @@ pub fn put_email_mxplan_domain(req: PutEmailMxplanDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailMxplanDomain", method: "Emailmxplan/PutEmailMxplanDomain", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -868,6 +909,7 @@ pub fn put_email_mxplan_domain_disclaimer(req: PutEmailMxplanDomainDisclaimerReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailMxplanDomainDisclaimer", method: "Emailmxplan/PutEmailMxplanDomainDisclaimer", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/domain/{domainName}/disclaimer")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -895,6 +937,7 @@ pub fn put_email_mxplan_external_contact(req: PutEmailMxplanExternalContactReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutEmailMxplanExternalContact", method: "Emailmxplan/PutEmailMxplanExternalContact", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/externalContact/{externalEmailAddress}")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.external_email_address", .Str(req.external_email_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("externalEmailAddress", distilled.to_value(req.external_email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -919,6 +962,7 @@ pub fn send_email_mxplan_account_as(req: SendEmailMxplanAccountAsRequest) -> Ema
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.SendEmailMxplanAccountAs", method: "Emailmxplan/SendEmailMxplanAccountAs", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendAs")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -943,6 +987,7 @@ pub fn send_email_mxplan_account_on_behalf_to(req: SendEmailMxplanAccountOnBehal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.SendEmailMxplanAccountOnBehalfTo", method: "Emailmxplan/SendEmailMxplanAccountOnBehalfTo", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/account/{email}/sendOnBehalfTo")), ("ovh.service", .Str(req.r#service.clone())), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<EmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -959,6 +1004,7 @@ pub fn update_email_mxplan_flags_on_all_accounts(req: UpdateEmailMxplanFlagsOnAl
     target.push("/updateFlagsOnAllAccounts")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.UpdateEmailMxplanFlagsOnAllAccounts", method: "Emailmxplan/UpdateEmailMxplanFlagsOnAllAccounts", system: "ovh-api", attributes: [("url.template", .Str("/email/mxplan/{service}/updateFlagsOnAllAccounts")), ("ovh.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

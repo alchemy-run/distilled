@@ -25,6 +25,7 @@ pub fn create_group_badge(req: CreateGroupBadgeRequest) -> APIEntitiesBadge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupBadge", method: "GitLabBadges/CreateGroupBadge", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/badges")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBadge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_project_badge(req: CreateProjectBadgeRequest) -> APIEntitiesBadge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectBadge", method: "GitLabBadges/CreateProjectBadge", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/badges")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBadge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_group_badge(req: DeleteGroupBadgeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/badges/{badge_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.badge_id", .Int(req.badge_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupBadge", method: "GitLabBadges/DeleteGroupBadge", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("badge_id", distilled.to_value(req.badge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn delete_project_badge(req: DeleteProjectBadgeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/badges/{badge_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.badge_id", .Int(req.badge_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectBadge", method: "GitLabBadges/DeleteProjectBadge", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("badge_id", distilled.to_value(req.badge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn get_group_badge(req: GetGroupBadgeRequest) -> APIEntitiesBadge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/badges/{badge_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.badge_id", .Int(req.badge_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBadge", method: "GitLabBadges/GetGroupBadge", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("badge_id", distilled.to_value(req.badge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBadge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -136,6 +141,7 @@ priv fn get_group_badges_linked(req: GetGroupBadgesRequest) -> (Vec<APIEntitiesB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBadges", method: "GitLabBadges/GetGroupBadges", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/badges")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_badges_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn get_group_badges_render(req: GetGroupBadgesRenderRequest) -> APIEntitiesB
     distilled.push_query(mut target, "image_url", req.image_url)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBadgesRender", method: "GitLabBadges/GetGroupBadgesRender", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/badges/render")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("link_url", distilled.to_value(req.link_url)), ("image_url", distilled.to_value(req.image_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBasicBadgeDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -215,6 +222,7 @@ pub fn get_project_badge(req: GetProjectBadgeRequest) -> APIEntitiesBadge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/badges/{badge_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.badge_id", .Int(req.badge_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBadge", method: "GitLabBadges/GetProjectBadge", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("badge_id", distilled.to_value(req.badge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBadge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -244,6 +252,7 @@ priv fn get_project_badges_linked(req: GetProjectBadgesRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBadges", method: "GitLabBadges/GetProjectBadges", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/badges")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_badges_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -304,6 +313,7 @@ pub fn get_project_badges_render(req: GetProjectBadgesRenderRequest) -> APIEntit
     distilled.push_query(mut target, "image_url", req.image_url)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectBadgesRender", method: "GitLabBadges/GetProjectBadgesRender", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/badges/render")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("link_url", distilled.to_value(req.link_url)), ("image_url", distilled.to_value(req.image_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBasicBadgeDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -331,6 +341,7 @@ pub fn put_group_badge(req: PutGroupBadgeRequest) -> APIEntitiesBadge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/badges/{badge_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.badge_id", .Int(req.badge_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupBadge", method: "GitLabBadges/PutGroupBadge", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("badge_id", distilled.to_value(req.badge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBadge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -358,6 +369,7 @@ pub fn put_project_badge(req: PutProjectBadgeRequest) -> APIEntitiesBadge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/badges/{badge_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.badge_id", .Int(req.badge_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectBadge", method: "GitLabBadges/PutProjectBadge", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("badge_id", distilled.to_value(req.badge_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBadge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

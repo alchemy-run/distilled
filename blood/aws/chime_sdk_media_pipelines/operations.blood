@@ -47,6 +47,7 @@ pub fn create_media_capture_pipeline(req: CreateMediaCapturePipelineRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaCapturePipeline", method: "ChimeSDKMediaPipelines/CreateMediaCapturePipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-capture-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken", "ExternalUserIds", "SinkArn", "SinkIamRoleArn", "SourceArn"], ["ExternalUserIds", "SinkArn", "SinkIamRoleArn", "SourceArn"], []) }
     match move distilled.execute(op, to, call, { f => create_media_capture_pipeline_match(f) }, { res, mode => distilled.json_body<CreateMediaCapturePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn create_media_concatenation_pipeline(req: CreateMediaConcatenationPipeline
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaConcatenationPipeline", method: "ChimeSDKMediaPipelines/CreateMediaConcatenationPipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-concatenation-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken", "Destination", "MediaPipelineArn"], ["Destination", "MediaPipelineArn"], []) }
     match move distilled.execute(op, to, call, { f => create_media_concatenation_pipeline_match(f) }, { res, mode => distilled.json_body<CreateMediaConcatenationPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn create_media_insights_pipeline(req: CreateMediaInsightsPipelineRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaInsightsPipeline", method: "ChimeSDKMediaPipelines/CreateMediaInsightsPipeline", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken", "Destination", "MediaInsightsPipelineConfigurationArn", "MediaInsightsRuntimeMetadata"], ["Destination", "MediaInsightsPipelineConfigurationArn", "MediaInsightsRuntimeMetadata", "MediaPipelineArn"], []) }
     match move distilled.execute(op, to, call, { f => create_media_insights_pipeline_match(f) }, { res, mode => distilled.json_body<CreateMediaInsightsPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn create_media_insights_pipeline_configuration(req: CreateMediaInsightsPipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaInsightsPipelineConfiguration", method: "ChimeSDKMediaPipelines/CreateMediaInsightsPipelineConfiguration", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipeline-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken", "Destination", "InsightsTarget", "ResourceAccessRoleArn"], ["Destination", "InsightsTarget", "MediaInsightsPipelineConfigurationArn", "ResourceAccessRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => create_media_insights_pipeline_configuration_match(f) }, { res, mode => distilled.json_body<CreateMediaInsightsPipelineConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn create_media_live_connector_pipeline(req: CreateMediaLiveConnectorPipelin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaLiveConnectorPipeline", method: "ChimeSDKMediaPipelines/CreateMediaLiveConnectorPipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-live-connector-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Arn", "ClientRequestToken", "ExternalUserIds", "Url"], ["Arn", "ExternalUserIds", "Url"], []) }
     match move distilled.execute(op, to, call, { f => create_media_live_connector_pipeline_match(f) }, { res, mode => distilled.json_body<CreateMediaLiveConnectorPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +328,7 @@ pub fn create_media_pipeline_kinesis_video_stream_pool(req: CreateMediaPipelineK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaPipelineKinesisVideoStreamPool", method: "ChimeSDKMediaPipelines/CreateMediaPipelineKinesisVideoStreamPool", system: "aws-api", attributes: [("url.template", .Str("/media-pipeline-kinesis-video-stream-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken"], ["PoolArn"], []) }
     match move distilled.execute(op, to, call, { f => create_media_pipeline_kinesis_video_stream_pool_match(f) }, { res, mode => distilled.json_body<CreateMediaPipelineKinesisVideoStreamPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +381,7 @@ pub fn create_media_stream_pipeline(req: CreateMediaStreamPipelineRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.CreateMediaStreamPipeline", method: "ChimeSDKMediaPipelines/CreateMediaStreamPipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-stream-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken", "SinkArn", "SourceArn"], ["SinkArn", "SourceArn"], []) }
     match move distilled.execute(op, to, call, { f => create_media_stream_pipeline_match(f) }, { res, mode => distilled.json_body<CreateMediaStreamPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +426,7 @@ pub fn delete_media_capture_pipeline(req: DeleteMediaCapturePipelineRequest) -> 
     distilled.push_label(mut target, "MediaPipelineId", req.media_pipeline_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.DeleteMediaCapturePipeline", method: "ChimeSDKMediaPipelines/DeleteMediaCapturePipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-capture-pipelines/{MediaPipelineId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MediaPipelineId", distilled.to_value(req.media_pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_media_capture_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +472,7 @@ pub fn delete_media_insights_pipeline_configuration(req: DeleteMediaInsightsPipe
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.DeleteMediaInsightsPipelineConfiguration", method: "ChimeSDKMediaPipelines/DeleteMediaInsightsPipelineConfiguration", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipeline-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_media_insights_pipeline_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +519,7 @@ pub fn delete_media_pipeline(req: DeleteMediaPipelineRequest) -> ()
     distilled.push_label(mut target, "MediaPipelineId", req.media_pipeline_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.DeleteMediaPipeline", method: "ChimeSDKMediaPipelines/DeleteMediaPipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-pipelines/{MediaPipelineId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MediaPipelineId", distilled.to_value(req.media_pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_media_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +566,7 @@ pub fn delete_media_pipeline_kinesis_video_stream_pool(req: DeleteMediaPipelineK
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.DeleteMediaPipelineKinesisVideoStreamPool", method: "ChimeSDKMediaPipelines/DeleteMediaPipelineKinesisVideoStreamPool", system: "aws-api", attributes: [("url.template", .Str("/media-pipeline-kinesis-video-stream-pools/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_media_pipeline_kinesis_video_stream_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +611,7 @@ pub fn get_media_capture_pipeline(req: GetMediaCapturePipelineRequest) -> GetMed
     distilled.push_label(mut target, "MediaPipelineId", req.media_pipeline_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.GetMediaCapturePipeline", method: "ChimeSDKMediaPipelines/GetMediaCapturePipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-capture-pipelines/{MediaPipelineId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MediaPipelineId", distilled.to_value(req.media_pipeline_id))], [], ["ExternalUserIds", "SinkArn", "SinkIamRoleArn", "SourceArn"], []) }
     match move distilled.execute(op, to, call, { f => get_media_capture_pipeline_match(f) }, { res, mode => distilled.json_body<GetMediaCapturePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +655,7 @@ pub fn get_media_insights_pipeline_configuration(req: GetMediaInsightsPipelineCo
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.GetMediaInsightsPipelineConfiguration", method: "ChimeSDKMediaPipelines/GetMediaInsightsPipelineConfiguration", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipeline-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["Destination", "InsightsTarget", "MediaInsightsPipelineConfigurationArn", "ResourceAccessRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => get_media_insights_pipeline_configuration_match(f) }, { res, mode => distilled.json_body<GetMediaInsightsPipelineConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +699,7 @@ pub fn get_media_pipeline(req: GetMediaPipelineRequest) -> GetMediaPipelineRespo
     distilled.push_label(mut target, "MediaPipelineId", req.media_pipeline_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.GetMediaPipeline", method: "ChimeSDKMediaPipelines/GetMediaPipeline", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-pipelines/{MediaPipelineId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MediaPipelineId", distilled.to_value(req.media_pipeline_id))], [], ["Arn", "Destination", "ExternalUserIds", "MediaInsightsPipelineConfigurationArn", "MediaInsightsRuntimeMetadata", "MediaPipelineArn", "SinkArn", "SinkIamRoleArn", "SourceArn", "Url"], []) }
     match move distilled.execute(op, to, call, { f => get_media_pipeline_match(f) }, { res, mode => distilled.json_body<GetMediaPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +743,7 @@ pub fn get_media_pipeline_kinesis_video_stream_pool(req: GetMediaPipelineKinesis
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.GetMediaPipelineKinesisVideoStreamPool", method: "ChimeSDKMediaPipelines/GetMediaPipelineKinesisVideoStreamPool", system: "aws-api", attributes: [("url.template", .Str("/media-pipeline-kinesis-video-stream-pools/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["PoolArn"], []) }
     match move distilled.execute(op, to, call, { f => get_media_pipeline_kinesis_video_stream_pool_match(f) }, { res, mode => distilled.json_body<GetMediaPipelineKinesisVideoStreamPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +789,7 @@ pub fn get_speaker_search_task(req: GetSpeakerSearchTaskRequest) -> GetSpeakerSe
     distilled.push_label(mut target, "SpeakerSearchTaskId", req.speaker_search_task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.GetSpeakerSearchTask", method: "ChimeSDKMediaPipelines/GetSpeakerSearchTask", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("SpeakerSearchTaskId", distilled.to_value(req.speaker_search_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_speaker_search_task_match(f) }, { res, mode => distilled.json_body<GetSpeakerSearchTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +835,7 @@ pub fn get_voice_tone_analysis_task(req: GetVoiceToneAnalysisTaskRequest) -> Get
     distilled.push_label(mut target, "VoiceToneAnalysisTaskId", req.voice_tone_analysis_task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.GetVoiceToneAnalysisTask", method: "ChimeSDKMediaPipelines/GetVoiceToneAnalysisTask", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("VoiceToneAnalysisTaskId", distilled.to_value(req.voice_tone_analysis_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_tone_analysis_task_match(f) }, { res, mode => distilled.json_body<GetVoiceToneAnalysisTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +882,7 @@ pub fn list_media_capture_pipelines(req: ListMediaCapturePipelinesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.ListMediaCapturePipelines", method: "ChimeSDKMediaPipelines/ListMediaCapturePipelines", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-capture-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_media_capture_pipelines_match(f) }, { res, mode => distilled.json_body<ListMediaCapturePipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +945,7 @@ pub fn list_media_insights_pipeline_configurations(req: ListMediaInsightsPipelin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.ListMediaInsightsPipelineConfigurations", method: "ChimeSDKMediaPipelines/ListMediaInsightsPipelineConfigurations", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipeline-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["MediaInsightsPipelineConfigurationArn"], []) }
     match move distilled.execute(op, to, call, { f => list_media_insights_pipeline_configurations_match(f) }, { res, mode => distilled.json_body<ListMediaInsightsPipelineConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1008,7 @@ pub fn list_media_pipeline_kinesis_video_stream_pools(req: ListMediaPipelineKine
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.ListMediaPipelineKinesisVideoStreamPools", method: "ChimeSDKMediaPipelines/ListMediaPipelineKinesisVideoStreamPools", system: "aws-api", attributes: [("url.template", .Str("/media-pipeline-kinesis-video-stream-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["PoolArn"], []) }
     match move distilled.execute(op, to, call, { f => list_media_pipeline_kinesis_video_stream_pools_match(f) }, { res, mode => distilled.json_body<ListMediaPipelineKinesisVideoStreamPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1071,7 @@ pub fn list_media_pipelines(req: ListMediaPipelinesRequest) -> ListMediaPipeline
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.ListMediaPipelines", method: "ChimeSDKMediaPipelines/ListMediaPipelines", system: "aws-api", attributes: [("url.template", .Str("/sdk-media-pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_media_pipelines_match(f) }, { res, mode => distilled.json_body<ListMediaPipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1131,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "arn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.ListTagsForResource", method: "ChimeSDKMediaPipelines/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1191,7 @@ pub fn start_speaker_search_task(req: StartSpeakerSearchTaskRequest) -> StartSpe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.StartSpeakerSearchTask", method: "ChimeSDKMediaPipelines/StartSpeakerSearchTask", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines/{Identifier}/speaker-search-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], ["ClientRequestToken", "VoiceProfileDomainArn"], [], []) }
     match move distilled.execute(op, to, call, { f => start_speaker_search_task_match(f) }, { res, mode => distilled.json_body<StartSpeakerSearchTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1254,7 @@ pub fn start_voice_tone_analysis_task(req: StartVoiceToneAnalysisTaskRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.StartVoiceToneAnalysisTask", method: "ChimeSDKMediaPipelines/StartVoiceToneAnalysisTask", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], ["ClientRequestToken"], [], []) }
     match move distilled.execute(op, to, call, { f => start_voice_tone_analysis_task_match(f) }, { res, mode => distilled.json_body<StartVoiceToneAnalysisTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1304,7 @@ pub fn stop_speaker_search_task(req: StopSpeakerSearchTaskRequest) -> ()
     target.push("?operation=stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.StopSpeakerSearchTask", method: "ChimeSDKMediaPipelines/StopSpeakerSearchTask", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("SpeakerSearchTaskId", distilled.to_value(req.speaker_search_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_speaker_search_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1329,6 +1354,7 @@ pub fn stop_voice_tone_analysis_task(req: StopVoiceToneAnalysisTaskRequest) -> (
     target.push("?operation=stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.StopVoiceToneAnalysisTask", method: "ChimeSDKMediaPipelines/StopVoiceToneAnalysisTask", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("VoiceToneAnalysisTaskId", distilled.to_value(req.voice_tone_analysis_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_voice_tone_analysis_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1407,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.TagResource", method: "ChimeSDKMediaPipelines/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1458,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.UntagResource", method: "ChimeSDKMediaPipelines/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1484,6 +1512,7 @@ pub fn update_media_insights_pipeline_configuration(req: UpdateMediaInsightsPipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.UpdateMediaInsightsPipelineConfiguration", method: "ChimeSDKMediaPipelines/UpdateMediaInsightsPipelineConfiguration", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipeline-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], ["Destination", "InsightsTarget", "ResourceAccessRoleArn"], ["Destination", "InsightsTarget", "MediaInsightsPipelineConfigurationArn", "ResourceAccessRoleArn"], []) }
     match move distilled.execute(op, to, call, { f => update_media_insights_pipeline_configuration_match(f) }, { res, mode => distilled.json_body<UpdateMediaInsightsPipelineConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1536,6 +1565,7 @@ pub fn update_media_insights_pipeline_status(req: UpdateMediaInsightsPipelineSta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.UpdateMediaInsightsPipelineStatus", method: "ChimeSDKMediaPipelines/UpdateMediaInsightsPipelineStatus", system: "aws-api", attributes: [("url.template", .Str("/media-insights-pipeline-status/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_media_insights_pipeline_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1618,7 @@ pub fn update_media_pipeline_kinesis_video_stream_pool(req: UpdateMediaPipelineK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMediaPipelines.UpdateMediaPipelineKinesisVideoStreamPool", method: "ChimeSDKMediaPipelines/UpdateMediaPipelineKinesisVideoStreamPool", system: "aws-api", attributes: [("url.template", .Str("/media-pipeline-kinesis-video-stream-pools/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["PoolArn"], []) }
     match move distilled.execute(op, to, call, { f => update_media_pipeline_kinesis_video_stream_pool_match(f) }, { res, mode => distilled.json_body<UpdateMediaPipelineKinesisVideoStreamPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateCertificate", method: "Certificates/CreateCertificate", system: "dokploy-api", attributes: [("url.template", .Str("/certificates.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["privateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteCertificate", method: "Certificates/DeleteCertificate", system: "dokploy-api", attributes: [("url.template", .Str("/certificates.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> std.json.Value
     distilled.push_query(mut target, "certificateId", req.certificate_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCertificate", method: "Certificates/GetCertificate", system: "dokploy-api", attributes: [("url.template", .Str("/certificates.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateId", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> std.json.Value
     let target: str = "/certificates.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListCertificates", method: "Certificates/ListCertificates", system: "dokploy-api", attributes: [("url.template", .Str("/certificates.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificates_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +148,7 @@ pub fn update_certificate(req: UpdateCertificateRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateCertificate", method: "Certificates/UpdateCertificate", system: "dokploy-api", attributes: [("url.template", .Str("/certificates.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["privateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

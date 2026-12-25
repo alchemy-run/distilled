@@ -17,6 +17,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "Computeschedule.ListOperations", method: "Computeschedule/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ComputeSchedule/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -78,6 +79,7 @@ pub fn scheduled_actions_virtual_machines_cancel_operations(req: ScheduledAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesCancelOperations", method: "Computeschedule/ScheduledActionsVirtualMachinesCancelOperations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesCancelOperations")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +108,7 @@ pub fn scheduled_actions_virtual_machines_execute_create(req: ScheduledActionsVi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesExecuteCreate", method: "Computeschedule/ScheduledActionsVirtualMachinesExecuteCreate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesExecuteCreate")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -134,6 +137,7 @@ pub fn scheduled_actions_virtual_machines_execute_deallocate(req: ScheduledActio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesExecuteDeallocate", method: "Computeschedule/ScheduledActionsVirtualMachinesExecuteDeallocate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesExecuteDeallocate")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeallocateResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +167,7 @@ pub fn scheduled_actions_virtual_machines_execute_delete(req: ScheduledActionsVi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesExecuteDelete", method: "Computeschedule/ScheduledActionsVirtualMachinesExecuteDelete", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesExecuteDelete")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +196,7 @@ pub fn scheduled_actions_virtual_machines_execute_hibernate(req: ScheduledAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesExecuteHibernate", method: "Computeschedule/ScheduledActionsVirtualMachinesExecuteHibernate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesExecuteHibernate")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HibernateResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +225,7 @@ pub fn scheduled_actions_virtual_machines_execute_start(req: ScheduledActionsVir
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesExecuteStart", method: "Computeschedule/ScheduledActionsVirtualMachinesExecuteStart", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesExecuteStart")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn scheduled_actions_virtual_machines_get_operation_errors(req: ScheduledAct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesGetOperationErrors", method: "Computeschedule/ScheduledActionsVirtualMachinesGetOperationErrors", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesGetOperationErrors")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +280,7 @@ pub fn scheduled_actions_virtual_machines_get_operation_status(req: ScheduledAct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesGetOperationStatus", method: "Computeschedule/ScheduledActionsVirtualMachinesGetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesGetOperationStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +310,7 @@ pub fn scheduled_actions_virtual_machines_submit_deallocate(req: ScheduledAction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesSubmitDeallocate", method: "Computeschedule/ScheduledActionsVirtualMachinesSubmitDeallocate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesSubmitDeallocate")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeallocateResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -330,6 +340,7 @@ pub fn scheduled_actions_virtual_machines_submit_hibernate(req: ScheduledActions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesSubmitHibernate", method: "Computeschedule/ScheduledActionsVirtualMachinesSubmitHibernate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesSubmitHibernate")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HibernateResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -359,6 +370,7 @@ pub fn scheduled_actions_virtual_machines_submit_start(req: ScheduledActionsVirt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Computeschedule.ScheduledActionsVirtualMachinesSubmitStart", method: "Computeschedule/ScheduledActionsVirtualMachinesSubmitStart", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ComputeSchedule/locations/{locationparameter}/virtualMachinesSubmitStart")), ("azure.resource_provider.namespace", .Str("Microsoft.ComputeSchedule")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.locationparameter", .Str(req.locationparameter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationparameter", distilled.to_value(req.locationparameter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartResourceOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

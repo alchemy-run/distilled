@@ -19,6 +19,7 @@ pub fn list_quota_limits(req: ListQuotaLimitsRequest) -> Vec<QuotaLimitsResponse
     target.push("/quota_limits/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListQuotaLimits", method: "QuotaLimits/ListQuotaLimits", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/quota_limits/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<QuotaLimitsResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

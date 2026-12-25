@@ -39,6 +39,7 @@ pub fn create_team_lbac_rule(req: CreateTeamLBACRuleRequest) -> TeamLBACRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateTeamLBACRule", method: "GrafanaIamV0alpha1/CreateTeamLBACRule", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TeamLBACRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn delete_team_lbac_rule(req: DeleteTeamLBACRuleRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteTeamLBACRule", method: "GrafanaIamV0alpha1/DeleteTeamLBACRule", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn get_api_resources(req: GetAPIResourcesRequest) -> APIResourceList
     let target: str = "/apis/iam.grafana.app/v0alpha1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetAPIResources", method: "GrafanaIamV0alpha1/GetAPIResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn get_apis_iam_grafana_app_v0alpha1_namespace_teamlbacusage(req: GetApisIam
     target.push("/teamlbacusage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusage", method: "GrafanaIamV0alpha1/GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusage", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacusage")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<GetApisIamGrafanaAppV0alpha1NamespaceTeamlbacusageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn get_display_mapping(req: GetDisplayMappingRequest) -> DisplayList
     for item in req.key { distilled.push_query(mut target, "key", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetDisplayMapping", method: "GrafanaIamV0alpha1/GetDisplayMapping", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/display")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DisplayList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn get_team_lbac_rule(req: GetTeamLBACRuleRequest) -> TeamLBACRule
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetTeamLBACRule", method: "GrafanaIamV0alpha1/GetTeamLBACRule", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TeamLBACRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -159,6 +165,7 @@ pub fn get_team_lbac_rule_for_subject(req: GetTeamLBACRuleForSubjectRequest) -> 
     target.push("/for-subject")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Grafana.GetTeamLBACRuleForSubject", method: "GrafanaIamV0alpha1/GetTeamLBACRuleForSubject", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/{name}/for-subject")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -178,6 +185,7 @@ pub fn get_team_lbac_rule_for_subject_with_path(req: GetTeamLBACRuleForSubjectWi
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Grafana.GetTeamLBACRuleForSubjectWithPath", method: "GrafanaIamV0alpha1/GetTeamLBACRuleForSubjectWithPath", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/{name}/for-subject/{path}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone())), ("grafana.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -192,6 +200,7 @@ pub fn get_who_am_i(req: GetWhoAmIRequest) -> CurrentUserInfo
     let target: str = "/apis/iam.grafana.app/v0alpha1/whoami"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetWhoAmI", method: "GrafanaIamV0alpha1/GetWhoAmI", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/whoami"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CurrentUserInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -223,6 +232,7 @@ pub fn list_auth_info_search_v0alpha1(req: ListAuthInfoSearchV0alpha1Request) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListAuthInfoSearchV0alpha1", method: "GrafanaIamV0alpha1/ListAuthInfoSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/authinfos/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -254,6 +264,7 @@ pub fn list_external_group_mapping_search_v0alpha1(req: ListExternalGroupMapping
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListExternalGroupMappingSearchV0alpha1", method: "GrafanaIamV0alpha1/ListExternalGroupMappingSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/externalgroupmappings/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -285,6 +296,7 @@ pub fn list_global_role_binding_search_v0alpha1(req: ListGlobalRoleBindingSearch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListGlobalRoleBindingSearchV0alpha1", method: "GrafanaIamV0alpha1/ListGlobalRoleBindingSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/globalrolebindings/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -316,6 +328,7 @@ pub fn list_role_binding_search_v0alpha1(req: ListRoleBindingSearchV0alpha1Reque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListRoleBindingSearchV0alpha1", method: "GrafanaIamV0alpha1/ListRoleBindingSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/rolebindings/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -347,6 +360,7 @@ pub fn list_role_search_v0alpha1(req: ListRoleSearchV0alpha1Request) -> SearchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListRoleSearchV0alpha1", method: "GrafanaIamV0alpha1/ListRoleSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/roles/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -378,6 +392,7 @@ pub fn list_service_account_search_v0alpha1(req: ListServiceAccountSearchV0alpha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListServiceAccountSearchV0alpha1", method: "GrafanaIamV0alpha1/ListServiceAccountSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/serviceaccounts/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -409,6 +424,7 @@ pub fn list_team_binding_search_v0alpha1(req: ListTeamBindingSearchV0alpha1Reque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListTeamBindingSearchV0alpha1", method: "GrafanaIamV0alpha1/ListTeamBindingSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teambindings/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -449,6 +465,7 @@ pub fn list_team_lbac_rule(req: ListTeamLBACRuleRequest) -> TeamLBACRuleList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListTeamLBACRule", method: "GrafanaIamV0alpha1/ListTeamLBACRule", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TeamLBACRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -480,6 +497,7 @@ pub fn list_team_lbac_rule_search_v0alpha1(req: ListTeamLBACRuleSearchV0alpha1Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListTeamLBACRuleSearchV0alpha1", method: "GrafanaIamV0alpha1/ListTeamLBACRuleSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -511,6 +529,7 @@ pub fn list_team_search_v0alpha1(req: ListTeamSearchV0alpha1Request) -> SearchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListTeamSearchV0alpha1", method: "GrafanaIamV0alpha1/ListTeamSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teams/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -542,6 +561,7 @@ pub fn list_user_search_v0alpha1(req: ListUserSearchV0alpha1Request) -> SearchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListUserSearchV0alpha1", method: "GrafanaIamV0alpha1/ListUserSearchV0alpha1", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/users/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -581,6 +601,7 @@ pub fn replace_team_lbac_rule(req: ReplaceTeamLBACRuleRequest) -> TeamLBACRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceTeamLBACRule", method: "GrafanaIamV0alpha1/ReplaceTeamLBACRule", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TeamLBACRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -613,6 +634,7 @@ pub fn update_team_lbac_rule(req: UpdateTeamLBACRuleRequest) -> TeamLBACRule
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdateTeamLBACRule", method: "GrafanaIamV0alpha1/UpdateTeamLBACRule", system: "grafana-api", attributes: [("url.template", .Str("/apis/iam.grafana.app/v0alpha1/namespaces/{namespace}/teamlbacrules/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TeamLBACRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

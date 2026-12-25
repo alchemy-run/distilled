@@ -28,6 +28,7 @@ pub fn create_vulnerability_discovery_repository(req: CreateVulnerabilityDiscove
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityDiscoveryRepository", method: "ManagedDefense/CreateVulnerabilityDiscoveryRepository", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/repos")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<CreateRepositoryResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_vulnerability_discovery_repository_token(req: CreateVulnerabilityD
     target.push("/token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityDiscoveryRepositoryToken", method: "ManagedDefense/CreateVulnerabilityDiscoveryRepositoryToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/token")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("repo_id", distilled.to_value(req.repo_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVulnerabilityDiscoveryRepositoryTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_vulnerability_discovery_scan(req: CreateVulnerabilityDiscoveryScan
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVulnerabilityDiscoveryScan", method: "ManagedDefense/CreateVulnerabilityDiscoveryScan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/scans")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateVulnerabilityDiscoveryScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn get_vulnerability_discovery_report(req: GetVulnerabilityDiscoveryReportRe
     target.push("/report")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityDiscoveryReport", method: "ManagedDefense/GetVulnerabilityDiscoveryReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/scans/{scan_id}/report")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.repo_id", .Str(req.repo_id.clone())), ("cloudflare.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("repo_id", distilled.to_value(req.repo_id)), ("scan_id", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityDiscoveryReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_vulnerability_discovery_repository(req: GetVulnerabilityDiscoveryRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityDiscoveryRepository", method: "ManagedDefense/GetVulnerabilityDiscoveryRepository", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("repo_id", distilled.to_value(req.repo_id)), ("scan_limit", distilled.told(req.scan_limit)), ("scan_cursor", distilled.told(req.scan_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityDiscoveryRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn get_vulnerability_discovery_scan(req: GetVulnerabilityDiscoveryScanReques
     distilled.push_label(mut target, "scan_id", req.scan_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityDiscoveryScan", method: "ManagedDefense/GetVulnerabilityDiscoveryScan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("scan_id", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityDiscoveryScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -156,6 +162,7 @@ pub fn get_vulnerability_discovery_scan_report(req: GetVulnerabilityDiscoverySca
     target.push("/report")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVulnerabilityDiscoveryScanReport", method: "ManagedDefense/GetVulnerabilityDiscoveryScanReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}/report")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("scan_id", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityDiscoveryScanReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -182,6 +189,7 @@ priv fn list_vulnerability_discovery_repositories_linked(req: ListVulnerabilityD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVulnerabilityDiscoveryRepositories", method: "ManagedDefense/ListVulnerabilityDiscoveryRepositories", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/repos")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_vulnerability_discovery_repositories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -255,6 +263,7 @@ priv fn list_vulnerability_discovery_scans_linked(req: ListVulnerabilityDiscover
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVulnerabilityDiscoveryScans", method: "ManagedDefense/ListVulnerabilityDiscoveryScans", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/managed-defense/vulnerability-discovery/scans")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("status", distilled.told(req.status)), ("repo", distilled.told(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_vulnerability_discovery_scans_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

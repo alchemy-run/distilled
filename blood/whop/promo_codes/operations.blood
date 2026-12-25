@@ -25,6 +25,7 @@ pub fn activate_promo_code(req: ActivatePromoCodeRequest) -> PromoCode
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ActivatePromoCode", method: "PromoCodes/ActivatePromoCode", system: "whop-api", attributes: [("url.template", .Str("/promo_codes/{id}/activate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_promo_code_match(f) }, { res, mode => distilled.json_body<PromoCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_promo_code(req: CreatePromoCodeRequest) -> PromoCode
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreatePromoCode", method: "PromoCodes/CreatePromoCode", system: "whop-api", attributes: [("url.template", .Str("/promo_codes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_promo_code_match(f) }, { res, mode => distilled.json_body<PromoCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn deactivate_promo_code(req: DeactivatePromoCodeRequest) -> PromoCode
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.DeactivatePromoCode", method: "PromoCodes/DeactivatePromoCode", system: "whop-api", attributes: [("url.template", .Str("/promo_codes/{id}/deactivate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_promo_code_match(f) }, { res, mode => distilled.json_body<PromoCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +118,7 @@ pub fn delete_promo_code(req: DeletePromoCodeRequest) -> DeletePromoCodeResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeletePromoCode", method: "PromoCodes/DeletePromoCode", system: "whop-api", attributes: [("url.template", .Str("/promo_codes/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<DeletePromoCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn get_promo_code(req: GetPromoCodeRequest) -> PromoCode
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPromoCode", method: "PromoCodes/GetPromoCode", system: "whop-api", attributes: [("url.template", .Str("/promo_codes/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_promo_code_match(f) }, { res, mode => distilled.json_body<PromoCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +200,7 @@ pub fn list_promo_codes(req: ListPromoCodesRequest) -> ListPromoCodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPromoCodes", method: "PromoCodes/ListPromoCodes", system: "whop-api", attributes: [("url.template", .Str("/promo_codes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("status", distilled.told(req.status)), ("product_ids", distilled.told(req.product_ids)), ("variant_ids", distilled.told(req.variant_ids)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_promo_codes_match(f) }, { res, mode => distilled.json_body<ListPromoCodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

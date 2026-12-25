@@ -37,6 +37,7 @@ pub fn activate_email_contact(req: ActivateEmailContactRequest) -> ()
     distilled.push_label(mut target, "code", "${req.code.expose()}")?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.ActivateEmailContact", method: "NotificationsContacts/ActivateEmailContact", system: "aws-api", attributes: [("url.template", .Str("/emailcontacts/{arn}/activate/{code}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("code", distilled.told_secret(true))], ["code"], [], []) }
     match move distilled.execute(op, to, call, { f => activate_email_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_email_contact(req: CreateEmailContactRequest) -> CreateEmailContac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.CreateEmailContact", method: "NotificationsContacts/CreateEmailContact", system: "aws-api", attributes: [("url.template", .Str("/2022-09-19/emailcontacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_contact_match(f) }, { res, mode => distilled.json_body<CreateEmailContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn delete_email_contact(req: DeleteEmailContactRequest) -> ()
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.DeleteEmailContact", method: "NotificationsContacts/DeleteEmailContact", system: "aws-api", attributes: [("url.template", .Str("/emailcontacts/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn get_email_contact(req: GetEmailContactRequest) -> GetEmailContactResponse
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.GetEmailContact", method: "NotificationsContacts/GetEmailContact", system: "aws-api", attributes: [("url.template", .Str("/emailcontacts/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], ["address", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_email_contact_match(f) }, { res, mode => distilled.json_body<GetEmailContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn list_email_contacts(req: ListEmailContactsRequest) -> ListEmailContactsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.ListEmailContacts", method: "NotificationsContacts/ListEmailContacts", system: "aws-api", attributes: [("url.template", .Str("/emailcontacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["address", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_email_contacts_match(f) }, { res, mode => distilled.json_body<ListEmailContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +279,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.ListTagsForResource", method: "NotificationsContacts/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +322,7 @@ pub fn send_activation_code(req: SendActivationCodeRequest) -> ()
     target.push("/activate/send")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.SendActivationCode", method: "NotificationsContacts/SendActivationCode", system: "aws-api", attributes: [("url.template", .Str("/2022-10-31/emailcontacts/{arn}/activate/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_activation_code_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +368,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.TagResource", method: "NotificationsContacts/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +408,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NotificationsContacts.UntagResource", method: "NotificationsContacts/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

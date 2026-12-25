@@ -21,6 +21,7 @@ pub fn get_plugin_delivery(req: GetPluginDeliveryRequest) -> PluginDeliveryDetai
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetPluginDelivery", method: "PluginDeliveries/GetPluginDelivery", system: "entire-api", attributes: [("url.template", .Str("/api/v1/ci/plugins/{plugin}/deliveries/{id}")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginDeliveryDetailView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn list_plugin_deliveries(req: ListPluginDeliveriesRequest) -> ListPluginDel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginDeliveries", method: "PluginDeliveries/ListPluginDeliveries", system: "entire-api", attributes: [("url.template", .Str("/api/v1/ci/plugins/{plugin}/deliveries")), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("installation_id", distilled.told(req.installation_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListPluginDeliveriesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -107,6 +109,7 @@ pub fn redeliver_plugin_delivery(req: RedeliverPluginDeliveryRequest) -> PluginD
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.RedeliverPluginDelivery", method: "PluginDeliveries/RedeliverPluginDelivery", system: "entire-api", attributes: [("url.template", .Str("/api/v1/ci/plugins/{plugin}/deliveries/{id}/redeliver")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginDeliveryView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

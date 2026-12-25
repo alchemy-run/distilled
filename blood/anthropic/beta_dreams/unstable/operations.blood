@@ -34,6 +34,7 @@ pub fn archive_dream(req: ArchiveDreamRequest) -> BetaDream
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveDream", method: "BetaDreams/ArchiveDream", system: "anthropic-api", attributes: [("url.template", .Str("/v1/dreams/{dream_id}/archive")), ("anthropic.dream_id", .Str(req.dream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dream_id", distilled.to_value(req.dream_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaDream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn cancel_dream(req: CancelDreamRequest) -> BetaDream
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.CancelDream", method: "BetaDreams/CancelDream", system: "anthropic-api", attributes: [("url.template", .Str("/v1/dreams/{dream_id}/cancel")), ("anthropic.dream_id", .Str(req.dream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dream_id", distilled.to_value(req.dream_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaDream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn create_dream(req: CreateDreamRequest) -> BetaDream
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateDream", method: "BetaDreams/CreateDream", system: "anthropic-api", attributes: [("url.template", .Str("/v1/dreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaDream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -138,6 +141,7 @@ pub fn get_dream(req: GetDreamRequest) -> BetaDream
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetDream", method: "BetaDreams/GetDream", system: "anthropic-api", attributes: [("url.template", .Str("/v1/dreams/{dream_id}")), ("anthropic.dream_id", .Str(req.dream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dream_id", distilled.to_value(req.dream_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaDream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -185,6 +189,7 @@ pub fn list_dreams(req: ListDreamsRequest) -> BetaListDreamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListDreams", method: "BetaDreams/ListDreams", system: "anthropic-api", attributes: [("url.template", .Str("/v1/dreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("statuses[]", distilled.told(req.statuses_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListDreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

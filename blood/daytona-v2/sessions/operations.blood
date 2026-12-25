@@ -37,6 +37,7 @@ pub fn create_session(req: CreateSessionRequest) -> SessionDto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateSession", method: "Sessions/CreateSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<SessionDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteSession", method: "Sessions/DeleteSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/sessions/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn get_session(req: GetSessionRequest) -> SessionDto
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetSession", method: "Sessions/GetSession", system: "daytona-v2-api", attributes: [("url.template", .Str("/sessions/{id}")), ("daytona_v2.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<SessionDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +105,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> SessionListResponse
     let target: str = "/sessions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListSessions", method: "Sessions/ListSessions", system: "daytona-v2-api", attributes: [("url.template", .Str("/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { res, mode => distilled.json_body<SessionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)

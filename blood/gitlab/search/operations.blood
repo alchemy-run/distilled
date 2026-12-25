@@ -17,6 +17,7 @@ pub fn get_admin_search_migration(req: GetAdminSearchMigrationRequest) -> APIEnt
     distilled.push_label(mut target, "migration_id", req.migration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminSearchMigration", method: "GitLabSearch/GetAdminSearchMigration", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/search/migrations/{migration_id}")), ("gitlab.migration_id", .Str(req.migration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("migration_id", distilled.to_value(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSearchMigration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -32,6 +33,7 @@ pub fn get_admin_search_migrations(req: GetAdminSearchMigrationsRequest) -> Vec<
     let target: str = "/api/v4/admin/search/migrations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminSearchMigrations", method: "GitLabSearch/GetAdminSearchMigrations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/search/migrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesSearchMigration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -114,6 +116,7 @@ priv fn get_api_v4_groups_id_dash_search_linked(req: GetApiV4GroupsIdDashSearchR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashSearch", method: "GitLabSearch/GetApiV4GroupsIdDashSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/(-/)search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.to_value(req.search)), ("scope", distilled.to_value(req.r#scope)), ("state", distilled.told(req.state)), ("confidential", distilled.told(req.confidential)), ("type", distilled.told(req.r#type)), ("include_archived", distilled.told(req.include_archived)), ("fields", distilled.told(req.fields)), ("exclude_forks", distilled.told(req.exclude_forks)), ("num_context_lines", distilled.told(req.num_context_lines)), ("regex", distilled.told(req.regex)), ("source_branch", distilled.told(req.source_branch)), ("target_branch", distilled.told(req.target_branch)), ("author_username", distilled.told(req.author_username)), ("label_name", distilled.told(req.label_name)), ("not", distilled.told(req.not)), ("not[source_branch]", distilled.told(req.not_source_branch_)), ("not[target_branch]", distilled.told(req.not_target_branch_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_api_v4_groups_id_dash_search_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -246,6 +249,7 @@ priv fn get_api_v4_projects_id_dash_search_linked(req: GetApiV4ProjectsIdDashSea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashSearch", method: "GitLabSearch/GetApiV4ProjectsIdDashSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/(-/)search")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.to_value(req.search)), ("scope", distilled.to_value(req.r#scope)), ("ref", distilled.told(req.ref)), ("state", distilled.told(req.state)), ("confidential", distilled.told(req.confidential)), ("type", distilled.told(req.r#type)), ("fields", distilled.told(req.fields)), ("num_context_lines", distilled.told(req.num_context_lines)), ("regex", distilled.told(req.regex)), ("source_branch", distilled.told(req.source_branch)), ("target_branch", distilled.told(req.target_branch)), ("author_username", distilled.told(req.author_username)), ("label_name", distilled.told(req.label_name)), ("not", distilled.told(req.not)), ("not[source_branch]", distilled.told(req.not_source_branch_)), ("not[target_branch]", distilled.told(req.not_target_branch_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_api_v4_projects_id_dash_search_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -341,6 +345,7 @@ pub fn get_api_v4_projects_id_dash_search_semantic(req: GetApiV4ProjectsIdDashSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdDashSearchSemantic", method: "GitLabSearch/GetApiV4ProjectsIdDashSearchSemantic", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/(-/)search/semantic")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("q", distilled.to_value(req.q)), ("directory_path", distilled.told(req.directory_path)), ("knn", distilled.told(req.knn)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiSemanticCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -421,6 +426,7 @@ priv fn get_search_linked(req: GetSearchRequest) -> (Vec<GetSearchResponseBodyIt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetSearch", method: "GitLabSearch/GetSearch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.to_value(req.search)), ("scope", distilled.to_value(req.r#scope)), ("state", distilled.told(req.state)), ("confidential", distilled.told(req.confidential)), ("type", distilled.told(req.r#type)), ("include_archived", distilled.told(req.include_archived)), ("fields", distilled.told(req.fields)), ("exclude_forks", distilled.told(req.exclude_forks)), ("num_context_lines", distilled.told(req.num_context_lines)), ("regex", distilled.told(req.regex)), ("source_branch", distilled.told(req.source_branch)), ("target_branch", distilled.told(req.target_branch)), ("author_username", distilled.told(req.author_username)), ("label_name", distilled.told(req.label_name)), ("not", distilled.told(req.not)), ("not[source_branch]", distilled.told(req.not_source_branch_)), ("not[target_branch]", distilled.told(req.not_target_branch_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_search_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

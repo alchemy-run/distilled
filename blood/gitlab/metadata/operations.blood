@@ -16,6 +16,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> APIEntitiesMetadata
     let target: str = "/api/v4/metadata"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetMetadata", method: "GitLabMetadata/GetMetadata", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_version(req: GetVersionRequest) -> APIEntitiesMetadata
     let target: str = "/api/v4/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetVersion", method: "GitLabMetadata/GetVersion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

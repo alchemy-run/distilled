@@ -18,6 +18,7 @@ pub fn cancel_operation(req: CancelOperationRequest) -> CancelOperationResponse
     target.push(":cancel")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.CancelOperation", method: "OperationService/CancelOperation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/operations/{operationId}:cancel")), ("yandex_cloud.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CancelOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_operation(req: GetOperationRequest) -> GetOperationResponse
     distilled.push_label(mut target, "operationId", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetOperation", method: "OperationService/GetOperation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("yandex_cloud.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

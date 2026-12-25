@@ -32,6 +32,7 @@ pub fn create_notification_destination(req: CreateNotificationDestinationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateNotificationDestination", method: "Notifications/CreateNotificationDestination", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notificationDestinations")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<NotificationDestination>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn delete_notification_destination(req: DeleteNotificationDestinationRequest
     distilled.push_label(mut target, "destinationId", req.destination_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteNotificationDestination", method: "Notifications/DeleteNotificationDestination", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notificationDestinations/{destinationId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteNotificationDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -89,6 +91,7 @@ pub fn notification_destination_get_list(req: NotificationDestinationGetListRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.NotificationDestinationGetList", method: "Notifications/NotificationDestinationGetList", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notificationDestinations")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("workspace", distilled.told(req.workspace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<NotificationDestinationGetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -165,6 +168,7 @@ pub fn notification_routing_get_list(req: NotificationRoutingGetListRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.NotificationRoutingGetList", method: "Notifications/NotificationRoutingGetList", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notificationDestinations/{destinationId}/routing")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("destinationId", distilled.to_value(req.destination_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("type", distilled.told(req.r#type)), ("resource_id", distilled.told(req.resource_id)), ("resource_type", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<NotificationRoutingGetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -236,6 +240,7 @@ pub fn update_notification_routing(req: UpdateNotificationRoutingRequest) -> Not
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateNotificationRouting", method: "Notifications/UpdateNotificationRouting", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notificationDestinations/{destinationId}/routing")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("destinationId", distilled.to_value(req.destination_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<NotificationRoutingPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

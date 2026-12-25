@@ -34,6 +34,7 @@ pub fn apply_writes(req: ApplyWritesRequest) -> ApplyWritesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ApplyWrites", method: "AtprotoRepo/ApplyWrites", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.applyWrites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_writes_match(f) }, { res, mode => distilled.json_body<ApplyWritesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_record(req: CreateRecordRequest) -> CreateRecordResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateRecord", method: "AtprotoRepo/CreateRecord", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.createRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_record_match(f) }, { res, mode => distilled.json_body<CreateRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn delete_record(req: DeleteRecordRequest) -> DeleteRecordResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteRecord", method: "AtprotoRepo/DeleteRecord", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.deleteRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_record_match(f) }, { res, mode => distilled.json_body<DeleteRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +133,7 @@ pub fn describe_repo(req: DescribeRepoRequest) -> DescribeRepoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.DescribeRepo", method: "AtprotoRepo/DescribeRepo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.describeRepo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<DescribeRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -159,6 +163,7 @@ pub fn get_record(req: GetRecordRequest) -> GetRecordResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetRecord", method: "AtprotoRepo/GetRecord", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.getRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("collection", distilled.to_value(req.collection)), ("rkey", distilled.to_value(req.rkey)), ("cid", distilled.told(req.cid)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_record_match(f) }, { res, mode => distilled.json_body<GetRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +189,7 @@ pub fn import_repo(req: ImportRepoRequest) -> ()
     headers.push(("content-type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ImportRepo", method: "AtprotoRepo/ImportRepo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.importRepo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy)), ("content-type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -209,6 +215,7 @@ pub fn list_missing_blobs(req: ListMissingBlobsRequest) -> ListMissingBlobsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListMissingBlobs", method: "AtprotoRepo/ListMissingBlobs", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.listMissingBlobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListMissingBlobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn list_records(req: ListRecordsRequest) -> ListRecordsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListRecords", method: "AtprotoRepo/ListRecords", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.listRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo", distilled.to_value(req.repo)), ("collection", distilled.to_value(req.collection)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("reverse", distilled.told(req.reverse)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -341,6 +349,7 @@ pub fn put_record(req: PutRecordRequest) -> PutRecordResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.PutRecord", method: "AtprotoRepo/PutRecord", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.putRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_record_match(f) }, { res, mode => distilled.json_body<PutRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +377,7 @@ pub fn upload_blob(req: UploadBlobRequest) -> UploadBlobResponse
     headers.push(("content-type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UploadBlob", method: "AtprotoRepo/UploadBlob", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/com.atproto.repo.uploadBlob"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy)), ("content-type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<UploadBlobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

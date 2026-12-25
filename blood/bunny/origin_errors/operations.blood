@@ -26,6 +26,7 @@ pub fn list_origin_error_logs(req: ListOriginErrorLogsRequest) -> LogResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/{pullZoneId}/{dateTime}")), ("bunny.date_time", .Str(req.date_time.clone()))]
     distilled.set_fact(mut facts, "bunny.pull_zone_id", .Int(req.pull_zone_id))
     let op = described(distilled.Operation { name: "Bunny.ListOriginErrorLogs", method: "OriginErrors/ListOriginErrorLogs", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pullZoneId", distilled.to_value(req.pull_zone_id)), ("dateTime", distilled.to_value(req.date_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_error_logs_match(f) }, { res, mode => distilled.json_body<LogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

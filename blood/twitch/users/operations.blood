@@ -29,6 +29,7 @@ pub fn block_user(req: BlockUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Twitch.BlockUser", method: "Users/BlockUser", system: "twitch-api", attributes: [("url.template", .Str("/users/blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("target_user_id", distilled.to_value(req.target_user_id)), ("source_context", distilled.told(req.source_context)), ("reason", distilled.told(req.reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn get_authorization_by_user(req: GetAuthorizationByUserRequest) -> GetAutho
     for item in req.user_id { distilled.push_query(mut target, "user_id", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetAuthorizationByUser", method: "Users/GetAuthorizationByUser", system: "twitch-api", attributes: [("url.template", .Str("/authorization/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetAuthorizationByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn get_user_active_extensions(req: GetUserActiveExtensionsRequest) -> GetUse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetUserActiveExtensions", method: "Users/GetUserActiveExtensions", system: "twitch-api", attributes: [("url.template", .Str("/users/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetUserActiveExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn get_user_block_list(req: GetUserBlockListRequest) -> GetUserBlockListResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetUserBlockList", method: "Users/GetUserBlockList", system: "twitch-api", attributes: [("url.template", .Str("/users/blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("user_id", distilled.told(req.user_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetUserBlockListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn get_user_extensions(req: GetUserExtensionsRequest) -> GetUserExtensionsRe
     let target: str = "/users/extensions/list"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetUserExtensions", method: "Users/GetUserExtensions", system: "twitch-api", attributes: [("url.template", .Str("/users/extensions/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetUserExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn get_users(req: GetUsersRequest) -> GetUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetUsers", method: "Users/GetUsers", system: "twitch-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("login", distilled.told(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -203,6 +209,7 @@ pub fn unblock_user(req: UnblockUserRequest) -> ()
     distilled.push_query(mut target, "target_user_id", req.target_user_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.UnblockUser", method: "Users/UnblockUser", system: "twitch-api", attributes: [("url.template", .Str("/users/blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("target_user_id", distilled.to_value(req.target_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -225,6 +232,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Twitch.UpdateUser", method: "Users/UpdateUser", system: "twitch-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("description", distilled.told(req.description))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -252,6 +260,7 @@ pub fn update_user_extensions(req: UpdateUserExtensionsRequest) -> UpdateUserExt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateUserExtensions", method: "Users/UpdateUserExtensions", system: "twitch-api", attributes: [("url.template", .Str("/users/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateUserExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

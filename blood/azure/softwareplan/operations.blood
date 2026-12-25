@@ -26,6 +26,7 @@ pub fn create_hybrid_use_benefit(req: CreateHybridUseBenefitRequest) -> CreateHy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Softwareplan.CreateHybridUseBenefit", method: "Softwareplan/CreateHybridUseBenefit", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/hybridUseBenefits/{planId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateHybridUseBenefitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_hybrid_use_benefit(req: DeleteHybridUseBenefitRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Softwareplan.DeleteHybridUseBenefit", method: "Softwareplan/DeleteHybridUseBenefit", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/hybridUseBenefits/{planId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn get_hybrid_use_benefit(req: GetHybridUseBenefitRequest) -> GetHybridUseBe
     distilled.push_query(mut target, "api-version", "2019-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Softwareplan.GetHybridUseBenefit", method: "Softwareplan/GetHybridUseBenefit", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/hybridUseBenefits/{planId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHybridUseBenefitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_hybrid_use_benefit(req: ListHybridUseBenefitRequest) -> HybridUseBen
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-12-01")? }
     let op = described(distilled.Operation { name: "Softwareplan.ListHybridUseBenefit", method: "Softwareplan/ListHybridUseBenefit", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/hybridUseBenefits")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HybridUseBenefitListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn list_hybrid_use_benefit_revision(req: ListHybridUseBenefitRevisionRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-12-01")? }
     let op = described(distilled.Operation { name: "Softwareplan.ListHybridUseBenefitRevision", method: "Softwareplan/ListHybridUseBenefitRevision", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/hybridUseBenefits/{planId}/revisions")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("planId", distilled.to_value(req.plan_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HybridUseBenefitListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-12-01")? }
     let op = described(distilled.Operation { name: "Softwareplan.ListOperations", method: "Softwareplan/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +246,7 @@ pub fn register_software_plan(req: RegisterSoftwarePlanRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Softwareplan.RegisterSoftwarePlan", method: "Softwareplan/RegisterSoftwarePlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SoftwarePlan/register")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +272,7 @@ pub fn update_hybrid_use_benefit(req: UpdateHybridUseBenefitRequest) -> UpdateHy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Softwareplan.UpdateHybridUseBenefit", method: "Softwareplan/UpdateHybridUseBenefit", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.SoftwarePlan/hybridUseBenefits/{planId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SoftwarePlan")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateHybridUseBenefitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

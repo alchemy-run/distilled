@@ -27,6 +27,7 @@ pub fn bulk_create_label_user(req: BulkCreateLabelUserRequest) -> Option<Vec<Api
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateLabelUser", method: "WebAssets/BulkCreateLabelUser", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_create_label_user_match(f) }, { res, mode => distilled.json_body<Option<Vec<ApiShieldLabel>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn bulk_create_operation_labels(req: BulkCreateOperationLabelsRequest) -> Op
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateOperationLabels", method: "WebAssets/BulkCreateOperationLabels", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<OperationWithLabelsOnly>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn bulk_create_operations(req: BulkCreateOperationsRequest) -> Option<Vec<Ap
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateOperations", method: "WebAssets/BulkCreateOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ApiShieldOperation>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn bulk_delete_label_user(req: BulkDeleteLabelUserRequest) -> Option<Vec<Api
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteLabelUser", method: "WebAssets/BulkDeleteLabelUser", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ApiShieldLabel>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn bulk_delete_operation_labels(req: BulkDeleteOperationLabelsRequest) -> Op
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteOperationLabels", method: "WebAssets/BulkDeleteOperationLabels", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<OperationWithLabelsOnly>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -146,6 +151,7 @@ pub fn bulk_delete_operations(req: BulkDeleteOperationsRequest) -> BulkDeleteOpe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteOperations", method: "WebAssets/BulkDeleteOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_operations_match(f) }, { res, mode => distilled.json_body<BulkDeleteOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +182,7 @@ pub fn bulk_edit_discovery_operations(req: BulkEditDiscoveryOperationsRequest) -
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditDiscoveryOperations", method: "WebAssets/BulkEditDiscoveryOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/discovery/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_discovery_operations_match(f) }, { res, mode => distilled.json_body<Option<Map<str, ApiDiscoveryPatchMultipleRequestEntry>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +212,7 @@ pub fn bulk_update_operation_labels(req: BulkUpdateOperationLabelsRequest) -> Op
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkUpdateOperationLabels", method: "WebAssets/BulkUpdateOperationLabels", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<OperationWithLabelsOnly>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -236,6 +244,7 @@ pub fn create_operation(req: CreateOperationRequest) -> CreateOperationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOperation", method: "WebAssets/CreateOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/item")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_operation_match(f) }, { res, mode => distilled.json_body<CreateOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +274,7 @@ pub fn create_operation_label(req: CreateOperationLabelRequest) -> CreateOperati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOperationLabel", method: "WebAssets/CreateOperationLabel", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOperationLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -289,6 +299,7 @@ pub fn delete_label_user(req: DeleteLabelUserRequest) -> DeleteLabelUserResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLabelUser", method: "WebAssets/DeleteLabelUser", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user/{name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_label_user_match(f) }, { res, mode => distilled.json_body<DeleteLabelUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +329,7 @@ pub fn delete_operation(req: DeleteOperationRequest) -> BulkDeleteOperationsResp
     distilled.push_label(mut target, "operation_id", req.operation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOperation", method: "WebAssets/DeleteOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operation_match(f) }, { res, mode => distilled.json_body<BulkDeleteOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +361,7 @@ pub fn delete_operation_label(req: DeleteOperationLabelRequest) -> DeleteOperati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOperationLabel", method: "WebAssets/DeleteOperationLabel", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteOperationLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -372,6 +385,7 @@ pub fn edit_discovery_operation(req: EditDiscoveryOperationRequest) -> EditDisco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditDiscoveryOperation", method: "WebAssets/EditDiscoveryOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.discovery_id", .Str(req.discovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("discovery_id", distilled.to_value(req.discovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditDiscoveryOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -401,6 +415,7 @@ pub fn edit_label_user(req: EditLabelUserRequest) -> EditLabelUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditLabelUser", method: "WebAssets/EditLabelUser", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user/{name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_label_user_match(f) }, { res, mode => distilled.json_body<EditLabelUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +443,7 @@ pub fn get_discovery(req: GetDiscoveryRequest) -> GetDiscoveryResponse
     target.push("/api_gateway/discovery")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDiscovery", method: "WebAssets/GetDiscovery", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/discovery")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discovery_match(f) }, { res, mode => distilled.json_body<GetDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +465,7 @@ pub fn get_discovery_operation(req: GetDiscoveryOperationRequest) -> Option<Vec<
     distilled.push_label(mut target, "discovery_id", req.discovery_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDiscoveryOperation", method: "WebAssets/GetDiscoveryOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/discovery/operations/{discovery_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.discovery_id", .Str(req.discovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("discovery_id", distilled.to_value(req.discovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<DiscoveryOperation>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -470,6 +487,7 @@ pub fn get_label_managed(req: GetLabelManagedRequest) -> GetLabelManagedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLabelManaged", method: "WebAssets/GetLabelManaged", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/managed/{name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name)), ("with_mapped_resource_counts", distilled.told(req.with_mapped_resource_counts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetLabelManagedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -497,6 +515,7 @@ pub fn get_label_user(req: GetLabelUserRequest) -> GetLabelUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLabelUser", method: "WebAssets/GetLabelUser", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user/{name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name)), ("with_mapped_resource_counts", distilled.told(req.with_mapped_resource_counts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_label_user_match(f) }, { res, mode => distilled.json_body<GetLabelUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +551,7 @@ pub fn get_operation(req: GetOperationRequest) -> GetOperationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOperation", method: "WebAssets/GetOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id)), ("feature", distilled.told(req.feature)), ("with_schemas", distilled.told(req.with_schemas))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operation_match(f) }, { res, mode => distilled.json_body<GetOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +607,7 @@ priv fn list_discovery_operations_linked(req: ListDiscoveryOperationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDiscoveryOperations", method: "WebAssets/ListDiscoveryOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/discovery/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("host", distilled.told(req.host)), ("method", distilled.told(req.method)), ("endpoint", distilled.told(req.endpoint)), ("direction", distilled.told(req.direction)), ("order", distilled.told(req.order)), ("diff", distilled.told(req.diff)), ("origin", distilled.told(req.origin)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_discovery_operations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -677,6 +698,7 @@ priv fn list_labels_linked(req: ListLabelsRequest) -> (Option<Vec<FullLabel>>, O
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLabels", method: "WebAssets/ListLabels", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("source", distilled.told(req.source)), ("filter", distilled.told(req.filter)), ("with_mapped_resource_counts", distilled.told(req.with_mapped_resource_counts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_match(f) }, { res, mode => list_labels_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +795,7 @@ priv fn list_operations_linked(req: ListOperationsRequest) -> (Option<Vec<ApiShi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOperations", method: "WebAssets/ListOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("host", distilled.told(req.host)), ("method", distilled.told(req.method)), ("endpoint", distilled.told(req.endpoint)), ("feature", distilled.told(req.feature))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => list_operations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +872,7 @@ pub fn list_schemas(req: ListSchemasRequest) -> ListSchemasResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemas", method: "WebAssets/ListSchemas", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/schemas")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("host", distilled.told(req.host)), ("feature", distilled.told(req.feature)), ("include_schema_kind", distilled.told(req.include_schema_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schemas_match(f) }, { res, mode => distilled.json_body<ListSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -877,6 +901,7 @@ pub fn update_label_managed_operation(req: UpdateLabelManagedOperationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLabelManagedOperation", method: "WebAssets/UpdateLabelManagedOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/managed/{name}/resources/operation")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateLabelManagedOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -906,6 +931,7 @@ pub fn update_label_user(req: UpdateLabelUserRequest) -> UpdateLabelUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLabelUser", method: "WebAssets/UpdateLabelUser", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user/{name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_label_user_match(f) }, { res, mode => distilled.json_body<UpdateLabelUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +960,7 @@ pub fn update_label_user_operation(req: UpdateLabelUserOperationRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLabelUserOperation", method: "WebAssets/UpdateLabelUserOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/labels/user/{name}/resources/operation")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateLabelUserOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -960,6 +987,7 @@ pub fn update_operation_label(req: UpdateOperationLabelRequest) -> UpdateOperati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOperationLabel", method: "WebAssets/UpdateOperationLabel", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}/labels")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateOperationLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -22,6 +22,7 @@ pub fn create_lock(req: CreateLockRequest) -> CreateLockResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateLock", method: "LockService/CreateLock", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/license-manager/v1/locks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_lock(req: DeleteLockRequest) -> DeleteLockResponse
     distilled.push_label(mut target, "lockId", req.lock_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteLock", method: "LockService/DeleteLock", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/license-manager/v1/locks/{lockId}")), ("yandex_cloud.lock_id", .Str(req.lock_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lockId", distilled.to_value(req.lock_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_by_instance_and_resource(req: GetByInstanceAndResourceRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetByInstanceAndResource", method: "LockService/GetByInstanceAndResource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/license-manager/v1/locks:getByInstanceAndResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.told(req.instance_id)), ("resourceId", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetByInstanceAndResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -72,6 +75,7 @@ pub fn get_lock(req: GetLockRequest) -> GetLockResponse
     distilled.push_label(mut target, "lockId", req.lock_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLock", method: "LockService/GetLock", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/license-manager/v1/locks/{lockId}")), ("yandex_cloud.lock_id", .Str(req.lock_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lockId", distilled.to_value(req.lock_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn list_locks(req: ListLocksRequest) -> ListLocksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLocks", method: "LockService/ListLocks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/license-manager/v1/locks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.told(req.resource_id)), ("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -161,6 +166,7 @@ pub fn lock_ensure(req: LockEnsureRequest) -> LockEnsureResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.LockEnsure", method: "LockService/LockEnsure", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/license-manager/v1/locks/{instanceId}:ensure")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<LockEnsureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

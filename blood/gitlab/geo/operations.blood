@@ -23,6 +23,7 @@ pub fn create_geo_failure(req: CreateGeoFailureRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoFailure", method: "GitLabGeo/CreateGeoFailure", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo/failures"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_geo_node(req: CreateGeoNodeRequest) -> APIEntitiesGeoNode
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoNode", method: "GitLabGeo/CreateGeoNode", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo_nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoNode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn create_geo_node_proxy_graphql(req: CreateGeoNodeProxyGraphqlRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo/node_proxy/{id}/graphql"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoNodeProxyGraphql", method: "GitLabGeo/CreateGeoNodeProxyGraphql", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn create_geo_node_repair(req: CreateGeoNodeRepairRequest) -> APIEntitiesGeo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_nodes/{id}/repair"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoNodeRepair", method: "GitLabGeo/CreateGeoNodeRepair", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoNodeStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn create_geo_site(req: CreateGeoSiteRequest) -> APIEntitiesGeoSite
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoSite", method: "GitLabGeo/CreateGeoSite", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo_sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoSite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn create_geo_site_repair(req: CreateGeoSiteRepairRequest) -> APIEntitiesGeo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_sites/{id}/repair"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoSiteRepair", method: "GitLabGeo/CreateGeoSiteRepair", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoSiteStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn create_geo_status(req: CreateGeoStatusRequest) -> APIEntitiesGeoNodeStatu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGeoStatus", method: "GitLabGeo/CreateGeoStatus", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoNodeStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -191,6 +198,7 @@ pub fn delete_geo_node(req: DeleteGeoNodeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_nodes/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGeoNode", method: "GitLabGeo/DeleteGeoNode", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn delete_geo_site(req: DeleteGeoSiteRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_sites/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGeoSite", method: "GitLabGeo/DeleteGeoSite", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -225,6 +234,7 @@ pub fn get_geo_node(req: GetGeoNodeRequest) -> APIEntitiesGeoNode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_nodes/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetGeoNode", method: "GitLabGeo/GetGeoNode", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoNode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -249,6 +259,7 @@ priv fn get_geo_nodes_linked(req: GetGeoNodesRequest) -> (Vec<APIEntitiesGeoNode
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGeoNodes", method: "GitLabGeo/GetGeoNodes", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo_nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_geo_nodes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -314,6 +325,7 @@ priv fn get_geo_nodes_status_linked(req: GetGeoNodesStatusRequest) -> (Vec<APIEn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGeoNodesStatus", method: "GitLabGeo/GetGeoNodesStatus", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo_nodes/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_geo_nodes_status_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -376,6 +388,7 @@ pub fn get_geo_node_status(req: GetGeoNodeStatusRequest) -> APIEntitiesGeoNodeSt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_nodes/{id}/status"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetGeoNodeStatus", method: "GitLabGeo/GetGeoNodeStatus", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoNodeStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -390,6 +403,7 @@ pub fn get_geo_proxy(req: GetGeoProxyRequest) -> ()
     let target: str = "/api/v4/geo/proxy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGeoProxy", method: "GitLabGeo/GetGeoProxy", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -407,6 +421,7 @@ pub fn get_geo_repository_pipeline_refs(req: GetGeoRepositoryPipelineRefsRequest
     target.push("/pipeline_refs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGeoRepositoryPipelineRefs", method: "GitLabGeo/GetGeoRepositoryPipelineRefs", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo/repositories/{gl_repository}/pipeline_refs")), ("gitlab.gl_repository", .Str(req.gl_repository.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("gl_repository", distilled.to_value(req.gl_repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoPipelineRefs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -427,6 +442,7 @@ pub fn get_geo_retrieve(req: GetGeoRetrieveRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo/retrieve/{replicable_name}/{replicable_id}")), ("gitlab.replicable_name", .Str(req.replicable_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.replicable_id", .Int(req.replicable_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGeoRetrieve", method: "GitLabGeo/GetGeoRetrieve", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("replicable_name", distilled.to_value(req.replicable_name)), ("replicable_id", distilled.to_value(req.replicable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -444,6 +460,7 @@ pub fn get_geo_site(req: GetGeoSiteRequest) -> APIEntitiesGeoSite
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_sites/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetGeoSite", method: "GitLabGeo/GetGeoSite", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoSite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -468,6 +485,7 @@ priv fn get_geo_sites_linked(req: GetGeoSitesRequest) -> (Vec<APIEntitiesGeoSite
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGeoSites", method: "GitLabGeo/GetGeoSites", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo_sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_geo_sites_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -533,6 +551,7 @@ priv fn get_geo_sites_status_linked(req: GetGeoSitesStatusRequest) -> (Vec<APIEn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGeoSitesStatus", method: "GitLabGeo/GetGeoSitesStatus", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/geo_sites/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_geo_sites_status_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -601,6 +620,7 @@ pub fn get_geo_site_status(req: GetGeoSiteStatusRequest) -> APIEntitiesGeoSiteSt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_sites/{id}/status"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetGeoSiteStatus", method: "GitLabGeo/GetGeoSiteStatus", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoSiteStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -639,6 +659,7 @@ pub fn put_geo_node(req: PutGeoNodeRequest) -> APIEntitiesGeoNode
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_nodes/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutGeoNode", method: "GitLabGeo/PutGeoNode", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoNode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -678,6 +699,7 @@ pub fn put_geo_site(req: PutGeoSiteRequest) -> APIEntitiesGeoSite
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/geo_sites/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutGeoSite", method: "GitLabGeo/PutGeoSite", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGeoSite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

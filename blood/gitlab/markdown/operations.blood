@@ -23,6 +23,7 @@ pub fn create_markdown(req: CreateMarkdownRequest) -> APIEntitiesMarkdown
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateMarkdown", method: "GitLabMarkdown/CreateMarkdown", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/markdown"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMarkdown>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

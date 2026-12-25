@@ -24,6 +24,7 @@ pub fn decrypt_symmetric_crypto(req: DecryptSymmetricCryptoRequest) -> DecryptSy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DecryptSymmetricCrypto", method: "SymmetricCryptoService/DecryptSymmetricCrypto", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/keys/{keyId}:decrypt")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DecryptSymmetricCryptoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn encrypt_re(req: EncryptReRequest) -> EncryptReResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.EncryptRe", method: "SymmetricCryptoService/EncryptRe", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/keys/{keyId}:reEncrypt")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EncryptReResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn encrypt_symmetric_crypto(req: EncryptSymmetricCryptoRequest) -> EncryptSy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.EncryptSymmetricCrypto", method: "SymmetricCryptoService/EncryptSymmetricCrypto", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/keys/{keyId}:encrypt")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EncryptSymmetricCryptoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn generate_data_key(req: GenerateDataKeyRequest) -> GenerateDataKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GenerateDataKey", method: "SymmetricCryptoService/GenerateDataKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/keys/{keyId}:generateDataKey")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GenerateDataKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

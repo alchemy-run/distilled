@@ -18,6 +18,7 @@ pub fn clear_dns_zone_records(req: ClearDNSZoneRecordsRequest) -> std.json.Value
     target.push("/records")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.ClearDNSZoneRecords", method: "DomainV2beta1/ClearDNSZoneRecords", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/records")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn clone_dns_zone(req: CloneDNSZoneRequest) -> DNSZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CloneDNSZone", method: "DomainV2beta1/CloneDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/clone")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DNSZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn create_dns_zone(req: CreateDNSZoneRequest) -> DNSZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateDNSZone", method: "DomainV2beta1/CreateDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DNSZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn create_ssl_certificate(req: CreateSSLCertificateRequest) -> SSLCertificat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateSSLCertificate", method: "DomainV2beta1/CreateSSLCertificate", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/ssl-certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SSLCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn delete_dns_zone(req: DeleteDNSZoneRequest) -> std.json.Value
     distilled.push_query(mut target, "project_id", req.project_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteDNSZone", method: "DomainV2beta1/DeleteDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn delete_dns_zone_tsig_key(req: DeleteDNSZoneTsigKeyRequest) -> ()
     target.push("/tsig-key")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteDNSZoneTsigKey", method: "DomainV2beta1/DeleteDNSZoneTsigKey", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/tsig-key")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -136,6 +142,7 @@ pub fn delete_ssl_certificate(req: DeleteSSLCertificateRequest) -> std.json.Valu
     distilled.push_label(mut target, "dns_zone", req.dns_zone)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSSLCertificate", method: "DomainV2beta1/DeleteSSLCertificate", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/ssl-certificates/{dns_zone}")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -155,6 +162,7 @@ pub fn export_raw_dns_zone(req: ExportRawDNSZoneRequest) -> ScalewayStdFile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ExportRawDNSZone", method: "DomainV2beta1/ExportRawDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/raw")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -176,6 +184,7 @@ pub fn export_raw_dns_zone_raw(req: ExportRawDNSZoneRawRequest, f: ([u8]) -> () 
     distilled.push_query(mut target, "dl", "1")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Scaleway.ExportRawDNSZoneRaw", method: "DomainV2beta1/ExportRawDNSZoneRaw", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/raw")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("format", distilled.told(req.format))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -193,6 +202,7 @@ pub fn get_dns_zone_tsig_key(req: GetDNSZoneTsigKeyRequest) -> GetDNSZoneTsigKey
     target.push("/tsig-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetDNSZoneTsigKey", method: "DomainV2beta1/GetDNSZoneTsigKey", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/tsig-key")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetDNSZoneTsigKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -210,6 +220,7 @@ pub fn get_dns_zone_version_diff(req: GetDNSZoneVersionDiffRequest) -> GetDNSZon
     target.push("/diff")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetDNSZoneVersionDiff", method: "DomainV2beta1/GetDNSZoneVersionDiff", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/version/{dns_zone_version_id}/diff")), ("scaleway.dns_zone_version_id", .Str(req.dns_zone_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone_version_id", distilled.to_value(req.dns_zone_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetDNSZoneVersionDiffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -226,6 +237,7 @@ pub fn get_ssl_certificate(req: GetSSLCertificateRequest) -> SSLCertificate
     distilled.push_label(mut target, "dns_zone", req.dns_zone)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetSSLCertificate", method: "DomainV2beta1/GetSSLCertificate", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/ssl-certificates/{dns_zone}")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SSLCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -249,6 +261,7 @@ pub fn import_provider_dns_zone(req: ImportProviderDNSZoneRequest) -> ImportProv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ImportProviderDNSZone", method: "DomainV2beta1/ImportProviderDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/import-provider")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ImportProviderDNSZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -276,6 +289,7 @@ pub fn import_raw_dns_zone(req: ImportRawDNSZoneRequest) -> ImportRawDNSZoneResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ImportRawDNSZone", method: "DomainV2beta1/ImportRawDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/raw")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ImportRawDNSZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -296,6 +310,7 @@ pub fn list_dns_zone_nameservers(req: ListDNSZoneNameserversRequest) -> ListDNSZ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDNSZoneNameservers", method: "DomainV2beta1/ListDNSZoneNameservers", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/nameservers")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDNSZoneNameserversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -332,6 +347,7 @@ pub fn list_dns_zone_records(req: ListDNSZoneRecordsRequest) -> ListDNSZoneRecor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDNSZoneRecords", method: "DomainV2beta1/ListDNSZoneRecords", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/records")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("project_id", distilled.told(req.project_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("type", distilled.told(req.r#type)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDNSZoneRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -413,6 +429,7 @@ pub fn list_dns_zones(req: ListDNSZonesRequest) -> ListDNSZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDNSZones", method: "DomainV2beta1/ListDNSZones", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("domain", distilled.to_value(req.domain)), ("dns_zone", distilled.to_value(req.dns_zone)), ("dns_zones", distilled.told(req.dns_zones)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDNSZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -469,6 +486,7 @@ pub fn list_dns_zone_version_records(req: ListDNSZoneVersionRecordsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDNSZoneVersionRecords", method: "DomainV2beta1/ListDNSZoneVersionRecords", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/version/{dns_zone_version_id}")), ("scaleway.dns_zone_version_id", .Str(req.dns_zone_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone_version_id", distilled.to_value(req.dns_zone_version_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDNSZoneVersionRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -527,6 +545,7 @@ pub fn list_dns_zone_versions(req: ListDNSZoneVersionsRequest) -> ListDNSZoneVer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDNSZoneVersions", method: "DomainV2beta1/ListDNSZoneVersions", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/versions")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDNSZoneVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -586,6 +605,7 @@ pub fn list_ssl_certificates(req: ListSSLCertificatesRequest) -> ListSSLCertific
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSSLCertificates", method: "DomainV2beta1/ListSSLCertificates", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/ssl-certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSSLCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -644,6 +664,7 @@ pub fn refresh_dns_zone(req: RefreshDNSZoneRequest) -> RefreshDNSZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RefreshDNSZone", method: "DomainV2beta1/RefreshDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/refresh")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RefreshDNSZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -660,6 +681,7 @@ pub fn restore_dns_zone_version(req: RestoreDNSZoneVersionRequest) -> std.json.V
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.RestoreDNSZoneVersion", method: "DomainV2beta1/RestoreDNSZoneVersion", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/version/{dns_zone_version_id}/restore")), ("scaleway.dns_zone_version_id", .Str(req.dns_zone_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone_version_id", distilled.to_value(req.dns_zone_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -682,6 +704,7 @@ pub fn update_dns_zone(req: UpdateDNSZoneRequest) -> DNSZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateDNSZone", method: "DomainV2beta1/UpdateDNSZone", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DNSZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -705,6 +728,7 @@ pub fn update_dns_zone_nameservers(req: UpdateDNSZoneNameserversRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateDNSZoneNameservers", method: "DomainV2beta1/UpdateDNSZoneNameservers", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/nameservers")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<UpdateDNSZoneNameserversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -735,6 +759,7 @@ pub fn update_dns_zone_records(req: UpdateDNSZoneRecordsRequest) -> UpdateDNSZon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateDNSZoneRecords", method: "DomainV2beta1/UpdateDNSZoneRecords", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/dns-zones/{dns_zone}/records")), ("scaleway.dns_zone", .Str(req.dns_zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dns_zone", distilled.to_value(req.dns_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<UpdateDNSZoneRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

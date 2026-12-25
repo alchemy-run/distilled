@@ -21,6 +21,7 @@ pub fn create_default_deny_exclusion(req: CreateDefaultDenyExclusionRequest) -> 
     headers.push(("If-Policy-Revision", "${req.if_policy_revision}"))
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDefaultDenyExclusion", method: "OrganizationPolicies/CreateDefaultDenyExclusion", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/default-deny/exclusions/{excluded_account_id}")), ("cloudflare.organization_id", .Str(req.organization_id.clone())), ("cloudflare.excluded_account_id", .Str(req.excluded_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("excluded_account_id", distilled.to_value(req.excluded_account_id)), ("If-Policy-Revision", distilled.to_value(req.if_policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDefaultDenyExclusionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn create_enforce_twofactor_exclusion(req: CreateEnforceTwofactorExclusionRe
     headers.push(("If-Policy-Revision", "${req.if_policy_revision}"))
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEnforceTwofactorExclusion", method: "OrganizationPolicies/CreateEnforceTwofactorExclusion", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/enforce-twofactor/exclusions/{excluded_account_id}")), ("cloudflare.organization_id", .Str(req.organization_id.clone())), ("cloudflare.excluded_account_id", .Str(req.excluded_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("excluded_account_id", distilled.to_value(req.excluded_account_id)), ("If-Policy-Revision", distilled.to_value(req.if_policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateEnforceTwofactorExclusionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn delete_default_deny_exclusion(req: DeleteDefaultDenyExclusionRequest) -> 
     headers.push(("If-Policy-Revision", "${req.if_policy_revision}"))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDefaultDenyExclusion", method: "OrganizationPolicies/DeleteDefaultDenyExclusion", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/default-deny/exclusions/{excluded_account_id}")), ("cloudflare.organization_id", .Str(req.organization_id.clone())), ("cloudflare.excluded_account_id", .Str(req.excluded_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("excluded_account_id", distilled.to_value(req.excluded_account_id)), ("If-Policy-Revision", distilled.to_value(req.if_policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDefaultDenyExclusionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn delete_enforce_twofactor_exclusion(req: DeleteEnforceTwofactorExclusionRe
     headers.push(("If-Policy-Revision", "${req.if_policy_revision}"))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteEnforceTwofactorExclusion", method: "OrganizationPolicies/DeleteEnforceTwofactorExclusion", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/enforce-twofactor/exclusions/{excluded_account_id}")), ("cloudflare.organization_id", .Str(req.organization_id.clone())), ("cloudflare.excluded_account_id", .Str(req.excluded_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("excluded_account_id", distilled.to_value(req.excluded_account_id)), ("If-Policy-Revision", distilled.to_value(req.if_policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteEnforceTwofactorExclusionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn get_default_deny(req: GetDefaultDenyRequest) -> GetDefaultDenyResponse
     target.push("/policies/default-deny")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDefaultDeny", method: "OrganizationPolicies/GetDefaultDeny", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/default-deny")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDefaultDenyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_enforce_twofactor(req: GetEnforceTwofactorRequest) -> GetEnforceTwofa
     target.push("/policies/enforce-twofactor")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEnforceTwofactor", method: "OrganizationPolicies/GetEnforceTwofactor", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/enforce-twofactor")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetEnforceTwofactorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn list_default_deny_accounts(req: ListDefaultDenyAccountsRequest) -> ListDe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDefaultDenyAccounts", method: "OrganizationPolicies/ListDefaultDenyAccounts", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/default-deny/accounts")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("has_issue", distilled.told(req.has_issue)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDefaultDenyAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn list_default_deny_exclusions(req: ListDefaultDenyExclusionsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDefaultDenyExclusions", method: "OrganizationPolicies/ListDefaultDenyExclusions", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/default-deny/exclusions")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDefaultDenyExclusionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -220,6 +228,7 @@ pub fn list_enforce_twofactor_accounts(req: ListEnforceTwofactorAccountsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEnforceTwofactorAccounts", method: "OrganizationPolicies/ListEnforceTwofactorAccounts", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/enforce-twofactor/accounts")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("has_issue", distilled.told(req.has_issue)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListEnforceTwofactorAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -244,6 +253,7 @@ pub fn list_enforce_twofactor_exclusions(req: ListEnforceTwofactorExclusionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEnforceTwofactorExclusions", method: "OrganizationPolicies/ListEnforceTwofactorExclusions", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/enforce-twofactor/exclusions")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListEnforceTwofactorExclusionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -268,6 +278,7 @@ pub fn list_organization_policies(req: ListOrganizationPoliciesRequest) -> ListO
     target.push("/policies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOrganizationPolicies", method: "OrganizationPolicies/ListOrganizationPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -298,6 +309,7 @@ pub fn replace_default_deny(req: ReplaceDefaultDenyRequest) -> ReplaceDefaultDen
     headers.push(("If-Policy-Revision", "${req.if_policy_revision}"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceDefaultDeny", method: "OrganizationPolicies/ReplaceDefaultDeny", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/default-deny")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("If-Policy-Revision", distilled.to_value(req.if_policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceDefaultDenyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -329,6 +341,7 @@ pub fn replace_enforce_twofactor(req: ReplaceEnforceTwofactorRequest) -> Replace
     headers.push(("If-Policy-Revision", "${req.if_policy_revision}"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceEnforceTwofactor", method: "OrganizationPolicies/ReplaceEnforceTwofactor", system: "cloudflare-api", attributes: [("url.template", .Str("/organizations/{organization_id}/policies/enforce-twofactor")), ("cloudflare.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("If-Policy-Revision", distilled.to_value(req.if_policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceEnforceTwofactorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -17,6 +17,7 @@ pub fn get_industry(req: GetIndustryRequest) -> GetIndustryResponse
     target.push("/reporting/industry")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetIndustry", method: "Reporting/GetIndustry", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/reporting/industry")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetIndustryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicy", method: "Reporting/GetPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/reporting/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -51,6 +53,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     distilled.push_label(mut target, "report_id", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetReport", method: "Reporting/GetReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/reporting/reports/{report_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -67,6 +70,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> Option<Vec<ListPoliciesRespons
     target.push("/reporting/policies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPolicies", method: "Reporting/ListPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/reporting/policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListPoliciesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +87,7 @@ pub fn list_reports(req: ListReportsRequest) -> Option<Vec<ListReportsResponseRe
     target.push("/reporting/reports")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListReports", method: "Reporting/ListReports", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/reporting/reports")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListReportsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -105,6 +110,7 @@ pub fn update_industry(req: UpdateIndustryRequest) -> UpdateIndustryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateIndustry", method: "Reporting/UpdateIndustry", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/reporting/industry")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateIndustryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

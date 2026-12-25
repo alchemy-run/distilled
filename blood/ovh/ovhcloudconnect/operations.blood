@@ -26,6 +26,7 @@ pub fn confirm_ovh_cloud_connect_termination(req: ConfirmOvhCloudConnectTerminat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmOvhCloudConnectTermination", method: "Ovhcloudconnect/ConfirmOvhCloudConnectTermination", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_ovh_cloud_connect_change_contact(req: CreateOvhCloudConnectChangeC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectChangeContact", method: "Ovhcloudconnect/CreateOvhCloudConnectChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_ovh_cloud_connect_config_pop(req: CreateOvhCloudConnectConfigPopRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectConfigPop", method: "Ovhcloudconnect/CreateOvhCloudConnectConfigPop", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn create_ovh_cloud_connect_config_pop_datacenter(req: CreateOvhCloudConnect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectConfigPopDatacenter", method: "Ovhcloudconnect/CreateOvhCloudConnectConfigPopDatacenter", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn create_ovh_cloud_connect_config_pop_datacenter_extra(req: CreateOvhCloudC
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     distilled.set_fact(mut facts, "ovh.datacenter_id", .Int(req.datacenter_id))
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectConfigPopDatacenterExtra", method: "Ovhcloudconnect/CreateOvhCloudConnectConfigPopDatacenterExtra", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("datacenterId", distilled.to_value(req.datacenter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn create_ovh_cloud_connect_diagnostic(req: CreateOvhCloudConnectDiagnosticR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectDiagnostic", method: "Ovhcloudconnect/CreateOvhCloudConnectDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/diagnostic")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectDiagnostic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -179,6 +185,7 @@ pub fn create_ovh_cloud_connect_loa(req: CreateOvhCloudConnectLoaRequest) -> str
     target.push("/loa")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectLoa", method: "Ovhcloudconnect/CreateOvhCloudConnectLoa", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/loa")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -202,6 +209,7 @@ pub fn create_ovh_cloud_connect_log_subscription(req: CreateOvhCloudConnectLogSu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectLogSubscription", method: "Ovhcloudconnect/CreateOvhCloudConnectLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/subscription")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -224,6 +232,7 @@ pub fn create_ovh_cloud_connect_log_url(req: CreateOvhCloudConnectLogUrlRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectLogUrl", method: "Ovhcloudconnect/CreateOvhCloudConnectLogUrl", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/url")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsTemporaryLogsLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -246,6 +255,7 @@ pub fn create_ovh_cloud_connect_monitoring(req: CreateOvhCloudConnectMonitoringR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOvhCloudConnectMonitoring", method: "Ovhcloudconnect/CreateOvhCloudConnectMonitoring", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/monitoring")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn delete_ovh_cloud_connect_config_pop(req: DeleteOvhCloudConnectConfigPopRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop/{popId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     let op = described(distilled.Operation { name: "OVH.DeleteOvhCloudConnectConfigPop", method: "Ovhcloudconnect/DeleteOvhCloudConnectConfigPop", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -287,6 +298,7 @@ pub fn delete_ovh_cloud_connect_config_pop_datacenter(req: DeleteOvhCloudConnect
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     distilled.set_fact(mut facts, "ovh.datacenter_id", .Int(req.datacenter_id))
     let op = described(distilled.Operation { name: "OVH.DeleteOvhCloudConnectConfigPopDatacenter", method: "Ovhcloudconnect/DeleteOvhCloudConnectConfigPopDatacenter", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("datacenterId", distilled.to_value(req.datacenter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -312,6 +324,7 @@ pub fn delete_ovh_cloud_connect_config_pop_datacenter_extra(req: DeleteOvhCloudC
     distilled.set_fact(mut facts, "ovh.datacenter_id", .Int(req.datacenter_id))
     distilled.set_fact(mut facts, "ovh.extra_id", .Int(req.extra_id))
     let op = described(distilled.Operation { name: "OVH.DeleteOvhCloudConnectConfigPopDatacenterExtra", method: "Ovhcloudconnect/DeleteOvhCloudConnectConfigPopDatacenterExtra", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("datacenterId", distilled.to_value(req.datacenter_id)), ("extraId", distilled.to_value(req.extra_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -329,6 +342,7 @@ pub fn delete_ovh_cloud_connect_log_subscription(req: DeleteOvhCloudConnectLogSu
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteOvhCloudConnectLogSubscription", method: "Ovhcloudconnect/DeleteOvhCloudConnectLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -345,6 +359,7 @@ pub fn delete_ovh_cloud_connect_monitoring(req: DeleteOvhCloudConnectMonitoringR
     target.push("/monitoring")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteOvhCloudConnectMonitoring", method: "Ovhcloudconnect/DeleteOvhCloudConnectMonitoring", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/monitoring")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -360,6 +375,7 @@ pub fn get_ovh_cloud_connect(req: GetOvhCloudConnectRequest) -> OvhcloudconnectS
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnect", method: "Ovhcloudconnect/GetOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -379,6 +395,7 @@ pub fn get_ovh_cloud_connect_config_pop(req: GetOvhCloudConnectConfigPopRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop/{popId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectConfigPop", method: "Ovhcloudconnect/GetOvhCloudConnectConfigPop", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectPopConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -401,6 +418,7 @@ pub fn get_ovh_cloud_connect_config_pop_datacenter(req: GetOvhCloudConnectConfig
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     distilled.set_fact(mut facts, "ovh.datacenter_id", .Int(req.datacenter_id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectConfigPopDatacenter", method: "Ovhcloudconnect/GetOvhCloudConnectConfigPopDatacenter", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("datacenterId", distilled.to_value(req.datacenter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectDatacenterConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -426,6 +444,7 @@ pub fn get_ovh_cloud_connect_config_pop_datacenter_extra(req: GetOvhCloudConnect
     distilled.set_fact(mut facts, "ovh.datacenter_id", .Int(req.datacenter_id))
     distilled.set_fact(mut facts, "ovh.extra_id", .Int(req.extra_id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectConfigPopDatacenterExtra", method: "Ovhcloudconnect/GetOvhCloudConnectConfigPopDatacenterExtra", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("datacenterId", distilled.to_value(req.datacenter_id)), ("extraId", distilled.to_value(req.extra_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectDatacenterExtraConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -446,6 +465,7 @@ pub fn get_ovh_cloud_connect_config_pop_status(req: GetOvhCloudConnectConfigPopS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop/{popId}/status")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectConfigPopStatus", method: "Ovhcloudconnect/GetOvhCloudConnectConfigPopStatus", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectPopConfStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -465,6 +485,7 @@ pub fn get_ovh_cloud_connect_datacenter(req: GetOvhCloudConnectDatacenterRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/datacenter/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectDatacenter", method: "Ovhcloudconnect/GetOvhCloudConnectDatacenter", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectDatacenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -484,6 +505,7 @@ pub fn get_ovh_cloud_connect_diagnostic(req: GetOvhCloudConnectDiagnosticRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/diagnostic/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectDiagnostic", method: "Ovhcloudconnect/GetOvhCloudConnectDiagnostic", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectDiagnostic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -503,6 +525,7 @@ pub fn get_ovh_cloud_connect_incident(req: GetOvhCloudConnectIncidentRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/incident/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectIncident", method: "Ovhcloudconnect/GetOvhCloudConnectIncident", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectIncident>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -522,6 +545,7 @@ pub fn get_ovh_cloud_connect_interface(req: GetOvhCloudConnectInterfaceRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/interface/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectInterface", method: "Ovhcloudconnect/GetOvhCloudConnectInterface", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -542,6 +566,7 @@ pub fn get_ovh_cloud_connect_interface_status(req: GetOvhCloudConnectInterfaceSt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/interface/{id}/status")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectInterfaceStatus", method: "Ovhcloudconnect/GetOvhCloudConnectInterfaceStatus", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectInterfaceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -559,6 +584,7 @@ pub fn get_ovh_cloud_connect_log_kind(req: GetOvhCloudConnectLogKindRequest) -> 
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectLogKind", method: "Ovhcloudconnect/GetOvhCloudConnectLogKind", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/kind/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -576,6 +602,7 @@ pub fn get_ovh_cloud_connect_log_subscription(req: GetOvhCloudConnectLogSubscrip
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectLogSubscription", method: "Ovhcloudconnect/GetOvhCloudConnectLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -592,6 +619,7 @@ pub fn get_ovh_cloud_connect_service_infos(req: GetOvhCloudConnectServiceInfosRe
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectServiceInfos", method: "Ovhcloudconnect/GetOvhCloudConnectServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -611,6 +639,7 @@ pub fn get_ovh_cloud_connect_service_key(req: GetOvhCloudConnectServiceKeyReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.service_key_id", .Int(req.service_key_id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectServiceKey", method: "Ovhcloudconnect/GetOvhCloudConnectServiceKey", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceKeyId", distilled.to_value(req.service_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -630,6 +659,7 @@ pub fn get_ovh_cloud_connect_task(req: GetOvhCloudConnectTaskRequest) -> Ovhclou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/task/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetOvhCloudConnectTask", method: "Ovhcloudconnect/GetOvhCloudConnectTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -647,6 +677,7 @@ pub fn list_ovh_cloud_connect(req: ListOvhCloudConnectRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnect", method: "Ovhcloudconnect/ListOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -663,6 +694,7 @@ pub fn list_ovh_cloud_connect_config_pop(req: ListOvhCloudConnectConfigPopReques
     target.push("/config/pop")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectConfigPop", method: "Ovhcloudconnect/ListOvhCloudConnectConfigPop", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -683,6 +715,7 @@ pub fn list_ovh_cloud_connect_config_pop_datacenter(req: ListOvhCloudConnectConf
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectConfigPopDatacenter", method: "Ovhcloudconnect/ListOvhCloudConnectConfigPopDatacenter", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -706,6 +739,7 @@ pub fn list_ovh_cloud_connect_config_pop_datacenter_extra(req: ListOvhCloudConne
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     distilled.set_fact(mut facts, "ovh.datacenter_id", .Int(req.datacenter_id))
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectConfigPopDatacenterExtra", method: "Ovhcloudconnect/ListOvhCloudConnectConfigPopDatacenterExtra", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("datacenterId", distilled.to_value(req.datacenter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -728,6 +762,7 @@ pub fn list_ovh_cloud_connect_config_pop_statistics(req: ListOvhCloudConnectConf
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/config/pop/{popId}/statistics")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.pop_id", .Int(req.pop_id))
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectConfigPopStatistics", method: "Ovhcloudconnect/ListOvhCloudConnectConfigPopStatistics", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("popId", distilled.to_value(req.pop_id)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OvhcloudconnectMetrics>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -744,6 +779,7 @@ pub fn list_ovh_cloud_connect_datacenter(req: ListOvhCloudConnectDatacenterReque
     target.push("/datacenter")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectDatacenter", method: "Ovhcloudconnect/ListOvhCloudConnectDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/datacenter")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -760,6 +796,7 @@ pub fn list_ovh_cloud_connect_diagnostic(req: ListOvhCloudConnectDiagnosticReque
     target.push("/diagnostic")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectDiagnostic", method: "Ovhcloudconnect/ListOvhCloudConnectDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/diagnostic")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -776,6 +813,7 @@ pub fn list_ovh_cloud_connect_incident(req: ListOvhCloudConnectIncidentRequest) 
     target.push("/incident")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectIncident", method: "Ovhcloudconnect/ListOvhCloudConnectIncident", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/incident")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -792,6 +830,7 @@ pub fn list_ovh_cloud_connect_interface(req: ListOvhCloudConnectInterfaceRequest
     target.push("/interface")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectInterface", method: "Ovhcloudconnect/ListOvhCloudConnectInterface", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/interface")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -814,6 +853,7 @@ pub fn list_ovh_cloud_connect_interface_statistics(req: ListOvhCloudConnectInter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/interface/{id}/statistics")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectInterfaceStatistics", method: "Ovhcloudconnect/ListOvhCloudConnectInterfaceStatistics", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OvhcloudconnectMetrics>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -830,6 +870,7 @@ pub fn list_ovh_cloud_connect_log_kind(req: ListOvhCloudConnectLogKindRequest) -
     target.push("/log/kind")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectLogKind", method: "Ovhcloudconnect/ListOvhCloudConnectLogKind", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/kind")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -849,6 +890,7 @@ pub fn list_ovh_cloud_connect_log_subscription(req: ListOvhCloudConnectLogSubscr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectLogSubscription", method: "Ovhcloudconnect/ListOvhCloudConnectLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/log/subscription")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -865,6 +907,7 @@ pub fn list_ovh_cloud_connect_monitoring(req: ListOvhCloudConnectMonitoringReque
     target.push("/monitoring")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectMonitoring", method: "Ovhcloudconnect/ListOvhCloudConnectMonitoring", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/monitoring")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OvhcloudconnectMonitoring>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -881,6 +924,7 @@ pub fn list_ovh_cloud_connect_service_key(req: ListOvhCloudConnectServiceKeyRequ
     target.push("/serviceKey")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectServiceKey", method: "Ovhcloudconnect/ListOvhCloudConnectServiceKey", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/serviceKey")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -897,6 +941,7 @@ pub fn list_ovh_cloud_connect_task(req: ListOvhCloudConnectTaskRequest) -> Vec<i
     target.push("/task")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOvhCloudConnectTask", method: "Ovhcloudconnect/ListOvhCloudConnectTask", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -917,6 +962,7 @@ pub fn lock_ovh_cloud_connect_interface(req: LockOvhCloudConnectInterfaceRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/interface/{id}/lock")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.LockOvhCloudConnectInterface", method: "Ovhcloudconnect/LockOvhCloudConnectInterface", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -938,6 +984,7 @@ pub fn put_ovh_cloud_connect(req: PutOvhCloudConnectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutOvhCloudConnect", method: "Ovhcloudconnect/PutOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -960,6 +1007,7 @@ pub fn put_ovh_cloud_connect_service_infos(req: PutOvhCloudConnectServiceInfosRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutOvhCloudConnectServiceInfos", method: "Ovhcloudconnect/PutOvhCloudConnectServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -980,6 +1028,7 @@ pub fn regenerate_ovh_cloud_connect_service_key(req: RegenerateOvhCloudConnectSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/regenerate")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.service_key_id", .Int(req.service_key_id))
     let op = described(distilled.Operation { name: "OVH.RegenerateOvhCloudConnectServiceKey", method: "Ovhcloudconnect/RegenerateOvhCloudConnectServiceKey", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceKeyId", distilled.to_value(req.service_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1006,6 +1055,7 @@ pub fn send_ovh_cloud_connect_service_key(req: SendOvhCloudConnectServiceKeyRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/send")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.service_key_id", .Int(req.service_key_id))
     let op = described(distilled.Operation { name: "OVH.SendOvhCloudConnectServiceKey", method: "Ovhcloudconnect/SendOvhCloudConnectServiceKey", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceKeyId", distilled.to_value(req.service_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectSendKeyAnswer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1022,6 +1072,7 @@ pub fn terminate_ovh_cloud_connect(req: TerminateOvhCloudConnectRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateOvhCloudConnect", method: "Ovhcloudconnect/TerminateOvhCloudConnect", system: "ovh-api", attributes: [("url.template", .Str("/ovhCloudConnect/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1042,6 +1093,7 @@ pub fn unlock_ovh_cloud_connect_interface(req: UnlockOvhCloudConnectInterfaceReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ovhCloudConnect/{serviceName}/interface/{id}/unlock")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.UnlockOvhCloudConnectInterface", method: "Ovhcloudconnect/UnlockOvhCloudConnectInterface", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OvhcloudconnectTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

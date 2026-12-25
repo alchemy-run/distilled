@@ -42,6 +42,7 @@ pub fn create_authentication_v1_self_subject_review(req: CreateAuthenticationV1S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAuthenticationV1SelfSubjectReview", method: "Authentication/CreateAuthenticationV1SelfSubjectReview", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authentication.k8s.io/v1/selfsubjectreviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authentication_v1_self_subject_review_match(f) }, { res, mode => distilled.json_body<IoK8sApiAuthenticationV1SelfSubjectReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_authentication_v1_token_review(req: CreateAuthenticationV1TokenRev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAuthenticationV1TokenReview", method: "Authentication/CreateAuthenticationV1TokenReview", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authentication.k8s.io/v1/tokenreviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("pretty", distilled.told(req.pretty))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_authentication_v1_token_review_match(f) }, { res, mode => distilled.json_body<IoK8sApiAuthenticationV1TokenReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn get_authentication_api_group(req: GetAuthenticationAPIGroupRequest) -> Io
     let target: str = "/apis/authentication.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAuthenticationAPIGroup", method: "Authentication/GetAuthenticationAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authentication.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn get_authentication_v1_api_resources(req: GetAuthenticationV1APIResourcesR
     let target: str = "/apis/authentication.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAuthenticationV1APIResources", method: "Authentication/GetAuthenticationV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authentication.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

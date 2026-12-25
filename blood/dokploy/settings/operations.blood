@@ -29,6 +29,7 @@ pub fn assign_settings_domain_server(req: AssignSettingsDomainServerRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.AssignSettingsDomainServer", method: "Settings/AssignSettingsDomainServer", system: "dokploy-api", attributes: [("url.template", .Str("/settings.assignDomainServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_settings_domain_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn check_settings_gpu_status(req: CheckSettingsGPUStatusRequest) -> std.json
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.CheckSettingsGPUStatus", method: "Settings/CheckSettingsGPUStatus", system: "dokploy-api", attributes: [("url.template", .Str("/settings.checkGPUStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_settings_gpu_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn check_settings_infrastructure_health(req: CheckSettingsInfrastructureHeal
     let target: str = "/settings.checkInfrastructureHealth"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.CheckSettingsInfrastructureHealth", method: "Settings/CheckSettingsInfrastructureHealth", system: "dokploy-api", attributes: [("url.template", .Str("/settings.checkInfrastructureHealth"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_settings_infrastructure_health_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn clean_settings_all(req: CleanSettingsAllRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsAll", method: "Settings/CleanSettingsAll", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_all_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +138,7 @@ pub fn clean_settings_all_deployment_queue(req: CleanSettingsAllDeploymentQueueR
     let target: str = "/settings.cleanAllDeploymentQueue"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsAllDeploymentQueue", method: "Settings/CleanSettingsAllDeploymentQueue", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanAllDeploymentQueue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_all_deployment_queue_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +168,7 @@ pub fn clean_settings_docker_builder(req: CleanSettingsDockerBuilderRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsDockerBuilder", method: "Settings/CleanSettingsDockerBuilder", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanDockerBuilder"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_docker_builder_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +198,7 @@ pub fn clean_settings_docker_prune(req: CleanSettingsDockerPruneRequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsDockerPrune", method: "Settings/CleanSettingsDockerPrune", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanDockerPrune"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_docker_prune_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +222,7 @@ pub fn clean_settings_ssh_private_key(req: CleanSettingsSSHPrivateKeyRequest) ->
     let target: str = "/settings.cleanSSHPrivateKey"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsSSHPrivateKey", method: "Settings/CleanSettingsSSHPrivateKey", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanSSHPrivateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_ssh_private_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +252,7 @@ pub fn clean_settings_stopped_containers(req: CleanSettingsStoppedContainersRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsStoppedContainers", method: "Settings/CleanSettingsStoppedContainers", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanStoppedContainers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_stopped_containers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +282,7 @@ pub fn clean_settings_unused_images(req: CleanSettingsUnusedImagesRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsUnusedImages", method: "Settings/CleanSettingsUnusedImages", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanUnusedImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_unused_images_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +312,7 @@ pub fn clean_settings_unused_volumes(req: CleanSettingsUnusedVolumesRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CleanSettingsUnusedVolumes", method: "Settings/CleanSettingsUnusedVolumes", system: "dokploy-api", attributes: [("url.template", .Str("/settings.cleanUnusedVolumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => clean_settings_unused_volumes_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +343,7 @@ pub fn fix_settings_certificate_conflicts(req: FixSettingsCertificateConflictsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.FixSettingsCertificateConflicts", method: "Settings/FixSettingsCertificateConflicts", system: "dokploy-api", attributes: [("url.template", .Str("/settings.fixCertificateConflicts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fix_settings_certificate_conflicts_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +371,7 @@ pub fn get_settings_certificate_conflicts(req: GetSettingsCertificateConflictsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsCertificateConflicts", method: "Settings/GetSettingsCertificateConflicts", system: "dokploy-api", attributes: [("url.template", .Str("/settings.certificateConflicts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_certificate_conflicts_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +397,7 @@ pub fn get_settings_docker_disk_usage(req: GetSettingsDockerDiskUsageRequest) ->
     let target: str = "/settings.getDockerDiskUsage"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsDockerDiskUsage", method: "Settings/GetSettingsDockerDiskUsage", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getDockerDiskUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_docker_disk_usage_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +423,7 @@ pub fn get_settings_dokploy_cloud_ips(req: GetSettingsDokployCloudIpsRequest) ->
     let target: str = "/settings.getDokployCloudIps"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsDokployCloudIps", method: "Settings/GetSettingsDokployCloudIps", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getDokployCloudIps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_dokploy_cloud_ips_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +449,7 @@ pub fn get_settings_dokploy_version(req: GetSettingsDokployVersionRequest) -> st
     let target: str = "/settings.getDokployVersion"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsDokployVersion", method: "Settings/GetSettingsDokployVersion", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getDokployVersion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_dokploy_version_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +475,7 @@ pub fn get_settings_health(req: GetSettingsHealthRequest) -> std.json.Value
     let target: str = "/settings.health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsHealth", method: "Settings/GetSettingsHealth", system: "dokploy-api", attributes: [("url.template", .Str("/settings.health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_health_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +501,7 @@ pub fn get_settings_ip(req: GetSettingsIpRequest) -> std.json.Value
     let target: str = "/settings.getIp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsIp", method: "Settings/GetSettingsIp", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_ip_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +527,7 @@ pub fn get_settings_log_cleanup_status(req: GetSettingsLogCleanupStatusRequest) 
     let target: str = "/settings.getLogCleanupStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsLogCleanupStatus", method: "Settings/GetSettingsLogCleanupStatus", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getLogCleanupStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_log_cleanup_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +553,7 @@ pub fn get_settings_open_api_document(req: GetSettingsOpenApiDocumentRequest) ->
     let target: str = "/settings.getOpenApiDocument"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsOpenApiDocument", method: "Settings/GetSettingsOpenApiDocument", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getOpenApiDocument"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_open_api_document_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +579,7 @@ pub fn get_settings_panel_port_status(req: GetSettingsPanelPortStatusRequest) ->
     let target: str = "/settings.getPanelPortStatus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsPanelPortStatus", method: "Settings/GetSettingsPanelPortStatus", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getPanelPortStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_panel_port_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +605,7 @@ pub fn get_settings_post_hog_config(req: GetSettingsPostHogConfigRequest) -> std
     let target: str = "/settings.getPostHogConfig"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsPostHogConfig", method: "Settings/GetSettingsPostHogConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getPostHogConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_post_hog_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +631,7 @@ pub fn get_settings_release_tag(req: GetSettingsReleaseTagRequest) -> std.json.V
     let target: str = "/settings.getReleaseTag"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsReleaseTag", method: "Settings/GetSettingsReleaseTag", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getReleaseTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_release_tag_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +660,7 @@ pub fn get_settings_traefik_overview(req: GetSettingsTraefikOverviewRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsTraefikOverview", method: "Settings/GetSettingsTraefikOverview", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getTraefikOverview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_traefik_overview_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +689,7 @@ pub fn get_settings_traefik_ports(req: GetSettingsTraefikPortsRequest) -> std.js
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsTraefikPorts", method: "Settings/GetSettingsTraefikPorts", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getTraefikPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_traefik_ports_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +714,7 @@ pub fn get_settings_update_data(req: GetSettingsUpdateDataRequest) -> std.json.V
     let target: str = "/settings.getUpdateData"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSettingsUpdateData", method: "Settings/GetSettingsUpdateData", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getUpdateData"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_update_data_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +739,7 @@ pub fn get_web_server_settings(req: GetWebServerSettingsRequest) -> std.json.Val
     let target: str = "/settings.getWebServerSettings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetWebServerSettings", method: "Settings/GetWebServerSettings", system: "dokploy-api", attributes: [("url.template", .Str("/settings.getWebServerSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_server_settings_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +765,7 @@ pub fn have_activate_requests(req: HaveActivateRequestsRequest) -> std.json.Valu
     let target: str = "/settings.haveActivateRequests"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.HaveActivateRequests", method: "Settings/HaveActivateRequests", system: "dokploy-api", attributes: [("url.template", .Str("/settings.haveActivateRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => have_activate_requests_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +794,7 @@ pub fn have_traefik_dashboard_port_enabled(req: HaveTraefikDashboardPortEnabledR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.HaveTraefikDashboardPortEnabled", method: "Settings/HaveTraefikDashboardPortEnabled", system: "dokploy-api", attributes: [("url.template", .Str("/settings.haveTraefikDashboardPortEnabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => have_traefik_dashboard_port_enabled_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +820,7 @@ pub fn is_admin_present(req: IsAdminPresentRequest) -> std.json.Value
     let target: str = "/settings.isAdminPresent"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.IsAdminPresent", method: "Settings/IsAdminPresent", system: "dokploy-api", attributes: [("url.template", .Str("/settings.isAdminPresent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => is_admin_present_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +846,7 @@ pub fn is_cloud(req: IsCloudRequest) -> std.json.Value
     let target: str = "/settings.isCloud"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.IsCloud", method: "Settings/IsCloud", system: "dokploy-api", attributes: [("url.template", .Str("/settings.isCloud"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => is_cloud_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +872,7 @@ pub fn is_user_subscribed(req: IsUserSubscribedRequest) -> std.json.Value
     let target: str = "/settings.isUserSubscribed"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.IsUserSubscribed", method: "Settings/IsUserSubscribed", system: "dokploy-api", attributes: [("url.template", .Str("/settings.isUserSubscribed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => is_user_subscribed_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +901,7 @@ pub fn read_settings_directories(req: ReadSettingsDirectoriesRequest) -> std.jso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadSettingsDirectories", method: "Settings/ReadSettingsDirectories", system: "dokploy-api", attributes: [("url.template", .Str("/settings.readDirectories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_settings_directories_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +927,7 @@ pub fn read_settings_middleware_traefik_config(req: ReadSettingsMiddlewareTraefi
     let target: str = "/settings.readMiddlewareTraefikConfig"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadSettingsMiddlewareTraefikConfig", method: "Settings/ReadSettingsMiddlewareTraefikConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.readMiddlewareTraefikConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_settings_middleware_traefik_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +953,7 @@ pub fn read_settings_traefik_config(req: ReadSettingsTraefikConfigRequest) -> st
     let target: str = "/settings.readTraefikConfig"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadSettingsTraefikConfig", method: "Settings/ReadSettingsTraefikConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.readTraefikConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_settings_traefik_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +982,7 @@ pub fn read_settings_traefik_env(req: ReadSettingsTraefikEnvRequest) -> std.json
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadSettingsTraefikEnv", method: "Settings/ReadSettingsTraefikEnv", system: "dokploy-api", attributes: [("url.template", .Str("/settings.readTraefikEnv"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_settings_traefik_env_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +1012,7 @@ pub fn read_settings_traefik_file(req: ReadSettingsTraefikFileRequest) -> std.js
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadSettingsTraefikFile", method: "Settings/ReadSettingsTraefikFile", system: "dokploy-api", attributes: [("url.template", .Str("/settings.readTraefikFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_settings_traefik_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1001,6 +1038,7 @@ pub fn read_settings_web_server_traefik_config(req: ReadSettingsWebServerTraefik
     let target: str = "/settings.readWebServerTraefikConfig"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadSettingsWebServerTraefikConfig", method: "Settings/ReadSettingsWebServerTraefikConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.readWebServerTraefikConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_settings_web_server_traefik_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1063,7 @@ pub fn reload_settings_server(req: ReloadSettingsServerRequest) -> std.json.Valu
     let target: str = "/settings.reloadServer"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.ReloadSettingsServer", method: "Settings/ReloadSettingsServer", system: "dokploy-api", attributes: [("url.template", .Str("/settings.reloadServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_settings_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1093,7 @@ pub fn reload_settings_traefik(req: ReloadSettingsTraefikRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadSettingsTraefik", method: "Settings/ReloadSettingsTraefik", system: "dokploy-api", attributes: [("url.template", .Str("/settings.reloadTraefik"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_settings_traefik_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1123,7 @@ pub fn save_settings_ssh_private_key(req: SaveSettingsSSHPrivateKeyRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveSettingsSSHPrivateKey", method: "Settings/SaveSettingsSSHPrivateKey", system: "dokploy-api", attributes: [("url.template", .Str("/settings.saveSSHPrivateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["sshPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => save_settings_ssh_private_key_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1153,7 @@ pub fn setup_settings_gpu(req: SetupSettingsGPURequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetupSettingsGPU", method: "Settings/SetupSettingsGPU", system: "dokploy-api", attributes: [("url.template", .Str("/settings.setupGPU"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => setup_settings_gpu_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1184,7 @@ pub fn toggle_settings_dashboard(req: ToggleSettingsDashboardRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ToggleSettingsDashboard", method: "Settings/ToggleSettingsDashboard", system: "dokploy-api", attributes: [("url.template", .Str("/settings.toggleDashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_settings_dashboard_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1214,7 @@ pub fn toggle_settings_panel_port(req: ToggleSettingsPanelPortRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ToggleSettingsPanelPort", method: "Settings/ToggleSettingsPanelPort", system: "dokploy-api", attributes: [("url.template", .Str("/settings.togglePanelPort"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_settings_panel_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1200,6 +1244,7 @@ pub fn toggle_settings_requests(req: ToggleSettingsRequestsRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ToggleSettingsRequests", method: "Settings/ToggleSettingsRequests", system: "dokploy-api", attributes: [("url.template", .Str("/settings.toggleRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => toggle_settings_requests_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1229,6 +1274,7 @@ pub fn update_settings_builds_concurrency(req: UpdateSettingsBuildsConcurrencyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsBuildsConcurrency", method: "Settings/UpdateSettingsBuildsConcurrency", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateBuildsConcurrency"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_builds_concurrency_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1305,7 @@ pub fn update_settings_docker_cleanup(req: UpdateSettingsDockerCleanupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsDockerCleanup", method: "Settings/UpdateSettingsDockerCleanup", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateDockerCleanup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_docker_cleanup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1335,7 @@ pub fn update_settings_enforce_sso(req: UpdateSettingsEnforceSSORequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsEnforceSSO", method: "Settings/UpdateSettingsEnforceSSO", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateEnforceSSO"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_enforce_sso_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1365,7 @@ pub fn update_settings_log_cleanup(req: UpdateSettingsLogCleanupRequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsLogCleanup", method: "Settings/UpdateSettingsLogCleanup", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateLogCleanup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_log_cleanup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1395,7 @@ pub fn update_settings_middleware_traefik_config(req: UpdateSettingsMiddlewareTr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsMiddlewareTraefikConfig", method: "Settings/UpdateSettingsMiddlewareTraefikConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateMiddlewareTraefikConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_middleware_traefik_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1425,7 @@ pub fn update_settings_remote_servers_only(req: UpdateSettingsRemoteServersOnlyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsRemoteServersOnly", method: "Settings/UpdateSettingsRemoteServersOnly", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateRemoteServersOnly"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_remote_servers_only_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1455,7 @@ pub fn update_settings_s3_env_auth(req: UpdateSettingsS3EnvAuthRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsS3EnvAuth", method: "Settings/UpdateSettingsS3EnvAuth", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateS3EnvAuth"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_s3_env_auth_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1479,7 @@ pub fn update_settings_server(req: UpdateSettingsServerRequest) -> std.json.Valu
     let target: str = "/settings.updateServer"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsServer", method: "Settings/UpdateSettingsServer", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_server_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1456,6 +1509,7 @@ pub fn update_settings_server_ip(req: UpdateSettingsServerIpRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsServerIp", method: "Settings/UpdateSettingsServerIp", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateServerIp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_server_ip_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1539,7 @@ pub fn update_settings_traefik(req: UpdateSettingsTraefikRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsTraefik", method: "Settings/UpdateSettingsTraefik", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateTraefik"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_traefik_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1569,7 @@ pub fn update_settings_traefik_config(req: UpdateSettingsTraefikConfigRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsTraefikConfig", method: "Settings/UpdateSettingsTraefikConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateTraefikConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_traefik_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1601,7 @@ pub fn update_settings_traefik_file(req: UpdateSettingsTraefikFileRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsTraefikFile", method: "Settings/UpdateSettingsTraefikFile", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateTraefikFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_traefik_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1575,6 +1632,7 @@ pub fn update_settings_traefik_ports(req: UpdateSettingsTraefikPortsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsTraefikPorts", method: "Settings/UpdateSettingsTraefikPorts", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateTraefikPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_traefik_ports_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1662,7 @@ pub fn update_settings_web_server_traefik_config(req: UpdateSettingsWebServerTra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateSettingsWebServerTraefikConfig", method: "Settings/UpdateSettingsWebServerTraefikConfig", system: "dokploy-api", attributes: [("url.template", .Str("/settings.updateWebServerTraefikConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_web_server_traefik_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1634,6 +1693,7 @@ pub fn write_settings_traefik_env(req: WriteSettingsTraefikEnvRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.WriteSettingsTraefikEnv", method: "Settings/WriteSettingsTraefikEnv", system: "dokploy-api", attributes: [("url.template", .Str("/settings.writeTraefikEnv"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_settings_traefik_env_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

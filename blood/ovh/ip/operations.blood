@@ -26,6 +26,7 @@ pub fn confirm_ip_service_termination(req: ConfirmIpServiceTerminationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmIpServiceTermination", method: "Ip/ConfirmIpServiceTermination", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_ip_bring_your_own_ip_aggregate(req: CreateIpBringYourOwnIpAggregat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpBringYourOwnIpAggregate", method: "Ip/CreateIpBringYourOwnIpAggregate", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/bringYourOwnIp/aggregate")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_ip_bring_your_own_ip_slice(req: CreateIpBringYourOwnIpSliceRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpBringYourOwnIpSlice", method: "Ip/CreateIpBringYourOwnIpSlice", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/bringYourOwnIp/slice")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn create_ip_change_org(req: CreateIpChangeOrgRequest) -> IpIpTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpChangeOrg", method: "Ip/CreateIpChangeOrg", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/changeOrg")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn create_ip_delegation(req: CreateIpDelegationRequest) -> IpReverseDelegati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpDelegation", method: "Ip/CreateIpDelegation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/delegation")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpReverseDelegation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn create_ip_firewall(req: CreateIpFirewallRequest) -> IpFirewallIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpFirewall", method: "Ip/CreateIpFirewall", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpFirewallIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn create_ip_firewall_rule(req: CreateIpFirewallRuleRequest) -> IpFirewallNe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpFirewallRule", method: "Ip/CreateIpFirewallRule", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}/rule")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpFirewallNetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn create_ip_game_rule(req: CreateIpGameRuleRequest) -> IpGameMitigationRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpGameRule", method: "Ip/CreateIpGameRule", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/game/{ipOnGame}/rule")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_game", .Str(req.ip_on_game.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnGame", distilled.to_value(req.ip_on_game))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpGameMitigationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -214,6 +222,7 @@ pub fn create_ip_migration_token(req: CreateIpMigrationTokenRequest) -> IpIpMigr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpMigrationToken", method: "Ip/CreateIpMigrationToken", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/migrationToken")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpMigrationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -236,6 +245,7 @@ pub fn create_ip_mitigation(req: CreateIpMitigationRequest) -> IpMitigationIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpMitigation", method: "Ip/CreateIpMitigation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigation")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpMitigationIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -259,6 +269,7 @@ pub fn create_ip_mitigation_profile(req: CreateIpMitigationProfileRequest) -> Ip
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpMitigationProfile", method: "Ip/CreateIpMitigationProfile", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigationProfiles")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpMitigationProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -275,6 +286,7 @@ pub fn create_ip_park(req: CreateIpParkRequest) -> IpIpTask
     target.push("/park")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateIpPark", method: "Ip/CreateIpPark", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/park")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -298,6 +310,7 @@ pub fn create_ip_reverse(req: CreateIpReverseRequest) -> IpReverseIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpReverse", method: "Ip/CreateIpReverse", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/reverse")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpReverseIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -322,6 +335,7 @@ pub fn create_ip_service_change_contact(req: CreateIpServiceChangeContactRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpServiceChangeContact", method: "Ip/CreateIpServiceChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -339,6 +353,7 @@ pub fn delete_ip_delegation(req: DeleteIpDelegationRequest) -> ()
     distilled.push_label(mut target, "target", req.target)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIpDelegation", method: "Ip/DeleteIpDelegation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/delegation/{target}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.target", .Str(req.target.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("target", distilled.to_value(req.target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -356,6 +371,7 @@ pub fn delete_ip_firewall(req: DeleteIpFirewallRequest) -> str
     distilled.push_label(mut target, "ipOnFirewall", req.ip_on_firewall)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.DeleteIpFirewall", method: "Ip/DeleteIpFirewall", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -377,6 +393,7 @@ pub fn delete_ip_firewall_rule(req: DeleteIpFirewallRuleRequest) -> IpFirewallNe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))]
     distilled.set_fact(mut facts, "ovh.sequence", .Int(req.sequence))
     let op = described(distilled.Operation { name: "OVH.DeleteIpFirewallRule", method: "Ip/DeleteIpFirewallRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall)), ("sequence", distilled.to_value(req.sequence))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpFirewallNetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -398,6 +415,7 @@ pub fn delete_ip_game_rule(req: DeleteIpGameRuleRequest) -> IpGameMitigationRule
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ip/{ip}/game/{ipOnGame}/rule/{id}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_game", .Str(req.ip_on_game.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpGameRule", method: "Ip/DeleteIpGameRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnGame", distilled.to_value(req.ip_on_game)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpGameMitigationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -415,6 +433,7 @@ pub fn delete_ip_mitigation(req: DeleteIpMitigationRequest) -> IpMitigationIp
     distilled.push_label(mut target, "ipOnMitigation", req.ip_on_mitigation)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIpMitigation", method: "Ip/DeleteIpMitigation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigation/{ipOnMitigation}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_mitigation", .Str(req.ip_on_mitigation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnMitigation", distilled.to_value(req.ip_on_mitigation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpMitigationIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -432,6 +451,7 @@ pub fn delete_ip_mitigation_profile(req: DeleteIpMitigationProfileRequest) -> ()
     distilled.push_label(mut target, "ipMitigationProfile", req.ip_mitigation_profile)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIpMitigationProfile", method: "Ip/DeleteIpMitigationProfile", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigationProfiles/{ipMitigationProfile}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_mitigation_profile", .Str(req.ip_mitigation_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipMitigationProfile", distilled.to_value(req.ip_mitigation_profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -449,6 +469,7 @@ pub fn delete_ip_reverse(req: DeleteIpReverseRequest) -> ()
     distilled.push_label(mut target, "ipReverse", req.ip_reverse)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIpReverse", method: "Ip/DeleteIpReverse", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/reverse/{ipReverse}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_reverse", .Str(req.ip_reverse.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipReverse", distilled.to_value(req.ip_reverse))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -464,6 +485,7 @@ pub fn get_ip(req: GetIpRequest) -> IpIpWithIAM
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIp", method: "Ip/GetIp", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -481,6 +503,7 @@ pub fn get_ip_antihack(req: GetIpAntihackRequest) -> IpBlockedIp
     distilled.push_label(mut target, "ipBlocked", req.ip_blocked)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpAntihack", method: "Ip/GetIpAntihack", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/antihack/{ipBlocked}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_blocked", .Str(req.ip_blocked.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipBlocked", distilled.to_value(req.ip_blocked))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpBlockedIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -498,6 +521,7 @@ pub fn get_ip_arp(req: GetIpArpRequest) -> IpArpBlockedIp
     distilled.push_label(mut target, "ipBlocked", req.ip_blocked)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpArp", method: "Ip/GetIpArp", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/arp/{ipBlocked}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_blocked", .Str(req.ip_blocked.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipBlocked", distilled.to_value(req.ip_blocked))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpArpBlockedIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -515,6 +539,7 @@ pub fn get_ip_delegation(req: GetIpDelegationRequest) -> IpReverseDelegation
     distilled.push_label(mut target, "target", req.target)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpDelegation", method: "Ip/GetIpDelegation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/delegation/{target}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.target", .Str(req.target.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("target", distilled.to_value(req.target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpReverseDelegation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -532,6 +557,7 @@ pub fn get_ip_firewall(req: GetIpFirewallRequest) -> IpFirewallIp
     distilled.push_label(mut target, "ipOnFirewall", req.ip_on_firewall)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpFirewall", method: "Ip/GetIpFirewall", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpFirewallIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -553,6 +579,7 @@ pub fn get_ip_firewall_rule(req: GetIpFirewallRuleRequest) -> IpFirewallNetworkR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}/rule/{sequence}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))]
     distilled.set_fact(mut facts, "ovh.sequence", .Int(req.sequence))
     let op = described(distilled.Operation { name: "OVH.GetIpFirewallRule", method: "Ip/GetIpFirewallRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall)), ("sequence", distilled.to_value(req.sequence))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpFirewallNetworkRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -570,6 +597,7 @@ pub fn get_ip_game(req: GetIpGameRequest) -> IpGameMitigation
     distilled.push_label(mut target, "ipOnGame", req.ip_on_game)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpGame", method: "Ip/GetIpGame", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/game/{ipOnGame}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_game", .Str(req.ip_on_game.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnGame", distilled.to_value(req.ip_on_game))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpGameMitigation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -591,6 +619,7 @@ pub fn get_ip_game_rule(req: GetIpGameRuleRequest) -> IpGameMitigationRule
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ip/{ip}/game/{ipOnGame}/rule/{id}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_game", .Str(req.ip_on_game.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetIpGameRule", method: "Ip/GetIpGameRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnGame", distilled.to_value(req.ip_on_game)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpGameMitigationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -607,6 +636,7 @@ pub fn get_ip_migration_token(req: GetIpMigrationTokenRequest) -> IpIpMigrationT
     target.push("/migrationToken")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpMigrationToken", method: "Ip/GetIpMigrationToken", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/migrationToken")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpMigrationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -624,6 +654,7 @@ pub fn get_ip_mitigation(req: GetIpMitigationRequest) -> IpMitigationIp
     distilled.push_label(mut target, "ipOnMitigation", req.ip_on_mitigation)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpMitigation", method: "Ip/GetIpMitigation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigation/{ipOnMitigation}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_mitigation", .Str(req.ip_on_mitigation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnMitigation", distilled.to_value(req.ip_on_mitigation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpMitigationIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -641,6 +672,7 @@ pub fn get_ip_mitigation_profile(req: GetIpMitigationProfileRequest) -> IpMitiga
     distilled.push_label(mut target, "ipMitigationProfile", req.ip_mitigation_profile)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpMitigationProfile", method: "Ip/GetIpMitigationProfile", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigationProfiles/{ipMitigationProfile}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_mitigation_profile", .Str(req.ip_mitigation_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipMitigationProfile", distilled.to_value(req.ip_mitigation_profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpMitigationProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -660,6 +692,7 @@ pub fn get_ip_phishing(req: GetIpPhishingRequest) -> IpAntiphishing
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ip/{ip}/phishing/{id}")), ("ovh.ip", .Str(req.ip.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetIpPhishing", method: "Ip/GetIpPhishing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpAntiphishing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -677,6 +710,7 @@ pub fn get_ip_reverse(req: GetIpReverseRequest) -> IpReverseIp
     distilled.push_label(mut target, "ipReverse", req.ip_reverse)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpReverse", method: "Ip/GetIpReverse", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/reverse/{ipReverse}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_reverse", .Str(req.ip_reverse.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipReverse", distilled.to_value(req.ip_reverse))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpReverseIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -693,6 +727,7 @@ pub fn get_ip_ripe(req: GetIpRipeRequest) -> IpRipeInfos
     target.push("/ripe")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpRipe", method: "Ip/GetIpRipe", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/ripe")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpRipeInfos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -708,6 +743,7 @@ pub fn get_ip_service(req: GetIpServiceRequest) -> IpServiceIpWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpService", method: "Ip/GetIpService", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpServiceIpWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -724,6 +760,7 @@ pub fn get_ip_service_service_infos(req: GetIpServiceServiceInfosRequest) -> Ser
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpServiceServiceInfos", method: "Ip/GetIpServiceServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -741,6 +778,7 @@ pub fn get_ip_spam(req: GetIpSpamRequest) -> IpSpamIp
     distilled.push_label(mut target, "ipSpamming", req.ip_spamming)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpSpam", method: "Ip/GetIpSpam", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/spam/{ipSpamming}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_spamming", .Str(req.ip_spamming.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipSpamming", distilled.to_value(req.ip_spamming))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpSpamIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -760,6 +798,7 @@ pub fn get_ip_task(req: GetIpTaskRequest) -> IpIpTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ip/{ip}/task/{taskId}")), ("ovh.ip", .Str(req.ip.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.GetIpTask", method: "Ip/GetIpTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -798,6 +837,7 @@ pub fn list_ip(req: ListIpRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIp", method: "Ip/ListIp", system: "ovh-api", attributes: [("url.template", .Str("/ip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("campus", distilled.told(req.campus)), ("description", distilled.told(req.description)), ("iamTags", distilled.told(req.iam_tags)), ("ip", distilled.told(req.ip)), ("isAdditionalIp", distilled.told(req.is_additional_ip)), ("routedTo.serviceName", distilled.told(req.routed_to_service_name)), ("type", distilled.told(req.r#type)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -817,6 +857,7 @@ pub fn list_ip_antihack(req: ListIpAntihackRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpAntihack", method: "Ip/ListIpAntihack", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/antihack")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -836,6 +877,7 @@ pub fn list_ip_arp(req: ListIpArpRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpArp", method: "Ip/ListIpArp", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/arp")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -852,6 +894,7 @@ pub fn list_ip_bring_your_own_ip_aggregate(req: ListIpBringYourOwnIpAggregateReq
     target.push("/bringYourOwnIp/aggregate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpBringYourOwnIpAggregate", method: "Ip/ListIpBringYourOwnIpAggregate", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/bringYourOwnIp/aggregate")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpByoipAggregationPreview>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -868,6 +911,7 @@ pub fn list_ip_bring_your_own_ip_slice(req: ListIpBringYourOwnIpSliceRequest) ->
     target.push("/bringYourOwnIp/slice")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpBringYourOwnIpSlice", method: "Ip/ListIpBringYourOwnIpSlice", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/bringYourOwnIp/slice")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpByoipSlicingPreview>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -882,6 +926,7 @@ pub fn list_ip_campus(req: ListIpCampusRequest) -> Vec<IpCampus>
     let target: str = "/ip/campus"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpCampus", method: "Ip/ListIpCampus", system: "ovh-api", attributes: [("url.template", .Str("/ip/campus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpCampus>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -898,6 +943,7 @@ pub fn list_ip_delegation(req: ListIpDelegationRequest) -> Vec<str>
     target.push("/delegation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpDelegation", method: "Ip/ListIpDelegation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/delegation")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -920,6 +966,7 @@ pub fn list_ip_firewall(req: ListIpFirewallRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpFirewall", method: "Ip/ListIpFirewall", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("enabled", distilled.told(req.enabled)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -941,6 +988,7 @@ pub fn list_ip_firewall_rule(req: ListIpFirewallRuleRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpFirewallRule", method: "Ip/ListIpFirewallRule", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}/rule")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -957,6 +1005,7 @@ pub fn list_ip_game(req: ListIpGameRequest) -> Vec<str>
     target.push("/game")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpGame", method: "Ip/ListIpGame", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/game")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -975,6 +1024,7 @@ pub fn list_ip_game_rule(req: ListIpGameRuleRequest) -> Vec<i64>
     target.push("/rule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpGameRule", method: "Ip/ListIpGameRule", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/game/{ipOnGame}/rule")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_game", .Str(req.ip_on_game.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnGame", distilled.to_value(req.ip_on_game))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -994,6 +1044,7 @@ pub fn list_ip_license_cloud_linux(req: ListIpLicenseCloudLinuxRequest) -> Vec<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseCloudLinux", method: "Ip/ListIpLicenseCloudLinux", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/cloudLinux")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1013,6 +1064,7 @@ pub fn list_ip_license_cpanel(req: ListIpLicenseCpanelRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseCpanel", method: "Ip/ListIpLicenseCpanel", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/cpanel")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1032,6 +1084,7 @@ pub fn list_ip_license_directadmin(req: ListIpLicenseDirectadminRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseDirectadmin", method: "Ip/ListIpLicenseDirectadmin", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/directadmin")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1051,6 +1104,7 @@ pub fn list_ip_license_plesk(req: ListIpLicensePleskRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicensePlesk", method: "Ip/ListIpLicensePlesk", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/plesk")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1070,6 +1124,7 @@ pub fn list_ip_license_sqlserver(req: ListIpLicenseSqlserverRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseSqlserver", method: "Ip/ListIpLicenseSqlserver", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/sqlserver")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1089,6 +1144,7 @@ pub fn list_ip_license_virtuozzo(req: ListIpLicenseVirtuozzoRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseVirtuozzo", method: "Ip/ListIpLicenseVirtuozzo", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/virtuozzo")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1108,6 +1164,7 @@ pub fn list_ip_license_windows(req: ListIpLicenseWindowsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseWindows", method: "Ip/ListIpLicenseWindows", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/windows")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1127,6 +1184,7 @@ pub fn list_ip_license_worklight(req: ListIpLicenseWorklightRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLicenseWorklight", method: "Ip/ListIpLicenseWorklight", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/license/worklight")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipAddress", distilled.told(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1149,6 +1207,7 @@ pub fn list_ip_mitigation(req: ListIpMitigationRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpMitigation", method: "Ip/ListIpMitigation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigation")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("auto", distilled.told(req.auto)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1165,6 +1224,7 @@ pub fn list_ip_mitigation_profiles(req: ListIpMitigationProfilesRequest) -> Vec<
     target.push("/mitigationProfiles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpMitigationProfiles", method: "Ip/ListIpMitigationProfiles", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigationProfiles")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1181,6 +1241,7 @@ pub fn list_ip_move(req: ListIpMoveRequest) -> IpDestinations
     target.push("/move")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpMove", method: "Ip/ListIpMove", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/move")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpDestinations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1203,6 +1264,7 @@ pub fn list_ip_phishing(req: ListIpPhishingRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpPhishing", method: "Ip/ListIpPhishing", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/phishing")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnAntiphishing", distilled.told(req.ip_on_antiphishing)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1219,6 +1281,7 @@ pub fn list_ip_reverse(req: ListIpReverseRequest) -> Vec<str>
     target.push("/reverse")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpReverse", method: "Ip/ListIpReverse", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/reverse")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1236,6 +1299,7 @@ pub fn list_ip_service(req: ListIpServiceRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpService", method: "Ip/ListIpService", system: "ovh-api", attributes: [("url.template", .Str("/ip/service"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1255,6 +1319,7 @@ pub fn list_ip_spam(req: ListIpSpamRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpSpam", method: "Ip/ListIpSpam", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/spam")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1275,6 +1340,7 @@ pub fn list_ip_spam_stats(req: ListIpSpamStatsRequest) -> Vec<IpSpamStats>
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpSpamStats", method: "Ip/ListIpSpamStats", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/spam/{ipSpamming}/stats")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_spamming", .Str(req.ip_spamming.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipSpamming", distilled.to_value(req.ip_spamming)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpSpamStats>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1297,6 +1363,7 @@ pub fn list_ip_task(req: ListIpTaskRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpTask", method: "Ip/ListIpTask", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/task")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1320,6 +1387,7 @@ pub fn move_ip(req: MoveIpRequest) -> IpIpTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.MoveIp", method: "Ip/MoveIp", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/move")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpIpTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1341,6 +1409,7 @@ pub fn put_ip(req: PutIpRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIp", method: "Ip/PutIp", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1364,6 +1433,7 @@ pub fn put_ip_firewall(req: PutIpFirewallRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpFirewall", method: "Ip/PutIpFirewall", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/firewall/{ipOnFirewall}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_firewall", .Str(req.ip_on_firewall.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnFirewall", distilled.to_value(req.ip_on_firewall))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1387,6 +1457,7 @@ pub fn put_ip_game(req: PutIpGameRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpGame", method: "Ip/PutIpGame", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/game/{ipOnGame}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_game", .Str(req.ip_on_game.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnGame", distilled.to_value(req.ip_on_game))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1410,6 +1481,7 @@ pub fn put_ip_mitigation(req: PutIpMitigationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpMitigation", method: "Ip/PutIpMitigation", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigation/{ipOnMitigation}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_on_mitigation", .Str(req.ip_on_mitigation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipOnMitigation", distilled.to_value(req.ip_on_mitigation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1433,6 +1505,7 @@ pub fn put_ip_mitigation_profile(req: PutIpMitigationProfileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpMitigationProfile", method: "Ip/PutIpMitigationProfile", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/mitigationProfiles/{ipMitigationProfile}")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_mitigation_profile", .Str(req.ip_mitigation_profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipMitigationProfile", distilled.to_value(req.ip_mitigation_profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1456,6 +1529,7 @@ pub fn put_ip_ripe(req: PutIpRipeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpRipe", method: "Ip/PutIpRipe", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/ripe")), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1477,6 +1551,7 @@ pub fn put_ip_service(req: PutIpServiceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpService", method: "Ip/PutIpService", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1499,6 +1574,7 @@ pub fn put_ip_service_service_infos(req: PutIpServiceServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpServiceServiceInfos", method: "Ip/PutIpServiceServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1517,6 +1593,7 @@ pub fn terminate_ip_service(req: TerminateIpServiceRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateIpService", method: "Ip/TerminateIpService", system: "ovh-api", attributes: [("url.template", .Str("/ip/service/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1535,6 +1612,7 @@ pub fn unblock_ip_antihack(req: UnblockIpAntihackRequest) -> ()
     target.push("/unblock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.UnblockIpAntihack", method: "Ip/UnblockIpAntihack", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/antihack/{ipBlocked}/unblock")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_blocked", .Str(req.ip_blocked.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipBlocked", distilled.to_value(req.ip_blocked))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1553,6 +1631,7 @@ pub fn unblock_ip_arp(req: UnblockIpArpRequest) -> ()
     target.push("/unblock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.UnblockIpArp", method: "Ip/UnblockIpArp", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/arp/{ipBlocked}/unblock")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_blocked", .Str(req.ip_blocked.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipBlocked", distilled.to_value(req.ip_blocked))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1571,6 +1650,7 @@ pub fn unblock_ip_spam(req: UnblockIpSpamRequest) -> IpSpamIp
     target.push("/unblock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.UnblockIpSpam", method: "Ip/UnblockIpSpam", system: "ovh-api", attributes: [("url.template", .Str("/ip/{ip}/spam/{ipSpamming}/unblock")), ("ovh.ip", .Str(req.ip.clone())), ("ovh.ip_spamming", .Str(req.ip_spamming.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ip", distilled.to_value(req.ip)), ("ipSpamming", distilled.to_value(req.ip_spamming))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpSpamIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

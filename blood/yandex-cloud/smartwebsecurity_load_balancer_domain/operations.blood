@@ -31,6 +31,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateDomain", method: "DomainService/CreateDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}/domains")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDomain", method: "DomainService/DeleteDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}/domains/{name}")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone())), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "domainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDomain", method: "DomainService/GetDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}/domains/{domainName}")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone())), ("yandex_cloud.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     target.push("/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDomains", method: "DomainService/ListDomains", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}/domains")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateDomain", method: "DomainService/UpdateDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/loadBalancers/{loadBalancerId}/domains/{name}")), ("yandex_cloud.load_balancer_id", .Str(req.load_balancer_id.clone())), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("loadBalancerId", distilled.to_value(req.load_balancer_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

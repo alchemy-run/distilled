@@ -33,6 +33,7 @@ pub fn check_valid_creds_projects_data_sources(req: CheckValidCredsProjectsDataS
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.CheckValidCredsProjectsDataSources", method: "bigquerydatatransfer/CheckValidCredsProjectsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}:checkValidCreds")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_valid_creds_projects_data_sources_match(f) }, { res, mode => distilled.json_body<CheckValidCredsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn check_valid_creds_projects_locations_data_sources(req: CheckValidCredsPro
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.CheckValidCredsProjectsLocationsDataSources", method: "bigquerydatatransfer/CheckValidCredsProjectsLocationsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}:checkValidCreds")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_valid_creds_projects_locations_data_sources_match(f) }, { res, mode => distilled.json_body<CheckValidCredsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_projects_locations_transfer_configs(req: CreateProjectsLocationsTr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.CreateProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/CreateProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferConfigs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("authorizationCode", distilled.told(req.authorization_code)), ("serviceAccountName", distilled.told(req.service_account_name)), ("versionInfo", distilled.told(req.version_info)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_transfer_configs_match(f) }, { res, mode => distilled.json_body<TransferConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +214,7 @@ pub fn create_projects_transfer_configs(req: CreateProjectsTransferConfigsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.CreateProjectsTransferConfigs", method: "bigquerydatatransfer/CreateProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferConfigs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("versionInfo", distilled.told(req.version_info)), ("authorizationCode", distilled.told(req.authorization_code)), ("parent", distilled.to_value(req.parent)), ("serviceAccountName", distilled.told(req.service_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_transfer_configs_match(f) }, { res, mode => distilled.json_body<TransferConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +247,7 @@ pub fn delete_projects_locations_transfer_configs(req: DeleteProjectsLocationsTr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.DeleteProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/DeleteProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_transfer_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +280,7 @@ pub fn delete_projects_locations_transfer_configs_runs(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.DeleteProjectsLocationsTransferConfigsRuns", method: "bigquerydatatransfer/DeleteProjectsLocationsTransferConfigsRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_transfer_configs_runs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +313,7 @@ pub fn delete_projects_transfer_configs(req: DeleteProjectsTransferConfigsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.DeleteProjectsTransferConfigs", method: "bigquerydatatransfer/DeleteProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_transfer_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +346,7 @@ pub fn delete_projects_transfer_configs_runs(req: DeleteProjectsTransferConfigsR
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.DeleteProjectsTransferConfigsRuns", method: "bigquerydatatransfer/DeleteProjectsTransferConfigsRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_transfer_configs_runs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +390,7 @@ pub fn enroll_data_sources_projects(req: EnrollDataSourcesProjectsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.EnrollDataSourcesProjects", method: "bigquerydatatransfer/EnrollDataSourcesProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}:enrollDataSources")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_data_sources_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +434,7 @@ pub fn enroll_data_sources_projects_locations(req: EnrollDataSourcesProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.EnrollDataSourcesProjectsLocations", method: "bigquerydatatransfer/EnrollDataSourcesProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}:enrollDataSources")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_data_sources_projects_locations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn get_projects_data_sources(req: GetProjectsDataSourcesRequest) -> DataSour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsDataSources", method: "bigquerydatatransfer/GetProjectsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +494,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsLocations", method: "bigquerydatatransfer/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +523,7 @@ pub fn get_projects_locations_data_sources(req: GetProjectsLocationsDataSourcesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsLocationsDataSources", method: "bigquerydatatransfer/GetProjectsLocationsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +552,7 @@ pub fn get_projects_locations_transfer_configs(req: GetProjectsLocationsTransfer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/GetProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_transfer_configs_match(f) }, { res, mode => distilled.json_body<TransferConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +581,7 @@ pub fn get_projects_locations_transfer_configs_runs(req: GetProjectsLocationsTra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsLocationsTransferConfigsRuns", method: "bigquerydatatransfer/GetProjectsLocationsTransferConfigsRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_transfer_configs_runs_match(f) }, { res, mode => distilled.json_body<TransferRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +610,7 @@ pub fn get_projects_locations_transfer_configs_transfer_resources(req: GetProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsLocationsTransferConfigsTransferResources", method: "bigquerydatatransfer/GetProjectsLocationsTransferConfigsTransferResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_transfer_configs_transfer_resources_match(f) }, { res, mode => distilled.json_body<TransferResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +639,7 @@ pub fn get_projects_transfer_configs(req: GetProjectsTransferConfigsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsTransferConfigs", method: "bigquerydatatransfer/GetProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_transfer_configs_match(f) }, { res, mode => distilled.json_body<TransferConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +668,7 @@ pub fn get_projects_transfer_configs_runs(req: GetProjectsTransferConfigsRunsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsTransferConfigsRuns", method: "bigquerydatatransfer/GetProjectsTransferConfigsRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_transfer_configs_runs_match(f) }, { res, mode => distilled.json_body<TransferRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +697,7 @@ pub fn get_projects_transfer_configs_transfer_resources(req: GetProjectsTransfer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.GetProjectsTransferConfigsTransferResources", method: "bigquerydatatransfer/GetProjectsTransferConfigsTransferResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_transfer_configs_transfer_resources_match(f) }, { res, mode => distilled.json_body<TransferResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +733,7 @@ pub fn list_projects_data_sources(req: ListProjectsDataSourcesRequest) -> ListDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsDataSources", method: "bigquerydatatransfer/ListProjectsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/dataSources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +799,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsLocations", method: "bigquerydatatransfer/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +851,7 @@ pub fn list_projects_locations_data_sources(req: ListProjectsLocationsDataSource
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsLocationsDataSources", method: "bigquerydatatransfer/ListProjectsLocationsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/dataSources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +906,7 @@ pub fn list_projects_locations_transfer_configs(req: ListProjectsLocationsTransf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/ListProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataSourceIds", distilled.told(req.data_source_ids)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_transfer_configs_match(f) }, { res, mode => distilled.json_body<ListTransferConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -941,6 +964,7 @@ pub fn list_projects_locations_transfer_configs_runs(req: ListProjectsLocationsT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsLocationsTransferConfigsRuns", method: "bigquerydatatransfer/ListProjectsLocationsTransferConfigsRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/runs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("states", distilled.told(req.states)), ("runAttempt", distilled.told(req.run_attempt)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_transfer_configs_runs_match(f) }, { res, mode => distilled.json_body<ListTransferRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1019,7 @@ pub fn list_projects_locations_transfer_configs_runs_transfer_logs(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsLocationsTransferConfigsRunsTransferLogs", method: "bigquerydatatransfer/ListProjectsLocationsTransferConfigsRunsTransferLogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferLogs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("messageTypes", distilled.told(req.message_types)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_transfer_configs_runs_transfer_logs_match(f) }, { res, mode => distilled.json_body<ListTransferLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1074,7 @@ pub fn list_projects_locations_transfer_configs_transfer_resources(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsLocationsTransferConfigsTransferResources", method: "bigquerydatatransfer/ListProjectsLocationsTransferConfigsTransferResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferResources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_transfer_configs_transfer_resources_match(f) }, { res, mode => distilled.json_body<ListTransferResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1129,7 @@ pub fn list_projects_transfer_configs(req: ListProjectsTransferConfigsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsTransferConfigs", method: "bigquerydatatransfer/ListProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("dataSourceIds", distilled.told(req.data_source_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_transfer_configs_match(f) }, { res, mode => distilled.json_body<ListTransferConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1187,7 @@ pub fn list_projects_transfer_configs_runs(req: ListProjectsTransferConfigsRunsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsTransferConfigsRuns", method: "bigquerydatatransfer/ListProjectsTransferConfigsRuns", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/runs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("runAttempt", distilled.told(req.run_attempt)), ("parent", distilled.to_value(req.parent)), ("states", distilled.told(req.states)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_transfer_configs_runs_match(f) }, { res, mode => distilled.json_body<ListTransferRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1214,6 +1242,7 @@ pub fn list_projects_transfer_configs_runs_transfer_logs(req: ListProjectsTransf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsTransferConfigsRunsTransferLogs", method: "bigquerydatatransfer/ListProjectsTransferConfigsRunsTransferLogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferLogs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("messageTypes", distilled.told(req.message_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_transfer_configs_runs_transfer_logs_match(f) }, { res, mode => distilled.json_body<ListTransferLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1297,7 @@ pub fn list_projects_transfer_configs_transfer_resources(req: ListProjectsTransf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ListProjectsTransferConfigsTransferResources", method: "bigquerydatatransfer/ListProjectsTransferConfigsTransferResources", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}/transferResources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_transfer_configs_transfer_resources_match(f) }, { res, mode => distilled.json_body<ListTransferResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1383,7 @@ pub fn patch_projects_locations_transfer_configs(req: PatchProjectsLocationsTran
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.PatchProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/PatchProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("versionInfo", distilled.told(req.version_info)), ("serviceAccountName", distilled.told(req.service_account_name)), ("authorizationCode", distilled.told(req.authorization_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_transfer_configs_match(f) }, { res, mode => distilled.json_body<TransferConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1455,7 @@ pub fn patch_projects_transfer_configs(req: PatchProjectsTransferConfigsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.PatchProjectsTransferConfigs", method: "bigquerydatatransfer/PatchProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("authorizationCode", distilled.told(req.authorization_code)), ("versionInfo", distilled.told(req.version_info)), ("serviceAccountName", distilled.told(req.service_account_name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_transfer_configs_match(f) }, { res, mode => distilled.json_body<TransferConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1498,7 @@ pub fn schedule_runs_projects_locations_transfer_configs(req: ScheduleRunsProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ScheduleRunsProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/ScheduleRunsProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}:scheduleRuns")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_runs_projects_locations_transfer_configs_match(f) }, { res, mode => distilled.json_body<ScheduleTransferRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1541,7 @@ pub fn schedule_runs_projects_transfer_configs(req: ScheduleRunsProjectsTransfer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.ScheduleRunsProjectsTransferConfigs", method: "bigquerydatatransfer/ScheduleRunsProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}:scheduleRuns")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_runs_projects_transfer_configs_match(f) }, { res, mode => distilled.json_body<ScheduleTransferRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1586,7 @@ pub fn start_manual_runs_projects_locations_transfer_configs(req: StartManualRun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.StartManualRunsProjectsLocationsTransferConfigs", method: "bigquerydatatransfer/StartManualRunsProjectsLocationsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}:startManualRuns")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_manual_runs_projects_locations_transfer_configs_match(f) }, { res, mode => distilled.json_body<StartManualTransferRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1631,7 @@ pub fn start_manual_runs_projects_transfer_configs(req: StartManualRunsProjectsT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.StartManualRunsProjectsTransferConfigs", method: "bigquerydatatransfer/StartManualRunsProjectsTransferConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+parent}:startManualRuns")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_manual_runs_projects_transfer_configs_match(f) }, { res, mode => distilled.json_body<StartManualTransferRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1674,7 @@ pub fn unenroll_data_sources_projects_locations(req: UnenrollDataSourcesProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquerydatatransfer.UnenrollDataSourcesProjectsLocations", method: "bigquerydatatransfer/UnenrollDataSourcesProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquerydatatransfer")), ("url.template", .Str("v1/{+name}:unenrollDataSources")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unenroll_data_sources_projects_locations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn accept_invitation(req: AcceptInvitationRequest) -> AcceptInvitationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.AcceptInvitation", method: "Orgs/AcceptInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/invitations/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AcceptInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn add_org_member(req: AddOrgMemberRequest) -> Membership
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.AddOrgMember", method: "Orgs/AddOrgMember", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/members")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn add_team_member(req: AddTeamMemberRequest) -> ()
     distilled.push_label(mut target, "account_id", req.account_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.AddTeamMember", method: "Orgs/AddTeamMember", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}/members/{account_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn create_org(req: CreateOrgRequest) -> CreatedOrg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateOrg", method: "Orgs/CreateOrg", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_match(f) }, { res, mode => distilled.json_body<CreatedOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +142,7 @@ pub fn create_org_invitation(req: CreateOrgInvitationRequest) -> Invitation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateOrgInvitation", method: "Orgs/CreateOrgInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/invitations")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Invitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn create_team(req: CreateTeamRequest) -> Team
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateTeam", method: "Orgs/CreateTeam", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -182,6 +188,7 @@ pub fn decline_invitation(req: DeclineInvitationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.DeclineInvitation", method: "Orgs/DeclineInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/invitations/decline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -197,6 +204,7 @@ pub fn delete_org(req: DeleteOrgRequest) -> ()
     distilled.push_label(mut target, "orgId", req.org_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteOrg", method: "Orgs/DeleteOrg", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -216,6 +224,7 @@ pub fn delete_team(req: DeleteTeamRequest) -> ()
     distilled.push_label(mut target, "team_id", req.team_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteTeam", method: "Orgs/DeleteTeam", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -231,6 +240,7 @@ pub fn get_org(req: GetOrgRequest) -> Org
     distilled.push_label(mut target, "orgId", req.org_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrg", method: "Orgs/GetOrg", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Org>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -253,6 +263,7 @@ pub fn get_org_person_access(req: GetOrgPersonAccessRequest) -> OrgPerson
     target.push("/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrgPersonAccess", method: "Orgs/GetOrgPersonAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/people/{accountId}/access")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<OrgPerson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -282,6 +293,7 @@ pub fn get_org_team_access(req: GetOrgTeamAccessRequest) -> TeamAccessGrantsOutp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOrgTeamAccess", method: "Orgs/GetOrgTeamAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}/access")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("resource_type", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TeamAccessGrantsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -334,6 +346,7 @@ pub fn get_team(req: GetTeamRequest) -> Team
     distilled.push_label(mut target, "team_id", req.team_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTeam", method: "Orgs/GetTeam", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -368,6 +381,7 @@ pub fn list_org_invitations(req: ListOrgInvitationsRequest) -> ListOrgInvitation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOrgInvitations", method: "Orgs/ListOrgInvitations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/invitations")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOrgInvitationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -436,6 +450,7 @@ pub fn list_org_members(req: ListOrgMembersRequest) -> ListOrgMembersOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOrgMembers", method: "Orgs/ListOrgMembers", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/members")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOrgMembersOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -542,6 +557,7 @@ pub fn list_org_people(req: ListOrgPeopleRequest) -> ListOrgPeopleOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOrgPeople", method: "Orgs/ListOrgPeople", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/people")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("scope", distilled.told(req.r#scope)), ("search", distilled.told(req.search)), ("membership", distilled.told(req.membership)), ("status", distilled.told(req.status)), ("role", distilled.told(req.role)), ("membership_role", distilled.told(req.membership_role)), ("include_source_admin", distilled.told(req.include_source_admin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOrgPeopleOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -606,6 +622,7 @@ pub fn list_orgs(req: ListOrgsRequest) -> ListOrgsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.ListOrgs", method: "Orgs/ListOrgs", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.told(req.name)), ("commitToken", distilled.told(req.commit_token)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOrgsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -674,6 +691,7 @@ pub fn list_org_team_access(req: ListOrgTeamAccessRequest) -> ListOrgTeamAccessO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOrgTeamAccess", method: "Orgs/ListOrgTeamAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/team-access")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("q", distilled.told(req.q)), ("scope", distilled.told(req.r#scope)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOrgTeamAccessOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -744,6 +762,7 @@ pub fn list_team_members(req: ListTeamMembersRequest) -> ListTeamMembersOutputBo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListTeamMembers", method: "Orgs/ListTeamMembers", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}/members")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id)), ("q", distilled.told(req.q)), ("status", distilled.told(req.status)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListTeamMembersOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -811,6 +830,7 @@ pub fn list_teams(req: ListTeamsRequest) -> ListTeamsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListTeams", method: "Orgs/ListTeams", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("q", distilled.told(req.q)), ("directory_managed", distilled.told(req.directory_managed)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListTeamsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -868,6 +888,7 @@ pub fn preview_invitation(req: PreviewInvitationRequest) -> PreviewInvitationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.PreviewInvitation", method: "Orgs/PreviewInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/invitations/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_expired", distilled.told(req.include_expired))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PreviewInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -889,6 +910,7 @@ pub fn remove_org_member(req: RemoveOrgMemberRequest) -> ()
     distilled.push_label(mut target, "providerUserId", req.provider_user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveOrgMember", method: "Orgs/RemoveOrgMember", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/members/{provider}/{providerUserId}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.provider", .Str(req.provider.clone())), ("entire.provider_user_id", .Str(req.provider_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("provider", distilled.to_value(req.provider)), ("providerUserId", distilled.to_value(req.provider_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -908,6 +930,7 @@ pub fn remove_org_member_by_membership_id(req: RemoveOrgMemberByMembershipIDRequ
     distilled.push_label(mut target, "membershipId", req.membership_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveOrgMemberByMembershipID", method: "Orgs/RemoveOrgMemberByMembershipID", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/members/{membershipId}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.membership_id", .Str(req.membership_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("membershipId", distilled.to_value(req.membership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -929,6 +952,7 @@ pub fn remove_team_member(req: RemoveTeamMemberRequest) -> ()
     distilled.push_label(mut target, "account_id", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveTeamMember", method: "Orgs/RemoveTeamMember", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}/members/{account_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -946,6 +970,7 @@ pub fn revoke_org_invitation(req: RevokeOrgInvitationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RevokeOrgInvitation", method: "Orgs/RevokeOrgInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/invitations/{id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -969,6 +994,7 @@ pub fn update_org(req: UpdateOrgRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateOrg", method: "Orgs/UpdateOrg", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}")), ("entire.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -994,6 +1020,7 @@ pub fn update_org_member_role(req: UpdateOrgMemberRoleRequest) -> Membership
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateOrgMemberRole", method: "Orgs/UpdateOrgMemberRole", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/members/{membershipId}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.membership_id", .Str(req.membership_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("membershipId", distilled.to_value(req.membership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1022,6 +1049,7 @@ pub fn update_team(req: UpdateTeamRequest) -> Team
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateTeam", method: "Orgs/UpdateTeam", system: "entire-api", attributes: [("url.template", .Str("/api/v1/orgs/{orgId}/teams/{team_id}")), ("entire.org_id", .Str(req.org_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.to_value(req.org_id)), ("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

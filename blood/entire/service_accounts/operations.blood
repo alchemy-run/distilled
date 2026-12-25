@@ -29,6 +29,7 @@ pub fn create_binding(req: CreateBindingRequest) -> Binding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateBinding", method: "ServiceAccounts/CreateBinding", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/bindings")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Binding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> ServiceAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateServiceAccount", method: "ServiceAccounts/CreateServiceAccount", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn create_service_account_secret(req: CreateServiceAccountSecretRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateServiceAccountSecret", method: "ServiceAccounts/CreateServiceAccountSecret", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/secrets")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CreateServiceAccountSecretOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn delete_binding(req: DeleteBindingRequest) -> ()
     distilled.push_label(mut target, "bindingId", req.binding_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteBinding", method: "ServiceAccounts/DeleteBinding", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/bindings/{bindingId}")), ("entire.account_id", .Str(req.account_id.clone())), ("entire.binding_id", .Str(req.binding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("bindingId", distilled.to_value(req.binding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn delete_service_account(req: DeleteServiceAccountRequest) -> ()
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteServiceAccount", method: "ServiceAccounts/DeleteServiceAccount", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn delete_service_account_secret(req: DeleteServiceAccountSecretRequest) -> 
     distilled.push_label(mut target, "secret_id", req.secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteServiceAccountSecret", method: "ServiceAccounts/DeleteServiceAccountSecret", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/secrets/{secret_id}")), ("entire.account_id", .Str(req.account_id.clone())), ("entire.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn get_service_account(req: GetServiceAccountRequest) -> ServiceAccount
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetServiceAccount", method: "ServiceAccounts/GetServiceAccount", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -189,6 +196,7 @@ pub fn grant_service_account_access(req: GrantServiceAccountAccessRequest) -> Gr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.GrantServiceAccountAccess", method: "ServiceAccounts/GrantServiceAccountAccess", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/grants")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GrantServiceAccountAccessOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn list_bindings(req: ListBindingsRequest) -> ListBindingsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListBindings", method: "ServiceAccounts/ListBindings", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/bindings")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListBindingsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -269,6 +278,7 @@ pub fn list_service_account_grants(req: ListServiceAccountGrantsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListServiceAccountGrants", method: "ServiceAccounts/ListServiceAccountGrants", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/grants")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListServiceAccountGrantsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -320,6 +330,7 @@ pub fn list_service_account_permissions(req: ListServiceAccountPermissionsReques
     let target: str = "/api/v1/service-account-permissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListServiceAccountPermissions", method: "ServiceAccounts/ListServiceAccountPermissions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-account-permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListServiceAccountPermissionsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -350,6 +361,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> ListServiceAcco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListServiceAccounts", method: "ServiceAccounts/ListServiceAccounts", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orgId", distilled.told(req.org_id)), ("project_id", distilled.told(req.project_id)), ("exclude_system_managed", distilled.told(req.exclude_system_managed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListServiceAccountsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -408,6 +420,7 @@ pub fn list_service_account_secrets(req: ListServiceAccountSecretsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListServiceAccountSecrets", method: "ServiceAccounts/ListServiceAccountSecrets", system: "entire-api", attributes: [("url.template", .Str("/api/v1/service-accounts/{accountId}/secrets")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListServiceAccountSecretsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -467,6 +480,7 @@ pub fn revoke_service_account_access(req: RevokeServiceAccountAccessRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/service-accounts/{accountId}/grants/{resourceType}/{resourceId}")), ("entire.account_id", .Str(req.account_id.clone())), ("entire.resource_id", .Str(req.resource_id.clone()))]
     distilled.set_fact(mut facts, "entire.resource_type", .Str(req.resource_type.to_str()))
     let op = described(distilled.Operation { name: "Entire.RevokeServiceAccountAccess", method: "ServiceAccounts/RevokeServiceAccountAccess", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

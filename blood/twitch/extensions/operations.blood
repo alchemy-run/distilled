@@ -29,6 +29,7 @@ pub fn create_extension_secret(req: CreateExtensionSecretRequest) -> CreateExten
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.CreateExtensionSecret", method: "Extensions/CreateExtensionSecret", system: "twitch-api", attributes: [("url.template", .Str("/extensions/jwt/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extension_id", distilled.to_value(req.extension_id)), ("delay", distilled.told(req.delay))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateExtensionSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn get_extension_bits_products(req: GetExtensionBitsProductsRequest) -> GetE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetExtensionBitsProducts", method: "Extensions/GetExtensionBitsProducts", system: "twitch-api", attributes: [("url.template", .Str("/bits/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("should_include_all", distilled.told(req.should_include_all))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetExtensionBitsProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn get_extension_configuration_segment(req: GetExtensionConfigurationSegment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetExtensionConfigurationSegment", method: "Extensions/GetExtensionConfigurationSegment", system: "twitch-api", attributes: [("url.template", .Str("/extensions/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.told(req.broadcaster_id)), ("extension_id", distilled.to_value(req.extension_id)), ("segment", distilled.told(req.segment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetExtensionConfigurationSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn get_extension_live_channels(req: GetExtensionLiveChannelsRequest) -> GetE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetExtensionLiveChannels", method: "Extensions/GetExtensionLiveChannels", system: "twitch-api", attributes: [("url.template", .Str("/extensions/live"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extension_id", distilled.to_value(req.extension_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetExtensionLiveChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -172,6 +176,7 @@ pub fn get_extensions(req: GetExtensionsRequest) -> GetExtensionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetExtensions", method: "Extensions/GetExtensions", system: "twitch-api", attributes: [("url.template", .Str("/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extension_id", distilled.to_value(req.extension_id)), ("extension_version", distilled.told(req.extension_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -195,6 +200,7 @@ pub fn get_extension_secrets(req: GetExtensionSecretsRequest) -> GetExtensionSec
     distilled.push_query(mut target, "extension_id", req.extension_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetExtensionSecrets", method: "Extensions/GetExtensionSecrets", system: "twitch-api", attributes: [("url.template", .Str("/extensions/jwt/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extension_id", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetExtensionSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -217,6 +223,7 @@ pub fn get_released_extensions(req: GetReleasedExtensionsRequest) -> GetReleased
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetReleasedExtensions", method: "Extensions/GetReleasedExtensions", system: "twitch-api", attributes: [("url.template", .Str("/extensions/released"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extension_id", distilled.to_value(req.extension_id)), ("extension_version", distilled.told(req.extension_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetReleasedExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -253,6 +260,7 @@ pub fn send_extension_chat_message(req: SendExtensionChatMessageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SendExtensionChatMessage", method: "Extensions/SendExtensionChatMessage", system: "twitch-api", attributes: [("url.template", .Str("/extensions/chat"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -294,6 +302,7 @@ pub fn send_extension_pubsub_message(req: SendExtensionPubsubMessageRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SendExtensionPubsubMessage", method: "Extensions/SendExtensionPubsubMessage", system: "twitch-api", attributes: [("url.template", .Str("/extensions/pubsub"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -329,6 +338,7 @@ pub fn set_extension_configuration_segment(req: SetExtensionConfigurationSegment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SetExtensionConfigurationSegment", method: "Extensions/SetExtensionConfigurationSegment", system: "twitch-api", attributes: [("url.template", .Str("/extensions/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -367,6 +377,7 @@ pub fn set_extension_required_configuration(req: SetExtensionRequiredConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.SetExtensionRequiredConfiguration", method: "Extensions/SetExtensionRequiredConfiguration", system: "twitch-api", attributes: [("url.template", .Str("/extensions/required_configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -397,6 +408,7 @@ pub fn update_extension_bits_product(req: UpdateExtensionBitsProductRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateExtensionBitsProduct", method: "Extensions/UpdateExtensionBitsProduct", system: "twitch-api", attributes: [("url.template", .Str("/bits/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateExtensionBitsProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

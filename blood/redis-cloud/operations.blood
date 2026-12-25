@@ -35,6 +35,7 @@ pub fn accept_active_active_tgw_resource_share(req: AcceptActiveActiveTgwResourc
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_invitation_id", .Int(req.tgw_invitation_id))
     let op = described(distilled.Operation { name: "RedisCloud.AcceptActiveActiveTgwResourceShare", method: "RedisCloud/AcceptActiveActiveTgwResourceShare", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("tgwInvitationId", distilled.to_value(req.tgw_invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_active_active_tgw_resource_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn accept_tgw_resource_share(req: AcceptTgwResourceShareRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_invitation_id", .Int(req.tgw_invitation_id))
     let op = described(distilled.Operation { name: "RedisCloud.AcceptTgwResourceShare", method: "RedisCloud/AcceptTgwResourceShare", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("tgwInvitationId", distilled.to_value(req.tgw_invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_tgw_resource_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn add_new_region_to_active_active_subscription(req: AddNewRegionToActiveAct
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/regions"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.AddNewRegionToActiveActiveSubscription", method: "RedisCloud/AddNewRegionToActiveActiveSubscription", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_new_region_to_active_active_subscription_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn backup_database(req: BackupDatabaseRequest) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.BackupDatabase", method: "RedisCloud/BackupDatabase", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => backup_database_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn backup_database1(req: BackupDatabase1Request) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.BackupDatabase1", method: "RedisCloud/BackupDatabase1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => backup_database1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +255,7 @@ pub fn create_active_active_private_link(req: CreateActiveActivePrivateLinkReque
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateActiveActivePrivateLink", method: "RedisCloud/CreateActiveActivePrivateLink", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_active_active_private_link_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +302,7 @@ pub fn create_active_active_private_link_principal(req: CreateActiveActivePrivat
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateActiveActivePrivateLinkPrincipal", method: "RedisCloud/CreateActiveActivePrivateLinkPrincipal", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_active_active_private_link_principal_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +342,7 @@ pub fn create_active_active_psc_service(req: CreateActiveActivePscServiceRequest
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateActiveActivePscService", method: "RedisCloud/CreateActiveActivePscService", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_active_active_psc_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +393,7 @@ pub fn create_active_active_psc_service_endpoint(req: CreateActiveActivePscServi
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateActiveActivePscServiceEndpoint", method: "RedisCloud/CreateActiveActivePscServiceEndpoint", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("pscServiceId", distilled.to_value(req.psc_service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_active_active_psc_service_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +435,7 @@ pub fn create_active_active_tgw_attachment(req: CreateActiveActiveTgwAttachmentR
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_id", .Int(req.tgw_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateActiveActiveTgwAttachment", method: "RedisCloud/CreateActiveActiveTgwAttachment", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("TgwId", distilled.to_value(req.tgw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_active_active_tgw_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +487,7 @@ pub fn create_active_active_vpc_peering(req: CreateActiveActiveVpcPeeringRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/regions/peerings"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateActiveActiveVpcPeering", method: "RedisCloud/CreateActiveActiveVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_active_active_vpc_peering_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +530,7 @@ pub fn create_cloud_account(req: CreateCloudAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateCloudAccount", method: "RedisCloud/CreateCloudAccount", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/cloud-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessKeyId", "accessSecretKey", "consolePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +575,7 @@ pub fn create_cost_report(req: CreateCostReportRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateCostReport", method: "RedisCloud/CreateCostReport", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/cost-report"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cost_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +649,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/databases"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateDatabase", method: "RedisCloud/CreateDatabase", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], ["password", "saslPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +692,7 @@ pub fn create_endpoints_redirection(req: CreateEndpointsRedirectionRequest) -> E
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateEndpointsRedirection", method: "RedisCloud/CreateEndpointsRedirection", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/endpoint-redirections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_endpoints_redirection_match(f) }, { res, mode => distilled.json_body<EndpointsRedirectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +756,7 @@ pub fn create_fixed_database(req: CreateFixedDatabaseRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/subscriptions/{subscriptionId}/databases"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateFixedDatabase", method: "RedisCloud/CreateFixedDatabase", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_fixed_database_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +804,7 @@ pub fn create_memory_store(req: CreateMemoryStoreRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateMemoryStore", method: "RedisCloud/CreateMemoryStore", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_memory_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +844,7 @@ pub fn create_memory_store_api_key(req: CreateMemoryStoreApiKeyRequest) -> Memor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateMemoryStoreApiKey", method: "RedisCloud/CreateMemoryStoreApiKey", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}/api-keys")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => create_memory_store_api_key_match(f) }, { res, mode => distilled.json_body<MemoryStoreApiKeyCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +888,7 @@ pub fn create_private_link(req: CreatePrivateLinkRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreatePrivateLink", method: "RedisCloud/CreatePrivateLink", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_link_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +931,7 @@ pub fn create_private_link_principal(req: CreatePrivateLinkPrincipalRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link/principals"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreatePrivateLinkPrincipal", method: "RedisCloud/CreatePrivateLinkPrincipal", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_link_principal_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +967,7 @@ pub fn create_psc_service(req: CreatePscServiceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-service-connect"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreatePscService", method: "RedisCloud/CreatePscService", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_psc_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1013,7 @@ pub fn create_psc_service_endpoint(req: CreatePscServiceEndpointRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreatePscServiceEndpoint", method: "RedisCloud/CreatePscServiceEndpoint", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pscServiceId", distilled.to_value(req.psc_service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_psc_service_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1051,7 @@ pub fn create_redis_rule(req: CreateRedisRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateRedisRule", method: "RedisCloud/CreateRedisRule", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/acl/redisRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_redis_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1067,6 +1090,7 @@ pub fn create_role(req: CreateRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateRole", method: "RedisCloud/CreateRole", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/acl/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1138,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateSubscription", method: "RedisCloud/CreateSubscription", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1178,7 @@ pub fn create_subscription1(req: CreateSubscription1Request) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateSubscription1", method: "RedisCloud/CreateSubscription1", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/fixed/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1223,7 @@ pub fn create_tag(req: CreateTagRequest) -> CloudTag
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateTag", method: "RedisCloud/CreateTag", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<CloudTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1268,7 @@ pub fn create_tag1(req: CreateTag1Request) -> CloudTag
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateTag1", method: "RedisCloud/CreateTag1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag1_match(f) }, { res, mode => distilled.json_body<CloudTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1306,7 @@ pub fn create_tgw_attachment(req: CreateTgwAttachmentRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_id", .Int(req.tgw_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateTgwAttachment", method: "RedisCloud/CreateTgwAttachment", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("TgwId", distilled.to_value(req.tgw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tgw_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1346,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.CreateUser", method: "RedisCloud/CreateUser", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/acl/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1397,7 @@ pub fn create_vpc_peering(req: CreateVpcPeeringRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/peerings"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.CreateVpcPeering", method: "RedisCloud/CreateVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_peering_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1399,6 +1430,7 @@ pub fn delete_acl_role(req: DeleteAclRoleRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/roles/{aclRoleId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_role_id", .Int(req.acl_role_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteAclRole", method: "RedisCloud/DeleteAclRole", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclRoleId", distilled.to_value(req.acl_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_acl_role_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1467,7 @@ pub fn delete_active_active_private_link(req: DeleteActiveActivePrivateLinkReque
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteActiveActivePrivateLink", method: "RedisCloud/DeleteActiveActivePrivateLink", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_active_active_private_link_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1510,7 @@ pub fn delete_active_active_private_link_principals(req: DeleteActiveActivePriva
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteActiveActivePrivateLinkPrincipals", method: "RedisCloud/DeleteActiveActivePrivateLinkPrincipals", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_active_active_private_link_principals_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1548,7 @@ pub fn delete_active_active_psc_service(req: DeleteActiveActivePscServiceRequest
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteActiveActivePscService", method: "RedisCloud/DeleteActiveActivePscService", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_active_active_psc_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1556,6 +1591,7 @@ pub fn delete_active_active_psc_service_endpoint(req: DeleteActiveActivePscServi
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteActiveActivePscServiceEndpoint", method: "RedisCloud/DeleteActiveActivePscServiceEndpoint", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_active_active_psc_service_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1632,7 @@ pub fn delete_active_active_tgw_attachment(req: DeleteActiveActiveTgwAttachmentR
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_id", .Int(req.tgw_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteActiveActiveTgwAttachment", method: "RedisCloud/DeleteActiveActiveTgwAttachment", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("TgwId", distilled.to_value(req.tgw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_active_active_tgw_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1631,6 +1668,7 @@ pub fn delete_active_active_vpc_peering(req: DeleteActiveActiveVpcPeeringRequest
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.peering_id", .Int(req.peering_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteActiveActiveVpcPeering", method: "RedisCloud/DeleteActiveActiveVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peeringId", distilled.to_value(req.peering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_active_active_vpc_peering_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1700,7 @@ pub fn delete_cloud_account(req: DeleteCloudAccountRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/cloud-accounts/{cloudAccountId}"))]
     distilled.set_fact(mut facts, "redis_cloud.cloud_account_id", .Int(req.cloud_account_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteCloudAccount", method: "RedisCloud/DeleteCloudAccount", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cloudAccountId", distilled.to_value(req.cloud_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_account_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1696,6 +1735,7 @@ pub fn delete_database_by_id(req: DeleteDatabaseByIdRequest) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteDatabaseById", method: "RedisCloud/DeleteDatabaseById", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_database_by_id_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1797,7 @@ pub fn delete_fixed_database_by_id(req: DeleteFixedDatabaseByIDRequest) -> TaskS
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteFixedDatabaseByID", method: "RedisCloud/DeleteFixedDatabaseByID", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fixed_database_by_id_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1832,7 @@ pub fn delete_fixed_database_by_id1(req: DeleteFixedDatabaseByID1Request) -> Tas
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteFixedDatabaseByID1", method: "RedisCloud/DeleteFixedDatabaseByID1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fixed_database_by_id1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1825,6 +1867,7 @@ pub fn delete_memory_store(req: DeleteMemoryStoreRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "RedisCloud.DeleteMemoryStore", method: "RedisCloud/DeleteMemoryStore", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id)), ("flush", distilled.told(req.flush))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_memory_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1900,7 @@ pub fn delete_memory_store_api_key(req: DeleteMemoryStoreApiKeyRequest) -> ()
     distilled.push_label(mut target, "apiKeyId", req.api_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "RedisCloud.DeleteMemoryStoreApiKey", method: "RedisCloud/DeleteMemoryStoreApiKey", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}/api-keys/{apiKeyId}")), ("redis_cloud.store_id", .Str(req.store_id.clone())), ("redis_cloud.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id)), ("apiKeyId", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_memory_store_api_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1889,6 +1933,7 @@ pub fn delete_private_link(req: DeletePrivateLinkRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeletePrivateLink", method: "RedisCloud/DeletePrivateLink", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_link_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1973,7 @@ pub fn delete_private_link_principals(req: DeletePrivateLinkPrincipalsRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link/principals"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeletePrivateLinkPrincipals", method: "RedisCloud/DeletePrivateLinkPrincipals", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_link_principals_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +2007,7 @@ pub fn delete_psc_service(req: DeletePscServiceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-service-connect"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeletePscService", method: "RedisCloud/DeletePscService", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_psc_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1999,6 +2046,7 @@ pub fn delete_psc_service_endpoint(req: DeletePscServiceEndpointRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeletePscServiceEndpoint", method: "RedisCloud/DeletePscServiceEndpoint", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_psc_service_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2030,6 +2078,7 @@ pub fn delete_redis_rule(req: DeleteRedisRuleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/redisRules/{aclRedisRuleId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_redis_rule_id", .Int(req.acl_redis_rule_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteRedisRule", method: "RedisCloud/DeleteRedisRule", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclRedisRuleId", distilled.to_value(req.acl_redis_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redis_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2070,6 +2119,7 @@ pub fn delete_regions_from_active_active_subscription(req: DeleteRegionsFromActi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/regions"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteRegionsFromActiveActiveSubscription", method: "RedisCloud/DeleteRegionsFromActiveActiveSubscription", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_regions_from_active_active_subscription_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2102,6 +2152,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteSubscription", method: "RedisCloud/DeleteSubscription", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2134,6 +2185,7 @@ pub fn delete_subscription_by_id1(req: DeleteSubscriptionById1Request) -> TaskSt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteSubscriptionById1", method: "RedisCloud/DeleteSubscriptionById1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_by_id1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2170,6 +2222,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> std.json.Value
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteTag", method: "RedisCloud/DeleteTag", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id)), ("tagKey", distilled.to_value(req.tag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2259,7 @@ pub fn delete_tag1(req: DeleteTag1Request) -> std.json.Value
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteTag1", method: "RedisCloud/DeleteTag1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id)), ("tagKey", distilled.to_value(req.tag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag1_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2241,6 +2295,7 @@ pub fn delete_tgw_attachment(req: DeleteTgwAttachmentRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_id", .Int(req.tgw_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteTgwAttachment", method: "RedisCloud/DeleteTgwAttachment", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("TgwId", distilled.to_value(req.tgw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tgw_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2272,6 +2327,7 @@ pub fn delete_user(req: DeleteUserRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/users/{userId}"))]
     distilled.set_fact(mut facts, "redis_cloud.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteUser", method: "RedisCloud/DeleteUser", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2303,6 +2359,7 @@ pub fn delete_user2(req: DeleteUserRequest2) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/users/{aclUserId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_user_id", .Int(req.acl_user_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteUser2", method: "RedisCloud/DeleteUser2", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclUserId", distilled.to_value(req.acl_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user2_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2337,6 +2394,7 @@ pub fn delete_vpc_peering(req: DeleteVpcPeeringRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.peering_id", .Int(req.peering_id))
     let op = described(distilled.Operation { name: "RedisCloud.DeleteVpcPeering", method: "RedisCloud/DeleteVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peeringId", distilled.to_value(req.peering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_peering_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2380,6 +2438,7 @@ pub fn disassociate_active_active_private_link_connections(req: DisassociateActi
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.DisassociateActiveActivePrivateLinkConnections", method: "RedisCloud/DisassociateActiveActivePrivateLinkConnections", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_active_active_private_link_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2419,6 +2478,7 @@ pub fn disassociate_private_link_connections(req: DisassociatePrivateLinkConnect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link/connections/disassociate"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.DisassociatePrivateLinkConnections", method: "RedisCloud/DisassociatePrivateLinkConnections", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_private_link_connections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2452,6 +2512,7 @@ pub fn empty_memory_store(req: EmptyMemoryStoreRequest) -> ()
     target.push("/session-memory")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "RedisCloud.EmptyMemoryStore", method: "RedisCloud/EmptyMemoryStore", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}/session-memory")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => empty_memory_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2487,6 +2548,7 @@ pub fn flush_crdb(req: FlushCrdbRequest) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.FlushCrdb", method: "RedisCloud/FlushCrdb", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => flush_crdb_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2520,6 +2582,7 @@ pub fn flush_memory_store(req: FlushMemoryStoreRequest) -> ()
     target.push("/entries")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "RedisCloud.FlushMemoryStore", method: "RedisCloud/FlushMemoryStore", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}/entries")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => flush_memory_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2610,7 @@ pub fn get_account_payment_methods(req: GetAccountPaymentMethodsRequest) -> Paym
     let target: str = "/v1/payment-methods"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAccountPaymentMethods", method: "RedisCloud/GetAccountPaymentMethods", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/payment-methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_payment_methods_match(f) }, { res, mode => distilled.json_body<PaymentMethods>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2649,7 @@ pub fn get_account_session_logs(req: GetAccountSessionLogsRequest) -> AccountSes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAccountSessionLogs", method: "RedisCloud/GetAccountSessionLogs", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/session-logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_session_logs_match(f) }, { res, mode => distilled.json_body<AccountSessionLogEntries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2627,6 +2692,7 @@ pub fn get_account_system_logs(req: GetAccountSystemLogsRequest) -> AccountSyste
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAccountSystemLogs", method: "RedisCloud/GetAccountSystemLogs", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("resourceId", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_system_logs_match(f) }, { res, mode => distilled.json_body<AccountSystemLogEntries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2663,6 +2729,7 @@ pub fn get_active_active_private_link(req: GetActiveActivePrivateLinkRequest) ->
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActivePrivateLink", method: "RedisCloud/GetActiveActivePrivateLink", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_private_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2766,7 @@ pub fn get_active_active_private_link_endpoint_script(req: GetActiveActivePrivat
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActivePrivateLinkEndpointScript", method: "RedisCloud/GetActiveActivePrivateLinkEndpointScript", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_private_link_endpoint_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2735,6 +2803,7 @@ pub fn get_active_active_psc_service(req: GetActiveActivePscServiceRequest) -> (
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActivePscService", method: "RedisCloud/GetActiveActivePscService", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_psc_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2774,6 +2843,7 @@ pub fn get_active_active_psc_service_endpoints(req: GetActiveActivePscServiceEnd
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActivePscServiceEndpoints", method: "RedisCloud/GetActiveActivePscServiceEndpoints", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("pscServiceId", distilled.to_value(req.psc_service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_psc_service_endpoints_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2810,6 +2880,7 @@ pub fn get_active_active_tgws(req: GetActiveActiveTgwsRequest) -> TaskStateUpdat
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActiveTgws", method: "RedisCloud/GetActiveActiveTgws", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_tgws_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2847,6 +2918,7 @@ pub fn get_active_active_tgw_shared_invitations(req: GetActiveActiveTgwSharedInv
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActiveTgwSharedInvitations", method: "RedisCloud/GetActiveActiveTgwSharedInvitations", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_tgw_shared_invitations_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2880,6 +2952,7 @@ pub fn get_active_active_vpc_peerings(req: GetActiveActiveVpcPeeringsRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/regions/peerings"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActiveVpcPeerings", method: "RedisCloud/GetActiveActiveVpcPeerings", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_active_vpc_peerings_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2923,6 +2996,7 @@ pub fn get_active_activ_psc_service_endpoint_creation_script(req: GetActiveActiv
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActivPscServiceEndpointCreationScript", method: "RedisCloud/GetActiveActivPscServiceEndpointCreationScript", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_activ_psc_service_endpoint_creation_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2966,6 +3040,7 @@ pub fn get_active_activ_psc_service_endpoint_deletion_script(req: GetActiveActiv
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetActiveActivPscServiceEndpointDeletionScript", method: "RedisCloud/GetActiveActivPscServiceEndpointDeletionScript", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_activ_psc_service_endpoint_deletion_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2999,6 +3074,7 @@ pub fn get_all_fixed_subscriptions_plans(req: GetAllFixedSubscriptionsPlansReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllFixedSubscriptionsPlans", method: "RedisCloud/GetAllFixedSubscriptionsPlans", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/fixed/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.told(req.provider)), ("redisFlex", distilled.told(req.redis_flex))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_fixed_subscriptions_plans_match(f) }, { res, mode => distilled.json_body<FixedSubscriptionsPlans>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3025,6 +3101,7 @@ pub fn get_all_redis_rules(req: GetAllRedisRulesRequest) -> AccountACLRedisRules
     let target: str = "/v1/acl/redisRules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllRedisRules", method: "RedisCloud/GetAllRedisRules", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/acl/redisRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_redis_rules_match(f) }, { res, mode => distilled.json_body<AccountACLRedisRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3051,6 +3128,7 @@ pub fn get_all_subscriptions(req: GetAllSubscriptionsRequest) -> AccountSubscrip
     let target: str = "/v1/subscriptions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllSubscriptions", method: "RedisCloud/GetAllSubscriptions", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_subscriptions_match(f) }, { res, mode => distilled.json_body<AccountSubscriptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3077,6 +3155,7 @@ pub fn get_all_subscriptions1(req: GetAllSubscriptions1Request) -> FixedSubscrip
     let target: str = "/v1/fixed/subscriptions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllSubscriptions1", method: "RedisCloud/GetAllSubscriptions1", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/fixed/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_subscriptions1_match(f) }, { res, mode => distilled.json_body<FixedSubscriptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3103,6 +3182,7 @@ pub fn get_all_tasks(req: GetAllTasksRequest) -> ()
     let target: str = "/v1/tasks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllTasks", method: "RedisCloud/GetAllTasks", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_tasks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3209,7 @@ pub fn get_all_users(req: GetAllUsersRequest) -> AccountUsers
     let target: str = "/v1/users"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllUsers", method: "RedisCloud/GetAllUsers", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_users_match(f) }, { res, mode => distilled.json_body<AccountUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3155,6 +3236,7 @@ pub fn get_all_users1(req: GetAllUsers1Request) -> AccountACLUsers
     let target: str = "/v1/acl/users"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetAllUsers1", method: "RedisCloud/GetAllUsers1", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/acl/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_users1_match(f) }, { res, mode => distilled.json_body<AccountACLUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3188,6 +3270,7 @@ pub fn get_cidr_white_list(req: GetCidrWhiteListRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/cidr"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetCidrWhiteList", method: "RedisCloud/GetCidrWhiteList", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cidr_white_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3217,6 +3300,7 @@ pub fn get_cloud_account(req: GetCloudAccountRequest) -> CloudAccount
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/cloud-accounts/{cloudAccountId}"))]
     distilled.set_fact(mut facts, "redis_cloud.cloud_account_id", .Int(req.cloud_account_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetCloudAccount", method: "RedisCloud/GetCloudAccount", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cloudAccountId", distilled.to_value(req.cloud_account_id))], [], ["accessKeyId"], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_account_match(f) }, { res, mode => distilled.json_body<CloudAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3243,6 +3327,7 @@ pub fn get_cloud_accounts(req: GetCloudAccountsRequest) -> CloudAccounts
     let target: str = "/v1/cloud-accounts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetCloudAccounts", method: "RedisCloud/GetCloudAccounts", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/cloud-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_accounts_match(f) }, { res, mode => distilled.json_body<CloudAccounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3272,6 +3357,7 @@ pub fn get_cost_report(req: GetCostReportRequest) -> ()
     distilled.push_label(mut target, "costReportId", req.cost_report_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetCostReport", method: "RedisCloud/GetCostReport", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/cost-report/{costReportId}")), ("redis_cloud.cost_report_id", .Str(req.cost_report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("costReportId", distilled.to_value(req.cost_report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3298,6 +3384,7 @@ pub fn get_current_account(req: GetCurrentAccountRequest) -> RootAccount
     let target: str = "/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetCurrentAccount", method: "RedisCloud/GetCurrentAccount", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_current_account_match(f) }, { res, mode => distilled.json_body<RootAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3332,6 +3419,7 @@ pub fn get_database_available_versions(req: GetDatabaseAvailableVersionsRequest)
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseAvailableVersions", method: "RedisCloud/GetDatabaseAvailableVersions", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_available_versions_match(f) }, { res, mode => distilled.json_body<DatabaseAvailableVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3369,6 +3457,7 @@ pub fn get_database_backup_status(req: GetDatabaseBackupStatusRequest) -> TaskSt
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseBackupStatus", method: "RedisCloud/GetDatabaseBackupStatus", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id)), ("regionName", distilled.told(req.region_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_backup_status_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3403,6 +3492,7 @@ pub fn get_database_backup_status1(req: GetDatabaseBackupStatus1Request) -> Task
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseBackupStatus1", method: "RedisCloud/GetDatabaseBackupStatus1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_backup_status1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3437,6 +3527,7 @@ pub fn get_database_import_status(req: GetDatabaseImportStatusRequest) -> TaskSt
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseImportStatus", method: "RedisCloud/GetDatabaseImportStatus", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_import_status_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3471,6 +3562,7 @@ pub fn get_database_import_status1(req: GetDatabaseImportStatus1Request) -> Task
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseImportStatus1", method: "RedisCloud/GetDatabaseImportStatus1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_import_status1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3505,6 +3597,7 @@ pub fn get_database_redis_version_upgrade_status(req: GetDatabaseRedisVersionUpg
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseRedisVersionUpgradeStatus", method: "RedisCloud/GetDatabaseRedisVersionUpgradeStatus", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_redis_version_upgrade_status_match(f) }, { res, mode => distilled.json_body<DatabaseVersionUpgradeStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3540,6 +3633,7 @@ pub fn get_database_traffic(req: GetDatabaseTrafficRequest) -> DatabaseTrafficSt
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseTraffic", method: "RedisCloud/GetDatabaseTraffic", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_traffic_match(f) }, { res, mode => distilled.json_body<DatabaseTrafficStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3575,6 +3669,7 @@ pub fn get_database_traffic1(req: GetDatabaseTraffic1Request) -> DatabaseTraffic
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetDatabaseTraffic1", method: "RedisCloud/GetDatabaseTraffic1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_traffic1_match(f) }, { res, mode => distilled.json_body<DatabaseTrafficStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3602,6 +3697,7 @@ pub fn get_data_integration_workspaces(req: GetDataIntegrationWorkspacesRequest)
     let target: str = "/v1/data-integration-workspaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetDataIntegrationWorkspaces", method: "RedisCloud/GetDataIntegrationWorkspaces", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/data-integration-workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_integration_workspaces_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3630,6 +3726,7 @@ pub fn get_data_persistence_options(req: GetDataPersistenceOptionsRequest) -> Da
     let target: str = "/v1/data-persistence"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetDataPersistenceOptions", method: "RedisCloud/GetDataPersistenceOptions", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/data-persistence"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_persistence_options_match(f) }, { res, mode => distilled.json_body<DataPersistenceOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3658,6 +3755,7 @@ pub fn get_endpoints_redirection_status(req: GetEndpointsRedirectionStatusReques
     distilled.push_label(mut target, "redirectionId", req.redirection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetEndpointsRedirectionStatus", method: "RedisCloud/GetEndpointsRedirectionStatus", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/endpoint-redirections/{redirectionId}")), ("redis_cloud.redirection_id", .Str(req.redirection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("redirectionId", distilled.to_value(req.redirection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_endpoints_redirection_status_match(f) }, { res, mode => distilled.json_body<EndpointsRedirectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3692,6 +3790,7 @@ pub fn get_essentials_database_available_versions(req: GetEssentialsDatabaseAvai
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetEssentialsDatabaseAvailableVersions", method: "RedisCloud/GetEssentialsDatabaseAvailableVersions", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_essentials_database_available_versions_match(f) }, { res, mode => distilled.json_body<DatabaseAvailableVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3726,6 +3825,7 @@ pub fn get_essentials_database_redis_version_upgrade_status(req: GetEssentialsDa
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetEssentialsDatabaseRedisVersionUpgradeStatus", method: "RedisCloud/GetEssentialsDatabaseRedisVersionUpgradeStatus", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_essentials_database_redis_version_upgrade_status_match(f) }, { res, mode => distilled.json_body<DatabaseVersionUpgradeStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3763,6 +3863,7 @@ pub fn get_fixed_subscription_databases(req: GetFixedSubscriptionDatabasesReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/subscriptions/{subscriptionId}/databases"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetFixedSubscriptionDatabases", method: "RedisCloud/GetFixedSubscriptionDatabases", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fixed_subscription_databases_match(f) }, { res, mode => distilled.json_body<AccountFixedSubscriptionDatabases>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3792,6 +3893,7 @@ pub fn get_fixed_subscriptions_plan_by_id(req: GetFixedSubscriptionsPlanByIdRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/plans/{planId}"))]
     distilled.set_fact(mut facts, "redis_cloud.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetFixedSubscriptionsPlanById", method: "RedisCloud/GetFixedSubscriptionsPlanById", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fixed_subscriptions_plan_by_id_match(f) }, { res, mode => distilled.json_body<FixedSubscriptionsPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3822,6 +3924,7 @@ pub fn get_fixed_subscriptions_plans_by_subscription_id(req: GetFixedSubscriptio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/plans/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetFixedSubscriptionsPlansBySubscriptionId", method: "RedisCloud/GetFixedSubscriptionsPlansBySubscriptionId", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fixed_subscriptions_plans_by_subscription_id_match(f) }, { res, mode => distilled.json_body<FixedSubscriptionsPlans>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3849,6 +3952,7 @@ pub fn get_memory_store(req: GetMemoryStoreRequest) -> MemoryStoreResponse
     distilled.push_label(mut target, "storeId", req.store_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetMemoryStore", method: "RedisCloud/GetMemoryStore", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_memory_store_match(f) }, { res, mode => distilled.json_body<MemoryStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3882,6 +3986,7 @@ pub fn get_private_link(req: GetPrivateLinkRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetPrivateLink", method: "RedisCloud/GetPrivateLink", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_private_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3915,6 +4020,7 @@ pub fn get_private_link_endpoint_script(req: GetPrivateLinkEndpointScriptRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-link/endpoint-script"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetPrivateLinkEndpointScript", method: "RedisCloud/GetPrivateLinkEndpointScript", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_private_link_endpoint_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3948,6 +4054,7 @@ pub fn get_psc_service(req: GetPscServiceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/private-service-connect"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetPscService", method: "RedisCloud/GetPscService", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_psc_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3987,6 +4094,7 @@ pub fn get_psc_service_endpoint_creation_script(req: GetPscServiceEndpointCreati
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetPscServiceEndpointCreationScript", method: "RedisCloud/GetPscServiceEndpointCreationScript", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_psc_service_endpoint_creation_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4026,6 +4134,7 @@ pub fn get_psc_service_endpoint_deletion_script(req: GetPscServiceEndpointDeleti
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetPscServiceEndpointDeletionScript", method: "RedisCloud/GetPscServiceEndpointDeletionScript", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_psc_service_endpoint_deletion_script_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4061,6 +4170,7 @@ pub fn get_psc_service_endpoints(req: GetPscServiceEndpointsRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetPscServiceEndpoints", method: "RedisCloud/GetPscServiceEndpoints", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pscServiceId", distilled.to_value(req.psc_service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_psc_service_endpoints_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4091,6 +4201,7 @@ pub fn get_redis_versions(req: GetRedisVersionsRequest) -> RedisVersions
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetRedisVersions", method: "RedisCloud/GetRedisVersions", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/subscriptions/redis-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.told(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_redis_versions_match(f) }, { res, mode => distilled.json_body<RedisVersions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4119,6 +4230,7 @@ pub fn get_redis_versions1(req: GetRedisVersions1Request) -> RedisVersions
     distilled.push_query(mut target, "subscriptionId", "${req.subscription_id}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetRedisVersions1", method: "RedisCloud/GetRedisVersions1", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/fixed/redis-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_redis_versions1_match(f) }, { res, mode => distilled.json_body<RedisVersions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4150,6 +4262,7 @@ pub fn get_regions_from_active_active_subscription(req: GetRegionsFromActiveActi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/regions"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetRegionsFromActiveActiveSubscription", method: "RedisCloud/GetRegionsFromActiveActiveSubscription", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_regions_from_active_active_subscription_match(f) }, { res, mode => distilled.json_body<ActiveActiveSubscriptionRegions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4176,6 +4289,7 @@ pub fn get_roles(req: GetRolesRequest) -> AccountACLRoles
     let target: str = "/v1/acl/roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetRoles", method: "RedisCloud/GetRoles", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/acl/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_roles_match(f) }, { res, mode => distilled.json_body<AccountACLRoles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4212,6 +4326,7 @@ pub fn get_slow_log(req: GetSlowLogRequest) -> DatabaseSlowLogEntries
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSlowLog", method: "RedisCloud/GetSlowLog", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id)), ("regionName", distilled.told(req.region_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slow_log_match(f) }, { res, mode => distilled.json_body<DatabaseSlowLogEntries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4246,6 +4361,7 @@ pub fn get_slow_log1(req: GetSlowLog1Request) -> DatabaseSlowLogEntries
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSlowLog1", method: "RedisCloud/GetSlowLog1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_slow_log1_match(f) }, { res, mode => distilled.json_body<DatabaseSlowLogEntries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4275,6 +4391,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> Subscription
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscription", method: "RedisCloud/GetSubscription", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4304,6 +4421,7 @@ pub fn get_subscription_by_id1(req: GetSubscriptionById1Request) -> FixedSubscri
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionById1", method: "RedisCloud/GetSubscriptionById1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_by_id1_match(f) }, { res, mode => distilled.json_body<FixedSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4336,6 +4454,7 @@ pub fn get_subscription_database(req: GetSubscriptionDatabaseRequest) -> Databas
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionDatabase", method: "RedisCloud/GetSubscriptionDatabase", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_database_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4369,6 +4488,7 @@ pub fn get_subscription_database_by_id1(req: GetSubscriptionDatabaseByID1Request
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionDatabaseByID1", method: "RedisCloud/GetSubscriptionDatabaseByID1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_database_by_id1_match(f) }, { res, mode => distilled.json_body<FixedDatabase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4403,6 +4523,7 @@ pub fn get_subscription_database_certificate(req: GetSubscriptionDatabaseCertifi
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionDatabaseCertificate", method: "RedisCloud/GetSubscriptionDatabaseCertificate", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_database_certificate_match(f) }, { res, mode => distilled.json_body<DatabaseCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4440,6 +4561,7 @@ pub fn get_subscription_databases(req: GetSubscriptionDatabasesRequest) -> Accou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/databases"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionDatabases", method: "RedisCloud/GetSubscriptionDatabases", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_databases_match(f) }, { res, mode => distilled.json_body<AccountSubscriptionDatabases>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4471,6 +4593,7 @@ pub fn get_subscription_maintenance_windows(req: GetSubscriptionMaintenanceWindo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/maintenance-windows"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionMaintenanceWindows", method: "RedisCloud/GetSubscriptionMaintenanceWindows", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_maintenance_windows_match(f) }, { res, mode => distilled.json_body<SubscriptionMaintenanceWindows>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4501,6 +4624,7 @@ pub fn get_subscription_pricing(req: GetSubscriptionPricingRequest) -> Subscript
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/pricing"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetSubscriptionPricing", method: "RedisCloud/GetSubscriptionPricing", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_pricing_match(f) }, { res, mode => distilled.json_body<SubscriptionPricings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4530,6 +4654,7 @@ pub fn get_supported_database_modules(req: GetSupportedDatabaseModulesRequest) -
     let target: str = "/v1/database-modules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetSupportedDatabaseModules", method: "RedisCloud/GetSupportedDatabaseModules", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/database-modules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supported_database_modules_match(f) }, { res, mode => distilled.json_body<ModulesData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4561,6 +4686,7 @@ pub fn get_supported_regions(req: GetSupportedRegionsRequest) -> Regions
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetSupportedRegions", method: "RedisCloud/GetSupportedRegions", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.told(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supported_regions_match(f) }, { res, mode => distilled.json_body<Regions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4588,6 +4714,7 @@ pub fn get_supported_search_scaling_factors(req: GetSupportedSearchScalingFactor
     let target: str = "/v1/query-performance-factors"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetSupportedSearchScalingFactors", method: "RedisCloud/GetSupportedSearchScalingFactors", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/query-performance-factors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supported_search_scaling_factors_match(f) }, { res, mode => distilled.json_body<SearchScalingFactorsData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4621,6 +4748,7 @@ pub fn get_tags(req: GetTagsRequest) -> CloudTags
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetTags", method: "RedisCloud/GetTags", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_match(f) }, { res, mode => distilled.json_body<CloudTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4654,6 +4782,7 @@ pub fn get_tags1(req: GetTags1Request) -> CloudTags
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetTags1", method: "RedisCloud/GetTags1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags1_match(f) }, { res, mode => distilled.json_body<CloudTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4681,6 +4810,7 @@ pub fn get_task(req: GetTaskRequest) -> TaskStateUpdate
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.GetTask", method: "RedisCloud/GetTask", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/tasks/{taskId}")), ("redis_cloud.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4714,6 +4844,7 @@ pub fn get_tgws(req: GetTgwsRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/transitGateways"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetTgws", method: "RedisCloud/GetTgws", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tgws_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4747,6 +4878,7 @@ pub fn get_tgw_shared_invitations(req: GetTgwSharedInvitationsRequest) -> TaskSt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/transitGateways/invitations"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetTgwSharedInvitations", method: "RedisCloud/GetTgwSharedInvitations", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tgw_shared_invitations_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4776,6 +4908,7 @@ pub fn get_user(req: GetUserRequest) -> AccountUser
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/users/{userId}"))]
     distilled.set_fact(mut facts, "redis_cloud.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetUser", method: "RedisCloud/GetUser", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<AccountUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4805,6 +4938,7 @@ pub fn get_user_by_id(req: GetUserByIDRequest) -> ACLUser
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/users/{aclUserId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_user_id", .Int(req.acl_user_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetUserByID", method: "RedisCloud/GetUserByID", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclUserId", distilled.to_value(req.acl_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_by_id_match(f) }, { res, mode => distilled.json_body<ACLUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4837,6 +4971,7 @@ pub fn get_vpc_peering(req: GetVpcPeeringRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/peerings"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.GetVpcPeering", method: "RedisCloud/GetVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_peering_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4880,6 +5015,7 @@ pub fn import_database(req: ImportDatabaseRequest) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.ImportDatabase", method: "RedisCloud/ImportDatabase", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_database_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4924,6 +5060,7 @@ pub fn import_database1(req: ImportDatabase1Request) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.ImportDatabase1", method: "RedisCloud/ImportDatabase1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_database1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4955,6 +5092,7 @@ pub fn list_memory_store_api_keys(req: ListMemoryStoreApiKeysRequest) -> ()
     target.push("/api-keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.ListMemoryStoreApiKeys", method: "RedisCloud/ListMemoryStoreApiKeys", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}/api-keys")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memory_store_api_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4983,6 +5121,7 @@ pub fn list_memory_stores(req: ListMemoryStoresRequest) -> MemoryStoreListRespon
     let target: str = "/v1/memory-stores"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "RedisCloud.ListMemoryStores", method: "RedisCloud/ListMemoryStores", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memory_stores_match(f) }, { res, mode => distilled.json_body<MemoryStoreListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5018,6 +5157,7 @@ pub fn proxy_data_integration_workspace5(req: ProxyDataIntegrationWorkspace5Requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/data-integration-workspace"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.ProxyDataIntegrationWorkspace5", method: "RedisCloud/ProxyDataIntegrationWorkspace5", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("requestBody", distilled.to_value(req.request_body))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_data_integration_workspace5_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5052,6 +5192,7 @@ pub fn proxy_data_integration_workspace6(req: ProxyDataIntegrationWorkspace6Requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/data-integration-workspace"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.ProxyDataIntegrationWorkspace6", method: "RedisCloud/ProxyDataIntegrationWorkspace6", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_data_integration_workspace6_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5086,6 +5227,7 @@ pub fn proxy_data_integration_workspace7(req: ProxyDataIntegrationWorkspace7Requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/data-integration-workspace"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.ProxyDataIntegrationWorkspace7", method: "RedisCloud/ProxyDataIntegrationWorkspace7", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_data_integration_workspace7_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5120,6 +5262,7 @@ pub fn proxy_data_integration_workspace8(req: ProxyDataIntegrationWorkspace8Requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/data-integration-workspace"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.ProxyDataIntegrationWorkspace8", method: "RedisCloud/ProxyDataIntegrationWorkspace8", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_data_integration_workspace8_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5154,6 +5297,7 @@ pub fn proxy_data_integration_workspace9(req: ProxyDataIntegrationWorkspace9Requ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/data-integration-workspace"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.ProxyDataIntegrationWorkspace9", method: "RedisCloud/ProxyDataIntegrationWorkspace9", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxy_data_integration_workspace9_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5194,6 +5338,7 @@ pub fn reject_active_active_tgw_resource_share(req: RejectActiveActiveTgwResourc
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_invitation_id", .Int(req.tgw_invitation_id))
     let op = described(distilled.Operation { name: "RedisCloud.RejectActiveActiveTgwResourceShare", method: "RedisCloud/RejectActiveActiveTgwResourceShare", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("tgwInvitationId", distilled.to_value(req.tgw_invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_active_active_tgw_resource_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5230,6 +5375,7 @@ pub fn reject_tgw_resource_share(req: RejectTgwResourceShareRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_invitation_id", .Int(req.tgw_invitation_id))
     let op = described(distilled.Operation { name: "RedisCloud.RejectTgwResourceShare", method: "RedisCloud/RejectTgwResourceShare", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("tgwInvitationId", distilled.to_value(req.tgw_invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_tgw_resource_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5266,6 +5412,7 @@ pub fn resume_bdb_traffic(req: ResumeBdbTrafficRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.ResumeBdbTraffic", method: "RedisCloud/ResumeBdbTraffic", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_bdb_traffic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5302,6 +5449,7 @@ pub fn resume_bdb_traffic1(req: ResumeBdbTraffic1Request) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.ResumeBdbTraffic1", method: "RedisCloud/ResumeBdbTraffic1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_bdb_traffic1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5333,6 +5481,7 @@ pub fn revert_endpoints_redirection(req: RevertEndpointsRedirectionRequest) -> E
     target.push("/revert")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "RedisCloud.RevertEndpointsRedirection", method: "RedisCloud/RevertEndpointsRedirection", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/endpoint-redirections/{redirectionId}/revert")), ("redis_cloud.redirection_id", .Str(req.redirection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("redirectionId", distilled.to_value(req.redirection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revert_endpoints_redirection_match(f) }, { res, mode => distilled.json_body<EndpointsRedirectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5384,6 +5533,7 @@ pub fn update_active_active_psc_service_endpoint(req: UpdateActiveActivePscServi
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateActiveActivePscServiceEndpoint", method: "RedisCloud/UpdateActiveActivePscServiceEndpoint", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_active_active_psc_service_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5429,6 +5579,7 @@ pub fn update_active_active_tgw_attachment_cidrs(req: UpdateActiveActiveTgwAttac
     distilled.set_fact(mut facts, "redis_cloud.region_id", .Int(req.region_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_id", .Int(req.tgw_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateActiveActiveTgwAttachmentCidrs", method: "RedisCloud/UpdateActiveActiveTgwAttachmentCidrs", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("regionId", distilled.to_value(req.region_id)), ("TgwId", distilled.to_value(req.tgw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_active_active_tgw_attachment_cidrs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5471,6 +5622,7 @@ pub fn update_active_active_vpc_peering(req: UpdateActiveActiveVpcPeeringRequest
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.peering_id", .Int(req.peering_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateActiveActiveVpcPeering", method: "RedisCloud/UpdateActiveActiveVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peeringId", distilled.to_value(req.peering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_active_active_vpc_peering_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5513,6 +5665,7 @@ pub fn update_cloud_account(req: UpdateCloudAccountRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/cloud-accounts/{cloudAccountId}"))]
     distilled.set_fact(mut facts, "redis_cloud.cloud_account_id", .Int(req.cloud_account_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateCloudAccount", method: "RedisCloud/UpdateCloudAccount", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("cloudAccountId", distilled.to_value(req.cloud_account_id))], ["accessKeyId", "accessSecretKey", "consolePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5571,6 +5724,7 @@ pub fn update_crdb_local_properties(req: UpdateCrdbLocalPropertiesRequest) -> Ta
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateCrdbLocalProperties", method: "RedisCloud/UpdateCrdbLocalProperties", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], ["globalPassword", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_crdb_local_properties_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5638,6 +5792,7 @@ pub fn update_database(req: UpdateDatabaseRequest) -> TaskStateUpdate
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateDatabase", method: "RedisCloud/UpdateDatabase", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], ["password", "saslPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_database_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5683,6 +5838,7 @@ pub fn update_memory_store(req: UpdateMemoryStoreRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "RedisCloud.UpdateMemoryStore", method: "RedisCloud/UpdateMemoryStore", system: "redis-cloud-api", attributes: [("url.template", .Str("/v1/memory-stores/{storeId}")), ("redis_cloud.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storeId", distilled.to_value(req.store_id))], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_memory_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5731,6 +5887,7 @@ pub fn update_psc_service_endpoint(req: UpdatePscServiceEndpointRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.psc_service_id", .Int(req.psc_service_id))
     distilled.set_fact(mut facts, "redis_cloud.endpoint_id", .Int(req.endpoint_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdatePscServiceEndpoint", method: "RedisCloud/UpdatePscServiceEndpoint", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pscServiceId", distilled.to_value(req.psc_service_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_psc_service_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5769,6 +5926,7 @@ pub fn update_redis_rule(req: UpdateRedisRuleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/redisRules/{aclRedisRuleId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_redis_rule_id", .Int(req.acl_redis_rule_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateRedisRule", method: "RedisCloud/UpdateRedisRule", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclRedisRuleId", distilled.to_value(req.acl_redis_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_redis_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5808,6 +5966,7 @@ pub fn update_role(req: UpdateRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/roles/{aclRoleId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_role_id", .Int(req.acl_role_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateRole", method: "RedisCloud/UpdateRole", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclRoleId", distilled.to_value(req.acl_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5850,6 +6009,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateSubscription", method: "RedisCloud/UpdateSubscription", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5890,6 +6050,7 @@ pub fn update_subscription1(req: UpdateSubscription1Request) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/fixed/subscriptions/{subscriptionId}"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateSubscription1", method: "RedisCloud/UpdateSubscription1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5930,6 +6091,7 @@ pub fn update_subscription_cidr_white_list(req: UpdateSubscriptionCidrWhiteListR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/cidr"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateSubscriptionCidrWhiteList", method: "RedisCloud/UpdateSubscriptionCidrWhiteList", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_cidr_white_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5970,6 +6132,7 @@ pub fn update_subscription_maintenance_windows(req: UpdateSubscriptionMaintenanc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/maintenance-windows"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateSubscriptionMaintenanceWindows", method: "RedisCloud/UpdateSubscriptionMaintenanceWindows", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_maintenance_windows_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6009,6 +6172,7 @@ pub fn update_subscription_resource_tags(req: UpdateSubscriptionResourceTagsRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/subscriptions/{subscriptionId}/resource-tags"))]
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateSubscriptionResourceTags", method: "RedisCloud/UpdateSubscriptionResourceTags", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_resource_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6051,6 +6215,7 @@ pub fn update_tag(req: UpdateTagRequest) -> CloudTag
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateTag", method: "RedisCloud/UpdateTag", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id)), ("tagKey", distilled.to_value(req.tag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_match(f) }, { res, mode => distilled.json_body<CloudTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6093,6 +6258,7 @@ pub fn update_tag1(req: UpdateTag1Request) -> CloudTag
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateTag1", method: "RedisCloud/UpdateTag1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id)), ("tagKey", distilled.to_value(req.tag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag1_match(f) }, { res, mode => distilled.json_body<CloudTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6134,6 +6300,7 @@ pub fn update_tags(req: UpdateTagsRequest) -> CloudTags
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateTags", method: "RedisCloud/UpdateTags", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tags_match(f) }, { res, mode => distilled.json_body<CloudTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6175,6 +6342,7 @@ pub fn update_tags1(req: UpdateTags1Request) -> CloudTags
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateTags1", method: "RedisCloud/UpdateTags1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tags1_match(f) }, { res, mode => distilled.json_body<CloudTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6216,6 +6384,7 @@ pub fn update_tgw_attachment_cidrs(req: UpdateTgwAttachmentCidrsRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.tgw_id", .Int(req.tgw_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateTgwAttachmentCidrs", method: "RedisCloud/UpdateTgwAttachmentCidrs", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("TgwId", distilled.to_value(req.tgw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tgw_attachment_cidrs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6254,6 +6423,7 @@ pub fn update_user(req: UpdateUserRequest) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/users/{userId}"))]
     distilled.set_fact(mut facts, "redis_cloud.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateUser", method: "RedisCloud/UpdateUser", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6293,6 +6463,7 @@ pub fn update_user1(req: UpdateUser1Request) -> TaskStateUpdate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/acl/users/{aclUserId}"))]
     distilled.set_fact(mut facts, "redis_cloud.acl_user_id", .Int(req.acl_user_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateUser1", method: "RedisCloud/UpdateUser1", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("aclUserId", distilled.to_value(req.acl_user_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user1_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6334,6 +6505,7 @@ pub fn update_vpc_peering(req: UpdateVpcPeeringRequest) -> ()
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.peering_id", .Int(req.peering_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpdateVpcPeering", method: "RedisCloud/UpdateVpcPeering", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("peeringId", distilled.to_value(req.peering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_peering_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6375,6 +6547,7 @@ pub fn upgrade_database_redis_version(req: UpgradeDatabaseRedisVersionRequest) -
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpgradeDatabaseRedisVersion", method: "RedisCloud/UpgradeDatabaseRedisVersion", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_database_redis_version_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6417,6 +6590,7 @@ pub fn upgrade_essentials_database_redis_version(req: UpgradeEssentialsDatabaseR
     distilled.set_fact(mut facts, "redis_cloud.subscription_id", .Int(req.subscription_id))
     distilled.set_fact(mut facts, "redis_cloud.database_id", .Int(req.database_id))
     let op = described(distilled.Operation { name: "RedisCloud.UpgradeEssentialsDatabaseRedisVersion", method: "RedisCloud/UpgradeEssentialsDatabaseRedisVersion", system: "redis-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_essentials_database_redis_version_match(f) }, { res, mode => distilled.json_body<TaskStateUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

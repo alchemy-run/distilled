@@ -25,6 +25,7 @@ pub fn check_profile_traffic_manager_name_availability_v2(req: CheckProfileTraff
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Trafficmanager.CheckProfileTrafficManagerNameAvailabilityV2", method: "Trafficmanager/CheckProfileTrafficManagerNameAvailabilityV2", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/checkTrafficManagerNameAvailabilityV2")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrafficManagerNameAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn check_profile_traffic_manager_relative_dns_name_availability(req: CheckPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Trafficmanager.CheckProfileTrafficManagerRelativeDnsNameAvailability", method: "Trafficmanager/CheckProfileTrafficManagerRelativeDnsNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Network/checkTrafficManagerNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Network"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrafficManagerNameAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> DeleteOperationResult
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))]
     distilled.set_fact(mut facts, "azure.endpoint_type", .Str(req.endpoint_type.to_str()))
     let op = described(distilled.Operation { name: "Trafficmanager.DeleteEndpoint", method: "Trafficmanager/DeleteEndpoint", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointType", distilled.to_value(req.endpoint_type)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> DeleteOperationResult
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Trafficmanager.DeleteProfile", method: "Trafficmanager/DeleteProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn delete_traffic_manager_user_metrics_key(req: DeleteTrafficManagerUserMetr
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Trafficmanager.DeleteTrafficManagerUserMetricsKey", method: "Trafficmanager/DeleteTrafficManagerUserMetricsKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn endpoints_create_or_update(req: EndpointsCreateOrUpdateRequest) -> Endpoi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))]
     distilled.set_fact(mut facts, "azure.endpoint_type", .Str(req.endpoint_type.to_str()))
     let op = described(distilled.Operation { name: "Trafficmanager.EndpointsCreateOrUpdate", method: "Trafficmanager/EndpointsCreateOrUpdate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointType", distilled.to_value(req.endpoint_type)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EndpointsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> GetEndpointResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))]
     distilled.set_fact(mut facts, "azure.endpoint_type", .Str(req.endpoint_type.to_str()))
     let op = described(distilled.Operation { name: "Trafficmanager.GetEndpoint", method: "Trafficmanager/GetEndpoint", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointType", distilled.to_value(req.endpoint_type)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn get_geographic_hierarchy_default(req: GetGeographicHierarchyDefaultReques
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Trafficmanager.GetGeographicHierarchyDefault", method: "Trafficmanager/GetGeographicHierarchyDefault", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Network/trafficManagerGeographicHierarchies/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Network"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGeographicHierarchyDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -220,6 +228,7 @@ pub fn get_heat_map(req: GetHeatMapRequest) -> GetHeatMapResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/heatMaps/{heatMapType}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))]
     distilled.set_fact(mut facts, "azure.heat_map_type", .Str(req.heat_map_type.to_str()))
     let op = described(distilled.Operation { name: "Trafficmanager.GetHeatMap", method: "Trafficmanager/GetHeatMap", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("heatMapType", distilled.to_value(req.heat_map_type)), ("topLeft", distilled.told(req.top_left)), ("botRight", distilled.told(req.bot_right))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHeatMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +249,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Trafficmanager.GetProfile", method: "Trafficmanager/GetProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -257,6 +267,7 @@ pub fn get_traffic_manager_user_metrics_key(req: GetTrafficManagerUserMetricsKey
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Trafficmanager.GetTrafficManagerUserMetricsKey", method: "Trafficmanager/GetTrafficManagerUserMetricsKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTrafficManagerUserMetricsKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -277,6 +288,7 @@ pub fn list_profile_by_resource_group(req: ListProfileByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-09-01")? }
     let op = described(distilled.Operation { name: "Trafficmanager.ListProfileByResourceGroup", method: "Trafficmanager/ListProfileByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +341,7 @@ pub fn list_profile_by_subscription(req: ListProfileBySubscriptionRequest) -> Pr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-09-01")? }
     let op = described(distilled.Operation { name: "Trafficmanager.ListProfileBySubscription", method: "Trafficmanager/ListProfileBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficmanagerprofiles")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -394,6 +407,7 @@ pub fn profiles_create_or_update(req: ProfilesCreateOrUpdateRequest) -> Profiles
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Trafficmanager.ProfilesCreateOrUpdate", method: "Trafficmanager/ProfilesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfilesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +425,7 @@ pub fn traffic_manager_user_metrics_keys_create_or_update(req: TrafficManagerUse
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Trafficmanager.TrafficManagerUserMetricsKeysCreateOrUpdate", method: "Trafficmanager/TrafficManagerUserMetricsKeysCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/trafficManagerUserMetricsKeys/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrafficManagerUserMetricsKeysCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -446,6 +461,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}/{endpointType}/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))]
     distilled.set_fact(mut facts, "azure.endpoint_type", .Str(req.endpoint_type.to_str()))
     let op = described(distilled.Operation { name: "Trafficmanager.UpdateEndpoint", method: "Trafficmanager/UpdateEndpoint", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointType", distilled.to_value(req.endpoint_type)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -477,6 +493,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Trafficmanager.UpdateProfile", method: "Trafficmanager/UpdateProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/trafficmanagerprofiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

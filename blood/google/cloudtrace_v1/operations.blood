@@ -27,6 +27,7 @@ pub fn get_projects_traces(req: GetProjectsTracesRequest) -> Trace
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudtrace.GetProjectsTraces", method: "cloudtrace/GetProjectsTraces", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudtrace")), ("url.template", .Str("v1/projects/{projectId}/traces/{traceId}")), ("gcp.trace_id", .Str(req.trace_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { base_ms: .Some(100), cap_ms: .Some(1000), factor: .Some(1.20) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("traceId", distilled.to_value(req.trace_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_traces_match(f) }, { res, mode => distilled.json_body<Trace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn list_projects_traces(req: ListProjectsTracesRequest) -> ListTracesRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudtrace.ListProjectsTraces", method: "cloudtrace/ListProjectsTraces", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudtrace")), ("url.template", .Str("v1/projects/{projectId}/traces")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { base_ms: .Some(100), cap_ms: .Some(1000), factor: .Some(1.20) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("startTime", distilled.told(req.start_time)), ("orderBy", distilled.told(req.order_by)), ("projectId", distilled.to_value(req.project_id)), ("endTime", distilled.told(req.end_time)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_traces_match(f) }, { res, mode => distilled.json_body<ListTracesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +133,7 @@ pub fn patch_traces_projects(req: PatchTracesProjectsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudtrace.PatchTracesProjects", method: "cloudtrace/PatchTracesProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudtrace")), ("url.template", .Str("v1/projects/{projectId}/traces")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { base_ms: .Some(100), cap_ms: .Some(1000), factor: .Some(1.20) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_traces_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

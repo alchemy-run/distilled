@@ -31,6 +31,7 @@ pub fn add_emails_to_unsubscribe_list(req: AddEmailsToUnsubscribeListRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.AddEmailsToUnsubscribeList", method: "Attio/AddEmailsToUnsubscribeList", system: "attio-api", attributes: [("url.template", .Str("/v2/sequences/unsubscribed_emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_emails_to_unsubscribe_list_match(f) }, { res, mode => distilled.json_body<AddEmailsToUnsubscribeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn create_activity(req: CreateActivityRequest) -> CreateActivityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateActivity", method: "Attio/CreateActivity", system: "attio-api", attributes: [("url.template", .Str("/v2/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_activity_match(f) }, { res, mode => distilled.json_body<CreateActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn create_activity_record(req: CreateActivityRecordRequest) -> CreateActivit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateActivityRecord", method: "Attio/CreateActivityRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records")), ("attio.activity", .Str(req.activity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_activity_record_match(f) }, { res, mode => distilled.json_body<CreateActivityRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn create_attribute(req: CreateAttributeRequest) -> CreateAttributeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes")), ("attio.identifier", .Str(req.identifier.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.CreateAttribute", method: "Attio/CreateAttribute", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_attribute_match(f) }, { res, mode => distilled.json_body<CreateAttributeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn create_call_recording(req: CreateCallRecordingRequest) -> CreateCallRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateCallRecording", method: "Attio/CreateCallRecording", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}/call_recordings")), ("attio.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_call_recording_match(f) }, { res, mode => distilled.json_body<CreateCallRecordingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +228,7 @@ pub fn create_comment(req: CreateCommentRequest) -> CreateCommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateComment", method: "Attio/CreateComment", system: "attio-api", attributes: [("url.template", .Str("/v2/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_comment_match(f) }, { res, mode => distilled.json_body<CreateCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +253,7 @@ pub fn create_folder(req: CreateFolderRequest) -> CreateFolderResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateFolder", method: "Attio/CreateFolder", system: "attio-api", attributes: [("url.template", .Str("/v2/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<CreateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -286,6 +293,7 @@ pub fn create_list(req: CreateListRequest) -> CreateListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateList", method: "Attio/CreateList", system: "attio-api", attributes: [("url.template", .Str("/v2/lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_list_match(f) }, { res, mode => distilled.json_body<CreateListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +332,7 @@ pub fn create_list_entry(req: CreateListEntryRequest) -> CreateListEntryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateListEntry", method: "Attio/CreateListEntry", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_list_entry_match(f) }, { res, mode => distilled.json_body<CreateListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +372,7 @@ pub fn create_list_view(req: CreateListViewRequest) -> CreateListViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateListView", method: "Attio/CreateListView", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/views")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_list_view_match(f) }, { res, mode => distilled.json_body<CreateListViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +406,7 @@ pub fn create_meeting(req: CreateMeetingRequest) -> CreateMeetingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateMeeting", method: "Attio/CreateMeeting", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_meeting_match(f) }, { res, mode => distilled.json_body<CreateMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +438,7 @@ pub fn create_note(req: CreateNoteRequest) -> CreateNoteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateNote", method: "Attio/CreateNote", system: "attio-api", attributes: [("url.template", .Str("/v2/notes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_note_match(f) }, { res, mode => distilled.json_body<CreateNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +471,7 @@ pub fn create_object(req: CreateObjectRequest) -> CreateObjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateObject", method: "Attio/CreateObject", system: "attio-api", attributes: [("url.template", .Str("/v2/objects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_object_match(f) }, { res, mode => distilled.json_body<CreateObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +511,7 @@ pub fn create_object_view(req: CreateObjectViewRequest) -> CreateObjectViewRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateObjectView", method: "Attio/CreateObjectView", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/views")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_object_view_match(f) }, { res, mode => distilled.json_body<CreateObjectViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +551,7 @@ pub fn create_record(req: CreateRecordRequest) -> CreateRecordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateRecord", method: "Attio/CreateRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_record_match(f) }, { res, mode => distilled.json_body<CreateRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +598,7 @@ pub fn create_select_option(req: CreateSelectOptionRequest) -> CreateSelectOptio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}/options")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.CreateSelectOption", method: "Attio/CreateSelectOption", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_select_option_match(f) }, { res, mode => distilled.json_body<CreateSelectOptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +644,7 @@ pub fn create_status(req: CreateStatusRequest) -> CreateStatusResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}/statuses")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.CreateStatus", method: "Attio/CreateStatus", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_status_match(f) }, { res, mode => distilled.json_body<CreateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +679,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateTask", method: "Attio/CreateTask", system: "attio-api", attributes: [("url.template", .Str("/v2/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_match(f) }, { res, mode => distilled.json_body<CreateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +712,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.CreateWebhook", method: "Attio/CreateWebhook", system: "attio-api", attributes: [("url.template", .Str("/v2/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +744,7 @@ pub fn delete_activity(req: DeleteActivityRequest) -> std.json.Value
     distilled.push_label(mut target, "activity", req.activity)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteActivity", method: "Attio/DeleteActivity", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}")), ("attio.activity", .Str(req.activity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_activity_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +777,7 @@ pub fn delete_activity_record(req: DeleteActivityRecordRequest) -> std.json.Valu
     distilled.push_label(mut target, "record_id", req.record_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteActivityRecord", method: "Attio/DeleteActivityRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records/{record_id}")), ("attio.activity", .Str(req.activity.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_activity_record_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +807,7 @@ pub fn delete_call_recording(req: DeleteCallRecordingRequest) -> std.json.Value
     distilled.push_label(mut target, "call_recording_id", req.call_recording_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteCallRecording", method: "Attio/DeleteCallRecording", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}/call_recordings/{call_recording_id}")), ("attio.meeting_id", .Str(req.meeting_id.clone())), ("attio.call_recording_id", .Str(req.call_recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id)), ("call_recording_id", distilled.to_value(req.call_recording_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_call_recording_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +835,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> std.json.Value
     distilled.push_label(mut target, "comment_id", req.comment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteComment", method: "Attio/DeleteComment", system: "attio-api", attributes: [("url.template", .Str("/v2/comments/{comment_id}")), ("attio.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_comment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +863,7 @@ pub fn delete_file(req: DeleteFileRequest) -> std.json.Value
     distilled.push_label(mut target, "file_id", req.file_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteFile", method: "Attio/DeleteFile", system: "attio-api", attributes: [("url.template", .Str("/v2/files/{file_id}")), ("attio.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_id", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +891,7 @@ pub fn delete_list_entry(req: DeleteListEntryRequest) -> std.json.Value
     distilled.push_label(mut target, "entry_id", req.entry_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteListEntry", method: "Attio/DeleteListEntry", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/{entry_id}")), ("attio.list", .Str(req.list.clone())), ("attio.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("entry_id", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_list_entry_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +922,7 @@ pub fn delete_list_view(req: DeleteListViewRequest) -> std.json.Value
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteListView", method: "Attio/DeleteListView", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/views/{view_id}")), ("attio.list", .Str(req.list.clone())), ("attio.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_list_view_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +952,7 @@ pub fn delete_meeting(req: DeleteMeetingRequest) -> std.json.Value
     distilled.push_label(mut target, "meeting_id", req.meeting_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteMeeting", method: "Attio/DeleteMeeting", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}")), ("attio.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_meeting_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +978,7 @@ pub fn delete_note(req: DeleteNoteRequest) -> std.json.Value
     distilled.push_label(mut target, "note_id", req.note_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteNote", method: "Attio/DeleteNote", system: "attio-api", attributes: [("url.template", .Str("/v2/notes/{note_id}")), ("attio.note_id", .Str(req.note_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_note_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -980,6 +1008,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> std.json.Value
     distilled.push_label(mut target, "object", req.object)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteObject", method: "Attio/DeleteObject", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1040,7 @@ pub fn delete_object_view(req: DeleteObjectViewRequest) -> std.json.Value
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteObjectView", method: "Attio/DeleteObjectView", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/views/{view_id}")), ("attio.object", .Str(req.object.clone())), ("attio.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_view_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1070,7 @@ pub fn delete_record(req: DeleteRecordRequest) -> std.json.Value
     distilled.push_label(mut target, "record_id", req.record_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteRecord", method: "Attio/DeleteRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_record_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1096,7 @@ pub fn delete_task(req: DeleteTaskRequest) -> std.json.Value
     distilled.push_label(mut target, "task_id", req.task_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteTask", method: "Attio/DeleteTask", system: "attio-api", attributes: [("url.template", .Str("/v2/tasks/{task_id}")), ("attio.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_task_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1121,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> std.json.Value
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteWebhook", method: "Attio/DeleteWebhook", system: "attio-api", attributes: [("url.template", .Str("/v2/webhooks/{webhook_id}")), ("attio.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1159,7 @@ pub fn delete_workspace_blocklist_address(req: DeleteWorkspaceBlocklistAddressRe
     distilled.push_label(mut target, "address", req.address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Attio.DeleteWorkspaceBlocklistAddress", method: "Attio/DeleteWorkspaceBlocklistAddress", system: "attio-api", attributes: [("url.template", .Str("/v2/workspace_blocklist_addresses/{address}")), ("attio.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_blocklist_address_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1184,7 @@ pub fn download_file(req: DownloadFileRequest) -> ()
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.DownloadFile", method: "Attio/DownloadFile", system: "attio-api", attributes: [("url.template", .Str("/v2/files/{file_id}/download")), ("attio.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_id", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1173,6 +1208,7 @@ pub fn get_activity(req: GetActivityRequest) -> GetActivityResponse
     distilled.push_label(mut target, "activity", req.activity)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetActivity", method: "Attio/GetActivity", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}")), ("attio.activity", .Str(req.activity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_activity_match(f) }, { res, mode => distilled.json_body<GetActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1203,6 +1239,7 @@ pub fn get_activity_record(req: GetActivityRecordRequest) -> GetActivityRecordRe
     distilled.push_label(mut target, "record_id", req.record_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetActivityRecord", method: "Attio/GetActivityRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records/{record_id}")), ("attio.activity", .Str(req.activity.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_activity_record_match(f) }, { res, mode => distilled.json_body<GetActivityRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1274,7 @@ pub fn get_attribute(req: GetAttributeRequest) -> GetAttributeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.GetAttribute", method: "Attio/GetAttribute", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attribute_match(f) }, { res, mode => distilled.json_body<GetAttributeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1302,7 @@ pub fn get_call_recording(req: GetCallRecordingRequest) -> GetCallRecordingRespo
     distilled.push_label(mut target, "call_recording_id", req.call_recording_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetCallRecording", method: "Attio/GetCallRecording", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}/call_recordings/{call_recording_id}")), ("attio.meeting_id", .Str(req.meeting_id.clone())), ("attio.call_recording_id", .Str(req.call_recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id)), ("call_recording_id", distilled.to_value(req.call_recording_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_recording_match(f) }, { res, mode => distilled.json_body<GetCallRecordingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1292,6 +1331,7 @@ pub fn get_call_transcript(req: GetCallTranscriptRequest) -> GetCallTranscriptRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetCallTranscript", method: "Attio/GetCallTranscript", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}/call_recordings/{call_recording_id}/transcript")), ("attio.meeting_id", .Str(req.meeting_id.clone())), ("attio.call_recording_id", .Str(req.call_recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id)), ("call_recording_id", distilled.to_value(req.call_recording_id)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<GetCallTranscriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1315,6 +1355,7 @@ pub fn get_comment(req: GetCommentRequest) -> GetCommentResponse
     distilled.push_label(mut target, "comment_id", req.comment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetComment", method: "Attio/GetComment", system: "attio-api", attributes: [("url.template", .Str("/v2/comments/{comment_id}")), ("attio.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comment_match(f) }, { res, mode => distilled.json_body<GetCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1341,6 +1382,7 @@ pub fn get_file(req: GetFileRequest) -> GetFileResponse
     distilled.push_label(mut target, "file_id", req.file_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetFile", method: "Attio/GetFile", system: "attio-api", attributes: [("url.template", .Str("/v2/files/{file_id}")), ("attio.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_id", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_match(f) }, { res, mode => distilled.json_body<GetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1407,7 @@ pub fn get_list(req: GetListRequest) -> GetListResponse
     distilled.push_label(mut target, "list", req.list)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetList", method: "Attio/GetList", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_list_match(f) }, { res, mode => distilled.json_body<GetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1434,7 @@ pub fn get_list_entry(req: GetListEntryRequest) -> GetListEntryResponse
     distilled.push_label(mut target, "entry_id", req.entry_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetListEntry", method: "Attio/GetListEntry", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/{entry_id}")), ("attio.list", .Str(req.list.clone())), ("attio.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("entry_id", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_list_entry_match(f) }, { res, mode => distilled.json_body<GetListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1421,6 +1465,7 @@ pub fn get_list_view(req: GetListViewRequest) -> GetListViewResponse
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetListView", method: "Attio/GetListView", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/views/{view_id}")), ("attio.list", .Str(req.list.clone())), ("attio.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_list_view_match(f) }, { res, mode => distilled.json_body<GetListViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1492,7 @@ pub fn get_meeting(req: GetMeetingRequest) -> GetMeetingResponse
     distilled.push_label(mut target, "meeting_id", req.meeting_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetMeeting", method: "Attio/GetMeeting", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}")), ("attio.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_meeting_match(f) }, { res, mode => distilled.json_body<GetMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1517,7 @@ pub fn get_note(req: GetNoteRequest) -> GetNoteResponse
     distilled.push_label(mut target, "note_id", req.note_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetNote", method: "Attio/GetNote", system: "attio-api", attributes: [("url.template", .Str("/v2/notes/{note_id}")), ("attio.note_id", .Str(req.note_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_note_match(f) }, { res, mode => distilled.json_body<GetNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1495,6 +1542,7 @@ pub fn get_object(req: GetObjectRequest) -> GetObjectResponse
     distilled.push_label(mut target, "object", req.object)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetObject", method: "Attio/GetObject", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_match(f) }, { res, mode => distilled.json_body<GetObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1525,6 +1573,7 @@ pub fn get_object_view(req: GetObjectViewRequest) -> GetObjectViewResponse
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetObjectView", method: "Attio/GetObjectView", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/views/{view_id}")), ("attio.object", .Str(req.object.clone())), ("attio.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_view_match(f) }, { res, mode => distilled.json_body<GetObjectViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1553,6 +1602,7 @@ pub fn get_record(req: GetRecordRequest) -> GetRecordResponse
     distilled.push_label(mut target, "record_id", req.record_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetRecord", method: "Attio/GetRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_record_match(f) }, { res, mode => distilled.json_body<GetRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1631,7 @@ pub fn get_self(req: GetSelfRequest) -> GetSelfResponseBody
     let target: str = "/v2/self"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetSelf", method: "Attio/GetSelf", system: "attio-api", attributes: [("url.template", .Str("/v2/self"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<GetSelfResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1602,6 +1653,7 @@ pub fn get_task(req: GetTaskRequest) -> GetTaskResponse
     distilled.push_label(mut target, "task_id", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetTask", method: "Attio/GetTask", system: "attio-api", attributes: [("url.template", .Str("/v2/tasks/{task_id}")), ("attio.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_match(f) }, { res, mode => distilled.json_body<GetTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1694,7 @@ pub fn get_thread(req: GetThreadRequest) -> GetThreadResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetThread", method: "Attio/GetThread", system: "attio-api", attributes: [("url.template", .Str("/v2/threads/{thread_id}")), ("attio.thread_id", .Str(req.thread_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("created_after", distilled.told(req.created_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_thread_match(f) }, { res, mode => distilled.json_body<GetThreadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1719,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetWebhook", method: "Attio/GetWebhook", system: "attio-api", attributes: [("url.template", .Str("/v2/webhooks/{webhook_id}")), ("attio.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1744,7 @@ pub fn get_workspace_member(req: GetWorkspaceMemberRequest) -> GetWorkspaceMembe
     distilled.push_label(mut target, "workspace_member_id", req.workspace_member_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.GetWorkspaceMember", method: "Attio/GetWorkspaceMember", system: "attio-api", attributes: [("url.template", .Str("/v2/workspace_members/{workspace_member_id}")), ("attio.workspace_member_id", .Str(req.workspace_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_member_id", distilled.to_value(req.workspace_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workspace_member_match(f) }, { res, mode => distilled.json_body<GetWorkspaceMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1771,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> ListActivitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListActivities", method: "Attio/ListActivities", system: "attio-api", attributes: [("url.template", .Str("/v2/activities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1752,6 +1808,7 @@ pub fn list_activity_records(req: ListActivityRecordsRequest) -> ListActivityRec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ListActivityRecords", method: "Attio/ListActivityRecords", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records/query")), ("attio.activity", .Str(req.activity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activity_records_match(f) }, { res, mode => distilled.json_body<ListActivityRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1790,6 +1847,7 @@ pub fn list_attributes(req: ListAttributesRequest) -> ListAttributesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes")), ("attio.identifier", .Str(req.identifier.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.ListAttributes", method: "Attio/ListAttributes", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("show_archived", distilled.told(req.show_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1815,6 +1873,7 @@ pub fn list_call_recordings(req: ListCallRecordingsRequest) -> ListCallRecording
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListCallRecordings", method: "Attio/ListCallRecordings", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}/call_recordings")), ("attio.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListCallRecordingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1877,6 +1936,7 @@ pub fn list_emails(req: ListEmailsRequest) -> ListEmailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListEmails", method: "Attio/ListEmails", system: "attio-api", attributes: [("url.template", .Str("/v2/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("linked_object", distilled.told(req.linked_object)), ("linked_record_ids", distilled.told(req.linked_record_ids)), ("participants", distilled.told(req.participants)), ("domain", distilled.told(req.domain)), ("sent_after", distilled.told(req.sent_after)), ("sent_before", distilled.told(req.sent_before)), ("exclude_automated_participants", distilled.told(req.exclude_automated_participants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListEmailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1910,6 +1970,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListFiles", method: "Attio/ListFiles", system: "attio-api", attributes: [("url.template", .Str("/v2/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id)), ("storage_provider", distilled.told(req.storage_provider)), ("parent_folder_id", distilled.told(req.parent_folder_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -1943,6 +2004,7 @@ pub fn list_list_entries(req: ListListEntriesRequest) -> ListListEntriesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ListListEntries", method: "Attio/ListListEntries", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/query")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_list_entries_match(f) }, { res, mode => distilled.json_body<ListListEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1983,6 +2045,7 @@ pub fn list_list_entry_attribute_values(req: ListListEntryAttributeValuesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListListEntryAttributeValues", method: "Attio/ListListEntryAttributeValues", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/{entry_id}/attributes/{attribute}/values")), ("attio.list", .Str(req.list.clone())), ("attio.entry_id", .Str(req.entry_id.clone())), ("attio.attribute", .Str(req.attribute.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("entry_id", distilled.to_value(req.entry_id)), ("attribute", distilled.to_value(req.attribute)), ("show_historic", distilled.told(req.show_historic)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_list_entry_attribute_values_match(f) }, { res, mode => distilled.json_body<ListListEntryAttributeValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2002,6 +2065,7 @@ pub fn list_lists(req: ListListsRequest) -> ListListsResponse
     let target: str = "/v2/lists"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListLists", method: "Attio/ListLists", system: "attio-api", attributes: [("url.template", .Str("/v2/lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2034,6 +2098,7 @@ pub fn list_list_views(req: ListListViewsRequest) -> ListListViewsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListListViews", method: "Attio/ListListViews", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/views")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("show_archived", distilled.told(req.show_archived)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_list_views_match(f) }, { res, mode => distilled.json_body<ListListViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2147,7 @@ pub fn list_meetings(req: ListMeetingsRequest) -> ListMeetingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListMeetings", method: "Attio/ListMeetings", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("linked_object", distilled.told(req.linked_object)), ("linked_record_id", distilled.told(req.linked_record_id)), ("participants", distilled.told(req.participants)), ("sort", distilled.told(req.sort)), ("ends_from", distilled.told(req.ends_from)), ("starts_before", distilled.told(req.starts_before)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListMeetingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2116,6 +2182,7 @@ pub fn list_notes(req: ListNotesRequest) -> ListNotesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListNotes", method: "Attio/ListNotes", system: "attio-api", attributes: [("url.template", .Str("/v2/notes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("parent_object", distilled.told(req.parent_object)), ("parent_record_id", distilled.told(req.parent_record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notes_match(f) }, { res, mode => distilled.json_body<ListNotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2134,6 +2201,7 @@ pub fn list_objects(req: ListObjectsRequest) -> ListObjectsResponse
     let target: str = "/v2/objects"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListObjects", method: "Attio/ListObjects", system: "attio-api", attributes: [("url.template", .Str("/v2/objects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2166,6 +2234,7 @@ pub fn list_object_views(req: ListObjectViewsRequest) -> ListObjectViewsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListObjectViews", method: "Attio/ListObjectViews", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/views")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("show_archived", distilled.told(req.show_archived)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_views_match(f) }, { res, mode => distilled.json_body<ListObjectViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2211,6 +2280,7 @@ pub fn list_record_attribute_values(req: ListRecordAttributeValuesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListRecordAttributeValues", method: "Attio/ListRecordAttributeValues", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}/attributes/{attribute}/values")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone())), ("attio.attribute", .Str(req.attribute.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id)), ("attribute", distilled.to_value(req.attribute)), ("show_historic", distilled.told(req.show_historic)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_record_attribute_values_match(f) }, { res, mode => distilled.json_body<ListRecordAttributeValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2244,6 +2314,7 @@ pub fn list_record_entries(req: ListRecordEntriesRequest) -> ListRecordEntriesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListRecordEntries", method: "Attio/ListRecordEntries", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}/entries")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListRecordEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2278,6 +2349,7 @@ pub fn list_records(req: ListRecordsRequest) -> ListRecordsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ListRecords", method: "Attio/ListRecords", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/query")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_records_match(f) }, { res, mode => distilled.json_body<ListRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2316,6 +2388,7 @@ pub fn list_select_options(req: ListSelectOptionsRequest) -> ListSelectOptionsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}/options")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.ListSelectOptions", method: "Attio/ListSelectOptions", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute)), ("show_archived", distilled.told(req.show_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_select_options_match(f) }, { res, mode => distilled.json_body<ListSelectOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2352,6 +2425,7 @@ pub fn list_statuses(req: ListStatusesRequest) -> ListStatusesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}/statuses")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.ListStatuses", method: "Attio/ListStatuses", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute)), ("show_archived", distilled.told(req.show_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_statuses_match(f) }, { res, mode => distilled.json_body<ListStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2392,6 +2466,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListTasks", method: "Attio/ListTasks", system: "attio-api", attributes: [("url.template", .Str("/v2/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("sort", distilled.told(req.sort)), ("linked_object", distilled.told(req.linked_object)), ("linked_record_id", distilled.told(req.linked_record_id)), ("assignee", distilled.told(req.assignee)), ("is_completed", distilled.told(req.is_completed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2431,6 +2506,7 @@ pub fn list_threads(req: ListThreadsRequest) -> ListThreadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListThreads", method: "Attio/ListThreads", system: "attio-api", attributes: [("url.template", .Str("/v2/threads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("record_id", distilled.told(req.record_id)), ("object", distilled.told(req.object)), ("entry_id", distilled.told(req.entry_id)), ("list", distilled.told(req.list)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2452,6 +2528,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListWebhooks", method: "Attio/ListWebhooks", system: "attio-api", attributes: [("url.template", .Str("/v2/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2483,6 +2560,7 @@ pub fn list_workspace_blocklist_addresses(req: ListWorkspaceBlocklistAddressesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListWorkspaceBlocklistAddresses", method: "Attio/ListWorkspaceBlocklistAddresses", system: "attio-api", attributes: [("url.template", .Str("/v2/workspace_blocklist_addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspace_blocklist_addresses_match(f) }, { res, mode => distilled.json_body<ListWorkspaceBlocklistAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2580,7 @@ pub fn list_workspace_members(req: ListWorkspaceMembersRequest) -> ListWorkspace
     let target: str = "/v2/workspace_members"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Attio.ListWorkspaceMembers", method: "Attio/ListWorkspaceMembers", system: "attio-api", attributes: [("url.template", .Str("/v2/workspace_members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attio.api_match(f) }, { res, mode => distilled.json_body<ListWorkspaceMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail attio.api_error(found.id, failure)
@@ -2543,6 +2622,7 @@ pub fn merge_records(req: MergeRecordsRequest) -> MergeRecordsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.MergeRecords", method: "Attio/MergeRecords", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/merge")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_records_match(f) }, { res, mode => distilled.json_body<MergeRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2581,6 +2661,7 @@ pub fn query_sql(req: QuerySqlRequest) -> QuerySqlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.QuerySql", method: "Attio/QuerySql", system: "attio-api", attributes: [("url.template", .Str("/v2/sql"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_sql_match(f) }, { res, mode => distilled.json_body<QuerySqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2622,6 +2703,7 @@ pub fn replace_activity_record(req: ReplaceActivityRecordRequest) -> ReplaceActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ReplaceActivityRecord", method: "Attio/ReplaceActivityRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records/{record_id}")), ("attio.activity", .Str(req.activity.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_activity_record_match(f) }, { res, mode => distilled.json_body<ReplaceActivityRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2662,6 +2744,7 @@ pub fn replace_list_entry(req: ReplaceListEntryRequest) -> ReplaceListEntryRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ReplaceListEntry", method: "Attio/ReplaceListEntry", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/{entry_id}")), ("attio.list", .Str(req.list.clone())), ("attio.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("entry_id", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_list_entry_match(f) }, { res, mode => distilled.json_body<ReplaceListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2703,6 +2786,7 @@ pub fn replace_meeting(req: ReplaceMeetingRequest) -> ReplaceMeetingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ReplaceMeeting", method: "Attio/ReplaceMeeting", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}")), ("attio.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_meeting_match(f) }, { res, mode => distilled.json_body<ReplaceMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2743,6 +2827,7 @@ pub fn replace_record(req: ReplaceRecordRequest) -> ReplaceRecordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.ReplaceRecord", method: "Attio/ReplaceRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_record_match(f) }, { res, mode => distilled.json_body<ReplaceRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2785,6 +2870,7 @@ pub fn search_records(req: SearchRecordsRequest) -> SearchRecordsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Attio.SearchRecords", method: "Attio/SearchRecords", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/records/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_records_match(f) }, { res, mode => distilled.json_body<SearchRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2821,6 +2907,7 @@ pub fn update_activity(req: UpdateActivityRequest) -> UpdateActivityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateActivity", method: "Attio/UpdateActivity", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}")), ("attio.activity", .Str(req.activity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_activity_match(f) }, { res, mode => distilled.json_body<UpdateActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2865,6 +2952,7 @@ pub fn update_activity_record(req: UpdateActivityRecordRequest) -> UpdateActivit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateActivityRecord", method: "Attio/UpdateActivityRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records/{record_id}")), ("attio.activity", .Str(req.activity.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_activity_record_match(f) }, { res, mode => distilled.json_body<UpdateActivityRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2909,6 +2997,7 @@ pub fn update_attribute(req: UpdateAttributeRequest) -> UpdateAttributeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.UpdateAttribute", method: "Attio/UpdateAttribute", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attribute_match(f) }, { res, mode => distilled.json_body<UpdateAttributeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2949,6 +3038,7 @@ pub fn update_list(req: UpdateListRequest) -> UpdateListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateList", method: "Attio/UpdateList", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_list_match(f) }, { res, mode => distilled.json_body<UpdateListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2987,6 +3077,7 @@ pub fn update_list_entry(req: UpdateListEntryRequest) -> UpdateListEntryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateListEntry", method: "Attio/UpdateListEntry", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/{entry_id}")), ("attio.list", .Str(req.list.clone())), ("attio.entry_id", .Str(req.entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("entry_id", distilled.to_value(req.entry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_list_entry_match(f) }, { res, mode => distilled.json_body<UpdateListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3028,6 +3119,7 @@ pub fn update_list_view(req: UpdateListViewRequest) -> UpdateListViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateListView", method: "Attio/UpdateListView", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/views/{view_id}")), ("attio.list", .Str(req.list.clone())), ("attio.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_list_view_match(f) }, { res, mode => distilled.json_body<UpdateListViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3066,6 +3158,7 @@ pub fn update_meeting(req: UpdateMeetingRequest) -> UpdateMeetingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateMeeting", method: "Attio/UpdateMeeting", system: "attio-api", attributes: [("url.template", .Str("/v2/meetings/{meeting_id}")), ("attio.meeting_id", .Str(req.meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("meeting_id", distilled.to_value(req.meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_meeting_match(f) }, { res, mode => distilled.json_body<UpdateMeetingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3101,6 +3194,7 @@ pub fn update_note(req: UpdateNoteRequest) -> UpdateNoteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateNote", method: "Attio/UpdateNote", system: "attio-api", attributes: [("url.template", .Str("/v2/notes/{note_id}")), ("attio.note_id", .Str(req.note_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_note_match(f) }, { res, mode => distilled.json_body<UpdateNoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3136,6 +3230,7 @@ pub fn update_object(req: UpdateObjectRequest) -> UpdateObjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateObject", method: "Attio/UpdateObject", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_match(f) }, { res, mode => distilled.json_body<UpdateObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3178,6 +3273,7 @@ pub fn update_object_view(req: UpdateObjectViewRequest) -> UpdateObjectViewRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateObjectView", method: "Attio/UpdateObjectView", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/views/{view_id}")), ("attio.object", .Str(req.object.clone())), ("attio.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_view_match(f) }, { res, mode => distilled.json_body<UpdateObjectViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3219,6 +3315,7 @@ pub fn update_record(req: UpdateRecordRequest) -> UpdateRecordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateRecord", method: "Attio/UpdateRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_record_match(f) }, { res, mode => distilled.json_body<UpdateRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3266,6 +3363,7 @@ pub fn update_select_option(req: UpdateSelectOptionRequest) -> UpdateSelectOptio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}/options/{option}")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone())), ("attio.option", .Str(req.option.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.UpdateSelectOption", method: "Attio/UpdateSelectOption", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_select_option_match(f) }, { res, mode => distilled.json_body<UpdateSelectOptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3312,6 +3410,7 @@ pub fn update_status(req: UpdateStatusRequest) -> UpdateStatusResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/{target}/{identifier}/attributes/{attribute}/statuses/{status}")), ("attio.identifier", .Str(req.identifier.clone())), ("attio.attribute", .Str(req.attribute.clone())), ("attio.status", .Str(req.status.clone()))]
     distilled.set_fact(mut facts, "attio.target", .Str(req.target.to_str()))
     let op = described(distilled.Operation { name: "Attio.UpdateStatus", method: "Attio/UpdateStatus", system: "attio-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("target", distilled.to_value(req.target)), ("identifier", distilled.to_value(req.identifier)), ("attribute", distilled.to_value(req.attribute)), ("status", distilled.to_value(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_status_match(f) }, { res, mode => distilled.json_body<UpdateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3348,6 +3447,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateTask", method: "Attio/UpdateTask", system: "attio-api", attributes: [("url.template", .Str("/v2/tasks/{task_id}")), ("attio.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_match(f) }, { res, mode => distilled.json_body<UpdateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3382,6 +3482,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpdateWebhook", method: "Attio/UpdateWebhook", system: "attio-api", attributes: [("url.template", .Str("/v2/webhooks/{webhook_id}")), ("attio.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3422,6 +3523,7 @@ pub fn upload_file(req: UploadFileRequest) -> UploadFileResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Attio.UploadFile", method: "Attio/UploadFile", system: "attio-api", attributes: [("url.template", .Str("/v2/files/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_file_match(f) }, { res, mode => distilled.json_body<UploadFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3468,6 +3570,7 @@ pub fn upsert_activity_record(req: UpsertActivityRecordRequest) -> UpsertActivit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpsertActivityRecord", method: "Attio/UpsertActivityRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/activities/{activity}/records")), ("attio.activity", .Str(req.activity.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("activity", distilled.to_value(req.activity)), ("matching_attribute", distilled.to_value(req.matching_attribute)), ("multiselect_values", distilled.told(req.multiselect_values))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_activity_record_match(f) }, { res, mode => distilled.json_body<UpsertActivityRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3511,6 +3614,7 @@ pub fn upsert_list_entry(req: UpsertListEntryRequest) -> UpsertListEntryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpsertListEntry", method: "Attio/UpsertListEntry", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries")), ("attio.list", .Str(req.list.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("multiselect_values", distilled.told(req.multiselect_values))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_list_entry_match(f) }, { res, mode => distilled.json_body<UpsertListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3557,6 +3661,7 @@ pub fn upsert_record(req: UpsertRecordRequest) -> UpsertRecordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpsertRecord", method: "Attio/UpsertRecord", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records")), ("attio.object", .Str(req.object.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("matching_attribute", distilled.to_value(req.matching_attribute)), ("multiselect_values", distilled.told(req.multiselect_values))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_record_match(f) }, { res, mode => distilled.json_body<UpsertRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3605,6 +3710,7 @@ pub fn upsert_workspace_blocklist_addresses(req: UpsertWorkspaceBlocklistAddress
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.UpsertWorkspaceBlocklistAddresses", method: "Attio/UpsertWorkspaceBlocklistAddresses", system: "attio-api", attributes: [("url.template", .Str("/v2/workspace_blocklist_addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_workspace_blocklist_addresses_match(f) }, { res, mode => distilled.json_body<UpsertWorkspaceBlocklistAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3656,6 +3762,7 @@ pub fn write_list_entry_attribute_values(req: WriteListEntryAttributeValuesReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.WriteListEntryAttributeValues", method: "Attio/WriteListEntryAttributeValues", system: "attio-api", attributes: [("url.template", .Str("/v2/lists/{list}/entries/{entry_id}/attributes/{attribute}/values")), ("attio.list", .Str(req.list.clone())), ("attio.entry_id", .Str(req.entry_id.clone())), ("attio.attribute", .Str(req.attribute.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("entry_id", distilled.to_value(req.entry_id)), ("attribute", distilled.to_value(req.attribute))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_list_entry_attribute_values_match(f) }, { res, mode => distilled.json_body<WriteListEntryAttributeValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3707,6 +3814,7 @@ pub fn write_record_attribute_values(req: WriteRecordAttributeValuesRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Attio.WriteRecordAttributeValues", method: "Attio/WriteRecordAttributeValues", system: "attio-api", attributes: [("url.template", .Str("/v2/objects/{object}/records/{record_id}/attributes/{attribute}/values")), ("attio.object", .Str(req.object.clone())), ("attio.record_id", .Str(req.record_id.clone())), ("attio.attribute", .Str(req.attribute.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("object", distilled.to_value(req.object)), ("record_id", distilled.to_value(req.record_id)), ("attribute", distilled.to_value(req.attribute))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_record_attribute_values_match(f) }, { res, mode => distilled.json_body<WriteRecordAttributeValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

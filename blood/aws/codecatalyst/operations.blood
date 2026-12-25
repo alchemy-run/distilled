@@ -47,6 +47,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> CreateAccessTokenRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.CreateAccessToken", method: "CodeCatalyst/CreateAccessToken", system: "aws-api", attributes: [("url.template", .Str("/v1/accessTokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_access_token_match(f) }, { res, mode => distilled.json_body<CreateAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +108,7 @@ pub fn create_dev_environment(req: CreateDevEnvironmentRequest) -> CreateDevEnvi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.CreateDevEnvironment", method: "CodeCatalyst/CreateDevEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dev_environment_match(f) }, { res, mode => distilled.json_body<CreateDevEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +157,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.CreateProject", method: "CodeCatalyst/CreateProject", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn create_source_repository(req: CreateSourceRepositoryRequest) -> CreateSou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.CreateSourceRepository", method: "CodeCatalyst/CreateSourceRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_source_repository_match(f) }, { res, mode => distilled.json_body<CreateSourceRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +264,7 @@ pub fn create_source_repository_branch(req: CreateSourceRepositoryBranchRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.CreateSourceRepositoryBranch", method: "CodeCatalyst/CreateSourceRepositoryBranch", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{sourceRepositoryName}/branches/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("sourceRepositoryName", distilled.to_value(req.source_repository_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_source_repository_branch_match(f) }, { res, mode => distilled.json_body<CreateSourceRepositoryBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +306,7 @@ pub fn delete_access_token(req: DeleteAccessTokenRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.DeleteAccessToken", method: "CodeCatalyst/DeleteAccessToken", system: "aws-api", attributes: [("url.template", .Str("/v1/accessTokens/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn delete_dev_environment(req: DeleteDevEnvironmentRequest) -> DeleteDevEnvi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.DeleteDevEnvironment", method: "CodeCatalyst/DeleteDevEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dev_environment_match(f) }, { res, mode => distilled.json_body<DeleteDevEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +394,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> DeleteProjectResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.DeleteProject", method: "CodeCatalyst/DeleteProject", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<DeleteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +440,7 @@ pub fn delete_source_repository(req: DeleteSourceRepositoryRequest) -> DeleteSou
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.DeleteSourceRepository", method: "CodeCatalyst/DeleteSourceRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_repository_match(f) }, { res, mode => distilled.json_body<DeleteSourceRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +483,7 @@ pub fn delete_space(req: DeleteSpaceRequest) -> DeleteSpaceResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.DeleteSpace", method: "CodeCatalyst/DeleteSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_space_match(f) }, { res, mode => distilled.json_body<DeleteSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +529,7 @@ pub fn get_dev_environment(req: GetDevEnvironmentRequest) -> GetDevEnvironmentRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetDevEnvironment", method: "CodeCatalyst/GetDevEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_environment_match(f) }, { res, mode => distilled.json_body<GetDevEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +572,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetProject", method: "CodeCatalyst/GetProject", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +617,7 @@ pub fn get_source_repository(req: GetSourceRepositoryRequest) -> GetSourceReposi
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetSourceRepository", method: "CodeCatalyst/GetSourceRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_source_repository_match(f) }, { res, mode => distilled.json_body<GetSourceRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +664,7 @@ pub fn get_source_repository_clone_urls(req: GetSourceRepositoryCloneUrlsRequest
     target.push("/cloneUrls")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetSourceRepositoryCloneUrls", method: "CodeCatalyst/GetSourceRepositoryCloneUrls", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{sourceRepositoryName}/cloneUrls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("sourceRepositoryName", distilled.to_value(req.source_repository_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_source_repository_clone_urls_match(f) }, { res, mode => distilled.json_body<GetSourceRepositoryCloneUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +705,7 @@ pub fn get_space(req: GetSpaceRequest) -> GetSpaceResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetSpace", method: "CodeCatalyst/GetSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_space_match(f) }, { res, mode => distilled.json_body<GetSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +748,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetSubscription", method: "CodeCatalyst/GetSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +794,7 @@ pub fn get_user_details(req: GetUserDetailsRequest) -> GetUserDetailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetUserDetails", method: "CodeCatalyst/GetUserDetails", system: "aws-api", attributes: [("url.template", .Str("/userDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("userName", distilled.told(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_details_match(f) }, { res, mode => distilled.json_body<GetUserDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +839,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetWorkflow", method: "CodeCatalyst/GetWorkflow", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/workflows/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("id", distilled.to_value(req.id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +884,7 @@ pub fn get_workflow_run(req: GetWorkflowRunRequest) -> GetWorkflowRunResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.GetWorkflowRun", method: "CodeCatalyst/GetWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/workflowRuns/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("id", distilled.to_value(req.id)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_run_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +932,7 @@ pub fn list_access_tokens(req: ListAccessTokensRequest) -> ListAccessTokensRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListAccessTokens", method: "CodeCatalyst/ListAccessTokens", system: "aws-api", attributes: [("url.template", .Str("/v1/accessTokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_tokens_match(f) }, { res, mode => distilled.json_body<ListAccessTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1017,7 @@ pub fn list_dev_environments(req: ListDevEnvironmentsRequest) -> ListDevEnvironm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListDevEnvironments", method: "CodeCatalyst/ListDevEnvironments", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/devEnvironments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_environments_match(f) }, { res, mode => distilled.json_body<ListDevEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1104,7 @@ pub fn list_dev_environment_sessions(req: ListDevEnvironmentSessionsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListDevEnvironmentSessions", method: "CodeCatalyst/ListDevEnvironmentSessions", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{devEnvironmentId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("devEnvironmentId", distilled.to_value(req.dev_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_environment_sessions_match(f) }, { res, mode => distilled.json_body<ListDevEnvironmentSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1201,7 @@ pub fn list_event_logs(req: ListEventLogsRequest) -> ListEventLogsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListEventLogs", method: "CodeCatalyst/ListEventLogs", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/eventLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_logs_match(f) }, { res, mode => distilled.json_body<ListEventLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1285,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListProjects", method: "CodeCatalyst/ListProjects", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1370,7 @@ pub fn list_source_repositories(req: ListSourceRepositoriesRequest) -> ListSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListSourceRepositories", method: "CodeCatalyst/ListSourceRepositories", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_repositories_match(f) }, { res, mode => distilled.json_body<ListSourceRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1457,7 @@ pub fn list_source_repository_branches(req: ListSourceRepositoryBranchesRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListSourceRepositoryBranches", method: "CodeCatalyst/ListSourceRepositoryBranches", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/sourceRepositories/{sourceRepositoryName}/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("sourceRepositoryName", distilled.to_value(req.source_repository_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_repository_branches_match(f) }, { res, mode => distilled.json_body<ListSourceRepositoryBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1537,7 @@ pub fn list_spaces(req: ListSpacesRequest) -> ListSpacesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListSpaces", method: "CodeCatalyst/ListSpaces", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_match(f) }, { res, mode => distilled.json_body<ListSpacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1630,7 @@ pub fn list_workflow_runs(req: ListWorkflowRunsRequest) -> ListWorkflowRunsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListWorkflowRuns", method: "CodeCatalyst/ListWorkflowRuns", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/workflowRuns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("workflowId", distilled.told(req.workflow_id)), ("projectName", distilled.to_value(req.project_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_runs_match(f) }, { res, mode => distilled.json_body<ListWorkflowRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1720,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.ListWorkflows", method: "CodeCatalyst/ListWorkflows", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1808,7 @@ pub fn start_dev_environment(req: StartDevEnvironmentRequest) -> StartDevEnviron
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.StartDevEnvironment", method: "CodeCatalyst/StartDevEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_dev_environment_match(f) }, { res, mode => distilled.json_body<StartDevEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1860,7 @@ pub fn start_dev_environment_session(req: StartDevEnvironmentSessionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.StartDevEnvironmentSession", method: "CodeCatalyst/StartDevEnvironmentSession", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id))], [], ["accessDetails"], []) }
     match move distilled.execute(op, to, call, { f => start_dev_environment_session_match(f) }, { res, mode => distilled.json_body<StartDevEnvironmentSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1912,7 @@ pub fn start_workflow_run(req: StartWorkflowRunRequest) -> StartWorkflowRunRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.StartWorkflowRun", method: "CodeCatalyst/StartWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/workflowRuns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_workflow_run_match(f) }, { res, mode => distilled.json_body<StartWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1959,7 @@ pub fn stop_dev_environment(req: StopDevEnvironmentRequest) -> StopDevEnvironmen
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.StopDevEnvironment", method: "CodeCatalyst/StopDevEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_dev_environment_match(f) }, { res, mode => distilled.json_body<StopDevEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1973,6 +2006,7 @@ pub fn stop_dev_environment_session(req: StopDevEnvironmentSessionRequest) -> St
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.StopDevEnvironmentSession", method: "CodeCatalyst/StopDevEnvironmentSession", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}/session/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_dev_environment_session_match(f) }, { res, mode => distilled.json_body<StopDevEnvironmentSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2062,7 @@ pub fn update_dev_environment(req: UpdateDevEnvironmentRequest) -> UpdateDevEnvi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.UpdateDevEnvironment", method: "CodeCatalyst/UpdateDevEnvironment", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{projectName}/devEnvironments/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("projectName", distilled.to_value(req.project_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dev_environment_match(f) }, { res, mode => distilled.json_body<UpdateDevEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2076,6 +2111,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.UpdateProject", method: "CodeCatalyst/UpdateProject", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{spaceName}/projects/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceName", distilled.to_value(req.space_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2158,7 @@ pub fn update_space(req: UpdateSpaceRequest) -> UpdateSpaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.UpdateSpace", method: "CodeCatalyst/UpdateSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/spaces/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_space_match(f) }, { res, mode => distilled.json_body<UpdateSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2162,6 +2199,7 @@ pub fn verify_session(req: VerifySessionRequest) -> VerifySessionResponse
     let target: str = "/session"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeCatalyst.VerifySession", method: "CodeCatalyst/VerifySession", system: "aws-api", attributes: [("url.template", .Str("/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_session_match(f) }, { res, mode => distilled.json_body<VerifySessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

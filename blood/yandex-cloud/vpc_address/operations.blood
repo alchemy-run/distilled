@@ -28,6 +28,7 @@ pub fn create_address(req: CreateAddressRequest) -> CreateAddressResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateAddress", method: "AddressService/CreateAddress", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_address(req: DeleteAddressRequest) -> DeleteAddressResponse
     distilled.push_label(mut target, "addressId", req.address_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteAddress", method: "AddressService/DeleteAddress", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses/{addressId}")), ("yandex_cloud.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_address(req: GetAddressRequest) -> GetAddressResponse
     distilled.push_label(mut target, "addressId", req.address_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetAddress", method: "AddressService/GetAddress", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses/{addressId}")), ("yandex_cloud.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn get_by_value(req: GetByValueRequest) -> GetByValueResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetByValue", method: "AddressService/GetByValue", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses:byValue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("externalIpv4Address", distilled.told(req.external_ipv4_address)), ("internalIpv4Address", distilled.told(req.internal_ipv4_address)), ("subnetId", distilled.told(req.subnet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetByValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn list_addresses(req: ListAddressesRequest) -> ListAddressesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAddresses", method: "AddressService/ListAddresses", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn list_by_subnet(req: ListBySubnetRequest) -> ListBySubnetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBySubnet", method: "AddressService/ListBySubnet", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses:bySubnet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subnetId", distilled.told(req.subnet_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBySubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "AddressService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses/{addressId}/operations")), ("yandex_cloud.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("addressId", distilled.to_value(req.address_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -278,6 +285,7 @@ pub fn move_address(req: MoveAddressRequest) -> MoveAddressResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveAddress", method: "AddressService/MoveAddress", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses/{addressId}:move")), ("yandex_cloud.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -305,6 +313,7 @@ pub fn update_address(req: UpdateAddressRequest) -> UpdateAddressResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAddress", method: "AddressService/UpdateAddress", system: "yandex-cloud-api", attributes: [("url.template", .Str("/vpc/v1/addresses/{addressId}")), ("yandex_cloud.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

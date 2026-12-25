@@ -36,6 +36,7 @@ pub fn cancel_session(req: CancelSessionRequest) -> ()
     distilled.push_label(mut target, "SessionArn", req.session_arn)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.CancelSession", method: "MPA/CancelSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionArn", distilled.to_value(req.session_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_approval_team(req: CreateApprovalTeamRequest) -> CreateApprovalTea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.CreateApprovalTeam", method: "MPA/CreateApprovalTeam", system: "aws-api", attributes: [("url.template", .Str("/approval-teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_approval_team_match(f) }, { res, mode => distilled.json_body<CreateApprovalTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn create_identity_source(req: CreateIdentitySourceRequest) -> CreateIdentit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.CreateIdentitySource", method: "MPA/CreateIdentitySource", system: "aws-api", attributes: [("url.template", .Str("/identity-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_identity_source_match(f) }, { res, mode => distilled.json_body<CreateIdentitySourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn delete_identity_source(req: DeleteIdentitySourceRequest) -> ()
     distilled.push_label(mut target, "IdentitySourceArn", req.identity_source_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.DeleteIdentitySource", method: "MPA/DeleteIdentitySource", system: "aws-api", attributes: [("url.template", .Str("/identity-sources/{IdentitySourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentitySourceArn", distilled.to_value(req.identity_source_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn delete_inactive_approval_team_version(req: DeleteInactiveApprovalTeamVers
     distilled.push_label(mut target, "VersionId", req.version_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.DeleteInactiveApprovalTeamVersion", method: "MPA/DeleteInactiveApprovalTeamVersion", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/{Arn}/{VersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn)), ("VersionId", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inactive_approval_team_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn get_approval_team(req: GetApprovalTeamRequest) -> GetApprovalTeamResponse
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.GetApprovalTeam", method: "MPA/GetApprovalTeam", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => get_approval_team_match(f) }, { res, mode => distilled.json_body<GetApprovalTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +306,7 @@ pub fn get_identity_source(req: GetIdentitySourceRequest) -> GetIdentitySourceRe
     distilled.push_label(mut target, "IdentitySourceArn", req.identity_source_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.GetIdentitySource", method: "MPA/GetIdentitySource", system: "aws-api", attributes: [("url.template", .Str("/identity-sources/{IdentitySourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IdentitySourceArn", distilled.to_value(req.identity_source_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_source_match(f) }, { res, mode => distilled.json_body<GetIdentitySourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +345,7 @@ pub fn get_policy_version(req: GetPolicyVersionRequest) -> GetPolicyVersionRespo
     distilled.push_label(mut target, "PolicyVersionArn", req.policy_version_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.GetPolicyVersion", method: "MPA/GetPolicyVersion", system: "aws-api", attributes: [("url.template", .Str("/policy-versions/{PolicyVersionArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PolicyVersionArn", distilled.to_value(req.policy_version_arn))], [], ["Document"], []) }
     match move distilled.execute(op, to, call, { f => get_policy_version_match(f) }, { res, mode => distilled.json_body<GetPolicyVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +388,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.GetResourcePolicy", method: "MPA/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/GetResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PolicyDocument"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +428,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "SessionArn", req.session_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.GetSession", method: "MPA/GetSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionArn", distilled.to_value(req.session_arn))], [], ["Description", "Metadata", "RequesterComment"], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +470,7 @@ pub fn list_approval_teams(req: ListApprovalTeamsRequest) -> ListApprovalTeamsRe
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListApprovalTeams", method: "MPA/ListApprovalTeams", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_approval_teams_match(f) }, { res, mode => distilled.json_body<ListApprovalTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +547,7 @@ pub fn list_identity_sources(req: ListIdentitySourcesRequest) -> ListIdentitySou
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListIdentitySources", method: "MPA/ListIdentitySources", system: "aws-api", attributes: [("url.template", .Str("/identity-sources/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_sources_match(f) }, { res, mode => distilled.json_body<ListIdentitySourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +622,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListPolicies", method: "MPA/ListPolicies", system: "aws-api", attributes: [("url.template", .Str("/policies/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +702,7 @@ pub fn list_policy_versions(req: ListPolicyVersionsRequest) -> ListPolicyVersion
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListPolicyVersions", method: "MPA/ListPolicyVersions", system: "aws-api", attributes: [("url.template", .Str("/policies/{PolicyArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("PolicyArn", distilled.to_value(req.policy_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_versions_match(f) }, { res, mode => distilled.json_body<ListPolicyVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +782,7 @@ pub fn list_resource_policies(req: ListResourcePoliciesRequest) -> ListResourceP
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListResourcePolicies", method: "MPA/ListResourcePolicies", system: "aws-api", attributes: [("url.template", .Str("/resource-policies/{ResourceArn}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_policies_match(f) }, { res, mode => distilled.json_body<ListResourcePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -851,6 +866,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListSessions", method: "MPA/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/{ApprovalTeamArn}/sessions/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApprovalTeamArn", distilled.to_value(req.approval_team_arn))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +938,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MPA.ListTagsForResource", method: "MPA/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -970,6 +987,7 @@ pub fn start_active_approval_team_deletion(req: StartActiveApprovalTeamDeletionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.StartActiveApprovalTeamDeletion", method: "MPA/StartActiveApprovalTeamDeletion", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_active_approval_team_deletion_match(f) }, { res, mode => distilled.json_body<StartActiveApprovalTeamDeletionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1034,7 @@ pub fn start_approval_team_baseline(req: StartApprovalTeamBaselineRequest) -> St
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.StartApprovalTeamBaseline", method: "MPA/StartApprovalTeamBaseline", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/{Arn}/baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_approval_team_baseline_match(f) }, { res, mode => distilled.json_body<StartApprovalTeamBaselineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1079,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.TagResource", method: "MPA/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1125,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.UntagResource", method: "MPA/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1178,7 @@ pub fn update_approval_team(req: UpdateApprovalTeamRequest) -> UpdateApprovalTea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MPA.UpdateApprovalTeam", method: "MPA/UpdateApprovalTeam", system: "aws-api", attributes: [("url.template", .Str("/approval-teams/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_approval_team_match(f) }, { res, mode => distilled.json_body<UpdateApprovalTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

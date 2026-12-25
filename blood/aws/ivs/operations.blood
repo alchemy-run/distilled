@@ -46,6 +46,7 @@ pub fn batch_get_channel(req: BatchGetChannelRequest) -> BatchGetChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.BatchGetChannel", method: "ivs/BatchGetChannel", system: "aws-api", attributes: [("url.template", .Str("/BatchGetChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passphrase"], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => batch_get_channel_match(f) }, { res, mode => batch_get_channel_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn batch_get_stream_key(req: BatchGetStreamKeyRequest) -> BatchGetStreamKeyR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.BatchGetStreamKey", method: "ivs/BatchGetStreamKey", system: "aws-api", attributes: [("url.template", .Str("/BatchGetStreamKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => batch_get_stream_key_match(f) }, { res, mode => batch_get_stream_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn batch_start_viewer_session_revocation(req: BatchStartViewerSessionRevocat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.BatchStartViewerSessionRevocation", method: "ivs/BatchStartViewerSessionRevocation", system: "aws-api", attributes: [("url.template", .Str("/BatchStartViewerSessionRevocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => batch_start_viewer_session_revocation_match(f) }, { res, mode => batch_start_viewer_session_revocation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn create_ad_configuration(req: CreateAdConfigurationRequest) -> CreateAdCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.CreateAdConfiguration", method: "ivs/CreateAdConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateAdConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_configuration_match(f) }, { res, mode => distilled.json_body<CreateAdConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +254,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.CreateChannel", method: "ivs/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/CreateChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passphrase", "value"], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn create_failover_slate_configuration(req: CreateFailoverSlateConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.CreateFailoverSlateConfiguration", method: "ivs/CreateFailoverSlateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateFailoverSlateConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_failover_slate_configuration_match(f) }, { res, mode => distilled.json_body<CreateFailoverSlateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn create_playback_restriction_policy(req: CreatePlaybackRestrictionPolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.CreatePlaybackRestrictionPolicy", method: "ivs/CreatePlaybackRestrictionPolicy", system: "aws-api", attributes: [("url.template", .Str("/CreatePlaybackRestrictionPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_playback_restriction_policy_match(f) }, { res, mode => distilled.json_body<CreatePlaybackRestrictionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +409,7 @@ pub fn create_recording_configuration(req: CreateRecordingConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.CreateRecordingConfiguration", method: "ivs/CreateRecordingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateRecordingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recording_configuration_match(f) }, { res, mode => distilled.json_body<CreateRecordingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +459,7 @@ pub fn create_stream_key(req: CreateStreamKeyRequest) -> CreateStreamKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.CreateStreamKey", method: "ivs/CreateStreamKey", system: "aws-api", attributes: [("url.template", .Str("/CreateStreamKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_stream_key_match(f) }, { res, mode => distilled.json_body<CreateStreamKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +505,7 @@ pub fn delete_ad_configuration(req: DeleteAdConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeleteAdConfiguration", method: "ivs/DeleteAdConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteAdConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ad_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +554,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeleteChannel", method: "ivs/DeleteChannel", system: "aws-api", attributes: [("url.template", .Str("/DeleteChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +598,7 @@ pub fn delete_failover_slate_configuration(req: DeleteFailoverSlateConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeleteFailoverSlateConfiguration", method: "ivs/DeleteFailoverSlateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteFailoverSlateConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_failover_slate_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +644,7 @@ pub fn delete_playback_key_pair(req: DeletePlaybackKeyPairRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeletePlaybackKeyPair", method: "ivs/DeletePlaybackKeyPair", system: "aws-api", attributes: [("url.template", .Str("/DeletePlaybackKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_playback_key_pair_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +688,7 @@ pub fn delete_playback_restriction_policy(req: DeletePlaybackRestrictionPolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeletePlaybackRestrictionPolicy", method: "ivs/DeletePlaybackRestrictionPolicy", system: "aws-api", attributes: [("url.template", .Str("/DeletePlaybackRestrictionPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_playback_restriction_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +738,7 @@ pub fn delete_recording_configuration(req: DeleteRecordingConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeleteRecordingConfiguration", method: "ivs/DeleteRecordingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteRecordingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recording_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +780,7 @@ pub fn delete_stream_key(req: DeleteStreamKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.DeleteStreamKey", method: "ivs/DeleteStreamKey", system: "aws-api", attributes: [("url.template", .Str("/DeleteStreamKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +823,7 @@ pub fn get_ad_configuration(req: GetAdConfigurationRequest) -> GetAdConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetAdConfiguration", method: "ivs/GetAdConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetAdConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_configuration_match(f) }, { res, mode => distilled.json_body<GetAdConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +865,7 @@ pub fn get_channel(req: GetChannelRequest) -> GetChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetChannel", method: "ivs/GetChannel", system: "aws-api", attributes: [("url.template", .Str("/GetChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => get_channel_match(f) }, { res, mode => distilled.json_body<GetChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +905,7 @@ pub fn get_failover_slate_configuration(req: GetFailoverSlateConfigurationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetFailoverSlateConfiguration", method: "ivs/GetFailoverSlateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetFailoverSlateConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_failover_slate_configuration_match(f) }, { res, mode => distilled.json_body<GetFailoverSlateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +949,7 @@ pub fn get_playback_key_pair(req: GetPlaybackKeyPairRequest) -> GetPlaybackKeyPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetPlaybackKeyPair", method: "ivs/GetPlaybackKeyPair", system: "aws-api", attributes: [("url.template", .Str("/GetPlaybackKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_playback_key_pair_match(f) }, { res, mode => distilled.json_body<GetPlaybackKeyPairResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +989,7 @@ pub fn get_playback_restriction_policy(req: GetPlaybackRestrictionPolicyRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetPlaybackRestrictionPolicy", method: "ivs/GetPlaybackRestrictionPolicy", system: "aws-api", attributes: [("url.template", .Str("/GetPlaybackRestrictionPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_playback_restriction_policy_match(f) }, { res, mode => distilled.json_body<GetPlaybackRestrictionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1032,7 @@ pub fn get_recording_configuration(req: GetRecordingConfigurationRequest) -> Get
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetRecordingConfiguration", method: "ivs/GetRecordingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetRecordingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recording_configuration_match(f) }, { res, mode => distilled.json_body<GetRecordingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1073,7 @@ pub fn get_stream(req: GetStreamRequest) -> GetStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetStream", method: "ivs/GetStream", system: "aws-api", attributes: [("url.template", .Str("/GetStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_match(f) }, { res, mode => distilled.json_body<GetStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1114,7 @@ pub fn get_stream_key(req: GetStreamKeyRequest) -> GetStreamKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetStreamKey", method: "ivs/GetStreamKey", system: "aws-api", attributes: [("url.template", .Str("/GetStreamKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_stream_key_match(f) }, { res, mode => distilled.json_body<GetStreamKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1155,7 @@ pub fn get_stream_session(req: GetStreamSessionRequest) -> GetStreamSessionRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.GetStreamSession", method: "ivs/GetStreamSession", system: "aws-api", attributes: [("url.template", .Str("/GetStreamSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => get_stream_session_match(f) }, { res, mode => distilled.json_body<GetStreamSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1203,7 @@ pub fn import_playback_key_pair(req: ImportPlaybackKeyPairRequest) -> ImportPlay
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ImportPlaybackKeyPair", method: "ivs/ImportPlaybackKeyPair", system: "aws-api", attributes: [("url.template", .Str("/ImportPlaybackKeyPair"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_playback_key_pair_match(f) }, { res, mode => distilled.json_body<ImportPlaybackKeyPairResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1232,6 +1258,7 @@ pub fn insert_ad_break(req: InsertAdBreakRequest) -> InsertAdBreakResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.InsertAdBreak", method: "ivs/InsertAdBreak", system: "aws-api", attributes: [("url.template", .Str("/InsertAdBreak"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_ad_break_match(f) }, { res, mode => distilled.json_body<InsertAdBreakResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1303,7 @@ pub fn list_ad_configurations(req: ListAdConfigurationsRequest) -> ListAdConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListAdConfigurations", method: "ivs/ListAdConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListAdConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ad_configurations_match(f) }, { res, mode => distilled.json_body<ListAdConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1386,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListChannels", method: "ivs/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/ListChannels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1413,6 +1442,7 @@ pub fn list_failover_slate_configurations(req: ListFailoverSlateConfigurationsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListFailoverSlateConfigurations", method: "ivs/ListFailoverSlateConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListFailoverSlateConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_failover_slate_configurations_match(f) }, { res, mode => distilled.json_body<ListFailoverSlateConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1516,7 @@ pub fn list_playback_key_pairs(req: ListPlaybackKeyPairsRequest) -> ListPlayback
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListPlaybackKeyPairs", method: "ivs/ListPlaybackKeyPairs", system: "aws-api", attributes: [("url.template", .Str("/ListPlaybackKeyPairs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_playback_key_pairs_match(f) }, { res, mode => distilled.json_body<ListPlaybackKeyPairsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1541,6 +1572,7 @@ pub fn list_playback_restriction_policies(req: ListPlaybackRestrictionPoliciesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListPlaybackRestrictionPolicies", method: "ivs/ListPlaybackRestrictionPolicies", system: "aws-api", attributes: [("url.template", .Str("/ListPlaybackRestrictionPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_playback_restriction_policies_match(f) }, { res, mode => distilled.json_body<ListPlaybackRestrictionPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1631,7 @@ pub fn list_recording_configurations(req: ListRecordingConfigurationsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListRecordingConfigurations", method: "ivs/ListRecordingConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListRecordingConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recording_configurations_match(f) }, { res, mode => distilled.json_body<ListRecordingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1656,6 +1689,7 @@ pub fn list_stream_keys(req: ListStreamKeysRequest) -> ListStreamKeysResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListStreamKeys", method: "ivs/ListStreamKeys", system: "aws-api", attributes: [("url.template", .Str("/ListStreamKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stream_keys_match(f) }, { res, mode => distilled.json_body<ListStreamKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1746,7 @@ pub fn list_streams(req: ListStreamsRequest) -> ListStreamsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListStreams", method: "ivs/ListStreams", system: "aws-api", attributes: [("url.template", .Str("/ListStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streams_match(f) }, { res, mode => distilled.json_body<ListStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1769,6 +1804,7 @@ pub fn list_stream_sessions(req: ListStreamSessionsRequest) -> ListStreamSession
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListStreamSessions", method: "ivs/ListStreamSessions", system: "aws-api", attributes: [("url.template", .Str("/ListStreamSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stream_sessions_match(f) }, { res, mode => distilled.json_body<ListStreamSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1855,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ivs.ListTagsForResource", method: "ivs/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1864,6 +1901,7 @@ pub fn put_metadata(req: PutMetadataRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.PutMetadata", method: "ivs/PutMetadata", system: "aws-api", attributes: [("url.template", .Str("/PutMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["metadata"], [], []) }
     match move distilled.execute(op, to, call, { f => put_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1912,6 +1950,7 @@ pub fn start_viewer_session_revocation(req: StartViewerSessionRevocationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.StartViewerSessionRevocation", method: "ivs/StartViewerSessionRevocation", system: "aws-api", attributes: [("url.template", .Str("/StartViewerSessionRevocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_viewer_session_revocation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1959,6 +1998,7 @@ pub fn stop_stream(req: StopStreamRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.StopStream", method: "ivs/StopStream", system: "aws-api", attributes: [("url.template", .Str("/StopStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2001,6 +2041,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.TagResource", method: "ivs/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2036,6 +2077,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ivs.UntagResource", method: "ivs/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2126,7 @@ pub fn update_ad_configuration(req: UpdateAdConfigurationRequest) -> UpdateAdCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.UpdateAdConfiguration", method: "ivs/UpdateAdConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateAdConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ad_configuration_match(f) }, { res, mode => distilled.json_body<UpdateAdConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2142,6 +2185,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.UpdateChannel", method: "ivs/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/UpdateChannel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2193,6 +2237,7 @@ pub fn update_failover_slate_configuration(req: UpdateFailoverSlateConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.UpdateFailoverSlateConfiguration", method: "ivs/UpdateFailoverSlateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateFailoverSlateConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_failover_slate_configuration_match(f) }, { res, mode => distilled.json_body<UpdateFailoverSlateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2239,6 +2284,7 @@ pub fn update_playback_restriction_policy(req: UpdatePlaybackRestrictionPolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivs.UpdatePlaybackRestrictionPolicy", method: "ivs/UpdatePlaybackRestrictionPolicy", system: "aws-api", attributes: [("url.template", .Str("/UpdatePlaybackRestrictionPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_playback_restriction_policy_match(f) }, { res, mode => distilled.json_body<UpdatePlaybackRestrictionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn add_dhcp_static_address(req: AddDHCPStaticAddressRequest) -> XdslDHCPStat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.AddDHCPStaticAddress", method: "Xdsl/AddDHCPStaticAddress", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}/DHCPStaticAddresses")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslDHCPStaticAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn add_monitoring_notification(req: AddMonitoringNotificationRequest) -> Xds
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.AddMonitoringNotification", method: "Xdsl/AddMonitoringNotification", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/monitoringNotifications")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslMonitoringNotification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn add_port_mapping(req: AddPortMappingRequest) -> XdslPortMapping
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.AddPortMapping", method: "Xdsl/AddPortMapping", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/portMappings")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslPortMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn apply_template_modem(req: ApplyTemplateModemRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ApplyTemplateModem", method: "Xdsl/ApplyTemplateModem", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/applyTemplateToModem")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -129,6 +133,7 @@ pub fn archive_xdsl_task(req: ArchiveXdslTaskRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/{serviceName}/tasks/{id}/archive")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ArchiveXdslTask", method: "Xdsl/ArchiveXdslTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn book_meeting(req: BookMeetingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.BookMeeting", method: "Xdsl/BookMeeting", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/orderMeeting")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn cancel_xdsl_lines_diagnostic(req: CancelXdslLinesDiagnosticRequest) -> ()
     target.push("/diagnostic/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CancelXdslLinesDiagnostic", method: "Xdsl/CancelXdslLinesDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/diagnostic/cancel")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn cancel_xdsl_resiliation(req: CancelXdslResiliationRequest) -> ()
     target.push("/cancelResiliation")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CancelXdslResiliation", method: "Xdsl/CancelXdslResiliation", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/cancelResiliation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn change_contact(req: ChangeContactRequest) -> Vec<i64>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ChangeContact", method: "Xdsl/ChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -233,6 +242,7 @@ pub fn change_email_password(req: ChangeEmailPasswordRequest) -> XdslEmailProTas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ChangeEmailPassword", method: "Xdsl/ChangeEmailPassword", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/email/pro/{email}/changePassword")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslEmailProTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -257,6 +267,7 @@ pub fn change_line_dslam_profile(req: ChangeLineDSLAMProfileRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ChangeLineDSLAMProfile", method: "Xdsl/ChangeLineDSLAMProfile", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/dslamPort/changeProfile")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -278,6 +289,7 @@ pub fn create_modem_template(req: CreateModemTemplateRequest) -> XdslTemplateMod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateModemTemplate", method: "Xdsl/CreateModemTemplate", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/templateModem"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["securityKey"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTemplateModem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -294,6 +306,7 @@ pub fn create_xdsl_address_move_extra_ip_range_move(req: CreateXdslAddressMoveEx
     target.push("/addressMove/extraIpRangeMove")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateXdslAddressMoveExtraIpRangeMove", method: "Xdsl/CreateXdslAddressMoveExtraIpRangeMove", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/addressMove/extraIpRangeMove")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -310,6 +323,7 @@ pub fn create_xdsl_diagnostic(req: CreateXdslDiagnosticRequest) -> XdslTask
     target.push("/diagnostic")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateXdslDiagnostic", method: "Xdsl/CreateXdslDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/diagnostic")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -326,6 +340,7 @@ pub fn create_xdsl_ips(req: CreateXdslIpsRequest) -> XdslTask
     target.push("/ips")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateXdslIps", method: "Xdsl/CreateXdslIps", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/ips")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -342,6 +357,7 @@ pub fn create_xdsl_modem_reconfigure_voip(req: CreateXdslModemReconfigureVoipReq
     target.push("/modem/reconfigureVoip")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateXdslModemReconfigureVoip", method: "Xdsl/CreateXdslModemReconfigureVoip", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/reconfigureVoip")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -358,6 +374,7 @@ pub fn create_xdsl_request_ppp_login_mail(req: CreateXdslRequestPPPLoginMailRequ
     target.push("/requestPPPLoginMail")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateXdslRequestPPPLoginMail", method: "Xdsl/CreateXdslRequestPPPLoginMail", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/requestPPPLoginMail")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -374,6 +391,7 @@ pub fn create_xdsl_spare_return_merchandise(req: CreateXdslSpareReturnMerchandis
     target.push("/returnMerchandise")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateXdslSpareReturnMerchandise", method: "Xdsl/CreateXdslSpareReturnMerchandise", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}/returnMerchandise")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -389,6 +407,7 @@ pub fn delete_modem_template(req: DeleteModemTemplateRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteModemTemplate", method: "Xdsl/DeleteModemTemplate", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/templateModem/{name}")), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -404,6 +423,7 @@ pub fn delete_xdsl_email_pro(req: DeleteXdslEmailProRequest) -> ()
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteXdslEmailPro", method: "Xdsl/DeleteXdslEmailPro", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/email/pro/{email}")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -421,6 +441,7 @@ pub fn delete_xdsl_ips(req: DeleteXdslIpsRequest) -> ()
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteXdslIps", method: "Xdsl/DeleteXdslIps", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/ips/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -438,6 +459,7 @@ pub fn delete_xdsl_rma(req: DeleteXdslRmaRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteXdslRma", method: "Xdsl/DeleteXdslRma", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/rma/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -453,6 +475,7 @@ pub fn delete_xdsl_spare(req: DeleteXdslSpareRequest) -> ()
     distilled.push_label(mut target, "spare", req.spare)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteXdslSpare", method: "Xdsl/DeleteXdslSpare", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -469,6 +492,7 @@ pub fn get_access_modem_replacement(req: GetAccessModemReplacementRequest) -> Xd
     target.push("/modem/comfortExchange")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetAccessModemReplacement", method: "Xdsl/GetAccessModemReplacement", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/comfortExchange")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslModemExchangeInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -485,6 +509,7 @@ pub fn get_bloc_ip_status(req: GetBlocIPStatusRequest) -> XdslServiceStatusEnum
     target.push("/modem/blocIp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetBlocIPStatus", method: "Xdsl/GetBlocIPStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/blocIp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -501,6 +526,7 @@ pub fn get_content_sharing_status(req: GetContentSharingStatusRequest) -> XdslSe
     target.push("/modem/contentSharing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetContentSharingStatus", method: "Xdsl/GetContentSharingStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/contentSharing")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -522,6 +548,7 @@ pub fn get_dhcp_static_address(req: GetDHCPStaticAddressRequest) -> XdslDHCPStat
     distilled.push_label(mut target, "MACAddress", req.mac_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDHCPStaticAddress", method: "Xdsl/GetDHCPStaticAddress", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}/DHCPStaticAddresses/{MACAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name)), ("MACAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslDHCPStaticAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -542,6 +569,7 @@ pub fn get_dhcp_static_addresses(req: GetDHCPStaticAddressesRequest) -> Vec<str>
     target.push("/DHCPStaticAddresses")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDHCPStaticAddresses", method: "Xdsl/GetDHCPStaticAddresses", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}/DHCPStaticAddresses")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -558,6 +586,7 @@ pub fn get_firmware_version(req: GetFirmwareVersionRequest) -> str
     target.push("/modem/firmware")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetFirmwareVersion", method: "Xdsl/GetFirmwareVersion", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/firmware")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -574,6 +603,7 @@ pub fn get_ftp_status(req: GetFTPStatusRequest) -> XdslServiceStatusEnum
     target.push("/modem/ftp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetFTPStatus", method: "Xdsl/GetFTPStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/ftp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -590,6 +620,7 @@ pub fn get_ipsec_alg_status(req: GetIpsecAlgStatusRequest) -> XdslServiceStatusE
     target.push("/modem/ipsecAlg")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpsecAlgStatus", method: "Xdsl/GetIpsecAlgStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/ipsecAlg")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -606,6 +637,7 @@ pub fn get_modem_call_waiting_status(req: GetModemCallWaitingStatusRequest) -> X
     target.push("/modem/callWaiting")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetModemCallWaitingStatus", method: "Xdsl/GetModemCallWaitingStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/callWaiting")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -621,6 +653,7 @@ pub fn get_modem_template(req: GetModemTemplateRequest) -> XdslTemplateModem
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetModemTemplate", method: "Xdsl/GetModemTemplate", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/templateModem/{name}")), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], ["securityKey"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTemplateModem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -635,6 +668,7 @@ pub fn get_modem_templates(req: GetModemTemplatesRequest) -> Vec<str>
     let target: str = "/xdsl/templateModem"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetModemTemplates", method: "Xdsl/GetModemTemplates", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/templateModem"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -654,6 +688,7 @@ pub fn get_monitoring_notification(req: GetMonitoringNotificationRequest) -> Xds
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/{serviceName}/monitoringNotifications/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetMonitoringNotification", method: "Xdsl/GetMonitoringNotification", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslMonitoringNotification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -670,6 +705,7 @@ pub fn get_monitoring_notifications(req: GetMonitoringNotificationsRequest) -> V
     target.push("/monitoringNotifications")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetMonitoringNotifications", method: "Xdsl/GetMonitoringNotifications", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/monitoringNotifications")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -687,6 +723,7 @@ pub fn get_port_mapping(req: GetPortMappingRequest) -> XdslPortMapping
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPortMapping", method: "Xdsl/GetPortMapping", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/portMappings/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslPortMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -703,6 +740,7 @@ pub fn get_port_mappings(req: GetPortMappingsRequest) -> Vec<str>
     target.push("/modem/portMappings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetPortMappings", method: "Xdsl/GetPortMappings", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/portMappings")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -719,6 +757,7 @@ pub fn get_sip_alg_status(req: GetSipAlgStatusRequest) -> XdslServiceStatusEnum
     target.push("/modem/sipAlg")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSipAlgStatus", method: "Xdsl/GetSipAlgStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/sipAlg")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -735,6 +774,7 @@ pub fn get_upnp_status(req: GetUpnpStatusRequest) -> XdslServiceStatusEnum
     target.push("/modem/upnp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetUpnpStatus", method: "Xdsl/GetUpnpStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/upnp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -751,6 +791,7 @@ pub fn get_wifi_mesh_status(req: GetWifiMeshStatusRequest) -> XdslServiceStatusE
     target.push("/modem/mesh")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetWifiMeshStatus", method: "Xdsl/GetWifiMeshStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/mesh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -767,6 +808,7 @@ pub fn get_wifi_one_ssid_status(req: GetWifiOneSsidStatusRequest) -> XdslService
     target.push("/modem/onessid")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetWifiOneSsidStatus", method: "Xdsl/GetWifiOneSsidStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/onessid")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslServiceStatusEnum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -782,6 +824,7 @@ pub fn get_xdsl(req: GetXdslRequest) -> XdslAccessWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdsl", method: "Xdsl/GetXdsl", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslAccessWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -798,6 +841,7 @@ pub fn get_xdsl_address_move_extra_ip_range(req: GetXdslAddressMoveExtraIpRangeR
     target.push("/addressMove/extraIpRange")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslAddressMoveExtraIpRange", method: "Xdsl/GetXdslAddressMoveExtraIpRange", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/addressMove/extraIpRange")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslExtraIpRangeMove>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -815,6 +859,7 @@ pub fn get_xdsl_anti_spam(req: GetXdslAntiSpamRequest) -> XdslAntiSpam
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslAntiSpam", method: "Xdsl/GetXdslAntiSpam", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/antiSpams/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslAntiSpam>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -831,6 +876,7 @@ pub fn get_xdsl_can_cancel_resiliation(req: GetXdslCanCancelResiliationRequest) 
     target.push("/canCancelResiliation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslCanCancelResiliation", method: "Xdsl/GetXdslCanCancelResiliation", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/canCancelResiliation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -847,6 +893,7 @@ pub fn get_xdsl_diagnostic(req: GetXdslDiagnosticRequest) -> XdslAccessDiagnosti
     target.push("/diagnostic")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslDiagnostic", method: "Xdsl/GetXdslDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/diagnostic")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslAccessDiagnostic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -862,6 +909,7 @@ pub fn get_xdsl_email_pro(req: GetXdslEmailProRequest) -> XdslXdslEmailProWithIA
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslEmailPro", method: "Xdsl/GetXdslEmailPro", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/email/pro/{email}")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], ["passwordLastUpdate"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslXdslEmailProWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -881,6 +929,7 @@ pub fn get_xdsl_fiber_eligibility(req: GetXdslFiberEligibilityRequest) -> XdslFi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/{serviceName}/fiberEligibilities/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetXdslFiberEligibility", method: "Xdsl/GetXdslFiberEligibility", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslFiberEligibility>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -898,6 +947,7 @@ pub fn get_xdsl_incident(req: GetXdslIncidentRequest) -> XdslIncident
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/incidents/{id}"))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetXdslIncident", method: "Xdsl/GetXdslIncident", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslIncident>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -914,6 +964,7 @@ pub fn get_xdsl_incident2(req: GetXdslIncidentRequest2) -> XdslIncident
     target.push("/incident")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslIncident2", method: "Xdsl/GetXdslIncident2", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/incident")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslIncident>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -931,6 +982,7 @@ pub fn get_xdsl_ips(req: GetXdslIpsRequest) -> XdslIP
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslIps", method: "Xdsl/GetXdslIps", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/ips/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -948,6 +1000,7 @@ pub fn get_xdsl_line(req: GetXdslLineRequest) -> XdslLine
     distilled.push_label(mut target, "number", req.number)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslLine", method: "Xdsl/GetXdslLine", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslLine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -966,6 +1019,7 @@ pub fn get_xdsl_line_dslam_port(req: GetXdslLineDslamPortRequest) -> XdslDslamPo
     target.push("/dslamPort")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslLineDslamPort", method: "Xdsl/GetXdslLineDslamPort", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/dslamPort")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslDslamPort>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -982,6 +1036,7 @@ pub fn get_xdsl_modem(req: GetXdslModemRequest) -> XdslModem
     target.push("/modem")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModem", method: "Xdsl/GetXdslModem", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslModem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -999,6 +1054,7 @@ pub fn get_xdsl_modem_connected_device(req: GetXdslModemConnectedDeviceRequest) 
     distilled.push_label(mut target, "macAddress", req.mac_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemConnectedDevice", method: "Xdsl/GetXdslModemConnectedDevice", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/connectedDevices/{macAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("macAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslConnectedDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1015,6 +1071,7 @@ pub fn get_xdsl_modem_info(req: GetXdslModemInfoRequest) -> XdslAsyncTaskXdslMod
     target.push("/modem/retrieveInfo")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemInfo", method: "Xdsl/GetXdslModemInfo", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/retrieveInfo")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslAsyncTaskXdslModemInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1032,6 +1089,7 @@ pub fn get_xdsl_modem_lan(req: GetXdslModemLanRequest) -> XdslLAN
     distilled.push_label(mut target, "lanName", req.lan_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemLan", method: "Xdsl/GetXdslModemLan", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslLAN>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1051,6 +1109,7 @@ pub fn get_xdsl_modem_lan_dhcp(req: GetXdslModemLanDhcpRequest) -> XdslDHCP
     distilled.push_label(mut target, "dhcpName", req.dhcp_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemLanDhcp", method: "Xdsl/GetXdslModemLanDhcp", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslDHCP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1068,6 +1127,7 @@ pub fn get_xdsl_modem_wifi(req: GetXdslModemWifiRequest) -> XdslWLAN
     distilled.push_label(mut target, "wifiName", req.wifi_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemWifi", method: "Xdsl/GetXdslModemWifi", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifi/{wifiName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.wifi_name", .Str(req.wifi_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("wifiName", distilled.to_value(req.wifi_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslWLAN>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1086,6 +1146,7 @@ pub fn get_xdsl_modem_wifi_qr_code(req: GetXdslModemWifiQrCodeRequest) -> str
     target.push("/qrCode")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemWifiQrCode", method: "Xdsl/GetXdslModemWifiQrCode", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifi/{wifiName}/qrCode")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.wifi_name", .Str(req.wifi_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("wifiName", distilled.to_value(req.wifi_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1103,6 +1164,7 @@ pub fn get_xdsl_modem_wifi_radio(req: GetXdslModemWifiRadioRequest) -> XdslWifiR
     distilled.push_label(mut target, "radioName", req.radio_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslModemWifiRadio", method: "Xdsl/GetXdslModemWifiRadio", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifiRadio/{radioName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.radio_name", .Str(req.radio_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("radioName", distilled.to_value(req.radio_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslWifiRadio>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1119,6 +1181,7 @@ pub fn get_xdsl_ont(req: GetXdslOntRequest) -> XdslOnt
     target.push("/ont")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslOnt", method: "Xdsl/GetXdslOnt", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/ont")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslOnt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1135,6 +1198,7 @@ pub fn get_xdsl_pending_action(req: GetXdslPendingActionRequest) -> XdslPendingA
     target.push("/pendingAction")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslPendingAction", method: "Xdsl/GetXdslPendingAction", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/pendingAction")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslPendingAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1151,6 +1215,7 @@ pub fn get_xdsl_resiliation_followup(req: GetXdslResiliationFollowupRequest) -> 
     target.push("/resiliationFollowup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslResiliationFollowup", method: "Xdsl/GetXdslResiliationFollowup", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/resiliationFollowup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslResiliationFollowUpDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1170,6 +1235,7 @@ pub fn get_xdsl_resiliation_terms(req: GetXdslResiliationTermsRequest) -> XdslRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslResiliationTerms", method: "Xdsl/GetXdslResiliationTerms", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/resiliationTerms")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("resiliationDate", distilled.told(req.resiliation_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslResiliationTerms>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1187,6 +1253,7 @@ pub fn get_xdsl_rma(req: GetXdslRmaRequest) -> TelephonyRma
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslRma", method: "Xdsl/GetXdslRma", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/rma/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<TelephonyRma>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1203,6 +1270,7 @@ pub fn get_xdsl_service_infos(req: GetXdslServiceInfosRequest) -> ServicesServic
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslServiceInfos", method: "Xdsl/GetXdslServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1218,6 +1286,7 @@ pub fn get_xdsl_spare(req: GetXdslSpareRequest) -> SpareXdslXdslSpareWithIAM
     distilled.push_label(mut target, "spare", req.spare)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslSpare", method: "Xdsl/GetXdslSpare", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SpareXdslXdslSpareWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1234,6 +1303,7 @@ pub fn get_xdsl_spare_service_infos(req: GetXdslSpareServiceInfosRequest) -> Ser
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslSpareServiceInfos", method: "Xdsl/GetXdslSpareServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}/serviceInfos")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1253,6 +1323,7 @@ pub fn get_xdsl_task(req: GetXdslTaskRequest) -> XdslTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/{serviceName}/tasks/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetXdslTask", method: "Xdsl/GetXdslTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1269,6 +1340,7 @@ pub fn get_xdsl_total_deconsolidation_terms(req: GetXdslTotalDeconsolidationTerm
     target.push("/totalDeconsolidationTerms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetXdslTotalDeconsolidationTerms", method: "Xdsl/GetXdslTotalDeconsolidationTerms", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/totalDeconsolidationTerms")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslDeconsolidationTerms>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1292,6 +1364,7 @@ pub fn install_frimware(req: InstallFrimwareRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.InstallFrimware", method: "Xdsl/InstallFrimware", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/firmware")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1309,6 +1382,7 @@ pub fn list_xdsl(req: ListXdslRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdsl", method: "Xdsl/ListXdsl", system: "ovh-api", attributes: [("url.template", .Str("/xdsl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1327,6 +1401,7 @@ pub fn list_xdsl_anti_spam_evidences(req: ListXdslAntiSpamEvidencesRequest) -> X
     target.push("/evidences")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslAntiSpamEvidences", method: "Xdsl/ListXdslAntiSpamEvidences", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/antiSpams/{ip}/evidences")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslAntiSpamEvidencesInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1343,6 +1418,7 @@ pub fn list_xdsl_anti_spams(req: ListXdslAntiSpamsRequest) -> Vec<str>
     target.push("/antiSpams")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslAntiSpams", method: "Xdsl/ListXdslAntiSpams", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/antiSpams")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1360,6 +1436,7 @@ pub fn list_xdsl_email_pro(req: ListXdslEmailProRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslEmailPro", method: "Xdsl/ListXdslEmailPro", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/email/pro"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1379,6 +1456,7 @@ pub fn list_xdsl_fiber_eligibilities(req: ListXdslFiberEligibilitiesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslFiberEligibilities", method: "Xdsl/ListXdslFiberEligibilities", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/fiberEligibilities")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1399,6 +1477,7 @@ pub fn list_xdsl_incidents(req: ListXdslIncidentsRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslIncidents", method: "Xdsl/ListXdslIncidents", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/incidents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("creationDate", distilled.told(req.creation_date)), ("endDate", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1415,6 +1494,7 @@ pub fn list_xdsl_ips(req: ListXdslIpsRequest) -> Vec<str>
     target.push("/ips")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslIps", method: "Xdsl/ListXdslIps", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/ips")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1433,6 +1513,7 @@ pub fn list_xdsl_line_dslam_port_available_profiles(req: ListXdslLineDslamPortAv
     target.push("/dslamPort/availableProfiles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslLineDslamPortAvailableProfiles", method: "Xdsl/ListXdslLineDslamPortAvailableProfiles", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/dslamPort/availableProfiles")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<XdslDslamLineProfile>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1452,6 +1533,7 @@ pub fn list_xdsl_line_dslam_port_logs(req: ListXdslLineDslamPortLogsRequest) -> 
     distilled.push_query(mut target, "limit", "${req.limit}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslLineDslamPortLogs", method: "Xdsl/ListXdslLineDslamPortLogs", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/dslamPort/logs")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("limit", distilled.to_value(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<XdslDslamPortLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1468,6 +1550,7 @@ pub fn list_xdsl_lines(req: ListXdslLinesRequest) -> Vec<str>
     target.push("/lines")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslLines", method: "Xdsl/ListXdslLines", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1488,6 +1571,7 @@ pub fn list_xdsl_line_statistics(req: ListXdslLineStatisticsRequest) -> ComplexT
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslLineStatistics", method: "Xdsl/ListXdslLineStatistics", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/statistics")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ComplexTypeUnitAndValuesXdslTimestampAndValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1504,6 +1588,7 @@ pub fn list_xdsl_modem_available_acs_backend(req: ListXdslModemAvailableACSBacke
     target.push("/modem/availableACSBackend")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemAvailableACSBackend", method: "Xdsl/ListXdslModemAvailableACSBackend", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/availableACSBackend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1521,6 +1606,7 @@ pub fn list_xdsl_modem_available_wlan_channel(req: ListXdslModemAvailableWLANCha
     distilled.push_query(mut target, "frequency", req.frequency.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemAvailableWLANChannel", method: "Xdsl/ListXdslModemAvailableWLANChannel", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/availableWLANChannel")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frequency", distilled.to_value(req.frequency))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1537,6 +1623,7 @@ pub fn list_xdsl_modem_connected_devices(req: ListXdslModemConnectedDevicesReque
     target.push("/modem/connectedDevices")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemConnectedDevices", method: "Xdsl/ListXdslModemConnectedDevices", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/connectedDevices")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1553,6 +1640,7 @@ pub fn list_xdsl_modem_firmware_available(req: ListXdslModemFirmwareAvailableReq
     target.push("/modem/firmwareAvailable")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemFirmwareAvailable", method: "Xdsl/ListXdslModemFirmwareAvailable", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/firmwareAvailable")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1569,6 +1657,7 @@ pub fn list_xdsl_modem_lan(req: ListXdslModemLanRequest) -> Vec<str>
     target.push("/modem/lan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemLan", method: "Xdsl/ListXdslModemLan", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1587,6 +1676,7 @@ pub fn list_xdsl_modem_lan_dhcp(req: ListXdslModemLanDhcpRequest) -> Vec<str>
     target.push("/dhcp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemLanDhcp", method: "Xdsl/ListXdslModemLanDhcp", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1603,6 +1693,7 @@ pub fn list_xdsl_modem_wifi(req: ListXdslModemWifiRequest) -> Vec<str>
     target.push("/modem/wifi")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemWifi", method: "Xdsl/ListXdslModemWifi", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifi")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1619,6 +1710,7 @@ pub fn list_xdsl_modem_wifi_radio(req: ListXdslModemWifiRadioRequest) -> Vec<str
     target.push("/modem/wifiRadio")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslModemWifiRadio", method: "Xdsl/ListXdslModemWifiRadio", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifiRadio")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1635,6 +1727,7 @@ pub fn list_xdsl_order_followup(req: ListXdslOrderFollowupRequest) -> Vec<XdslOr
     target.push("/orderFollowup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslOrderFollowup", method: "Xdsl/ListXdslOrderFollowup", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/orderFollowup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<XdslOrderFollowupStep>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1651,6 +1744,7 @@ pub fn list_xdsl_radius_connection_logs(req: ListXdslRadiusConnectionLogsRequest
     target.push("/radiusConnectionLogs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslRadiusConnectionLogs", method: "Xdsl/ListXdslRadiusConnectionLogs", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/radiusConnectionLogs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<XdslRadiusConnectionLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1667,6 +1761,7 @@ pub fn list_xdsl_rma(req: ListXdslRmaRequest) -> Vec<str>
     target.push("/rma")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslRma", method: "Xdsl/ListXdslRma", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/rma")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1684,6 +1779,7 @@ pub fn list_xdsl_spare(req: ListXdslSpareRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslSpare", method: "Xdsl/ListXdslSpare", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1698,6 +1794,7 @@ pub fn list_xdsl_spare_brands(req: ListXdslSpareBrandsRequest) -> Vec<str>
     let target: str = "/xdsl/spare/brands"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslSpareBrands", method: "Xdsl/ListXdslSpareBrands", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/brands"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1714,6 +1811,7 @@ pub fn list_xdsl_spare_compatible_replacement(req: ListXdslSpareCompatibleReplac
     target.push("/compatibleReplacement")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslSpareCompatibleReplacement", method: "Xdsl/ListXdslSpareCompatibleReplacement", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}/compatibleReplacement")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1732,6 +1830,7 @@ pub fn list_xdsl_statistics(req: ListXdslStatisticsRequest) -> ComplexTypeUnitAn
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslStatistics", method: "Xdsl/ListXdslStatistics", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/statistics")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ComplexTypeUnitAndValuesXdslAccessLatency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1754,6 +1853,7 @@ pub fn list_xdsl_tasks(req: ListXdslTasksRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListXdslTasks", method: "Xdsl/ListXdslTasks", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/tasks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1777,6 +1877,7 @@ pub fn put_xdsl(req: PutXdslRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdsl", method: "Xdsl/PutXdsl", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1801,6 +1902,7 @@ pub fn put_xdsl_email_pro(req: PutXdslEmailProRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslEmailPro", method: "Xdsl/PutXdslEmailPro", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/email/pro/{email}")), ("ovh.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1827,6 +1929,7 @@ pub fn put_xdsl_modem(req: PutXdslModemRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslModem", method: "Xdsl/PutXdslModem", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1852,6 +1955,7 @@ pub fn put_xdsl_modem_lan(req: PutXdslModemLanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslModemLan", method: "Xdsl/PutXdslModemLan", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1885,6 +1989,7 @@ pub fn put_xdsl_modem_lan_dhcp(req: PutXdslModemLanDhcpRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslModemLanDhcp", method: "Xdsl/PutXdslModemLanDhcp", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1914,6 +2019,7 @@ pub fn put_xdsl_modem_wifi(req: PutXdslModemWifiRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslModemWifi", method: "Xdsl/PutXdslModemWifi", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifi/{wifiName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.wifi_name", .Str(req.wifi_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("wifiName", distilled.to_value(req.wifi_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1938,6 +2044,7 @@ pub fn put_xdsl_modem_wifi_radio(req: PutXdslModemWifiRadioRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslModemWifiRadio", method: "Xdsl/PutXdslModemWifiRadio", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/wifiRadio/{radioName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.radio_name", .Str(req.radio_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("radioName", distilled.to_value(req.radio_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1962,6 +2069,7 @@ pub fn put_xdsl_rma(req: PutXdslRmaRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslRma", method: "Xdsl/PutXdslRma", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/rma/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1984,6 +2092,7 @@ pub fn put_xdsl_service_infos(req: PutXdslServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslServiceInfos", method: "Xdsl/PutXdslServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2006,6 +2115,7 @@ pub fn put_xdsl_spare_service_infos(req: PutXdslSpareServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutXdslSpareServiceInfos", method: "Xdsl/PutXdslSpareServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}/serviceInfos")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2028,6 +2138,7 @@ pub fn reboot_modem(req: RebootModemRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RebootModem", method: "Xdsl/RebootModem", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/reboot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2044,6 +2155,7 @@ pub fn refresh_xdsl_modem_connected_devices(req: RefreshXdslModemConnectedDevice
     target.push("/modem/refreshConnectedDevices")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RefreshXdslModemConnectedDevices", method: "Xdsl/RefreshXdslModemConnectedDevices", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/refreshConnectedDevices")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2065,6 +2177,7 @@ pub fn remove_dhcp_static_address(req: RemoveDHCPStaticAddressRequest) -> XdslTa
     distilled.push_label(mut target, "MACAddress", req.mac_address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.RemoveDHCPStaticAddress", method: "Xdsl/RemoveDHCPStaticAddress", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}/DHCPStaticAddresses/{MACAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name)), ("MACAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2084,6 +2197,7 @@ pub fn remove_monitoring_notification(req: RemoveMonitoringNotificationRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/{serviceName}/monitoringNotifications/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.RemoveMonitoringNotification", method: "Xdsl/RemoveMonitoringNotification", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2101,6 +2215,7 @@ pub fn remove_port_mapping(req: RemovePortMappingRequest) -> XdslTask
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.RemovePortMapping", method: "Xdsl/RemovePortMapping", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/portMappings/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2123,6 +2238,7 @@ pub fn replace_access_modem(req: ReplaceAccessModemRequest) -> OrderOrder
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ReplaceAccessModem", method: "Xdsl/ReplaceAccessModem", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/comfortExchange")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OrderOrder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2145,6 +2261,7 @@ pub fn replace_modem_by_spare(req: ReplaceModemBySpareRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ReplaceModemBySpare", method: "Xdsl/ReplaceModemBySpare", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/spare/{spare}/replace")), ("ovh.spare", .Str(req.spare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spare", distilled.to_value(req.spare))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2168,6 +2285,7 @@ pub fn request_total_deconsolidation(req: RequestTotalDeconsolidationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RequestTotalDeconsolidation", method: "Xdsl/RequestTotalDeconsolidation", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/requestTotalDeconsolidation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2190,6 +2308,7 @@ pub fn reset_modem_configuration(req: ResetModemConfigurationRequest) -> XdslTas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ResetModemConfiguration", method: "Xdsl/ResetModemConfiguration", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/reset")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2208,6 +2327,7 @@ pub fn reset_xdsl_lines_dslam_port(req: ResetXdslLinesDslamPortRequest) -> XdslT
     target.push("/dslamPort/reset")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.ResetXdslLinesDslamPort", method: "Xdsl/ResetXdslLinesDslamPort", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/dslamPort/reset")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2224,6 +2344,7 @@ pub fn reset_xdsl_modem_port_mapping_config(req: ResetXdslModemPortMappingConfig
     target.push("/modem/resetPortMappingConfig")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.ResetXdslModemPortMappingConfig", method: "Xdsl/ResetXdslModemPortMappingConfig", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/resetPortMappingConfig")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2247,6 +2368,7 @@ pub fn resiliate_access(req: ResiliateAccessRequest) -> XdslResiliationFollowUpD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ResiliateAccess", method: "Xdsl/ResiliateAccess", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/resiliate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslResiliationFollowUpDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2263,6 +2385,7 @@ pub fn search_xdsl_order_meetings(req: SearchXdslOrderMeetingsRequest) -> XdslAs
     target.push("/searchOrderMeetings")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.SearchXdslOrderMeetings", method: "Xdsl/SearchXdslOrderMeetings", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/searchOrderMeetings")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslAsyncTaskConnectivityEligibilityMeetings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2279,6 +2402,7 @@ pub fn send_xdsl_order_to_provider(req: SendXdslOrderToProviderRequest) -> ()
     target.push("/sendOrderToProvider")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.SendXdslOrderToProvider", method: "Xdsl/SendXdslOrderToProvider", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/sendOrderToProvider")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2301,6 +2425,7 @@ pub fn set_wifi_mesh_status(req: SetWifiMeshStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.SetWifiMeshStatus", method: "Xdsl/SetWifiMeshStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/mesh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2323,6 +2448,7 @@ pub fn set_wifi_one_ssid_status(req: SetWifiOneSsidStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.SetWifiOneSsidStatus", method: "Xdsl/SetWifiOneSsidStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/onessid")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2345,6 +2471,7 @@ pub fn update_bloc_ip_status(req: UpdateBlocIPStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateBlocIPStatus", method: "Xdsl/UpdateBlocIPStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/blocIp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2367,6 +2494,7 @@ pub fn update_content_sharing_status(req: UpdateContentSharingStatusRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateContentSharingStatus", method: "Xdsl/UpdateContentSharingStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/contentSharing")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2395,6 +2523,7 @@ pub fn update_dhcp_static_address(req: UpdateDHCPStaticAddressRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateDHCPStaticAddress", method: "Xdsl/UpdateDHCPStaticAddress", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/lan/{lanName}/dhcp/{dhcpName}/DHCPStaticAddresses/{MACAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.lan_name", .Str(req.lan_name.clone())), ("ovh.dhcp_name", .Str(req.dhcp_name.clone())), ("ovh.mac_address", .Str(req.mac_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("lanName", distilled.to_value(req.lan_name)), ("dhcpName", distilled.to_value(req.dhcp_name)), ("MACAddress", distilled.to_value(req.mac_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2417,6 +2546,7 @@ pub fn update_ftp_status(req: UpdateFTPStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateFTPStatus", method: "Xdsl/UpdateFTPStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/ftp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2439,6 +2569,7 @@ pub fn update_ip(req: UpdateIpRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateIp", method: "Xdsl/UpdateIp", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/ipv6")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2461,6 +2592,7 @@ pub fn update_ipsec_alg_status(req: UpdateIpsecAlgStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateIpsecAlgStatus", method: "Xdsl/UpdateIpsecAlgStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/ipsecAlg")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2487,6 +2619,7 @@ pub fn update_line_diagnostic(req: UpdateLineDiagnosticRequest) -> XdslLineDiagn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateLineDiagnostic", method: "Xdsl/UpdateLineDiagnostic", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/lines/{number}/diagnostic/run")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslLineDiagnosticDiagnostic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2509,6 +2642,7 @@ pub fn update_mail_sending(req: UpdateMailSendingRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateMailSending", method: "Xdsl/UpdateMailSending", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/mailSending")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2531,6 +2665,7 @@ pub fn update_modem_call_waiting(req: UpdateModemCallWaitingRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateModemCallWaiting", method: "Xdsl/UpdateModemCallWaiting", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/callWaiting")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2552,6 +2687,7 @@ pub fn update_modem_template(req: UpdateModemTemplateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateModemTemplate", method: "Xdsl/UpdateModemTemplate", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/templateModem/{name}")), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2582,6 +2718,7 @@ pub fn update_monitoring_notification(req: UpdateMonitoringNotificationRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/xdsl/{serviceName}/monitoringNotifications/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.UpdateMonitoringNotification", method: "Xdsl/UpdateMonitoringNotification", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2612,6 +2749,7 @@ pub fn update_port_mapping(req: UpdatePortMappingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdatePortMapping", method: "Xdsl/UpdatePortMapping", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/portMappings/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2635,6 +2773,7 @@ pub fn update_rio(req: UpdateRIORequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateRIO", method: "Xdsl/UpdateRIO", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/updateInvalidOrMissingRio")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2659,6 +2798,7 @@ pub fn update_rma_type(req: UpdateRMATypeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateRMAType", method: "Xdsl/UpdateRMAType", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/rma/{id}/changeType")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2681,6 +2821,7 @@ pub fn update_sip_alg_status(req: UpdateSipAlgStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateSipAlgStatus", method: "Xdsl/UpdateSipAlgStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/sipAlg")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2703,6 +2844,7 @@ pub fn update_upnp_status(req: UpdateUpnpStatusRequest) -> XdslTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateUpnpStatus", method: "Xdsl/UpdateUpnpStatus", system: "ovh-api", attributes: [("url.template", .Str("/xdsl/{serviceName}/modem/upnp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<XdslTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

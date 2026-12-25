@@ -38,6 +38,7 @@ pub fn create_projects_configs(req: CreateProjectsConfigsRequest) -> RuntimeConf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.CreateProjectsConfigs", method: "runtimeconfig/CreateProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+parent}/configs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_configs_match(f) }, { res, mode => distilled.json_body<RuntimeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_projects_configs_variables(req: CreateProjectsConfigsVariablesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.CreateProjectsConfigsVariables", method: "runtimeconfig/CreateProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+parent}/variables")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_configs_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn create_projects_configs_waiters(req: CreateProjectsConfigsWaitersRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.CreateProjectsConfigsWaiters", method: "runtimeconfig/CreateProjectsConfigsWaiters", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+parent}/waiters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_configs_waiters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn delete_projects_configs(req: DeleteProjectsConfigsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.DeleteProjectsConfigs", method: "runtimeconfig/DeleteProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +211,7 @@ pub fn delete_projects_configs_variables(req: DeleteProjectsConfigsVariablesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.DeleteProjectsConfigsVariables", method: "runtimeconfig/DeleteProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("recursive", distilled.told(req.recursive)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_configs_variables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +244,7 @@ pub fn delete_projects_configs_waiters(req: DeleteProjectsConfigsWaitersRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.DeleteProjectsConfigsWaiters", method: "runtimeconfig/DeleteProjectsConfigsWaiters", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_configs_waiters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +280,7 @@ pub fn get_iam_policy_projects_configs(req: GetIamPolicyProjectsConfigsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.GetIamPolicyProjectsConfigs", method: "runtimeconfig/GetIamPolicyProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_configs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +309,7 @@ pub fn get_projects_configs(req: GetProjectsConfigsRequest) -> RuntimeConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.GetProjectsConfigs", method: "runtimeconfig/GetProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_configs_match(f) }, { res, mode => distilled.json_body<RuntimeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +339,7 @@ pub fn get_projects_configs_operations(req: GetProjectsConfigsOperationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.GetProjectsConfigsOperations", method: "runtimeconfig/GetProjectsConfigsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_configs_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +368,7 @@ pub fn get_projects_configs_variables(req: GetProjectsConfigsVariablesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.GetProjectsConfigsVariables", method: "runtimeconfig/GetProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_configs_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +397,7 @@ pub fn get_projects_configs_waiters(req: GetProjectsConfigsWaitersRequest) -> Wa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.GetProjectsConfigsWaiters", method: "runtimeconfig/GetProjectsConfigsWaiters", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_configs_waiters_match(f) }, { res, mode => distilled.json_body<Waiter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +433,7 @@ pub fn list_projects_configs(req: ListProjectsConfigsRequest) -> ListConfigsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.ListProjectsConfigs", method: "runtimeconfig/ListProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+parent}/configs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_configs_match(f) }, { res, mode => distilled.json_body<ListConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +493,7 @@ pub fn list_projects_configs_variables(req: ListProjectsConfigsVariablesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.ListProjectsConfigsVariables", method: "runtimeconfig/ListProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+parent}/variables")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnValues", distilled.told(req.return_values)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_configs_variables_match(f) }, { res, mode => distilled.json_body<ListVariablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +545,7 @@ pub fn list_projects_configs_waiters(req: ListProjectsConfigsWaitersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Runtimeconfig.ListProjectsConfigsWaiters", method: "runtimeconfig/ListProjectsConfigsWaiters", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+parent}/waiters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_configs_waiters_match(f) }, { res, mode => distilled.json_body<ListWaitersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +600,7 @@ pub fn set_iam_policy_projects_configs(req: SetIamPolicyProjectsConfigsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.SetIamPolicyProjectsConfigs", method: "runtimeconfig/SetIamPolicyProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_configs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +643,7 @@ pub fn test_iam_permissions_projects_configs(req: TestIamPermissionsProjectsConf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.TestIamPermissionsProjectsConfigs", method: "runtimeconfig/TestIamPermissionsProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_configs_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +686,7 @@ pub fn test_iam_permissions_projects_configs_operations(req: TestIamPermissionsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.TestIamPermissionsProjectsConfigsOperations", method: "runtimeconfig/TestIamPermissionsProjectsConfigsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_configs_operations_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +729,7 @@ pub fn test_iam_permissions_projects_configs_variables(req: TestIamPermissionsPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.TestIamPermissionsProjectsConfigsVariables", method: "runtimeconfig/TestIamPermissionsProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_configs_variables_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +772,7 @@ pub fn test_iam_permissions_projects_configs_waiters(req: TestIamPermissionsProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.TestIamPermissionsProjectsConfigsWaiters", method: "runtimeconfig/TestIamPermissionsProjectsConfigsWaiters", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_configs_waiters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +811,7 @@ pub fn update_projects_configs(req: UpdateProjectsConfigsRequest) -> RuntimeConf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.UpdateProjectsConfigs", method: "runtimeconfig/UpdateProjectsConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_configs_match(f) }, { res, mode => distilled.json_body<RuntimeConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +853,7 @@ pub fn update_projects_configs_variables(req: UpdateProjectsConfigsVariablesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.UpdateProjectsConfigsVariables", method: "runtimeconfig/UpdateProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_configs_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -879,6 +900,7 @@ pub fn watch_projects_configs_variables(req: WatchProjectsConfigsVariablesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Runtimeconfig.WatchProjectsConfigsVariables", method: "runtimeconfig/WatchProjectsConfigsVariables", system: "gcp-api", attributes: [("gcp.client.service", .Str("runtimeconfig")), ("url.template", .Str("v1beta1/{+name}:watch")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => watch_projects_configs_variables_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -41,6 +41,7 @@ pub fn create_assistant(req: CreateAssistantRequest) -> CreateAssistantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.CreateAssistant", method: "Wisdom/CreateAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_assistant_match(f) }, { res, mode => distilled.json_body<CreateAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_assistant_association(req: CreateAssistantAssociationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.CreateAssistantAssociation", method: "Wisdom/CreateAssistantAssociation", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_assistant_association_match(f) }, { res, mode => distilled.json_body<CreateAssistantAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn create_content(req: CreateContentRequest) -> CreateContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.CreateContent", method: "Wisdom/CreateContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_content_match(f) }, { res, mode => distilled.json_body<CreateContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn create_knowledge_base(req: CreateKnowledgeBaseRequest) -> CreateKnowledge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.CreateKnowledgeBase", method: "Wisdom/CreateKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_knowledge_base_match(f) }, { res, mode => distilled.json_body<CreateKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +262,7 @@ pub fn create_quick_response(req: CreateQuickResponseRequest) -> CreateQuickResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.CreateQuickResponse", method: "Wisdom/CreateQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], ["channels", "content", "criteria", "values"], ["channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => create_quick_response_match(f) }, { res, mode => distilled.json_body<CreateQuickResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.CreateSession", method: "Wisdom/CreateSession", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +340,7 @@ pub fn delete_assistant(req: DeleteAssistantRequest) -> ()
     distilled.push_label(mut target, "assistantId", req.assistant_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.DeleteAssistant", method: "Wisdom/DeleteAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assistant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +374,7 @@ pub fn delete_assistant_association(req: DeleteAssistantAssociationRequest) -> (
     distilled.push_label(mut target, "assistantAssociationId", req.assistant_association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.DeleteAssistantAssociation", method: "Wisdom/DeleteAssistantAssociation", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations/{assistantAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantAssociationId", distilled.to_value(req.assistant_association_id)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assistant_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +408,7 @@ pub fn delete_content(req: DeleteContentRequest) -> ()
     distilled.push_label(mut target, "contentId", req.content_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.DeleteContent", method: "Wisdom/DeleteContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +444,7 @@ pub fn delete_import_job(req: DeleteImportJobRequest) -> ()
     distilled.push_label(mut target, "importJobId", req.import_job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.DeleteImportJob", method: "Wisdom/DeleteImportJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("importJobId", distilled.to_value(req.import_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +488,7 @@ pub fn delete_knowledge_base(req: DeleteKnowledgeBaseRequest) -> ()
     distilled.push_label(mut target, "knowledgeBaseId", req.knowledge_base_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.DeleteKnowledgeBase", method: "Wisdom/DeleteKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_knowledge_base_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +523,7 @@ pub fn delete_quick_response(req: DeleteQuickResponseRequest) -> ()
     distilled.push_label(mut target, "quickResponseId", req.quick_response_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.DeleteQuickResponse", method: "Wisdom/DeleteQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("quickResponseId", distilled.to_value(req.quick_response_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_quick_response_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +555,7 @@ pub fn get_assistant(req: GetAssistantRequest) -> GetAssistantResponse
     distilled.push_label(mut target, "assistantId", req.assistant_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetAssistant", method: "Wisdom/GetAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_assistant_match(f) }, { res, mode => distilled.json_body<GetAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +589,7 @@ pub fn get_assistant_association(req: GetAssistantAssociationRequest) -> GetAssi
     distilled.push_label(mut target, "assistantAssociationId", req.assistant_association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetAssistantAssociation", method: "Wisdom/GetAssistantAssociation", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations/{assistantAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantAssociationId", distilled.to_value(req.assistant_association_id)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_assistant_association_match(f) }, { res, mode => distilled.json_body<GetAssistantAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +623,7 @@ pub fn get_content(req: GetContentRequest) -> GetContentResponse
     distilled.push_label(mut target, "contentId", req.content_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetContent", method: "Wisdom/GetContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contentId", distilled.to_value(req.content_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => get_content_match(f) }, { res, mode => distilled.json_body<GetContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +658,7 @@ pub fn get_content_summary(req: GetContentSummaryRequest) -> GetContentSummaryRe
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetContentSummary", method: "Wisdom/GetContentSummary", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contentId", distilled.to_value(req.content_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_summary_match(f) }, { res, mode => distilled.json_body<GetContentSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +692,7 @@ pub fn get_import_job(req: GetImportJobRequest) -> GetImportJobResponse
     distilled.push_label(mut target, "importJobId", req.import_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetImportJob", method: "Wisdom/GetImportJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs/{importJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("importJobId", distilled.to_value(req.import_job_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["failedRecordReport", "url"], []) }
     match move distilled.execute(op, to, call, { f => get_import_job_match(f) }, { res, mode => distilled.json_body<GetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +724,7 @@ pub fn get_knowledge_base(req: GetKnowledgeBaseRequest) -> GetKnowledgeBaseRespo
     distilled.push_label(mut target, "knowledgeBaseId", req.knowledge_base_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetKnowledgeBase", method: "Wisdom/GetKnowledgeBase", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_knowledge_base_match(f) }, { res, mode => distilled.json_body<GetKnowledgeBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +758,7 @@ pub fn get_quick_response(req: GetQuickResponseRequest) -> GetQuickResponseRespo
     distilled.push_label(mut target, "quickResponseId", req.quick_response_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetQuickResponse", method: "Wisdom/GetQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("quickResponseId", distilled.to_value(req.quick_response_id)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => get_quick_response_match(f) }, { res, mode => distilled.json_body<GetQuickResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +805,7 @@ pub fn get_recommendations(req: GetRecommendationsRequest) -> GetRecommendations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetRecommendations", method: "Wisdom/GetRecommendations", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id)), ("maxResults", distilled.told(req.max_results)), ("waitTimeSeconds", distilled.told(req.wait_time_seconds))], [], ["text"], []) }
     match move distilled.execute(op, to, call, { f => get_recommendations_match(f) }, { res, mode => distilled.json_body<GetRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +839,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.GetSession", method: "Wisdom/GetSession", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +878,7 @@ pub fn list_assistant_associations(req: ListAssistantAssociationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListAssistantAssociations", method: "Wisdom/ListAssistantAssociations", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assistant_associations_match(f) }, { res, mode => distilled.json_body<ListAssistantAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +947,7 @@ pub fn list_assistants(req: ListAssistantsRequest) -> ListAssistantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListAssistants", method: "Wisdom/ListAssistants", system: "aws-api", attributes: [("url.template", .Str("/assistants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assistants_match(f) }, { res, mode => distilled.json_body<ListAssistantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1019,7 @@ pub fn list_contents(req: ListContentsRequest) -> ListContentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListContents", method: "Wisdom/ListContents", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contents_match(f) }, { res, mode => distilled.json_body<ListContentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1066,6 +1090,7 @@ pub fn list_import_jobs(req: ListImportJobsRequest) -> ListImportJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListImportJobs", method: "Wisdom/ListImportJobs", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_jobs_match(f) }, { res, mode => distilled.json_body<ListImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1158,7 @@ pub fn list_knowledge_bases(req: ListKnowledgeBasesRequest) -> ListKnowledgeBase
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListKnowledgeBases", method: "Wisdom/ListKnowledgeBases", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_knowledge_bases_match(f) }, { res, mode => distilled.json_body<ListKnowledgeBasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1230,7 @@ pub fn list_quick_responses(req: ListQuickResponsesRequest) -> ListQuickResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListQuickResponses", method: "Wisdom/ListQuickResponses", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["channels"], []) }
     match move distilled.execute(op, to, call, { f => list_quick_responses_match(f) }, { res, mode => distilled.json_body<ListQuickResponsesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1292,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.ListTagsForResource", method: "Wisdom/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1335,7 @@ pub fn notify_recommendations_received(req: NotifyRecommendationsReceivedRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.NotifyRecommendationsReceived", method: "Wisdom/NotifyRecommendationsReceived", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/sessions/{sessionId}/recommendations/notify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_recommendations_received_match(f) }, { res, mode => distilled.json_body<NotifyRecommendationsReceivedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1381,7 @@ pub fn query_assistant(req: QueryAssistantRequest) -> QueryAssistantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.QueryAssistant", method: "Wisdom/QueryAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assistantId", distilled.to_value(req.assistant_id))], ["queryText"], ["text"], []) }
     match move distilled.execute(op, to, call, { f => query_assistant_match(f) }, { res, mode => distilled.json_body<QueryAssistantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1449,7 @@ pub fn remove_knowledge_base_template_uri(req: RemoveKnowledgeBaseTemplateUriReq
     target.push("/templateUri")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.RemoveKnowledgeBaseTemplateUri", method: "Wisdom/RemoveKnowledgeBaseTemplateUri", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/templateUri"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_knowledge_base_template_uri_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1495,7 @@ pub fn search_content(req: SearchContentRequest) -> SearchContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.SearchContent", method: "Wisdom/SearchContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_content_match(f) }, { res, mode => distilled.json_body<SearchContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1577,7 @@ pub fn search_quick_responses(req: SearchQuickResponsesRequest) -> SearchQuickRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.SearchQuickResponses", method: "Wisdom/SearchQuickResponses", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/search/quickResponses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], ["attributes"], ["attributesInterpolated", "attributesNotInterpolated", "channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => search_quick_responses_match(f) }, { res, mode => distilled.json_body<SearchQuickResponsesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1657,7 @@ pub fn search_sessions(req: SearchSessionsRequest) -> SearchSessionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.SearchSessions", method: "Wisdom/SearchSessions", system: "aws-api", attributes: [("url.template", .Str("/assistants/{assistantId}/searchSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assistantId", distilled.to_value(req.assistant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_sessions_match(f) }, { res, mode => distilled.json_body<SearchSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1737,7 @@ pub fn start_content_upload(req: StartContentUploadRequest) -> StartContentUploa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.StartContentUpload", method: "Wisdom/StartContentUpload", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => start_content_upload_match(f) }, { res, mode => distilled.json_body<StartContentUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1792,7 @@ pub fn start_import_job(req: StartImportJobRequest) -> StartImportJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.StartImportJob", method: "Wisdom/StartImportJob", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/importJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], ["failedRecordReport", "url"], []) }
     match move distilled.execute(op, to, call, { f => start_import_job_match(f) }, { res, mode => distilled.json_body<StartImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1830,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.TagResource", method: "Wisdom/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1858,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.UntagResource", method: "Wisdom/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1903,7 @@ pub fn update_content(req: UpdateContentRequest) -> UpdateContentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.UpdateContent", method: "Wisdom/UpdateContent", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/contents/{contentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("contentId", distilled.to_value(req.content_id))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => update_content_match(f) }, { res, mode => distilled.json_body<UpdateContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1909,6 +1948,7 @@ pub fn update_knowledge_base_template_uri(req: UpdateKnowledgeBaseTemplateUriReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.UpdateKnowledgeBaseTemplateUri", method: "Wisdom/UpdateKnowledgeBaseTemplateUri", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/templateUri"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_knowledge_base_template_uri_match(f) }, { res, mode => distilled.json_body<UpdateKnowledgeBaseTemplateUriResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1963,6 +2003,7 @@ pub fn update_quick_response(req: UpdateQuickResponseRequest) -> UpdateQuickResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wisdom.UpdateQuickResponse", method: "Wisdom/UpdateQuickResponse", system: "aws-api", attributes: [("url.template", .Str("/knowledgeBases/{knowledgeBaseId}/quickResponses/{quickResponseId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("knowledgeBaseId", distilled.to_value(req.knowledge_base_id)), ("quickResponseId", distilled.to_value(req.quick_response_id))], ["channels", "content", "criteria", "values"], ["channels", "content", "criteria", "values"], []) }
     match move distilled.execute(op, to, call, { f => update_quick_response_match(f) }, { res, mode => distilled.json_body<UpdateQuickResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

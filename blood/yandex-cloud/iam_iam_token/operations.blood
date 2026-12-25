@@ -21,6 +21,7 @@ pub fn create_for_service_account(req: CreateForServiceAccountRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateForServiceAccount", method: "IamTokenService/CreateForServiceAccount", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/tokens:createForServiceAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["iamToken"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateForServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -31,7 +32,7 @@ pub fn create_for_service_account(req: CreateForServiceAccountRequest) -> Create
 pub fn create_iam_token(req: CreateIamTokenRequest) -> CreateIamTokenResponse
     needs { distilled.Runtime, yandex_cloud.Credentials }
     fails { yandex_cloud.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = distilled.anonymous(yandex_cloud.endpoint_at("iam.api.cloud.yandex.net")?)
+    let to = distilled.anonymous(yandex_cloud.endpoint_at_unsigned("iam.api.cloud.yandex.net"))
     let target: str = "/iam/v1/tokens"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -42,6 +43,7 @@ pub fn create_iam_token(req: CreateIamTokenRequest) -> CreateIamTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateIamToken", method: "IamTokenService/CreateIamToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["yandexPassportOauthToken"], ["iamToken"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateIamTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn revoke_iam_token(req: RevokeIamTokenRequest) -> RevokeIamTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RevokeIamToken", method: "IamTokenService/RevokeIamToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/tokens:revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["iamToken"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RevokeIamTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

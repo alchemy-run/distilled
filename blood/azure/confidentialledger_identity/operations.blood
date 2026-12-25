@@ -20,6 +20,7 @@ pub fn get_ledger_identity(req: GetLedgerIdentityRequest) -> LedgerIdentityInfor
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerIdentity.GetLedgerIdentity", method: "ConfidentialledgerIdentity/GetLedgerIdentity", system: "azure-api", attributes: [("url.template", .Str("/ledgerIdentity/{ledgerId}")), ("azure.ledger_id", .Str(req.ledger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificateEndpoint", distilled.told(req.certificate_endpoint)), ("ledgerId", distilled.to_value(req.ledger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerIdentityInformation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

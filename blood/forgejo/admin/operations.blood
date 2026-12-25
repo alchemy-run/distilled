@@ -27,6 +27,7 @@ pub fn admin_add_rule_to_quota_group(req: AdminAddRuleToQuotaGroupRequest) -> ()
     distilled.push_label(mut target, "quotarule", req.quotarule)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminAddRuleToQuotaGroup", method: "ForgejoAdmin/AdminAddRuleToQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}/rules/{quotarule}")), ("forgejo.quotagroup", .Str(req.quotagroup.clone())), ("forgejo.quotarule", .Str(req.quotarule.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup)), ("quotarule", distilled.to_value(req.quotarule))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_add_rule_to_quota_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn admin_add_user_to_quota_group(req: AdminAddUserToQuotaGroupRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminAddUserToQuotaGroup", method: "ForgejoAdmin/AdminAddUserToQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}/users/{username}")), ("forgejo.quotagroup", .Str(req.quotagroup.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_add_user_to_quota_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn admin_adopt_repository(req: AdminAdoptRepositoryRequest) -> ()
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminAdoptRepository", method: "ForgejoAdmin/AdminAdoptRepository", system: "forgejo-api", attributes: [("url.template", .Str("/admin/unadopted/{owner}/{repo}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_adopt_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn admin_create_hook(req: AdminCreateHookRequest) -> Hook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateHook", method: "ForgejoAdmin/AdminCreateHook", system: "forgejo-api", attributes: [("url.template", .Str("/admin/hooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn admin_create_org(req: AdminCreateOrgRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateOrg", method: "ForgejoAdmin/AdminCreateOrg", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{owner}/orgs")), ("forgejo.owner", .Str(req.owner.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_create_org_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +193,7 @@ pub fn admin_create_public_key(req: AdminCreatePublicKeyRequest) -> PublicKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreatePublicKey", method: "ForgejoAdmin/AdminCreatePublicKey", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/keys")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_create_public_key_match(f) }, { res, mode => distilled.json_body<PublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +227,7 @@ pub fn admin_create_quota_group(req: AdminCreateQuotaGroupRequest) -> QuotaGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateQuotaGroup", method: "ForgejoAdmin/AdminCreateQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_create_quota_group_match(f) }, { res, mode => distilled.json_body<QuotaGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +264,7 @@ pub fn admin_create_quota_rule(req: AdminCreateQuotaRuleRequest) -> QuotaRuleInf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateQuotaRule", method: "ForgejoAdmin/AdminCreateQuotaRule", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_create_quota_rule_match(f) }, { res, mode => distilled.json_body<QuotaRuleInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +313,7 @@ pub fn admin_create_repo(req: AdminCreateRepoRequest) -> Repository
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateRepo", method: "ForgejoAdmin/AdminCreateRepo", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/repos")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_create_repo_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +358,7 @@ pub fn admin_create_user(req: AdminCreateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateUser", method: "ForgejoAdmin/AdminCreateUser", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => admin_create_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +395,7 @@ pub fn admin_create_user_access_token(req: AdminCreateUserAccessTokenRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminCreateUserAccessToken", method: "ForgejoAdmin/AdminCreateUserAccessToken", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/tokens")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], ["sha1"], []) }
     match move distilled.execute(op, to, call, { f => admin_create_user_access_token_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +418,7 @@ pub fn admin_delete_hook(req: AdminDeleteHookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/admin/hooks/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteHook", method: "ForgejoAdmin/AdminDeleteHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -429,6 +441,7 @@ pub fn admin_delete_quota_group(req: AdminDeleteQuotaGroupRequest) -> ()
     distilled.push_label(mut target, "quotagroup", req.quotagroup)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteQuotaGroup", method: "ForgejoAdmin/AdminDeleteQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}")), ("forgejo.quotagroup", .Str(req.quotagroup.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_quota_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +469,7 @@ pub fn admin_delete_quota_rule(req: AdminDeleteQuotaRuleRequest) -> ()
     distilled.push_label(mut target, "quotarule", req.quotarule)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteQuotaRule", method: "ForgejoAdmin/AdminDeleteQuotaRule", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/rules/{quotarule}")), ("forgejo.quotarule", .Str(req.quotarule.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotarule", distilled.to_value(req.quotarule))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_quota_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +497,7 @@ pub fn admin_delete_unadopted_repository(req: AdminDeleteUnadoptedRepositoryRequ
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteUnadoptedRepository", method: "ForgejoAdmin/AdminDeleteUnadoptedRepository", system: "forgejo-api", attributes: [("url.template", .Str("/admin/unadopted/{owner}/{repo}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_unadopted_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +526,7 @@ pub fn admin_delete_user(req: AdminDeleteUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteUser", method: "ForgejoAdmin/AdminDeleteUser", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("purge", distilled.told(req.purge))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +556,7 @@ pub fn admin_delete_user_access_token(req: AdminDeleteUserAccessTokenRequest) ->
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteUserAccessToken", method: "ForgejoAdmin/AdminDeleteUserAccessToken", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/tokens/{token}")), ("forgejo.username", .Str(req.username.clone())), ("forgejo.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_user_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +590,7 @@ pub fn admin_delete_user_emails(req: AdminDeleteUserEmailsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteUserEmails", method: "ForgejoAdmin/AdminDeleteUserEmails", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/emails")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_user_emails_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +620,7 @@ pub fn admin_delete_user_public_key(req: AdminDeleteUserPublicKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/admin/users/{username}/keys/{id}")), ("forgejo.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.AdminDeleteUserPublicKey", method: "ForgejoAdmin/AdminDeleteUserPublicKey", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_delete_user_public_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +652,7 @@ pub fn admin_edit_hook(req: AdminEditHookRequest) -> Hook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/admin/hooks/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.AdminEditHook", method: "ForgejoAdmin/AdminEditHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -663,6 +683,7 @@ pub fn admin_edit_quota_rule(req: AdminEditQuotaRuleRequest) -> QuotaRuleInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminEditQuotaRule", method: "ForgejoAdmin/AdminEditQuotaRule", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/rules/{quotarule}")), ("forgejo.quotarule", .Str(req.quotarule.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotarule", distilled.to_value(req.quotarule))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_edit_quota_rule_match(f) }, { res, mode => distilled.json_body<QuotaRuleInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -716,6 +737,7 @@ pub fn admin_edit_user(req: AdminEditUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminEditUser", method: "ForgejoAdmin/AdminEditUser", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => admin_edit_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +765,7 @@ pub fn admin_get_action_run_jobs(req: AdminGetActionRunJobsRequest) -> Vec<Actio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminGetActionRunJobs", method: "ForgejoAdmin/AdminGetActionRunJobs", system: "forgejo-api", attributes: [("url.template", .Str("/admin/actions/runners/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("labels", distilled.told(req.labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_get_action_run_jobs_match(f) }, { res, mode => distilled.json_body<Vec<ActionRunJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +794,7 @@ pub fn admin_get_all_emails(req: AdminGetAllEmailsRequest) -> Vec<Email>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminGetAllEmails", method: "ForgejoAdmin/AdminGetAllEmails", system: "forgejo-api", attributes: [("url.template", .Str("/admin/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_get_all_emails_match(f) }, { res, mode => distilled.json_body<Vec<Email>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +823,7 @@ pub fn admin_get_all_orgs(req: AdminGetAllOrgsRequest) -> Vec<Organization>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminGetAllOrgs", method: "ForgejoAdmin/AdminGetAllOrgs", system: "forgejo-api", attributes: [("url.template", .Str("/admin/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_get_all_orgs_match(f) }, { res, mode => distilled.json_body<Vec<Organization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +844,7 @@ pub fn admin_get_hook(req: AdminGetHookRequest) -> Hook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/admin/hooks/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.AdminGetHook", method: "ForgejoAdmin/AdminGetHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -841,6 +867,7 @@ pub fn admin_get_quota_group(req: AdminGetQuotaGroupRequest) -> QuotaGroup
     distilled.push_label(mut target, "quotagroup", req.quotagroup)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminGetQuotaGroup", method: "ForgejoAdmin/AdminGetQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}")), ("forgejo.quotagroup", .Str(req.quotagroup.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_get_quota_group_match(f) }, { res, mode => distilled.json_body<QuotaGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +895,7 @@ pub fn admin_get_quota_rule(req: AdminGetQuotaRuleRequest) -> QuotaRuleInfo
     distilled.push_label(mut target, "quotarule", req.quotarule)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminGetQuotaRule", method: "ForgejoAdmin/AdminGetQuotaRule", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/rules/{quotarule}")), ("forgejo.quotarule", .Str(req.quotarule.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotarule", distilled.to_value(req.quotarule))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_get_quota_rule_match(f) }, { res, mode => distilled.json_body<QuotaRuleInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +925,7 @@ pub fn admin_get_user_quota(req: AdminGetUserQuotaRequest) -> QuotaInfo
     target.push("/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminGetUserQuota", method: "ForgejoAdmin/AdminGetUserQuota", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/quota")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_get_user_quota_match(f) }, { res, mode => distilled.json_body<QuotaInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +952,7 @@ pub fn admin_list_hooks(req: AdminListHooksRequest) -> Vec<Hook>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminListHooks", method: "ForgejoAdmin/AdminListHooks", system: "forgejo-api", attributes: [("url.template", .Str("/admin/hooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Vec<Hook>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -942,6 +972,7 @@ pub fn admin_list_quota_groups(req: AdminListQuotaGroupsRequest) -> Vec<QuotaGro
     let target: str = "/admin/quota/groups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminListQuotaGroups", method: "ForgejoAdmin/AdminListQuotaGroups", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_list_quota_groups_match(f) }, { res, mode => distilled.json_body<Vec<QuotaGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +995,7 @@ pub fn admin_list_quota_rules(req: AdminListQuotaRulesRequest) -> Vec<QuotaRuleI
     let target: str = "/admin/quota/rules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminListQuotaRules", method: "ForgejoAdmin/AdminListQuotaRules", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_list_quota_rules_match(f) }, { res, mode => distilled.json_body<Vec<QuotaRuleInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1027,7 @@ pub fn admin_list_user_access_tokens(req: AdminListUserAccessTokensRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminListUserAccessTokens", method: "ForgejoAdmin/AdminListUserAccessTokens", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/tokens")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], ["sha1"], []) }
     match move distilled.execute(op, to, call, { f => admin_list_user_access_tokens_match(f) }, { res, mode => distilled.json_body<Vec<AccessToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1054,7 @@ pub fn admin_list_user_emails(req: AdminListUserEmailsRequest) -> Vec<Email>
     target.push("/emails")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminListUserEmails", method: "ForgejoAdmin/AdminListUserEmails", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/emails")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_list_user_emails_match(f) }, { res, mode => distilled.json_body<Vec<Email>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1082,7 @@ pub fn admin_list_users_in_quota_group(req: AdminListUsersInQuotaGroupRequest) -
     target.push("/users")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminListUsersInQuotaGroup", method: "ForgejoAdmin/AdminListUsersInQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}/users")), ("forgejo.quotagroup", .Str(req.quotagroup.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_list_users_in_quota_group_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1112,7 @@ pub fn admin_remove_rule_from_quota_group(req: AdminRemoveRuleFromQuotaGroupRequ
     distilled.push_label(mut target, "quotarule", req.quotarule)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminRemoveRuleFromQuotaGroup", method: "ForgejoAdmin/AdminRemoveRuleFromQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}/rules/{quotarule}")), ("forgejo.quotagroup", .Str(req.quotagroup.clone())), ("forgejo.quotarule", .Str(req.quotarule.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup)), ("quotarule", distilled.to_value(req.quotarule))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_remove_rule_from_quota_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1106,6 +1142,7 @@ pub fn admin_remove_user_from_quota_group(req: AdminRemoveUserFromQuotaGroupRequ
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminRemoveUserFromQuotaGroup", method: "ForgejoAdmin/AdminRemoveUserFromQuotaGroup", system: "forgejo-api", attributes: [("url.template", .Str("/admin/quota/groups/{quotagroup}/users/{username}")), ("forgejo.quotagroup", .Str(req.quotagroup.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotagroup", distilled.to_value(req.quotagroup)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_remove_user_from_quota_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1139,6 +1176,7 @@ pub fn admin_rename_user(req: AdminRenameUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminRenameUser", method: "ForgejoAdmin/AdminRenameUser", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/rename")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_rename_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1209,7 @@ pub fn admin_search_emails(req: AdminSearchEmailsRequest) -> Vec<Email>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminSearchEmails", method: "ForgejoAdmin/AdminSearchEmails", system: "forgejo-api", attributes: [("url.template", .Str("/admin/emails/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_search_emails_match(f) }, { res, mode => distilled.json_body<Vec<Email>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1250,7 @@ pub fn admin_search_users(req: AdminSearchUsersRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.AdminSearchUsers", method: "ForgejoAdmin/AdminSearchUsers", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.told(req.source_id)), ("login_name", distilled.told(req.login_name)), ("is_2fa_enabled", distilled.told(req.is_2fa_enabled)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_search_users_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1284,7 @@ pub fn admin_set_user_quota_groups(req: AdminSetUserQuotaGroupsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.AdminSetUserQuotaGroups", method: "ForgejoAdmin/AdminSetUserQuotaGroups", system: "forgejo-api", attributes: [("url.template", .Str("/admin/users/{username}/quota/groups")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => admin_set_user_quota_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1313,7 @@ pub fn delete_admin_runner(req: DeleteAdminRunnerRequest) -> ()
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteAdminRunner", method: "ForgejoAdmin/DeleteAdminRunner", system: "forgejo-api", attributes: [("url.template", .Str("/admin/actions/runners/{runner_id}")), ("forgejo.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admin_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1340,7 @@ pub fn get_admin_runner(req: GetAdminRunnerRequest) -> ActionRunner
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetAdminRunner", method: "ForgejoAdmin/GetAdminRunner", system: "forgejo-api", attributes: [("url.template", .Str("/admin/actions/runners/{runner_id}")), ("forgejo.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_runner_match(f) }, { res, mode => distilled.json_body<ActionRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1332,6 +1375,7 @@ pub fn get_admin_runners(req: GetAdminRunnersRequest) -> Vec<ActionRunner>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetAdminRunners", method: "ForgejoAdmin/GetAdminRunners", system: "forgejo-api", attributes: [("url.template", .Str("/admin/actions/runners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("visible", distilled.told(req.visible)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_runners_match(f) }, { res, mode => distilled.json_body<Vec<ActionRunner>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1405,7 @@ pub fn list_admin_cron(req: ListAdminCronRequest) -> Vec<Cron>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.ListAdminCron", method: "ForgejoAdmin/ListAdminCron", system: "forgejo-api", attributes: [("url.template", .Str("/admin/cron"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_cron_match(f) }, { res, mode => distilled.json_body<Vec<Cron>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1437,7 @@ pub fn list_admin_unadopted(req: ListAdminUnadoptedRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.ListAdminUnadopted", method: "ForgejoAdmin/ListAdminUnadopted", system: "forgejo-api", attributes: [("url.template", .Str("/admin/unadopted"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("pattern", distilled.told(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_unadopted_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1469,7 @@ pub fn register_admin_runner(req: RegisterAdminRunnerRequest) -> RegisterRunnerR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.RegisterAdminRunner", method: "ForgejoAdmin/RegisterAdminRunner", system: "forgejo-api", attributes: [("url.template", .Str("/admin/actions/runners"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => register_admin_runner_match(f) }, { res, mode => distilled.json_body<RegisterRunnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1494,7 @@ pub fn run_admin_cron(req: RunAdminCronRequest) -> ()
     distilled.push_label(mut target, "task", req.task)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Forgejo.RunAdminCron", method: "ForgejoAdmin/RunAdminCron", system: "forgejo-api", attributes: [("url.template", .Str("/admin/cron/{task}")), ("forgejo.task", .Str(req.task.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task", distilled.to_value(req.task))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_admin_cron_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

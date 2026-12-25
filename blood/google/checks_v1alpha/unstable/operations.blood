@@ -39,6 +39,7 @@ pub fn cancel_accounts_apps_operations(req: CancelAccountsAppsOperationsRequest)
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Checks.CancelAccountsAppsOperations", method: "checks/CancelAccountsAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_accounts_apps_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn classify_content_aisafety(req: ClassifyContentAisafetyRequest) -> GoogleC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Checks.ClassifyContentAisafety", method: "checks/ClassifyContentAisafety", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/aisafety:classifyContent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => classify_content_aisafety_match(f) }, { res, mode => distilled.json_body<GoogleChecksAisafetyV1alphaClassifyContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn delete_accounts_apps_operations(req: DeleteAccountsAppsOperationsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Checks.DeleteAccountsAppsOperations", method: "checks/DeleteAccountsAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_apps_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn generate_accounts_repos_scans(req: GenerateAccountsReposScansRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Checks.GenerateAccountsReposScans", method: "checks/GenerateAccountsReposScans", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+parent}/scans:generate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_accounts_repos_scans_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +190,7 @@ pub fn get_accounts_apps(req: GetAccountsAppsRequest) -> GoogleChecksAccountV1al
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.GetAccountsApps", method: "checks/GetAccountsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_apps_match(f) }, { res, mode => distilled.json_body<GoogleChecksAccountV1alphaApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +220,7 @@ pub fn get_accounts_apps_operations(req: GetAccountsAppsOperationsRequest) -> Op
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.GetAccountsAppsOperations", method: "checks/GetAccountsAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_apps_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +254,7 @@ pub fn get_accounts_apps_reports(req: GetAccountsAppsReportsRequest) -> GoogleCh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.GetAccountsAppsReports", method: "checks/GetAccountsAppsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("checksFilter", distilled.told(req.checks_filter)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_apps_reports_match(f) }, { res, mode => distilled.json_body<GoogleChecksReportV1alphaReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn get_accounts_repos_operations(req: GetAccountsReposOperationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.GetAccountsReposOperations", method: "checks/GetAccountsReposOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_repos_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +315,7 @@ pub fn get_accounts_repos_scans(req: GetAccountsReposScansRequest) -> GoogleChec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.GetAccountsReposScans", method: "checks/GetAccountsReposScans", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_repos_scans_match(f) }, { res, mode => distilled.json_body<GoogleChecksRepoScanV1alphaRepoScan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +351,7 @@ pub fn list_accounts_apps(req: ListAccountsAppsRequest) -> GoogleChecksAccountV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.ListAccountsApps", method: "checks/ListAccountsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+parent}/apps")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_apps_match(f) }, { res, mode => distilled.json_body<GoogleChecksAccountV1alphaListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +410,7 @@ pub fn list_accounts_apps_operations(req: ListAccountsAppsOperationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.ListAccountsAppsOperations", method: "checks/ListAccountsAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_apps_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +470,7 @@ pub fn list_accounts_apps_reports(req: ListAccountsAppsReportsRequest) -> Google
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.ListAccountsAppsReports", method: "checks/ListAccountsAppsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("checksFilter", distilled.told(req.checks_filter)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_apps_reports_match(f) }, { res, mode => distilled.json_body<GoogleChecksReportV1alphaListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +525,7 @@ pub fn list_accounts_repos_scans(req: ListAccountsReposScansRequest) -> GoogleCh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Checks.ListAccountsReposScans", method: "checks/ListAccountsReposScans", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+parent}/scans")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_repos_scans_match(f) }, { res, mode => distilled.json_body<GoogleChecksRepoScanV1alphaListRepoScansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +598,7 @@ pub fn upload_media(req: UploadMediaRequest) -> Operation
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://checks.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Checks.UploadMedia", method: "checks/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+parent}/reports:analyzeUpload")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +644,7 @@ pub fn wait_accounts_apps_operations(req: WaitAccountsAppsOperationsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Checks.WaitAccountsAppsOperations", method: "checks/WaitAccountsAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("checks")), ("url.template", .Str("v1alpha/{+name}:wait")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_accounts_apps_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

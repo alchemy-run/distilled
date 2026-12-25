@@ -27,6 +27,7 @@ pub fn create_service_configuration_orupdate(req: CreateServiceConfigurationOrup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.CreateServiceConfigurationOrupdate", method: "Hybridconnectivity/CreateServiceConfigurationOrupdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/serviceConfigurations/{serviceConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.service_configuration_name", .Str(req.service_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("serviceConfigurationName", distilled.to_value(req.service_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateServiceConfigurationOrupdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.DeleteEndpoint", method: "Hybridconnectivity/DeleteEndpoint", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn delete_public_cloud_connector(req: DeletePublicCloudConnectorRequest) -> 
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.DeletePublicCloudConnector", method: "Hybridconnectivity/DeletePublicCloudConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/publicCloudConnectors/{publicCloudConnector}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.public_cloud_connector", .Str(req.public_cloud_connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publicCloudConnector", distilled.to_value(req.public_cloud_connector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn delete_service_configuration(req: DeleteServiceConfigurationRequest) -> (
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.DeleteServiceConfiguration", method: "Hybridconnectivity/DeleteServiceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/serviceConfigurations/{serviceConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.service_configuration_name", .Str(req.service_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("serviceConfigurationName", distilled.to_value(req.service_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn delete_solution_configuration(req: DeleteSolutionConfigurationRequest) ->
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.DeleteSolutionConfiguration", method: "Hybridconnectivity/DeleteSolutionConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -127,6 +132,7 @@ pub fn endpoints_create_or_update(req: EndpointsCreateOrUpdateRequest) -> Endpoi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.EndpointsCreateOrUpdate", method: "Hybridconnectivity/EndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EndpointsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +151,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> GetEndpointResponse
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.GetEndpoint", method: "Hybridconnectivity/GetEndpoint", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -165,6 +172,7 @@ pub fn get_inventory(req: GetInventoryRequest) -> GetInventoryResponse
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.GetInventory", method: "Hybridconnectivity/GetInventory", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}/inventory/{inventoryId}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone())), ("azure.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration)), ("inventoryId", distilled.to_value(req.inventory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInventoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -185,6 +193,7 @@ pub fn get_public_cloud_connector(req: GetPublicCloudConnectorRequest) -> GetPub
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.GetPublicCloudConnector", method: "Hybridconnectivity/GetPublicCloudConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/publicCloudConnectors/{publicCloudConnector}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.public_cloud_connector", .Str(req.public_cloud_connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publicCloudConnector", distilled.to_value(req.public_cloud_connector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPublicCloudConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -205,6 +214,7 @@ pub fn get_service_configuration(req: GetServiceConfigurationRequest) -> GetServ
     distilled.push_query(mut target, "api-version", "2024-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.GetServiceConfiguration", method: "Hybridconnectivity/GetServiceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/serviceConfigurations/{serviceConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.service_configuration_name", .Str(req.service_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("serviceConfigurationName", distilled.to_value(req.service_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +233,7 @@ pub fn get_solution_configuration(req: GetSolutionConfigurationRequest) -> GetSo
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.GetSolutionConfiguration", method: "Hybridconnectivity/GetSolutionConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSolutionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -243,6 +254,7 @@ pub fn get_solution_type(req: GetSolutionTypeRequest) -> GetSolutionTypeResponse
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.GetSolutionType", method: "Hybridconnectivity/GetSolutionType", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/solutionTypes/{solutionType}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.solution_type", .Str(req.solution_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("solutionType", distilled.to_value(req.solution_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSolutionTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -271,6 +283,7 @@ pub fn list_endpoint_credentials(req: ListEndpointCredentialsRequest) -> Endpoin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListEndpointCredentials", method: "Hybridconnectivity/ListEndpointCredentials", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/listCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("expiresin", distilled.told(req.expiresin))], [], ["serviceConfigurationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EndpointAccessResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -299,6 +312,7 @@ pub fn list_endpoint_ingress_gateway_credentials(req: ListEndpointIngressGateway
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListEndpointIngressGatewayCredentials", method: "Hybridconnectivity/ListEndpointIngressGatewayCredentials", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/listIngressGatewayCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("expiresin", distilled.told(req.expiresin))], [], ["serviceConfigurationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IngressGatewayResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -326,6 +340,7 @@ pub fn list_endpoint_managed_proxy_details(req: ListEndpointManagedProxyDetailsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListEndpointManagedProxyDetails", method: "Hybridconnectivity/ListEndpointManagedProxyDetails", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/listManagedProxyDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagedProxyResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -344,6 +359,7 @@ pub fn list_endpoints(req: ListEndpointsRequest) -> EndpointsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListEndpoints", method: "Hybridconnectivity/ListEndpoints", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EndpointsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -398,6 +414,7 @@ pub fn list_inventory_by_solution_configuration(req: ListInventoryBySolutionConf
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListInventoryBySolutionConfiguration", method: "Hybridconnectivity/ListInventoryBySolutionConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}/inventory")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InventoryResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -448,6 +465,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListOperations", method: "Hybridconnectivity/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.HybridConnectivity/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -502,6 +520,7 @@ pub fn list_public_cloud_connector_by_resource_group(req: ListPublicCloudConnect
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListPublicCloudConnectorByResourceGroup", method: "Hybridconnectivity/ListPublicCloudConnectorByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/publicCloudConnectors")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublicCloudConnectorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -554,6 +573,7 @@ pub fn list_public_cloud_connector_by_subscription(req: ListPublicCloudConnector
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListPublicCloudConnectorBySubscription", method: "Hybridconnectivity/ListPublicCloudConnectorBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridConnectivity/publicCloudConnectors")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublicCloudConnectorListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -609,6 +629,7 @@ pub fn list_service_configuration_by_endpoint_resource(req: ListServiceConfigura
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListServiceConfigurationByEndpointResource", method: "Hybridconnectivity/ListServiceConfigurationByEndpointResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/serviceConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -661,6 +682,7 @@ pub fn list_solution_configurations(req: ListSolutionConfigurationsRequest) -> S
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListSolutionConfigurations", method: "Hybridconnectivity/ListSolutionConfigurations", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SolutionConfigurationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -715,6 +737,7 @@ pub fn list_solution_type_by_resource_group(req: ListSolutionTypeByResourceGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListSolutionTypeByResourceGroup", method: "Hybridconnectivity/ListSolutionTypeByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/solutionTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SolutionTypeResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -767,6 +790,7 @@ pub fn list_solution_type_by_subscription(req: ListSolutionTypeBySubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Hybridconnectivity.ListSolutionTypeBySubscription", method: "Hybridconnectivity/ListSolutionTypeBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridConnectivity/solutionTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SolutionTypeResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -825,6 +849,7 @@ pub fn post_generate_aws_template(req: PostGenerateAwsTemplateRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.PostGenerateAwsTemplate", method: "Hybridconnectivity/PostGenerateAwsTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridConnectivity/generateAwsTemplate")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -851,6 +876,7 @@ pub fn post_generate_gcp_template(req: PostGenerateGcpTemplateRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.PostGenerateGcpTemplate", method: "Hybridconnectivity/PostGenerateGcpTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridConnectivity/generateGcpTemplate")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -887,6 +913,7 @@ pub fn public_cloud_connectors_create_or_update(req: PublicCloudConnectorsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.PublicCloudConnectorsCreateOrUpdate", method: "Hybridconnectivity/PublicCloudConnectorsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/publicCloudConnectors/{publicCloudConnector}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.public_cloud_connector", .Str(req.public_cloud_connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publicCloudConnector", distilled.to_value(req.public_cloud_connector))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => public_cloud_connectors_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -911,6 +938,7 @@ pub fn solution_configurations_create_or_update(req: SolutionConfigurationsCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.SolutionConfigurationsCreateOrUpdate", method: "Hybridconnectivity/SolutionConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SolutionConfigurationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -938,6 +966,7 @@ pub fn sync_solution_configuration_now(req: SyncSolutionConfigurationNowRequest)
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.SyncSolutionConfigurationNow", method: "Hybridconnectivity/SyncSolutionConfigurationNow", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}/syncNow")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sync_solution_configuration_now_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -967,6 +996,7 @@ pub fn test_public_cloud_connector_permissions(req: TestPublicCloudConnectorPerm
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hybridconnectivity.TestPublicCloudConnectorPermissions", method: "Hybridconnectivity/TestPublicCloudConnectorPermissions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/publicCloudConnectors/{publicCloudConnector}/testPermissions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.public_cloud_connector", .Str(req.public_cloud_connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publicCloudConnector", distilled.to_value(req.public_cloud_connector))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => test_public_cloud_connector_permissions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -991,6 +1021,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.UpdateEndpoint", method: "Hybridconnectivity/UpdateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1018,6 +1049,7 @@ pub fn update_public_cloud_connector(req: UpdatePublicCloudConnectorRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.UpdatePublicCloudConnector", method: "Hybridconnectivity/UpdatePublicCloudConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridConnectivity/publicCloudConnectors/{publicCloudConnector}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.public_cloud_connector", .Str(req.public_cloud_connector.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("publicCloudConnector", distilled.to_value(req.public_cloud_connector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePublicCloudConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1044,6 +1076,7 @@ pub fn update_service_configuration(req: UpdateServiceConfigurationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.UpdateServiceConfiguration", method: "Hybridconnectivity/UpdateServiceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/endpoints/{endpointName}/serviceConfigurations/{serviceConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.service_configuration_name", .Str(req.service_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("endpointName", distilled.to_value(req.endpoint_name)), ("serviceConfigurationName", distilled.to_value(req.service_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1068,6 +1101,7 @@ pub fn update_solution_configuration(req: UpdateSolutionConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridconnectivity.UpdateSolutionConfiguration", method: "Hybridconnectivity/UpdateSolutionConfiguration", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.HybridConnectivity/solutionConfigurations/{solutionConfiguration}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridConnectivity")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.solution_configuration", .Str(req.solution_configuration.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("solutionConfiguration", distilled.to_value(req.solution_configuration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSolutionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

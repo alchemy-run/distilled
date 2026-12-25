@@ -37,6 +37,7 @@ pub fn add_video_caption(req: AddVideoCaptionRequest) -> AddVideoCaptionResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/captions/{srclang}")), ("bunny.video_id", .Str(req.video_id.clone())), ("bunny.srclang", .Str(req.srclang.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoCaption", method: "Stream/AddVideoCaption", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("srclang", distilled.to_value(req.srclang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_caption_match(f) }, { res, mode => distilled.json_body<AddVideoCaptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn add_video_output_codec(req: AddVideoOutputCodecRequest) -> VideoModel
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     distilled.set_fact(mut facts, "bunny.output_codec_id", .Int(req.output_codec_id))
     let op = described(distilled.Operation { name: "Bunny.AddVideoOutputCodec", method: "Stream/AddVideoOutputCodec", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("outputCodecId", distilled.to_value(req.output_codec_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_video_output_codec_match(f) }, { res, mode => distilled.json_body<VideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn cleanup_video_resolutions(req: CleanupVideoResolutionsRequest) -> Cleanup
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/resolutions/cleanup")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.CleanupVideoResolutions", method: "Stream/CleanupVideoResolutions", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("resolutionsToDelete", distilled.told(req.resolutions_to_delete)), ("deleteNonConfiguredResolutions", distilled.told(req.delete_non_configured_resolutions)), ("allResolutions", distilled.told(req.all_resolutions)), ("deleteOriginal", distilled.told(req.delete_original)), ("outputs", distilled.told(req.outputs)), ("deleteMp4Files", distilled.told(req.delete_mp4_files)), ("dryRun", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cleanup_video_resolutions_match(f) }, { res, mode => distilled.json_body<CleanupVideoResolutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CollectionModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/collections"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.CreateCollection", method: "Stream/CreateCollection", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<CollectionModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +229,7 @@ pub fn create_video(req: CreateVideoRequest) -> VideoModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.CreateVideo", method: "Stream/CreateVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_video_match(f) }, { res, mode => distilled.json_body<VideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/collections/{collectionId}")), ("bunny.collection_id", .Str(req.collection_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteCollection", method: "Stream/DeleteCollection", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +307,7 @@ pub fn delete_video(req: DeleteVideoRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteVideo", method: "Stream/DeleteVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_video_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn delete_video_caption(req: DeleteVideoCaptionRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/captions/{srclang}")), ("bunny.video_id", .Str(req.video_id.clone())), ("bunny.srclang", .Str(req.srclang.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteVideoCaption", method: "Stream/DeleteVideoCaption", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("srclang", distilled.to_value(req.srclang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_video_caption_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +392,7 @@ pub fn fetch_video(req: FetchVideoRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/fetch"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.FetchVideo", method: "Stream/FetchVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("collectionId", distilled.told(req.collection_id)), ("thumbnailTime", distilled.told(req.thumbnail_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_video_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +433,7 @@ pub fn get_collection(req: GetCollectionRequest) -> CollectionModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/collections/{collectionId}")), ("bunny.collection_id", .Str(req.collection_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetCollection", method: "Stream/GetCollection", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("collectionId", distilled.to_value(req.collection_id)), ("includeThumbnails", distilled.told(req.include_thumbnails))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_match(f) }, { res, mode => distilled.json_body<CollectionModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +485,7 @@ pub fn get_encoding_statistics(req: GetEncodingStatisticsRequest) -> VideoEncodi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/statistics/encoding"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetEncodingStatistics", method: "Stream/GetEncodingStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("hourly", distilled.told(req.hourly)), ("videoCodecs", distilled.told(req.video_codecs)), ("resolutions", distilled.told(req.resolutions)), ("jit", distilled.told(req.jit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_encoding_statistics_match(f) }, { res, mode => distilled.json_body<VideoEncodingStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +535,7 @@ pub fn get_o_embed(req: GetOEmbedRequest) -> VideoOEmbedModel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetOEmbed", method: "Stream/GetOEmbed", system: "bunny-api", attributes: [("url.template", .Str("/OEmbed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.told(req.url)), ("maxWidth", distilled.told(req.max_width)), ("maxHeight", distilled.told(req.max_height)), ("token", distilled.told_secret(req.token is .Some(_))), ("expires", distilled.told(req.expires))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_o_embed_match(f) }, { res, mode => distilled.json_body<VideoOEmbedModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn get_video(req: GetVideoRequest) -> VideoModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideo", method: "Stream/GetVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_match(f) }, { res, mode => distilled.json_body<VideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +602,7 @@ pub fn get_video_heatmap(req: GetVideoHeatmapRequest) -> VideoHeatmapModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/heatmap")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoHeatmap", method: "Stream/GetVideoHeatmap", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_heatmap_match(f) }, { res, mode => distilled.json_body<VideoHeatmapModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +642,7 @@ pub fn get_video_heatmap_data(req: GetVideoHeatmapDataRequest) -> VideoPlayDataM
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/play/heatmap")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoHeatmapData", method: "Stream/GetVideoHeatmapData", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("token", distilled.told_secret(req.token is .Some(_))), ("expires", distilled.told(req.expires))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_heatmap_data_match(f) }, { res, mode => distilled.json_body<VideoPlayDataModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +682,7 @@ pub fn get_video_play_data(req: GetVideoPlayDataRequest) -> VideoPlayDataModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/play")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoPlayData", method: "Stream/GetVideoPlayData", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("token", distilled.told_secret(req.token is .Some(_))), ("expires", distilled.told(req.expires))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_play_data_match(f) }, { res, mode => distilled.json_body<VideoPlayDataModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +715,7 @@ pub fn get_video_resolutions(req: GetVideoResolutionsRequest) -> GetVideoResolut
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/resolutions")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoResolutions", method: "Stream/GetVideoResolutions", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_resolutions_match(f) }, { res, mode => distilled.json_body<GetVideoResolutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +762,7 @@ pub fn get_video_statistics(req: GetVideoStatisticsRequest) -> VideoStatisticsMo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/statistics"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoStatistics", method: "Stream/GetVideoStatistics", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("dateFrom", distilled.told(req.date_from)), ("dateTo", distilled.told(req.date_to)), ("hourly", distilled.told(req.hourly)), ("videoGuid", distilled.told(req.video_guid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_statistics_match(f) }, { res, mode => distilled.json_body<VideoStatisticsModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +797,7 @@ pub fn get_video_storage_size(req: GetVideoStorageSizeRequest) -> GetVideoStorag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/storage")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.GetVideoStorageSize", method: "Stream/GetVideoStorageSize", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_video_storage_size_match(f) }, { res, mode => distilled.json_body<GetVideoStorageSizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +848,7 @@ pub fn list_collections(req: ListCollectionsRequest) -> PaginationListOfCollecti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/collections"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.ListCollections", method: "Stream/ListCollections", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("page", distilled.told(req.page)), ("itemsPerPage", distilled.told(req.items_per_page)), ("search", distilled.told(req.search)), ("orderBy", distilled.told(req.order_by)), ("includeThumbnails", distilled.told(req.include_thumbnails))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collections_match(f) }, { res, mode => distilled.json_body<PaginationListOfCollectionModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +928,7 @@ pub fn list_videos(req: ListVideosRequest) -> PaginationListOfVideoModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos"))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.ListVideos", method: "Stream/ListVideos", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("page", distilled.told(req.page)), ("itemsPerPage", distilled.told(req.items_per_page)), ("search", distilled.told(req.search)), ("collection", distilled.told(req.collection)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_videos_match(f) }, { res, mode => distilled.json_body<PaginationListOfVideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +1000,7 @@ pub fn reencode_video(req: ReencodeVideoRequest) -> VideoModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/reencode")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.ReencodeVideo", method: "Stream/ReencodeVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reencode_video_match(f) }, { res, mode => distilled.json_body<VideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1042,7 @@ pub fn repackage_video(req: RepackageVideoRequest) -> VideoModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/repackage")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.RepackageVideo", method: "Stream/RepackageVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("keepOriginalFiles", distilled.told(req.keep_original_files))], [], [], []) }
     match move distilled.execute(op, to, call, { f => repackage_video_match(f) }, { res, mode => distilled.json_body<VideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1097,7 @@ pub fn set_video_thumbnail(req: SetVideoThumbnailRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/thumbnail")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.SetVideoThumbnail", method: "Stream/SetVideoThumbnail", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("thumbnailUrl", distilled.told(req.thumbnail_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_video_thumbnail_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1152,7 @@ pub fn transcribe_video(req: TranscribeVideoRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/transcribe")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.TranscribeVideo", method: "Stream/TranscribeVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transcribe_video_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1205,7 @@ pub fn trigger_video_smart_actions(req: TriggerVideoSmartActionsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}/smart")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.TriggerVideoSmartActions", method: "Stream/TriggerVideoSmartActions", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_video_smart_actions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1248,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/collections/{collectionId}")), ("bunny.collection_id", .Str(req.collection_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateCollection", method: "Stream/UpdateCollection", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1293,7 @@ pub fn update_video(req: UpdateVideoRequest) -> StatusModelOfVideoModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateVideo", method: "Stream/UpdateVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_video_match(f) }, { res, mode => distilled.json_body<StatusModelOfVideoModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1340,6 +1368,7 @@ pub fn upload_video(req: UploadVideoRequest) -> StatusModel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/library/{libraryId}/videos/{videoId}")), ("bunny.video_id", .Str(req.video_id.clone()))]
     distilled.set_fact(mut facts, "bunny.library_id", .Int(req.library_id))
     let op = described(distilled.Operation { name: "Bunny.UploadVideo", method: "Stream/UploadVideo", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("libraryId", distilled.to_value(req.library_id)), ("videoId", distilled.to_value(req.video_id)), ("jitEnabled", distilled.told(req.jit_enabled)), ("enabledResolutions", distilled.told(req.enabled_resolutions)), ("enabledOutputCodecs", distilled.told(req.enabled_output_codecs)), ("transcribeEnabled", distilled.told(req.transcribe_enabled)), ("transcribeLanguages", distilled.told(req.transcribe_languages)), ("sourceLanguage", distilled.told(req.source_language)), ("generateTitle", distilled.told(req.generate_title)), ("generateDescription", distilled.told(req.generate_description)), ("generateChapters", distilled.told(req.generate_chapters)), ("generateMoments", distilled.told(req.generate_moments)), ("content-length", distilled.told(req.content_length))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_video_match(f) }, { res, mode => distilled.json_body<StatusModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

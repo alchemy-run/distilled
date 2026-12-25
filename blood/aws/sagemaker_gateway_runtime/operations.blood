@@ -76,6 +76,7 @@ pub fn invoke_global_inference_gateway(req: InvokeGlobalInferenceGatewayInput, f
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGatewayRuntime.InvokeGlobalInferenceGateway", method: "SageMakerGatewayRuntime/InvokeGlobalInferenceGateway", system: "aws-api", attributes: [("url.template", .Str("/global-inference-gateway/{GatewayId}/invocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GatewayId", distilled.to_value(req.gateway_id)), ("Accept", distilled.told(req.accept)), ("Content-Type", distilled.to_value(req.content_type)), ("X-Amzn-SageMaker-Customer-Identity-Token", distilled.told_secret(req.customer_identity_token is .Some(_)))], ["*"], ["*"], []) }
     match move distilled.download(op, to, call, { f => invoke_global_inference_gateway_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -172,6 +173,7 @@ pub fn invoke_global_inference_gateway_with_response_stream(req: InvokeGlobalInf
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGatewayRuntime.InvokeGlobalInferenceGatewayWithResponseStream", method: "SageMakerGatewayRuntime/InvokeGlobalInferenceGatewayWithResponseStream", system: "aws-api", attributes: [("url.template", .Str("/global-inference-gateway/{GatewayId}/invocations-response-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GatewayId", distilled.to_value(req.gateway_id)), ("Accept", distilled.told(req.accept)), ("Content-Type", distilled.to_value(req.content_type)), ("X-Amzn-SageMaker-Customer-Identity-Token", distilled.told_secret(req.customer_identity_token is .Some(_)))], ["*"], ["Bytes"], []) }
     match move distilled.stream<ResponseStream>(op, to, call, { f => invoke_global_inference_gateway_with_response_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [distilled.EventPayload { event: "PayloadPart", member: "Bytes", kind: .Bytes }] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

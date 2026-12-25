@@ -29,6 +29,7 @@ pub fn clear_tasks(req: ClearTasksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tasks.ClearTasks", method: "tasks/ClearTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/clear")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_tasks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_tasklists(req: DeleteTasklistsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tasks.DeleteTasklists", method: "tasks/DeleteTasklists", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/users/@me/lists/{tasklist}")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tasklists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn delete_tasks(req: DeleteTasksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tasks.DeleteTasks", method: "tasks/DeleteTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks/{task}")), ("gcp.tasklist", .Str(req.tasklist.clone())), ("gcp.task", .Str(req.task.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist)), ("task", distilled.to_value(req.task))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tasks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn get_tasklists(req: GetTasklistsRequest) -> TaskList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tasks.GetTasklists", method: "tasks/GetTasklists", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/users/@me/lists/{tasklist}")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasklists_match(f) }, { res, mode => distilled.json_body<TaskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +163,7 @@ pub fn get_tasks(req: GetTasksRequest) -> Task
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tasks.GetTasks", method: "tasks/GetTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks/{task}")), ("gcp.task", .Str(req.task.clone())), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("task", distilled.to_value(req.task)), ("tasklist", distilled.to_value(req.tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tasks_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +205,7 @@ pub fn insert_tasklists(req: InsertTasklistsRequest) -> TaskList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tasks.InsertTasklists", method: "tasks/InsertTasklists", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/users/@me/lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_tasklists_match(f) }, { res, mode => distilled.json_body<TaskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +270,7 @@ pub fn insert_tasks(req: InsertTasksRequest) -> Task
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tasks.InsertTasks", method: "tasks/InsertTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("tasklist", distilled.to_value(req.tasklist)), ("previous", distilled.told(req.previous))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_tasks_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +306,7 @@ pub fn list_tasklists(req: ListTasklistsRequest) -> TaskLists
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tasks.ListTasklists", method: "tasks/ListTasklists", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/users/@me/lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasklists_match(f) }, { res, mode => distilled.json_body<TaskLists>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +405,7 @@ pub fn list_tasks(req: ListTasksRequest) -> Tasks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tasks.ListTasks", method: "tasks/ListTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showDeleted", distilled.told(req.show_deleted)), ("pageToken", distilled.told(req.page_token)), ("showAssigned", distilled.told(req.show_assigned)), ("dueMax", distilled.told(req.due_max)), ("completedMax", distilled.told(req.completed_max)), ("tasklist", distilled.to_value(req.tasklist)), ("completedMin", distilled.told(req.completed_min)), ("maxResults", distilled.told(req.max_results)), ("updatedMin", distilled.told(req.updated_min)), ("showCompleted", distilled.told(req.show_completed)), ("dueMin", distilled.told(req.due_min)), ("showHidden", distilled.told(req.show_hidden))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<Tasks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +485,7 @@ pub fn move_tasks(req: MoveTasksRequest) -> Task
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tasks.MoveTasks", method: "tasks/MoveTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks/{task}/move")), ("gcp.tasklist", .Str(req.tasklist.clone())), ("gcp.task", .Str(req.task.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist)), ("previous", distilled.told(req.previous)), ("parent", distilled.told(req.parent)), ("task", distilled.to_value(req.task)), ("destinationTasklist", distilled.told(req.destination_tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_tasks_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +529,7 @@ pub fn patch_tasklists(req: PatchTasklistsRequest) -> TaskList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tasks.PatchTasklists", method: "tasks/PatchTasklists", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/users/@me/lists/{tasklist}")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_tasklists_match(f) }, { res, mode => distilled.json_body<TaskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +587,7 @@ pub fn patch_tasks(req: PatchTasksRequest) -> Task
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tasks.PatchTasks", method: "tasks/PatchTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks/{task}")), ("gcp.tasklist", .Str(req.tasklist.clone())), ("gcp.task", .Str(req.task.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist)), ("task", distilled.to_value(req.task))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_tasks_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +631,7 @@ pub fn update_tasklists(req: UpdateTasklistsRequest) -> TaskList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tasks.UpdateTasklists", method: "tasks/UpdateTasklists", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/users/@me/lists/{tasklist}")), ("gcp.tasklist", .Str(req.tasklist.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tasklists_match(f) }, { res, mode => distilled.json_body<TaskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +689,7 @@ pub fn update_tasks(req: UpdateTasksRequest) -> Task
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tasks.UpdateTasks", method: "tasks/UpdateTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("tasks")), ("url.template", .Str("tasks/v1/lists/{tasklist}/tasks/{task}")), ("gcp.tasklist", .Str(req.tasklist.clone())), ("gcp.task", .Str(req.task.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tasklist", distilled.to_value(req.tasklist)), ("task", distilled.to_value(req.task))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tasks_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -34,6 +34,7 @@ pub fn execute_query(req: ExecuteQueryRequest) -> QueryResults
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.ExecuteQuery", method: "MonitorOperationalInsights/ExecuteQuery", system: "azure-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/query")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn execute_query_with_resource_id(req: ExecuteQueryWithResourceIdRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.ExecuteQueryWithResourceId", method: "MonitorOperationalInsights/ExecuteQueryWithResourceId", system: "azure-api", attributes: [("url.template", .Str("/{resourceId+}/query")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("resourceId", distilled.to_value(req.resource_id)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> MetadataResults
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.GetMetadata", method: "MonitorOperationalInsights/GetMetadata", system: "azure-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/metadata")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn get_query(req: GetQueryRequest) -> QueryResults
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.GetQuery", method: "MonitorOperationalInsights/GetQuery", system: "azure-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/query")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("query", distilled.to_value(req.query)), ("timespan", distilled.told(req.timespan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn get_query_with_resource_id(req: GetQueryWithResourceIdRequest) -> QueryRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.GetQueryWithResourceId", method: "MonitorOperationalInsights/GetQueryWithResourceId", system: "azure-api", attributes: [("url.template", .Str("/{resourceId+}/query")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("resourceId", distilled.to_value(req.resource_id)), ("query", distilled.to_value(req.query)), ("timespan", distilled.told(req.timespan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn post_metadata(req: PostMetadataRequest) -> MetadataResults
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.PostMetadata", method: "MonitorOperationalInsights/PostMetadata", system: "azure-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/metadata")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -183,6 +189,7 @@ pub fn query_batch(req: QueryBatchRequest) -> BatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MonitorOperationalInsights.QueryBatch", method: "MonitorOperationalInsights/QueryBatch", system: "azure-api", attributes: [("url.template", .Str("/$$batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

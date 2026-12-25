@@ -40,6 +40,7 @@ pub fn activate_experiment(req: ActivateExperimentRequest) -> Experiment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ActivateExperiment", method: "Experiments/ActivateExperiment", system: "whop-api", attributes: [("url.template", .Str("/experiments/{id}/activate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_experiment(req: CreateExperimentRequest) -> Experiment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateExperiment", method: "Experiments/CreateExperiment", system: "whop-api", attributes: [("url.template", .Str("/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn end_experiment(req: EndExperimentRequest) -> Experiment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.EndExperiment", method: "Experiments/EndExperiment", system: "whop-api", attributes: [("url.template", .Str("/experiments/{id}/end")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => end_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn evaluate_experiment_exposures(req: EvaluateExperimentExposuresRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.EvaluateExperimentExposures", method: "Experiments/EvaluateExperimentExposures", system: "whop-api", attributes: [("url.template", .Str("/experiments/exposures"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subject", distilled.told(req.subject)), ("related_resource", distilled.told(req.related_resource)), ("flag_key", distilled.told(req.flag_key)), ("flag_keys", distilled.told(req.flag_keys)), ("account_id", distilled.told(req.account_id)), ("properties", distilled.told(req.properties)), ("log_exposure", distilled.told(req.log_exposure))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<EvaluateExperimentExposuresResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -194,6 +198,7 @@ pub fn get_experiment(req: GetExperimentRequest) -> Experiment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetExperiment", method: "Experiments/GetExperiment", system: "whop-api", attributes: [("url.template", .Str("/experiments/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +234,7 @@ pub fn get_experiment_results(req: GetExperimentResultsRequest) -> GetExperiment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetExperimentResults", method: "Experiments/GetExperimentResults", system: "whop-api", attributes: [("url.template", .Str("/experiments/{id}/results")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_results_match(f) }, { res, mode => distilled.json_body<GetExperimentResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +285,7 @@ pub fn list_experiments(req: ListExperimentsRequest) -> ListExperimentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListExperiments", method: "Experiments/ListExperiments", system: "whop-api", attributes: [("url.template", .Str("/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("related_resource", distilled.told(req.related_resource)), ("status", distilled.told(req.status)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiments_match(f) }, { res, mode => distilled.json_body<ListExperimentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +351,7 @@ pub fn pause_experiment(req: PauseExperimentRequest) -> Experiment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.PauseExperiment", method: "Experiments/PauseExperiment", system: "whop-api", attributes: [("url.template", .Str("/experiments/{id}/pause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +391,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> Experiment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateExperiment", method: "Experiments/UpdateExperiment", system: "whop-api", attributes: [("url.template", .Str("/experiments/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

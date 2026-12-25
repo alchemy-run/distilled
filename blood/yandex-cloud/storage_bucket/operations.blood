@@ -32,6 +32,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBucket", method: "BucketService/CreateBucket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_inventory_configuration(req: CreateInventoryConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateInventoryConfiguration", method: "BucketService/CreateInventoryConfiguration", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{bucket}/{id}:createInventoryConfiguration")), ("yandex_cloud.bucket", .Str(req.bucket.clone())), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateInventoryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> DeleteBucketResponse
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBucket", method: "BucketService/DeleteBucket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn delete_https_config(req: DeleteHTTPSConfigRequest) -> DeleteHTTPSConfigRe
     target.push(":deleteHttpsConfig")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteHTTPSConfig", method: "BucketService/DeleteHTTPSConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}:deleteHttpsConfig")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteHTTPSConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -106,6 +110,7 @@ pub fn delete_inventory_configuration(req: DeleteInventoryConfigurationRequest) 
     target.push(":deleteInventoryConfiguration")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteInventoryConfiguration", method: "BucketService/DeleteInventoryConfiguration", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{bucket}/{id}:deleteInventoryConfiguration")), ("yandex_cloud.bucket", .Str(req.bucket.clone())), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteInventoryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBucket", method: "BucketService/GetBucket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +146,7 @@ pub fn get_https_config(req: GetHTTPSConfigRequest) -> GetHTTPSConfigResponse
     target.push(":getHttpsConfig")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetHTTPSConfig", method: "BucketService/GetHTTPSConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}:getHttpsConfig")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetHTTPSConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -158,6 +165,7 @@ pub fn get_inventory_configuration(req: GetInventoryConfigurationRequest) -> Get
     target.push(":getInventoryConfiguration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetInventoryConfiguration", method: "BucketService/GetInventoryConfiguration", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{bucket}/{id}:getInventoryConfiguration")), ("yandex_cloud.bucket", .Str(req.bucket.clone())), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket", distilled.to_value(req.bucket)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetInventoryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -174,6 +182,7 @@ pub fn get_stats(req: GetStatsRequest) -> GetStatsResponse
     target.push(":getStats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStats", method: "BucketService/GetStats", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}:getStats")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -196,6 +205,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "BucketService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -255,6 +265,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> ListBucketsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBuckets", method: "BucketService/ListBuckets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -308,6 +319,7 @@ pub fn list_inventory_configurations(req: ListInventoryConfigurationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListInventoryConfigurations", method: "BucketService/ListInventoryConfigurations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{bucket}:listInventoryConfigurations")), ("yandex_cloud.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket", distilled.to_value(req.bucket)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListInventoryConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -364,6 +376,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "BucketService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -388,6 +401,7 @@ pub fn set_https_config(req: SetHTTPSConfigRequest) -> SetHTTPSConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetHTTPSConfig", method: "BucketService/SetHTTPSConfig", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}:setHttpsConfig")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetHTTPSConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -411,6 +425,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "BucketService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -448,6 +463,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> UpdateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateBucket", method: "BucketService/UpdateBucket", system: "yandex-cloud-api", attributes: [("url.template", .Str("/storage/v1/buckets/{name}")), ("yandex_cloud.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

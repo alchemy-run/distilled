@@ -37,6 +37,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> CreateVolumeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateVolume", method: "Volumes/CreateVolume", system: "hetzner-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteVolume", method: "Volumes/DeleteVolume", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn get_volume(req: GetVolumeRequest) -> GetVolumeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetVolume", method: "Volumes/GetVolume", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> ListVolumesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListVolumes", method: "Volumes/ListVolumes", system: "hetzner-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("sort", distilled.told(req.sort)), ("name", distilled.told(req.name)), ("label_selector", distilled.told(req.label_selector)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> UpdateVolumeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/volumes/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateVolume", method: "Volumes/UpdateVolume", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

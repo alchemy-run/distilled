@@ -22,6 +22,7 @@ pub fn get_dispute_alert(req: GetDisputeAlertRequest) -> DisputeAlert
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetDisputeAlert", method: "DisputeAlerts/GetDisputeAlert", system: "whop-api", attributes: [("url.template", .Str("/dispute_alerts/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dispute_alert_match(f) }, { res, mode => distilled.json_body<DisputeAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn list_dispute_alerts(req: ListDisputeAlertsRequest) -> ListDisputeAlertsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListDisputeAlerts", method: "DisputeAlerts/ListDisputeAlerts", system: "whop-api", attributes: [("url.template", .Str("/dispute_alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("payment_id", distilled.told(req.payment_id)), ("type", distilled.told(req.r#type)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dispute_alerts_match(f) }, { res, mode => distilled.json_body<ListDisputeAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDomain", method: "Domains/CreateDomain", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -77,6 +78,7 @@ pub fn create_federation_configuration(req: CreateFederationConfigurationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateFederationConfiguration", method: "Domains/CreateFederationConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/federationConfiguration")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateFederationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -105,6 +107,7 @@ pub fn create_service_configuration_records(req: CreateServiceConfigurationRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateServiceConfigurationRecords", method: "Domains/CreateServiceConfigurationRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/serviceConfigurationRecords")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateServiceConfigurationRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -133,6 +136,7 @@ pub fn create_verification_dns_records(req: CreateVerificationDnsRecordsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateVerificationDnsRecords", method: "Domains/CreateVerificationDnsRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verificationDnsRecords")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateVerificationDnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDomain", method: "Domains/DeleteDomain", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn delete_federation_configuration(req: DeleteFederationConfigurationRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFederationConfiguration", method: "Domains/DeleteFederationConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/federationConfiguration/{internalDomainFederationId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.internal_domain_federation_id", .Str(req.internal_domain_federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("internalDomainFederationId", distilled.to_value(req.internal_domain_federation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -199,6 +205,7 @@ pub fn delete_force(req: DeleteForceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteForce", method: "Domains/DeleteForce", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/forceDelete")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn delete_service_configuration_records(req: DeleteServiceConfigurationRecor
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteServiceConfigurationRecords", method: "Domains/DeleteServiceConfigurationRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/serviceConfigurationRecords/{domainDnsRecordId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.domain_dns_record_id", .Str(req.domain_dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("domainDnsRecordId", distilled.to_value(req.domain_dns_record_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -241,6 +249,7 @@ pub fn delete_verification_dns_records(req: DeleteVerificationDnsRecordsRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteVerificationDnsRecords", method: "Domains/DeleteVerificationDnsRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verificationDnsRecords/{domainDnsRecordId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.domain_dns_record_id", .Str(req.domain_dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("domainDnsRecordId", distilled.to_value(req.domain_dns_record_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -261,6 +270,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Domains/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -286,6 +296,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDomain", method: "Domains/GetDomain", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -316,6 +327,7 @@ pub fn get_domain_name_references(req: GetDomainNameReferencesRequest) -> GetDom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDomainNameReferences", method: "Domains/GetDomainNameReferences", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/domainNameReferences/{directoryObjectId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDomainNameReferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -338,6 +350,7 @@ pub fn get_domain_name_references_count(req: GetDomainNameReferencesCountRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDomainNameReferencesCount", method: "Domains/GetDomainNameReferencesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/domainNameReferences/$$count")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -366,6 +379,7 @@ pub fn get_federation_configuration(req: GetFederationConfigurationRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFederationConfiguration", method: "Domains/GetFederationConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/federationConfiguration/{internalDomainFederationId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.internal_domain_federation_id", .Str(req.internal_domain_federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("internalDomainFederationId", distilled.to_value(req.internal_domain_federation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFederationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -388,6 +402,7 @@ pub fn get_federation_configuration_count(req: GetFederationConfigurationCountRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFederationConfigurationCount", method: "Domains/GetFederationConfigurationCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/federationConfiguration/$$count")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -414,6 +429,7 @@ pub fn get_root_domain(req: GetRootDomainRequest) -> GetRootDomainResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRootDomain", method: "Domains/GetRootDomain", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/rootDomain")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRootDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -443,6 +459,7 @@ pub fn get_service_configuration_records(req: GetServiceConfigurationRecordsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceConfigurationRecords", method: "Domains/GetServiceConfigurationRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/serviceConfigurationRecords/{domainDnsRecordId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.domain_dns_record_id", .Str(req.domain_dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("domainDnsRecordId", distilled.to_value(req.domain_dns_record_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetServiceConfigurationRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -465,6 +482,7 @@ pub fn get_service_configuration_records_count(req: GetServiceConfigurationRecor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceConfigurationRecordsCount", method: "Domains/GetServiceConfigurationRecordsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/serviceConfigurationRecords/$$count")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -494,6 +512,7 @@ pub fn get_verification_dns_records(req: GetVerificationDnsRecordsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVerificationDnsRecords", method: "Domains/GetVerificationDnsRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verificationDnsRecords/{domainDnsRecordId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.domain_dns_record_id", .Str(req.domain_dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("domainDnsRecordId", distilled.to_value(req.domain_dns_record_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetVerificationDnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -516,6 +535,7 @@ pub fn get_verification_dns_records_count(req: GetVerificationDnsRecordsCountReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVerificationDnsRecordsCount", method: "Domains/GetVerificationDnsRecordsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verificationDnsRecords/$$count")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -561,6 +581,7 @@ pub fn list_domain(req: ListDomainRequest) -> ListDomainResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDomain", method: "Domains/ListDomain", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -643,6 +664,7 @@ pub fn list_domain_name_references(req: ListDomainNameReferencesRequest) -> List
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDomainNameReferences", method: "Domains/ListDomainNameReferences", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/domainNameReferences")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDomainNameReferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -725,6 +747,7 @@ pub fn list_federation_configuration(req: ListFederationConfigurationRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListFederationConfiguration", method: "Domains/ListFederationConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/federationConfiguration")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListFederationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -808,6 +831,7 @@ pub fn list_service_configuration_records(req: ListServiceConfigurationRecordsRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListServiceConfigurationRecords", method: "Domains/ListServiceConfigurationRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/serviceConfigurationRecords")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListServiceConfigurationRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -896,6 +920,7 @@ pub fn list_verification_dns_records(req: ListVerificationDnsRecordsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListVerificationDnsRecords", method: "Domains/ListVerificationDnsRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verificationDnsRecords")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListVerificationDnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -947,6 +972,7 @@ pub fn promote(req: PromoteRequest) -> PromoteResponse
     target.push("/promote")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Promote", method: "Domains/Promote", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/promote")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<PromoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -982,6 +1008,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDomain", method: "Domains/UpdateDomain", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1021,6 +1048,7 @@ pub fn update_federation_configuration(req: UpdateFederationConfigurationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFederationConfiguration", method: "Domains/UpdateFederationConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/federationConfiguration/{internalDomainFederationId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.internal_domain_federation_id", .Str(req.internal_domain_federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("internalDomainFederationId", distilled.to_value(req.internal_domain_federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFederationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1050,6 +1078,7 @@ pub fn update_service_configuration_records(req: UpdateServiceConfigurationRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateServiceConfigurationRecords", method: "Domains/UpdateServiceConfigurationRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/serviceConfigurationRecords/{domainDnsRecordId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.domain_dns_record_id", .Str(req.domain_dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("domainDnsRecordId", distilled.to_value(req.domain_dns_record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceConfigurationRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1079,6 +1108,7 @@ pub fn update_verification_dns_records(req: UpdateVerificationDnsRecordsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateVerificationDnsRecords", method: "Domains/UpdateVerificationDnsRecords", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verificationDnsRecords/{domainDnsRecordId}")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone())), ("microsoft_graph.domain_dns_record_id", .Str(req.domain_dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id)), ("domainDnsRecordId", distilled.to_value(req.domain_dns_record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateVerificationDnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1096,6 +1126,7 @@ pub fn verify(req: VerifyRequest) -> Option<Domain>
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Verify", method: "Domains/Verify", system: "microsoft-graph-api", attributes: [("url.template", .Str("/domains/{domainId}/verify")), ("microsoft_graph.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Domain>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

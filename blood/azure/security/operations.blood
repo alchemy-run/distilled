@@ -22,6 +22,7 @@ pub fn cancel_defender_for_storage_malware_scan(req: CancelDefenderForStorageMal
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Security.CancelDefenderForStorageMalwareScan", method: "Security/CancelDefenderForStorageMalwareScan", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/malwareScans/{scanId}/cancelMalwareScan")), ("azure.resource_provider.namespace", .Str("Microsoft.Security")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.setting_name", .Str(req.setting_name.clone())), ("azure.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("settingName", distilled.to_value(req.setting_name)), ("scanId", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CancelDefenderForStorageMalwareScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_defender_for_storage(req: CreateDefenderForStorageRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Security.CreateDefenderForStorage", method: "Security/CreateDefenderForStorage", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Security")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateDefenderForStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn get_defender_for_storage(req: GetDefenderForStorageRequest) -> GetDefende
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Security.GetDefenderForStorage", method: "Security/GetDefenderForStorage", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Security")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDefenderForStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_defender_for_storage_malware_scan(req: GetDefenderForStorageMalwareSc
     distilled.push_query(mut target, "api-version", "2026-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Security.GetDefenderForStorageMalwareScan", method: "Security/GetDefenderForStorageMalwareScan", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/malwareScans/{scanId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Security")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.setting_name", .Str(req.setting_name.clone())), ("azure.scan_id", .Str(req.scan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("settingName", distilled.to_value(req.setting_name)), ("scanId", distilled.to_value(req.scan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDefenderForStorageMalwareScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn list_defender_for_storage(req: ListDefenderForStorageRequest) -> Defender
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-09-01")? }
     let op = described(distilled.Operation { name: "Security.ListDefenderForStorage", method: "Security/ListDefenderForStorage", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.Security")), ("azure.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DefenderForStorageSettingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn start_defender_for_storage_malware_scan(req: StartDefenderForStorageMalwa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Security.StartDefenderForStorageMalwareScan", method: "Security/StartDefenderForStorageMalwareScan", system: "azure-api", attributes: [("url.template", .Str("/{resourceId}/providers/Microsoft.Security/defenderForStorageSettings/{settingName}/startMalwareScan")), ("azure.resource_provider.namespace", .Str("Microsoft.Security")), ("azure.resource_id", .Str(req.resource_id.clone())), ("azure.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartDefenderForStorageMalwareScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

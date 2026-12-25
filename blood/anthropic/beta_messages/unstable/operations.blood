@@ -35,6 +35,7 @@ pub fn cancel_message_batch(req: CancelMessageBatchRequest) -> BetaMessageBatch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.CancelMessageBatch", method: "BetaMessages/CancelMessageBatch", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/batches/{message_batch_id}/cancel")), ("anthropic.message_batch_id", .Str(req.message_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_batch_id", distilled.to_value(req.message_batch_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaMessageBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -87,6 +88,7 @@ pub fn count_message_tokens(req: CountMessageTokensRequest) -> BetaCountMessageT
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CountMessageTokens", method: "BetaMessages/CountMessageTokens", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/count_tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-user-profile-id", distilled.told(req.anthropic_user_profile_id)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaCountMessageTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -151,6 +153,7 @@ pub fn create_message(req: CreateMessageRequest) -> BetaMessage
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateMessage", method: "BetaMessages/CreateMessage", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-user-profile-id", distilled.told(req.anthropic_user_profile_id)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization_token", "token"], ["fallback_credit_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -190,6 +193,7 @@ pub fn create_message_batch(req: CreateMessageBatchRequest) -> BetaMessageBatch
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateMessageBatch", method: "BetaMessages/CreateMessageBatch", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-user-profile-id", distilled.told(req.anthropic_user_profile_id)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["authorization_token", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaMessageBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -220,6 +224,7 @@ pub fn delete_message_batch(req: DeleteMessageBatchRequest) -> BetaDeleteMessage
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteMessageBatch", method: "BetaMessages/DeleteMessageBatch", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/batches/{message_batch_id}")), ("anthropic.message_batch_id", .Str(req.message_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_batch_id", distilled.to_value(req.message_batch_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaDeleteMessageBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -250,6 +255,7 @@ pub fn get_message_batch(req: GetMessageBatchRequest) -> BetaMessageBatch
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetMessageBatch", method: "BetaMessages/GetMessageBatch", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/batches/{message_batch_id}")), ("anthropic.message_batch_id", .Str(req.message_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_batch_id", distilled.to_value(req.message_batch_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaMessageBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -283,6 +289,7 @@ pub fn get_message_batch_results(req: GetMessageBatchResultsRequest, f: ([u8]) -
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Anthropic.GetMessageBatchResults", method: "BetaMessages/GetMessageBatchResults", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/batches/{message_batch_id}/results")), ("anthropic.message_batch_id", .Str(req.message_batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_batch_id", distilled.to_value(req.message_batch_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => anthropic.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -320,6 +327,7 @@ pub fn list_message_batches(req: ListMessageBatchesRequest) -> BetaListResponseM
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListMessageBatches", method: "BetaMessages/ListMessageBatches", system: "anthropic-api", attributes: [("url.template", .Str("/v1/messages/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListResponseMessageBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

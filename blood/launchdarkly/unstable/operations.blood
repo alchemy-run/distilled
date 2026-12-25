@@ -28,6 +28,7 @@ pub fn associate_repositories_and_projects(req: AssociateRepositoriesAndProjects
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.AssociateRepositoriesAndProjects", method: "LaunchDarkly/AssociateRepositoriesAndProjects", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/repositories/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_repositories_and_projects_match(f) }, { res, mode => distilled.json_body<InsightsRepositoryProjectCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_big_segment_store_integration(req: CreateBigSegmentStoreIntegratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateBigSegmentStoreIntegration", method: "LaunchDarkly/CreateBigSegmentStoreIntegration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/big-segment-store/{projectKey}/{environmentKey}/{integrationKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_big_segment_store_integration_match(f) }, { res, mode => distilled.json_body<BigSegmentStoreIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_deployment_event(req: CreateDeploymentEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateDeploymentEvent", method: "LaunchDarkly/CreateDeploymentEvent", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/deployment-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn create_flag_import_configuration(req: CreateFlagImportConfigurationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateFlagImportConfiguration", method: "LaunchDarkly/CreateFlagImportConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/flag-import/{projectKey}/{integrationKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("integrationKey", distilled.to_value(req.integration_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flag_import_configuration_match(f) }, { res, mode => distilled.json_body<FlagImportIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn create_flag_link(req: CreateFlagLinkRequest) -> FlagLinkRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateFlagLink", method: "LaunchDarkly/CreateFlagLink", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/flag-links/projects/{projectKey}/flags/{featureFlagKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flag_link_match(f) }, { res, mode => distilled.json_body<FlagLinkRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn create_flag_release_plan(req: CreateFlagReleasePlanRequest) -> FlagReleas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateFlagReleasePlan", method: "LaunchDarkly/CreateFlagReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flag-release-plans")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flag_release_plan_match(f) }, { res, mode => distilled.json_body<FlagReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +304,7 @@ pub fn create_insight_group(req: CreateInsightGroupRequest) -> InsightGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateInsightGroup", method: "LaunchDarkly/CreateInsightGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/insights/group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => create_insight_group_match(f) }, { res, mode => distilled.json_body<InsightGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +348,7 @@ pub fn create_integration_configuration(req: CreateIntegrationConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateIntegrationConfiguration", method: "LaunchDarkly/CreateIntegrationConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-configurations/keys/{integrationKey}")), ("launchdarkly.integration_key", .Str(req.integration_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationKey", distilled.to_value(req.integration_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_configuration_match(f) }, { res, mode => distilled.json_body<IntegrationConfigurationsRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +390,7 @@ pub fn create_integration_delivery_configuration(req: CreateIntegrationDeliveryC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateIntegrationDeliveryConfiguration", method: "LaunchDarkly/CreateIntegrationDeliveryConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore/{projectKey}/{environmentKey}/{integrationKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_delivery_configuration_match(f) }, { res, mode => distilled.json_body<IntegrationDeliveryConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +425,7 @@ pub fn create_ip_allowlist_entry(req: CreateIpAllowlistEntryRequest) -> IpAllowl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateIpAllowlistEntry", method: "LaunchDarkly/CreateIpAllowlistEntry", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/account/ip-allowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ip_allowlist_entry_match(f) }, { res, mode => distilled.json_body<IpAllowlistEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +467,7 @@ pub fn create_metric_group(req: CreateMetricGroupRequest) -> MetricGroupRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.CreateMetricGroup", method: "LaunchDarkly/CreateMetricGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/metric-groups")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_metric_group_match(f) }, { res, mode => distilled.json_body<MetricGroupRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +497,7 @@ pub fn delete_agent_graph(req: DeleteAgentGraphRequest) -> ()
     distilled.push_label(mut target, "graphKey", req.graph_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteAgentGraph", method: "LaunchDarkly/DeleteAgentGraph", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/agent-graphs/{graphKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.graph_key", .Str(req.graph_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("graphKey", distilled.to_value(req.graph_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_graph_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +531,7 @@ pub fn delete_agent_optimization_run(req: DeleteAgentOptimizationRunRequest) -> 
     distilled.push_label(mut target, "runId", req.run_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteAgentOptimizationRun", method: "LaunchDarkly/DeleteAgentOptimizationRun", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/agent-optimizations/{optimizationKey}/runs/{runId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.optimization_key", .Str(req.optimization_key.clone())), ("launchdarkly.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("optimizationKey", distilled.to_value(req.optimization_key)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_optimization_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +557,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "applicationKey", req.application_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteApplication", method: "LaunchDarkly/DeleteApplication", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications/{applicationKey}")), ("launchdarkly.application_key", .Str(req.application_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +585,7 @@ pub fn delete_application_version(req: DeleteApplicationVersionRequest) -> ()
     distilled.push_label(mut target, "versionKey", req.version_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteApplicationVersion", method: "LaunchDarkly/DeleteApplicationVersion", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications/{applicationKey}/versions/{versionKey}")), ("launchdarkly.application_key", .Str(req.application_key.clone())), ("launchdarkly.version_key", .Str(req.version_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key)), ("versionKey", distilled.to_value(req.version_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +619,7 @@ pub fn delete_big_segment_store_integration(req: DeleteBigSegmentStoreIntegratio
     distilled.push_label(mut target, "integrationId", req.integration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteBigSegmentStoreIntegration", method: "LaunchDarkly/DeleteBigSegmentStoreIntegration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/big-segment-store/{projectKey}/{environmentKey}/{integrationKey}/{integrationId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_big_segment_store_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +653,7 @@ pub fn delete_context(req: DeleteContextRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteContext", method: "LaunchDarkly/DeleteContext", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/contexts/{kind}/{key}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.kind", .Str(req.kind.clone())), ("launchdarkly.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("kind", distilled.to_value(req.kind)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_context_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +685,7 @@ pub fn delete_default_environment_release_plan(req: DeleteDefaultEnvironmentRele
     target.push("/default-release-plan")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteDefaultEnvironmentReleasePlan", method: "LaunchDarkly/DeleteDefaultEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/default-release-plan")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_default_environment_release_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +720,7 @@ pub fn delete_environment_release_plan(req: DeleteEnvironmentReleasePlanRequest)
     distilled.push_label(mut target, "releasePlanKey", req.release_plan_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteEnvironmentReleasePlan", method: "LaunchDarkly/DeleteEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/release-plans/{releasePlanKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.release_plan_key", .Str(req.release_plan_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("releasePlanKey", distilled.to_value(req.release_plan_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_release_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +755,7 @@ pub fn delete_flag_import_configuration(req: DeleteFlagImportConfigurationReques
     distilled.push_label(mut target, "integrationId", req.integration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteFlagImportConfiguration", method: "LaunchDarkly/DeleteFlagImportConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/flag-import/{projectKey}/{integrationKey}/{integrationId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flag_import_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +787,7 @@ pub fn delete_flag_link(req: DeleteFlagLinkRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteFlagLink", method: "LaunchDarkly/DeleteFlagLink", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/flag-links/projects/{projectKey}/flags/{featureFlagKey}/{id}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flag_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +816,7 @@ pub fn delete_flag_release_plan(req: DeleteFlagReleasePlanRequest) -> ()
     distilled.push_label(mut target, "planKey", req.plan_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteFlagReleasePlan", method: "LaunchDarkly/DeleteFlagReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flag-release-plans/{planKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.plan_key", .Str(req.plan_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("planKey", distilled.to_value(req.plan_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flag_release_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +843,7 @@ pub fn delete_insight_group(req: DeleteInsightGroupRequest) -> ()
     distilled.push_label(mut target, "insightGroupKey", req.insight_group_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteInsightGroup", method: "LaunchDarkly/DeleteInsightGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/insights/groups/{insightGroupKey}")), ("launchdarkly.insight_group_key", .Str(req.insight_group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("insightGroupKey", distilled.to_value(req.insight_group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_insight_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +875,7 @@ pub fn delete_integration_configuration(req: DeleteIntegrationConfigurationReque
     distilled.push_label(mut target, "integrationConfigurationId", req.integration_configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteIntegrationConfiguration", method: "LaunchDarkly/DeleteIntegrationConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-configurations/{integrationConfigurationId}")), ("launchdarkly.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +909,7 @@ pub fn delete_integration_delivery_configuration(req: DeleteIntegrationDeliveryC
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteIntegrationDeliveryConfiguration", method: "LaunchDarkly/DeleteIntegrationDeliveryConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore/{projectKey}/{environmentKey}/{integrationKey}/{id}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_delivery_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +938,7 @@ pub fn delete_ip_allowlist_entry(req: DeleteIpAllowlistEntryRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteIpAllowlistEntry", method: "LaunchDarkly/DeleteIpAllowlistEntry", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/account/ip-allowlist/{id}")), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_allowlist_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +969,7 @@ pub fn delete_metric_group(req: DeleteMetricGroupRequest) -> ()
     distilled.push_label(mut target, "metricGroupKey", req.metric_group_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteMetricGroup", method: "LaunchDarkly/DeleteMetricGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/metric-groups/{metricGroupKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.metric_group_key", .Str(req.metric_group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("metricGroupKey", distilled.to_value(req.metric_group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_metric_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +999,7 @@ pub fn delete_repository_project(req: DeleteRepositoryProjectRequest) -> ()
     distilled.push_label(mut target, "projectKey", req.project_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteRepositoryProject", method: "LaunchDarkly/DeleteRepositoryProject", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/repositories/{repositoryKey}/projects/{projectKey}")), ("launchdarkly.repository_key", .Str(req.repository_key.clone())), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repositoryKey", distilled.to_value(req.repository_key)), ("projectKey", distilled.to_value(req.project_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1032,7 @@ pub fn delete_sdk_key_by_key(req: DeleteSdkKeyByKeyRequest) -> ()
     distilled.push_label(mut target, "sdkKeyKey", req.sdk_key_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.DeleteSdkKeyByKey", method: "LaunchDarkly/DeleteSdkKeyByKey", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/sdk-keys/{sdkKeyKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.sdk_key_key", .Str(req.sdk_key_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("sdkKeyKey", distilled.to_value(req.sdk_key_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sdk_key_by_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1063,7 @@ pub fn get_agent_graph(req: GetAgentGraphRequest) -> AgentGraph
     distilled.push_label(mut target, "graphKey", req.graph_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetAgentGraph", method: "LaunchDarkly/GetAgentGraph", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/agent-graphs/{graphKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.graph_key", .Str(req.graph_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("graphKey", distilled.to_value(req.graph_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_graph_match(f) }, { res, mode => distilled.json_body<AgentGraph>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1121,7 @@ pub fn get_ai_runs_usage(req: GetAIRunsUsageRequest) -> SeriesListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetAIRunsUsage", method: "LaunchDarkly/GetAIRunsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/ai-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("sdkName", distilled.told(req.sdk_name)), ("sdkVersion", distilled.told(req.sdk_version)), ("sdkType", distilled.told(req.sdk_type)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_runs_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1124,6 +1155,7 @@ pub fn get_all_integration_configurations(req: GetAllIntegrationConfigurationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetAllIntegrationConfigurations", method: "LaunchDarkly/GetAllIntegrationConfigurations", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-configurations/keys/{integrationKey}")), ("launchdarkly.integration_key", .Str(req.integration_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationKey", distilled.to_value(req.integration_key)), ("includePending", distilled.told(req.include_pending))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_integration_configurations_match(f) }, { res, mode => distilled.json_body<IntegrationConfigurationCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1191,7 @@ pub fn get_application(req: GetApplicationRequest) -> ApplicationRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetApplication", method: "LaunchDarkly/GetApplication", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications/{applicationKey}")), ("launchdarkly.application_key", .Str(req.application_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<ApplicationRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1238,7 @@ pub fn get_applications(req: GetApplicationsRequest) -> ApplicationCollectionRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetApplications", method: "LaunchDarkly/GetApplications", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("sort", distilled.told(req.sort)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_applications_match(f) }, { res, mode => distilled.json_body<ApplicationCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1280,7 @@ pub fn get_application_versions(req: GetApplicationVersionsRequest) -> Applicati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetApplicationVersions", method: "LaunchDarkly/GetApplicationVersions", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications/{applicationKey}/versions")), ("launchdarkly.application_key", .Str(req.application_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_versions_match(f) }, { res, mode => distilled.json_body<ApplicationVersionsCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1284,6 +1319,7 @@ pub fn get_approval_request_settings(req: GetApprovalRequestSettingsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetApprovalRequestSettings", method: "LaunchDarkly/GetApprovalRequestSettings", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/approval-requests/projects/{projectKey}/settings")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("resourceKind", distilled.told(req.resource_kind)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approval_request_settings_match(f) }, { res, mode => distilled.json_body<Map<str, ApprovalRequestSettingWithEnvs>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1352,7 @@ pub fn get_big_segment_store_integration(req: GetBigSegmentStoreIntegrationReque
     distilled.push_label(mut target, "integrationId", req.integration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetBigSegmentStoreIntegration", method: "LaunchDarkly/GetBigSegmentStoreIntegration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/big-segment-store/{projectKey}/{environmentKey}/{integrationKey}/{integrationId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_big_segment_store_integration_match(f) }, { res, mode => distilled.json_body<BigSegmentStoreIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1340,6 +1377,7 @@ pub fn get_big_segment_store_integrations(req: GetBigSegmentStoreIntegrationsReq
     let target: str = "/api/v2/integration-capabilities/big-segment-store"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetBigSegmentStoreIntegrations", method: "LaunchDarkly/GetBigSegmentStoreIntegrations", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/big-segment-store"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_big_segment_store_integrations_match(f) }, { res, mode => distilled.json_body<BigSegmentStoreIntegrationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1398,6 +1436,7 @@ pub fn get_contexts_clientside_usage(req: GetContextsClientsideUsageRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetContextsClientsideUsage", method: "LaunchDarkly/GetContextsClientsideUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/clientside-contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("contextKind", distilled.told(req.context_kind)), ("sdkName", distilled.told(req.sdk_name)), ("anonymous", distilled.told(req.anonymous)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contexts_clientside_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1456,6 +1495,7 @@ pub fn get_contexts_serverside_usage(req: GetContextsServersideUsageRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetContextsServersideUsage", method: "LaunchDarkly/GetContextsServersideUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/serverside-contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("contextKind", distilled.told(req.context_kind)), ("sdkName", distilled.told(req.sdk_name)), ("anonymous", distilled.told(req.anonymous)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contexts_serverside_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1556,7 @@ pub fn get_contexts_total_usage(req: GetContextsTotalUsageRequest) -> SeriesList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetContextsTotalUsage", method: "LaunchDarkly/GetContextsTotalUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/total-contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("contextKind", distilled.told(req.context_kind)), ("sdkName", distilled.told(req.sdk_name)), ("sdkType", distilled.told(req.sdk_type)), ("anonymous", distilled.told(req.anonymous)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contexts_total_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1573,6 +1614,7 @@ pub fn get_data_export_events_usage(req: GetDataExportEventsUsageRequest) -> Dat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDataExportEventsUsage", method: "LaunchDarkly/GetDataExportEventsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/data-export-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("eventKind", distilled.told(req.event_kind)), ("destinationKind", distilled.told(req.destination_kind)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_export_events_usage_match(f) }, { res, mode => distilled.json_body<DataExportSeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1666,7 @@ pub fn get_data_export_project_ranking(req: GetDataExportProjectRankingRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDataExportProjectRanking", method: "LaunchDarkly/GetDataExportProjectRanking", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/data-export-events/projects/ranking"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("source", distilled.told(req.source)), ("dimension", distilled.told(req.dimension)), ("projectKey", distilled.told(req.project_key)), ("search", distilled.told(req.search)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_export_project_ranking_match(f) }, { res, mode => distilled.json_body<DataExportProjectRankingRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1698,7 @@ pub fn get_default_environment_release_plan(req: GetDefaultEnvironmentReleasePla
     target.push("/default-release-plan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDefaultEnvironmentReleasePlan", method: "LaunchDarkly/GetDefaultEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/default-release-plan")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_environment_release_plan_match(f) }, { res, mode => distilled.json_body<EnvironmentReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1734,7 @@ pub fn get_dependent_flags(req: GetDependentFlagsRequest) -> MultiEnvironmentDep
     target.push("/dependent-flags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDependentFlags", method: "LaunchDarkly/GetDependentFlags", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/flags/{projectKey}/{featureFlagKey}/dependent-flags")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dependent_flags_match(f) }, { res, mode => distilled.json_body<MultiEnvironmentDependentFlags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1771,7 @@ pub fn get_dependent_flags_by_env(req: GetDependentFlagsByEnvRequest) -> Depende
     target.push("/dependent-flags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDependentFlagsByEnv", method: "LaunchDarkly/GetDependentFlagsByEnv", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/flags/{projectKey}/{environmentKey}/{featureFlagKey}/dependent-flags")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dependent_flags_by_env_match(f) }, { res, mode => distilled.json_body<DependentFlagsByEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1763,6 +1809,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> DeploymentRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDeployment", method: "LaunchDarkly/GetDeployment", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/deployments/{deploymentID}")), ("launchdarkly.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentID", distilled.to_value(req.deployment_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<DeploymentRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1823,6 +1870,7 @@ pub fn get_deployment_frequency_chart(req: GetDeploymentFrequencyChartRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDeploymentFrequencyChart", method: "LaunchDarkly/GetDeploymentFrequencyChart", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/charts/deployments/frequency"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("bucketType", distilled.told(req.bucket_type)), ("bucketMs", distilled.told(req.bucket_ms)), ("groupBy", distilled.told(req.group_by)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_frequency_chart_match(f) }, { res, mode => distilled.json_body<InsightsChart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1884,6 +1932,7 @@ pub fn get_deployments(req: GetDeploymentsRequest) -> DeploymentCollectionRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetDeployments", method: "LaunchDarkly/GetDeployments", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("kind", distilled.told(req.kind)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployments_match(f) }, { res, mode => distilled.json_body<DeploymentCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1976,7 @@ pub fn get_environment_release(req: GetEnvironmentReleaseRequest) -> Environment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetEnvironmentRelease", method: "LaunchDarkly/GetEnvironmentRelease", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flags/{flagKey}/environments/{environmentKey}/releases/{releaseId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.flag_key", .Str(req.flag_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.release_id", .Str(req.release_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("flagKey", distilled.to_value(req.flag_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("releaseId", distilled.to_value(req.release_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_release_match(f) }, { res, mode => distilled.json_body<EnvironmentRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1958,6 +2008,7 @@ pub fn get_environment_release_plan(req: GetEnvironmentReleasePlanRequest) -> En
     distilled.push_label(mut target, "releasePlanKey", req.release_plan_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetEnvironmentReleasePlan", method: "LaunchDarkly/GetEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/release-plans/{releasePlanKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.release_plan_key", .Str(req.release_plan_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("releasePlanKey", distilled.to_value(req.release_plan_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_release_plan_match(f) }, { res, mode => distilled.json_body<EnvironmentReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2048,7 @@ pub fn get_environment_release_plans(req: GetEnvironmentReleasePlansRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetEnvironmentReleasePlans", method: "LaunchDarkly/GetEnvironmentReleasePlans", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/release-plans")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_release_plans_match(f) }, { res, mode => distilled.json_body<EnvironmentReleasePlans>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2045,6 +2097,7 @@ pub fn get_evaluations_usage(req: GetEvaluationsUsageRequest) -> SeriesListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetEvaluationsUsage", method: "LaunchDarkly/GetEvaluationsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/evaluations/{projectKey}/{environmentKey}/{featureFlagKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("tz", distilled.told(req.tz))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evaluations_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2135,7 @@ pub fn get_events_usage(req: GetEventsUsageRequest) -> SeriesListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetEventsUsage", method: "LaunchDarkly/GetEventsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/events/{type}")), ("launchdarkly.type", .Str(req.r#type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_events_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2136,6 +2190,7 @@ pub fn get_experimentation_events_usage(req: GetExperimentationEventsUsageReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetExperimentationEventsUsage", method: "LaunchDarkly/GetExperimentationEventsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/experimentation-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("eventKey", distilled.told(req.event_key)), ("eventKind", distilled.told(req.event_kind)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimentation_events_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2186,6 +2241,7 @@ pub fn get_experimentation_keys_usage(req: GetExperimentationKeysUsageRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetExperimentationKeysUsage", method: "LaunchDarkly/GetExperimentationKeysUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/experimentation-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("experimentId", distilled.told(req.experiment_id)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experimentation_keys_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2251,6 +2307,7 @@ pub fn get_flag_events(req: GetFlagEventsRequest) -> FlagEventCollectionRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetFlagEvents", method: "LaunchDarkly/GetFlagEvents", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/flag-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("query", distilled.told(req.query)), ("impactSize", distilled.told(req.impact_size)), ("hasExperiments", distilled.told(req.has_experiments)), ("global", distilled.told(req.global)), ("expand", distilled.told(req.expand)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_events_match(f) }, { res, mode => distilled.json_body<FlagEventCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2285,6 +2342,7 @@ pub fn get_flag_import_configuration(req: GetFlagImportConfigurationRequest) -> 
     distilled.push_label(mut target, "integrationId", req.integration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetFlagImportConfiguration", method: "LaunchDarkly/GetFlagImportConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/flag-import/{projectKey}/{integrationKey}/{integrationId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_import_configuration_match(f) }, { res, mode => distilled.json_body<FlagImportIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2313,6 +2371,7 @@ pub fn get_flag_import_configurations(req: GetFlagImportConfigurationsRequest) -
     let target: str = "/api/v2/integration-capabilities/flag-import"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetFlagImportConfigurations", method: "LaunchDarkly/GetFlagImportConfigurations", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/flag-import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_import_configurations_match(f) }, { res, mode => distilled.json_body<FlagImportIntegrationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2341,6 +2400,7 @@ pub fn get_flag_links(req: GetFlagLinksRequest) -> FlagLinkCollectionRep
     distilled.push_label(mut target, "featureFlagKey", req.feature_flag_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetFlagLinks", method: "LaunchDarkly/GetFlagLinks", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/flag-links/projects/{projectKey}/flags/{featureFlagKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_links_match(f) }, { res, mode => distilled.json_body<FlagLinkCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2368,6 +2428,7 @@ pub fn get_flag_release_plan(req: GetFlagReleasePlanRequest) -> FlagReleasePlan
     distilled.push_label(mut target, "planKey", req.plan_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetFlagReleasePlan", method: "LaunchDarkly/GetFlagReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flag-release-plans/{planKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.plan_key", .Str(req.plan_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("planKey", distilled.to_value(req.plan_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_release_plan_match(f) }, { res, mode => distilled.json_body<FlagReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2460,7 @@ pub fn get_flag_status_chart(req: GetFlagStatusChartRequest) -> InsightsChart
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetFlagStatusChart", method: "LaunchDarkly/GetFlagStatusChart", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/charts/flags/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("applicationKey", distilled.told(req.application_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_flag_status_chart_match(f) }, { res, mode => distilled.json_body<InsightsChart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2497,7 @@ pub fn get_insight_group(req: GetInsightGroupRequest) -> InsightGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetInsightGroup", method: "LaunchDarkly/GetInsightGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/insights/groups/{insightGroupKey}")), ("launchdarkly.insight_group_key", .Str(req.insight_group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("insightGroupKey", distilled.to_value(req.insight_group_key)), ("expand", distilled.told(req.expand))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_insight_group_match(f) }, { res, mode => distilled.json_body<InsightGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2483,6 +2546,7 @@ pub fn get_insight_groups(req: GetInsightGroupsRequest) -> InsightGroupCollectio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetInsightGroups", method: "LaunchDarkly/GetInsightGroups", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/insights/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("sort", distilled.told(req.sort)), ("query", distilled.told(req.query)), ("expand", distilled.told(req.expand))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_insight_groups_match(f) }, { res, mode => distilled.json_body<InsightGroupCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2580,7 @@ pub fn get_insights_repositories(req: GetInsightsRepositoriesRequest) -> Insight
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetInsightsRepositories", method: "LaunchDarkly/GetInsightsRepositories", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_repositories_match(f) }, { res, mode => distilled.json_body<InsightsRepositoryCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2612,7 @@ pub fn get_insights_scores(req: GetInsightsScoresRequest) -> InsightScores
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetInsightsScores", method: "LaunchDarkly/GetInsightsScores", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/insights/scores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("applicationKey", distilled.told(req.application_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_scores_match(f) }, { res, mode => distilled.json_body<InsightScores>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2577,6 +2643,7 @@ pub fn get_integration_configuration(req: GetIntegrationConfigurationRequest) ->
     distilled.push_label(mut target, "integrationConfigurationId", req.integration_configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetIntegrationConfiguration", method: "LaunchDarkly/GetIntegrationConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-configurations/{integrationConfigurationId}")), ("launchdarkly.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_configuration_match(f) }, { res, mode => distilled.json_body<IntegrationConfigurationsRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2672,7 @@ pub fn get_integration_delivery_configuration_by_environment(req: GetIntegration
     distilled.push_label(mut target, "environmentKey", req.environment_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetIntegrationDeliveryConfigurationByEnvironment", method: "LaunchDarkly/GetIntegrationDeliveryConfigurationByEnvironment", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore/{projectKey}/{environmentKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_delivery_configuration_by_environment_match(f) }, { res, mode => distilled.json_body<IntegrationDeliveryConfigurationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2635,6 +2703,7 @@ pub fn get_integration_delivery_configuration_by_id(req: GetIntegrationDeliveryC
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetIntegrationDeliveryConfigurationById", method: "LaunchDarkly/GetIntegrationDeliveryConfigurationById", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore/{projectKey}/{environmentKey}/{integrationKey}/{id}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_delivery_configuration_by_id_match(f) }, { res, mode => distilled.json_body<IntegrationDeliveryConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2658,6 +2727,7 @@ pub fn get_integration_delivery_configurations(req: GetIntegrationDeliveryConfig
     let target: str = "/api/v2/integration-capabilities/featureStore"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetIntegrationDeliveryConfigurations", method: "LaunchDarkly/GetIntegrationDeliveryConfigurations", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_delivery_configurations_match(f) }, { res, mode => distilled.json_body<IntegrationDeliveryConfigurationCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2690,6 +2760,7 @@ pub fn get_ip_allowlist(req: GetIpAllowlistRequest) -> IpAllowlistResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetIpAllowlist", method: "LaunchDarkly/GetIpAllowlist", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/account/ip-allowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ip_allowlist_match(f) }, { res, mode => distilled.json_body<IpAllowlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2741,6 +2812,7 @@ pub fn get_lead_time_chart(req: GetLeadTimeChartRequest) -> InsightsChart
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetLeadTimeChart", method: "LaunchDarkly/GetLeadTimeChart", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/charts/lead-time"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("bucketType", distilled.told(req.bucket_type)), ("bucketMs", distilled.told(req.bucket_ms)), ("groupBy", distilled.told(req.group_by)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lead_time_chart_match(f) }, { res, mode => distilled.json_body<InsightsChart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2798,6 +2870,7 @@ pub fn get_mau_clientside_usage(req: GetMAUClientsideUsageRequest) -> SeriesList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetMAUClientsideUsage", method: "LaunchDarkly/GetMAUClientsideUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/clientside-mau"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("sdkName", distilled.told(req.sdk_name)), ("anonymous", distilled.told(req.anonymous)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mau_clientside_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2836,6 +2909,7 @@ pub fn get_mau_sdks_by_type(req: GetMauSdksByTypeRequest) -> SdkListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetMauSdksByType", method: "LaunchDarkly/GetMauSdksByType", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/mau/sdks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("sdktype", distilled.told(req.sdktype))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mau_sdks_by_type_match(f) }, { res, mode => distilled.json_body<SdkListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2894,6 +2968,7 @@ pub fn get_mau_total_usage(req: GetMAUTotalUsageRequest) -> SeriesListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetMAUTotalUsage", method: "LaunchDarkly/GetMAUTotalUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/total-mau"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("sdkName", distilled.told(req.sdk_name)), ("sdkType", distilled.told(req.sdk_type)), ("anonymous", distilled.told(req.anonymous)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mau_total_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2932,6 +3007,7 @@ pub fn get_metric_group(req: GetMetricGroupRequest) -> MetricGroupRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetMetricGroup", method: "LaunchDarkly/GetMetricGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/metric-groups/{metricGroupKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.metric_group_key", .Str(req.metric_group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("metricGroupKey", distilled.to_value(req.metric_group_key)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_group_match(f) }, { res, mode => distilled.json_body<MetricGroupRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2988,6 +3064,7 @@ pub fn get_metric_groups(req: GetMetricGroupsRequest) -> MetricGroupCollectionRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetMetricGroups", method: "LaunchDarkly/GetMetricGroups", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/metric-groups")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("filter", distilled.told(req.filter)), ("sort", distilled.told(req.sort)), ("expand", distilled.told(req.expand)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_groups_match(f) }, { res, mode => distilled.json_body<MetricGroupCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3030,6 +3107,7 @@ pub fn get_observability_errors_usage(req: GetObservabilityErrorsUsageRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetObservabilityErrorsUsage", method: "LaunchDarkly/GetObservabilityErrorsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/observability/errors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("granularity", distilled.told(req.granularity)), ("aggregationType", distilled.told(req.aggregation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_errors_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3072,6 +3150,7 @@ pub fn get_observability_logs_usage(req: GetObservabilityLogsUsageRequest) -> Se
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetObservabilityLogsUsage", method: "LaunchDarkly/GetObservabilityLogsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/observability/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("granularity", distilled.told(req.granularity)), ("aggregationType", distilled.told(req.aggregation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_logs_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3114,6 +3193,7 @@ pub fn get_observability_metrics_usage(req: GetObservabilityMetricsUsageRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetObservabilityMetricsUsage", method: "LaunchDarkly/GetObservabilityMetricsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/observability/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("granularity", distilled.told(req.granularity)), ("aggregationType", distilled.told(req.aggregation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_metrics_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3156,6 +3236,7 @@ pub fn get_observability_sessions_usage(req: GetObservabilitySessionsUsageReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetObservabilitySessionsUsage", method: "LaunchDarkly/GetObservabilitySessionsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/observability/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("granularity", distilled.told(req.granularity)), ("aggregationType", distilled.told(req.aggregation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_sessions_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3198,6 +3279,7 @@ pub fn get_observability_traces_usage(req: GetObservabilityTracesUsageRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetObservabilityTracesUsage", method: "LaunchDarkly/GetObservabilityTracesUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/observability/traces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("granularity", distilled.told(req.granularity)), ("aggregationType", distilled.told(req.aggregation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_traces_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3241,6 +3323,7 @@ pub fn get_project_sdk_keys(req: GetProjectSdkKeysRequest) -> SdkKeys
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetProjectSdkKeys", method: "LaunchDarkly/GetProjectSdkKeys", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/sdk-keys")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("expand", distilled.told(req.expand)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_sdk_keys_match(f) }, { res, mode => distilled.json_body<SdkKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3308,6 +3391,7 @@ pub fn get_pull_requests(req: GetPullRequestsRequest) -> PullRequestCollectionRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetPullRequests", method: "LaunchDarkly/GetPullRequests", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/pull-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("limit", distilled.told(req.limit)), ("expand", distilled.told(req.expand)), ("sort", distilled.told(req.sort)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pull_requests_match(f) }, { res, mode => distilled.json_body<PullRequestCollectionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3365,6 +3449,7 @@ pub fn get_release_frequency_chart(req: GetReleaseFrequencyChartRequest) -> Insi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetReleaseFrequencyChart", method: "LaunchDarkly/GetReleaseFrequencyChart", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/charts/releases/frequency"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("hasExperiments", distilled.told(req.has_experiments)), ("global", distilled.told(req.global)), ("groupBy", distilled.told(req.group_by)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("bucketType", distilled.told(req.bucket_type)), ("bucketMs", distilled.told(req.bucket_ms)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_release_frequency_chart_match(f) }, { res, mode => distilled.json_body<InsightsChart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3412,6 +3497,7 @@ pub fn get_sdk_all_versions(req: GetSdkAllVersionsRequest) -> Vec<SdkVersionDeta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetSdkAllVersions", method: "LaunchDarkly/GetSdkAllVersions", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/sdk-versions/all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.told(req.environment_id)), ("projectId", distilled.told(req.project_id)), ("sdkName", distilled.told(req.sdk_name)), ("sdkType", distilled.told(req.sdk_type)), ("sdkAppId", distilled.told(req.sdk_app_id)), ("connectionType", distilled.told(req.connection_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_all_versions_match(f) }, { res, mode => distilled.json_body<Vec<SdkVersionDetailsRep>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3442,6 +3528,7 @@ pub fn get_sdk_key_by_key(req: GetSdkKeyByKeyRequest) -> SdkKey
     distilled.push_label(mut target, "sdkKeyKey", req.sdk_key_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetSdkKeyByKey", method: "LaunchDarkly/GetSdkKeyByKey", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/sdk-keys/{sdkKeyKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.sdk_key_key", .Str(req.sdk_key_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("sdkKeyKey", distilled.to_value(req.sdk_key_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_key_by_key_match(f) }, { res, mode => distilled.json_body<SdkKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3485,6 +3572,7 @@ pub fn get_sdk_keys(req: GetSdkKeysRequest) -> SdkKeysForGetSdkKeys
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetSdkKeys", method: "LaunchDarkly/GetSdkKeys", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/sdk-keys")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_keys_match(f) }, { res, mode => distilled.json_body<SdkKeysForGetSdkKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3514,6 +3602,7 @@ pub fn get_sdk_versions_details(req: GetSdkVersionsDetailsRequest) -> Vec<SdkVer
     let target: str = "/api/v2/usage/sdk-versions/details"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetSdkVersionsDetails", method: "LaunchDarkly/GetSdkVersionsDetails", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/sdk-versions/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sdk_versions_details_match(f) }, { res, mode => distilled.json_body<Vec<SdkVersionDetailsRep>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3580,6 +3669,7 @@ pub fn get_service_connections_usage(req: GetServiceConnectionsUsageRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetServiceConnectionsUsage", method: "LaunchDarkly/GetServiceConnectionsUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/service-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("connectionType", distilled.told(req.connection_type)), ("relayVersion", distilled.told(req.relay_version)), ("sdkName", distilled.told(req.sdk_name)), ("sdkVersion", distilled.told(req.sdk_version)), ("sdkType", distilled.told(req.sdk_type)), ("sdkAppId", distilled.told(req.sdk_app_id)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_connections_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRepFloat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3629,6 +3719,7 @@ pub fn get_stale_flags_chart(req: GetStaleFlagsChartRequest) -> InsightsChart
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetStaleFlagsChart", method: "LaunchDarkly/GetStaleFlagsChart", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/charts/flags/stale"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("applicationKey", distilled.told(req.application_key)), ("groupBy", distilled.told(req.group_by)), ("maintainerId", distilled.told(req.maintainer_id)), ("maintainerTeamKey", distilled.told(req.maintainer_team_key)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stale_flags_chart_match(f) }, { res, mode => distilled.json_body<InsightsChart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3668,6 +3759,7 @@ pub fn get_stream_usage(req: GetStreamUsageRequest) -> SeriesListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetStreamUsage", method: "LaunchDarkly/GetStreamUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/streams/{source}")), ("launchdarkly.source", .Str(req.source.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.to_value(req.source)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("tz", distilled.told(req.tz))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3715,6 +3807,7 @@ pub fn get_stream_usage_by_sdk_version(req: GetStreamUsageBySdkVersionRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetStreamUsageBySdkVersion", method: "LaunchDarkly/GetStreamUsageBySdkVersion", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/streams/{source}/bysdkversion")), ("launchdarkly.source", .Str(req.source.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.to_value(req.source)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("tz", distilled.told(req.tz)), ("sdk", distilled.told(req.sdk)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_usage_by_sdk_version_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3743,6 +3836,7 @@ pub fn get_stream_usage_sdkversion(req: GetStreamUsageSdkversionRequest) -> SdkV
     target.push("/sdkversions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetStreamUsageSdkversion", method: "LaunchDarkly/GetStreamUsageSdkversion", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/streams/{source}/sdkversions")), ("launchdarkly.source", .Str(req.source.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.to_value(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_usage_sdkversion_match(f) }, { res, mode => distilled.json_body<SdkVersionListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3783,6 +3877,7 @@ pub fn get_vega_ai_usage(req: GetVegaAIUsageRequest) -> SeriesListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetVegaAIUsage", method: "LaunchDarkly/GetVegaAIUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/vega-ai"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("granularity", distilled.told(req.granularity)), ("aggregationType", distilled.told(req.aggregation_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vega_ai_usage_match(f) }, { res, mode => distilled.json_body<SeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3837,6 +3932,7 @@ pub fn get_warehouse_export_usage(req: GetWarehouseExportUsageRequest) -> DataEx
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.GetWarehouseExportUsage", method: "LaunchDarkly/GetWarehouseExportUsage", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/usage/warehouse-export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("projectKey", distilled.told(req.project_key)), ("environmentKey", distilled.told(req.environment_key)), ("destinationKind", distilled.told(req.destination_kind)), ("destination", distilled.told(req.destination)), ("groupBy", distilled.told(req.group_by)), ("aggregationType", distilled.told(req.aggregation_type)), ("granularity", distilled.told(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_warehouse_export_usage_match(f) }, { res, mode => distilled.json_body<DataExportSeriesListRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3873,6 +3969,7 @@ pub fn list_agent_graphs(req: ListAgentGraphsRequest) -> AgentGraphs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.ListAgentGraphs", method: "LaunchDarkly/ListAgentGraphs", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/agent-graphs")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_graphs_match(f) }, { res, mode => distilled.json_body<AgentGraphs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3923,6 +4020,7 @@ pub fn list_environment_releases(req: ListEnvironmentReleasesRequest) -> Environ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.ListEnvironmentReleases", method: "LaunchDarkly/ListEnvironmentReleases", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flags/{flagKey}/environments/{environmentKey}/releases")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.flag_key", .Str(req.flag_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("flagKey", distilled.to_value(req.flag_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("filter", distilled.told(req.filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("_snapshot", distilled.told(req.snapshot))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_releases_match(f) }, { res, mode => distilled.json_body<EnvironmentReleaseCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3957,6 +4055,7 @@ pub fn list_flag_release_plans(req: ListFlagReleasePlansRequest) -> ListFlagRele
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.ListFlagReleasePlans", method: "LaunchDarkly/ListFlagReleasePlans", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flag-release-plans")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flag_release_plans_match(f) }, { res, mode => distilled.json_body<ListFlagReleasePlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4000,6 +4099,7 @@ pub fn patch_agent_graph(req: PatchAgentGraphRequest) -> AgentGraph
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchAgentGraph", method: "LaunchDarkly/PatchAgentGraph", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/agent-graphs/{graphKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.graph_key", .Str(req.graph_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("graphKey", distilled.to_value(req.graph_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_agent_graph_match(f) }, { res, mode => distilled.json_body<AgentGraph>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4045,6 +4145,7 @@ pub fn patch_approval_request_settings(req: PatchApprovalRequestSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchApprovalRequestSettings", method: "LaunchDarkly/PatchApprovalRequestSettings", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/approval-requests/projects/{projectKey}/settings")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_approval_request_settings_match(f) }, { res, mode => distilled.json_body<Map<str, ApprovalRequestSettingWithEnvs>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4085,6 +4186,7 @@ pub fn patch_big_segment_store_integration(req: PatchBigSegmentStoreIntegrationR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchBigSegmentStoreIntegration", method: "LaunchDarkly/PatchBigSegmentStoreIntegration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/big-segment-store/{projectKey}/{environmentKey}/{integrationKey}/{integrationId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_big_segment_store_integration_match(f) }, { res, mode => distilled.json_body<BigSegmentStoreIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4130,6 +4232,7 @@ pub fn patch_flag_config_approval_request(req: PatchFlagConfigApprovalRequestReq
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchFlagConfigApprovalRequest", method: "LaunchDarkly/PatchFlagConfigApprovalRequest", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flags/{featureFlagKey}/environments/{environmentKey}/approval-requests/{id}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flag_config_approval_request_match(f) }, { res, mode => distilled.json_body<FlagConfigApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4170,6 +4273,7 @@ pub fn patch_flag_import_configuration(req: PatchFlagImportConfigurationRequest)
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchFlagImportConfiguration", method: "LaunchDarkly/PatchFlagImportConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/flag-import/{projectKey}/{integrationKey}/{integrationId}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flag_import_configuration_match(f) }, { res, mode => distilled.json_body<FlagImportIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4204,6 +4308,7 @@ pub fn patch_insight_group(req: PatchInsightGroupRequest) -> InsightGroup
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchInsightGroup", method: "LaunchDarkly/PatchInsightGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/insights/groups/{insightGroupKey}")), ("launchdarkly.insight_group_key", .Str(req.insight_group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("insightGroupKey", distilled.to_value(req.insight_group_key))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_insight_group_match(f) }, { res, mode => distilled.json_body<InsightGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4245,6 +4350,7 @@ pub fn patch_integration_delivery_configuration(req: PatchIntegrationDeliveryCon
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchIntegrationDeliveryConfiguration", method: "LaunchDarkly/PatchIntegrationDeliveryConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore/{projectKey}/{environmentKey}/{integrationKey}/{id}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_integration_delivery_configuration_match(f) }, { res, mode => distilled.json_body<IntegrationDeliveryConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4280,6 +4386,7 @@ pub fn patch_ip_allowlist_config(req: PatchIpAllowlistConfigRequest) -> IpAllowl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchIpAllowlistConfig", method: "LaunchDarkly/PatchIpAllowlistConfig", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/account/ip-allowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_ip_allowlist_config_match(f) }, { res, mode => distilled.json_body<IpAllowlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4313,6 +4420,7 @@ pub fn patch_ip_allowlist_entry(req: PatchIpAllowlistEntryRequest) -> IpAllowlis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchIpAllowlistEntry", method: "LaunchDarkly/PatchIpAllowlistEntry", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/account/ip-allowlist/{id}")), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_ip_allowlist_entry_match(f) }, { res, mode => distilled.json_body<IpAllowlistEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4346,6 +4454,7 @@ pub fn patch_metric_group(req: PatchMetricGroupRequest) -> MetricGroupRep
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchMetricGroup", method: "LaunchDarkly/PatchMetricGroup", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/metric-groups/{metricGroupKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.metric_group_key", .Str(req.metric_group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("metricGroupKey", distilled.to_value(req.metric_group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_metric_group_match(f) }, { res, mode => distilled.json_body<MetricGroupRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4389,6 +4498,7 @@ pub fn patch_sdk_key_by_key(req: PatchSdkKeyByKeyRequest) -> SdkKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PatchSdkKeyByKey", method: "LaunchDarkly/PatchSdkKeyByKey", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/sdk-keys/{sdkKeyKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.sdk_key_key", .Str(req.sdk_key_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("sdkKeyKey", distilled.to_value(req.sdk_key_key)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_sdk_key_by_key_match(f) }, { res, mode => distilled.json_body<SdkKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4429,6 +4539,7 @@ pub fn post_agent_graph(req: PostAgentGraphRequest) -> AgentGraph
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PostAgentGraph", method: "LaunchDarkly/PostAgentGraph", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/agent-graphs")), ("launchdarkly.project_key", .Str(req.project_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_agent_graph_match(f) }, { res, mode => distilled.json_body<AgentGraph>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4473,6 +4584,7 @@ pub fn post_environment_release_plan(req: PostEnvironmentReleasePlanRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PostEnvironmentReleasePlan", method: "LaunchDarkly/PostEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/release-plans")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_environment_release_plan_match(f) }, { res, mode => distilled.json_body<EnvironmentReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4518,6 +4630,7 @@ pub fn post_sdk_key(req: PostSdkKeyRequest) -> SdkKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PostSdkKey", method: "LaunchDarkly/PostSdkKey", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/sdk-keys")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_sdk_key_match(f) }, { res, mode => distilled.json_body<SdkKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4560,6 +4673,7 @@ pub fn put_default_environment_release_plan(req: PutDefaultEnvironmentReleasePla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PutDefaultEnvironmentReleasePlan", method: "LaunchDarkly/PutDefaultEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/default-release-plan")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_default_environment_release_plan_match(f) }, { res, mode => distilled.json_body<EnvironmentReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4611,6 +4725,7 @@ pub fn put_environment_release_plan(req: PutEnvironmentReleasePlanRequest) -> En
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PutEnvironmentReleasePlan", method: "LaunchDarkly/PutEnvironmentReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/release-plans/{releasePlanKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.release_plan_key", .Str(req.release_plan_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("releasePlanKey", distilled.to_value(req.release_plan_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_environment_release_plan_match(f) }, { res, mode => distilled.json_body<EnvironmentReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4654,6 +4769,7 @@ pub fn put_sdk_key_views(req: PutSdkKeyViewsRequest) -> PutSdkKeyViewsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.PutSdkKeyViews", method: "LaunchDarkly/PutSdkKeyViews", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/environments/{environmentKey}/sdk-keys/{sdkKeyKey}/views")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.sdk_key_key", .Str(req.sdk_key_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("sdkKeyKey", distilled.to_value(req.sdk_key_key)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_sdk_key_views_match(f) }, { res, mode => distilled.json_body<PutSdkKeyViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4746,6 +4862,7 @@ pub fn start_environment_release(req: StartEnvironmentReleaseRequest) -> Environ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.StartEnvironmentRelease", method: "LaunchDarkly/StartEnvironmentRelease", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flags/{flagKey}/environments/{environmentKey}/releases")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.flag_key", .Str(req.flag_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("flagKey", distilled.to_value(req.flag_key)), ("environmentKey", distilled.to_value(req.environment_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_environment_release_match(f) }, { res, mode => distilled.json_body<EnvironmentRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4798,6 +4915,7 @@ pub fn stop_environment_release(req: StopEnvironmentReleaseRequest) -> Environme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.StopEnvironmentRelease", method: "LaunchDarkly/StopEnvironmentRelease", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flags/{flagKey}/environments/{environmentKey}/releases/{releaseId}/stop")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.flag_key", .Str(req.flag_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.release_id", .Str(req.release_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("flagKey", distilled.to_value(req.flag_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("releaseId", distilled.to_value(req.release_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_environment_release_match(f) }, { res, mode => distilled.json_body<EnvironmentRelease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4834,6 +4952,7 @@ pub fn trigger_flag_import_job(req: TriggerFlagImportJobRequest) -> ()
     target.push("/trigger")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.TriggerFlagImportJob", method: "LaunchDarkly/TriggerFlagImportJob", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/flag-import/{projectKey}/{integrationKey}/{integrationId}/trigger")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_flag_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4869,6 +4988,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ApplicationRep
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateApplication", method: "LaunchDarkly/UpdateApplication", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications/{applicationKey}")), ("launchdarkly.application_key", .Str(req.application_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<ApplicationRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4904,6 +5024,7 @@ pub fn update_application_version(req: UpdateApplicationVersionRequest) -> Appli
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateApplicationVersion", method: "LaunchDarkly/UpdateApplicationVersion", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/applications/{applicationKey}/versions/{versionKey}")), ("launchdarkly.application_key", .Str(req.application_key.clone())), ("launchdarkly.version_key", .Str(req.version_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key)), ("versionKey", distilled.to_value(req.version_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_version_match(f) }, { res, mode => distilled.json_body<ApplicationVersionRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4952,6 +5073,7 @@ pub fn update_approval_request(req: UpdateApprovalRequestRequest) -> FlagConfigA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateApprovalRequest", method: "LaunchDarkly/UpdateApprovalRequest", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/approval-requests/{id}")), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approval_request_match(f) }, { res, mode => distilled.json_body<FlagConfigApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4986,6 +5108,7 @@ pub fn update_deployment(req: UpdateDeploymentRequest) -> DeploymentRep
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateDeployment", method: "LaunchDarkly/UpdateDeployment", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/engineering-insights/deployments/{deploymentID}")), ("launchdarkly.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentID", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployment_match(f) }, { res, mode => distilled.json_body<DeploymentRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5023,6 +5146,7 @@ pub fn update_flag_link(req: UpdateFlagLinkRequest) -> FlagLinkRep
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateFlagLink", method: "LaunchDarkly/UpdateFlagLink", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/flag-links/projects/{projectKey}/flags/{featureFlagKey}/{id}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.feature_flag_key", .Str(req.feature_flag_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("featureFlagKey", distilled.to_value(req.feature_flag_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flag_link_match(f) }, { res, mode => distilled.json_body<FlagLinkRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5075,6 +5199,7 @@ pub fn update_flag_release_plan(req: UpdateFlagReleasePlanRequest) -> FlagReleas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateFlagReleasePlan", method: "LaunchDarkly/UpdateFlagReleasePlan", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/projects/{projectKey}/flag-release-plans/{planKey}")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.plan_key", .Str(req.plan_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("planKey", distilled.to_value(req.plan_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flag_release_plan_match(f) }, { res, mode => distilled.json_body<FlagReleasePlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5110,6 +5235,7 @@ pub fn update_integration_configuration(req: UpdateIntegrationConfigurationReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateIntegrationConfiguration", method: "LaunchDarkly/UpdateIntegrationConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-configurations/{integrationConfigurationId}")), ("launchdarkly.integration_configuration_id", .Str(req.integration_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationConfigurationId", distilled.to_value(req.integration_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_configuration_match(f) }, { res, mode => distilled.json_body<IntegrationConfigurationsRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5168,6 +5294,7 @@ pub fn update_teams(req: UpdateTeamsRequest) -> BulkEditTeamsRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "LaunchDarkly.UpdateTeams", method: "LaunchDarkly/UpdateTeams", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_teams_match(f) }, { res, mode => distilled.json_body<BulkEditTeamsRep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5203,6 +5330,7 @@ pub fn validate_integration_delivery_configuration(req: ValidateIntegrationDeliv
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "LaunchDarkly.ValidateIntegrationDeliveryConfiguration", method: "LaunchDarkly/ValidateIntegrationDeliveryConfiguration", system: "launchdarkly-api", attributes: [("url.template", .Str("/api/v2/integration-capabilities/featureStore/{projectKey}/{environmentKey}/{integrationKey}/{id}/validate")), ("launchdarkly.project_key", .Str(req.project_key.clone())), ("launchdarkly.environment_key", .Str(req.environment_key.clone())), ("launchdarkly.integration_key", .Str(req.integration_key.clone())), ("launchdarkly.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectKey", distilled.to_value(req.project_key)), ("environmentKey", distilled.to_value(req.environment_key)), ("integrationKey", distilled.to_value(req.integration_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_integration_delivery_configuration_match(f) }, { res, mode => distilled.json_body<IntegrationDeliveryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

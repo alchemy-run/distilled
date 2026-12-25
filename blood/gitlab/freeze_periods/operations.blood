@@ -26,6 +26,7 @@ pub fn create_project_freeze_period(req: CreateProjectFreezePeriodRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectFreezePeriod", method: "GitLabFreezePeriods/CreateProjectFreezePeriod", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/freeze_periods")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFreezePeriod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_project_freeze_period(req: DeleteProjectFreezePeriodRequest) -> AP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/freeze_periods/{freeze_period_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.freeze_period_id", .Int(req.freeze_period_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectFreezePeriod", method: "GitLabFreezePeriods/DeleteProjectFreezePeriod", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("freeze_period_id", distilled.to_value(req.freeze_period_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFreezePeriod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_project_freeze_period(req: GetProjectFreezePeriodRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/freeze_periods/{freeze_period_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.freeze_period_id", .Int(req.freeze_period_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFreezePeriod", method: "GitLabFreezePeriods/GetProjectFreezePeriod", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("freeze_period_id", distilled.to_value(req.freeze_period_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFreezePeriod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -92,6 +95,7 @@ priv fn get_project_freeze_periods_linked(req: GetProjectFreezePeriodsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectFreezePeriods", method: "GitLabFreezePeriods/GetProjectFreezePeriods", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/freeze_periods")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_freeze_periods_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -163,6 +167,7 @@ pub fn put_project_freeze_period(req: PutProjectFreezePeriodRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/freeze_periods/{freeze_period_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.freeze_period_id", .Int(req.freeze_period_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectFreezePeriod", method: "GitLabFreezePeriods/PutProjectFreezePeriod", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("freeze_period_id", distilled.to_value(req.freeze_period_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFreezePeriod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

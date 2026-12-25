@@ -27,6 +27,7 @@ pub fn create_warehouse_expression(req: CreateWarehouseExpressionRequest) -> Dat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseExpression", method: "WarehouseExpressions/CreateWarehouseExpression", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_expressions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataWarehouseExpression>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn get_warehouse_expression(req: GetWarehouseExpressionRequest) -> DataWareh
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseExpression", method: "WarehouseExpressions/GetWarehouseExpression", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_expressions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataWarehouseExpression>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn list_warehouse_expressions(req: ListWarehouseExpressionsRequest) -> Pagin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseExpressions", method: "WarehouseExpressions/ListWarehouseExpressions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_expressions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDataWarehouseExpressionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn update_warehouse_expression(req: UpdateWarehouseExpressionRequest) -> Dat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseExpression", method: "WarehouseExpressions/UpdateWarehouseExpression", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_expressions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataWarehouseExpression>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn update_warehouse_expressions_partial(req: UpdateWarehouseExpressionsParti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseExpressionsPartial", method: "WarehouseExpressions/UpdateWarehouseExpressionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_expressions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataWarehouseExpression>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -144,6 +149,7 @@ pub fn warehouse_expressions_destroy(req: WarehouseExpressionsDestroyRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WarehouseExpressionsDestroy", method: "WarehouseExpressions/WarehouseExpressionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_expressions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

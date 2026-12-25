@@ -27,6 +27,7 @@ pub fn get_bucket_local_upload(req: GetBucketLocalUploadRequest) -> GetBucketLoc
     target.push("/local-uploads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketLocalUpload", method: "R2/GetBucketLocalUpload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_local_upload_match(f) }, { res, mode => distilled.json_body<GetBucketLocalUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn replace_bucket_local_upload(req: ReplaceBucketLocalUploadRequest) -> Opti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceBucketLocalUpload", method: "R2/ReplaceBucketLocalUpload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/local-uploads")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_bucket_local_upload_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -52,6 +52,7 @@ pub fn troubleshoot_iam(req: TroubleshootIamRequest) -> GoogleCloudPolicytrouble
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Policytroubleshooter.TroubleshootIam", method: "policytroubleshooter/TroubleshootIam", system: "gcp-api", attributes: [("gcp.client.service", .Str("policytroubleshooter")), ("url.template", .Str("v3/iam:troubleshoot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => troubleshoot_iam_match(f) }, { res, mode => distilled.json_body<GoogleCloudPolicytroubleshooterIamV3TroubleshootIamPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

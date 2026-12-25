@@ -44,6 +44,7 @@ pub fn batch_get_discoverable_registry_record(req: BatchGetDiscoverableRegistryR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistry.BatchGetDiscoverableRegistryRecord", method: "AgentRegistry/BatchGetDiscoverableRegistryRecord", system: "aws-api", attributes: [("url.template", .Str("/discoverable-records-batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["customMetadata", "data", "description", "downloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_discoverable_registry_record_match(f) }, { res, mode => distilled.json_body<BatchGetDiscoverableRegistryRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn list_discoverable_registry_records(req: ListDiscoverableRegistryRecordsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistry.ListDiscoverableRegistryRecords", method: "AgentRegistry/ListDiscoverableRegistryRecords", system: "aws-api", attributes: [("url.template", .Str("/registries/{registryId}/discoverable-records-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_discoverable_registry_records_match(f) }, { res, mode => distilled.json_body<ListDiscoverableRegistryRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +185,7 @@ pub fn search_discoverable_registry_records(req: SearchDiscoverableRegistryRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentRegistry.SearchDiscoverableRegistryRecords", method: "AgentRegistry/SearchDiscoverableRegistryRecords", system: "aws-api", attributes: [("url.template", .Str("/discoverable-records-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filters", "searchQuery"], ["customMetadata", "data", "description", "downloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => search_discoverable_registry_records_match(f) }, { res, mode => distilled.json_body<SearchDiscoverableRegistryRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

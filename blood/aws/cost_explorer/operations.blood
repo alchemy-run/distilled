@@ -33,6 +33,7 @@ pub fn create_anomaly_monitor(req: CreateAnomalyMonitorRequest) -> CreateAnomaly
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.CreateAnomalyMonitor", method: "CostExplorer/CreateAnomalyMonitor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_anomaly_monitor_match(f) }, { res, mode => distilled.json_body<CreateAnomalyMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_anomaly_subscription(req: CreateAnomalySubscriptionRequest) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.CreateAnomalySubscription", method: "CostExplorer/CreateAnomalySubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_anomaly_subscription_match(f) }, { res, mode => distilled.json_body<CreateAnomalySubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn create_cost_category_definition(req: CreateCostCategoryDefinitionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.CreateCostCategoryDefinition", method: "CostExplorer/CreateCostCategoryDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cost_category_definition_match(f) }, { res, mode => distilled.json_body<CreateCostCategoryDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn delete_anomaly_monitor(req: DeleteAnomalyMonitorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.DeleteAnomalyMonitor", method: "CostExplorer/DeleteAnomalyMonitor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_anomaly_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +180,7 @@ pub fn delete_anomaly_subscription(req: DeleteAnomalySubscriptionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.DeleteAnomalySubscription", method: "CostExplorer/DeleteAnomalySubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_anomaly_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn delete_cost_category_definition(req: DeleteCostCategoryDefinitionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.DeleteCostCategoryDefinition", method: "CostExplorer/DeleteCostCategoryDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cost_category_definition_match(f) }, { res, mode => distilled.json_body<DeleteCostCategoryDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +255,7 @@ pub fn describe_cost_category_definition(req: DescribeCostCategoryDefinitionRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.DescribeCostCategoryDefinition", method: "CostExplorer/DescribeCostCategoryDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cost_category_definition_match(f) }, { res, mode => distilled.json_body<DescribeCostCategoryDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +296,7 @@ pub fn get_anomalies(req: GetAnomaliesRequest) -> GetAnomaliesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetAnomalies", method: "CostExplorer/GetAnomalies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_anomalies_match(f) }, { res, mode => distilled.json_body<GetAnomaliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +368,7 @@ pub fn get_anomaly_monitors(req: GetAnomalyMonitorsRequest) -> GetAnomalyMonitor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetAnomalyMonitors", method: "CostExplorer/GetAnomalyMonitors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_anomaly_monitors_match(f) }, { res, mode => distilled.json_body<GetAnomalyMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +442,7 @@ pub fn get_anomaly_subscriptions(req: GetAnomalySubscriptionsRequest) -> GetAnom
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetAnomalySubscriptions", method: "CostExplorer/GetAnomalySubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_anomaly_subscriptions_match(f) }, { res, mode => distilled.json_body<GetAnomalySubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +514,7 @@ pub fn get_approximate_usage_records(req: GetApproximateUsageRecordsRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetApproximateUsageRecords", method: "CostExplorer/GetApproximateUsageRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approximate_usage_records_match(f) }, { res, mode => distilled.json_body<GetApproximateUsageRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +549,7 @@ pub fn get_commitment_purchase_analysis(req: GetCommitmentPurchaseAnalysisReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCommitmentPurchaseAnalysis", method: "CostExplorer/GetCommitmentPurchaseAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_commitment_purchase_analysis_match(f) }, { res, mode => distilled.json_body<GetCommitmentPurchaseAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +604,7 @@ pub fn get_cost_and_usage(req: GetCostAndUsageRequest) -> GetCostAndUsageRespons
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCostAndUsage", method: "CostExplorer/GetCostAndUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_and_usage_match(f) }, { res, mode => distilled.json_body<GetCostAndUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +655,7 @@ pub fn get_cost_and_usage_comparisons(req: GetCostAndUsageComparisonsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCostAndUsageComparisons", method: "CostExplorer/GetCostAndUsageComparisons", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_and_usage_comparisons_match(f) }, { res, mode => distilled.json_body<GetCostAndUsageComparisonsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +749,7 @@ pub fn get_cost_and_usage_with_resources(req: GetCostAndUsageWithResourcesReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCostAndUsageWithResources", method: "CostExplorer/GetCostAndUsageWithResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_and_usage_with_resources_match(f) }, { res, mode => distilled.json_body<GetCostAndUsageWithResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +802,7 @@ pub fn get_cost_categories(req: GetCostCategoriesRequest) -> GetCostCategoriesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCostCategories", method: "CostExplorer/GetCostCategories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_categories_match(f) }, { res, mode => distilled.json_body<GetCostCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +853,7 @@ pub fn get_cost_comparison_drivers(req: GetCostComparisonDriversRequest) -> GetC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCostComparisonDrivers", method: "CostExplorer/GetCostComparisonDrivers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_comparison_drivers_match(f) }, { res, mode => distilled.json_body<GetCostComparisonDriversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +932,7 @@ pub fn get_cost_forecast(req: GetCostForecastRequest) -> GetCostForecastResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetCostForecast", method: "CostExplorer/GetCostForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cost_forecast_match(f) }, { res, mode => distilled.json_body<GetCostForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +983,7 @@ pub fn get_dimension_values(req: GetDimensionValuesRequest) -> GetDimensionValue
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetDimensionValues", method: "CostExplorer/GetDimensionValues", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dimension_values_match(f) }, { res, mode => distilled.json_body<GetDimensionValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1047,7 @@ pub fn get_reservation_coverage(req: GetReservationCoverageRequest) -> GetReserv
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetReservationCoverage", method: "CostExplorer/GetReservationCoverage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reservation_coverage_match(f) }, { res, mode => distilled.json_body<GetReservationCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1106,7 @@ pub fn get_reservation_purchase_recommendation(req: GetReservationPurchaseRecomm
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetReservationPurchaseRecommendation", method: "CostExplorer/GetReservationPurchaseRecommendation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reservation_purchase_recommendation_match(f) }, { res, mode => distilled.json_body<GetReservationPurchaseRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1185,7 @@ pub fn get_reservation_utilization(req: GetReservationUtilizationRequest) -> Get
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetReservationUtilization", method: "CostExplorer/GetReservationUtilization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reservation_utilization_match(f) }, { res, mode => distilled.json_body<GetReservationUtilizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1231,7 @@ pub fn get_rightsizing_recommendation(req: GetRightsizingRecommendationRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetRightsizingRecommendation", method: "CostExplorer/GetRightsizingRecommendation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rightsizing_recommendation_match(f) }, { res, mode => distilled.json_body<GetRightsizingRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1301,7 @@ pub fn get_savings_plan_purchase_recommendation_details(req: GetSavingsPlanPurch
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetSavingsPlanPurchaseRecommendationDetails", method: "CostExplorer/GetSavingsPlanPurchaseRecommendationDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_savings_plan_purchase_recommendation_details_match(f) }, { res, mode => distilled.json_body<GetSavingsPlanPurchaseRecommendationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1351,7 @@ pub fn get_savings_plans_coverage(req: GetSavingsPlansCoverageRequest) -> GetSav
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetSavingsPlansCoverage", method: "CostExplorer/GetSavingsPlansCoverage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_savings_plans_coverage_match(f) }, { res, mode => distilled.json_body<GetSavingsPlansCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1412,7 @@ pub fn get_savings_plans_purchase_recommendation(req: GetSavingsPlansPurchaseRec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetSavingsPlansPurchaseRecommendation", method: "CostExplorer/GetSavingsPlansPurchaseRecommendation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_savings_plans_purchase_recommendation_match(f) }, { res, mode => distilled.json_body<GetSavingsPlansPurchaseRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1453,7 @@ pub fn get_savings_plans_utilization(req: GetSavingsPlansUtilizationRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetSavingsPlansUtilization", method: "CostExplorer/GetSavingsPlansUtilization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_savings_plans_utilization_match(f) }, { res, mode => distilled.json_body<GetSavingsPlansUtilizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1500,7 @@ pub fn get_savings_plans_utilization_details(req: GetSavingsPlansUtilizationDeta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetSavingsPlansUtilizationDetails", method: "CostExplorer/GetSavingsPlansUtilizationDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_savings_plans_utilization_details_match(f) }, { res, mode => distilled.json_body<GetSavingsPlansUtilizationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1536,6 +1564,7 @@ pub fn get_tags(req: GetTagsRequest) -> GetTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetTags", method: "CostExplorer/GetTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_match(f) }, { res, mode => distilled.json_body<GetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1583,6 +1612,7 @@ pub fn get_usage_forecast(req: GetUsageForecastRequest) -> GetUsageForecastRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.GetUsageForecast", method: "CostExplorer/GetUsageForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_forecast_match(f) }, { res, mode => distilled.json_body<GetUsageForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1653,7 @@ pub fn list_commitment_purchase_analyses(req: ListCommitmentPurchaseAnalysesRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListCommitmentPurchaseAnalyses", method: "CostExplorer/ListCommitmentPurchaseAnalyses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_commitment_purchase_analyses_match(f) }, { res, mode => distilled.json_body<ListCommitmentPurchaseAnalysesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1724,7 @@ pub fn list_cost_allocation_tag_backfill_history(req: ListCostAllocationTagBackf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListCostAllocationTagBackfillHistory", method: "CostExplorer/ListCostAllocationTagBackfillHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cost_allocation_tag_backfill_history_match(f) }, { res, mode => distilled.json_body<ListCostAllocationTagBackfillHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1797,7 @@ pub fn list_cost_allocation_tags(req: ListCostAllocationTagsRequest) -> ListCost
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListCostAllocationTags", method: "CostExplorer/ListCostAllocationTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cost_allocation_tags_match(f) }, { res, mode => distilled.json_body<ListCostAllocationTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1841,6 +1874,7 @@ pub fn list_cost_category_definitions(req: ListCostCategoryDefinitionsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListCostCategoryDefinitions", method: "CostExplorer/ListCostCategoryDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cost_category_definitions_match(f) }, { res, mode => distilled.json_body<ListCostCategoryDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1918,6 +1952,7 @@ pub fn list_cost_category_resource_associations(req: ListCostCategoryResourceAss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListCostCategoryResourceAssociations", method: "CostExplorer/ListCostCategoryResourceAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cost_category_resource_associations_match(f) }, { res, mode => distilled.json_body<ListCostCategoryResourceAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1989,6 +2024,7 @@ pub fn list_savings_plans_purchase_recommendation_generation(req: ListSavingsPla
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListSavingsPlansPurchaseRecommendationGeneration", method: "CostExplorer/ListSavingsPlansPurchaseRecommendationGeneration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_savings_plans_purchase_recommendation_generation_match(f) }, { res, mode => distilled.json_body<ListSavingsPlansPurchaseRecommendationGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2058,6 +2094,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ListTagsForResource", method: "CostExplorer/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2091,6 +2128,7 @@ pub fn provide_anomaly_feedback(req: ProvideAnomalyFeedbackRequest) -> ProvideAn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.ProvideAnomalyFeedback", method: "CostExplorer/ProvideAnomalyFeedback", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => provide_anomaly_feedback_match(f) }, { res, mode => distilled.json_body<ProvideAnomalyFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2165,7 @@ pub fn start_commitment_purchase_analysis(req: StartCommitmentPurchaseAnalysisRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.StartCommitmentPurchaseAnalysis", method: "CostExplorer/StartCommitmentPurchaseAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_commitment_purchase_analysis_match(f) }, { res, mode => distilled.json_body<StartCommitmentPurchaseAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2166,6 +2205,7 @@ pub fn start_cost_allocation_tag_backfill(req: StartCostAllocationTagBackfillReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.StartCostAllocationTagBackfill", method: "CostExplorer/StartCostAllocationTagBackfill", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_cost_allocation_tag_backfill_match(f) }, { res, mode => distilled.json_body<StartCostAllocationTagBackfillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2201,6 +2241,7 @@ pub fn start_savings_plans_purchase_recommendation_generation(req: StartSavingsP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.StartSavingsPlansPurchaseRecommendationGeneration", method: "CostExplorer/StartSavingsPlansPurchaseRecommendationGeneration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_savings_plans_purchase_recommendation_generation_match(f) }, { res, mode => distilled.json_body<StartSavingsPlansPurchaseRecommendationGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2244,6 +2285,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.TagResource", method: "CostExplorer/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2280,6 +2322,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.UntagResource", method: "CostExplorer/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2315,6 +2358,7 @@ pub fn update_anomaly_monitor(req: UpdateAnomalyMonitorRequest) -> UpdateAnomaly
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.UpdateAnomalyMonitor", method: "CostExplorer/UpdateAnomalyMonitor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_anomaly_monitor_match(f) }, { res, mode => distilled.json_body<UpdateAnomalyMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2360,6 +2404,7 @@ pub fn update_anomaly_subscription(req: UpdateAnomalySubscriptionRequest) -> Upd
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.UpdateAnomalySubscription", method: "CostExplorer/UpdateAnomalySubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_anomaly_subscription_match(f) }, { res, mode => distilled.json_body<UpdateAnomalySubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2401,6 +2446,7 @@ pub fn update_cost_allocation_tags_status(req: UpdateCostAllocationTagsStatusReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.UpdateCostAllocationTagsStatus", method: "CostExplorer/UpdateCostAllocationTagsStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cost_allocation_tags_status_match(f) }, { res, mode => distilled.json_body<UpdateCostAllocationTagsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2441,6 +2487,7 @@ pub fn update_cost_category_definition(req: UpdateCostCategoryDefinitionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostExplorer.UpdateCostCategoryDefinition", method: "CostExplorer/UpdateCostCategoryDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cost_category_definition_match(f) }, { res, mode => distilled.json_body<UpdateCostCategoryDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

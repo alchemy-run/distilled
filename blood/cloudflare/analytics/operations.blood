@@ -27,6 +27,7 @@ pub fn get_colo(req: GetColoRequest) -> Option<Vec<ZoneAnalyticsApiDatacenter>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetColo", method: "Analytics/GetColo", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/analytics/colos")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("until", distilled.told(req.until)), ("since", distilled.told(req.since)), ("continuous", distilled.told(req.continuous))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ZoneAnalyticsApiDatacenter>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> GetDashboardResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDashboard", method: "Analytics/GetDashboard", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/analytics/dashboard")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("until", distilled.told(req.until)), ("since", distilled.told(req.since)), ("continuous", distilled.told(req.continuous))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn get_latency(req: GetLatencyRequest) -> Option<std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLatency", method: "Analytics/GetLatency", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/analytics/latency")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("bins", distilled.told(req.bins))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn get_latency_colo(req: GetLatencyColoRequest) -> Option<std.json.Value>
     target.push("/analytics/latency/colos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLatencyColo", method: "Analytics/GetLatencyColo", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/analytics/latency/colos")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn get_sql(req: GetSqlRequest) -> Option<GetSqlResponseResult>
     distilled.push_query(mut target, "query", req.query)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSql", method: "Analytics/GetSql", system: "cloudflare-api", attributes: [("url.template", .Str("/analytics/sql"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<GetSqlResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

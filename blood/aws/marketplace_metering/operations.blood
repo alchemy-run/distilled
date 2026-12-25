@@ -100,6 +100,7 @@ pub fn batch_meter_usage(req: BatchMeterUsageRequest) -> BatchMeterUsageResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceMetering.BatchMeterUsage", method: "MarketplaceMetering/BatchMeterUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_meter_usage_match(f) }, { res, mode => distilled.json_body<BatchMeterUsageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +206,7 @@ pub fn meter_usage(req: MeterUsageRequest) -> MeterUsageResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceMetering.MeterUsage", method: "MarketplaceMetering/MeterUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => meter_usage_match(f) }, { res, mode => distilled.json_body<MeterUsageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +290,7 @@ pub fn register_usage(req: RegisterUsageRequest) -> RegisterUsageResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceMetering.RegisterUsage", method: "MarketplaceMetering/RegisterUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_usage_match(f) }, { res, mode => distilled.json_body<RegisterUsageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +354,7 @@ pub fn resolve_customer(req: ResolveCustomerRequest) -> ResolveCustomerResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceMetering.ResolveCustomer", method: "MarketplaceMetering/ResolveCustomer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_customer_match(f) }, { res, mode => distilled.json_body<ResolveCustomerResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

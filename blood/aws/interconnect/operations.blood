@@ -46,6 +46,7 @@ pub fn accept_connection_proposal(req: AcceptConnectionProposalRequest) -> Accep
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.AcceptConnectionProposal", method: "Interconnect/AcceptConnectionProposal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["activationKey"], ["activationKey"], []) }
     match move distilled.execute(op, to, call, { f => accept_connection_proposal_match(f) }, { res, mode => distilled.json_body<AcceptConnectionProposalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.CreateConnection", method: "Interconnect/CreateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["activationKey"], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<CreateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +157,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> DeleteConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.DeleteConnection", method: "Interconnect/DeleteConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["activationKey"], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<DeleteConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn describe_connection_proposal(req: DescribeConnectionProposalRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.DescribeConnectionProposal", method: "Interconnect/DescribeConnectionProposal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["activationKey"], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connection_proposal_match(f) }, { res, mode => distilled.json_body<DescribeConnectionProposalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +250,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.GetConnection", method: "Interconnect/GetConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["activationKey"], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> GetEnvironmentResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.GetEnvironment", method: "Interconnect/GetEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +345,7 @@ pub fn get_partner_availability_search(req: GetPartnerAvailabilitySearchRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.GetPartnerAvailabilitySearch", method: "Interconnect/GetPartnerAvailabilitySearch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["address", "canonicalAddress"], []) }
     match move distilled.execute(op, to, call, { f => get_partner_availability_search_match(f) }, { res, mode => distilled.json_body<GetPartnerAvailabilitySearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +394,7 @@ pub fn list_attach_points(req: ListAttachPointsRequest) -> ListAttachPointsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.ListAttachPoints", method: "Interconnect/ListAttachPoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attach_points_match(f) }, { res, mode => distilled.json_body<ListAttachPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +483,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> ListConnectionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.ListConnections", method: "Interconnect/ListConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +568,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.ListEnvironments", method: "Interconnect/ListEnvironments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +652,7 @@ pub fn list_partner_availability_searches(req: ListPartnerAvailabilitySearchesRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.ListPartnerAvailabilitySearches", method: "Interconnect/ListPartnerAvailabilitySearches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partner_availability_searches_match(f) }, { res, mode => distilled.json_body<ListPartnerAvailabilitySearchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +733,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.ListTagsForResource", method: "Interconnect/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +789,7 @@ pub fn start_partner_availability_search(req: StartPartnerAvailabilitySearchRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.StartPartnerAvailabilitySearch", method: "Interconnect/StartPartnerAvailabilitySearch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["address"], ["canonicalAddress"], []) }
     match move distilled.execute(op, to, call, { f => start_partner_availability_search_match(f) }, { res, mode => distilled.json_body<StartPartnerAvailabilitySearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +837,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.TagResource", method: "Interconnect/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +885,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.UntagResource", method: "Interconnect/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +936,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Interconnect.UpdateConnection", method: "Interconnect/UpdateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["activationKey"], []) }
     match move distilled.execute(op, to, call, { f => update_connection_match(f) }, { res, mode => distilled.json_body<UpdateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

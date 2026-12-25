@@ -26,6 +26,7 @@ pub fn cancel_payouts_item(req: CancelPayoutsItemRequest) -> PayoutItem
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PayPal.CancelPayoutsItem", method: "PaymentsPayoutsBatchV1/CancelPayoutsItem", system: "paypal-api", attributes: [("url.template", .Str("/v1/payments/payouts-item/{payout_item_id}/cancel")), ("paypal.payout_item_id", .Str(req.payout_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("payout_item_id", distilled.to_value(req.payout_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_payouts_item_match(f) }, { res, mode => distilled.json_body<PayoutItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn get_payout(req: GetPayoutRequest) -> PayoutBatch
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetPayout", method: "PaymentsPayoutsBatchV1/GetPayout", system: "paypal-api", attributes: [("url.template", .Str("/v1/payments/payouts/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("fields", distilled.told(req.fields)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("total_required", distilled.told(req.total_required))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payout_match(f) }, { res, mode => distilled.json_body<PayoutBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_payouts_item(req: GetPayoutsItemRequest) -> PayoutItem
     distilled.push_label(mut target, "payout_item_id", req.payout_item_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetPayoutsItem", method: "PaymentsPayoutsBatchV1/GetPayoutsItem", system: "paypal-api", attributes: [("url.template", .Str("/v1/payments/payouts-item/{payout_item_id}")), ("paypal.payout_item_id", .Str(req.payout_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("payout_item_id", distilled.to_value(req.payout_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payouts_item_match(f) }, { res, mode => distilled.json_body<PayoutItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn post_payout(req: PostPayoutRequest) -> Payout
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.PostPayout", method: "PaymentsPayoutsBatchV1/PostPayout", system: "paypal-api", attributes: [("url.template", .Str("/v1/payments/payouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PayPal-Request-Id", distilled.told(req.pay_pal_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_payout_match(f) }, { res, mode => distilled.json_body<Payout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

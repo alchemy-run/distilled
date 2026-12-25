@@ -64,6 +64,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Npm.CreateToken", method: "Token/CreateToken", system: "npm-api", attributes: [("url.template", .Str("/-/npm/v1/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("npm-otp", distilled.told_secret(true)), ("npm-auth-type", distilled.told(req.npm_auth_type)), ("npm-command", distilled.told(req.npm_command))], ["npm-otp", "password"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +108,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Npm.DeleteToken", method: "Token/DeleteToken", system: "npm-api", attributes: [("url.template", .Str("/-/npm/v1/tokens/token/{token}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true)), ("npm-otp", distilled.told_secret(req.npm_otp is .Some(_))), ("npm-auth-type", distilled.told(req.npm_auth_type)), ("npm-command", distilled.told(req.npm_command))], ["npm-otp", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn list_tokens(req: ListTokensRequest) -> ListTokensResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.ListTokens", method: "Token/ListTokens", system: "npm-api", attributes: [("url.template", .Str("/-/npm/v1/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<ListTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)

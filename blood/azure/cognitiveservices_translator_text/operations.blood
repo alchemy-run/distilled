@@ -30,6 +30,7 @@ pub fn lookup_translator_dictionary(req: LookupTranslatorDictionaryRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.LookupTranslatorDictionary", method: "CognitiveservicesTranslatorText/LookupTranslatorDictionary", system: "azure-api", attributes: [("url.template", .Str("/Dictionary/Lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<DictionaryLookupResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn translator_break_sentence(req: TranslatorBreakSentenceRequest) -> Vec<Bre
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.TranslatorBreakSentence", method: "CognitiveservicesTranslatorText/TranslatorBreakSentence", system: "azure-api", attributes: [("url.template", .Str("/BreakSentence"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Language", distilled.told(req.language)), ("Script", distilled.told(req.script)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<BreakSentenceResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn translator_detect(req: TranslatorDetectRequest) -> Vec<DetectResultItem>
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.TranslatorDetect", method: "CognitiveservicesTranslatorText/TranslatorDetect", system: "azure-api", attributes: [("url.template", .Str("/Detect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<DetectResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn translator_dictionary_examples(req: TranslatorDictionaryExamplesRequest) 
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.TranslatorDictionaryExamples", method: "CognitiveservicesTranslatorText/TranslatorDictionaryExamples", system: "azure-api", attributes: [("url.template", .Str("/Dictionary/Examples"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<DictionaryExampleResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -200,6 +204,7 @@ pub fn translator_languages(req: TranslatorLanguagesRequest) -> LanguagesResult
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.TranslatorLanguages", method: "CognitiveservicesTranslatorText/TranslatorLanguages", system: "azure-api", attributes: [("url.template", .Str("/Languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("scope", distilled.told(req.r#scope)), ("Accept-Language", distilled.told(req.accept_language)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LanguagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -255,6 +260,7 @@ pub fn translator_translate(req: TranslatorTranslateRequest) -> Vec<TranslateRes
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.TranslatorTranslate", method: "CognitiveservicesTranslatorText/TranslatorTranslate", system: "azure-api", attributes: [("url.template", .Str("/translate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("from", distilled.told(req.r#from)), ("to", distilled.to_value(req.to)), ("textType", distilled.told(req.text_type)), ("category", distilled.told(req.category)), ("profanityAction", distilled.told(req.profanity_action)), ("profanityMarker", distilled.told(req.profanity_marker)), ("includeAlignment", distilled.told(req.include_alignment)), ("includeSentenceLength", distilled.told(req.include_sentence_length)), ("suggestedFrom", distilled.told(req.suggested_from)), ("fromScript", distilled.told(req.from_script)), ("toScript", distilled.told(req.to_script)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<TranslateResultAllItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +289,7 @@ pub fn translator_transliterate(req: TranslatorTransliterateRequest) -> Vec<Tran
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesTranslatorText.TranslatorTransliterate", method: "CognitiveservicesTranslatorText/TranslatorTransliterate", system: "azure-api", attributes: [("url.template", .Str("/transliterate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("language", distilled.to_value(req.language)), ("fromScript", distilled.to_value(req.from_script)), ("toScript", distilled.to_value(req.to_script)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<TransliterateResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

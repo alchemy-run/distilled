@@ -32,6 +32,7 @@ pub fn compare_repo(req: CompareRepoRequest) -> CompareOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.CompareRepo", method: "Code/CompareRepo", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/compare")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("base", distilled.told(req.base)), ("head", distilled.told(req.head)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CompareOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn get_merge_preview(req: GetMergePreviewRequest) -> MergePreviewOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMergePreview", method: "Code/GetMergePreview", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/merge-preview")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("base", distilled.told(req.base)), ("head", distilled.told(req.head))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MergePreviewOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn get_repo_commit(req: GetRepoCommitRequest) -> CommitDetailOutputBody
     distilled.push_label(mut target, "sha", req.sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoCommit", method: "Code/GetRepoCommit", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits/{sha}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CommitDetailOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_repo_raw_file(req: GetRepoRawFileRequest) -> ()
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoRawFile", method: "Code/GetRepoRawFile", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/raw")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("ref", distilled.told(req.ref)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn get_repo_tree(req: GetRepoTreeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoTree", method: "Code/GetRepoTree", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/tree")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("ref", distilled.told(req.ref)), ("path", distilled.told(req.path)), ("recursive", distilled.told(req.recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn list_compare_contributors(req: ListCompareContributorsRequest) -> Compare
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListCompareContributors", method: "Code/ListCompareContributors", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/compare/contributors")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("base", distilled.told(req.base)), ("head", distilled.told(req.head))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CompareContributorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -165,6 +171,7 @@ pub fn list_repo_branches(req: ListRepoBranchesRequest) -> BranchesOutputBody
     target.push("/branches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoBranches", method: "Code/ListRepoBranches", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/branches")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BranchesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn list_repo_commit_checks(req: ListRepoCommitChecksRequest) -> CommitChecks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoCommitChecks", method: "Code/ListRepoCommitChecks", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits/{sha}/checks")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sha", distilled.to_value(req.sha)), ("branch", distilled.told(req.branch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CommitChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn list_repo_commits(req: ListRepoCommitsRequest) -> RepoCommitsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoCommits", method: "Code/ListRepoCommits", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("branch", distilled.told(req.branch)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCommitsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -281,6 +290,7 @@ pub fn patch_repo_compare_file(req: PatchRepoCompareFileRequest) -> CompareFileP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.PatchRepoCompareFile", method: "Code/PatchRepoCompareFile", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/compare/files/patch")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("base", distilled.told(req.base)), ("head", distilled.told(req.head)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CompareFilePatchOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -311,6 +321,7 @@ pub fn repo_compare_files(req: RepoCompareFilesRequest) -> CompareFilesOutputBod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.RepoCompareFiles", method: "Code/RepoCompareFiles", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/compare/files")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("base", distilled.told(req.base)), ("head", distilled.told(req.head))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CompareFilesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -343,6 +354,7 @@ pub fn resolve_repo_commit_rows(req: ResolveRepoCommitRowsRequest) -> CommitRows
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ResolveRepoCommitRows", method: "Code/ResolveRepoCommitRows", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits:resolve-rows")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CommitRowsResolveOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

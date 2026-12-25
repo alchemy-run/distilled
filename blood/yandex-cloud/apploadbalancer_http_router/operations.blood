@@ -26,6 +26,7 @@ pub fn create_http_router(req: CreateHttpRouterRequest) -> CreateHttpRouterRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateHttpRouter", method: "HttpRouterService/CreateHttpRouter", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateHttpRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_http_router(req: DeleteHttpRouterRequest) -> DeleteHttpRouterRespo
     distilled.push_label(mut target, "httpRouterId", req.http_router_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteHttpRouter", method: "HttpRouterService/DeleteHttpRouter", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteHttpRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_http_router(req: GetHttpRouterRequest) -> GetHttpRouterResponse
     distilled.push_label(mut target, "httpRouterId", req.http_router_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetHttpRouter", method: "HttpRouterService/GetHttpRouter", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetHttpRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_http_routers(req: ListHttpRoutersRequest) -> ListHttpRoutersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListHttpRouters", method: "HttpRouterService/ListHttpRouters", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListHttpRoutersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "HttpRouterService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/operations")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -199,6 +204,7 @@ pub fn update_http_router(req: UpdateHttpRouterRequest) -> UpdateHttpRouterRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateHttpRouter", method: "HttpRouterService/UpdateHttpRouter", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateHttpRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

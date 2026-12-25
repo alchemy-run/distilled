@@ -43,6 +43,7 @@ pub fn check_endpoint_access(req: CheckEndpointAccessRequest) -> CheckEndpointAc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/inference-endpoints/{namespace}/{endpoint}/auth-check/{perms}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.endpoint", .Str(req.endpoint.clone()))]
     distilled.set_fact(mut facts, "huggingface.perms", .Str(req.perms.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CheckEndpointAccess", method: "InferenceEndpoints/CheckEndpointAccess", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("endpoint", distilled.to_value(req.endpoint)), ("perms", distilled.to_value(req.perms)), ("own", distilled.told(req.own)), ("is_creator", distilled.told(req.is_creator)), ("creator_id", distilled.told(req.creator_id)), ("incur_cost", distilled.told(req.incur_cost)), ("resource_group_id", distilled.told(req.resource_group_id)), ("billed_resource_group_id", distilled.told(req.billed_resource_group_id)), ("repo_id", distilled.told(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CheckEndpointAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -83,6 +84,7 @@ pub fn check_namespace_access(req: CheckNamespaceAccessRequest) -> CheckNamespac
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/inference-endpoints/{namespace}/auth-check/{perms}")), ("huggingface.namespace", .Str(req.r#namespace.clone()))]
     distilled.set_fact(mut facts, "huggingface.perms", .Str(req.perms.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CheckNamespaceAccess", method: "InferenceEndpoints/CheckNamespaceAccess", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("perms", distilled.to_value(req.perms)), ("own", distilled.told(req.own)), ("is_creator", distilled.told(req.is_creator)), ("creator_id", distilled.told(req.creator_id)), ("incur_cost", distilled.told(req.incur_cost)), ("resource_group_id", distilled.told(req.resource_group_id)), ("billed_resource_group_id", distilled.told(req.billed_resource_group_id)), ("repo_id", distilled.told(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CheckNamespaceAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

@@ -47,6 +47,7 @@ pub fn create_ad_group(req: CreateAdGroupRequest) -> AdGroup
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAdGroup", method: "AdGroups/CreateAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ad_group_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn delete_ad_group(req: DeleteAdGroupRequest) -> DeleteAdGroupResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteAdGroup", method: "AdGroups/DeleteAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ad_group_match(f) }, { res, mode => distilled.json_body<DeleteAdGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn duplicate_ad_group(req: DuplicateAdGroupRequest) -> DuplicateAdGroupRespo
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.DuplicateAdGroup", method: "AdGroups/DuplicateAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups/{id}/duplicate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_ad_group_match(f) }, { res, mode => distilled.json_body<DuplicateAdGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn get_ad_group(req: GetAdGroupRequest) -> AdGroup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAdGroup", method: "AdGroups/GetAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("stats_from", distilled.told(req.stats_from)), ("stats_to", distilled.told(req.stats_to)), ("time_zone", distilled.told(req.time_zone)), ("attribution_model", distilled.told(req.attribution_model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ad_group_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn list_ad_groups(req: ListAdGroupsRequest) -> ListAdGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAdGroups", method: "AdGroups/ListAdGroups", system: "whop-api", attributes: [("url.template", .Str("/ad_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("ad_campaign_id", distilled.told(req.ad_campaign_id)), ("ad_campaign_ids", distilled.told(req.ad_campaign_ids)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("stats_from", distilled.told(req.stats_from)), ("stats_to", distilled.told(req.stats_to)), ("time_zone", distilled.told(req.time_zone)), ("attribution_model", distilled.told(req.attribution_model)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListAdGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -275,6 +280,7 @@ pub fn pause_ad_group(req: PauseAdGroupRequest) -> AdGroup
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.PauseAdGroup", method: "AdGroups/PauseAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups/{id}/pause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_ad_group_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +308,7 @@ pub fn unpause_ad_group(req: UnpauseAdGroupRequest) -> AdGroup
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnpauseAdGroup", method: "AdGroups/UnpauseAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups/{id}/unpause")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpause_ad_group_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +355,7 @@ pub fn update_ad_group(req: UpdateAdGroupRequest) -> AdGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateAdGroup", method: "AdGroups/UpdateAdGroup", system: "whop-api", attributes: [("url.template", .Str("/ad_groups/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ad_group_match(f) }, { res, mode => distilled.json_body<AdGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

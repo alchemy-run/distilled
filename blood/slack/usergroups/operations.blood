@@ -43,6 +43,7 @@ pub fn create_usergroup(req: CreateUsergroupRequest) -> CreateUsergroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CreateUsergroup", method: "Usergroups/CreateUsergroup", system: "slack-api", attributes: [("url.template", .Str("/usergroups.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CreateUsergroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -72,6 +73,7 @@ pub fn disable_usergroup(req: DisableUsergroupRequest) -> DisableUsergroupRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DisableUsergroup", method: "Usergroups/DisableUsergroup", system: "slack-api", attributes: [("url.template", .Str("/usergroups.disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DisableUsergroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn enable_usergroup(req: EnableUsergroupRequest) -> EnableUsergroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.EnableUsergroup", method: "Usergroups/EnableUsergroup", system: "slack-api", attributes: [("url.template", .Str("/usergroups.enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<EnableUsergroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -131,6 +134,7 @@ pub fn list_usergroups(req: ListUsergroupsRequest) -> ListUsergroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListUsergroups", method: "Usergroups/ListUsergroups", system: "slack-api", attributes: [("url.template", .Str("/usergroups.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_count", distilled.told(req.include_count)), ("include_disabled", distilled.told(req.include_disabled)), ("include_users", distilled.told(req.include_users)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListUsergroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListUsers", method: "Usergroups/ListUsers", system: "slack-api", attributes: [("url.template", .Str("/usergroups.users.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_disabled", distilled.told(req.include_disabled)), ("usergroup", distilled.to_value(req.usergroup)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateUser", method: "Usergroups/UpdateUser", system: "slack-api", attributes: [("url.template", .Str("/usergroups.users.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -230,6 +236,7 @@ pub fn update_usergroup(req: UpdateUsergroupRequest) -> UpdateUsergroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateUsergroup", method: "Usergroups/UpdateUsergroup", system: "slack-api", attributes: [("url.template", .Str("/usergroups.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateUsergroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

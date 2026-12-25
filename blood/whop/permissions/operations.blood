@@ -27,6 +27,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPermissions", method: "Permissions/ListPermissions", system: "whop-api", attributes: [("url.template", .Str("/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource_id", distilled.to_value(req.resource_id)), ("actions", distilled.told(req.actions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -42,6 +42,7 @@ pub fn create_authentication(req: CreateAuthenticationRequest) -> Authentication
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAuthentication", method: "Git/CreateAuthentication", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/authentications")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_authentication_match(f) }, { res, mode => distilled.json_body<Authentication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateInstance", method: "Git/CreateInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn create_organization_runner(req: CreateOrganizationRunnerRequest) -> Runne
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateOrganizationRunner", method: "Git/CreateOrganizationRunner", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/runners")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_runner_match(f) }, { res, mode => distilled.json_body<Runner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn create_runner(req: CreateRunnerRequest) -> Runner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateRunner", method: "Git/CreateRunner", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/runners")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_runner_match(f) }, { res, mode => distilled.json_body<Runner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn create_user(req: CreateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateUser", method: "Git/CreateUser", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +230,7 @@ pub fn delete_authentication(req: DeleteAuthenticationRequest) -> ()
     distilled.push_label(mut target, "authenticationId", req.authentication_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAuthentication", method: "Git/DeleteAuthentication", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/authentications/{authenticationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.authentication_id", .Str(req.authentication_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("authenticationId", distilled.to_value(req.authentication_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_authentication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +260,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> ()
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteInstance", method: "Git/DeleteInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +294,7 @@ pub fn delete_organization_runner(req: DeleteOrganizationRunnerRequest) -> ()
     distilled.push_label(mut target, "runnerId", req.runner_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteOrganizationRunner", method: "Git/DeleteOrganizationRunner", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/runners/{runnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.org", .Str(req.org.clone())), ("stackit.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("org", distilled.to_value(req.org)), ("runnerId", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +325,7 @@ pub fn delete_runner(req: DeleteRunnerRequest) -> ()
     distilled.push_label(mut target, "runnerId", req.runner_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRunner", method: "Git/DeleteRunner", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("runnerId", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +356,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteUser", method: "Git/DeleteUser", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/users/{username}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +386,7 @@ pub fn get_acls(req: GetAclsRequest) -> Vec<str>
     target.push("/acls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAcls", method: "Git/GetAcls", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/acls")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_acls_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +415,7 @@ pub fn get_authentication(req: GetAuthenticationRequest) -> Authentication
     distilled.push_label(mut target, "authenticationId", req.authentication_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAuthentication", method: "Git/GetAuthentication", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/authentications/{authenticationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.authentication_id", .Str(req.authentication_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("authenticationId", distilled.to_value(req.authentication_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authentication_match(f) }, { res, mode => distilled.json_body<Authentication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +442,7 @@ pub fn get_instance(req: GetInstanceRequest) -> Instance
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetInstance", method: "Git/GetInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +475,7 @@ pub fn get_organizations(req: GetOrganizationsRequest) -> ListOrganizations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrganizations", method: "Git/GetOrganizations", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/organizations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_match(f) }, { res, mode => distilled.json_body<ListOrganizations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +510,7 @@ pub fn get_organization_teams(req: GetOrganizationTeamsRequest) -> ListOrganizat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrganizationTeams", method: "Git/GetOrganizationTeams", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/organizations/{org}/teams")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("org", distilled.to_value(req.org)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_teams_match(f) }, { res, mode => distilled.json_body<ListOrganizationTeams>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +540,7 @@ pub fn get_runner(req: GetRunnerRequest) -> Runner
     distilled.push_label(mut target, "runnerId", req.runner_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetRunner", method: "Git/GetRunner", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("runnerId", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runner_match(f) }, { res, mode => distilled.json_body<Runner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +570,7 @@ pub fn get_user(req: GetUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetUser", method: "Git/GetUser", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/users/{username}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +602,7 @@ pub fn get_users(req: GetUsersRequest) -> ListUsers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetUsers", method: "Git/GetUsers", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<ListUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +629,7 @@ pub fn list_authentication(req: ListAuthenticationRequest) -> AuthenticationList
     target.push("/authentications")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAuthentication", method: "Git/ListAuthentication", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/authentications")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_authentication_match(f) }, { res, mode => distilled.json_body<AuthenticationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +656,7 @@ pub fn list_flavors2(req: ListFlavorsRequest) -> ListFlavors
     target.push("/flavors")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListFlavors2", method: "Git/ListFlavors2", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/flavors")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flavors2_match(f) }, { res, mode => distilled.json_body<ListFlavors>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +682,7 @@ pub fn list_instances2(req: ListInstancesRequest) -> ListInstances
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListInstances2", method: "Git/ListInstances2", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances2_match(f) }, { res, mode => distilled.json_body<ListInstances>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +708,7 @@ pub fn list_runner_families(req: ListRunnerFamiliesRequest) -> RunnerFamilyList
     target.push("/runner-families")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRunnerFamilies", method: "Git/ListRunnerFamilies", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/runner-families")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runner_families_match(f) }, { res, mode => distilled.json_body<RunnerFamilyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +735,7 @@ pub fn list_runner_runtimes(req: ListRunnerRuntimesRequest) -> RunnerRuntimeList
     target.push("/runner-runtimes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRunnerRuntimes", method: "Git/ListRunnerRuntimes", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/runner-runtimes")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runner_runtimes_match(f) }, { res, mode => distilled.json_body<RunnerRuntimeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +764,7 @@ pub fn list_runners(req: ListRunnersRequest) -> RunnerList
     target.push("/runners")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRunners", method: "Git/ListRunners", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/runners")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runners_match(f) }, { res, mode => distilled.json_body<RunnerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -772,6 +796,7 @@ pub fn patch_acls(req: PatchAclsRequest) -> Vec<str>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchAcls", method: "Git/PatchAcls", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/acls")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_acls_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +840,7 @@ pub fn patch_authentication(req: PatchAuthenticationRequest) -> Authentication
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchAuthentication", method: "Git/PatchAuthentication", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/authentications/{authenticationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.authentication_id", .Str(req.authentication_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("authenticationId", distilled.to_value(req.authentication_id))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_authentication_match(f) }, { res, mode => distilled.json_body<Authentication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +878,7 @@ pub fn patch_instance(req: PatchInstanceRequest) -> Instance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchInstance", method: "Git/PatchInstance", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_instance_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +916,7 @@ pub fn patch_runner(req: PatchRunnerRequest) -> Runner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PatchRunner", method: "Git/PatchRunner", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/runners/{runnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("runnerId", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_runner_match(f) }, { res, mode => distilled.json_body<Runner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +955,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateUser", method: "Git/UpdateUser", system: "stackit-api", attributes: [("url.template", .Str("/v1beta/projects/{projectId}/instances/{instanceId}/users/{username}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("instanceId", distilled.to_value(req.instance_id)), ("username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -50,6 +50,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> DeleteKeyResponse
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.DeleteKey", method: "CloudFrontKeyValueStore/DeleteKey", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys/{Key}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn)), ("Key", distilled.to_value(req.key)), ("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => delete_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn describe_key_value_store(req: DescribeKeyValueStoreRequest) -> DescribeKe
     aws.rules.drop_label(mut target, to, named)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.DescribeKeyValueStore", method: "CloudFrontKeyValueStore/DescribeKeyValueStore", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => describe_key_value_store_match(f) }, { res, mode => describe_key_value_store_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn get_key(req: GetKeyRequest) -> GetKeyResponse
     aws.rules.drop_label(mut target, to, named)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.GetKey", method: "CloudFrontKeyValueStore/GetKey", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys/{Key}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn)), ("Key", distilled.to_value(req.key))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<GetKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +190,7 @@ pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     aws.rules.drop_label(mut target, to, named)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.ListKeys", method: "CloudFrontKeyValueStore/ListKeys", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => list_keys_match(f) }, { res, mode => distilled.json_body<ListKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +286,7 @@ pub fn put_key(req: PutKeyRequest) -> PutKeyResponse
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.PutKey", method: "CloudFrontKeyValueStore/PutKey", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys/{Key}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Key", distilled.to_value(req.key)), ("KvsARN", distilled.to_value(req.kvs_arn)), ("If-Match", distilled.to_value(req.if_match))], ["Value"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => put_key_match(f) }, { res, mode => put_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +349,7 @@ pub fn update_keys(req: UpdateKeysRequest) -> UpdateKeysResponse
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFrontKeyValueStore.UpdateKeys", method: "CloudFrontKeyValueStore/UpdateKeys", system: "aws-api", attributes: [("url.template", .Str("/key-value-stores/{KvsARN}/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KvsARN", distilled.to_value(req.kvs_arn)), ("If-Match", distilled.to_value(req.if_match))], ["Value"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_keys_match(f) }, { res, mode => update_keys_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

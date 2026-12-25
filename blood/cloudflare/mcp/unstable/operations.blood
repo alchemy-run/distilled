@@ -37,6 +37,7 @@ pub fn create_portal(req: CreatePortalRequest) -> CreatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePortal", method: "Mcp/CreatePortal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/portals")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_match(f) }, { res, mode => distilled.json_body<CreatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateServer", method: "Mcp/CreateServer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/servers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["auth_credentials", "client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_server_match(f) }, { res, mode => distilled.json_body<CreateServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn delete_portal(req: DeletePortalRequest) -> DeletePortalResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePortal", method: "Mcp/DeletePortal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/portals/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portal_match(f) }, { res, mode => distilled.json_body<DeletePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn delete_server(req: DeleteServerRequest) -> DeleteServerResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteServer", method: "Mcp/DeleteServer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/servers/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_server_match(f) }, { res, mode => distilled.json_body<DeleteServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +173,7 @@ pub fn get_portal_account_tool_call_analytics(req: GetPortalAccountToolCallAnaly
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPortalAccountToolCallAnalytics", method: "Mcp/GetPortalAccountToolCallAnalytics", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/analytics/tool-calls/timeseries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("granularity", distilled.told(req.granularity)), ("aggregate", distilled.told(req.aggregate)), ("tz", distilled.told(req.tz)), ("days", distilled.told(req.days)), ("response_status", distilled.told(req.response_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPortalAccountToolCallAnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -202,6 +207,7 @@ pub fn get_portal_tool_call_analytics(req: GetPortalToolCallAnalyticsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPortalToolCallAnalytics", method: "Mcp/GetPortalToolCallAnalytics", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/analytics/portals/{portal_id}/tool-calls/timeseries")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.portal_id", .Str(req.portal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("portal_id", distilled.to_value(req.portal_id)), ("granularity", distilled.told(req.granularity)), ("aggregate", distilled.told(req.aggregate)), ("tz", distilled.told(req.tz)), ("days", distilled.told(req.days)), ("response_status", distilled.told(req.response_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPortalToolCallAnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -235,6 +241,7 @@ pub fn get_server_tool_call_analytics(req: GetServerToolCallAnalyticsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetServerToolCallAnalytics", method: "Mcp/GetServerToolCallAnalytics", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/analytics/servers/{server_id}/tool-calls/timeseries")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("server_id", distilled.to_value(req.server_id)), ("granularity", distilled.told(req.granularity)), ("aggregate", distilled.told(req.aggregate)), ("tz", distilled.told(req.tz)), ("days", distilled.told(req.days)), ("response_status", distilled.told(req.response_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetServerToolCallAnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -269,6 +276,7 @@ priv fn list_portals_linked(req: ListPortalsRequest) -> (Option<Vec<ListPortalsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPortals", method: "Mcp/ListPortals", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/portals")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portals_match(f) }, { res, mode => list_portals_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +355,7 @@ priv fn list_servers_linked(req: ListServersRequest) -> (Option<Vec<ListServersR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListServers", method: "Mcp/ListServers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/servers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_servers_match(f) }, { res, mode => list_servers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +424,7 @@ pub fn read_portal(req: ReadPortalRequest) -> ReadPortalResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ReadPortal", method: "Mcp/ReadPortal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/portals/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_portal_match(f) }, { res, mode => distilled.json_body<ReadPortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +454,7 @@ pub fn read_server(req: ReadServerRequest) -> ReadServerResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ReadServer", method: "Mcp/ReadServer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/servers/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_server_match(f) }, { res, mode => distilled.json_body<ReadServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +484,7 @@ pub fn resolve_portal_oauth_redirect_uri(req: ResolvePortalOauthRedirectUriReque
     target.push("/effective-redirect-uri")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ResolvePortalOauthRedirectUri", method: "Mcp/ResolvePortalOauthRedirectUri", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/portals/{portal_id}/servers/{server_id}/effective-redirect-uri")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.portal_id", .Str(req.portal_id.clone())), ("cloudflare.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("portal_id", distilled.to_value(req.portal_id)), ("server_id", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ResolvePortalOauthRedirectUriResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -499,6 +511,7 @@ pub fn sync_server(req: SyncServerRequest) -> SyncServerResponse
     target.push("/sync")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.SyncServer", method: "Mcp/SyncServer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/servers/{id}/sync")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_server_match(f) }, { res, mode => distilled.json_body<SyncServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +553,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> UpdatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePortal", method: "Mcp/UpdatePortal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/portals/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_portal_match(f) }, { res, mode => distilled.json_body<UpdatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +597,7 @@ pub fn update_server(req: UpdateServerRequest) -> UpdateServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateServer", method: "Mcp/UpdateServer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/ai-controls/mcp/servers/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], ["auth_credentials", "client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_server_match(f) }, { res, mode => distilled.json_body<UpdateServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -46,6 +46,7 @@ pub fn create_access_point(req: CreateAccessPointRequest) -> CreateAccessPointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.CreateAccessPoint", method: "S3Files/CreateAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/access-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_point_match(f) }, { res, mode => distilled.json_body<CreateAccessPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn create_file_system(req: CreateFileSystemRequest) -> CreateFileSystemRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.CreateFileSystem", method: "S3Files/CreateFileSystem", system: "aws-api", attributes: [("url.template", .Str("/file-systems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_file_system_match(f) }, { res, mode => distilled.json_body<CreateFileSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +150,7 @@ pub fn create_mount_session(req: CreateMountSessionRequest) -> CreateMountSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.CreateMountSession", method: "S3Files/CreateMountSession", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}/mount-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], ["mountToken"], []) }
     match move distilled.execute(op, to, call, { f => create_mount_session_match(f) }, { res, mode => distilled.json_body<CreateMountSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn create_mount_target(req: CreateMountTargetRequest) -> CreateMountTargetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.CreateMountTarget", method: "S3Files/CreateMountTarget", system: "aws-api", attributes: [("url.template", .Str("/mount-targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mount_target_match(f) }, { res, mode => distilled.json_body<CreateMountTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn delete_access_point(req: DeleteAccessPointRequest) -> ()
     distilled.push_label(mut target, "accessPointId", req.access_point_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.DeleteAccessPoint", method: "S3Files/DeleteAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/access-points/{accessPointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPointId", distilled.to_value(req.access_point_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_point_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +283,7 @@ pub fn delete_file_system(req: DeleteFileSystemRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.DeleteFileSystem", method: "S3Files/DeleteFileSystem", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id)), ("forceDelete", distilled.told(req.force_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_system_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +320,7 @@ pub fn delete_file_system_policy(req: DeleteFileSystemPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.DeleteFileSystemPolicy", method: "S3Files/DeleteFileSystemPolicy", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_system_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +357,7 @@ pub fn delete_mount_target(req: DeleteMountTargetRequest) -> ()
     distilled.push_label(mut target, "mountTargetId", req.mount_target_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.DeleteMountTarget", method: "S3Files/DeleteMountTarget", system: "aws-api", attributes: [("url.template", .Str("/mount-targets/{mountTargetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mountTargetId", distilled.to_value(req.mount_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mount_target_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +393,7 @@ pub fn get_access_point(req: GetAccessPointRequest) -> GetAccessPointResponse
     distilled.push_label(mut target, "accessPointId", req.access_point_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.GetAccessPoint", method: "S3Files/GetAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/access-points/{accessPointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPointId", distilled.to_value(req.access_point_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_point_match(f) }, { res, mode => distilled.json_body<GetAccessPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +429,7 @@ pub fn get_file_system(req: GetFileSystemRequest) -> GetFileSystemResponse
     distilled.push_label(mut target, "fileSystemId", req.file_system_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.GetFileSystem", method: "S3Files/GetFileSystem", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_system_match(f) }, { res, mode => distilled.json_body<GetFileSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn get_file_system_policy(req: GetFileSystemPolicyRequest) -> GetFileSystemP
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.GetFileSystemPolicy", method: "S3Files/GetFileSystemPolicy", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_system_policy_match(f) }, { res, mode => distilled.json_body<GetFileSystemPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +501,7 @@ pub fn get_mount_target(req: GetMountTargetRequest) -> GetMountTargetResponse
     distilled.push_label(mut target, "mountTargetId", req.mount_target_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.GetMountTarget", method: "S3Files/GetMountTarget", system: "aws-api", attributes: [("url.template", .Str("/mount-targets/{mountTargetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mountTargetId", distilled.to_value(req.mount_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mount_target_match(f) }, { res, mode => distilled.json_body<GetMountTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +538,7 @@ pub fn get_synchronization_configuration(req: GetSynchronizationConfigurationReq
     target.push("/synchronization-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.GetSynchronizationConfiguration", method: "S3Files/GetSynchronizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}/synchronization-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_synchronization_configuration_match(f) }, { res, mode => distilled.json_body<GetSynchronizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +580,7 @@ pub fn list_access_points(req: ListAccessPointsRequest) -> ListAccessPointsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.ListAccessPoints", method: "S3Files/ListAccessPoints", system: "aws-api", attributes: [("url.template", .Str("/access-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_points_match(f) }, { res, mode => distilled.json_body<ListAccessPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +656,7 @@ pub fn list_file_systems(req: ListFileSystemsRequest) -> ListFileSystemsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.ListFileSystems", method: "S3Files/ListFileSystems", system: "aws-api", attributes: [("url.template", .Str("/file-systems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket", distilled.told(req.bucket)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_systems_match(f) }, { res, mode => distilled.json_body<ListFileSystemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +736,7 @@ pub fn list_mount_targets(req: ListMountTargetsRequest) -> ListMountTargetsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.ListMountTargets", method: "S3Files/ListMountTargets", system: "aws-api", attributes: [("url.template", .Str("/mount-targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.told(req.file_system_id)), ("accessPointId", distilled.told(req.access_point_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mount_targets_match(f) }, { res, mode => distilled.json_body<ListMountTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +811,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.ListTagsForResource", method: "S3Files/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/resource-tags/{resourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +888,7 @@ pub fn put_file_system_policy(req: PutFileSystemPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.PutFileSystemPolicy", method: "S3Files/PutFileSystemPolicy", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_file_system_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +935,7 @@ pub fn put_synchronization_configuration(req: PutSynchronizationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.PutSynchronizationConfiguration", method: "S3Files/PutSynchronizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/file-systems/{fileSystemId}/synchronization-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_synchronization_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +977,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.TagResource", method: "S3Files/TagResource", system: "aws-api", attributes: [("url.template", .Str("/resource-tags/{resourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1013,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.UntagResource", method: "S3Files/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/resource-tags/{resourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1054,7 @@ pub fn update_mount_target(req: UpdateMountTargetRequest) -> UpdateMountTargetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Files.UpdateMountTarget", method: "S3Files/UpdateMountTarget", system: "aws-api", attributes: [("url.template", .Str("/mount-targets/{mountTargetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mountTargetId", distilled.to_value(req.mount_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mount_target_match(f) }, { res, mode => distilled.json_body<UpdateMountTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

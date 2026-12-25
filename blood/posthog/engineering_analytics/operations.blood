@@ -36,6 +36,7 @@ pub fn commit_engineering_analytics_repo_failures(req: CommitEngineeringAnalytic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.CommitEngineeringAnalyticsRepoFailures", method: "EngineeringAnalytics/CommitEngineeringAnalyticsRepoFailures", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/repo_commit_failures/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_engineering_analytics_repo_failures_match(f) }, { res, mode => distilled.json_body<RepoCommitFailures>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn enable_engineering_analytics(req: EnableEngineeringAnalyticsRequest) -> (
     target.push("/engineering_analytics/enable/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.EnableEngineeringAnalytics", method: "EngineeringAnalytics/EnableEngineeringAnalytics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/enable/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn engineering_analytics_attention_pull_requests(req: EngineeringAnalyticsAt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsAttentionPullRequests", method: "EngineeringAnalytics/EngineeringAnalyticsAttentionPullRequests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/attention_pull_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_attention_pull_requests_match(f) }, { res, mode => distilled.json_body<AttentionPullRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn engineering_analytics_author_friction(req: EngineeringAnalyticsAuthorFric
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsAuthorFriction", method: "EngineeringAnalytics/EngineeringAnalyticsAuthorFriction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/author_friction/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("github_team", distilled.told(req.github_team)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_author_friction_match(f) }, { res, mode => distilled.json_body<AuthorFrictionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +161,7 @@ pub fn engineering_analytics_author_friction_detail(req: EngineeringAnalyticsAut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsAuthorFrictionDetail", method: "EngineeringAnalytics/EngineeringAnalyticsAuthorFrictionDetail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/author_friction_detail/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.to_value(req.author)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_author_friction_detail_match(f) }, { res, mode => distilled.json_body<AuthorFrictionDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +204,7 @@ pub fn engineering_analytics_author_llm_spend(req: EngineeringAnalyticsAuthorLlm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsAuthorLlmSpend", method: "EngineeringAnalytics/EngineeringAnalyticsAuthorLlmSpend", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/author_llm_spend/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.to_value(req.author)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_author_llm_spend_match(f) }, { res, mode => distilled.json_body<AuthorLLMSpendList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +244,7 @@ pub fn engineering_analytics_author_workflow_costs(req: EngineeringAnalyticsAuth
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsAuthorWorkflowCosts", method: "EngineeringAnalytics/EngineeringAnalyticsAuthorWorkflowCosts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/author_workflow_costs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.to_value(req.author)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_author_workflow_costs_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowCost>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +292,7 @@ pub fn engineering_analytics_broken_tests(req: EngineeringAnalyticsBrokenTestsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsBrokenTests", method: "EngineeringAnalytics/EngineeringAnalyticsBrokenTests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/broken_tests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id)), ("test", distilled.told(req.r#test))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_broken_tests_match(f) }, { res, mode => distilled.json_body<BrokenTestsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +325,7 @@ pub fn engineering_analytics_ci_cards(req: EngineeringAnalyticsCiCardsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsCiCards", method: "EngineeringAnalytics/EngineeringAnalyticsCiCards", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/ci_cards/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_ci_cards_match(f) }, { res, mode => distilled.json_body<CICardSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +358,7 @@ pub fn engineering_analytics_ci_data_freshness(req: EngineeringAnalyticsCiDataFr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsCiDataFreshness", method: "EngineeringAnalytics/EngineeringAnalyticsCiDataFreshness", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/ci_data_freshness/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo", distilled.to_value(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_ci_data_freshness_match(f) }, { res, mode => distilled.json_body<CIDataFreshness>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +394,7 @@ pub fn engineering_analytics_ci_failure_logs(req: EngineeringAnalyticsCiFailureL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsCiFailureLogs", method: "EngineeringAnalytics/EngineeringAnalyticsCiFailureLogs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/ci_failure_logs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pr_number", distilled.to_value(req.pr_number)), ("repo", distilled.to_value(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_ci_failure_logs_match(f) }, { res, mode => distilled.json_body<CIFailureLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +441,7 @@ pub fn engineering_analytics_ci_timing_context(req: EngineeringAnalyticsCiTiming
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsCiTimingContext", method: "EngineeringAnalytics/EngineeringAnalyticsCiTimingContext", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/ci_timing_context/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("ci_engine", distilled.to_value(req.ci_engine)), ("job_ids", distilled.told(req.job_ids)), ("kind", distilled.to_value(req.kind)), ("repo", distilled.to_value(req.repo)), ("run_attempt", distilled.to_value(req.run_attempt)), ("run_id", distilled.to_value(req.run_id)), ("source_id", distilled.told(req.source_id)), ("step_number", distilled.told(req.step_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_ci_timing_context_match(f) }, { res, mode => distilled.json_body<CITimingContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +475,7 @@ pub fn engineering_analytics_current_branch_health(req: EngineeringAnalyticsCurr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsCurrentBranchHealth", method: "EngineeringAnalytics/EngineeringAnalyticsCurrentBranchHealth", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/current_branch_health/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_current_branch_health_match(f) }, { res, mode => distilled.json_body<CurrentBranchHealth>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +520,7 @@ pub fn engineering_analytics_delivery_comparison(req: EngineeringAnalyticsDelive
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsDeliveryComparison", method: "EngineeringAnalytics/EngineeringAnalyticsDeliveryComparison", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/delivery_comparison/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.to_value(req.author)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("pr_number", distilled.told(req.pr_number)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_delivery_comparison_match(f) }, { res, mode => distilled.json_body<DeliveryComparison>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +567,7 @@ pub fn engineering_analytics_delivery_summary(req: EngineeringAnalyticsDeliveryS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsDeliverySummary", method: "EngineeringAnalytics/EngineeringAnalyticsDeliverySummary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/delivery_summary/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.told(req.author)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("github_team", distilled.told(req.github_team)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_delivery_summary_match(f) }, { res, mode => distilled.json_body<DeliverySummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +600,7 @@ pub fn engineering_analytics_depot_ci_usage(req: EngineeringAnalyticsDepotCiUsag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsDepotCiUsage", method: "EngineeringAnalytics/EngineeringAnalyticsDepotCiUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/depot_ci_usage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_depot_ci_usage_match(f) }, { res, mode => distilled.json_body<Vec<DepotCIRepoUsage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +650,7 @@ pub fn engineering_analytics_dora(req: EngineeringAnalyticsDoraRequest) -> DoraO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsDora", method: "EngineeringAnalytics/EngineeringAnalyticsDora", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/dora/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("environment", distilled.told(req.environment)), ("github_team", distilled.told(req.github_team)), ("granularity", distilled.told(req.granularity)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_dora_match(f) }, { res, mode => distilled.json_body<DoraOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +713,7 @@ pub fn engineering_analytics_flaky_tests(req: EngineeringAnalyticsFlakyTestsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsFlakyTests", method: "EngineeringAnalytics/EngineeringAnalyticsFlakyTests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/flaky_tests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("min_failed_prs", distilled.told(req.min_failed_prs)), ("pr_number", distilled.told(req.pr_number)), ("repo", distilled.told(req.repo)), ("runner", distilled.told(req.runner)), ("source_id", distilled.told(req.source_id)), ("test", distilled.told(req.r#test))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_flaky_tests_match(f) }, { res, mode => distilled.json_body<FlakyTestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +762,7 @@ pub fn engineering_analytics_job_aggregates(req: EngineeringAnalyticsJobAggregat
     distilled.push_query(mut target, "workflow_name", req.workflow_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsJobAggregates", method: "EngineeringAnalytics/EngineeringAnalyticsJobAggregates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/job_aggregates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("run_scope", distilled.told(req.run_scope)), ("source_id", distilled.told(req.source_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_job_aggregates_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowJobAggregate>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +799,7 @@ pub fn engineering_analytics_job_log_insights(req: EngineeringAnalyticsJobLogIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsJobLogInsights", method: "EngineeringAnalytics/EngineeringAnalyticsJobLogInsights", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/job_log_insights/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("ci_engine", distilled.told(req.ci_engine)), ("job_id", distilled.to_value(req.job_id)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_job_log_insights_match(f) }, { res, mode => distilled.json_body<JobLogInsights>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +838,7 @@ pub fn engineering_analytics_llm_spend_coverage(req: EngineeringAnalyticsLlmSpen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsLlmSpendCoverage", method: "EngineeringAnalytics/EngineeringAnalyticsLlmSpendCoverage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/llm_spend_coverage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_llm_spend_coverage_match(f) }, { res, mode => distilled.json_body<LLMSpendCoverage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +882,7 @@ pub fn engineering_analytics_master_failures(req: EngineeringAnalyticsMasterFail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsMasterFailures", method: "EngineeringAnalytics/EngineeringAnalyticsMasterFailures", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/master_failures/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_master_failures_match(f) }, { res, mode => distilled.json_body<Vec<MasterFailureGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +917,7 @@ pub fn engineering_analytics_pr_cost(req: EngineeringAnalyticsPrCostRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPrCost", method: "EngineeringAnalytics/EngineeringAnalyticsPrCost", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pr_cost/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pr_number", distilled.to_value(req.pr_number)), ("repo", distilled.to_value(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pr_cost_match(f) }, { res, mode => distilled.json_body<PRCostSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +951,7 @@ pub fn engineering_analytics_pr_lifecycle(req: EngineeringAnalyticsPrLifecycleRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPrLifecycle", method: "EngineeringAnalytics/EngineeringAnalyticsPrLifecycle", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pr_lifecycle/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pr_number", distilled.to_value(req.pr_number)), ("repo", distilled.to_value(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pr_lifecycle_match(f) }, { res, mode => distilled.json_body<PRLifecycle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +983,7 @@ pub fn engineering_analytics_pr_runs(req: EngineeringAnalyticsPrRunsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPrRuns", method: "EngineeringAnalytics/EngineeringAnalyticsPrRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pr_runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pr_number", distilled.to_value(req.pr_number)), ("repo", distilled.to_value(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pr_runs_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowRunDetail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1033,7 @@ pub fn engineering_analytics_pull_request_flow(req: EngineeringAnalyticsPullRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPullRequestFlow", method: "EngineeringAnalytics/EngineeringAnalyticsPullRequestFlow", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pull_request_flow/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cohort", distilled.told(req.cohort)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("day", distilled.told(req.day)), ("offset", distilled.told(req.offset)), ("repo", distilled.told(req.repo)), ("search", distilled.told(req.search)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pull_request_flow_match(f) }, { res, mode => distilled.json_body<PullRequestFlow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1066,7 @@ pub fn engineering_analytics_pull_request_friction(req: EngineeringAnalyticsPull
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPullRequestFriction", method: "EngineeringAnalytics/EngineeringAnalyticsPullRequestFriction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pull_request_friction/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pr_number", distilled.to_value(req.pr_number)), ("repo", distilled.to_value(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pull_request_friction_match(f) }, { res, mode => distilled.json_body<PullRequestFrictionDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1119,7 @@ pub fn engineering_analytics_pull_requests(req: EngineeringAnalyticsPullRequests
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPullRequests", method: "EngineeringAnalytics/EngineeringAnalyticsPullRequests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pull_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.told(req.author)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pull_requests_match(f) }, { res, mode => distilled.json_body<PullRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1168,7 @@ pub fn engineering_analytics_pull_request_timelines(req: EngineeringAnalyticsPul
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsPullRequestTimelines", method: "EngineeringAnalytics/EngineeringAnalyticsPullRequestTimelines", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/pull_request_timelines/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("author", distilled.told(req.author)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("github_team", distilled.told(req.github_team)), ("pr_number", distilled.told(req.pr_number)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_pull_request_timelines_match(f) }, { res, mode => distilled.json_body<PullRequestTimelines>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1203,7 @@ pub fn engineering_analytics_quarantine(req: EngineeringAnalyticsQuarantineReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsQuarantine", method: "EngineeringAnalytics/EngineeringAnalyticsQuarantine", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/quarantine/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_quarantine_match(f) }, { res, mode => distilled.json_body<QuarantineFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1245,7 @@ pub fn engineering_analytics_quarantine_request2(req: EngineeringAnalyticsQuaran
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsQuarantineRequest2", method: "EngineeringAnalytics/EngineeringAnalyticsQuarantineRequest2", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/quarantine/request/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_quarantine_request2_match(f) }, { res, mode => distilled.json_body<QuarantineRequestResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1282,7 @@ pub fn engineering_analytics_repo_health(req: EngineeringAnalyticsRepoHealthRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsRepoHealth", method: "EngineeringAnalytics/EngineeringAnalyticsRepoHealth", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/repo_health/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_repo_health_match(f) }, { res, mode => distilled.json_body<RepoHealth>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1299,6 +1331,7 @@ pub fn engineering_analytics_repo_overview(req: EngineeringAnalyticsRepoOverview
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsRepoOverview", method: "EngineeringAnalytics/EngineeringAnalyticsRepoOverview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/repo_overview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("include_series", distilled.told(req.include_series)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_repo_overview_match(f) }, { res, mode => distilled.json_body<RepoOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1371,7 @@ pub fn engineering_analytics_resolve_branch(req: EngineeringAnalyticsResolveBran
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsResolveBranch", method: "EngineeringAnalytics/EngineeringAnalyticsResolveBranch", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/resolve_branch/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.to_value(req.branch)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id)), ("timestamp", distilled.told(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_resolve_branch_match(f) }, { res, mode => distilled.json_body<Vec<BranchPRMatch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1411,7 @@ pub fn engineering_analytics_revert_outcomes(req: EngineeringAnalyticsRevertOutc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsRevertOutcomes", method: "EngineeringAnalytics/EngineeringAnalyticsRevertOutcomes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/revert_outcomes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_revert_outcomes_match(f) }, { res, mode => distilled.json_body<RevertOutcomes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1435,7 @@ pub fn engineering_analytics_sources(req: EngineeringAnalyticsSourcesRequest) ->
     target.push("/engineering_analytics/sources/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsSources", method: "EngineeringAnalytics/EngineeringAnalyticsSources", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<GitHubSource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1442,6 +1478,7 @@ pub fn engineering_analytics_team_ci_activity(req: EngineeringAnalyticsTeamCiAct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsTeamCiActivity", method: "EngineeringAnalytics/EngineeringAnalyticsTeamCiActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/team_ci_activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("owner_team", distilled.to_value(req.owner_team)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id)), ("test_limit", distilled.told(req.test_limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_team_ci_activity_match(f) }, { res, mode => distilled.json_body<TeamCIActivity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1500,6 +1537,7 @@ pub fn engineering_analytics_team_ci_health(req: EngineeringAnalyticsTeamCiHealt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsTeamCiHealth", method: "EngineeringAnalytics/EngineeringAnalyticsTeamCiHealth", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/team_ci_health/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("min_failed_prs", distilled.told(req.min_failed_prs)), ("owner_team", distilled.told(req.owner_team)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_team_ci_health_match(f) }, { res, mode => distilled.json_body<TeamCIHealthList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1573,7 @@ pub fn engineering_analytics_trunk_quarantine(req: EngineeringAnalyticsTrunkQuar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsTrunkQuarantine", method: "EngineeringAnalytics/EngineeringAnalyticsTrunkQuarantine", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/trunk_quarantine/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_trunk_quarantine_match(f) }, { res, mode => distilled.json_body<TrunkQuarantineDebt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1610,7 @@ pub fn engineering_analytics_workflow_durations(req: EngineeringAnalyticsWorkflo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsWorkflowDurations", method: "EngineeringAnalytics/EngineeringAnalyticsWorkflowDurations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_durations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_workflow_durations_match(f) }, { res, mode => distilled.json_body<WorkflowDurationReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1665,7 @@ pub fn engineering_analytics_workflow_health(req: EngineeringAnalyticsWorkflowHe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsWorkflowHealth", method: "EngineeringAnalytics/EngineeringAnalyticsWorkflowHealth", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_health/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("run_scope", distilled.told(req.run_scope)), ("source_id", distilled.told(req.source_id)), ("workflow_name", distilled.told(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_workflow_health_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowHealthItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1707,7 @@ pub fn engineering_analytics_workflow_jobs(req: EngineeringAnalyticsWorkflowJobs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsWorkflowJobs", method: "EngineeringAnalytics/EngineeringAnalyticsWorkflowJobs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_jobs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("ci_engine", distilled.told(req.ci_engine)), ("repo", distilled.told(req.repo)), ("run_attempt", distilled.told(req.run_attempt)), ("run_id", distilled.to_value(req.run_id)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_workflow_jobs_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1752,7 @@ pub fn engineering_analytics_workflow_runner_costs(req: EngineeringAnalyticsWork
     distilled.push_query(mut target, "workflow_name", req.workflow_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsWorkflowRunnerCosts", method: "EngineeringAnalytics/EngineeringAnalyticsWorkflowRunnerCosts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_runner_costs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.to_value(req.repo)), ("run_scope", distilled.told(req.run_scope)), ("source_id", distilled.told(req.source_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_workflow_runner_costs_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowRunnerCost>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1754,6 +1797,7 @@ pub fn engineering_analytics_workflow_runs(req: EngineeringAnalyticsWorkflowRuns
     distilled.push_query(mut target, "workflow_name", req.workflow_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.EngineeringAnalyticsWorkflowRuns", method: "EngineeringAnalytics/EngineeringAnalyticsWorkflowRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.to_value(req.repo)), ("run_scope", distilled.told(req.run_scope)), ("source_id", distilled.told(req.source_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => engineering_analytics_workflow_runs_match(f) }, { res, mode => distilled.json_body<Vec<WorkflowRunDetail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1773,6 +1817,7 @@ pub fn get_engineering_analytics_ci_signals_config(req: GetEngineeringAnalyticsC
     target.push("/engineering_analytics/ci-signals-config/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEngineeringAnalyticsCiSignalsConfig", method: "EngineeringAnalytics/GetEngineeringAnalyticsCiSignalsConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/ci-signals-config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CISignalsConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1811,6 +1856,7 @@ pub fn merge_engineering_analytics_team_trend(req: MergeEngineeringAnalyticsTeam
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.MergeEngineeringAnalyticsTeamTrend", method: "EngineeringAnalytics/MergeEngineeringAnalyticsTeamTrend", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/team_merge_trend/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("owner_team", distilled.to_value(req.owner_team)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_engineering_analytics_team_trend_match(f) }, { res, mode => distilled.json_body<TeamMergeTrend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1849,6 +1895,7 @@ pub fn run_engineering_analytics_failure_logs(req: RunEngineeringAnalyticsFailur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.RunEngineeringAnalyticsFailureLogs", method: "EngineeringAnalytics/RunEngineeringAnalyticsFailureLogs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/run_failure_logs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("ci_engine", distilled.told(req.ci_engine)), ("repo", distilled.told(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_engineering_analytics_failure_logs_match(f) }, { res, mode => distilled.json_body<RunFailureLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1896,6 +1943,7 @@ pub fn run_engineering_analytics_repo_activity(req: RunEngineeringAnalyticsRepoA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.RunEngineeringAnalyticsRepoActivity", method: "EngineeringAnalytics/RunEngineeringAnalyticsRepoActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/repo_run_activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.told(req.repo)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_engineering_analytics_repo_activity_match(f) }, { res, mode => distilled.json_body<WorkflowRunActivity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1980,7 @@ pub fn run_engineering_analytics_workflow(req: RunEngineeringAnalyticsWorkflowRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.RunEngineeringAnalyticsWorkflow", method: "EngineeringAnalytics/RunEngineeringAnalyticsWorkflow", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_run/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("ci_engine", distilled.told(req.ci_engine)), ("repo", distilled.told(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("source_id", distilled.told(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_engineering_analytics_workflow_match(f) }, { res, mode => distilled.json_body<WorkflowRunDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1979,6 +2028,7 @@ pub fn run_engineering_analytics_workflow_activity(req: RunEngineeringAnalyticsW
     distilled.push_query(mut target, "workflow_name", req.workflow_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.RunEngineeringAnalyticsWorkflowActivity", method: "EngineeringAnalytics/RunEngineeringAnalyticsWorkflowActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/workflow_run_activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("branch", distilled.told(req.branch)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("repo", distilled.to_value(req.repo)), ("run_scope", distilled.told(req.run_scope)), ("source_id", distilled.told(req.source_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_engineering_analytics_workflow_activity_match(f) }, { res, mode => distilled.json_body<WorkflowRunActivity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2054,7 @@ pub fn update_engineering_analytics_ci_signals_config(req: UpdateEngineeringAnal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEngineeringAnalyticsCiSignalsConfig", method: "EngineeringAnalytics/UpdateEngineeringAnalyticsCiSignalsConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/engineering_analytics/ci-signals-config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CISignalsConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

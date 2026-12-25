@@ -35,6 +35,7 @@ pub fn archive_tunnel(req: ArchiveTunnelRequest) -> BetaTunnel
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveTunnel", method: "BetaTunnels/ArchiveTunnel", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/archive")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -70,6 +71,7 @@ pub fn archive_tunnel_certificate(req: ArchiveTunnelCertificateRequest) -> BetaT
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveTunnelCertificate", method: "BetaTunnels/ArchiveTunnelCertificate", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/certificates/{certificate_id}/archive")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone())), ("anthropic.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("certificate_id", distilled.to_value(req.certificate_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnelCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -106,6 +108,7 @@ pub fn create_tunnel(req: CreateTunnelRequest) -> BetaTunnel
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateTunnel", method: "BetaTunnels/CreateTunnel", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -145,6 +148,7 @@ pub fn create_tunnel_certificate(req: CreateTunnelCertificateRequest) -> BetaTun
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateTunnelCertificate", method: "BetaTunnels/CreateTunnelCertificate", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/certificates")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnelCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -175,6 +179,7 @@ pub fn get_tunnel(req: GetTunnelRequest) -> BetaTunnel
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetTunnel", method: "BetaTunnels/GetTunnel", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -207,6 +212,7 @@ pub fn get_tunnel_certificate(req: GetTunnelCertificateRequest) -> BetaTunnelCer
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetTunnelCertificate", method: "BetaTunnels/GetTunnelCertificate", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/certificates/{certificate_id}")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone())), ("anthropic.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("certificate_id", distilled.to_value(req.certificate_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnelCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -248,6 +254,7 @@ pub fn list_tunnel_certificates(req: ListTunnelCertificatesRequest) -> BetaListT
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListTunnelCertificates", method: "BetaTunnels/ListTunnelCertificates", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/certificates")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListTunnelCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -321,6 +328,7 @@ pub fn list_tunnels(req: ListTunnelsRequest) -> BetaListTunnelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListTunnels", method: "BetaTunnels/ListTunnels", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListTunnelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -388,6 +396,7 @@ pub fn reveal_tunnel_token(req: RevealTunnelTokenRequest) -> BetaTunnelToken
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RevealTunnelToken", method: "BetaTunnels/RevealTunnelToken", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/reveal_token")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], ["tunnel_token"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnelToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -427,6 +436,7 @@ pub fn rotate_tunnel_token(req: RotateTunnelTokenRequest) -> BetaTunnelToken
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.RotateTunnelToken", method: "BetaTunnels/RotateTunnelToken", system: "anthropic-api", attributes: [("url.template", .Str("/v1/tunnels/{tunnel_id}/rotate_token")), ("anthropic.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnel_id", distilled.to_value(req.tunnel_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], ["tunnel_token"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaTunnelToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

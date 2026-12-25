@@ -33,6 +33,7 @@ pub fn add_task_comment(req: AddTaskCommentRequest) -> Task
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.AddTaskComment", method: "DiscoveryWorkspace/AddTaskComment", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks/{taskName}:addComment")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn add_task_execution_history(req: AddTaskExecutionHistoryRequest) -> Task
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.AddTaskExecutionHistory", method: "DiscoveryWorkspace/AddTaskExecutionHistory", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks/{taskName}:addExecutionHistory")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn cancel_tool_run_lro(req: CancelToolRunLroRequest) -> CancelToolRunLroResp
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.CancelToolRunLro", method: "DiscoveryWorkspace/CancelToolRunLro", system: "azure-api", attributes: [("url.template", .Str("/tools/projects/{projectName}/operations/{operationId}:cancel")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_tool_run_lro_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn create_conversation(req: CreateConversationRequest) -> Conversation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.CreateConversation", method: "DiscoveryWorkspace/CreateConversation", system: "azure-api", attributes: [("url.template", .Str("/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn create_task(req: CreateTaskRequest) -> Task
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.CreateTask", method: "DiscoveryWorkspace/CreateTask", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -180,6 +185,7 @@ pub fn delete_conversation(req: DeleteConversationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.DeleteConversation", method: "DiscoveryWorkspace/DeleteConversation", system: "azure-api", attributes: [("url.template", .Str("/conversations/{conversationName}")), ("azure.conversation_name", .Str(req.conversation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("conversationName", distilled.to_value(req.conversation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +212,7 @@ pub fn delete_investigation(req: DeleteInvestigationRequest) -> DeleteInvestigat
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.DeleteInvestigation", method: "DiscoveryWorkspace/DeleteInvestigation", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_investigation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn delete_task(req: DeleteTaskRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.DeleteTask", method: "DiscoveryWorkspace/DeleteTask", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks/{taskName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -246,6 +254,7 @@ pub fn get_conversation(req: GetConversationRequest) -> Conversation
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetConversation", method: "DiscoveryWorkspace/GetConversation", system: "azure-api", attributes: [("url.template", .Str("/conversations/{conversationName}")), ("azure.conversation_name", .Str(req.conversation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("conversationName", distilled.to_value(req.conversation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -266,6 +275,7 @@ pub fn get_investigation(req: GetInvestigationRequest) -> Investigation
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetInvestigation", method: "DiscoveryWorkspace/GetInvestigation", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Investigation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -287,6 +297,7 @@ pub fn get_investigation_discovery_engine(req: GetInvestigationDiscoveryEngineRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetInvestigationDiscoveryEngine", method: "DiscoveryWorkspace/GetInvestigationDiscoveryEngine", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/discoveryEngine")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscoveryEngine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -317,6 +328,7 @@ pub fn get_investigation_discovery_engine_memory(req: GetInvestigationDiscoveryE
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetInvestigationDiscoveryEngineMemory", method: "DiscoveryWorkspace/GetInvestigationDiscoveryEngineMemory", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/discoveryEngine/workingMemory")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedWorkingMemoryEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +351,7 @@ pub fn get_investigation_operation_status(req: GetInvestigationOperationStatusRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetInvestigationOperationStatus", method: "DiscoveryWorkspace/GetInvestigationOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/operations/{operationId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InvestigationOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +374,7 @@ pub fn get_task(req: GetTaskRequest) -> Task
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetTask", method: "DiscoveryWorkspace/GetTask", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks/{taskName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -380,6 +394,7 @@ pub fn get_tool_compute_usage(req: GetToolComputeUsageRequest) -> ComputeUsage
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetToolComputeUsage", method: "DiscoveryWorkspace/GetToolComputeUsage", system: "azure-api", attributes: [("url.template", .Str("/tools/projects/{projectName}/computeUsage")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComputeUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -408,6 +423,7 @@ pub fn get_tool_operations(req: GetToolOperationsRequest) -> PagedOperation
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetToolOperations", method: "DiscoveryWorkspace/GetToolOperations", system: "azure-api", attributes: [("url.template", .Str("/tools/projects/{projectName}/operations")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -431,6 +447,7 @@ pub fn get_tool_run_status(req: GetToolRunStatusRequest) -> GetToolRunStatusResp
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.GetToolRunStatus", method: "DiscoveryWorkspace/GetToolRunStatus", system: "azure-api", attributes: [("url.template", .Str("/tools/projects/{projectName}/operations/{operationId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("operationId", distilled.to_value(req.operation_id)), ("logCount", distilled.told(req.log_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetToolRunStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +476,7 @@ pub fn investigations_create_or_replace(req: InvestigationsCreateOrReplaceReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.InvestigationsCreateOrReplace", method: "DiscoveryWorkspace/InvestigationsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Investigation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -494,6 +512,7 @@ pub fn list_conversations(req: ListConversationsRequest) -> PagedConversation
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.ListConversations", method: "DiscoveryWorkspace/ListConversations", system: "azure-api", attributes: [("url.template", .Str("/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("investigationName", distilled.told(req.investigation_name)), ("projectName", distilled.told(req.project_name)), ("createdSince", distilled.told(req.created_since)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedConversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -525,6 +544,7 @@ pub fn list_investigations(req: ListInvestigationsRequest) -> PagedInvestigation
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.ListInvestigations", method: "DiscoveryWorkspace/ListInvestigations", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("createdSince", distilled.told(req.created_since)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedInvestigation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -550,6 +570,7 @@ pub fn list_tasks(req: ListTasksRequest) -> PagedTask
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.ListTasks", method: "DiscoveryWorkspace/ListTasks", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -622,6 +643,7 @@ pub fn run_tool(req: RunToolRequest) -> RunToolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.RunTool", method: "DiscoveryWorkspace/RunTool", system: "azure-api", attributes: [("url.template", .Str("/tools/projects/{projectName}:run")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => run_tool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -644,6 +666,7 @@ pub fn start_investigation_discovery_engine(req: StartInvestigationDiscoveryEngi
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.StartInvestigationDiscoveryEngine", method: "DiscoveryWorkspace/StartInvestigationDiscoveryEngine", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/discoveryEngine:start")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscoveryEngine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -673,6 +696,7 @@ pub fn start_task(req: StartTaskRequest) -> Task
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.StartTask", method: "DiscoveryWorkspace/StartTask", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks/{taskName}:start")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -695,6 +719,7 @@ pub fn stop_investigation_discovery_engine(req: StopInvestigationDiscoveryEngine
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.StopInvestigationDiscoveryEngine", method: "DiscoveryWorkspace/StopInvestigationDiscoveryEngine", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/discoveryEngine:stop")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscoveryEngine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -725,6 +750,7 @@ pub fn update_conversation(req: UpdateConversationRequest) -> Conversation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.UpdateConversation", method: "DiscoveryWorkspace/UpdateConversation", system: "azure-api", attributes: [("url.template", .Str("/conversations/{conversationName}")), ("azure.conversation_name", .Str(req.conversation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("conversationName", distilled.to_value(req.conversation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -753,6 +779,7 @@ pub fn update_investigation(req: UpdateInvestigationRequest) -> Investigation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.UpdateInvestigation", method: "DiscoveryWorkspace/UpdateInvestigation", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Investigation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -782,6 +809,7 @@ pub fn update_investigation_discovery_engine(req: UpdateInvestigationDiscoveryEn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.UpdateInvestigationDiscoveryEngine", method: "DiscoveryWorkspace/UpdateInvestigationDiscoveryEngine", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/discoveryEngine")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscoveryEngine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -822,6 +850,7 @@ pub fn update_task(req: UpdateTaskRequest) -> Task
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DiscoveryWorkspace.UpdateTask", method: "DiscoveryWorkspace/UpdateTask", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/investigations/{investigationName}/tasks/{taskName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.investigation_name", .Str(req.investigation_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("investigationName", distilled.to_value(req.investigation_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

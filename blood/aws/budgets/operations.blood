@@ -51,6 +51,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.CreateBudget", method: "Budgets/CreateBudget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address", "Values"], [], []) }
     match move distilled.execute(op, to, call, { f => create_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +107,7 @@ pub fn create_budget_action(req: CreateBudgetActionRequest) -> CreateBudgetActio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.CreateBudgetAction", method: "Budgets/CreateBudgetAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address"], [], []) }
     match move distilled.execute(op, to, call, { f => create_budget_action_match(f) }, { res, mode => distilled.json_body<CreateBudgetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +156,7 @@ pub fn create_notification(req: CreateNotificationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.CreateNotification", method: "Budgets/CreateNotification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn create_subscriber(req: CreateSubscriberRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.CreateSubscriber", method: "Budgets/CreateSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address"], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn delete_budget(req: DeleteBudgetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DeleteBudget", method: "Budgets/DeleteBudget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +292,7 @@ pub fn delete_budget_action(req: DeleteBudgetActionRequest) -> DeleteBudgetActio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DeleteBudgetAction", method: "Budgets/DeleteBudgetAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => delete_budget_action_match(f) }, { res, mode => distilled.json_body<DeleteBudgetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +336,7 @@ pub fn delete_notification(req: DeleteNotificationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DeleteNotification", method: "Budgets/DeleteNotification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +380,7 @@ pub fn delete_subscriber(req: DeleteSubscriberRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DeleteSubscriber", method: "Budgets/DeleteSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +425,7 @@ pub fn describe_budget(req: DescribeBudgetRequest) -> DescribeBudgetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudget", method: "Budgets/DescribeBudget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Values"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_match(f) }, { res, mode => distilled.json_body<DescribeBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +467,7 @@ pub fn describe_budget_action(req: DescribeBudgetActionRequest) -> DescribeBudge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetAction", method: "Budgets/DescribeBudgetAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_action_match(f) }, { res, mode => distilled.json_body<DescribeBudgetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +513,7 @@ pub fn describe_budget_action_histories(req: DescribeBudgetActionHistoriesReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetActionHistories", method: "Budgets/DescribeBudgetActionHistories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_action_histories_match(f) }, { res, mode => distilled.json_body<DescribeBudgetActionHistoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +591,7 @@ pub fn describe_budget_actions_for_account(req: DescribeBudgetActionsForAccountR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetActionsForAccount", method: "Budgets/DescribeBudgetActionsForAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_actions_for_account_match(f) }, { res, mode => distilled.json_body<DescribeBudgetActionsForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +669,7 @@ pub fn describe_budget_actions_for_budget(req: DescribeBudgetActionsForBudgetReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetActionsForBudget", method: "Budgets/DescribeBudgetActionsForBudget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_actions_for_budget_match(f) }, { res, mode => distilled.json_body<DescribeBudgetActionsForBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +749,7 @@ pub fn describe_budget_notifications_for_account(req: DescribeBudgetNotification
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetNotificationsForAccount", method: "Budgets/DescribeBudgetNotificationsForAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_notifications_for_account_match(f) }, { res, mode => distilled.json_body<DescribeBudgetNotificationsForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +834,7 @@ pub fn describe_budget_performance_history(req: DescribeBudgetPerformanceHistory
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetPerformanceHistory", method: "Budgets/DescribeBudgetPerformanceHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Values"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_performance_history_match(f) }, { res, mode => distilled.json_body<DescribeBudgetPerformanceHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +903,7 @@ pub fn describe_budgets(req: DescribeBudgetsRequest) -> DescribeBudgetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgets", method: "Budgets/DescribeBudgets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Values"], []) }
     match move distilled.execute(op, to, call, { f => describe_budgets_match(f) }, { res, mode => distilled.json_body<DescribeBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +993,7 @@ pub fn describe_budget_spend(req: DescribeBudgetSpendRequest) -> DescribeBudgetS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetSpend", method: "Budgets/DescribeBudgetSpend", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NextToken", "Values"], ["Keys", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_spend_match(f) }, { res, mode => distilled.json_body<DescribeBudgetSpendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1076,7 @@ pub fn describe_budget_spend_for_principal(req: DescribeBudgetSpendForPrincipalR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeBudgetSpendForPrincipal", method: "Budgets/DescribeBudgetSpendForPrincipal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Id", "NextToken"], ["Keys", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => describe_budget_spend_for_principal_match(f) }, { res, mode => distilled.json_body<DescribeBudgetSpendForPrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1156,7 @@ pub fn describe_notifications_for_budget(req: DescribeNotificationsForBudgetRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeNotificationsForBudget", method: "Budgets/DescribeNotificationsForBudget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notifications_for_budget_match(f) }, { res, mode => distilled.json_body<DescribeNotificationsForBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1238,7 @@ pub fn describe_subscribers_for_notification(req: DescribeSubscribersForNotifica
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.DescribeSubscribersForNotification", method: "Budgets/DescribeSubscribersForNotification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => describe_subscribers_for_notification_match(f) }, { res, mode => distilled.json_body<DescribeSubscribersForNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1318,7 @@ pub fn execute_budget_action(req: ExecuteBudgetActionRequest) -> ExecuteBudgetAc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.ExecuteBudgetAction", method: "Budgets/ExecuteBudgetAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_budget_action_match(f) }, { res, mode => distilled.json_body<ExecuteBudgetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1359,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.ListTagsForResource", method: "Budgets/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1379,6 +1401,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.TagResource", method: "Budgets/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1443,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.UntagResource", method: "Budgets/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1499,7 @@ pub fn update_budget(req: UpdateBudgetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.UpdateBudget", method: "Budgets/UpdateBudget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Values"], [], []) }
     match move distilled.execute(op, to, call, { f => update_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1525,6 +1550,7 @@ pub fn update_budget_action(req: UpdateBudgetActionRequest) -> UpdateBudgetActio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.UpdateBudgetAction", method: "Budgets/UpdateBudgetAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address"], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => update_budget_action_match(f) }, { res, mode => distilled.json_body<UpdateBudgetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1595,7 @@ pub fn update_notification(req: UpdateNotificationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.UpdateNotification", method: "Budgets/UpdateNotification", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1641,7 @@ pub fn update_subscriber(req: UpdateSubscriberRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Budgets.UpdateSubscriber", method: "Budgets/UpdateSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Address"], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

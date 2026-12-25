@@ -39,6 +39,7 @@ pub fn put_audit_events(req: PutAuditEventsRequest) -> PutAuditEventsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrailData.PutAuditEvents", method: "CloudTrailData/PutAuditEvents", system: "aws-api", attributes: [("url.template", .Str("/PutAuditEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelArn", distilled.to_value(req.channel_arn)), ("externalId", distilled.told(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_audit_events_match(f) }, { res, mode => distilled.json_body<PutAuditEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -24,6 +24,7 @@ pub fn list_datacenters(req: ListDatacentersRequest) -> DatacentersListResponse
     let target: str = "/datacenters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.ListDatacenters", method: "Datacenters/ListDatacenters", system: "rivet-api", attributes: [("url.template", .Str("/datacenters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datacenters_match(f) }, { res, mode => distilled.json_body<DatacentersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

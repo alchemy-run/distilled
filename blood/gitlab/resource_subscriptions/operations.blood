@@ -21,6 +21,7 @@ pub fn create_group_label_subscribe(req: CreateGroupLabelSubscribeRequest) -> AP
     target.push("/subscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupLabelSubscribe", method: "GitLabResourceSubscriptions/CreateGroupLabelSubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels/{subscribable_id}/subscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn create_group_label_unsubscribe(req: CreateGroupLabelUnsubscribeRequest) -
     target.push("/unsubscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupLabelUnsubscribe", method: "GitLabResourceSubscriptions/CreateGroupLabelUnsubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/labels/{subscribable_id}/unsubscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn create_project_issue_subscribe(req: CreateProjectIssueSubscribeRequest) -
     target.push("/subscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueSubscribe", method: "GitLabResourceSubscriptions/CreateProjectIssueSubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{subscribable_id}/subscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn create_project_issue_unsubscribe(req: CreateProjectIssueUnsubscribeReques
     target.push("/unsubscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueUnsubscribe", method: "GitLabResourceSubscriptions/CreateProjectIssueUnsubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues/{subscribable_id}/unsubscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn create_project_label_subscribe(req: CreateProjectLabelSubscribeRequest) -
     target.push("/subscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectLabelSubscribe", method: "GitLabResourceSubscriptions/CreateProjectLabelSubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels/{subscribable_id}/subscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -121,6 +126,7 @@ pub fn create_project_label_unsubscribe(req: CreateProjectLabelUnsubscribeReques
     target.push("/unsubscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectLabelUnsubscribe", method: "GitLabResourceSubscriptions/CreateProjectLabelUnsubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/labels/{subscribable_id}/unsubscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -141,6 +147,7 @@ pub fn create_project_merge_request_subscribe(req: CreateProjectMergeRequestSubs
     target.push("/subscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestSubscribe", method: "GitLabResourceSubscriptions/CreateProjectMergeRequestSubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{subscribable_id}/subscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -161,6 +168,7 @@ pub fn create_project_merge_request_unsubscribe(req: CreateProjectMergeRequestUn
     target.push("/unsubscribe")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestUnsubscribe", method: "GitLabResourceSubscriptions/CreateProjectMergeRequestUnsubscribe", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{subscribable_id}/unsubscribe")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subscribable_id", .Str(req.subscribable_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subscribable_id", distilled.to_value(req.subscribable_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -16,6 +16,7 @@ pub fn get_contract_addresses(req: GetContractAddressesRequest) -> UtilitiesGetC
     distilled.push_query(mut target, "blockchain", req.blockchain.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetContractAddresses", method: "Utilities/GetContractAddresses", system: "coinflow-api", attributes: [("url.template", .Str("/utils/contract-address"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blockchain", distilled.to_value(req.blockchain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<UtilitiesGetContractAddressesResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn send_coinflow_transaction(req: SendCoinflowTransactionRequest) -> Utiliti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.SendCoinflowTransaction", method: "Utilities/SendCoinflowTransaction", system: "coinflow-api", attributes: [("url.template", .Str("/utils/send-coinflow-tx"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_coinflow_transaction_match(f) }, { res, mode => distilled.json_body<UtilitiesSendCoinflowTransactionResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn send_solana_transaction(req: SendSolanaTransactionRequest) -> SendSolanaT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.SendSolanaTransaction", method: "Utilities/SendSolanaTransaction", system: "coinflow-api", attributes: [("url.template", .Str("/utils/send-solana-tx"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_solana_transaction_match(f) }, { res, mode => distilled.json_body<SendSolanaTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

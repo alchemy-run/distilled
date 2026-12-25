@@ -19,10 +19,11 @@ priv fn get_config_match(f: distilled.Failure) -> distilled.Match {
 pub fn get_config(req: GetConfigRequest) -> ConfigShape
     needs { distilled.Runtime, daytona_v2.Credentials }
     fails { RateLimited, Overloaded, LimitExceeded, DeleteLockTimeout, daytona_v2.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = distilled.anonymous(daytona_v2.system.endpoint()?)
+    let to = distilled.anonymous(daytona_v2.system.endpoint_unsigned())
     let target: str = "/config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetConfig", method: "System/GetConfig", system: "daytona-v2-api", attributes: [("url.template", .Str("/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<ConfigShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -40,10 +41,11 @@ pub fn get_config(req: GetConfigRequest) -> ConfigShape
 pub fn get_health(req: GetHealthRequest) -> Health
     needs { distilled.Runtime, daytona_v2.Credentials }
     fails { daytona_v2.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = distilled.anonymous(daytona_v2.system.endpoint()?)
+    let to = distilled.anonymous(daytona_v2.system.endpoint_unsigned())
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetHealth", method: "System/GetHealth", system: "daytona-v2-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { res, mode => distilled.json_body<Health>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)

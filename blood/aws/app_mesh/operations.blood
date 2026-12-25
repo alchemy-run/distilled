@@ -56,6 +56,7 @@ pub fn create_gateway_route(req: CreateGatewayRouteInput) -> GatewayRouteData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateGatewayRoute", method: "AppMesh/CreateGatewayRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_route_match(f) }, { res, mode => distilled.json_body<GatewayRouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ pub fn create_mesh(req: CreateMeshInput) -> MeshData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateMesh", method: "AppMesh/CreateMesh", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mesh_match(f) }, { res, mode => distilled.json_body<MeshData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +179,7 @@ pub fn create_route(req: CreateRouteInput) -> RouteData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateRoute", method: "AppMesh/CreateRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_route_match(f) }, { res, mode => distilled.json_body<RouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +244,7 @@ pub fn create_virtual_gateway(req: CreateVirtualGatewayInput) -> VirtualGatewayD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateVirtualGateway", method: "AppMesh/CreateVirtualGateway", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_gateway_match(f) }, { res, mode => distilled.json_body<VirtualGatewayData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +324,7 @@ pub fn create_virtual_node(req: CreateVirtualNodeInput) -> VirtualNodeData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateVirtualNode", method: "AppMesh/CreateVirtualNode", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualNodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_node_match(f) }, { res, mode => distilled.json_body<VirtualNodeData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +390,7 @@ pub fn create_virtual_router(req: CreateVirtualRouterInput) -> VirtualRouterData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateVirtualRouter", method: "AppMesh/CreateVirtualRouter", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_router_match(f) }, { res, mode => distilled.json_body<VirtualRouterData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +456,7 @@ pub fn create_virtual_service(req: CreateVirtualServiceInput) -> VirtualServiceD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.CreateVirtualService", method: "AppMesh/CreateVirtualService", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_virtual_service_match(f) }, { res, mode => distilled.json_body<VirtualServiceData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +508,7 @@ pub fn delete_gateway_route(req: DeleteGatewayRouteInput) -> GatewayRouteData
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteGatewayRoute", method: "AppMesh/DeleteGatewayRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayRouteName", distilled.to_value(req.gateway_route_name)), ("meshName", distilled.to_value(req.mesh_name)), ("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_route_match(f) }, { res, mode => distilled.json_body<GatewayRouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +554,7 @@ pub fn delete_mesh(req: DeleteMeshInput) -> MeshData
     distilled.push_label(mut target, "meshName", req.mesh_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteMesh", method: "AppMesh/DeleteMesh", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mesh_match(f) }, { res, mode => distilled.json_body<MeshData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +605,7 @@ pub fn delete_route(req: DeleteRouteInput) -> RouteData
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteRoute", method: "AppMesh/DeleteRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeName", distilled.to_value(req.route_name)), ("meshName", distilled.to_value(req.mesh_name)), ("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_match(f) }, { res, mode => distilled.json_body<RouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +655,7 @@ pub fn delete_virtual_gateway(req: DeleteVirtualGatewayInput) -> VirtualGatewayD
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteVirtualGateway", method: "AppMesh/DeleteVirtualGateway", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_gateway_match(f) }, { res, mode => distilled.json_body<VirtualGatewayData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +705,7 @@ pub fn delete_virtual_node(req: DeleteVirtualNodeInput) -> VirtualNodeData
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteVirtualNode", method: "AppMesh/DeleteVirtualNode", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualNodeName", distilled.to_value(req.virtual_node_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_node_match(f) }, { res, mode => distilled.json_body<VirtualNodeData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +755,7 @@ pub fn delete_virtual_router(req: DeleteVirtualRouterInput) -> VirtualRouterData
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteVirtualRouter", method: "AppMesh/DeleteVirtualRouter", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_router_match(f) }, { res, mode => distilled.json_body<VirtualRouterData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +804,7 @@ pub fn delete_virtual_service(req: DeleteVirtualServiceInput) -> VirtualServiceD
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DeleteVirtualService", method: "AppMesh/DeleteVirtualService", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualServiceName", distilled.to_value(req.virtual_service_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_service_match(f) }, { res, mode => distilled.json_body<VirtualServiceData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +853,7 @@ pub fn describe_gateway_route(req: DescribeGatewayRouteInput) -> GatewayRouteDat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeGatewayRoute", method: "AppMesh/DescribeGatewayRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayRouteName", distilled.to_value(req.gateway_route_name)), ("meshName", distilled.to_value(req.mesh_name)), ("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_route_match(f) }, { res, mode => distilled.json_body<GatewayRouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +897,7 @@ pub fn describe_mesh(req: DescribeMeshInput) -> MeshData
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeMesh", method: "AppMesh/DescribeMesh", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_mesh_match(f) }, { res, mode => distilled.json_body<MeshData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +945,7 @@ pub fn describe_route(req: DescribeRouteInput) -> RouteData
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeRoute", method: "AppMesh/DescribeRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeName", distilled.to_value(req.route_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner)), ("virtualRouterName", distilled.to_value(req.virtual_router_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_route_match(f) }, { res, mode => distilled.json_body<RouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +991,7 @@ pub fn describe_virtual_gateway(req: DescribeVirtualGatewayInput) -> VirtualGate
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeVirtualGateway", method: "AppMesh/DescribeVirtualGateway", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_gateway_match(f) }, { res, mode => distilled.json_body<VirtualGatewayData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1037,7 @@ pub fn describe_virtual_node(req: DescribeVirtualNodeInput) -> VirtualNodeData
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeVirtualNode", method: "AppMesh/DescribeVirtualNode", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualNodeName", distilled.to_value(req.virtual_node_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_node_match(f) }, { res, mode => distilled.json_body<VirtualNodeData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1064,6 +1083,7 @@ pub fn describe_virtual_router(req: DescribeVirtualRouterInput) -> VirtualRouter
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeVirtualRouter", method: "AppMesh/DescribeVirtualRouter", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_router_match(f) }, { res, mode => distilled.json_body<VirtualRouterData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1129,7 @@ pub fn describe_virtual_service(req: DescribeVirtualServiceInput) -> VirtualServ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.DescribeVirtualService", method: "AppMesh/DescribeVirtualService", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualServiceName", distilled.to_value(req.virtual_service_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_service_match(f) }, { res, mode => distilled.json_body<VirtualServiceData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1161,6 +1182,7 @@ pub fn list_gateway_routes(req: ListGatewayRoutesInput) -> ListGatewayRoutesOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListGatewayRoutes", method: "AppMesh/ListGatewayRoutes", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_routes_match(f) }, { res, mode => distilled.json_body<ListGatewayRoutesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1262,7 @@ pub fn list_meshes(req: ListMeshesInput) -> ListMeshesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListMeshes", method: "AppMesh/ListMeshes", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_meshes_match(f) }, { res, mode => distilled.json_body<ListMeshesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1349,7 @@ pub fn list_routes(req: ListRoutesInput) -> ListRoutesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListRoutes", method: "AppMesh/ListRoutes", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routes_match(f) }, { res, mode => distilled.json_body<ListRoutesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1430,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListTagsForResource", method: "AppMesh/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v20190125/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1515,7 @@ pub fn list_virtual_gateways(req: ListVirtualGatewaysInput) -> ListVirtualGatewa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListVirtualGateways", method: "AppMesh/ListVirtualGateways", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_gateways_match(f) }, { res, mode => distilled.json_body<ListVirtualGatewaysOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1574,6 +1600,7 @@ pub fn list_virtual_nodes(req: ListVirtualNodesInput) -> ListVirtualNodesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListVirtualNodes", method: "AppMesh/ListVirtualNodes", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualNodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_nodes_match(f) }, { res, mode => distilled.json_body<ListVirtualNodesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1658,6 +1685,7 @@ pub fn list_virtual_routers(req: ListVirtualRoutersInput) -> ListVirtualRoutersO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListVirtualRouters", method: "AppMesh/ListVirtualRouters", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_routers_match(f) }, { res, mode => distilled.json_body<ListVirtualRoutersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1770,7 @@ pub fn list_virtual_services(req: ListVirtualServicesInput) -> ListVirtualServic
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.ListVirtualServices", method: "AppMesh/ListVirtualServices", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_services_match(f) }, { res, mode => distilled.json_body<ListVirtualServicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1853,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.TagResource", method: "AppMesh/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v20190125/tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1871,6 +1901,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UntagResource", method: "AppMesh/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v20190125/untag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1929,6 +1960,7 @@ pub fn update_gateway_route(req: UpdateGatewayRouteInput) -> GatewayRouteData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateGatewayRoute", method: "AppMesh/UpdateGatewayRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayRouteName", distilled.to_value(req.gateway_route_name)), ("meshName", distilled.to_value(req.mesh_name)), ("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_route_match(f) }, { res, mode => distilled.json_body<GatewayRouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1981,6 +2013,7 @@ pub fn update_mesh(req: UpdateMeshInput) -> MeshData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateMesh", method: "AppMesh/UpdateMesh", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("meshName", distilled.to_value(req.mesh_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mesh_match(f) }, { res, mode => distilled.json_body<MeshData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2039,6 +2072,7 @@ pub fn update_route(req: UpdateRouteInput) -> RouteData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateRoute", method: "AppMesh/UpdateRoute", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeName", distilled.to_value(req.route_name)), ("meshName", distilled.to_value(req.mesh_name)), ("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_route_match(f) }, { res, mode => distilled.json_body<RouteData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2096,6 +2130,7 @@ pub fn update_virtual_gateway(req: UpdateVirtualGatewayInput) -> VirtualGatewayD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateVirtualGateway", method: "AppMesh/UpdateVirtualGateway", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualGatewayName", distilled.to_value(req.virtual_gateway_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_gateway_match(f) }, { res, mode => distilled.json_body<VirtualGatewayData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2153,6 +2188,7 @@ pub fn update_virtual_node(req: UpdateVirtualNodeInput) -> VirtualNodeData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateVirtualNode", method: "AppMesh/UpdateVirtualNode", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualNodeName", distilled.to_value(req.virtual_node_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_node_match(f) }, { res, mode => distilled.json_body<VirtualNodeData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2210,6 +2246,7 @@ pub fn update_virtual_router(req: UpdateVirtualRouterInput) -> VirtualRouterData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateVirtualRouter", method: "AppMesh/UpdateVirtualRouter", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualRouterName", distilled.to_value(req.virtual_router_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_router_match(f) }, { res, mode => distilled.json_body<VirtualRouterData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2267,6 +2304,7 @@ pub fn update_virtual_service(req: UpdateVirtualServiceInput) -> VirtualServiceD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppMesh.UpdateVirtualService", method: "AppMesh/UpdateVirtualService", system: "aws-api", attributes: [("url.template", .Str("/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("virtualServiceName", distilled.to_value(req.virtual_service_name)), ("meshName", distilled.to_value(req.mesh_name)), ("meshOwner", distilled.told(req.mesh_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_service_match(f) }, { res, mode => distilled.json_body<VirtualServiceData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

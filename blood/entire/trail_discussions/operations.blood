@@ -33,6 +33,7 @@ pub fn create_change_discussion(req: CreateChangeDiscussionRequest) -> TrailDisc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateChangeDiscussion", method: "TrailDiscussions/CreateChangeDiscussion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionCreateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn create_change_discussion_message(req: CreateChangeDiscussionMessageReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateChangeDiscussionMessage", method: "TrailDiscussions/CreateChangeDiscussionMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions/{discussion_id}/messages")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionMessageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn create_trail_discussion_by_slug(req: CreateTrailDiscussionBySlugRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateTrailDiscussionBySlug", method: "TrailDiscussions/CreateTrailDiscussionBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionCreateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -126,6 +129,7 @@ pub fn create_trail_discussion_message_by_slug(req: CreateTrailDiscussionMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateTrailDiscussionMessageBySlug", method: "TrailDiscussions/CreateTrailDiscussionMessageBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions/{discussion_id}/messages")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionMessageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -155,6 +159,7 @@ pub fn delete_change_discussion_message(req: DeleteChangeDiscussionMessageReques
     distilled.push_label(mut target, "message_id", req.message_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteChangeDiscussionMessage", method: "TrailDiscussions/DeleteChangeDiscussionMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions/{discussion_id}/messages/{message_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -180,6 +185,7 @@ pub fn delete_trail_discussion_message_by_slug(req: DeleteTrailDiscussionMessage
     distilled.push_label(mut target, "message_id", req.message_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteTrailDiscussionMessageBySlug", method: "TrailDiscussions/DeleteTrailDiscussionMessageBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions/{discussion_id}/messages/{message_id}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -208,6 +214,7 @@ pub fn get_change_discussion(req: GetChangeDiscussionRequest) -> TrailDiscussion
     distilled.push_label(mut target, "discussion_id", req.discussion_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeDiscussion", method: "TrailDiscussions/GetChangeDiscussion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions/{discussion_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionDetailResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -231,6 +238,7 @@ pub fn get_trail_discussion_by_slug(req: GetTrailDiscussionBySlugRequest) -> Tra
     distilled.push_label(mut target, "discussion_id", req.discussion_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailDiscussionBySlug", method: "TrailDiscussions/GetTrailDiscussionBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions/{discussion_id}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionDetailResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -262,6 +270,7 @@ pub fn list_change_discussion_events(req: ListChangeDiscussionEventsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.ListChangeDiscussionEvents", method: "TrailDiscussions/ListChangeDiscussionEvents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions/stream")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page)), ("Accept", distilled.told(req.accept)), ("Last-Event-ID", distilled.told(req.last_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionEventsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -298,6 +307,7 @@ pub fn list_change_discussions(req: ListChangeDiscussionsRequest) -> TrailDiscus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeDiscussions", method: "TrailDiscussions/ListChangeDiscussions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("include_messages", distilled.told(req.include_messages))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionsListResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -363,6 +373,7 @@ pub fn list_trail_discussions_by_slug(req: ListTrailDiscussionsBySlugRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListTrailDiscussionsBySlug", method: "TrailDiscussions/ListTrailDiscussionsBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("include_messages", distilled.told(req.include_messages))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionsListResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -431,6 +442,7 @@ pub fn update_change_discussion(req: UpdateChangeDiscussionRequest) -> TrailDisc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateChangeDiscussion", method: "TrailDiscussions/UpdateChangeDiscussion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions/{discussion_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionUpdateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -466,6 +478,7 @@ pub fn update_change_discussion_message(req: UpdateChangeDiscussionMessageReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateChangeDiscussionMessage", method: "TrailDiscussions/UpdateChangeDiscussionMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/discussions/{discussion_id}/messages/{message_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionMessageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -496,6 +509,7 @@ pub fn update_trail_discussion_by_slug(req: UpdateTrailDiscussionBySlugRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateTrailDiscussionBySlug", method: "TrailDiscussions/UpdateTrailDiscussionBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions/{discussion_id}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionUpdateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -527,6 +541,7 @@ pub fn update_trail_discussion_message_by_slug(req: UpdateTrailDiscussionMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateTrailDiscussionMessageBySlug", method: "TrailDiscussions/UpdateTrailDiscussionMessageBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/discussions/{discussion_id}/messages/{message_id}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("discussion_id", distilled.to_value(req.discussion_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionMessageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

@@ -24,6 +24,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> Budget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateBudget", method: "BillingV2/CreateBudget", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Budget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_budget_alert(req: CreateBudgetAlertRequest) -> BudgetAlert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateBudgetAlert", method: "BillingV2/CreateBudgetAlert", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budget-alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<BudgetAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn create_budget_alert_notification(req: CreateBudgetAlertNotificationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateBudgetAlertNotification", method: "BillingV2/CreateBudgetAlertNotification", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budget-alert-notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<BudgetAlertNotification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn delete_budget(req: DeleteBudgetRequest) -> ()
     distilled.push_label(mut target, "budget_id", req.budget_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteBudget", method: "BillingV2/DeleteBudget", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budgets/{budget_id}")), ("scaleway.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_id", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn delete_budget_alert(req: DeleteBudgetAlertRequest) -> ()
     distilled.push_label(mut target, "budget_alert_id", req.budget_alert_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteBudgetAlert", method: "BillingV2/DeleteBudgetAlert", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budget-alerts/{budget_alert_id}")), ("scaleway.budget_alert_id", .Str(req.budget_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_alert_id", distilled.to_value(req.budget_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -118,6 +123,7 @@ pub fn delete_budget_alert_notification(req: DeleteBudgetAlertNotificationReques
     distilled.push_label(mut target, "budget_alert_notification_id", req.budget_alert_notification_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteBudgetAlertNotification", method: "BillingV2/DeleteBudgetAlertNotification", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budget-alert-notifications/{budget_alert_notification_id}")), ("scaleway.budget_alert_notification_id", .Str(req.budget_alert_notification_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_alert_notification_id", distilled.to_value(req.budget_alert_notification_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -134,6 +140,7 @@ pub fn get_budget(req: GetBudgetRequest) -> Budget
     distilled.push_label(mut target, "budget_id", req.budget_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetBudget", method: "BillingV2/GetBudget", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budgets/{budget_id}")), ("scaleway.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_id", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Budget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -158,6 +165,7 @@ pub fn list_budgets(req: ListBudgetsRequest) -> ListBudgetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListBudgets", method: "BillingV2/ListBudgets", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -215,6 +223,7 @@ pub fn update_budget(req: UpdateBudgetRequest) -> Budget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateBudget", method: "BillingV2/UpdateBudget", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budgets/{budget_id}")), ("scaleway.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_id", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Budget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -237,6 +246,7 @@ pub fn update_budget_alert(req: UpdateBudgetAlertRequest) -> BudgetAlert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateBudgetAlert", method: "BillingV2/UpdateBudgetAlert", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budget-alerts/{budget_alert_id}")), ("scaleway.budget_alert_id", .Str(req.budget_alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_alert_id", distilled.to_value(req.budget_alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<BudgetAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -261,6 +271,7 @@ pub fn update_budget_alert_notification(req: UpdateBudgetAlertNotificationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateBudgetAlertNotification", method: "BillingV2/UpdateBudgetAlertNotification", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/budget-alert-notifications/{budget_alert_notification_id}")), ("scaleway.budget_alert_notification_id", .Str(req.budget_alert_notification_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budget_alert_notification_id", distilled.to_value(req.budget_alert_notification_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<BudgetAlertNotification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn create_group_ssh_certificate(req: CreateGroupSshCertificateRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupSshCertificate", method: "GitLabKeys/CreateGroupSshCertificate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ssh_certificates")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSshCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_user_gpg_key(req: CreateUserGpgKeyRequest) -> APIEntitiesGpgKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/users/{id}/gpg_keys"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateUserGpgKey", method: "GitLabKeys/CreateUserGpgKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGpgKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn create_user_gpg_key2(req: CreateUserGpgKeyRequest2) -> APIEntitiesGpgKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUserGpgKey2", method: "GitLabKeys/CreateUserGpgKey2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/gpg_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGpgKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn create_user_gpg_key_revoke(req: CreateUserGpgKeyRevokeRequest) -> ()
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateUserGpgKeyRevoke", method: "GitLabKeys/CreateUserGpgKeyRevoke", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn create_user_gpg_key_revoke2(req: CreateUserGpgKeyRevokeRequest2) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/gpg_keys/{key_id}/revoke"))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateUserGpgKeyRevoke2", method: "GitLabKeys/CreateUserGpgKeyRevoke2", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn create_user_key(req: CreateUserKeyRequest) -> APIEntitiesSSHKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/users/{user_id}/keys"))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateUserKey", method: "GitLabKeys/CreateUserKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn create_user_key2(req: CreateUserKeyRequest2) -> APIEntitiesSSHKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUserKey2", method: "GitLabKeys/CreateUserKey2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -183,6 +190,7 @@ pub fn delete_group_ssh_certificate(req: DeleteGroupSshCertificateRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/ssh_certificates/{ssh_certificates_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.ssh_certificates_id", .Int(req.ssh_certificates_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupSshCertificate", method: "GitLabKeys/DeleteGroupSshCertificate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("ssh_certificates_id", distilled.to_value(req.ssh_certificates_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -204,6 +212,7 @@ pub fn delete_user_gpg_key(req: DeleteUserGpgKeyRequest) -> ()
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserGpgKey", method: "GitLabKeys/DeleteUserGpgKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -221,6 +230,7 @@ pub fn delete_user_gpg_key_by_key_id(req: DeleteUserGpgKeyByKeyIdRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/gpg_keys/{key_id}"))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserGpgKeyByKeyId", method: "GitLabKeys/DeleteUserGpgKeyByKeyId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -242,6 +252,7 @@ pub fn delete_user_key(req: DeleteUserKeyRequest) -> APIEntitiesSSHKey
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserKey", method: "GitLabKeys/DeleteUserKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -259,6 +270,7 @@ pub fn delete_user_key_by_key_id(req: DeleteUserKeyByKeyIdRequest) -> APIEntitie
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/keys/{key_id}"))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserKeyByKeyId", method: "GitLabKeys/DeleteUserKeyByKeyId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -285,6 +297,7 @@ priv fn get_group_ssh_certificates_linked(req: GetGroupSshCertificatesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupSshCertificates", method: "GitLabKeys/GetGroupSshCertificates", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ssh_certificates")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_ssh_certificates_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -342,6 +355,7 @@ pub fn get_key(req: GetKeyRequest) -> APIEntitiesSSHKeyWithUser
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetKey", method: "GitLabKeys/GetKey", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/keys/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKeyWithUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -359,6 +373,7 @@ pub fn get_keys(req: GetKeysRequest) -> GetKeysResponseBody
     distilled.push_query(mut target, "fingerprint", req.fingerprint)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetKeys", method: "GitLabKeys/GetKeys", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fingerprint", distilled.to_value(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<GetKeysResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -380,6 +395,7 @@ pub fn get_user_gpg_key(req: GetUserGpgKeyRequest) -> APIEntitiesGpgKey
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserGpgKey", method: "GitLabKeys/GetUserGpgKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGpgKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -397,6 +413,7 @@ pub fn get_user_gpg_key_by_key_id(req: GetUserGpgKeyByKeyIdRequest) -> APIEntiti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/gpg_keys/{key_id}"))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserGpgKeyByKeyId", method: "GitLabKeys/GetUserGpgKeyByKeyId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGpgKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -425,6 +442,7 @@ priv fn get_user_gpg_keys_linked(req: GetUserGpgKeysRequest) -> (Vec<APIEntities
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/users/{id}/gpg_keys"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserGpgKeys", method: "GitLabKeys/GetUserGpgKeys", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_gpg_keys_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -491,6 +509,7 @@ priv fn get_user_gpg_keys2_linked(req: GetUserGpgKeysRequest2) -> (Vec<APIEntiti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserGpgKeys2", method: "GitLabKeys/GetUserGpgKeys2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/gpg_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_gpg_keys2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -553,6 +572,7 @@ pub fn get_user_key(req: GetUserKeyRequest) -> APIEntitiesSSHKey
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserKey", method: "GitLabKeys/GetUserKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -570,6 +590,7 @@ pub fn get_user_key_by_key_id(req: GetUserKeyByKeyIdRequest) -> APIEntitiesSSHKe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/user/keys/{key_id}"))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.GetUserKeyByKeyId", method: "GitLabKeys/GetUserKeyByKeyId", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -596,6 +617,7 @@ priv fn get_user_keys_linked(req: GetUserKeysRequest) -> (Vec<APIEntitiesSSHKey>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserKeys", method: "GitLabKeys/GetUserKeys", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/users/{user_id}/keys")), ("gitlab.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_keys_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -662,6 +684,7 @@ priv fn get_user_keys2_linked(req: GetUserKeysRequest2) -> (Vec<APIEntitiesSSHKe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserKeys2", method: "GitLabKeys/GetUserKeys2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_keys2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

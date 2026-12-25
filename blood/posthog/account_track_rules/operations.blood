@@ -25,6 +25,7 @@ pub fn create_account_track_rules_preview(req: CreateAccountTrackRulesPreviewReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAccountTrackRulesPreview", method: "AccountTrackRules/CreateAccountTrackRulesPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_track_rules/preview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AccountTrackRulePreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_account_track_rules_run(req: CreateAccountTrackRulesRunRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAccountTrackRulesRun", method: "AccountTrackRules/CreateAccountTrackRulesRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_track_rules/run/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn list_account_track_rules(req: ListAccountTrackRulesRequest) -> AccountTra
     target.push("/account_track_rules/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountTrackRules", method: "AccountTrackRules/ListAccountTrackRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_track_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AccountTrackRulesConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_account_track_rules_runs(req: ListAccountTrackRulesRunsRequest) -> P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAccountTrackRulesRuns", method: "AccountTrackRules/ListAccountTrackRulesRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_track_rules/runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAccountTrackRuleRunViewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn update_account_track_rule(req: UpdateAccountTrackRuleRequest) -> AccountT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAccountTrackRule", method: "AccountTrackRules/UpdateAccountTrackRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/account_track_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AccountTrackRulesConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

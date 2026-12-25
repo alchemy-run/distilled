@@ -29,6 +29,7 @@ pub fn create_custom_role(req: CreateCustomRoleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateCustomRole", method: "CustomRole/CreateCustomRole", system: "dokploy-api", attributes: [("url.template", .Str("/customRole.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_role_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn delete_custom_role(req: DeleteCustomRoleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteCustomRole", method: "CustomRole/DeleteCustomRole", system: "dokploy-api", attributes: [("url.template", .Str("/customRole.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_role_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_custom_role_members_by_role(req: GetCustomRoleMembersByRoleRequest) -
     distilled.push_query(mut target, "roleName", req.role_name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCustomRoleMembersByRole", method: "CustomRole/GetCustomRoleMembersByRole", system: "dokploy-api", attributes: [("url.template", .Str("/customRole.membersByRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleName", distilled.to_value(req.role_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_role_members_by_role_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +111,7 @@ pub fn get_custom_role_statements(req: GetCustomRoleStatementsRequest) -> std.js
     let target: str = "/customRole.getStatements"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetCustomRoleStatements", method: "CustomRole/GetCustomRoleStatements", system: "dokploy-api", attributes: [("url.template", .Str("/customRole.getStatements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_role_statements_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +137,7 @@ pub fn list_custom_roles(req: ListCustomRolesRequest) -> std.json.Value
     let target: str = "/customRole.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListCustomRoles", method: "CustomRole/ListCustomRoles", system: "dokploy-api", attributes: [("url.template", .Str("/customRole.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_roles_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +172,7 @@ pub fn update_custom_role(req: UpdateCustomRoleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateCustomRole", method: "CustomRole/UpdateCustomRole", system: "dokploy-api", attributes: [("url.template", .Str("/customRole.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_role_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

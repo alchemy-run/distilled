@@ -18,6 +18,7 @@ pub fn get_web_analytics_content_autopilot_opportunity(req: GetWebAnalyticsConte
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWebAnalyticsContentAutopilotOpportunity", method: "WebAnalyticsContentAutopilotOpportunities/GetWebAnalyticsContentAutopilotOpportunity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_opportunities/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotOpportunity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn list_web_analytics_content_autopilot_opportunities(req: ListWebAnalyticsC
     distilled.push_query(mut target, "profile_id", req.profile_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWebAnalyticsContentAutopilotOpportunities", method: "WebAnalyticsContentAutopilotOpportunities/ListWebAnalyticsContentAutopilotOpportunities", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_opportunities/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedContentAutopilotOpportunityList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

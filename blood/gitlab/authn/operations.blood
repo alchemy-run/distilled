@@ -17,6 +17,7 @@ pub fn get_iam_userinfo(req: GetIamUserinfoRequest) -> ()
     let target: str = "/api/v4/iam/userinfo"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetIamUserinfo", method: "GitLabAuthn/GetIamUserinfo", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/iam/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

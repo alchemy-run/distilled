@@ -50,6 +50,7 @@ pub fn create_data_subscription(req: CreateDataSubscriptionInput) -> CreateDataS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.CreateDataSubscription", method: "MarketplaceReporting/CreateDataSubscription", system: "aws-api", attributes: [("url.template", .Str("/createDataSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_subscription_match(f) }, { res, mode => distilled.json_body<CreateDataSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn delete_data_subscription(req: DeleteDataSubscriptionInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.DeleteDataSubscription", method: "MarketplaceReporting/DeleteDataSubscription", system: "aws-api", attributes: [("url.template", .Str("/deleteDataSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn get_buyer_dashboard(req: GetBuyerDashboardInput) -> GetBuyerDashboardOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.GetBuyerDashboard", method: "MarketplaceReporting/GetBuyerDashboard", system: "aws-api", attributes: [("url.template", .Str("/getBuyerDashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyer_dashboard_match(f) }, { res, mode => distilled.json_body<GetBuyerDashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +197,7 @@ pub fn get_data_subscription(req: GetDataSubscriptionInput) -> GetDataSubscripti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.GetDataSubscription", method: "MarketplaceReporting/GetDataSubscription", system: "aws-api", attributes: [("url.template", .Str("/getDataSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_subscription_match(f) }, { res, mode => distilled.json_body<GetDataSubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +243,7 @@ pub fn list_data_subscriptions(req: ListDataSubscriptionsInput) -> ListDataSubsc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.ListDataSubscriptions", method: "MarketplaceReporting/ListDataSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/listDataSubscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_subscriptions_match(f) }, { res, mode => distilled.json_body<ListDataSubscriptionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +322,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.ListTagsForResource", method: "MarketplaceReporting/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/listTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +369,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.TagResource", method: "MarketplaceReporting/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +416,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceReporting.UntagResource", method: "MarketplaceReporting/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

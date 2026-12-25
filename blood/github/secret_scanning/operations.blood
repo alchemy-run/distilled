@@ -24,6 +24,7 @@ pub fn bulk_create_org_custom_patterns(req: BulkCreateOrgCustomPatternsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkCreateOrgCustomPatterns", method: "SecretScanning/BulkCreateOrgCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BulkCreateOrgCustomPatternsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn bulk_create_repo_custom_patterns(req: BulkCreateRepoCustomPatternsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkCreateRepoCustomPatterns", method: "SecretScanning/BulkCreateRepoCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BulkCreateRepoCustomPatternsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn bulk_delete_org_custom_patterns(req: BulkDeleteOrgCustomPatternsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkDeleteOrgCustomPatterns", method: "SecretScanning/BulkDeleteOrgCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn bulk_delete_repo_custom_patterns(req: BulkDeleteRepoCustomPatternsRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkDeleteRepoCustomPatterns", method: "SecretScanning/BulkDeleteRepoCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn bulk_dry_run_org_custom_patterns(req: BulkDryRunOrgCustomPatternsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkDryRunOrgCustomPatterns", method: "SecretScanning/BulkDryRunOrgCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns/dry-runs")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn bulk_dry_run_repo_custom_patterns(req: BulkDryRunRepoCustomPatternsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.BulkDryRunRepoCustomPatterns", method: "SecretScanning/BulkDryRunRepoCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn cancel_bulk_dry_run_org_custom_patterns(req: CancelBulkDryRunOrgCustomPat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.dry_run_id", .Int(req.dry_run_id))
     let op = described(distilled.Operation { name: "GitHub.CancelBulkDryRunOrgCustomPatterns", method: "SecretScanning/CancelBulkDryRunOrgCustomPatterns", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("dry_run_id", distilled.to_value(req.dry_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -212,6 +219,7 @@ pub fn cancel_bulk_dry_run_repo_custom_patterns(req: CancelBulkDryRunRepoCustomP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.dry_run_id", .Int(req.dry_run_id))
     let op = described(distilled.Operation { name: "GitHub.CancelBulkDryRunRepoCustomPatterns", method: "SecretScanning/CancelBulkDryRunRepoCustomPatterns", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("dry_run_id", distilled.to_value(req.dry_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -239,6 +247,7 @@ pub fn create_push_protection_bypass(req: CreatePushProtectionBypassRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreatePushProtectionBypass", method: "SecretScanning/CreatePushProtectionBypass", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/push-protection-bypasses")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningPushProtectionBypass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -268,6 +277,7 @@ pub fn get_alert(req: GetAlertRequest) -> SecretScanningAlertWithMetadata
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.GetAlert", method: "SecretScanning/GetAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number)), ("hide_secret", distilled.told(req.hide_secret))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningAlertWithMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -290,6 +300,7 @@ pub fn get_bulk_dry_run_org_custom_patterns(req: GetBulkDryRunOrgCustomPatternsR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.dry_run_id", .Int(req.dry_run_id))
     let op = described(distilled.Operation { name: "GitHub.GetBulkDryRunOrgCustomPatterns", method: "SecretScanning/GetBulkDryRunOrgCustomPatterns", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("dry_run_id", distilled.to_value(req.dry_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningCustomPatternBulkDryRunStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -316,6 +327,7 @@ pub fn get_bulk_dry_run_repo_custom_patterns(req: GetBulkDryRunRepoCustomPattern
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.dry_run_id", .Int(req.dry_run_id))
     let op = described(distilled.Operation { name: "GitHub.GetBulkDryRunRepoCustomPatterns", method: "SecretScanning/GetBulkDryRunRepoCustomPatterns", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("dry_run_id", distilled.to_value(req.dry_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningCustomPatternBulkDryRunStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -341,6 +353,7 @@ pub fn get_scan_history(req: GetScanHistoryRequest) -> SecretScanningScanHistory
     target.push("/secret-scanning/scan-history")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetScanHistory", method: "SecretScanning/GetScanHistory", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/scan-history")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningScanHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -421,6 +434,7 @@ priv fn list_alerts_for_org_linked(req: ListAlertsForOrgRequest) -> (Vec<Organiz
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForOrg", method: "SecretScanning/ListAlertsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/alerts")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("state", distilled.told(req.state)), ("secret_type", distilled.told(req.secret_type)), ("exclude_secret_types", distilled.told(req.exclude_secret_types)), ("exclude_providers", distilled.told(req.exclude_providers)), ("providers", distilled.told(req.providers)), ("resolution", distilled.told(req.resolution)), ("assignee", distilled.told(req.assignee)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("validity", distilled.told(req.validity)), ("is_publicly_leaked", distilled.told(req.is_publicly_leaked)), ("is_multi_repo", distilled.told(req.is_multi_repo)), ("hide_secret", distilled.told(req.hide_secret)), ("is_bypassed", distilled.told(req.is_bypassed)), ("included_metadata", distilled.told(req.included_metadata)), ("owner_email_hash", distilled.told(req.owner_email_hash))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_alerts_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -549,6 +563,7 @@ priv fn list_alerts_for_repo_linked(req: ListAlertsForRepoRequest) -> (Vec<Secre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListAlertsForRepo", method: "SecretScanning/ListAlertsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/alerts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("state", distilled.told(req.state)), ("secret_type", distilled.told(req.secret_type)), ("exclude_secret_types", distilled.told(req.exclude_secret_types)), ("exclude_providers", distilled.told(req.exclude_providers)), ("providers", distilled.told(req.providers)), ("resolution", distilled.told(req.resolution)), ("assignee", distilled.told(req.assignee)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("validity", distilled.told(req.validity)), ("is_publicly_leaked", distilled.told(req.is_publicly_leaked)), ("is_multi_repo", distilled.told(req.is_multi_repo)), ("hide_secret", distilled.told(req.hide_secret)), ("is_bypassed", distilled.told(req.is_bypassed)), ("included_metadata", distilled.told(req.included_metadata)), ("owner_email_hash", distilled.told(req.owner_email_hash))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_alerts_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -627,6 +642,7 @@ priv fn list_locations_for_alert_linked(req: ListLocationsForAlertRequest) -> (V
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.ListLocationsForAlert", method: "SecretScanning/ListLocationsForAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_locations_for_alert_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -711,6 +727,7 @@ pub fn list_org_custom_patterns(req: ListOrgCustomPatternsRequest) -> Vec<Secret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgCustomPatterns", method: "SecretScanning/ListOrgCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("state", distilled.told(req.state)), ("push_protection", distilled.told(req.push_protection)), ("dry_run_status", distilled.told(req.dry_run_status)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<SecretScanningCustomPatternWithDryRun>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -728,6 +745,7 @@ pub fn list_org_pattern_configs(req: ListOrgPatternConfigsRequest) -> SecretScan
     target.push("/secret-scanning/pattern-configurations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgPatternConfigs", method: "SecretScanning/ListOrgPatternConfigs", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/pattern-configurations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningPatternConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -770,6 +788,7 @@ pub fn list_repo_custom_patterns(req: ListRepoCustomPatternsRequest) -> Vec<Secr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoCustomPatterns", method: "SecretScanning/ListRepoCustomPatterns", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("state", distilled.told(req.state)), ("push_protection", distilled.told(req.push_protection)), ("dry_run_status", distilled.told(req.dry_run_status)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<SecretScanningCustomPatternWithDryRun>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -814,6 +833,7 @@ pub fn update_alert(req: UpdateAlertRequest) -> SecretScanningAlertWithMetadata
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.alert_number", .Int(req.alert_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateAlert", method: "SecretScanning/UpdateAlert", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("alert_number", distilled.to_value(req.alert_number))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningAlertWithMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -845,6 +865,7 @@ pub fn update_org_custom_pattern(req: UpdateOrgCustomPatternRequest) -> SecretSc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/secret-scanning/custom-patterns/{pattern_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.pattern_id", .Int(req.pattern_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateOrgCustomPattern", method: "SecretScanning/UpdateOrgCustomPattern", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("pattern_id", distilled.to_value(req.pattern_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningCustomPattern>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -873,6 +894,7 @@ pub fn update_org_pattern_configs(req: UpdateOrgPatternConfigsRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateOrgPatternConfigs", method: "SecretScanning/UpdateOrgPatternConfigs", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/secret-scanning/pattern-configurations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<UpdateOrgPatternConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -909,6 +931,7 @@ pub fn update_repo_custom_pattern(req: UpdateRepoCustomPatternRequest) -> Secret
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.pattern_id", .Int(req.pattern_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateRepoCustomPattern", method: "SecretScanning/UpdateRepoCustomPattern", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("pattern_id", distilled.to_value(req.pattern_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SecretScanningCustomPattern>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

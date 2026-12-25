@@ -22,6 +22,7 @@ pub fn create_publish(req: CreatePublishRequest) -> Option<str>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePublish", method: "Zaraz/CreatePublish", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/publish")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     target.push("/settings/zaraz/config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConfig", method: "Zaraz/GetConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/config")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +68,7 @@ pub fn get_default(req: GetDefaultRequest) -> GetDefaultResponse
     target.push("/settings/zaraz/default")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDefault", method: "Zaraz/GetDefault", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/default")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn get_export(req: GetExportRequest) -> GetExportResponse
     target.push("/settings/zaraz/export")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetExport", method: "Zaraz/GetExport", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/export")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn get_history_config(req: GetHistoryConfigRequest) -> Option<Map<str, GetHi
     if parts.len() > 0 { distilled.push_query(mut target, "ids", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHistoryConfig", method: "Zaraz/GetHistoryConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/history/configs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("ids", distilled.to_value(req.ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, GetHistoryConfigResponseResultValue>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -125,6 +130,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> Option<ZarazWorkflow>
     target.push("/settings/zaraz/workflow")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWorkflow", method: "Zaraz/GetWorkflow", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/workflow")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<Option<ZarazWorkflow>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +164,7 @@ pub fn list_history(req: ListHistoryRequest) -> Option<Vec<ListHistoryResponseRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHistory", method: "Zaraz/ListHistory", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/history")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("sortField", distilled.told(req.sort_field)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListHistoryResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -189,6 +196,7 @@ pub fn update_config(req: UpdateConfigRequest) -> UpdateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateConfig", method: "Zaraz/UpdateConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/config")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn update_history(req: UpdateHistoryRequest) -> UpdateHistoryResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateHistory", method: "Zaraz/UpdateHistory", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/history")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -230,6 +239,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> Option<ZarazWorkflow>
     headers.push(("Content-Type", "text/plain"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateWorkflow", method: "Zaraz/UpdateWorkflow", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/settings/zaraz/workflow")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<ZarazWorkflow>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

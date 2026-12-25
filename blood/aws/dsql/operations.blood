@@ -84,6 +84,7 @@ pub fn create_cluster(req: CreateClusterInput) -> CreateClusterOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.CreateCluster", method: "DSQL/CreateCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +147,7 @@ pub fn create_stream(req: CreateStreamInput) -> CreateStreamOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.CreateStream", method: "DSQL/CreateStream", system: "aws-api", attributes: [("url.template", .Str("/stream/{clusterIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterIdentifier", distilled.to_value(req.cluster_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_match(f) }, { res, mode => distilled.json_body<CreateStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +192,7 @@ pub fn delete_cluster(req: DeleteClusterInput) -> DeleteClusterOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.DeleteCluster", method: "DSQL/DeleteCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("client-token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +241,7 @@ pub fn delete_cluster_policy(req: DeleteClusterPolicyInput) -> DeleteClusterPoli
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.DeleteClusterPolicy", method: "DSQL/DeleteClusterPolicy", system: "aws-api", attributes: [("url.template", .Str("/cluster/{identifier}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("expected-policy-version", distilled.told(req.expected_policy_version)), ("client-token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_policy_match(f) }, { res, mode => distilled.json_body<DeleteClusterPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +287,7 @@ pub fn delete_stream(req: DeleteStreamInput) -> DeleteStreamOutput
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.DeleteStream", method: "DSQL/DeleteStream", system: "aws-api", attributes: [("url.template", .Str("/stream/{clusterIdentifier}/{streamIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterIdentifier", distilled.to_value(req.cluster_identifier)), ("streamIdentifier", distilled.to_value(req.stream_identifier)), ("client-token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_match(f) }, { res, mode => distilled.json_body<DeleteStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +329,7 @@ pub fn get_cluster(req: GetClusterInput) -> GetClusterOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.GetCluster", method: "DSQL/GetCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("include-deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_match(f) }, { res, mode => distilled.json_body<GetClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +369,7 @@ pub fn get_cluster_policy(req: GetClusterPolicyInput) -> GetClusterPolicyOutput
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.GetClusterPolicy", method: "DSQL/GetClusterPolicy", system: "aws-api", attributes: [("url.template", .Str("/cluster/{identifier}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_policy_match(f) }, { res, mode => distilled.json_body<GetClusterPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +409,7 @@ pub fn get_stream(req: GetStreamInput) -> GetStreamOutput
     distilled.push_label(mut target, "streamIdentifier", req.stream_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.GetStream", method: "DSQL/GetStream", system: "aws-api", attributes: [("url.template", .Str("/stream/{clusterIdentifier}/{streamIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterIdentifier", distilled.to_value(req.cluster_identifier)), ("streamIdentifier", distilled.to_value(req.stream_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_match(f) }, { res, mode => distilled.json_body<GetStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +448,7 @@ pub fn get_vpc_endpoint_service_name(req: GetVpcEndpointServiceNameInput) -> Get
     target.push("/vpc-endpoint-service-name")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.GetVpcEndpointServiceName", method: "DSQL/GetVpcEndpointServiceName", system: "aws-api", attributes: [("url.template", .Str("/clusters/{identifier}/vpc-endpoint-service-name"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_endpoint_service_name_match(f) }, { res, mode => distilled.json_body<GetVpcEndpointServiceNameOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +494,7 @@ pub fn list_clusters(req: ListClustersInput) -> ListClustersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.ListClusters", method: "DSQL/ListClusters", system: "aws-api", attributes: [("url.template", .Str("/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token)), ("include-deleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +572,7 @@ pub fn list_streams(req: ListStreamsInput) -> ListStreamsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.ListStreams", method: "DSQL/ListStreams", system: "aws-api", attributes: [("url.template", .Str("/stream/{clusterIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterIdentifier", distilled.to_value(req.cluster_identifier)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streams_match(f) }, { res, mode => distilled.json_body<ListStreamsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +644,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.ListTagsForResource", method: "DSQL/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +697,7 @@ pub fn put_cluster_policy(req: PutClusterPolicyInput) -> PutClusterPolicyOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.PutClusterPolicy", method: "DSQL/PutClusterPolicy", system: "aws-api", attributes: [("url.template", .Str("/cluster/{identifier}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_cluster_policy_match(f) }, { res, mode => distilled.json_body<PutClusterPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +744,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.TagResource", method: "DSQL/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +784,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.UntagResource", method: "DSQL/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +874,7 @@ pub fn update_cluster(req: UpdateClusterInput) -> UpdateClusterOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DSQL.UpdateCluster", method: "DSQL/UpdateCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

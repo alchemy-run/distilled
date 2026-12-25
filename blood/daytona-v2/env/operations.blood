@@ -27,6 +27,7 @@ pub fn set_env(req: SetEnvRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetEnv", method: "Env/SetEnv", system: "daytona-v2-api", attributes: [("url.template", .Str("/env"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn search_categories(req: SearchCategoriesRequest) -> SearchCategoriesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.SearchCategories", method: "Search/SearchCategories", system: "twitch-api", attributes: [("url.template", .Str("/search/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<SearchCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -103,6 +104,7 @@ pub fn search_channels(req: SearchChannelsRequest) -> SearchChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.SearchChannels", method: "Search/SearchChannels", system: "twitch-api", attributes: [("url.template", .Str("/search/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("live_only", distilled.told(req.live_only)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<SearchChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

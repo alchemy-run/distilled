@@ -24,6 +24,7 @@ pub fn activate_plan(req: ActivatePlanRequest) -> ()
     target.push("/activate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PayPal.ActivatePlan", method: "BillingSubscriptionsV1/ActivatePlan", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans/{id}/activate")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn activate_subscription(req: ActivateSubscriptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.ActivateSubscription", method: "BillingSubscriptionsV1/ActivateSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}/activate")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.CancelSubscription", method: "BillingSubscriptionsV1/CancelSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}/cancel")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn capture_subscription(req: CaptureSubscriptionRequest) -> Transaction
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CaptureSubscription", method: "BillingSubscriptionsV1/CaptureSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}/capture")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => capture_subscription_match(f) }, { res, mode => distilled.json_body<Transaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +189,7 @@ pub fn create_plan(req: CreatePlanRequest) -> Plan
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreatePlan", method: "BillingSubscriptionsV1/CreatePlan", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Prefer", distilled.told(req.prefer)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_plan_match(f) }, { res, mode => distilled.json_body<Plan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateSubscription", method: "BillingSubscriptionsV1/CreateSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Prefer", distilled.told(req.prefer)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +267,7 @@ pub fn deactivate_plan(req: DeactivatePlanRequest) -> ()
     target.push("/deactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PayPal.DeactivatePlan", method: "BillingSubscriptionsV1/DeactivatePlan", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans/{id}/deactivate")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +294,7 @@ pub fn get_plan(req: GetPlanRequest) -> Plan
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetPlan", method: "BillingSubscriptionsV1/GetPlan", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plan_match(f) }, { res, mode => distilled.json_body<Plan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +323,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetSubscription", method: "BillingSubscriptionsV1/GetSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +365,7 @@ pub fn list_plans(req: ListPlansRequest) -> PlanCollection
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PayPal.ListPlans", method: "BillingSubscriptionsV1/ListPlans", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("product_id", distilled.told(req.product_id)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("total_required", distilled.told(req.total_required)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_match(f) }, { res, mode => distilled.json_body<PlanCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +402,7 @@ pub fn patch_plan(req: PatchPlanRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PatchPlan", method: "BillingSubscriptionsV1/PatchPlan", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +446,7 @@ pub fn patch_subscription(req: PatchSubscriptionRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PatchSubscription", method: "BillingSubscriptionsV1/PatchSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +484,7 @@ pub fn plans_update_pricing_schemes(req: PlansUpdatePricingSchemesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PlansUpdatePricingSchemes", method: "BillingSubscriptionsV1/PlansUpdatePricingSchemes", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/plans/{id}/update-pricing-schemes")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => plans_update_pricing_schemes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +529,7 @@ pub fn subscriptions_revise(req: SubscriptionsReviseRequest) -> SubscriptionRevi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.SubscriptionsRevise", method: "BillingSubscriptionsV1/SubscriptionsRevise", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}/revise")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_revise_match(f) }, { res, mode => distilled.json_body<SubscriptionReviseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +561,7 @@ pub fn subscriptions_transactions(req: SubscriptionsTransactionsRequest) -> Tran
     distilled.push_query(mut target, "end_time", req.end_time)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.SubscriptionsTransactions", method: "BillingSubscriptionsV1/SubscriptionsTransactions", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}/transactions")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("start_time", distilled.to_value(req.start_time)), ("end_time", distilled.to_value(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_transactions_match(f) }, { res, mode => distilled.json_body<TransactionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +597,7 @@ pub fn suspend_subscription(req: SuspendSubscriptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.SuspendSubscription", method: "BillingSubscriptionsV1/SuspendSubscription", system: "paypal-api", attributes: [("url.template", .Str("/v1/billing/subscriptions/{id}/suspend")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

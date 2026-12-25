@@ -34,6 +34,7 @@ pub fn associate_backup_vault_mpa_approval_team(req: AssociateBackupVaultMpaAppr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.AssociateBackupVaultMpaApprovalTeam", method: "Backup/AssociateBackupVaultMpaApprovalTeam", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/mpaApprovalTeam"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], ["RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_backup_vault_mpa_approval_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn cancel_legal_hold(req: CancelLegalHoldInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CancelLegalHold", method: "Backup/CancelLegalHold", system: "aws-api", attributes: [("url.template", .Str("/legal-holds/{LegalHoldId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LegalHoldId", distilled.to_value(req.legal_hold_id)), ("cancelDescription", distilled.to_value(req.cancel_description)), ("retainRecordInDays", distilled.told(req.retain_record_in_days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_legal_hold_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_backup_access_point(req: CreateBackupAccessPointRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateBackupAccessPoint", method: "Backup/CreateBackupAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-access-point/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccessPointMetadata", "Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_access_point_match(f) }, { res, mode => distilled.json_body<CreateBackupAccessPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn create_backup_plan(req: CreateBackupPlanInput) -> CreateBackupPlanOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateBackupPlan", method: "Backup/CreateBackupPlan", system: "aws-api", attributes: [("url.template", .Str("/backup/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BackupPlanTags", "RecoveryPointTags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_plan_match(f) }, { res, mode => distilled.json_body<CreateBackupPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +210,7 @@ pub fn create_backup_selection(req: CreateBackupSelectionInput) -> CreateBackupS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateBackupSelection", method: "Backup/CreateBackupSelection", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}/selections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_selection_match(f) }, { res, mode => distilled.json_body<CreateBackupSelectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn create_backup_vault(req: CreateBackupVaultInput) -> CreateBackupVaultOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateBackupVault", method: "Backup/CreateBackupVault", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], ["BackupVaultTags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_vault_match(f) }, { res, mode => distilled.json_body<CreateBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn create_framework(req: CreateFrameworkInput) -> CreateFrameworkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateFramework", method: "Backup/CreateFramework", system: "aws-api", attributes: [("url.template", .Str("/audit/frameworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_framework_match(f) }, { res, mode => distilled.json_body<CreateFrameworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn create_legal_hold(req: CreateLegalHoldInput) -> CreateLegalHoldOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateLegalHold", method: "Backup/CreateLegalHold", system: "aws-api", attributes: [("url.template", .Str("/legal-holds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_legal_hold_match(f) }, { res, mode => distilled.json_body<CreateLegalHoldOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +393,7 @@ pub fn create_local_backup_vault(req: CreateLocalBackupVaultInput) -> CreateLoca
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateLocalBackupVault", method: "Backup/CreateLocalBackupVault", system: "aws-api", attributes: [("url.template", .Str("/local-backup-vaults/{BackupVaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], ["BackupVaultTags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_local_backup_vault_match(f) }, { res, mode => distilled.json_body<CreateLocalBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +441,7 @@ pub fn create_logically_air_gapped_backup_vault(req: CreateLogicallyAirGappedBac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateLogicallyAirGappedBackupVault", method: "Backup/CreateLogicallyAirGappedBackupVault", system: "aws-api", attributes: [("url.template", .Str("/logically-air-gapped-backup-vaults/{BackupVaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], ["BackupVaultTags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_logically_air_gapped_backup_vault_match(f) }, { res, mode => distilled.json_body<CreateLogicallyAirGappedBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +488,7 @@ pub fn create_report_plan(req: CreateReportPlanInput) -> CreateReportPlanOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateReportPlan", method: "Backup/CreateReportPlan", system: "aws-api", attributes: [("url.template", .Str("/audit/report-plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_report_plan_match(f) }, { res, mode => distilled.json_body<CreateReportPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +533,7 @@ pub fn create_restore_access_backup_vault(req: CreateRestoreAccessBackupVaultInp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateRestoreAccessBackupVault", method: "Backup/CreateRestoreAccessBackupVault", system: "aws-api", attributes: [("url.template", .Str("/restore-access-backup-vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BackupVaultTags", "RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => create_restore_access_backup_vault_match(f) }, { res, mode => distilled.json_body<CreateRestoreAccessBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +579,7 @@ pub fn create_restore_testing_plan(req: CreateRestoreTestingPlanInput) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateRestoreTestingPlan", method: "Backup/CreateRestoreTestingPlan", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_restore_testing_plan_match(f) }, { res, mode => distilled.json_body<CreateRestoreTestingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -617,6 +630,7 @@ pub fn create_restore_testing_selection(req: CreateRestoreTestingSelectionInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateRestoreTestingSelection", method: "Backup/CreateRestoreTestingSelection", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}/selections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name))], ["RestoreMetadataOverrides"], [], []) }
     match move distilled.execute(op, to, call, { f => create_restore_testing_selection_match(f) }, { res, mode => distilled.json_body<CreateRestoreTestingSelectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +677,7 @@ pub fn create_tiering_configuration(req: CreateTieringConfigurationInput) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.CreateTieringConfiguration", method: "Backup/CreateTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/tiering-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TieringConfigurationTags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_tiering_configuration_match(f) }, { res, mode => distilled.json_body<CreateTieringConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +713,7 @@ pub fn delete_backup_access_point(req: DeleteBackupAccessPointInput) -> ()
     distilled.push_label(mut target, "AccessPointArn", req.access_point_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupAccessPoint", method: "Backup/DeleteBackupAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-access-point/delete/{AccessPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccessPointArn", distilled.to_value(req.access_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_access_point_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +747,7 @@ pub fn delete_backup_plan(req: DeleteBackupPlanInput) -> DeleteBackupPlanOutput
     distilled.push_label(mut target, "BackupPlanId", req.backup_plan_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupPlan", method: "Backup/DeleteBackupPlan", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_plan_match(f) }, { res, mode => distilled.json_body<DeleteBackupPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +781,7 @@ pub fn delete_backup_selection(req: DeleteBackupSelectionInput) -> ()
     distilled.push_label(mut target, "SelectionId", req.selection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupSelection", method: "Backup/DeleteBackupSelection", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}/selections/{SelectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id)), ("SelectionId", distilled.to_value(req.selection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_selection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +816,7 @@ pub fn delete_backup_vault(req: DeleteBackupVaultInput) -> ()
     distilled.push_label(mut target, "BackupVaultName", req.backup_vault_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupVault", method: "Backup/DeleteBackupVault", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +849,7 @@ pub fn delete_backup_vault_access_policy(req: DeleteBackupVaultAccessPolicyInput
     target.push("/access-policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupVaultAccessPolicy", method: "Backup/DeleteBackupVaultAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_vault_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +886,7 @@ pub fn delete_backup_vault_lock_configuration(req: DeleteBackupVaultLockConfigur
     target.push("/vault-lock")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupVaultLockConfiguration", method: "Backup/DeleteBackupVaultLockConfiguration", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/vault-lock"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_vault_lock_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +918,7 @@ pub fn delete_backup_vault_notifications(req: DeleteBackupVaultNotificationsInpu
     target.push("/notification-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteBackupVaultNotifications", method: "Backup/DeleteBackupVaultNotifications", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/notification-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_vault_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +951,7 @@ pub fn delete_framework(req: DeleteFrameworkInput) -> ()
     distilled.push_label(mut target, "FrameworkName", req.framework_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteFramework", method: "Backup/DeleteFramework", system: "aws-api", attributes: [("url.template", .Str("/audit/frameworks/{FrameworkName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FrameworkName", distilled.to_value(req.framework_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_framework_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +996,7 @@ pub fn delete_recovery_point(req: DeleteRecoveryPointInput) -> ()
     distilled.push_label(mut target, "RecoveryPointArn", req.recovery_point_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteRecoveryPoint", method: "Backup/DeleteRecoveryPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recovery_point_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1031,7 @@ pub fn delete_report_plan(req: DeleteReportPlanInput) -> ()
     distilled.push_label(mut target, "ReportPlanName", req.report_plan_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteReportPlan", method: "Backup/DeleteReportPlan", system: "aws-api", attributes: [("url.template", .Str("/audit/report-plans/{ReportPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportPlanName", distilled.to_value(req.report_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_report_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1061,7 @@ pub fn delete_restore_testing_plan(req: DeleteRestoreTestingPlanInput) -> ()
     distilled.push_label(mut target, "RestoreTestingPlanName", req.restore_testing_plan_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteRestoreTestingPlan", method: "Backup/DeleteRestoreTestingPlan", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_restore_testing_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1091,7 @@ pub fn delete_restore_testing_selection(req: DeleteRestoreTestingSelectionInput)
     distilled.push_label(mut target, "RestoreTestingSelectionName", req.restore_testing_selection_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteRestoreTestingSelection", method: "Backup/DeleteRestoreTestingSelection", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name)), ("RestoreTestingSelectionName", distilled.to_value(req.restore_testing_selection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_restore_testing_selection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1119,7 @@ pub fn delete_tiering_configuration(req: DeleteTieringConfigurationInput) -> ()
     distilled.push_label(mut target, "TieringConfigurationName", req.tiering_configuration_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DeleteTieringConfiguration", method: "Backup/DeleteTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/tiering-configurations/{TieringConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TieringConfigurationName", distilled.to_value(req.tiering_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tiering_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1153,7 @@ pub fn describe_backup_access_point(req: DescribeBackupAccessPointInput) -> Desc
     distilled.push_label(mut target, "AccessPointArn", req.access_point_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeBackupAccessPoint", method: "Backup/DescribeBackupAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-access-point/{AccessPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccessPointArn", distilled.to_value(req.access_point_arn))], [], ["AccessPointMetadata"], []) }
     match move distilled.execute(op, to, call, { f => describe_backup_access_point_match(f) }, { res, mode => distilled.json_body<DescribeBackupAccessPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1156,6 +1185,7 @@ pub fn describe_backup_job(req: DescribeBackupJobInput) -> DescribeBackupJobOutp
     distilled.push_label(mut target, "BackupJobId", req.backup_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeBackupJob", method: "Backup/DescribeBackupJob", system: "aws-api", attributes: [("url.template", .Str("/backup-jobs/{BackupJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupJobId", distilled.to_value(req.backup_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_backup_job_match(f) }, { res, mode => distilled.json_body<DescribeBackupJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1219,7 @@ pub fn describe_backup_vault(req: DescribeBackupVaultInput) -> DescribeBackupVau
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeBackupVault", method: "Backup/DescribeBackupVault", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("backupVaultAccountId", distilled.told(req.backup_vault_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_backup_vault_match(f) }, { res, mode => distilled.json_body<DescribeBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1249,7 @@ pub fn describe_copy_job(req: DescribeCopyJobInput) -> DescribeCopyJobOutput
     distilled.push_label(mut target, "CopyJobId", req.copy_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeCopyJob", method: "Backup/DescribeCopyJob", system: "aws-api", attributes: [("url.template", .Str("/copy-jobs/{CopyJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CopyJobId", distilled.to_value(req.copy_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_copy_job_match(f) }, { res, mode => distilled.json_body<DescribeCopyJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1279,7 @@ pub fn describe_framework(req: DescribeFrameworkInput) -> DescribeFrameworkOutpu
     distilled.push_label(mut target, "FrameworkName", req.framework_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeFramework", method: "Backup/DescribeFramework", system: "aws-api", attributes: [("url.template", .Str("/audit/frameworks/{FrameworkName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FrameworkName", distilled.to_value(req.framework_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_framework_match(f) }, { res, mode => distilled.json_body<DescribeFrameworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1309,7 @@ pub fn describe_global_settings(req: DescribeGlobalSettingsInput) -> DescribeGlo
     let target: str = "/global-settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeGlobalSettings", method: "Backup/DescribeGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/global-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_settings_match(f) }, { res, mode => distilled.json_body<DescribeGlobalSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1304,6 +1338,7 @@ pub fn describe_protected_resource(req: DescribeProtectedResourceInput) -> Descr
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeProtectedResource", method: "Backup/DescribeProtectedResource", system: "aws-api", attributes: [("url.template", .Str("/resources/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_protected_resource_match(f) }, { res, mode => distilled.json_body<DescribeProtectedResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1374,7 @@ pub fn describe_recovery_point(req: DescribeRecoveryPointInput) -> DescribeRecov
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeRecoveryPoint", method: "Backup/DescribeRecoveryPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn)), ("backupVaultAccountId", distilled.told(req.backup_vault_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recovery_point_match(f) }, { res, mode => distilled.json_body<DescribeRecoveryPointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1403,7 @@ pub fn describe_region_settings(req: DescribeRegionSettingsInput) -> DescribeReg
     let target: str = "/account-settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeRegionSettings", method: "Backup/DescribeRegionSettings", system: "aws-api", attributes: [("url.template", .Str("/account-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_region_settings_match(f) }, { res, mode => distilled.json_body<DescribeRegionSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1430,7 @@ pub fn describe_report_job(req: DescribeReportJobInput) -> DescribeReportJobOutp
     distilled.push_label(mut target, "ReportJobId", req.report_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeReportJob", method: "Backup/DescribeReportJob", system: "aws-api", attributes: [("url.template", .Str("/audit/report-jobs/{ReportJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportJobId", distilled.to_value(req.report_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_report_job_match(f) }, { res, mode => distilled.json_body<DescribeReportJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1460,7 @@ pub fn describe_report_plan(req: DescribeReportPlanInput) -> DescribeReportPlanO
     distilled.push_label(mut target, "ReportPlanName", req.report_plan_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeReportPlan", method: "Backup/DescribeReportPlan", system: "aws-api", attributes: [("url.template", .Str("/audit/report-plans/{ReportPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportPlanName", distilled.to_value(req.report_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_report_plan_match(f) }, { res, mode => distilled.json_body<DescribeReportPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1491,7 @@ pub fn describe_restore_job(req: DescribeRestoreJobInput) -> DescribeRestoreJobO
     distilled.push_label(mut target, "RestoreJobId", req.restore_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeRestoreJob", method: "Backup/DescribeRestoreJob", system: "aws-api", attributes: [("url.template", .Str("/restore-jobs/{RestoreJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreJobId", distilled.to_value(req.restore_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_restore_job_match(f) }, { res, mode => distilled.json_body<DescribeRestoreJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1522,7 @@ pub fn describe_scan_job(req: DescribeScanJobInput) -> DescribeScanJobOutput
     distilled.push_label(mut target, "ScanJobId", req.scan_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DescribeScanJob", method: "Backup/DescribeScanJob", system: "aws-api", attributes: [("url.template", .Str("/scan/jobs/{ScanJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ScanJobId", distilled.to_value(req.scan_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scan_job_match(f) }, { res, mode => distilled.json_body<DescribeScanJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1521,6 +1562,7 @@ pub fn disassociate_backup_vault_mpa_approval_team(req: DisassociateBackupVaultM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DisassociateBackupVaultMpaApprovalTeam", method: "Backup/DisassociateBackupVaultMpaApprovalTeam", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/mpaApprovalTeam"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], ["RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_backup_vault_mpa_approval_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1601,7 @@ pub fn disassociate_recovery_point(req: DisassociateRecoveryPointInput) -> ()
     target.push("/disassociate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DisassociateRecoveryPoint", method: "Backup/DisassociateRecoveryPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_recovery_point_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1638,7 @@ pub fn disassociate_recovery_point_from_parent(req: DisassociateRecoveryPointFro
     target.push("/parentAssociation")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.DisassociateRecoveryPointFromParent", method: "Backup/DisassociateRecoveryPointFromParent", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/parentAssociation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_recovery_point_from_parent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1626,6 +1670,7 @@ pub fn export_backup_plan_template(req: ExportBackupPlanTemplateInput) -> Export
     target.push("/toTemplate")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ExportBackupPlanTemplate", method: "Backup/ExportBackupPlanTemplate", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}/toTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_backup_plan_template_match(f) }, { res, mode => distilled.json_body<ExportBackupPlanTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1707,7 @@ pub fn get_backup_plan(req: GetBackupPlanInput) -> GetBackupPlanOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetBackupPlan", method: "Backup/GetBackupPlan", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id)), ("versionId", distilled.told(req.version_id)), ("MaxScheduledRunsPreview", distilled.told(req.max_scheduled_runs_preview))], [], ["RecoveryPointTags"], []) }
     match move distilled.execute(op, to, call, { f => get_backup_plan_match(f) }, { res, mode => distilled.json_body<GetBackupPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1697,6 +1743,7 @@ pub fn get_backup_plan_from_json(req: GetBackupPlanFromJSONInput) -> GetBackupPl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetBackupPlanFromJSON", method: "Backup/GetBackupPlanFromJSON", system: "aws-api", attributes: [("url.template", .Str("/backup/template/json/toPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["RecoveryPointTags"], []) }
     match move distilled.execute(op, to, call, { f => get_backup_plan_from_json_match(f) }, { res, mode => distilled.json_body<GetBackupPlanFromJSONOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1775,7 @@ pub fn get_backup_plan_from_template(req: GetBackupPlanFromTemplateInput) -> Get
     target.push("/toPlan")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetBackupPlanFromTemplate", method: "Backup/GetBackupPlanFromTemplate", system: "aws-api", attributes: [("url.template", .Str("/backup/template/plans/{BackupPlanTemplateId}/toPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanTemplateId", distilled.to_value(req.backup_plan_template_id))], [], ["RecoveryPointTags"], []) }
     match move distilled.execute(op, to, call, { f => get_backup_plan_from_template_match(f) }, { res, mode => distilled.json_body<GetBackupPlanFromTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1760,6 +1808,7 @@ pub fn get_backup_selection(req: GetBackupSelectionInput) -> GetBackupSelectionO
     distilled.push_label(mut target, "SelectionId", req.selection_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetBackupSelection", method: "Backup/GetBackupSelection", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}/selections/{SelectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id)), ("SelectionId", distilled.to_value(req.selection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_selection_match(f) }, { res, mode => distilled.json_body<GetBackupSelectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1790,6 +1839,7 @@ pub fn get_backup_vault_access_policy(req: GetBackupVaultAccessPolicyInput) -> G
     target.push("/access-policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetBackupVaultAccessPolicy", method: "Backup/GetBackupVaultAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_vault_access_policy_match(f) }, { res, mode => distilled.json_body<GetBackupVaultAccessPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1870,7 @@ pub fn get_backup_vault_notifications(req: GetBackupVaultNotificationsInput) -> 
     target.push("/notification-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetBackupVaultNotifications", method: "Backup/GetBackupVaultNotifications", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/notification-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_vault_notifications_match(f) }, { res, mode => distilled.json_body<GetBackupVaultNotificationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1850,6 +1901,7 @@ pub fn get_legal_hold(req: GetLegalHoldInput) -> GetLegalHoldOutput
     distilled.push_label(mut target, "LegalHoldId", req.legal_hold_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetLegalHold", method: "Backup/GetLegalHold", system: "aws-api", attributes: [("url.template", .Str("/legal-holds/{LegalHoldId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LegalHoldId", distilled.to_value(req.legal_hold_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_legal_hold_match(f) }, { res, mode => distilled.json_body<GetLegalHoldOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1883,6 +1935,7 @@ pub fn get_pitr_malware_scan_results(req: GetPITRMalwareScanResultsInput) -> Get
     distilled.push_query(mut target, "MalwareScanner", req.malware_scanner.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetPITRMalwareScanResults", method: "Backup/GetPITRMalwareScanResults", system: "aws-api", attributes: [("url.template", .Str("/scan/pitr-malware-scan-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecoveryPointArn", distilled.to_value(req.recovery_point_arn)), ("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("ScanEndTime", distilled.to_value(req.scan_end_time)), ("MalwareScanner", distilled.to_value(req.malware_scanner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pitr_malware_scan_results_match(f) }, { res, mode => distilled.json_body<GetPITRMalwareScanResultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1916,6 +1969,7 @@ pub fn get_recovery_point_index_details(req: GetRecoveryPointIndexDetailsInput) 
     target.push("/index")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetRecoveryPointIndexDetails", method: "Backup/GetRecoveryPointIndexDetails", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_point_index_details_match(f) }, { res, mode => distilled.json_body<GetRecoveryPointIndexDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1951,6 +2005,7 @@ pub fn get_recovery_point_restore_metadata(req: GetRecoveryPointRestoreMetadataI
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetRecoveryPointRestoreMetadata", method: "Backup/GetRecoveryPointRestoreMetadata", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn)), ("backupVaultAccountId", distilled.told(req.backup_vault_account_id))], [], ["RestoreMetadata"], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_point_restore_metadata_match(f) }, { res, mode => distilled.json_body<GetRecoveryPointRestoreMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1981,6 +2036,7 @@ pub fn get_restore_job_metadata(req: GetRestoreJobMetadataInput) -> GetRestoreJo
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetRestoreJobMetadata", method: "Backup/GetRestoreJobMetadata", system: "aws-api", attributes: [("url.template", .Str("/restore-jobs/{RestoreJobId}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreJobId", distilled.to_value(req.restore_job_id))], [], ["Metadata"], []) }
     match move distilled.execute(op, to, call, { f => get_restore_job_metadata_match(f) }, { res, mode => distilled.json_body<GetRestoreJobMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2072,7 @@ pub fn get_restore_testing_inferred_metadata(req: GetRestoreTestingInferredMetad
     distilled.push_query(mut target, "RecoveryPointArn", req.recovery_point_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetRestoreTestingInferredMetadata", method: "Backup/GetRestoreTestingInferredMetadata", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/inferred-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultAccountId", distilled.told(req.backup_vault_account_id)), ("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_restore_testing_inferred_metadata_match(f) }, { res, mode => distilled.json_body<GetRestoreTestingInferredMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2045,6 +2102,7 @@ pub fn get_restore_testing_plan(req: GetRestoreTestingPlanInput) -> GetRestoreTe
     distilled.push_label(mut target, "RestoreTestingPlanName", req.restore_testing_plan_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetRestoreTestingPlan", method: "Backup/GetRestoreTestingPlan", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_restore_testing_plan_match(f) }, { res, mode => distilled.json_body<GetRestoreTestingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2073,6 +2131,7 @@ pub fn get_restore_testing_selection(req: GetRestoreTestingSelectionInput) -> Ge
     distilled.push_label(mut target, "RestoreTestingSelectionName", req.restore_testing_selection_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetRestoreTestingSelection", method: "Backup/GetRestoreTestingSelection", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name)), ("RestoreTestingSelectionName", distilled.to_value(req.restore_testing_selection_name))], [], ["RestoreMetadataOverrides"], []) }
     match move distilled.execute(op, to, call, { f => get_restore_testing_selection_match(f) }, { res, mode => distilled.json_body<GetRestoreTestingSelectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2096,6 +2155,7 @@ pub fn get_supported_resource_types(req: GetSupportedResourceTypesRequest) -> Ge
     let target: str = "/supported-resource-types"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetSupportedResourceTypes", method: "Backup/GetSupportedResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/supported-resource-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supported_resource_types_match(f) }, { res, mode => distilled.json_body<GetSupportedResourceTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2124,6 +2184,7 @@ pub fn get_tiering_configuration(req: GetTieringConfigurationInput) -> GetTierin
     distilled.push_label(mut target, "TieringConfigurationName", req.tiering_configuration_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.GetTieringConfiguration", method: "Backup/GetTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/tiering-configurations/{TieringConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TieringConfigurationName", distilled.to_value(req.tiering_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tiering_configuration_match(f) }, { res, mode => distilled.json_body<GetTieringConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2217,7 @@ pub fn list_backup_access_points(req: ListBackupAccessPointsRequest) -> ListBack
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupAccessPoints", method: "Backup/ListBackupAccessPoints", system: "aws-api", attributes: [("url.template", .Str("/backup-access-point"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], ["AccessPointMetadata"], []) }
     match move distilled.execute(op, to, call, { f => list_backup_access_points_match(f) }, { res, mode => distilled.json_body<ListBackupAccessPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2223,6 +2285,7 @@ pub fn list_backup_access_points_by_recovery_point(req: ListBackupAccessPointsBy
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupAccessPointsByRecoveryPoint", method: "Backup/ListBackupAccessPointsByRecoveryPoint", system: "aws-api", attributes: [("url.template", .Str("/backup-access-point/recovery-point/{RecoveryPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], ["AccessPointMetadata"], []) }
     match move distilled.execute(op, to, call, { f => list_backup_access_points_by_recovery_point_match(f) }, { res, mode => distilled.json_body<ListBackupAccessPointsByRecoveryPointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2352,7 @@ pub fn list_backup_access_points_by_resource(req: ListBackupAccessPointsByResour
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupAccessPointsByResource", method: "Backup/ListBackupAccessPointsByResource", system: "aws-api", attributes: [("url.template", .Str("/backup-access-point/resource/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("ResourceArn", distilled.to_value(req.resource_arn))], [], ["AccessPointMetadata"], []) }
     match move distilled.execute(op, to, call, { f => list_backup_access_points_by_resource_match(f) }, { res, mode => distilled.json_body<ListBackupAccessPointsByResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2389,6 +2453,7 @@ pub fn list_backup_jobs(req: ListBackupJobsInput) -> ListBackupJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupJobs", method: "Backup/ListBackupJobs", system: "aws-api", attributes: [("url.template", .Str("/backup-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("resourceArn", distilled.told(req.by_resource_arn)), ("state", distilled.told(req.by_state)), ("backupVaultName", distilled.told(req.by_backup_vault_name)), ("createdBefore", distilled.told(req.by_created_before)), ("createdAfter", distilled.told(req.by_created_after)), ("resourceType", distilled.told(req.by_resource_type)), ("accountId", distilled.told(req.by_account_id)), ("completeAfter", distilled.told(req.by_complete_after)), ("completeBefore", distilled.told(req.by_complete_before)), ("parentJobId", distilled.told(req.by_parent_job_id)), ("messageCategory", distilled.told(req.by_message_category))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_jobs_match(f) }, { res, mode => distilled.json_body<ListBackupJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2472,6 +2537,7 @@ pub fn list_backup_job_summaries(req: ListBackupJobSummariesInput) -> ListBackup
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupJobSummaries", method: "Backup/ListBackupJobSummaries", system: "aws-api", attributes: [("url.template", .Str("/audit/backup-job-summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.told(req.account_id)), ("State", distilled.told(req.state)), ("ResourceType", distilled.told(req.resource_type)), ("MessageCategory", distilled.told(req.message_category)), ("AggregationPeriod", distilled.told(req.aggregation_period)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_job_summaries_match(f) }, { res, mode => distilled.json_body<ListBackupJobSummariesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2523,6 +2589,7 @@ pub fn list_backup_plans(req: ListBackupPlansInput) -> ListBackupPlansOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupPlans", method: "Backup/ListBackupPlans", system: "aws-api", attributes: [("url.template", .Str("/backup/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("includeDeleted", distilled.told(req.include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_plans_match(f) }, { res, mode => distilled.json_body<ListBackupPlansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2591,6 +2658,7 @@ pub fn list_backup_plan_templates(req: ListBackupPlanTemplatesInput) -> ListBack
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupPlanTemplates", method: "Backup/ListBackupPlanTemplates", system: "aws-api", attributes: [("url.template", .Str("/backup/template/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_plan_templates_match(f) }, { res, mode => distilled.json_body<ListBackupPlanTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2662,6 +2730,7 @@ pub fn list_backup_plan_versions(req: ListBackupPlanVersionsInput) -> ListBackup
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupPlanVersions", method: "Backup/ListBackupPlanVersions", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_plan_versions_match(f) }, { res, mode => distilled.json_body<ListBackupPlanVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2733,6 +2802,7 @@ pub fn list_backup_selections(req: ListBackupSelectionsInput) -> ListBackupSelec
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupSelections", method: "Backup/ListBackupSelections", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}/selections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_selections_match(f) }, { res, mode => distilled.json_body<ListBackupSelectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2807,6 +2877,7 @@ pub fn list_backup_vaults(req: ListBackupVaultsInput) -> ListBackupVaultsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListBackupVaults", method: "Backup/ListBackupVaults", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultType", distilled.told(req.by_vault_type)), ("shared", distilled.told(req.by_shared)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backup_vaults_match(f) }, { res, mode => distilled.json_body<ListBackupVaultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2909,6 +2980,7 @@ pub fn list_copy_jobs(req: ListCopyJobsInput) -> ListCopyJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListCopyJobs", method: "Backup/ListCopyJobs", system: "aws-api", attributes: [("url.template", .Str("/copy-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("resourceArn", distilled.told(req.by_resource_arn)), ("state", distilled.told(req.by_state)), ("createdBefore", distilled.told(req.by_created_before)), ("createdAfter", distilled.told(req.by_created_after)), ("resourceType", distilled.told(req.by_resource_type)), ("destinationVaultArn", distilled.told(req.by_destination_vault_arn)), ("accountId", distilled.told(req.by_account_id)), ("completeBefore", distilled.told(req.by_complete_before)), ("completeAfter", distilled.told(req.by_complete_after)), ("parentJobId", distilled.told(req.by_parent_job_id)), ("messageCategory", distilled.told(req.by_message_category)), ("sourceRecoveryPointArn", distilled.told(req.by_source_recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_copy_jobs_match(f) }, { res, mode => distilled.json_body<ListCopyJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3064,7 @@ pub fn list_copy_job_summaries(req: ListCopyJobSummariesInput) -> ListCopyJobSum
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListCopyJobSummaries", method: "Backup/ListCopyJobSummaries", system: "aws-api", attributes: [("url.template", .Str("/audit/copy-job-summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.told(req.account_id)), ("State", distilled.told(req.state)), ("ResourceType", distilled.told(req.resource_type)), ("MessageCategory", distilled.told(req.message_category)), ("AggregationPeriod", distilled.told(req.aggregation_period)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_copy_job_summaries_match(f) }, { res, mode => distilled.json_body<ListCopyJobSummariesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3039,6 +3112,7 @@ pub fn list_frameworks(req: ListFrameworksInput) -> ListFrameworksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListFrameworks", method: "Backup/ListFrameworks", system: "aws-api", attributes: [("url.template", .Str("/audit/frameworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_frameworks_match(f) }, { res, mode => distilled.json_body<ListFrameworksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3103,6 +3177,7 @@ pub fn list_indexed_recovery_points(req: ListIndexedRecoveryPointsInput) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListIndexedRecoveryPoints", method: "Backup/ListIndexedRecoveryPoints", system: "aws-api", attributes: [("url.template", .Str("/indexes/recovery-point"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sourceResourceArn", distilled.told(req.source_resource_arn)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("resourceType", distilled.told(req.resource_type)), ("indexStatus", distilled.told(req.index_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indexed_recovery_points_match(f) }, { res, mode => distilled.json_body<ListIndexedRecoveryPointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3168,6 +3243,7 @@ pub fn list_legal_holds(req: ListLegalHoldsInput) -> ListLegalHoldsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListLegalHolds", method: "Backup/ListLegalHolds", system: "aws-api", attributes: [("url.template", .Str("/legal-holds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_legal_holds_match(f) }, { res, mode => distilled.json_body<ListLegalHoldsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3236,6 +3312,7 @@ pub fn list_protected_resources(req: ListProtectedResourcesInput) -> ListProtect
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListProtectedResources", method: "Backup/ListProtectedResources", system: "aws-api", attributes: [("url.template", .Str("/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_protected_resources_match(f) }, { res, mode => distilled.json_body<ListProtectedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3306,6 +3383,7 @@ pub fn list_protected_resources_by_backup_vault(req: ListProtectedResourcesByBac
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListProtectedResourcesByBackupVault", method: "Backup/ListProtectedResourcesByBackupVault", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("backupVaultAccountId", distilled.told(req.backup_vault_account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_protected_resources_by_backup_vault_match(f) }, { res, mode => distilled.json_body<ListProtectedResourcesByBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3396,6 +3474,7 @@ pub fn list_recovery_points_by_backup_vault(req: ListRecoveryPointsByBackupVault
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRecoveryPointsByBackupVault", method: "Backup/ListRecoveryPointsByBackupVault", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("backupVaultAccountId", distilled.told(req.backup_vault_account_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("resourceArn", distilled.told(req.by_resource_arn)), ("resourceType", distilled.told(req.by_resource_type)), ("backupPlanId", distilled.told(req.by_backup_plan_id)), ("createdBefore", distilled.told(req.by_created_before)), ("createdAfter", distilled.told(req.by_created_after)), ("parentRecoveryPointArn", distilled.told(req.by_parent_recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_points_by_backup_vault_match(f) }, { res, mode => distilled.json_body<ListRecoveryPointsByBackupVaultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3466,6 +3545,7 @@ pub fn list_recovery_points_by_legal_hold(req: ListRecoveryPointsByLegalHoldInpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRecoveryPointsByLegalHold", method: "Backup/ListRecoveryPointsByLegalHold", system: "aws-api", attributes: [("url.template", .Str("/legal-holds/{LegalHoldId}/recovery-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("LegalHoldId", distilled.to_value(req.legal_hold_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_points_by_legal_hold_match(f) }, { res, mode => distilled.json_body<ListRecoveryPointsByLegalHoldOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3540,6 +3620,7 @@ pub fn list_recovery_points_by_resource(req: ListRecoveryPointsByResourceInput) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRecoveryPointsByResource", method: "Backup/ListRecoveryPointsByResource", system: "aws-api", attributes: [("url.template", .Str("/resources/{ResourceArn}/recovery-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("managedByAWSBackupOnly", distilled.told(req.managed_by_aws_backup_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_points_by_resource_match(f) }, { res, mode => distilled.json_body<ListRecoveryPointsByResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3619,6 +3700,7 @@ pub fn list_report_jobs(req: ListReportJobsInput) -> ListReportJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListReportJobs", method: "Backup/ListReportJobs", system: "aws-api", attributes: [("url.template", .Str("/audit/report-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportPlanName", distilled.told(req.by_report_plan_name)), ("CreationBefore", distilled.told(req.by_creation_before)), ("CreationAfter", distilled.told(req.by_creation_after)), ("Status", distilled.told(req.by_status)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_report_jobs_match(f) }, { res, mode => distilled.json_body<ListReportJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3667,6 +3749,7 @@ pub fn list_report_plans(req: ListReportPlansInput) -> ListReportPlansOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListReportPlans", method: "Backup/ListReportPlans", system: "aws-api", attributes: [("url.template", .Str("/audit/report-plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_report_plans_match(f) }, { res, mode => distilled.json_body<ListReportPlansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3717,6 +3800,7 @@ pub fn list_restore_access_backup_vaults(req: ListRestoreAccessBackupVaultsInput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRestoreAccessBackupVaults", method: "Backup/ListRestoreAccessBackupVaults", system: "aws-api", attributes: [("url.template", .Str("/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_restore_access_backup_vaults_match(f) }, { res, mode => distilled.json_body<ListRestoreAccessBackupVaultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3813,6 +3897,7 @@ pub fn list_restore_jobs(req: ListRestoreJobsInput) -> ListRestoreJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRestoreJobs", method: "Backup/ListRestoreJobs", system: "aws-api", attributes: [("url.template", .Str("/restore-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("accountId", distilled.told(req.by_account_id)), ("resourceType", distilled.told(req.by_resource_type)), ("createdBefore", distilled.told(req.by_created_before)), ("createdAfter", distilled.told(req.by_created_after)), ("status", distilled.told(req.by_status)), ("completeBefore", distilled.told(req.by_complete_before)), ("completeAfter", distilled.told(req.by_complete_after)), ("restoreTestingPlanArn", distilled.told(req.by_restore_testing_plan_arn)), ("parentJobId", distilled.told(req.by_parent_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_restore_jobs_match(f) }, { res, mode => distilled.json_body<ListRestoreJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3895,6 +3980,7 @@ pub fn list_restore_jobs_by_protected_resource(req: ListRestoreJobsByProtectedRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRestoreJobsByProtectedResource", method: "Backup/ListRestoreJobsByProtectedResource", system: "aws-api", attributes: [("url.template", .Str("/resources/{ResourceArn}/restore-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("status", distilled.told(req.by_status)), ("recoveryPointCreationDateAfter", distilled.told(req.by_recovery_point_creation_date_after)), ("recoveryPointCreationDateBefore", distilled.told(req.by_recovery_point_creation_date_before)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_restore_jobs_by_protected_resource_match(f) }, { res, mode => distilled.json_body<ListRestoreJobsByProtectedResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3977,6 +4063,7 @@ pub fn list_restore_job_summaries(req: ListRestoreJobSummariesInput) -> ListRest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRestoreJobSummaries", method: "Backup/ListRestoreJobSummaries", system: "aws-api", attributes: [("url.template", .Str("/audit/restore-job-summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.told(req.account_id)), ("State", distilled.told(req.state)), ("ResourceType", distilled.told(req.resource_type)), ("AggregationPeriod", distilled.told(req.aggregation_period)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_restore_job_summaries_match(f) }, { res, mode => distilled.json_body<ListRestoreJobSummariesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4023,6 +4110,7 @@ pub fn list_restore_testing_plans(req: ListRestoreTestingPlansInput) -> ListRest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRestoreTestingPlans", method: "Backup/ListRestoreTestingPlans", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_restore_testing_plans_match(f) }, { res, mode => distilled.json_body<ListRestoreTestingPlansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4091,6 +4179,7 @@ pub fn list_restore_testing_selections(req: ListRestoreTestingSelectionsInput) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListRestoreTestingSelections", method: "Backup/ListRestoreTestingSelections", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}/selections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_restore_testing_selections_match(f) }, { res, mode => distilled.json_body<ListRestoreTestingSelectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4186,6 +4275,7 @@ pub fn list_scan_jobs(req: ListScanJobsInput) -> ListScanJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListScanJobs", method: "Backup/ListScanJobs", system: "aws-api", attributes: [("url.template", .Str("/scan/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ByAccountId", distilled.told(req.by_account_id)), ("ByBackupVaultName", distilled.told(req.by_backup_vault_name)), ("ByCompleteAfter", distilled.told(req.by_complete_after)), ("ByCompleteBefore", distilled.told(req.by_complete_before)), ("ByMalwareScanner", distilled.told(req.by_malware_scanner)), ("ByRecoveryPointArn", distilled.told(req.by_recovery_point_arn)), ("ByResourceArn", distilled.told(req.by_resource_arn)), ("ByResourceType", distilled.told(req.by_resource_type)), ("ByScanResultStatus", distilled.told(req.by_scan_result_status)), ("ByState", distilled.told(req.by_state)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scan_jobs_match(f) }, { res, mode => distilled.json_body<ListScanJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4269,6 +4359,7 @@ pub fn list_scan_job_summaries(req: ListScanJobSummariesInput) -> ListScanJobSum
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListScanJobSummaries", method: "Backup/ListScanJobSummaries", system: "aws-api", attributes: [("url.template", .Str("/audit/scan-job-summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.told(req.account_id)), ("ResourceType", distilled.told(req.resource_type)), ("MalwareScanner", distilled.told(req.malware_scanner)), ("ScanResultStatus", distilled.told(req.scan_result_status)), ("State", distilled.told(req.state)), ("AggregationPeriod", distilled.told(req.aggregation_period)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scan_job_summaries_match(f) }, { res, mode => distilled.json_body<ListScanJobSummariesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4347,6 +4438,7 @@ pub fn list_tags(req: ListTagsInput) -> ListTagsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListTags", method: "Backup/ListTags", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4395,6 +4487,7 @@ pub fn list_tiering_configurations(req: ListTieringConfigurationsInput) -> ListT
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.ListTieringConfigurations", method: "Backup/ListTieringConfigurations", system: "aws-api", attributes: [("url.template", .Str("/tiering-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tiering_configurations_match(f) }, { res, mode => distilled.json_body<ListTieringConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4464,6 +4557,7 @@ pub fn put_backup_vault_access_policy(req: PutBackupVaultAccessPolicyInput) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.PutBackupVaultAccessPolicy", method: "Backup/PutBackupVaultAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/access-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_backup_vault_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4514,6 +4608,7 @@ pub fn put_backup_vault_lock_configuration(req: PutBackupVaultLockConfigurationI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.PutBackupVaultLockConfiguration", method: "Backup/PutBackupVaultLockConfiguration", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/vault-lock"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_backup_vault_lock_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4553,6 +4648,7 @@ pub fn put_backup_vault_notifications(req: PutBackupVaultNotificationsInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.PutBackupVaultNotifications", method: "Backup/PutBackupVaultNotifications", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/notification-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_backup_vault_notifications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4593,6 +4689,7 @@ pub fn put_restore_validation_result(req: PutRestoreValidationResultInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.PutRestoreValidationResult", method: "Backup/PutRestoreValidationResult", system: "aws-api", attributes: [("url.template", .Str("/restore-jobs/{RestoreJobId}/validations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreJobId", distilled.to_value(req.restore_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_restore_validation_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4630,6 +4727,7 @@ pub fn revoke_restore_access_backup_vault(req: RevokeRestoreAccessBackupVaultInp
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.RevokeRestoreAccessBackupVault", method: "Backup/RevokeRestoreAccessBackupVault", system: "aws-api", attributes: [("url.template", .Str("/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults/{RestoreAccessBackupVaultArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RestoreAccessBackupVaultArn", distilled.to_value(req.restore_access_backup_vault_arn)), ("requesterComment", distilled.told_secret(req.requester_comment is .Some(_)))], ["requesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_restore_access_backup_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4678,6 +4776,7 @@ pub fn start_backup_job(req: StartBackupJobInput) -> StartBackupJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.StartBackupJob", method: "Backup/StartBackupJob", system: "aws-api", attributes: [("url.template", .Str("/backup-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RecoveryPointTags"], [], []) }
     match move distilled.execute(op, to, call, { f => start_backup_job_match(f) }, { res, mode => distilled.json_body<StartBackupJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4725,6 +4824,7 @@ pub fn start_copy_job(req: StartCopyJobInput) -> StartCopyJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.StartCopyJob", method: "Backup/StartCopyJob", system: "aws-api", attributes: [("url.template", .Str("/copy-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_copy_job_match(f) }, { res, mode => distilled.json_body<StartCopyJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4763,6 +4863,7 @@ pub fn start_report_job(req: StartReportJobInput) -> StartReportJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.StartReportJob", method: "Backup/StartReportJob", system: "aws-api", attributes: [("url.template", .Str("/audit/report-jobs/{ReportPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportPlanName", distilled.to_value(req.report_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_report_job_match(f) }, { res, mode => distilled.json_body<StartReportJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4804,6 +4905,7 @@ pub fn start_restore_job(req: StartRestoreJobInput) -> StartRestoreJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.StartRestoreJob", method: "Backup/StartRestoreJob", system: "aws-api", attributes: [("url.template", .Str("/restore-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Metadata"], [], []) }
     match move distilled.execute(op, to, call, { f => start_restore_job_match(f) }, { res, mode => distilled.json_body<StartRestoreJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4849,6 +4951,7 @@ pub fn start_scan_job(req: StartScanJobInput) -> StartScanJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.StartScanJob", method: "Backup/StartScanJob", system: "aws-api", attributes: [("url.template", .Str("/scan/job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_scan_job_match(f) }, { res, mode => distilled.json_body<StartScanJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4886,6 +4989,7 @@ pub fn stop_backup_job(req: StopBackupJobInput) -> ()
     distilled.push_label(mut target, "BackupJobId", req.backup_job_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Backup.StopBackupJob", method: "Backup/StopBackupJob", system: "aws-api", attributes: [("url.template", .Str("/backup-jobs/{BackupJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupJobId", distilled.to_value(req.backup_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_backup_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4923,6 +5027,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.TagResource", method: "Backup/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4962,6 +5067,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UntagResource", method: "Backup/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untag/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["TagKeyList"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4997,6 +5103,7 @@ pub fn update_backup_plan(req: UpdateBackupPlanInput) -> UpdateBackupPlanOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateBackupPlan", method: "Backup/UpdateBackupPlan", system: "aws-api", attributes: [("url.template", .Str("/backup/plans/{BackupPlanId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupPlanId", distilled.to_value(req.backup_plan_id))], ["RecoveryPointTags"], [], []) }
     match move distilled.execute(op, to, call, { f => update_backup_plan_match(f) }, { res, mode => distilled.json_body<UpdateBackupPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5040,6 +5147,7 @@ pub fn update_framework(req: UpdateFrameworkInput) -> UpdateFrameworkOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateFramework", method: "Backup/UpdateFramework", system: "aws-api", attributes: [("url.template", .Str("/audit/frameworks/{FrameworkName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FrameworkName", distilled.to_value(req.framework_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_framework_match(f) }, { res, mode => distilled.json_body<UpdateFrameworkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5080,6 +5188,7 @@ pub fn update_global_settings(req: UpdateGlobalSettingsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateGlobalSettings", method: "Backup/UpdateGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/global-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5121,6 +5230,7 @@ pub fn update_recovery_point_index_settings(req: UpdateRecoveryPointIndexSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateRecoveryPointIndexSettings", method: "Backup/UpdateRecoveryPointIndexSettings", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recovery_point_index_settings_match(f) }, { res, mode => distilled.json_body<UpdateRecoveryPointIndexSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5173,6 +5283,7 @@ pub fn update_recovery_point_lifecycle(req: UpdateRecoveryPointLifecycleInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateRecoveryPointLifecycle", method: "Backup/UpdateRecoveryPointLifecycle", system: "aws-api", attributes: [("url.template", .Str("/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BackupVaultName", distilled.to_value(req.backup_vault_name)), ("RecoveryPointArn", distilled.to_value(req.recovery_point_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recovery_point_lifecycle_match(f) }, { res, mode => distilled.json_body<UpdateRecoveryPointLifecycleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5210,6 +5321,7 @@ pub fn update_region_settings(req: UpdateRegionSettingsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateRegionSettings", method: "Backup/UpdateRegionSettings", system: "aws-api", attributes: [("url.template", .Str("/account-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_region_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5251,6 +5363,7 @@ pub fn update_report_plan(req: UpdateReportPlanInput) -> UpdateReportPlanOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateReportPlan", method: "Backup/UpdateReportPlan", system: "aws-api", attributes: [("url.template", .Str("/audit/report-plans/{ReportPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportPlanName", distilled.to_value(req.report_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_report_plan_match(f) }, { res, mode => distilled.json_body<UpdateReportPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5295,6 +5408,7 @@ pub fn update_restore_testing_plan(req: UpdateRestoreTestingPlanInput) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateRestoreTestingPlan", method: "Backup/UpdateRestoreTestingPlan", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_restore_testing_plan_match(f) }, { res, mode => distilled.json_body<UpdateRestoreTestingPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5338,6 +5452,7 @@ pub fn update_restore_testing_selection(req: UpdateRestoreTestingSelectionInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateRestoreTestingSelection", method: "Backup/UpdateRestoreTestingSelection", system: "aws-api", attributes: [("url.template", .Str("/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RestoreTestingPlanName", distilled.to_value(req.restore_testing_plan_name)), ("RestoreTestingSelectionName", distilled.to_value(req.restore_testing_selection_name))], ["RestoreMetadataOverrides"], [], []) }
     match move distilled.execute(op, to, call, { f => update_restore_testing_selection_match(f) }, { res, mode => distilled.json_body<UpdateRestoreTestingSelectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5383,6 +5498,7 @@ pub fn update_tiering_configuration(req: UpdateTieringConfigurationInput) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Backup.UpdateTieringConfiguration", method: "Backup/UpdateTieringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/tiering-configurations/{TieringConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TieringConfigurationName", distilled.to_value(req.tiering_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tiering_configuration_match(f) }, { res, mode => distilled.json_body<UpdateTieringConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

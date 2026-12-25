@@ -46,6 +46,7 @@ pub fn activate_accounts_customers_entitlements(req: ActivateAccountsCustomersEn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ActivateAccountsCustomersEntitlements", method: "cloudchannel/ActivateAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn cancel_accounts_customers_entitlements(req: CancelAccountsCustomersEntitl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CancelAccountsCustomersEntitlements", method: "cloudchannel/CancelAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CancelOperations", method: "cloudchannel/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn change_offer_accounts_customers_entitlements(req: ChangeOfferAccountsCust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ChangeOfferAccountsCustomersEntitlements", method: "cloudchannel/ChangeOfferAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:changeOffer")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_offer_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +247,7 @@ pub fn change_parameters_accounts_customers_entitlements(req: ChangeParametersAc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ChangeParametersAccountsCustomersEntitlements", method: "cloudchannel/ChangeParametersAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:changeParameters")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_parameters_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +298,7 @@ pub fn change_renewal_settings_accounts_customers_entitlements(req: ChangeRenewa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ChangeRenewalSettingsAccountsCustomersEntitlements", method: "cloudchannel/ChangeRenewalSettingsAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:changeRenewalSettings")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_renewal_settings_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +345,7 @@ pub fn check_cloud_identity_accounts_exist_accounts(req: CheckCloudIdentityAccou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CheckCloudIdentityAccountsExistAccounts", method: "cloudchannel/CheckCloudIdentityAccountsExistAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}:checkCloudIdentityAccountsExist")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_cloud_identity_accounts_exist_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1CheckCloudIdentityAccountsExistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +402,7 @@ pub fn create_accounts_channel_partner_links(req: CreateAccountsChannelPartnerLi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CreateAccountsChannelPartnerLinks", method: "cloudchannel/CreateAccountsChannelPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/channelPartnerLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_channel_partner_links_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ChannelPartnerLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +463,7 @@ pub fn create_accounts_channel_partner_links_channel_partner_repricing_configs(r
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CreateAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", method: "cloudchannel/CreateAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/channelPartnerRepricingConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_channel_partner_links_channel_partner_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ChannelPartnerRepricingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +521,7 @@ pub fn create_accounts_channel_partner_links_customers(req: CreateAccountsChanne
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CreateAccountsChannelPartnerLinksCustomers", method: "cloudchannel/CreateAccountsChannelPartnerLinksCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_channel_partner_links_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +579,7 @@ pub fn create_accounts_customers(req: CreateAccountsCustomersRequest) -> GoogleC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CreateAccountsCustomers", method: "cloudchannel/CreateAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +639,7 @@ pub fn create_accounts_customers_customer_repricing_configs(req: CreateAccountsC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CreateAccountsCustomersCustomerRepricingConfigs", method: "cloudchannel/CreateAccountsCustomersCustomerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customerRepricingConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_customers_customer_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1CustomerRepricingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +697,7 @@ pub fn create_accounts_customers_entitlements(req: CreateAccountsCustomersEntitl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.CreateAccountsCustomersEntitlements", method: "cloudchannel/CreateAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/entitlements")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +735,7 @@ pub fn delete_accounts_channel_partner_links_channel_partner_repricing_configs(r
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudchannel.DeleteAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", method: "cloudchannel/DeleteAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_channel_partner_links_channel_partner_repricing_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +771,7 @@ pub fn delete_accounts_channel_partner_links_customers(req: DeleteAccountsChanne
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudchannel.DeleteAccountsChannelPartnerLinksCustomers", method: "cloudchannel/DeleteAccountsChannelPartnerLinksCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_channel_partner_links_customers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +807,7 @@ pub fn delete_accounts_customers(req: DeleteAccountsCustomersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudchannel.DeleteAccountsCustomers", method: "cloudchannel/DeleteAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_customers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +845,7 @@ pub fn delete_accounts_customers_customer_repricing_configs(req: DeleteAccountsC
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudchannel.DeleteAccountsCustomersCustomerRepricingConfigs", method: "cloudchannel/DeleteAccountsCustomersCustomerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_customers_customer_repricing_configs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +880,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudchannel.DeleteOperations", method: "cloudchannel/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +924,7 @@ pub fn fetch_report_results_accounts_report_jobs(req: FetchReportResultsAccounts
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.FetchReportResultsAccountsReportJobs", method: "cloudchannel/FetchReportResultsAccountsReportJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+reportJob}:fetchReportResults")), ("gcp.report_job", .Str(req.report_job.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reportJob", distilled.to_value(req.report_job))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_report_results_accounts_report_jobs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1FetchReportResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +962,7 @@ pub fn get_accounts_channel_partner_links(req: GetAccountsChannelPartnerLinksReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetAccountsChannelPartnerLinks", method: "cloudchannel/GetAccountsChannelPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_channel_partner_links_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ChannelPartnerLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +996,7 @@ pub fn get_accounts_channel_partner_links_channel_partner_repricing_configs(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", method: "cloudchannel/GetAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_channel_partner_links_channel_partner_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ChannelPartnerRepricingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1029,7 @@ pub fn get_accounts_channel_partner_links_customers(req: GetAccountsChannelPartn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetAccountsChannelPartnerLinksCustomers", method: "cloudchannel/GetAccountsChannelPartnerLinksCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_channel_partner_links_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1062,7 @@ pub fn get_accounts_customers(req: GetAccountsCustomersRequest) -> GoogleCloudCh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetAccountsCustomers", method: "cloudchannel/GetAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1096,7 @@ pub fn get_accounts_customers_customer_repricing_configs(req: GetAccountsCustome
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetAccountsCustomersCustomerRepricingConfigs", method: "cloudchannel/GetAccountsCustomersCustomerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_customers_customer_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1CustomerRepricingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1128,7 @@ pub fn get_accounts_customers_entitlements(req: GetAccountsCustomersEntitlements
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetAccountsCustomersEntitlements", method: "cloudchannel/GetAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Entitlement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1158,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GoogleLongrunningOperation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.GetOperations", method: "cloudchannel/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1210,7 @@ pub fn import_accounts_channel_partner_links_customers(req: ImportAccountsChanne
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ImportAccountsChannelPartnerLinksCustomers", method: "cloudchannel/ImportAccountsChannelPartnerLinksCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customers:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["authToken"], [], []) }
     match move distilled.execute(op, to, call, { f => import_accounts_channel_partner_links_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1264,7 @@ pub fn import_accounts_customers(req: ImportAccountsCustomersRequest) -> GoogleC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ImportAccountsCustomers", method: "cloudchannel/ImportAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customers:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["authToken"], [], []) }
     match move distilled.execute(op, to, call, { f => import_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1281,6 +1309,7 @@ pub fn list_accounts_channel_partner_links(req: ListAccountsChannelPartnerLinksR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsChannelPartnerLinks", method: "cloudchannel/ListAccountsChannelPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/channelPartnerLinks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_channel_partner_links_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListChannelPartnerLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1372,7 @@ pub fn list_accounts_channel_partner_links_channel_partner_repricing_configs(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", method: "cloudchannel/ListAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/channelPartnerRepricingConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_channel_partner_links_channel_partner_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1430,7 @@ pub fn list_accounts_channel_partner_links_customers(req: ListAccountsChannelPar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsChannelPartnerLinksCustomers", method: "cloudchannel/ListAccountsChannelPartnerLinksCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_channel_partner_links_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1457,6 +1488,7 @@ pub fn list_accounts_customers(req: ListAccountsCustomersRequest) -> GoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsCustomers", method: "cloudchannel/ListAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1551,7 @@ pub fn list_accounts_customers_customer_repricing_configs(req: ListAccountsCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsCustomersCustomerRepricingConfigs", method: "cloudchannel/ListAccountsCustomersCustomerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/customerRepricingConfigs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_customers_customer_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListCustomerRepricingConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1572,6 +1605,7 @@ pub fn list_accounts_customers_entitlements(req: ListAccountsCustomersEntitlemen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsCustomersEntitlements", method: "cloudchannel/ListAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/entitlements")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1633,6 +1667,7 @@ pub fn list_accounts_offers(req: ListAccountsOffersRequest) -> GoogleCloudChanne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsOffers", method: "cloudchannel/ListAccountsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/offers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("showFutureOffers", distilled.told(req.show_future_offers)), ("filter", distilled.told(req.filter)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_offers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1724,7 @@ pub fn list_accounts_reports(req: ListAccountsReportsRequest) -> GoogleCloudChan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsReports", method: "cloudchannel/ListAccountsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_reports_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1783,7 @@ pub fn list_accounts_sku_groups(req: ListAccountsSkuGroupsRequest) -> GoogleClou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsSkuGroups", method: "cloudchannel/ListAccountsSkuGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/skuGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_sku_groups_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListSkuGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1804,6 +1841,7 @@ pub fn list_accounts_sku_groups_billable_skus(req: ListAccountsSkuGroupsBillable
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListAccountsSkuGroupsBillableSkus", method: "cloudchannel/ListAccountsSkuGroupsBillableSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/billableSkus")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_sku_groups_billable_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListSkuGroupBillableSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1864,6 +1902,7 @@ pub fn list_entitlement_changes_accounts_customers_entitlements(req: ListEntitle
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListEntitlementChangesAccountsCustomersEntitlements", method: "cloudchannel/ListEntitlementChangesAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}:listEntitlementChanges")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entitlement_changes_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListEntitlementChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1960,7 @@ pub fn list_operations(req: ListOperationsRequest) -> GoogleLongrunningListOpera
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListOperations", method: "cloudchannel/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1977,6 +2017,7 @@ pub fn list_products(req: ListProductsRequest) -> GoogleCloudChannelV1ListProduc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListProducts", method: "cloudchannel/ListProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token)), ("account", distilled.told(req.account)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2076,7 @@ pub fn list_products_skus(req: ListProductsSkusRequest) -> GoogleCloudChannelV1L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListProductsSkus", method: "cloudchannel/ListProductsSkus", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}/skus")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("account", distilled.told(req.account)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_skus_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2150,7 @@ pub fn list_purchasable_offers_accounts_customers(req: ListPurchasableOffersAcco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListPurchasableOffersAccountsCustomers", method: "cloudchannel/ListPurchasableOffersAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+customer}:listPurchasableOffers")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("createEntitlementPurchase.billingAccount", distilled.told(req.create_entitlement_purchase_billing_account)), ("languageCode", distilled.told(req.language_code)), ("pageSize", distilled.told(req.page_size)), ("changeOfferPurchase.billingAccount", distilled.told(req.change_offer_purchase_billing_account)), ("changeOfferPurchase.newSku", distilled.told(req.change_offer_purchase_new_sku)), ("customer", distilled.to_value(req.customer)), ("createEntitlementPurchase.sku", distilled.told(req.create_entitlement_purchase_sku)), ("changeOfferPurchase.entitlement", distilled.told(req.change_offer_purchase_entitlement)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_purchasable_offers_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListPurchasableOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2216,7 @@ pub fn list_purchasable_skus_accounts_customers(req: ListPurchasableSkusAccounts
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListPurchasableSkusAccountsCustomers", method: "cloudchannel/ListPurchasableSkusAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+customer}:listPurchasableSkus")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("changeOfferPurchase.entitlement", distilled.told(req.change_offer_purchase_entitlement)), ("changeOfferPurchase.changeType", distilled.told(req.change_offer_purchase_change_type)), ("pageSize", distilled.told(req.page_size)), ("createEntitlementPurchase.product", distilled.told(req.create_entitlement_purchase_product)), ("pageToken", distilled.told(req.page_token)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_purchasable_skus_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListPurchasableSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2278,7 @@ pub fn list_subscribers_accounts(req: ListSubscribersAccountsRequest) -> GoogleC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListSubscribersAccounts", method: "cloudchannel/ListSubscribersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+account}:listSubscribers")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account)), ("pageSize", distilled.told(req.page_size)), ("integrator", distilled.told(req.integrator)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscribers_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListSubscribersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2295,6 +2340,7 @@ pub fn list_subscribers_integrators(req: ListSubscribersIntegratorsRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.ListSubscribersIntegrators", method: "cloudchannel/ListSubscribersIntegrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+integrator}:listSubscribers")), ("gcp.integrator", .Str(req.integrator.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("integrator", distilled.to_value(req.integrator)), ("account", distilled.told(req.account)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscribers_integrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListSubscribersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2409,7 @@ pub fn list_transferable_offers_accounts(req: ListTransferableOffersAccountsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ListTransferableOffersAccounts", method: "cloudchannel/ListTransferableOffersAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}:listTransferableOffers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transferable_offers_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListTransferableOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2413,6 +2460,7 @@ pub fn list_transferable_skus_accounts(req: ListTransferableSkusAccountsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ListTransferableSkusAccounts", method: "cloudchannel/ListTransferableSkusAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}:listTransferableSkus")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["authToken"], [], []) }
     match move distilled.execute(op, to, call, { f => list_transferable_skus_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ListTransferableSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2446,6 +2494,7 @@ pub fn lookup_offer_accounts_customers_entitlements(req: LookupOfferAccountsCust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.LookupOfferAccountsCustomersEntitlements", method: "cloudchannel/LookupOfferAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+entitlement}:lookupOffer")), ("gcp.entitlement", .Str(req.entitlement.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("entitlement", distilled.to_value(req.entitlement))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_offer_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Offer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2492,6 +2541,7 @@ pub fn patch_accounts_channel_partner_links(req: PatchAccountsChannelPartnerLink
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.PatchAccountsChannelPartnerLinks", method: "cloudchannel/PatchAccountsChannelPartnerLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_channel_partner_links_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ChannelPartnerLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2543,6 +2593,7 @@ pub fn patch_accounts_channel_partner_links_channel_partner_repricing_configs(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.PatchAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", method: "cloudchannel/PatchAccountsChannelPartnerLinksChannelPartnerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_channel_partner_links_channel_partner_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1ChannelPartnerRepricingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2600,6 +2651,7 @@ pub fn patch_accounts_channel_partner_links_customers(req: PatchAccountsChannelP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.PatchAccountsChannelPartnerLinksCustomers", method: "cloudchannel/PatchAccountsChannelPartnerLinksCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_channel_partner_links_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2657,6 +2709,7 @@ pub fn patch_accounts_customers(req: PatchAccountsCustomersRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.PatchAccountsCustomers", method: "cloudchannel/PatchAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2708,6 +2761,7 @@ pub fn patch_accounts_customers_customer_repricing_configs(req: PatchAccountsCus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.PatchAccountsCustomersCustomerRepricingConfigs", method: "cloudchannel/PatchAccountsCustomersCustomerRepricingConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_customers_customer_repricing_configs_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1CustomerRepricingConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2759,6 +2813,7 @@ pub fn provision_cloud_identity_accounts_customers(req: ProvisionCloudIdentityAc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.ProvisionCloudIdentityAccountsCustomers", method: "cloudchannel/ProvisionCloudIdentityAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+customer}:provisionCloudIdentity")), ("gcp.customer", .Str(req.customer.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_cloud_identity_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2797,6 +2852,7 @@ pub fn query_eligible_billing_accounts_accounts_customers(req: QueryEligibleBill
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudchannel.QueryEligibleBillingAccountsAccountsCustomers", method: "cloudchannel/QueryEligibleBillingAccountsAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+customer}:queryEligibleBillingAccounts")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("skus", distilled.told(req.skus))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_eligible_billing_accounts_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1QueryEligibleBillingAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2842,6 +2898,7 @@ pub fn register_accounts(req: RegisterAccountsRequest) -> GoogleCloudChannelV1Re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.RegisterAccounts", method: "cloudchannel/RegisterAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+account}:register")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1RegisterSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2889,6 +2946,7 @@ pub fn register_subscriber_integrators(req: RegisterSubscriberIntegratorsRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.RegisterSubscriberIntegrators", method: "cloudchannel/RegisterSubscriberIntegrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+integrator}:registerSubscriber")), ("gcp.integrator", .Str(req.integrator.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("integrator", distilled.to_value(req.integrator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_subscriber_integrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1RegisterSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2940,6 +2998,7 @@ pub fn run_accounts_reports(req: RunAccountsReportsRequest) -> GoogleLongrunning
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.RunAccountsReports", method: "cloudchannel/RunAccountsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:run")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_accounts_reports_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2989,6 +3048,7 @@ pub fn start_paid_service_accounts_customers_entitlements(req: StartPaidServiceA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.StartPaidServiceAccountsCustomersEntitlements", method: "cloudchannel/StartPaidServiceAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:startPaidService")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_paid_service_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3036,6 +3096,7 @@ pub fn suspend_accounts_customers_entitlements(req: SuspendAccountsCustomersEnti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.SuspendAccountsCustomersEntitlements", method: "cloudchannel/SuspendAccountsCustomersEntitlements", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+name}:suspend")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_accounts_customers_entitlements_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3091,6 +3152,7 @@ pub fn transfer_entitlements_accounts_customers(req: TransferEntitlementsAccount
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.TransferEntitlementsAccountsCustomers", method: "cloudchannel/TransferEntitlementsAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}:transferEntitlements")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["authToken"], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_entitlements_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3144,6 +3206,7 @@ pub fn transfer_entitlements_to_google_accounts_customers(req: TransferEntitleme
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.TransferEntitlementsToGoogleAccountsCustomers", method: "cloudchannel/TransferEntitlementsToGoogleAccountsCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+parent}:transferEntitlementsToGoogle")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_entitlements_to_google_accounts_customers_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3194,6 +3257,7 @@ pub fn unregister_accounts(req: UnregisterAccountsRequest) -> GoogleCloudChannel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.UnregisterAccounts", method: "cloudchannel/UnregisterAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+account}:unregister")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unregister_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1UnregisterSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3244,6 +3308,7 @@ pub fn unregister_subscriber_integrators(req: UnregisterSubscriberIntegratorsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudchannel.UnregisterSubscriberIntegrators", method: "cloudchannel/UnregisterSubscriberIntegrators", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudchannel")), ("url.template", .Str("v1/{+integrator}:unregisterSubscriber")), ("gcp.integrator", .Str(req.integrator.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("integrator", distilled.to_value(req.integrator))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unregister_subscriber_integrators_match(f) }, { res, mode => distilled.json_body<GoogleCloudChannelV1UnregisterSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

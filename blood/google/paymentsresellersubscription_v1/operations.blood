@@ -36,6 +36,7 @@ pub fn cancel_partners_subscriptions(req: CancelPartnersSubscriptionsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.CancelPartnersSubscriptions", method: "paymentsresellersubscription/CancelPartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<CancelSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn create_partners_subscriptions(req: CreatePartnersSubscriptionsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.CreatePartnersSubscriptions", method: "paymentsresellersubscription/CreatePartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+parent}/subscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscriptionId", distilled.told(req.subscription_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +142,7 @@ pub fn entitle_partners_subscriptions(req: EntitlePartnersSubscriptionsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.EntitlePartnersSubscriptions", method: "paymentsresellersubscription/EntitlePartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}:entitle")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entitle_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<EntitleSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn extend_partners_subscriptions(req: ExtendPartnersSubscriptionsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.ExtendPartnersSubscriptions", method: "paymentsresellersubscription/ExtendPartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}:extend")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<ExtendSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +229,7 @@ pub fn find_eligible_partners_promotions(req: FindEligiblePartnersPromotionsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.FindEligiblePartnersPromotions", method: "paymentsresellersubscription/FindEligiblePartnersPromotions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+parent}/promotions:findEligible")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_eligible_partners_promotions_match(f) }, { res, mode => distilled.json_body<FindEligiblePromotionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +273,7 @@ pub fn generate_partners_user_sessions(req: GeneratePartnersUserSessionsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.GeneratePartnersUserSessions", method: "paymentsresellersubscription/GeneratePartnersUserSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+parent}/userSessions:generate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => generate_partners_user_sessions_match(f) }, { res, mode => distilled.json_body<GenerateUserSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +304,7 @@ pub fn get_partners_subscriptions(req: GetPartnersSubscriptionsRequest) -> Subsc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.GetPartnersSubscriptions", method: "paymentsresellersubscription/GetPartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +344,7 @@ pub fn list_partners_products(req: ListPartnersProductsRequest) -> ListProductsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.ListPartnersProducts", method: "paymentsresellersubscription/ListPartnersProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+parent}/products")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partners_products_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +400,7 @@ pub fn list_partners_promotions(req: ListPartnersPromotionsRequest) -> ListPromo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.ListPartnersPromotions", method: "paymentsresellersubscription/ListPartnersPromotions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+parent}/promotions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partners_promotions_match(f) }, { res, mode => distilled.json_body<ListPromotionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +471,7 @@ pub fn patch_partners_subscriptions_line_items(req: PatchPartnersSubscriptionsLi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.PatchPartnersSubscriptionsLineItems", method: "paymentsresellersubscription/PatchPartnersSubscriptionsLineItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_partners_subscriptions_line_items_match(f) }, { res, mode => distilled.json_body<SubscriptionLineItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +542,7 @@ pub fn provision_partners_subscriptions(req: ProvisionPartnersSubscriptionsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.ProvisionPartnersSubscriptions", method: "paymentsresellersubscription/ProvisionPartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+parent}/subscriptions:provision")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("subscriptionId", distilled.told(req.subscription_id)), ("cycleOptions.initialCycleDuration.count", distilled.told(req.cycle_options_initial_cycle_duration_count)), ("cycleOptions.initialCycleDuration.unit", distilled.told(req.cycle_options_initial_cycle_duration_unit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +584,7 @@ pub fn resume_partners_subscriptions(req: ResumePartnersSubscriptionsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.ResumePartnersSubscriptions", method: "paymentsresellersubscription/ResumePartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}:resume")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<ResumeSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +625,7 @@ pub fn suspend_partners_subscriptions(req: SuspendPartnersSubscriptionsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.SuspendPartnersSubscriptions", method: "paymentsresellersubscription/SuspendPartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}:suspend")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<SuspendSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +667,7 @@ pub fn undo_cancel_partners_subscriptions(req: UndoCancelPartnersSubscriptionsRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Paymentsresellersubscription.UndoCancelPartnersSubscriptions", method: "paymentsresellersubscription/UndoCancelPartnersSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("paymentsresellersubscription")), ("url.template", .Str("v1/{+name}:undoCancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undo_cancel_partners_subscriptions_match(f) }, { res, mode => distilled.json_body<UndoCancelSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

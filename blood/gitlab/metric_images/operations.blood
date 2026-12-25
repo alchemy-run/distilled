@@ -36,6 +36,7 @@ pub fn create_project_issue_metric_image(req: CreateProjectIssueMetricImageReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/metric_images")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueMetricImage", method: "GitLabMetricImages/CreateProjectIssueMetricImage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableMetricImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_project_issue_metric_images_authorize(req: CreateProjectIssueMetri
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/metric_images/authorize")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueMetricImagesAuthorize", method: "GitLabMetricImages/CreateProjectIssueMetricImagesAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn delete_project_issue_metric_image(req: DeleteProjectIssueMetricImageReque
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     distilled.set_fact(mut facts, "gitlab.metric_image_id", .Int(req.metric_image_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIssueMetricImage", method: "GitLabMetricImages/DeleteProjectIssueMetricImage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("metric_image_id", distilled.to_value(req.metric_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableMetricImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_project_issue_metric_images(req: GetProjectIssueMetricImagesRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/metric_images")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueMetricImages", method: "GitLabMetricImages/GetProjectIssueMetricImages", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesIssuableMetricImage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn put_project_issue_metric_image(req: PutProjectIssueMetricImageRequest) ->
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     distilled.set_fact(mut facts, "gitlab.metric_image_id", .Int(req.metric_image_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIssueMetricImage", method: "GitLabMetricImages/PutProjectIssueMetricImage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("metric_image_id", distilled.to_value(req.metric_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableMetricImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn commit_password(req: CommitPasswordRequest) -> CommitPasswordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CommitPassword", method: "UserService/CommitPassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users:commitPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CommitPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn convert_to_external(req: ConvertToExternalRequest) -> ConvertToExternalRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ConvertToExternal", method: "UserService/ConvertToExternal", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}:convertToExternal")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ConvertToExternalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateUser", method: "UserService/CreateUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["passwordChangeRequired", "passwordHash", "passwordSpec"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeleteUserResponse
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteUser", method: "UserService/DeleteUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn generate_password(req: GeneratePasswordRequest) -> GeneratePasswordRespon
     let target: str = "/organization-manager/v1/idp/users:generatePassword"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.GeneratePassword", method: "UserService/GeneratePassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users:generatePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passwordSpec"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GeneratePasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_self_password_metadata(req: GetSelfPasswordMetadataRequest) -> GetSel
     let target: str = "/organization-manager/v1/idp/users:getSelfPasswordMetadata"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSelfPasswordMetadata", method: "UserService/GetSelfPasswordMetadata", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users:getSelfPasswordMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSelfPasswordMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -144,6 +150,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUser", method: "UserService/GetUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], ["passwordCreatedAt"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -170,6 +177,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListUsers", method: "UserService/ListUsers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.told(req.userpool_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], ["passwordCreatedAt"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -220,6 +228,7 @@ pub fn reactivate_user(req: ReactivateUserRequest) -> ReactivateUserResponse
     target.push(":reactivate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ReactivateUser", method: "UserService/ReactivateUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}:reactivate")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ReactivateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -241,6 +250,7 @@ pub fn resolve_external_ids(req: ResolveExternalIdsRequest) -> ResolveExternalId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveExternalIds", method: "UserService/ResolveExternalIds", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users:resolveExternalIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["passwordCreatedAt"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveExternalIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -263,6 +273,7 @@ pub fn set_others_password(req: SetOthersPasswordRequest) -> SetOthersPasswordRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetOthersPassword", method: "UserService/SetOthersPassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}:setOthersPassword")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], ["passwordSpec"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetOthersPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -284,6 +295,7 @@ pub fn set_own_password(req: SetOwnPasswordRequest) -> SetOwnPasswordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetOwnPassword", method: "UserService/SetOwnPassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users:setOwnPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["oldPassword", "passwordSpec"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetOwnPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -307,6 +319,7 @@ pub fn set_password_hash(req: SetPasswordHashRequest) -> SetPasswordHashResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetPasswordHash", method: "UserService/SetPasswordHash", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}:setPasswordHash")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], ["passwordHash", "passwordHashType"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetPasswordHashResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -330,6 +343,7 @@ pub fn suspend_user(req: SuspendUserRequest) -> SuspendUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SuspendUser", method: "UserService/SuspendUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}:suspend")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SuspendUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -362,6 +376,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateUser", method: "UserService/UpdateUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/users/{userId}")), ("yandex_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

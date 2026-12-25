@@ -38,6 +38,7 @@ pub fn accept_engagement_invitation(req: AcceptEngagementInvitationRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.AcceptEngagementInvitation", method: "PartnerCentralSelling/AcceptEngagementInvitation", system: "aws-api", attributes: [("url.template", .Str("/AcceptEngagementInvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_engagement_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn assign_opportunity(req: AssignOpportunityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.AssignOpportunity", method: "PartnerCentralSelling/AssignOpportunity", system: "aws-api", attributes: [("url.template", .Str("/AssignOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BusinessTitle", "Email", "FirstName", "LastName", "Phone"], [], []) }
     match move distilled.execute(op, to, call, { f => assign_opportunity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +157,7 @@ pub fn associate_opportunity(req: AssociateOpportunityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.AssociateOpportunity", method: "PartnerCentralSelling/AssociateOpportunity", system: "aws-api", attributes: [("url.template", .Str("/AssociateOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_opportunity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +208,7 @@ pub fn create_customer_account(req: CreateCustomerAccountRequest) -> CreateCusto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateCustomerAccount", method: "PartnerCentralSelling/CreateCustomerAccount", system: "aws-api", attributes: [("url.template", .Str("/CreateCustomerAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["City", "CompanyName", "CountryCode", "Domain", "Duns", "ParentCompanyName", "PostalCode", "StateOrRegion", "StreetAddress", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => create_customer_account_match(f) }, { res, mode => distilled.json_body<CreateCustomerAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn create_engagement(req: CreateEngagementRequest) -> CreateEngagementRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateEngagement", method: "PartnerCentralSelling/CreateEngagement", system: "aws-api", attributes: [("url.template", .Str("/CreateEngagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BusinessProblem", "BusinessTitle", "CompanyName", "Country", "CountryCode", "Email", "FirstName", "LastName", "Phone", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => create_engagement_match(f) }, { res, mode => distilled.json_body<CreateEngagementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_engagement_context(req: CreateEngagementContextRequest) -> CreateE
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateEngagementContext", method: "PartnerCentralSelling/CreateEngagementContext", system: "aws-api", attributes: [("url.template", .Str("/CreateEngagementContext"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BusinessProblem", "BusinessTitle", "CompanyName", "Country", "CountryCode", "Email", "FirstName", "LastName", "Phone", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => create_engagement_context_match(f) }, { res, mode => distilled.json_body<CreateEngagementContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +356,7 @@ pub fn create_engagement_invitation(req: CreateEngagementInvitationRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateEngagementInvitation", method: "PartnerCentralSelling/CreateEngagementInvitation", system: "aws-api", attributes: [("url.template", .Str("/CreateEngagementInvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Alias", "Amount", "AwsAccountId", "BusinessProblem", "BusinessTitle", "CompanyName", "ContactBusinessTitle", "CountryCode", "CurrencyCode", "Email", "FirstName", "LastName", "Message", "Phone", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => create_engagement_invitation_match(f) }, { res, mode => distilled.json_body<CreateEngagementInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +422,7 @@ pub fn create_opportunity(req: CreateOpportunityRequest) -> CreateOpportunityRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateOpportunity", method: "PartnerCentralSelling/CreateOpportunity", system: "aws-api", attributes: [("url.template", .Str("/CreateOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Amount", "AwsAccountId", "BusinessTitle", "City", "CompanyName", "CountryCode", "CurrencyCode", "CustomerBusinessProblem", "Duns", "Email", "FirstName", "LastName", "NextSteps", "OtherSolutionDescription", "Phone", "PostalCode", "StateOrRegion", "StreetAddress", "Title", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => create_opportunity_match(f) }, { res, mode => distilled.json_body<CreateOpportunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +472,7 @@ pub fn create_resource_snapshot(req: CreateResourceSnapshotRequest) -> CreateRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateResourceSnapshot", method: "PartnerCentralSelling/CreateResourceSnapshot", system: "aws-api", attributes: [("url.template", .Str("/CreateResourceSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_snapshot_match(f) }, { res, mode => distilled.json_body<CreateResourceSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +525,7 @@ pub fn create_resource_snapshot_job(req: CreateResourceSnapshotJobRequest) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.CreateResourceSnapshotJob", method: "PartnerCentralSelling/CreateResourceSnapshotJob", system: "aws-api", attributes: [("url.template", .Str("/CreateResourceSnapshotJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_snapshot_job_match(f) }, { res, mode => distilled.json_body<CreateResourceSnapshotJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +568,7 @@ pub fn delete_customer_account(req: DeleteCustomerAccountRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.DeleteCustomerAccount", method: "PartnerCentralSelling/DeleteCustomerAccount", system: "aws-api", attributes: [("url.template", .Str("/DeleteCustomerAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customer_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +610,7 @@ pub fn delete_resource_snapshot_job(req: DeleteResourceSnapshotJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.DeleteResourceSnapshotJob", method: "PartnerCentralSelling/DeleteResourceSnapshotJob", system: "aws-api", attributes: [("url.template", .Str("/DeleteResourceSnapshotJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_snapshot_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -650,6 +662,7 @@ pub fn disassociate_opportunity(req: DisassociateOpportunityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.DisassociateOpportunity", method: "PartnerCentralSelling/DisassociateOpportunity", system: "aws-api", attributes: [("url.template", .Str("/DisassociateOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_opportunity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +706,7 @@ pub fn get_aws_opportunity_summary(req: GetAwsOpportunitySummaryRequest) -> GetA
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetAwsOpportunitySummary", method: "PartnerCentralSelling/GetAwsOpportunitySummary", system: "aws-api", attributes: [("url.template", .Str("/GetAwsOpportunitySummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Amount", "BusinessTitle", "CurrencyCode", "Email", "FirstName", "LastName", "NextSteps", "OptimizedAmount", "Phone", "PotentialSavingsAmount", "SavingsAmount", "TotalAmount", "TotalAmountByCategory", "TotalOptimizedAmount", "TotalPotentialSavingsAmount"], []) }
     match move distilled.execute(op, to, call, { f => get_aws_opportunity_summary_match(f) }, { res, mode => distilled.json_body<GetAwsOpportunitySummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +749,7 @@ pub fn get_customer_account(req: GetCustomerAccountRequest) -> GetCustomerAccoun
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetCustomerAccount", method: "PartnerCentralSelling/GetCustomerAccount", system: "aws-api", attributes: [("url.template", .Str("/GetCustomerAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["City", "CompanyName", "CountryCode", "Domain", "Duns", "ParentCompanyName", "PostalCode", "StateOrRegion", "StreetAddress", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_customer_account_match(f) }, { res, mode => distilled.json_body<GetCustomerAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +791,7 @@ pub fn get_customer_account_bulk_job(req: GetCustomerAccountBulkJobRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetCustomerAccountBulkJob", method: "PartnerCentralSelling/GetCustomerAccountBulkJob", system: "aws-api", attributes: [("url.template", .Str("/GetCustomerAccountBulkJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_account_bulk_job_match(f) }, { res, mode => distilled.json_body<GetCustomerAccountBulkJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +839,7 @@ pub fn get_customer_account_bulk_job_report_url(req: GetCustomerAccountBulkJobRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetCustomerAccountBulkJobReportUrl", method: "PartnerCentralSelling/GetCustomerAccountBulkJobReportUrl", system: "aws-api", attributes: [("url.template", .Str("/GetCustomerAccountBulkJobReportUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Url"], []) }
     match move distilled.execute(op, to, call, { f => get_customer_account_bulk_job_report_url_match(f) }, { res, mode => distilled.json_body<GetCustomerAccountBulkJobReportUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +884,7 @@ pub fn get_customer_account_statistics(req: GetCustomerAccountStatisticsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetCustomerAccountStatistics", method: "PartnerCentralSelling/GetCustomerAccountStatistics", system: "aws-api", attributes: [("url.template", .Str("/GetCustomerAccountStatistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_account_statistics_match(f) }, { res, mode => distilled.json_body<GetCustomerAccountStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +925,7 @@ pub fn get_engagement(req: GetEngagementRequest) -> GetEngagementResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetEngagement", method: "PartnerCentralSelling/GetEngagement", system: "aws-api", attributes: [("url.template", .Str("/GetEngagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["BusinessProblem", "BusinessTitle", "CompanyName", "Country", "CountryCode", "CreatedBy", "Email", "FirstName", "LastName", "ModifiedBy", "Phone", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_engagement_match(f) }, { res, mode => distilled.json_body<GetEngagementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +969,7 @@ pub fn get_engagement_invitation(req: GetEngagementInvitationRequest) -> GetEnga
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetEngagementInvitation", method: "PartnerCentralSelling/GetEngagementInvitation", system: "aws-api", attributes: [("url.template", .Str("/GetEngagementInvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Alias", "Amount", "AwsAccountId", "BusinessProblem", "BusinessTitle", "CompanyName", "ContactBusinessTitle", "Country", "CountryCode", "CurrencyCode", "Email", "FirstName", "InvitationMessage", "LastName", "Phone", "SenderAwsAccountId", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_engagement_invitation_match(f) }, { res, mode => distilled.json_body<GetEngagementInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1012,7 @@ pub fn get_opportunity(req: GetOpportunityRequest) -> GetOpportunityResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetOpportunity", method: "PartnerCentralSelling/GetOpportunity", system: "aws-api", attributes: [("url.template", .Str("/GetOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Amount", "AwsAccountId", "BusinessTitle", "City", "CompanyName", "CountryCode", "CurrencyCode", "CustomerBusinessProblem", "Duns", "Email", "FirstName", "LastName", "NextSteps", "OtherSolutionDescription", "Phone", "PostalCode", "StateOrRegion", "StreetAddress", "Title", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_opportunity_match(f) }, { res, mode => distilled.json_body<GetOpportunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1059,7 @@ pub fn get_opportunity_bulk_job_report_url(req: GetOpportunityBulkJobReportUrlRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetOpportunityBulkJobReportUrl", method: "PartnerCentralSelling/GetOpportunityBulkJobReportUrl", system: "aws-api", attributes: [("url.template", .Str("/GetOpportunityBulkJobReportUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Url"], []) }
     match move distilled.execute(op, to, call, { f => get_opportunity_bulk_job_report_url_match(f) }, { res, mode => distilled.json_body<GetOpportunityBulkJobReportUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1081,6 +1103,7 @@ pub fn get_prospecting_from_engagement_task(req: GetProspectingFromEngagementTas
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetProspectingFromEngagementTask", method: "PartnerCentralSelling/GetProspectingFromEngagementTask", system: "aws-api", attributes: [("url.template", .Str("/GetProspectingFromEngagementTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prospecting_from_engagement_task_match(f) }, { res, mode => distilled.json_body<GetProspectingFromEngagementTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1148,7 @@ pub fn get_resource_snapshot(req: GetResourceSnapshotRequest) -> GetResourceSnap
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetResourceSnapshot", method: "PartnerCentralSelling/GetResourceSnapshot", system: "aws-api", attributes: [("url.template", .Str("/GetResourceSnapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Amount", "AwsAccountId", "BusinessTitle", "City", "CompanyName", "CountryCode", "CreatedBy", "CurrencyCode", "Duns", "Email", "FirstName", "LastName", "NextSteps", "OptimizedAmount", "OtherSolutionDescription", "Phone", "PostalCode", "PotentialSavingsAmount", "SavingsAmount", "StateOrRegion", "StreetAddress", "TargetMemberAccounts", "TotalAmount", "TotalAmountByCategory", "TotalOptimizedAmount", "TotalPotentialSavingsAmount", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_snapshot_match(f) }, { res, mode => distilled.json_body<GetResourceSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1165,6 +1189,7 @@ pub fn get_resource_snapshot_job(req: GetResourceSnapshotJobRequest) -> GetResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetResourceSnapshotJob", method: "PartnerCentralSelling/GetResourceSnapshotJob", system: "aws-api", attributes: [("url.template", .Str("/GetResourceSnapshotJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_snapshot_job_match(f) }, { res, mode => distilled.json_body<GetResourceSnapshotJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1230,7 @@ pub fn get_selling_system_settings(req: GetSellingSystemSettingsRequest) -> GetS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.GetSellingSystemSettings", method: "PartnerCentralSelling/GetSellingSystemSettings", system: "aws-api", attributes: [("url.template", .Str("/GetSellingSystemSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_selling_system_settings_match(f) }, { res, mode => distilled.json_body<GetSellingSystemSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1277,7 @@ pub fn list_customer_account_bulk_job_results(req: ListCustomerAccountBulkJobRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListCustomerAccountBulkJobResults", method: "PartnerCentralSelling/ListCustomerAccountBulkJobResults", system: "aws-api", attributes: [("url.template", .Str("/ListCustomerAccountBulkJobResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_account_bulk_job_results_match(f) }, { res, mode => distilled.json_body<ListCustomerAccountBulkJobResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1355,7 @@ pub fn list_customer_account_bulk_jobs(req: ListCustomerAccountBulkJobsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListCustomerAccountBulkJobs", method: "PartnerCentralSelling/ListCustomerAccountBulkJobs", system: "aws-api", attributes: [("url.template", .Str("/ListCustomerAccountBulkJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_account_bulk_jobs_match(f) }, { res, mode => distilled.json_body<ListCustomerAccountBulkJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1408,6 +1436,7 @@ pub fn list_engagement_by_accepting_invitation_tasks(req: ListEngagementByAccept
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagementByAcceptingInvitationTasks", method: "PartnerCentralSelling/ListEngagementByAcceptingInvitationTasks", system: "aws-api", attributes: [("url.template", .Str("/ListEngagementByAcceptingInvitationTasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_engagement_by_accepting_invitation_tasks_match(f) }, { res, mode => distilled.json_body<ListEngagementByAcceptingInvitationTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1489,6 +1518,7 @@ pub fn list_engagement_from_opportunity_tasks(req: ListEngagementFromOpportunity
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagementFromOpportunityTasks", method: "PartnerCentralSelling/ListEngagementFromOpportunityTasks", system: "aws-api", attributes: [("url.template", .Str("/ListEngagementFromOpportunityTasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_engagement_from_opportunity_tasks_match(f) }, { res, mode => distilled.json_body<ListEngagementFromOpportunityTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1570,6 +1600,7 @@ pub fn list_engagement_groups(req: ListEngagementGroupsRequest) -> ListEngagemen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagementGroups", method: "PartnerCentralSelling/ListEngagementGroups", system: "aws-api", attributes: [("url.template", .Str("/ListEngagementGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_engagement_groups_match(f) }, { res, mode => distilled.json_body<ListEngagementGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1682,7 @@ pub fn list_engagement_invitations(req: ListEngagementInvitationsRequest) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagementInvitations", method: "PartnerCentralSelling/ListEngagementInvitations", system: "aws-api", attributes: [("url.template", .Str("/ListEngagementInvitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SenderAwsAccountId"], ["Alias", "AwsAccountId", "SenderAwsAccountId"], []) }
     match move distilled.execute(op, to, call, { f => list_engagement_invitations_match(f) }, { res, mode => distilled.json_body<ListEngagementInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1730,6 +1762,7 @@ pub fn list_engagement_members(req: ListEngagementMembersRequest) -> ListEngagem
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagementMembers", method: "PartnerCentralSelling/ListEngagementMembers", system: "aws-api", attributes: [("url.template", .Str("/ListEngagementMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountId", "CompanyName"], []) }
     match move distilled.execute(op, to, call, { f => list_engagement_members_match(f) }, { res, mode => distilled.json_body<ListEngagementMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1810,6 +1843,7 @@ pub fn list_engagement_resource_associations(req: ListEngagementResourceAssociat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagementResourceAssociations", method: "PartnerCentralSelling/ListEngagementResourceAssociations", system: "aws-api", attributes: [("url.template", .Str("/ListEngagementResourceAssociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CreatedBy"], ["CreatedBy"], []) }
     match move distilled.execute(op, to, call, { f => list_engagement_resource_associations_match(f) }, { res, mode => distilled.json_body<ListEngagementResourceAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1927,7 @@ pub fn list_engagements(req: ListEngagementsRequest) -> ListEngagementsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListEngagements", method: "PartnerCentralSelling/ListEngagements", system: "aws-api", attributes: [("url.template", .Str("/ListEngagements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CreatedBy", "ExcludeCreatedBy"], ["CreatedBy", "ModifiedBy"], []) }
     match move distilled.execute(op, to, call, { f => list_engagements_match(f) }, { res, mode => distilled.json_body<ListEngagementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1989,6 +2024,7 @@ pub fn list_opportunities(req: ListOpportunitiesRequest) -> ListOpportunitiesRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListOpportunities", method: "PartnerCentralSelling/ListOpportunities", system: "aws-api", attributes: [("url.template", .Str("/ListOpportunities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Amount", "City", "CompanyName", "CountryCode", "CurrencyCode", "NextSteps", "PostalCode", "StateOrRegion", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_opportunities_match(f) }, { res, mode => distilled.json_body<ListOpportunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2068,6 +2104,7 @@ pub fn list_opportunity_bulk_job_results(req: ListOpportunityBulkJobResultsReque
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListOpportunityBulkJobResults", method: "PartnerCentralSelling/ListOpportunityBulkJobResults", system: "aws-api", attributes: [("url.template", .Str("/ListOpportunityBulkJobResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_opportunity_bulk_job_results_match(f) }, { res, mode => distilled.json_body<ListOpportunityBulkJobResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2147,6 +2184,7 @@ pub fn list_opportunity_bulk_jobs(req: ListOpportunityBulkJobsRequest) -> ListOp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListOpportunityBulkJobs", method: "PartnerCentralSelling/ListOpportunityBulkJobs", system: "aws-api", attributes: [("url.template", .Str("/ListOpportunityBulkJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_opportunity_bulk_jobs_match(f) }, { res, mode => distilled.json_body<ListOpportunityBulkJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2267,7 @@ pub fn list_opportunity_from_engagement_tasks(req: ListOpportunityFromEngagement
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListOpportunityFromEngagementTasks", method: "PartnerCentralSelling/ListOpportunityFromEngagementTasks", system: "aws-api", attributes: [("url.template", .Str("/ListOpportunityFromEngagementTasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_opportunity_from_engagement_tasks_match(f) }, { res, mode => distilled.json_body<ListOpportunityFromEngagementTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2311,6 +2350,7 @@ pub fn list_prospecting_from_engagement_tasks(req: ListProspectingFromEngagement
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListProspectingFromEngagementTasks", method: "PartnerCentralSelling/ListProspectingFromEngagementTasks", system: "aws-api", attributes: [("url.template", .Str("/ListProspectingFromEngagementTasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prospecting_from_engagement_tasks_match(f) }, { res, mode => distilled.json_body<ListProspectingFromEngagementTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2390,6 +2430,7 @@ pub fn list_resource_snapshot_jobs(req: ListResourceSnapshotJobsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListResourceSnapshotJobs", method: "PartnerCentralSelling/ListResourceSnapshotJobs", system: "aws-api", attributes: [("url.template", .Str("/ListResourceSnapshotJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_snapshot_jobs_match(f) }, { res, mode => distilled.json_body<ListResourceSnapshotJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2475,6 +2516,7 @@ pub fn list_resource_snapshots(req: ListResourceSnapshotsRequest) -> ListResourc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListResourceSnapshots", method: "PartnerCentralSelling/ListResourceSnapshots", system: "aws-api", attributes: [("url.template", .Str("/ListResourceSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CreatedBy"], ["CreatedBy"], []) }
     match move distilled.execute(op, to, call, { f => list_resource_snapshots_match(f) }, { res, mode => distilled.json_body<ListResourceSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2557,6 +2599,7 @@ pub fn list_solutions(req: ListSolutionsRequest) -> ListSolutionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListSolutions", method: "PartnerCentralSelling/ListSolutions", system: "aws-api", attributes: [("url.template", .Str("/ListSolutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_solutions_match(f) }, { res, mode => distilled.json_body<ListSolutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2630,6 +2673,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.ListTagsForResource", method: "PartnerCentralSelling/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2671,6 +2715,7 @@ pub fn put_selling_system_settings(req: PutSellingSystemSettingsRequest) -> PutS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.PutSellingSystemSettings", method: "PartnerCentralSelling/PutSellingSystemSettings", system: "aws-api", attributes: [("url.template", .Str("/PutSellingSystemSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_selling_system_settings_match(f) }, { res, mode => distilled.json_body<PutSellingSystemSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2715,6 +2760,7 @@ pub fn reject_engagement_invitation(req: RejectEngagementInvitationRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.RejectEngagementInvitation", method: "PartnerCentralSelling/RejectEngagementInvitation", system: "aws-api", attributes: [("url.template", .Str("/RejectEngagementInvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_engagement_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2761,6 +2807,7 @@ pub fn search_customer_accounts(req: SearchCustomerAccountsRequest) -> SearchCus
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.SearchCustomerAccounts", method: "PartnerCentralSelling/SearchCustomerAccounts", system: "aws-api", attributes: [("url.template", .Str("/SearchCustomerAccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CompanyName"], []) }
     match move distilled.execute(op, to, call, { f => search_customer_accounts_match(f) }, { res, mode => distilled.json_body<SearchCustomerAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2842,6 +2889,7 @@ pub fn search_engagements(req: SearchEngagementsRequest) -> SearchEngagementsRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.SearchEngagements", method: "PartnerCentralSelling/SearchEngagements", system: "aws-api", attributes: [("url.template", .Str("/SearchEngagements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Keyword", "StringValue"], ["BusinessProblem", "BusinessTitle", "CompanyName", "Country", "CountryCode", "CreatedBy", "Email", "FirstName", "LastName", "ModifiedBy", "Phone", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => search_engagements_match(f) }, { res, mode => distilled.json_body<SearchEngagementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2925,6 +2973,7 @@ pub fn search_opportunities(req: SearchOpportunitiesRequest) -> SearchOpportunit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.SearchOpportunities", method: "PartnerCentralSelling/SearchOpportunities", system: "aws-api", attributes: [("url.template", .Str("/SearchOpportunities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Keyword", "StringValue"], ["Amount", "AwsAccountId", "BusinessTitle", "CompanyName", "CosellMotion", "CountryCode", "CurrencyCode", "EngagementScore", "FirstName", "LastName", "NextSteps", "Title"], []) }
     match move distilled.execute(op, to, call, { f => search_opportunities_match(f) }, { res, mode => distilled.json_body<SearchOpportunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3005,6 +3054,7 @@ pub fn start_customer_account_bulk_job(req: StartCustomerAccountBulkJobRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartCustomerAccountBulkJob", method: "PartnerCentralSelling/StartCustomerAccountBulkJob", system: "aws-api", attributes: [("url.template", .Str("/StartCustomerAccountBulkJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FileUri"], [], []) }
     match move distilled.execute(op, to, call, { f => start_customer_account_bulk_job_match(f) }, { res, mode => distilled.json_body<StartCustomerAccountBulkJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3054,6 +3104,7 @@ pub fn start_engagement_by_accepting_invitation_task(req: StartEngagementByAccep
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartEngagementByAcceptingInvitationTask", method: "PartnerCentralSelling/StartEngagementByAcceptingInvitationTask", system: "aws-api", attributes: [("url.template", .Str("/StartEngagementByAcceptingInvitationTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_engagement_by_accepting_invitation_task_match(f) }, { res, mode => distilled.json_body<StartEngagementByAcceptingInvitationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3159,7 @@ pub fn start_engagement_from_opportunity_task(req: StartEngagementFromOpportunit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartEngagementFromOpportunityTask", method: "PartnerCentralSelling/StartEngagementFromOpportunityTask", system: "aws-api", attributes: [("url.template", .Str("/StartEngagementFromOpportunityTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_engagement_from_opportunity_task_match(f) }, { res, mode => distilled.json_body<StartEngagementFromOpportunityTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3158,6 +3210,7 @@ pub fn start_opportunity_bulk_job(req: StartOpportunityBulkJobRequest) -> StartO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartOpportunityBulkJob", method: "PartnerCentralSelling/StartOpportunityBulkJob", system: "aws-api", attributes: [("url.template", .Str("/StartOpportunityBulkJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FileURI"], [], []) }
     match move distilled.execute(op, to, call, { f => start_opportunity_bulk_job_match(f) }, { res, mode => distilled.json_body<StartOpportunityBulkJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3206,6 +3259,7 @@ pub fn start_opportunity_from_engagement_task(req: StartOpportunityFromEngagemen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartOpportunityFromEngagementTask", method: "PartnerCentralSelling/StartOpportunityFromEngagementTask", system: "aws-api", attributes: [("url.template", .Str("/StartOpportunityFromEngagementTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_opportunity_from_engagement_task_match(f) }, { res, mode => distilled.json_body<StartOpportunityFromEngagementTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3253,6 +3307,7 @@ pub fn start_prospecting_from_engagement_task(req: StartProspectingFromEngagemen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartProspectingFromEngagementTask", method: "PartnerCentralSelling/StartProspectingFromEngagementTask", system: "aws-api", attributes: [("url.template", .Str("/StartProspectingFromEngagementTask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_prospecting_from_engagement_task_match(f) }, { res, mode => distilled.json_body<StartProspectingFromEngagementTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3294,6 +3349,7 @@ pub fn start_resource_snapshot_job(req: StartResourceSnapshotJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StartResourceSnapshotJob", method: "PartnerCentralSelling/StartResourceSnapshotJob", system: "aws-api", attributes: [("url.template", .Str("/StartResourceSnapshotJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_snapshot_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3334,6 +3390,7 @@ pub fn stop_resource_snapshot_job(req: StopResourceSnapshotJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.StopResourceSnapshotJob", method: "PartnerCentralSelling/StopResourceSnapshotJob", system: "aws-api", attributes: [("url.template", .Str("/StopResourceSnapshotJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_resource_snapshot_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3379,6 +3436,7 @@ pub fn submit_opportunity(req: SubmitOpportunityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.SubmitOpportunity", method: "PartnerCentralSelling/SubmitOpportunity", system: "aws-api", attributes: [("url.template", .Str("/SubmitOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_opportunity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3420,6 +3478,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.TagResource", method: "PartnerCentralSelling/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3462,6 +3521,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.UntagResource", method: "PartnerCentralSelling/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3511,6 +3571,7 @@ pub fn update_customer_account(req: UpdateCustomerAccountRequest) -> UpdateCusto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.UpdateCustomerAccount", method: "PartnerCentralSelling/UpdateCustomerAccount", system: "aws-api", attributes: [("url.template", .Str("/UpdateCustomerAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["City", "CompanyName", "CountryCode", "Domain", "Duns", "ParentCompanyName", "PostalCode", "StateOrRegion", "StreetAddress", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => update_customer_account_match(f) }, { res, mode => distilled.json_body<UpdateCustomerAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3558,6 +3619,7 @@ pub fn update_engagement_context(req: UpdateEngagementContextRequest) -> UpdateE
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.UpdateEngagementContext", method: "PartnerCentralSelling/UpdateEngagementContext", system: "aws-api", attributes: [("url.template", .Str("/UpdateEngagementContext"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BusinessProblem", "BusinessTitle", "CompanyName", "Country", "CountryCode", "Email", "FirstName", "LastName", "Phone", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => update_engagement_context_match(f) }, { res, mode => distilled.json_body<UpdateEngagementContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3679,7 @@ pub fn update_opportunity(req: UpdateOpportunityRequest) -> UpdateOpportunityRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralSelling.UpdateOpportunity", method: "PartnerCentralSelling/UpdateOpportunity", system: "aws-api", attributes: [("url.template", .Str("/UpdateOpportunity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Amount", "AwsAccountId", "BusinessTitle", "City", "CompanyName", "CountryCode", "CurrencyCode", "CustomerBusinessProblem", "Duns", "Email", "FirstName", "LastName", "NextSteps", "OtherSolutionDescription", "Phone", "PostalCode", "StateOrRegion", "StreetAddress", "Title", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => update_opportunity_match(f) }, { res, mode => distilled.json_body<UpdateOpportunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

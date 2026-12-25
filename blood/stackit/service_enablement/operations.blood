@@ -27,6 +27,7 @@ pub fn disable_service_regional(req: DisableServiceRegionalRequest) -> ()
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DisableServiceRegional", method: "ServiceEnablement/DisableServiceRegional", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/services/{serviceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_service_regional_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn enable_service_regional(req: EnableServiceRegionalRequest) -> ()
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.EnableServiceRegional", method: "ServiceEnablement/EnableServiceRegional", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/services/{serviceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_service_regional_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_service_status_regional(req: GetServiceStatusRegionalRequest) -> Serv
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServiceStatusRegional", method: "ServiceEnablement/GetServiceStatusRegional", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/services/{serviceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_status_regional_match(f) }, { res, mode => distilled.json_body<ServiceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +124,7 @@ pub fn list_service_status_regional(req: ListServiceStatusRegionalRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListServiceStatusRegional", method: "ServiceEnablement/ListServiceStatusRegional", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/services")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_status_regional_match(f) }, { res, mode => distilled.json_body<ListServiceStatusRegionalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

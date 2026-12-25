@@ -26,6 +26,7 @@ pub fn create_trigger(req: CreateTriggerRequest) -> CreateTriggerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateTrigger", method: "TriggerService/CreateTrigger", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["botToken", "oauthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> DeleteTriggerResponse
     distilled.push_label(mut target, "triggerId", req.trigger_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteTrigger", method: "TriggerService/DeleteTrigger", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers/{triggerId}")), ("yandex_cloud.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_trigger(req: GetTriggerRequest) -> GetTriggerResponse
     distilled.push_label(mut target, "triggerId", req.trigger_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTrigger", method: "TriggerService/GetTrigger", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers/{triggerId}")), ("yandex_cloud.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("triggerId", distilled.to_value(req.trigger_id))], [], ["botToken", "oauthToken"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "TriggerService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers/{triggerId}/operations")), ("yandex_cloud.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("triggerId", distilled.to_value(req.trigger_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn list_triggers(req: ListTriggersRequest) -> ListTriggersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTriggers", method: "TriggerService/ListTriggers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], ["botToken", "oauthToken"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -191,6 +196,7 @@ pub fn resume_trigger(req: ResumeTriggerRequest) -> ResumeTriggerResponse
     target.push(":resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResumeTrigger", method: "TriggerService/ResumeTrigger", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers/{triggerId}:resume")), ("yandex_cloud.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResumeTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn trigger_pause(req: TriggerPauseRequest) -> TriggerPauseResponse
     target.push(":pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.TriggerPause", method: "TriggerService/TriggerPause", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers/{triggerId}:pause")), ("yandex_cloud.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<TriggerPauseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn update_trigger(req: UpdateTriggerRequest) -> UpdateTriggerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateTrigger", method: "TriggerService/UpdateTrigger", system: "yandex-cloud-api", attributes: [("url.template", .Str("/triggers/v2/triggers/{triggerId}")), ("yandex_cloud.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("triggerId", distilled.to_value(req.trigger_id))], ["botToken", "oauthToken"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

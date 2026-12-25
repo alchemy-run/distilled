@@ -25,6 +25,7 @@ pub fn check_professional_service_subscription_level_global_name_availability(re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.CheckProfessionalServiceSubscriptionLevelGlobalNameAvailability", method: "Professionalservice/CheckProfessionalServiceSubscriptionLevelGlobalNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ProfessionalService/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckProfessionalServiceSubscriptionLevelGlobalNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn delete_professional_service_subscription_level(req: DeleteProfessionalSer
     distilled.push_query(mut target, "api-version", "2026-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Professionalservice.DeleteProfessionalServiceSubscriptionLevel", method: "Professionalservice/DeleteProfessionalServiceSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_professional_service_subscription_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_professional_service_operation_status_subscription_operation_status(r
     distilled.push_query(mut target, "api-version", "2026-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Professionalservice.GetProfessionalServiceOperationStatusSubscriptionOperationStatus", method: "Professionalservice/GetProfessionalServiceOperationStatusSubscriptionOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ProfessionalService/operationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProfessionalServiceOperationStatusSubscriptionOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn get_professional_service_subscription_level(req: GetProfessionalServiceSu
     distilled.push_query(mut target, "api-version", "2026-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Professionalservice.GetProfessionalServiceSubscriptionLevel", method: "Professionalservice/GetProfessionalServiceSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("$$expandCustomerData", distilled.told(req.expand_customer_data))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProfessionalServiceSubscriptionLevelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-05-01")? }
     let op = described(distilled.Operation { name: "Professionalservice.ListOperations", method: "Professionalservice/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ProfessionalService/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn list_professional_service_subscription_level_by_resource_group(req: ListP
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-05-01")? }
     let op = described(distilled.Operation { name: "Professionalservice.ListProfessionalServiceSubscriptionLevelByResourceGroup", method: "Professionalservice/ListProfessionalServiceSubscriptionLevelByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfessionalServiceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -216,6 +222,7 @@ pub fn list_professional_service_subscription_level_global_by_azure_subscription
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-05-01")? }
     let op = described(distilled.Operation { name: "Professionalservice.ListProfessionalServiceSubscriptionLevelGlobalByAzureSubscription", method: "Professionalservice/ListProfessionalServiceSubscriptionLevelGlobalByAzureSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ProfessionalService/resources")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["purchaserEmail", "riskPropertyBagHeader"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfessionalServiceResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +293,7 @@ pub fn professional_service_subscription_level_create_or_update(req: Professiona
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.ProfessionalServiceSubscriptionLevelCreateOrUpdate", method: "Professionalservice/ProfessionalServiceSubscriptionLevelCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["riskPropertyBagHeader"], ["purchaserEmail", "riskPropertyBagHeader"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => professional_service_subscription_level_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +323,7 @@ pub fn professional_service_subscription_level_validate_update(req: Professional
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.ProfessionalServiceSubscriptionLevelValidateUpdate", method: "Professionalservice/ProfessionalServiceSubscriptionLevelValidateUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources/{resourceName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["riskPropertyBagHeader"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -354,6 +363,7 @@ pub fn unsubscribe_professional_service_subscription_level(req: UnsubscribeProfe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.UnsubscribeProfessionalServiceSubscriptionLevel", method: "Professionalservice/UnsubscribeProfessionalServiceSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources/{resourceName}/unsubscribe")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["purchaserEmail", "riskPropertyBagHeader"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => unsubscribe_professional_service_subscription_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -389,6 +399,7 @@ pub fn update_professional_service_subscription_level(req: UpdateProfessionalSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.UpdateProfessionalServiceSubscriptionLevel", method: "Professionalservice/UpdateProfessionalServiceSubscriptionLevel", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/resources/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["riskPropertyBagHeader"], ["purchaserEmail", "riskPropertyBagHeader"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_professional_service_subscription_level_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -417,6 +428,7 @@ pub fn validate_professional_service_subscription_level_global_purchase(req: Val
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.ValidateProfessionalServiceSubscriptionLevelGlobalPurchase", method: "Professionalservice/ValidateProfessionalServiceSubscriptionLevelGlobalPurchase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ProfessionalService/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], ["riskPropertyBagHeader"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -443,6 +455,7 @@ pub fn validate_professional_service_subscription_level_global_purchase_by_subsc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Professionalservice.ValidateProfessionalServiceSubscriptionLevelGlobalPurchaseBySubscription", method: "Professionalservice/ValidateProfessionalServiceSubscriptionLevelGlobalPurchaseBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ProfessionalService/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.ProfessionalService")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], ["riskPropertyBagHeader"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceValidationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

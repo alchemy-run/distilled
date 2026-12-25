@@ -25,6 +25,7 @@ pub fn create_llm_prompt(req: CreateLlmPromptRequest) -> LLMPrompt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmPrompt", method: "LlmPrompts/CreateLlmPrompt", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMPrompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn get_llm_prompts_name(req: GetLlmPromptsNameRequest) -> LLMPromptPublic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmPromptsName", method: "LlmPrompts/GetLlmPromptsName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name)), ("content", distilled.told(req.content)), ("label", distilled.told(req.label)), ("resolve", distilled.told(req.resolve)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMPromptPublic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn get_llm_prompts_resolve_name(req: GetLlmPromptsResolveNameRequest) -> LLM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmPromptsResolveName", method: "LlmPrompts/GetLlmPromptsResolveName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/resolve/name/{prompt_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name)), ("before_version", distilled.told(req.before_version)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("version", distilled.told(req.version)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMPromptResolveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn list_llm_prompts(req: ListLlmPromptsRequest) -> PaginatedLLMPromptListLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmPrompts", method: "LlmPrompts/ListLlmPrompts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("archived", distilled.told(req.archived)), ("content", distilled.told(req.content)), ("created_by_id", distilled.told(req.created_by_id)), ("label", distilled.told(req.label)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("resolve", distilled.told(req.resolve)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedLLMPromptListList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -150,6 +154,7 @@ pub fn llm_prompts_name_archive_create(req: LlmPromptsNameArchiveCreateRequest) 
     target.push("/archive/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.LlmPromptsNameArchiveCreate", method: "LlmPrompts/LlmPromptsNameArchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_prompts_name_archive_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +181,7 @@ pub fn llm_prompts_name_duplicate_create(req: LlmPromptsNameDuplicateCreateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmPromptsNameDuplicateCreate", method: "LlmPrompts/LlmPromptsNameDuplicateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/duplicate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMPrompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn llm_prompts_name_labels_destroy(req: LlmPromptsNameLabelsDestroyRequest) 
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmPromptsNameLabelsDestroy", method: "LlmPrompts/LlmPromptsNameLabelsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/labels/{label_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone())), ("posthog.label_name", .Str(req.label_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name)), ("label_name", distilled.to_value(req.label_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_prompts_name_labels_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +232,7 @@ pub fn llm_prompts_name_unarchive_create(req: LlmPromptsNameUnarchiveCreateReque
     target.push("/unarchive/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.LlmPromptsNameUnarchiveCreate", method: "LlmPrompts/LlmPromptsNameUnarchiveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/unarchive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_prompts_name_unarchive_create_match(f) }, { res, mode => distilled.json_body<LLMPrompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn update_llm_prompts_name_label(req: UpdateLlmPromptsNameLabelRequest) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmPromptsNameLabel", method: "LlmPrompts/UpdateLlmPromptsNameLabel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/labels/{label_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone())), ("posthog.label_name", .Str(req.label_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name)), ("label_name", distilled.to_value(req.label_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_llm_prompts_name_label_match(f) }, { res, mode => distilled.json_body<LLMPromptLabel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +297,7 @@ pub fn update_llm_prompts_name_partial(req: UpdateLlmPromptsNamePartialRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmPromptsNamePartial", method: "LlmPrompts/UpdateLlmPromptsNamePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_prompts/name/{prompt_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.prompt_name", .Str(req.prompt_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("prompt_name", distilled.to_value(req.prompt_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMPrompt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

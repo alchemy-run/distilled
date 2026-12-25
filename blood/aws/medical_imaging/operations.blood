@@ -50,6 +50,7 @@ pub fn copy_image_set(req: CopyImageSetRequest) -> CopyImageSetResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.CopyImageSet", method: "MedicalImaging/CopyImageSet", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{sourceImageSetId}/copyImageSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("sourceImageSetId", distilled.to_value(req.source_image_set_id)), ("force", distilled.told(req.force)), ("promoteToPrimary", distilled.told(req.promote_to_primary))], ["copiableAttributes"], [], []) }
     match move distilled.execute(op, to, call, { f => copy_image_set_match(f) }, { res, mode => distilled.json_body<CopyImageSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +104,7 @@ pub fn create_datastore(req: CreateDatastoreRequest) -> CreateDatastoreResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.CreateDatastore", method: "MedicalImaging/CreateDatastore", system: "aws-api", attributes: [("url.template", .Str("/datastore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_datastore_match(f) }, { res, mode => distilled.json_body<CreateDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn delete_datastore(req: DeleteDatastoreRequest) -> DeleteDatastoreResponse
     distilled.push_label(mut target, "datastoreId", req.datastore_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.DeleteDatastore", method: "MedicalImaging/DeleteDatastore", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_datastore_match(f) }, { res, mode => distilled.json_body<DeleteDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn delete_image_set(req: DeleteImageSetRequest) -> DeleteImageSetResponse
     target.push("/deleteImageSet")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.DeleteImageSet", method: "MedicalImaging/DeleteImageSet", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{imageSetId}/deleteImageSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("imageSetId", distilled.to_value(req.image_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_set_match(f) }, { res, mode => distilled.json_body<DeleteImageSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn get_datastore(req: GetDatastoreRequest) -> GetDatastoreResponse
     distilled.push_label(mut target, "datastoreId", req.datastore_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.GetDatastore", method: "MedicalImaging/GetDatastore", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_datastore_match(f) }, { res, mode => distilled.json_body<GetDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +279,7 @@ pub fn get_dicom_import_job(req: GetDICOMImportJobRequest) -> GetDICOMImportJobR
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.GetDICOMImportJob", method: "MedicalImaging/GetDICOMImportJob", system: "aws-api", attributes: [("url.template", .Str("/getDICOMImportJob/datastore/{datastoreId}/job/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("jobId", distilled.to_value(req.job_id))], [], ["seriesInstanceUID", "studyInstanceUID"], []) }
     match move distilled.execute(op, to, call, { f => get_dicom_import_job_match(f) }, { res, mode => distilled.json_body<GetDICOMImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +331,7 @@ pub fn get_image_frame(req: GetImageFrameRequest, f: ([u8]) -> () fails E) -> ht
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.GetImageFrame", method: "MedicalImaging/GetImageFrame", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{imageSetId}/getImageFrame"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("imageSetId", distilled.to_value(req.image_set_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_image_frame_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -375,6 +382,7 @@ pub fn get_image_set(req: GetImageSetRequest) -> GetImageSetResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.GetImageSet", method: "MedicalImaging/GetImageSet", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{imageSetId}/getImageSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("imageSetId", distilled.to_value(req.image_set_id)), ("version", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_set_match(f) }, { res, mode => distilled.json_body<GetImageSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +432,7 @@ pub fn get_image_set_metadata(req: GetImageSetMetadataRequest, f: ([u8]) -> () f
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.GetImageSetMetadata", method: "MedicalImaging/GetImageSetMetadata", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{imageSetId}/getImageSetMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("imageSetId", distilled.to_value(req.image_set_id)), ("version", distilled.told(req.version_id))], [], [], [("Content-Type", "content-type"), ("Content-Encoding", "content-encoding")]) }
     match move distilled.download(op, to, call, { f => get_image_set_metadata_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -468,6 +477,7 @@ pub fn list_datastores(req: ListDatastoresRequest) -> ListDatastoresResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.ListDatastores", method: "MedicalImaging/ListDatastores", system: "aws-api", attributes: [("url.template", .Str("/datastore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreStatus", distilled.told(req.datastore_status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datastores_match(f) }, { res, mode => distilled.json_body<ListDatastoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +559,7 @@ pub fn list_dicom_import_jobs(req: ListDICOMImportJobsRequest) -> ListDICOMImpor
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.ListDICOMImportJobs", method: "MedicalImaging/ListDICOMImportJobs", system: "aws-api", attributes: [("url.template", .Str("/listDICOMImportJobs/datastore/{datastoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("jobStatus", distilled.told(req.job_status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dicom_import_jobs_match(f) }, { res, mode => distilled.json_body<ListDICOMImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +645,7 @@ pub fn list_image_set_versions(req: ListImageSetVersionsRequest) -> ListImageSet
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.ListImageSetVersions", method: "MedicalImaging/ListImageSetVersions", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{imageSetId}/listImageSetVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("imageSetId", distilled.to_value(req.image_set_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_image_set_versions_match(f) }, { res, mode => distilled.json_body<ListImageSetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +718,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.ListTagsForResource", method: "MedicalImaging/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +777,7 @@ pub fn search_image_sets(req: SearchImageSetsRequest) -> SearchImageSetsResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.SearchImageSets", method: "MedicalImaging/SearchImageSets", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/searchImageSets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], ["*"], ["DICOMAccessionNumber", "DICOMPatientBirthDate", "DICOMPatientId", "DICOMPatientName", "DICOMPatientSex", "DICOMSeriesBodyPart", "DICOMSeriesInstanceUID", "DICOMSeriesModality", "DICOMSeriesNumber", "DICOMStudyDate", "DICOMStudyDescription", "DICOMStudyId", "DICOMStudyInstanceUID", "DICOMStudyTime"], []) }
     match move distilled.execute(op, to, call, { f => search_image_sets_match(f) }, { res, mode => distilled.json_body<SearchImageSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +870,7 @@ pub fn start_dicom_import_job(req: StartDICOMImportJobRequest) -> StartDICOMImpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.StartDICOMImportJob", method: "MedicalImaging/StartDICOMImportJob", system: "aws-api", attributes: [("url.template", .Str("/startDICOMImportJob/datastore/{datastoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id))], ["seriesInstanceUID", "studyInstanceUID"], [], []) }
     match move distilled.execute(op, to, call, { f => start_dicom_import_job_match(f) }, { res, mode => distilled.json_body<StartDICOMImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +916,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.TagResource", method: "MedicalImaging/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +955,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.UntagResource", method: "MedicalImaging/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1012,7 @@ pub fn update_image_set_metadata(req: UpdateImageSetMetadataRequest) -> UpdateIm
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MedicalImaging.UpdateImageSetMetadata", method: "MedicalImaging/UpdateImageSetMetadata", system: "aws-api", attributes: [("url.template", .Str("/datastore/{datastoreId}/imageSet/{imageSetId}/updateImageSetMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datastoreId", distilled.to_value(req.datastore_id)), ("imageSetId", distilled.to_value(req.image_set_id)), ("latestVersion", distilled.to_value(req.latest_version_id)), ("force", distilled.told(req.force)), ("includeStudyImageSets", distilled.told(req.include_study_image_sets))], ["removableAttributes", "updatableAttributes"], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_set_metadata_match(f) }, { res, mode => distilled.json_body<UpdateImageSetMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

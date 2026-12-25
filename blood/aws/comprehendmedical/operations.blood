@@ -34,6 +34,7 @@ pub fn describe_entities_detection_v2_job(req: DescribeEntitiesDetectionV2JobReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DescribeEntitiesDetectionV2Job", method: "ComprehendMedical/DescribeEntitiesDetectionV2Job", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entities_detection_v2_job_match(f) }, { res, mode => distilled.json_body<DescribeEntitiesDetectionV2JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn describe_icd10_cm_inference_job(req: DescribeICD10CMInferenceJobRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DescribeICD10CMInferenceJob", method: "ComprehendMedical/DescribeICD10CMInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_icd10_cm_inference_job_match(f) }, { res, mode => distilled.json_body<DescribeICD10CMInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn describe_phi_detection_job(req: DescribePHIDetectionJobRequest) -> Descri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DescribePHIDetectionJob", method: "ComprehendMedical/DescribePHIDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_phi_detection_job_match(f) }, { res, mode => distilled.json_body<DescribePHIDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn describe_rx_norm_inference_job(req: DescribeRxNormInferenceJobRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DescribeRxNormInferenceJob", method: "ComprehendMedical/DescribeRxNormInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rx_norm_inference_job_match(f) }, { res, mode => distilled.json_body<DescribeRxNormInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +190,7 @@ pub fn describe_snomedct_inference_job(req: DescribeSNOMEDCTInferenceJobRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DescribeSNOMEDCTInferenceJob", method: "ComprehendMedical/DescribeSNOMEDCTInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_snomedct_inference_job_match(f) }, { res, mode => distilled.json_body<DescribeSNOMEDCTInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +233,7 @@ pub fn detect_entities(req: DetectEntitiesRequest) -> DetectEntitiesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DetectEntities", method: "ComprehendMedical/DetectEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_entities_match(f) }, { res, mode => distilled.json_body<DetectEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn detect_entities_v2(req: DetectEntitiesV2Request) -> DetectEntitiesV2Respo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DetectEntitiesV2", method: "ComprehendMedical/DetectEntitiesV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_entities_v2_match(f) }, { res, mode => distilled.json_body<DetectEntitiesV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +327,7 @@ pub fn detect_phi(req: DetectPHIRequest) -> DetectPHIResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.DetectPHI", method: "ComprehendMedical/DetectPHI", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_phi_match(f) }, { res, mode => distilled.json_body<DetectPHIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +372,7 @@ pub fn infer_icd10_cm(req: InferICD10CMRequest) -> InferICD10CMResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.InferICD10CM", method: "ComprehendMedical/InferICD10CM", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => infer_icd10_cm_match(f) }, { res, mode => distilled.json_body<InferICD10CMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +416,7 @@ pub fn infer_rx_norm(req: InferRxNormRequest) -> InferRxNormResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.InferRxNorm", method: "ComprehendMedical/InferRxNorm", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => infer_rx_norm_match(f) }, { res, mode => distilled.json_body<InferRxNormResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +459,7 @@ pub fn infer_snomedct(req: InferSNOMEDCTRequest) -> InferSNOMEDCTResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.InferSNOMEDCT", method: "ComprehendMedical/InferSNOMEDCT", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => infer_snomedct_match(f) }, { res, mode => distilled.json_body<InferSNOMEDCTResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +501,7 @@ pub fn list_entities_detection_v2_jobs(req: ListEntitiesDetectionV2JobsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.ListEntitiesDetectionV2Jobs", method: "ComprehendMedical/ListEntitiesDetectionV2Jobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entities_detection_v2_jobs_match(f) }, { res, mode => distilled.json_body<ListEntitiesDetectionV2JobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +541,7 @@ pub fn list_icd10_cm_inference_jobs(req: ListICD10CMInferenceJobsRequest) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.ListICD10CMInferenceJobs", method: "ComprehendMedical/ListICD10CMInferenceJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_icd10_cm_inference_jobs_match(f) }, { res, mode => distilled.json_body<ListICD10CMInferenceJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +581,7 @@ pub fn list_phi_detection_jobs(req: ListPHIDetectionJobsRequest) -> ListPHIDetec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.ListPHIDetectionJobs", method: "ComprehendMedical/ListPHIDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_phi_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListPHIDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +621,7 @@ pub fn list_rx_norm_inference_jobs(req: ListRxNormInferenceJobsRequest) -> ListR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.ListRxNormInferenceJobs", method: "ComprehendMedical/ListRxNormInferenceJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rx_norm_inference_jobs_match(f) }, { res, mode => distilled.json_body<ListRxNormInferenceJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +661,7 @@ pub fn list_snomedct_inference_jobs(req: ListSNOMEDCTInferenceJobsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.ListSNOMEDCTInferenceJobs", method: "ComprehendMedical/ListSNOMEDCTInferenceJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snomedct_inference_jobs_match(f) }, { res, mode => distilled.json_body<ListSNOMEDCTInferenceJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +707,7 @@ pub fn start_entities_detection_v2_job(req: StartEntitiesDetectionV2JobRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StartEntitiesDetectionV2Job", method: "ComprehendMedical/StartEntitiesDetectionV2Job", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_entities_detection_v2_job_match(f) }, { res, mode => distilled.json_body<StartEntitiesDetectionV2JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +754,7 @@ pub fn start_icd10_cm_inference_job(req: StartICD10CMInferenceJobRequest) -> Sta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StartICD10CMInferenceJob", method: "ComprehendMedical/StartICD10CMInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_icd10_cm_inference_job_match(f) }, { res, mode => distilled.json_body<StartICD10CMInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +800,7 @@ pub fn start_phi_detection_job(req: StartPHIDetectionJobRequest) -> StartPHIDete
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StartPHIDetectionJob", method: "ComprehendMedical/StartPHIDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_phi_detection_job_match(f) }, { res, mode => distilled.json_body<StartPHIDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +847,7 @@ pub fn start_rx_norm_inference_job(req: StartRxNormInferenceJobRequest) -> Start
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StartRxNormInferenceJob", method: "ComprehendMedical/StartRxNormInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_rx_norm_inference_job_match(f) }, { res, mode => distilled.json_body<StartRxNormInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +893,7 @@ pub fn start_snomedct_inference_job(req: StartSNOMEDCTInferenceJobRequest) -> St
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StartSNOMEDCTInferenceJob", method: "ComprehendMedical/StartSNOMEDCTInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_snomedct_inference_job_match(f) }, { res, mode => distilled.json_body<StartSNOMEDCTInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +930,7 @@ pub fn stop_entities_detection_v2_job(req: StopEntitiesDetectionV2JobRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StopEntitiesDetectionV2Job", method: "ComprehendMedical/StopEntitiesDetectionV2Job", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_entities_detection_v2_job_match(f) }, { res, mode => distilled.json_body<StopEntitiesDetectionV2JobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +966,7 @@ pub fn stop_icd10_cm_inference_job(req: StopICD10CMInferenceJobRequest) -> StopI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StopICD10CMInferenceJob", method: "ComprehendMedical/StopICD10CMInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_icd10_cm_inference_job_match(f) }, { res, mode => distilled.json_body<StopICD10CMInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +1002,7 @@ pub fn stop_phi_detection_job(req: StopPHIDetectionJobRequest) -> StopPHIDetecti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StopPHIDetectionJob", method: "ComprehendMedical/StopPHIDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_phi_detection_job_match(f) }, { res, mode => distilled.json_body<StopPHIDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1014,6 +1038,7 @@ pub fn stop_rx_norm_inference_job(req: StopRxNormInferenceJobRequest) -> StopRxN
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StopRxNormInferenceJob", method: "ComprehendMedical/StopRxNormInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_rx_norm_inference_job_match(f) }, { res, mode => distilled.json_body<StopRxNormInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1075,7 @@ pub fn stop_snomedct_inference_job(req: StopSNOMEDCTInferenceJobRequest) -> Stop
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComprehendMedical.StopSNOMEDCTInferenceJob", method: "ComprehendMedical/StopSNOMEDCTInferenceJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_snomedct_inference_job_match(f) }, { res, mode => distilled.json_body<StopSNOMEDCTInferenceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

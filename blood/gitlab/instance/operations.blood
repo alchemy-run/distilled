@@ -16,6 +16,7 @@ pub fn get_application_appearance(req: GetApplicationAppearanceRequest) -> APIEn
     let target: str = "/api/v4/application/appearance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApplicationAppearance", method: "GitLabInstance/GetApplicationAppearance", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/application/appearance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAppearance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_application_settings(req: GetApplicationSettingsRequest) -> APIEntiti
     let target: str = "/api/v4/application/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApplicationSettings", method: "GitLabInstance/GetApplicationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/application/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["akismet_api_key", "cube_api_key", "elasticsearch_aws_secret_access_key", "elasticsearch_password", "external_pipeline_validation_service_token", "mailgun_signing_key", "product_analytics_configurator_connection_string", "recaptcha_private_key", "secret_detection_service_auth_token", "secret_detection_token_revocation_token", "slack_app_secret", "slack_app_signing_secret", "slack_app_verification_token", "spam_check_api_key", "static_objects_external_storage_auth_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -47,6 +49,7 @@ pub fn get_application_statistics(req: GetApplicationStatisticsRequest) -> APIEn
     let target: str = "/api/v4/application/statistics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApplicationStatistics", method: "GitLabInstance/GetApplicationStatistics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/application/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationStatistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn put_application_appearance(req: PutApplicationAppearanceRequest) -> APIEn
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutApplicationAppearance", method: "GitLabInstance/PutApplicationAppearance", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/application/appearance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAppearance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -968,6 +972,7 @@ pub fn put_application_settings(req: PutApplicationSettingsRequest) -> APIEntiti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutApplicationSettings", method: "GitLabInstance/PutApplicationSettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/application/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["akismet_api_key", "asset_proxy_secret_key", "cube_api_key", "eks_secret_access_key", "elasticsearch_aws_secret_access_key", "elasticsearch_password", "external_pipeline_validation_service_token", "mailgun_signing_key", "o11y_provisioner_api_key", "product_analytics_configurator_connection_string", "recaptcha_private_key", "secret_detection_service_auth_token", "secret_detection_token_revocation_token", "slack_app_secret", "slack_app_signing_secret", "slack_app_verification_token", "spam_check_api_key", "static_objects_external_storage_auth_token"], ["akismet_api_key", "cube_api_key", "elasticsearch_aws_secret_access_key", "elasticsearch_password", "external_pipeline_validation_service_token", "mailgun_signing_key", "product_analytics_configurator_connection_string", "recaptcha_private_key", "secret_detection_service_auth_token", "secret_detection_token_revocation_token", "slack_app_secret", "slack_app_signing_secret", "slack_app_verification_token", "spam_check_api_key", "static_objects_external_storage_auth_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesApplicationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -35,6 +35,7 @@ pub fn append(req: AppendRequest) -> AppendAck
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "S2.Append", method: "Records/Append", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}/records")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream)), ("s2-format", distilled.told(req.s2_format)), ("s2-encryption-key", distilled.told_secret(req.s2_encryption_key is .Some(_))), ("s2-stream-config", distilled.told(req.s2_stream_config))], ["fencing_token", "s2-encryption-key"], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<AppendAck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn check_tail(req: CheckTailRequest) -> TailResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "S2.CheckTail", method: "Records/CheckTail", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}/records/tail")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream)), ("s2-stream-config", distilled.told(req.s2_stream_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<TailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)
@@ -109,6 +111,7 @@ pub fn read(req: ReadRequest) -> ReadBatch
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "S2.Read", method: "Records/Read", system: "s2-api", attributes: [("url.template", .Str("/streams/{stream}/records")), ("s2.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream", distilled.to_value(req.stream)), ("seq_num", distilled.told(req.seq_num)), ("timestamp", distilled.told(req.timestamp)), ("tail_offset", distilled.told(req.tail_offset)), ("clamp", distilled.told(req.clamp)), ("count", distilled.told(req.count)), ("bytes", distilled.told(req.bytes)), ("until", distilled.told(req.until)), ("wait", distilled.told(req.wait)), ("s2-format", distilled.told(req.s2_format)), ("s2-encryption-key", distilled.told_secret(req.s2_encryption_key is .Some(_))), ("s2-stream-config", distilled.told(req.s2_stream_config)), ("last-event-id", distilled.told(req.last_event_id))], ["s2-encryption-key"], [], []) }
     match move distilled.execute(op, to, call, { f => s2.api_match(f) }, { res, mode => distilled.json_body<ReadBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail s2.api_error(found.id, failure)

@@ -43,6 +43,7 @@ pub fn compute_detailed_flight_emissions_flights(req: ComputeDetailedFlightEmiss
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Travelimpactmodel.ComputeDetailedFlightEmissionsFlights", method: "travelimpactmodel/ComputeDetailedFlightEmissionsFlights", system: "gcp-api", attributes: [("gcp.client.service", .Str("travelimpactmodel")), ("url.template", .Str("v1/flights:computeDetailedFlightEmissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_detailed_flight_emissions_flights_match(f) }, { res, mode => distilled.json_body<ComputeDetailedFlightEmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn compute_flight_emissions_flights(req: ComputeFlightEmissionsFlightsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Travelimpactmodel.ComputeFlightEmissionsFlights", method: "travelimpactmodel/ComputeFlightEmissionsFlights", system: "gcp-api", attributes: [("gcp.client.service", .Str("travelimpactmodel")), ("url.template", .Str("v1/flights:computeFlightEmissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_flight_emissions_flights_match(f) }, { res, mode => distilled.json_body<ComputeFlightEmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn compute_scope3_detailed_flight_emissions_flights(req: ComputeScope3Detail
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Travelimpactmodel.ComputeScope3DetailedFlightEmissionsFlights", method: "travelimpactmodel/ComputeScope3DetailedFlightEmissionsFlights", system: "gcp-api", attributes: [("gcp.client.service", .Str("travelimpactmodel")), ("url.template", .Str("v1/flights:computeScope3DetailedFlightEmissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_scope3_detailed_flight_emissions_flights_match(f) }, { res, mode => distilled.json_body<ComputeScope3DetailedFlightEmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +227,7 @@ pub fn compute_scope3_flight_emissions_flights(req: ComputeScope3FlightEmissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Travelimpactmodel.ComputeScope3FlightEmissionsFlights", method: "travelimpactmodel/ComputeScope3FlightEmissionsFlights", system: "gcp-api", attributes: [("gcp.client.service", .Str("travelimpactmodel")), ("url.template", .Str("v1/flights:computeScope3FlightEmissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_scope3_flight_emissions_flights_match(f) }, { res, mode => distilled.json_body<ComputeScope3FlightEmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +271,7 @@ pub fn compute_typical_flight_emissions_flights(req: ComputeTypicalFlightEmissio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Travelimpactmodel.ComputeTypicalFlightEmissionsFlights", method: "travelimpactmodel/ComputeTypicalFlightEmissionsFlights", system: "gcp-api", attributes: [("gcp.client.service", .Str("travelimpactmodel")), ("url.template", .Str("v1/flights:computeTypicalFlightEmissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_typical_flight_emissions_flights_match(f) }, { res, mode => distilled.json_body<ComputeTypicalFlightEmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

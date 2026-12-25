@@ -41,6 +41,7 @@ pub fn archive_ai_gateway_budget(req: ArchiveAiGatewayBudgetRequest) -> AiGatewa
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.ArchiveAiGatewayBudget", method: "AiGateway/ArchiveAiGatewayBudget", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeType", distilled.to_value(req.scope_type)), ("projectId", distilled.told(req.project_id)), ("userId", distilled.told(req.user_id)), ("appId", distilled.told(req.app_id)), ("justification", distilled.told(req.justification)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_ai_gateway_budget_match(f) }, { res, mode => distilled.json_body<AiGatewayBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn archive_ai_gateway_budget_default(req: ArchiveAiGatewayBudgetDefaultReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.ArchiveAiGatewayBudgetDefault", method: "AiGateway/ArchiveAiGatewayBudgetDefault", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/budgets/defaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeType", distilled.to_value(req.scope_type)), ("justification", distilled.told(req.justification)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_ai_gateway_budget_default_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn create_ai_gateway_byok_credential(req: CreateAiGatewayByokCredentialReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateAiGatewayByokCredential", method: "AiGateway/CreateAiGatewayByokCredential", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/byok-credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_gateway_byok_credential_match(f) }, { res, mode => distilled.json_body<CreateAiGatewayByokCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn create_ai_gateway_rule(req: CreateAiGatewayRuleRequest) -> AiGatewayRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateAiGatewayRule", method: "AiGateway/CreateAiGatewayRule", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_gateway_rule_match(f) }, { res, mode => distilled.json_body<AiGatewayRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +230,7 @@ pub fn create_ai_gateway_virtual_model_config(req: CreateAiGatewayVirtualModelCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateAiGatewayVirtualModelConfig", method: "AiGateway/CreateAiGatewayVirtualModelConfig", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_gateway_virtual_model_config_match(f) }, { res, mode => distilled.json_body<AiGatewayVirtualModelConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn delete_ai_gateway_byok_credential(req: DeleteAiGatewayByokCredentialReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAiGatewayByokCredential", method: "AiGateway/DeleteAiGatewayByokCredential", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/byok-credentials/{credentialId}")), ("vercel.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id)), ("ownerId", distilled.told(req.owner_id)), ("userId", distilled.told(req.user_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_gateway_byok_credential_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn delete_ai_gateway_rule(req: DeleteAiGatewayRuleRequest) -> Option<std.jso
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAiGatewayRule", method: "AiGateway/DeleteAiGatewayRule", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_gateway_rule_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +351,7 @@ pub fn delete_ai_gateway_virtual_model_config(req: DeleteAiGatewayVirtualModelCo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAiGatewayVirtualModelConfig", method: "AiGateway/DeleteAiGatewayVirtualModelConfig", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ownerId", distilled.told(req.owner_id)), ("virtualModelSlug", distilled.to_value(req.virtual_model_slug)), ("updatedBy", distilled.told(req.updated_by)), ("actingIp", distilled.told(req.acting_ip)), ("actingUserAgent", distilled.told(req.acting_user_agent)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_gateway_virtual_model_config_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +397,7 @@ pub fn delete_ai_gateway_virtual_model_config_by_slug(req: DeleteAiGatewayVirtua
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAiGatewayVirtualModelConfigBySlug", method: "AiGateway/DeleteAiGatewayVirtualModelConfigBySlug", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs/{vmcSlug}")), ("vercel.vmc_slug", .Str(req.vmc_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vmcSlug", distilled.to_value(req.vmc_slug)), ("ownerId", distilled.told(req.owner_id)), ("updatedBy", distilled.told(req.updated_by)), ("actingIp", distilled.told(req.acting_ip)), ("actingUserAgent", distilled.told(req.acting_user_agent)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ai_gateway_virtual_model_config_by_slug_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +434,7 @@ pub fn get_ai_gateway_byok_credential(req: GetAiGatewayByokCredentialRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAiGatewayByokCredential", method: "AiGateway/GetAiGatewayByokCredential", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/byok-credentials/{credentialId}")), ("vercel.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id)), ("ownerId", distilled.told(req.owner_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_gateway_byok_credential_match(f) }, { res, mode => distilled.json_body<GetAiGatewayByokCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +479,7 @@ pub fn get_ai_gateway_virtual_model_config(req: GetAiGatewayVirtualModelConfigRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAiGatewayVirtualModelConfig", method: "AiGateway/GetAiGatewayVirtualModelConfig", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ownerId", distilled.told(req.owner_id)), ("virtualModelSlug", distilled.told(req.virtual_model_slug)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_gateway_virtual_model_config_match(f) }, { res, mode => distilled.json_body<GetAiGatewayVirtualModelConfigResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +516,7 @@ pub fn get_ai_gateway_virtual_model_config_by_slug(req: GetAiGatewayVirtualModel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetAiGatewayVirtualModelConfigBySlug", method: "AiGateway/GetAiGatewayVirtualModelConfigBySlug", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs/{vmcSlug}")), ("vercel.vmc_slug", .Str(req.vmc_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vmcSlug", distilled.to_value(req.vmc_slug)), ("ownerId", distilled.told(req.owner_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_gateway_virtual_model_config_by_slug_match(f) }, { res, mode => distilled.json_body<AiGatewayVirtualModelConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +551,7 @@ pub fn list_ai_gateway_budget_defaults(req: ListAiGatewayBudgetDefaultsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAiGatewayBudgetDefaults", method: "AiGateway/ListAiGatewayBudgetDefaults", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/budgets/defaults/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_gateway_budget_defaults_match(f) }, { res, mode => distilled.json_body<AiGatewayBudgetDefaultList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +600,7 @@ pub fn list_ai_gateway_budgets(req: ListAiGatewayBudgetsRequest) -> AiGatewayBud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAiGatewayBudgets", method: "AiGateway/ListAiGatewayBudgets", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/budgets/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeType", distilled.told(req.scope_type)), ("includeDefaultCovered", distilled.told(req.include_default_covered)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_gateway_budgets_match(f) }, { res, mode => distilled.json_body<AiGatewayBudgetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +648,7 @@ pub fn list_ai_gateway_byok_credentials(req: ListAiGatewayByokCredentialsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAiGatewayByokCredentials", method: "AiGateway/ListAiGatewayByokCredentials", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/byok-credentials/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ownerId", distilled.told(req.owner_id)), ("providerSlug", distilled.told(req.provider_slug)), ("includeDeleted", distilled.told(req.include_deleted)), ("decrypt", distilled.told(req.decrypt)), ("includeModelMappings", distilled.told(req.include_model_mappings)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["credential"], []) }
     match move distilled.execute(op, to, call, { f => list_ai_gateway_byok_credentials_match(f) }, { res, mode => distilled.json_body<ListAiGatewayByokCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +684,7 @@ pub fn list_ai_gateway_routers(req: ListAiGatewayRoutersRequest) -> AiGatewayRou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAiGatewayRouters", method: "AiGateway/ListAiGatewayRouters", system: "vercel-api", attributes: [("url.template", .Str("/v1/ai-gateway/routers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ownerId", distilled.told(req.owner_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_gateway_routers_match(f) }, { res, mode => distilled.json_body<AiGatewayRouterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +729,7 @@ pub fn list_ai_gateway_rules(req: ListAiGatewayRulesRequest) -> AiGatewayRuleLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAiGatewayRules", method: "AiGateway/ListAiGatewayRules", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeDisabled", distilled.told(req.include_disabled)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_gateway_rules_match(f) }, { res, mode => distilled.json_body<AiGatewayRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +776,7 @@ pub fn list_ai_gateway_virtual_model_configs(req: ListAiGatewayVirtualModelConfi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAiGatewayVirtualModelConfigs", method: "AiGateway/ListAiGatewayVirtualModelConfigs", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ownerId", distilled.told(req.owner_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("includeArchived", distilled.told(req.include_archived)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_gateway_virtual_model_configs_match(f) }, { res, mode => distilled.json_body<AiGatewayVirtualModelConfigList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -805,6 +823,7 @@ pub fn update_ai_gateway_byok_credential(req: UpdateAiGatewayByokCredentialReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAiGatewayByokCredential", method: "AiGateway/UpdateAiGatewayByokCredential", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/byok-credentials/{credentialId}")), ("vercel.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("credentialId", distilled.to_value(req.credential_id)), ("ownerId", distilled.told(req.owner_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_gateway_byok_credential_match(f) }, { res, mode => distilled.json_body<UpdateAiGatewayByokCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +865,7 @@ pub fn update_ai_gateway_rule(req: UpdateAiGatewayRuleRequest) -> AiGatewayRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAiGatewayRule", method: "AiGateway/UpdateAiGatewayRule", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_gateway_rule_match(f) }, { res, mode => distilled.json_body<AiGatewayRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +927,7 @@ pub fn update_ai_gateway_virtual_model_config(req: UpdateAiGatewayVirtualModelCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAiGatewayVirtualModelConfig", method: "AiGateway/UpdateAiGatewayVirtualModelConfig", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_gateway_virtual_model_config_match(f) }, { res, mode => distilled.json_body<AiGatewayVirtualModelConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +990,7 @@ pub fn update_ai_gateway_virtual_model_config_by_slug(req: UpdateAiGatewayVirtua
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAiGatewayVirtualModelConfigBySlug", method: "AiGateway/UpdateAiGatewayVirtualModelConfigBySlug", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/virtual-model-configs/{vmcSlug}")), ("vercel.vmc_slug", .Str(req.vmc_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vmcSlug", distilled.to_value(req.vmc_slug)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_gateway_virtual_model_config_by_slug_match(f) }, { res, mode => distilled.json_body<AiGatewayVirtualModelConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1033,7 @@ pub fn update_api_key_quota(req: UpdateApiKeyQuotaRequest) -> UpdateApiKeyQuotaR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateApiKeyQuota", method: "AiGateway/UpdateApiKeyQuota", system: "vercel-api", attributes: [("url.template", .Str("/v1/api-keys/{apiKeyID}/quota")), ("vercel.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKeyID", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_api_key_quota_match(f) }, { res, mode => distilled.json_body<UpdateApiKeyQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1082,7 @@ pub fn upsert_ai_gateway_budget(req: UpsertAiGatewayBudgetRequest) -> AiGatewayB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpsertAiGatewayBudget", method: "AiGateway/UpsertAiGatewayBudget", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_ai_gateway_budget_match(f) }, { res, mode => distilled.json_body<AiGatewayBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1127,7 @@ pub fn upsert_ai_gateway_budget_default(req: UpsertAiGatewayBudgetDefaultRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpsertAiGatewayBudgetDefault", method: "AiGateway/UpsertAiGatewayBudgetDefault", system: "vercel-api", attributes: [("url.template", .Str("/ai-gateway/budgets/defaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_ai_gateway_budget_default_match(f) }, { res, mode => distilled.json_body<AiGatewayBudgetDefault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

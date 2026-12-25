@@ -4,6 +4,6 @@ namespace aws.simpledb
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
     let at = aws.current_region()?
-    if at == "us-east-1" { return aws.sigv2(aws.endpoint_at("sdb", "https://sdb.amazonaws.com", "{region}")?) }
-    aws.sigv2(aws.endpoint_at("sdb", "https://sdb.{region}.amazonaws.com", "{region}")?)
+    if at == "us-east-1" { return aws.sigv2(aws.query(aws.endpoint_at("sdb", "https://sdb.amazonaws.com", "{region}")?)) }
+    aws.sigv2(aws.query(aws.endpoint_at("sdb", "https://sdb.{region}.amazonaws.com", "{region}")?))
 }

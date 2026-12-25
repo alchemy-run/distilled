@@ -45,6 +45,7 @@ pub fn create_authorization_v1_namespaced_local_subject_access_review(req: Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAuthorizationV1NamespacedLocalSubjectAccessReview", method: "Authorization/CreateAuthorizationV1NamespacedLocalSubjectAccessReview", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authorization.k8s.io/v1/namespaces/{namespace}/localsubjectaccessreviews")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authorization_v1_namespaced_local_subject_access_review_match(f) }, { res, mode => distilled.json_body<IoK8sApiAuthorizationV1LocalSubjectAccessReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_authorization_v1_self_subject_access_review(req: CreateAuthorizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAuthorizationV1SelfSubjectAccessReview", method: "Authorization/CreateAuthorizationV1SelfSubjectAccessReview", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authorization.k8s.io/v1/selfsubjectaccessreviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authorization_v1_self_subject_access_review_match(f) }, { res, mode => distilled.json_body<IoK8sApiAuthorizationV1SelfSubjectAccessReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn create_authorization_v1_self_subject_rules_review(req: CreateAuthorizatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAuthorizationV1SelfSubjectRulesReview", method: "Authorization/CreateAuthorizationV1SelfSubjectRulesReview", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authorization.k8s.io/v1/selfsubjectrulesreviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authorization_v1_self_subject_rules_review_match(f) }, { res, mode => distilled.json_body<IoK8sApiAuthorizationV1SelfSubjectRulesReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn create_authorization_v1_subject_access_review(req: CreateAuthorizationV1S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAuthorizationV1SubjectAccessReview", method: "Authorization/CreateAuthorizationV1SubjectAccessReview", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authorization.k8s.io/v1/subjectaccessreviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_authorization_v1_subject_access_review_match(f) }, { res, mode => distilled.json_body<IoK8sApiAuthorizationV1SubjectAccessReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +205,7 @@ pub fn get_authorization_api_group(req: GetAuthorizationAPIGroupRequest) -> IoK8
     let target: str = "/apis/authorization.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAuthorizationAPIGroup", method: "Authorization/GetAuthorizationAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authorization.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -215,6 +220,7 @@ pub fn get_authorization_v1_api_resources(req: GetAuthorizationV1APIResourcesReq
     let target: str = "/apis/authorization.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAuthorizationV1APIResources", method: "Authorization/GetAuthorizationV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/authorization.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

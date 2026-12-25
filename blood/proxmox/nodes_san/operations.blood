@@ -24,6 +24,7 @@ pub fn delete_nodes_by_node_san_nvmeof_controller_by_controller(req: DeleteNodes
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeSanNvmeofControllerByController", method: "NodesSan/DeleteNodesByNodeSanNvmeofControllerByController", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/nvmeof/controller/{controller}")), ("proxmox.controller", .Str(req.controller.clone())), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("controller", distilled.to_value(req.controller)), ("node", distilled.to_value(req.node)), ("portal", distilled.told(req.portal)), ("subsysnqn", distilled.told(req.subsysnqn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn get_nodes_by_node_san(req: GetNodesByNodeSanRequest) -> Vec<GetNodesByNod
     target.push("/san")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSan", method: "NodesSan/GetNodesByNodeSan", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSanResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_nodes_by_node_san_iscsi(req: GetNodesByNodeSanIscsiRequest) -> Vec<Ge
     target.push("/san/iscsi")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanIscsi", method: "NodesSan/GetNodesByNodeSanIscsi", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/iscsi")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSanIscsiResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -72,6 +75,7 @@ pub fn get_nodes_by_node_san_iscsi_status(req: GetNodesByNodeSanIscsiStatusReque
     target.push("/san/iscsi/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanIscsiStatus", method: "NodesSan/GetNodesByNodeSanIscsiStatus", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/iscsi/status")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeSanIscsiStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -88,6 +92,7 @@ pub fn get_nodes_by_node_san_iscsi_target(req: GetNodesByNodeSanIscsiTargetReque
     target.push("/san/iscsi/target")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanIscsiTarget", method: "NodesSan/GetNodesByNodeSanIscsiTarget", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/iscsi/target")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSanIscsiTargetResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -104,6 +109,7 @@ pub fn get_nodes_by_node_san_luns(req: GetNodesByNodeSanLunsRequest) -> Vec<GetN
     target.push("/san/luns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanLuns", method: "NodesSan/GetNodesByNodeSanLuns", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/luns")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSanLunsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -120,6 +126,7 @@ pub fn get_nodes_by_node_san_nvmeof(req: GetNodesByNodeSanNvmeofRequest) -> Vec<
     target.push("/san/nvmeof")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanNvmeof", method: "NodesSan/GetNodesByNodeSanNvmeof", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/nvmeof")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSanNvmeofResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -136,6 +143,7 @@ pub fn get_nodes_by_node_san_nvmeof_controller(req: GetNodesByNodeSanNvmeofContr
     target.push("/san/nvmeof/controller")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanNvmeofController", method: "NodesSan/GetNodesByNodeSanNvmeofController", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/nvmeof/controller")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSanNvmeofControllerResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -152,6 +160,7 @@ pub fn get_nodes_by_node_san_nvmeof_status(req: GetNodesByNodeSanNvmeofStatusReq
     target.push("/san/nvmeof/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSanNvmeofStatus", method: "NodesSan/GetNodesByNodeSanNvmeofStatus", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/san/nvmeof/status")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeSanNvmeofStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

@@ -38,6 +38,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.CreateGroup", method: "identitystore/CreateGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "DisplayName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_group_membership(req: CreateGroupMembershipRequest) -> CreateGroup
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.CreateGroupMembership", method: "identitystore/CreateGroupMembership", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_membership_match(f) }, { res, mode => distilled.json_body<CreateGroupMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.CreateUser", method: "identitystore/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Birthdate", "Country", "Display", "DisplayName", "FamilyName", "Formatted", "GivenName", "HonorificPrefix", "HonorificSuffix", "Locale", "Locality", "MiddleName", "NickName", "PostalCode", "PreferredLanguage", "ProfileUrl", "Region", "StreetAddress", "Timezone", "Title", "Type", "UserName", "UserType", "Value", "Website"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DeleteGroup", method: "identitystore/DeleteGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn delete_group_membership(req: DeleteGroupMembershipRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DeleteGroupMembership", method: "identitystore/DeleteGroupMembership", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +279,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DeleteUser", method: "identitystore/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +326,7 @@ pub fn describe_group(req: DescribeGroupRequest) -> DescribeGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DescribeGroup", method: "identitystore/DescribeGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "DisplayName", "Id", "Issuer"], []) }
     match move distilled.execute(op, to, call, { f => describe_group_match(f) }, { res, mode => distilled.json_body<DescribeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn describe_group_membership(req: DescribeGroupMembershipRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DescribeGroupMembership", method: "identitystore/DescribeGroupMembership", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_group_membership_match(f) }, { res, mode => distilled.json_body<DescribeGroupMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +413,7 @@ pub fn describe_identity_store(req: DescribeIdentityStoreRequest) -> DescribeIde
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DescribeIdentityStore", method: "identitystore/DescribeIdentityStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_store_match(f) }, { res, mode => distilled.json_body<DescribeIdentityStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +460,7 @@ pub fn describe_user(req: DescribeUserRequest) -> DescribeUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.DescribeUser", method: "identitystore/DescribeUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Birthdate", "Country", "Display", "DisplayName", "FamilyName", "Formatted", "GivenName", "HonorificPrefix", "HonorificSuffix", "Id", "Issuer", "Locale", "Locality", "MiddleName", "NickName", "PostalCode", "PreferredLanguage", "ProfileUrl", "Region", "StreetAddress", "Timezone", "Title", "Type", "UserName", "UserType", "Value", "Website"], []) }
     match move distilled.execute(op, to, call, { f => describe_user_match(f) }, { res, mode => distilled.json_body<DescribeUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +506,7 @@ pub fn get_group_id(req: GetGroupIdRequest) -> GetGroupIdResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.GetGroupId", method: "identitystore/GetGroupId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Id", "Issuer"], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_id_match(f) }, { res, mode => distilled.json_body<GetGroupIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +553,7 @@ pub fn get_group_membership_id(req: GetGroupMembershipIdRequest) -> GetGroupMemb
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.GetGroupMembershipId", method: "identitystore/GetGroupMembershipId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_membership_id_match(f) }, { res, mode => distilled.json_body<GetGroupMembershipIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +599,7 @@ pub fn get_user_id(req: GetUserIdRequest) -> GetUserIdResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.GetUserId", method: "identitystore/GetUserId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Id", "Issuer"], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_id_match(f) }, { res, mode => distilled.json_body<GetUserIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +646,7 @@ pub fn is_member_in_groups(req: IsMemberInGroupsRequest) -> IsMemberInGroupsResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.IsMemberInGroups", method: "identitystore/IsMemberInGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => is_member_in_groups_match(f) }, { res, mode => distilled.json_body<IsMemberInGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +695,7 @@ pub fn list_group_memberships(req: ListGroupMembershipsRequest) -> ListGroupMemb
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.ListGroupMemberships", method: "identitystore/ListGroupMemberships", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_memberships_match(f) }, { res, mode => distilled.json_body<ListGroupMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +778,7 @@ pub fn list_group_memberships_for_member(req: ListGroupMembershipsForMemberReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.ListGroupMembershipsForMember", method: "identitystore/ListGroupMembershipsForMember", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_memberships_for_member_match(f) }, { res, mode => distilled.json_body<ListGroupMembershipsForMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +862,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.ListGroups", method: "identitystore/ListGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AttributeValue"], ["Description", "DisplayName", "Id", "Issuer"], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +940,7 @@ pub fn list_identity_stores(req: ListIdentityStoresRequest) -> ListIdentityStore
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.ListIdentityStores", method: "identitystore/ListIdentityStores", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_stores_match(f) }, { res, mode => distilled.json_body<ListIdentityStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1023,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.ListUsers", method: "identitystore/ListUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AttributeValue"], ["Birthdate", "Country", "Display", "DisplayName", "FamilyName", "Formatted", "GivenName", "HonorificPrefix", "HonorificSuffix", "Id", "Issuer", "Locale", "Locality", "MiddleName", "NickName", "PostalCode", "PreferredLanguage", "ProfileUrl", "Region", "StreetAddress", "Timezone", "Title", "Type", "UserName", "UserType", "Value", "Website"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1102,7 @@ pub fn update_group(req: UpdateGroupRequest) -> UpdateGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.UpdateGroup", method: "identitystore/UpdateGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { res, mode => distilled.json_body<UpdateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1147,7 @@ pub fn update_identity_store(req: UpdateIdentityStoreRequest) -> UpdateIdentityS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.UpdateIdentityStore", method: "identitystore/UpdateIdentityStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_identity_store_match(f) }, { res, mode => distilled.json_body<UpdateIdentityStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1172,6 +1193,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "identitystore.UpdateUser", method: "identitystore/UpdateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

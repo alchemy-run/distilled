@@ -23,6 +23,7 @@ pub fn create_hba_rule(req: CreateHBARuleRequest) -> CreateHBARuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateHBARule", method: "HBARuleService/CreateHBARule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/hbaRules")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateHBARuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_hba_rule(req: DeleteHBARuleRequest) -> DeleteHBARuleResponse
     distilled.push_label(mut target, "priority", req.priority)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteHBARule", method: "HBARuleService/DeleteHBARule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/hbaRule/{priority}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.priority", .Str(req.priority.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("priority", distilled.to_value(req.priority))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteHBARuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn list_at_revision(req: ListAtRevisionRequest) -> ListAtRevisionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAtRevision", method: "HBARuleService/ListAtRevision", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/hbaRules/atRevision")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAtRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn list_hba_rules(req: ListHBARulesRequest) -> ListHBARulesResponse
     target.push("/hbaRules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListHBARules", method: "HBARuleService/ListHBARules", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/hbaRules")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListHBARulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn update_batch(req: UpdateBatchRequest) -> UpdateBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateBatch", method: "HBARuleService/UpdateBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/hbaRules:batchUpdate")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -119,6 +124,7 @@ pub fn update_hba_rule(req: UpdateHBARuleRequest) -> UpdateHBARuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateHBARule", method: "HBARuleService/UpdateHBARule", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-greenplum/v1/clusters/{clusterId}/hbaRules")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateHBARuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

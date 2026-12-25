@@ -42,6 +42,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.CreateTemplate", method: "MigrationHubOrchestrator/CreateTemplate", system: "aws-api", attributes: [("url.template", .Str("/template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_workflow(req: CreateMigrationWorkflowRequest) -> CreateMigrationWo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.CreateWorkflow", method: "MigrationHubOrchestrator/CreateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflow/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["inputParameters"], ["workflowInputs"], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_match(f) }, { res, mode => distilled.json_body<CreateMigrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_workflow_step(req: CreateWorkflowStepRequest) -> CreateWorkflowSte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.CreateWorkflowStep", method: "MigrationHubOrchestrator/CreateWorkflowStep", system: "aws-api", attributes: [("url.template", .Str("/workflowstep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_step_match(f) }, { res, mode => distilled.json_body<CreateWorkflowStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn create_workflow_step_group(req: CreateWorkflowStepGroupRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.CreateWorkflowStepGroup", method: "MigrationHubOrchestrator/CreateWorkflowStepGroup", system: "aws-api", attributes: [("url.template", .Str("/workflowstepgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_step_group_match(f) }, { res, mode => distilled.json_body<CreateWorkflowStepGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +219,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.DeleteTemplate", method: "MigrationHubOrchestrator/DeleteTemplate", system: "aws-api", attributes: [("url.template", .Str("/template/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn delete_workflow(req: DeleteMigrationWorkflowRequest) -> DeleteMigrationWo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.DeleteWorkflow", method: "MigrationHubOrchestrator/DeleteWorkflow", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflow/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { res, mode => distilled.json_body<DeleteMigrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn delete_workflow_step(req: DeleteWorkflowStepRequest) -> ()
     distilled.push_query(mut target, "workflowId", req.workflow_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.DeleteWorkflowStep", method: "MigrationHubOrchestrator/DeleteWorkflowStep", system: "aws-api", attributes: [("url.template", .Str("/workflowstep/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("stepGroupId", distilled.to_value(req.step_group_id)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_step_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn delete_workflow_step_group(req: DeleteWorkflowStepGroupRequest) -> ()
     distilled.push_query(mut target, "workflowId", req.workflow_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.DeleteWorkflowStepGroup", method: "MigrationHubOrchestrator/DeleteWorkflowStepGroup", system: "aws-api", attributes: [("url.template", .Str("/workflowstepgroup/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_step_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +373,7 @@ pub fn get_template(req: GetMigrationWorkflowTemplateRequest) -> GetMigrationWor
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.GetTemplate", method: "MigrationHubOrchestrator/GetTemplate", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflowtemplate/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<GetMigrationWorkflowTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +412,7 @@ pub fn get_template_step(req: GetTemplateStepRequest) -> GetTemplateStepResponse
     distilled.push_query(mut target, "stepGroupId", req.step_group_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.GetTemplateStep", method: "MigrationHubOrchestrator/GetTemplateStep", system: "aws-api", attributes: [("url.template", .Str("/templatestep/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("templateId", distilled.to_value(req.template_id)), ("stepGroupId", distilled.to_value(req.step_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_step_match(f) }, { res, mode => distilled.json_body<GetTemplateStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +452,7 @@ pub fn get_template_step_group(req: GetTemplateStepGroupRequest) -> GetTemplateS
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.GetTemplateStepGroup", method: "MigrationHubOrchestrator/GetTemplateStepGroup", system: "aws-api", attributes: [("url.template", .Str("/templates/{templateId}/stepgroups/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateId", distilled.to_value(req.template_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_step_group_match(f) }, { res, mode => distilled.json_body<GetTemplateStepGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +490,7 @@ pub fn get_workflow(req: GetMigrationWorkflowRequest) -> GetMigrationWorkflowRes
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.GetWorkflow", method: "MigrationHubOrchestrator/GetWorkflow", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflow/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["workflowInputs"], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetMigrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +528,7 @@ pub fn get_workflow_step(req: GetWorkflowStepRequest) -> GetWorkflowStepResponse
     distilled.push_query(mut target, "stepGroupId", req.step_group_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.GetWorkflowStep", method: "MigrationHubOrchestrator/GetWorkflowStep", system: "aws-api", attributes: [("url.template", .Str("/workflowstep/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("stepGroupId", distilled.to_value(req.step_group_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_step_match(f) }, { res, mode => distilled.json_body<GetWorkflowStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +566,7 @@ pub fn get_workflow_step_group(req: GetWorkflowStepGroupRequest) -> GetWorkflowS
     distilled.push_query(mut target, "workflowId", req.workflow_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.GetWorkflowStepGroup", method: "MigrationHubOrchestrator/GetWorkflowStepGroup", system: "aws-api", attributes: [("url.template", .Str("/workflowstepgroup/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_step_group_match(f) }, { res, mode => distilled.json_body<GetWorkflowStepGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +605,7 @@ pub fn list_plugins(req: ListPluginsRequest) -> ListPluginsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListPlugins", method: "MigrationHubOrchestrator/ListPlugins", system: "aws-api", attributes: [("url.template", .Str("/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugins_match(f) }, { res, mode => distilled.json_body<ListPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +669,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListTagsForResource", method: "MigrationHubOrchestrator/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +709,7 @@ pub fn list_templates(req: ListMigrationWorkflowTemplatesRequest) -> ListMigrati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListTemplates", method: "MigrationHubOrchestrator/ListTemplates", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflowtemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<ListMigrationWorkflowTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +783,7 @@ pub fn list_template_step_groups(req: ListTemplateStepGroupsRequest) -> ListTemp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListTemplateStepGroups", method: "MigrationHubOrchestrator/ListTemplateStepGroups", system: "aws-api", attributes: [("url.template", .Str("/templatestepgroups/{templateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_step_groups_match(f) }, { res, mode => distilled.json_body<ListTemplateStepGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +861,7 @@ pub fn list_template_steps(req: ListTemplateStepsRequest) -> ListTemplateStepsRe
     distilled.push_query(mut target, "stepGroupId", req.step_group_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListTemplateSteps", method: "MigrationHubOrchestrator/ListTemplateSteps", system: "aws-api", attributes: [("url.template", .Str("/templatesteps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("templateId", distilled.to_value(req.template_id)), ("stepGroupId", distilled.to_value(req.step_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_steps_match(f) }, { res, mode => distilled.json_body<ListTemplateStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +950,7 @@ pub fn list_workflows(req: ListMigrationWorkflowsRequest) -> ListMigrationWorkfl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListWorkflows", method: "MigrationHubOrchestrator/ListWorkflows", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("templateId", distilled.told(req.template_id)), ("adsApplicationConfigurationName", distilled.told(req.ads_application_configuration_name)), ("status", distilled.told(req.status)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListMigrationWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1028,7 @@ pub fn list_workflow_step_groups(req: ListWorkflowStepGroupsRequest) -> ListWork
     distilled.push_query(mut target, "workflowId", req.workflow_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListWorkflowStepGroups", method: "MigrationHubOrchestrator/ListWorkflowStepGroups", system: "aws-api", attributes: [("url.template", .Str("/workflowstepgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_step_groups_match(f) }, { res, mode => distilled.json_body<ListWorkflowStepGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1107,7 @@ pub fn list_workflow_steps(req: ListWorkflowStepsRequest) -> ListWorkflowStepsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.ListWorkflowSteps", method: "MigrationHubOrchestrator/ListWorkflowSteps", system: "aws-api", attributes: [("url.template", .Str("/workflow/{workflowId}/workflowstepgroups/{stepGroupId}/workflowsteps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("workflowId", distilled.to_value(req.workflow_id)), ("stepGroupId", distilled.to_value(req.step_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_steps_match(f) }, { res, mode => distilled.json_body<ListWorkflowStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1156,6 +1178,7 @@ pub fn retry_workflow_step(req: RetryWorkflowStepRequest) -> RetryWorkflowStepRe
     distilled.push_query(mut target, "stepGroupId", req.step_group_id)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.RetryWorkflowStep", method: "MigrationHubOrchestrator/RetryWorkflowStep", system: "aws-api", attributes: [("url.template", .Str("/retryworkflowstep/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("stepGroupId", distilled.to_value(req.step_group_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_workflow_step_match(f) }, { res, mode => distilled.json_body<RetryWorkflowStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1193,6 +1216,7 @@ pub fn start_workflow(req: StartMigrationWorkflowRequest) -> StartMigrationWorkf
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.StartWorkflow", method: "MigrationHubOrchestrator/StartWorkflow", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflow/{id}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_workflow_match(f) }, { res, mode => distilled.json_body<StartMigrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1255,7 @@ pub fn stop_workflow(req: StopMigrationWorkflowRequest) -> StopMigrationWorkflow
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.StopWorkflow", method: "MigrationHubOrchestrator/StopWorkflow", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflow/{id}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_workflow_match(f) }, { res, mode => distilled.json_body<StopMigrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1293,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.TagResource", method: "MigrationHubOrchestrator/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1323,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.UntagResource", method: "MigrationHubOrchestrator/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1340,6 +1367,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> UpdateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.UpdateTemplate", method: "MigrationHubOrchestrator/UpdateTemplate", system: "aws-api", attributes: [("url.template", .Str("/template/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<UpdateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1414,7 @@ pub fn update_workflow(req: UpdateMigrationWorkflowRequest) -> UpdateMigrationWo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.UpdateWorkflow", method: "MigrationHubOrchestrator/UpdateWorkflow", system: "aws-api", attributes: [("url.template", .Str("/migrationworkflow/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["inputParameters"], ["workflowInputs"], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_match(f) }, { res, mode => distilled.json_body<UpdateMigrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1466,7 @@ pub fn update_workflow_step(req: UpdateWorkflowStepRequest) -> UpdateWorkflowSte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.UpdateWorkflowStep", method: "MigrationHubOrchestrator/UpdateWorkflowStep", system: "aws-api", attributes: [("url.template", .Str("/workflowstep/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_step_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1513,7 @@ pub fn update_workflow_step_group(req: UpdateWorkflowStepGroupRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MigrationHubOrchestrator.UpdateWorkflowStepGroup", method: "MigrationHubOrchestrator/UpdateWorkflowStepGroup", system: "aws-api", attributes: [("url.template", .Str("/workflowstepgroup/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_step_group_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowStepGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn compute_folders_contacts(req: ComputeFoldersContactsRequest) -> GoogleClo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.ComputeFoldersContacts", method: "essentialcontacts/ComputeFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts:compute")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("notificationCategories", distilled.told(req.notification_categories)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_folders_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1ComputeContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn compute_organizations_contacts(req: ComputeOrganizationsContactsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.ComputeOrganizationsContacts", method: "essentialcontacts/ComputeOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts:compute")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("notificationCategories", distilled.told(req.notification_categories)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_organizations_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1ComputeContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +148,7 @@ pub fn compute_projects_contacts(req: ComputeProjectsContactsRequest) -> GoogleC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.ComputeProjectsContacts", method: "essentialcontacts/ComputeProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts:compute")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("notificationCategories", distilled.told(req.notification_categories)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_projects_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1ComputeContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn create_folders_contacts(req: CreateFoldersContactsRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.CreateFoldersContacts", method: "essentialcontacts/CreateFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folders_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +252,7 @@ pub fn create_organizations_contacts(req: CreateOrganizationsContactsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.CreateOrganizationsContacts", method: "essentialcontacts/CreateOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +297,7 @@ pub fn create_projects_contacts(req: CreateProjectsContactsRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.CreateProjectsContacts", method: "essentialcontacts/CreateProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +330,7 @@ pub fn delete_folders_contacts(req: DeleteFoldersContactsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.DeleteFoldersContacts", method: "essentialcontacts/DeleteFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_folders_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +363,7 @@ pub fn delete_organizations_contacts(req: DeleteOrganizationsContactsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.DeleteOrganizationsContacts", method: "essentialcontacts/DeleteOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +396,7 @@ pub fn delete_projects_contacts(req: DeleteProjectsContactsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.DeleteProjectsContacts", method: "essentialcontacts/DeleteProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +427,7 @@ pub fn get_folders_contacts(req: GetFoldersContactsRequest) -> GoogleCloudEssent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.GetFoldersContacts", method: "essentialcontacts/GetFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn get_organizations_contacts(req: GetOrganizationsContactsRequest) -> Googl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.GetOrganizationsContacts", method: "essentialcontacts/GetOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn get_projects_contacts(req: GetProjectsContactsRequest) -> GoogleCloudEsse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.GetProjectsContacts", method: "essentialcontacts/GetProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +521,7 @@ pub fn list_folders_contacts(req: ListFoldersContactsRequest) -> GoogleCloudEsse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.ListFoldersContacts", method: "essentialcontacts/ListFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folders_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1ListContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +573,7 @@ pub fn list_organizations_contacts(req: ListOrganizationsContactsRequest) -> Goo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.ListOrganizationsContacts", method: "essentialcontacts/ListOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1ListContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +625,7 @@ pub fn list_projects_contacts(req: ListProjectsContactsRequest) -> GoogleCloudEs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Essentialcontacts.ListProjectsContacts", method: "essentialcontacts/ListProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+parent}/contacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1ListContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +685,7 @@ pub fn patch_folders_contacts(req: PatchFoldersContactsRequest) -> GoogleCloudEs
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.PatchFoldersContacts", method: "essentialcontacts/PatchFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_folders_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +731,7 @@ pub fn patch_organizations_contacts(req: PatchOrganizationsContactsRequest) -> G
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.PatchOrganizationsContacts", method: "essentialcontacts/PatchOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +777,7 @@ pub fn patch_projects_contacts(req: PatchProjectsContactsRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.PatchProjectsContacts", method: "essentialcontacts/PatchProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_contacts_match(f) }, { res, mode => distilled.json_body<GoogleCloudEssentialcontactsV1Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +819,7 @@ pub fn send_test_message_folders_contacts(req: SendTestMessageFoldersContactsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.SendTestMessageFoldersContacts", method: "essentialcontacts/SendTestMessageFoldersContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+resource}/contacts:sendTestMessage")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_test_message_folders_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +861,7 @@ pub fn send_test_message_organizations_contacts(req: SendTestMessageOrganization
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.SendTestMessageOrganizationsContacts", method: "essentialcontacts/SendTestMessageOrganizationsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+resource}/contacts:sendTestMessage")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_test_message_organizations_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +903,7 @@ pub fn send_test_message_projects_contacts(req: SendTestMessageProjectsContactsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Essentialcontacts.SendTestMessageProjectsContacts", method: "essentialcontacts/SendTestMessageProjectsContacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("essentialcontacts")), ("url.template", .Str("v1/{+resource}/contacts:sendTestMessage")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_test_message_projects_contacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -27,6 +27,7 @@ pub fn change_redis_password(req: ChangeRedisPasswordRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeRedisPassword", method: "Redis/ChangeRedisPassword", system: "dokploy-api", attributes: [("url.template", .Str("/redis.changePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => change_redis_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn change_redis_status(req: ChangeRedisStatusRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeRedisStatus", method: "Redis/ChangeRedisStatus", system: "dokploy-api", attributes: [("url.template", .Str("/redis.changeStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_redis_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn create_redis(req: CreateRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateRedis", method: "Redis/CreateRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +124,7 @@ pub fn delete_redis(req: DeleteRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteRedis", method: "Redis/DeleteRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +154,7 @@ pub fn deploy_redis(req: DeployRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployRedis", method: "Redis/DeployRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +180,7 @@ pub fn get_redis(req: GetRedisRequest) -> std.json.Value
     distilled.push_query(mut target, "redisId", req.redis_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetRedis", method: "Redis/GetRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("redisId", distilled.to_value(req.redis_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +212,7 @@ pub fn move_redis(req: MoveRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MoveRedis", method: "Redis/MoveRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +247,7 @@ pub fn read_redis_logs(req: ReadRedisLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadRedisLogs", method: "Redis/ReadRedisLogs", system: "dokploy-api", attributes: [("url.template", .Str("/redis.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("redisId", distilled.to_value(req.redis_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_redis_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +278,7 @@ pub fn rebuild_redis(req: RebuildRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RebuildRedis", method: "Redis/RebuildRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.rebuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +309,7 @@ pub fn reload_redis(req: ReloadRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadRedis", method: "Redis/ReloadRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +340,7 @@ pub fn save_redis_environment(req: SaveRedisEnvironmentRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveRedisEnvironment", method: "Redis/SaveRedisEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/redis.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_redis_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +371,7 @@ pub fn save_redis_external_port(req: SaveRedisExternalPortRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveRedisExternalPort", method: "Redis/SaveRedisExternalPort", system: "dokploy-api", attributes: [("url.template", .Str("/redis.saveExternalPort"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_redis_external_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +420,7 @@ pub fn search_redis(req: SearchRedisRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchRedis", method: "Redis/SearchRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("appName", distilled.told(req.app_name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("environmentId", distilled.told(req.environment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +451,7 @@ pub fn start_redis(req: StartRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartRedis", method: "Redis/StartRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +481,7 @@ pub fn stop_redis(req: StopRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopRedis", method: "Redis/StopRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +542,7 @@ pub fn update_redis(req: UpdateRedisRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateRedis", method: "Redis/UpdateRedis", system: "dokploy-api", attributes: [("url.template", .Str("/redis.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_redis_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

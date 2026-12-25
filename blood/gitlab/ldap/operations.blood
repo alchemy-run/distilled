@@ -27,6 +27,7 @@ pub fn create_group_ldap_group_link(req: CreateGroupLdapGroupLinkRequest) -> API
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupLdapGroupLink", method: "GitLabLdap/CreateGroupLdapGroupLink", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ldap_group_links")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesLdapGroupLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn create_group_ldap_sync(req: CreateGroupLdapSyncRequest) -> ()
     target.push("/ldap_sync")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupLdapSync", method: "GitLabLdap/CreateGroupLdapSync", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ldap_sync")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn delete_group_ldap_group_link(req: DeleteGroupLdapGroupLinkRequest) -> ()
     distilled.push_label(mut target, "cn", req.cn)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupLdapGroupLink", method: "GitLabLdap/DeleteGroupLdapGroupLink", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ldap_group_links/{cn}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.cn", .Str(req.cn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cn", distilled.to_value(req.cn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn delete_group_ldap_group_link_by_cn(req: DeleteGroupLdapGroupLinkByCnReque
     distilled.push_label(mut target, "cn", req.cn)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupLdapGroupLinkByCn", method: "GitLabLdap/DeleteGroupLdapGroupLinkByCn", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ldap_group_links/{provider}/{cn}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.provider", .Str(req.provider.clone())), ("gitlab.cn", .Str(req.cn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("provider", distilled.to_value(req.provider)), ("cn", distilled.to_value(req.cn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn delete_group_ldap_group_links(req: DeleteGroupLdapGroupLinksRequest) -> (
     distilled.push_query(mut target, "provider", req.provider)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupLdapGroupLinks", method: "GitLabLdap/DeleteGroupLdapGroupLinks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ldap_group_links")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cn", distilled.told(req.cn)), ("filter", distilled.told(req.filter)), ("provider", distilled.to_value(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -121,6 +126,7 @@ pub fn get_group_ldap_group_links(req: GetGroupLdapGroupLinksRequest) -> Vec<API
     target.push("/ldap_group_links")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupLdapGroupLinks", method: "GitLabLdap/GetGroupLdapGroupLinks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/ldap_group_links")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesLdapGroupLink>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -138,6 +144,7 @@ pub fn get_ldap_groups(req: GetLdapGroupsRequest) -> Vec<APIEntitiesLdapGroup>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetLdapGroups", method: "GitLabLdap/GetLdapGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ldap/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesLdapGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -158,6 +165,7 @@ pub fn get_ldap_groups2(req: GetLdapGroupsRequest2) -> Vec<APIEntitiesLdapGroup>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetLdapGroups2", method: "GitLabLdap/GetLdapGroups2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/ldap/{provider}/groups")), ("gitlab.provider", .Str(req.provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesLdapGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

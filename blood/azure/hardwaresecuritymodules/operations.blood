@@ -38,6 +38,7 @@ pub fn cloud_hsm_clusters_backup(req: CloudHsmClustersBackupRequest) -> BackupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.CloudHsmClustersBackup", method: "Hardwaresecuritymodules/CloudHsmClustersBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/backup")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_hsm_clusters_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -76,6 +77,7 @@ pub fn cloud_hsm_clusters_create_or_update(req: CloudHsmClustersCreateOrUpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.CloudHsmClustersCreateOrUpdate", method: "Hardwaresecuritymodules/CloudHsmClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_hsm_clusters_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +116,7 @@ pub fn cloud_hsm_clusters_validate_restore_properties(req: CloudHsmClustersValid
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.CloudHsmClustersValidateRestoreProperties", method: "Hardwaresecuritymodules/CloudHsmClustersValidateRestoreProperties", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/validateRestoreProperties")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_hsm_clusters_validate_restore_properties_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -143,6 +146,7 @@ pub fn create_cloud_hsm_cluster_private_endpoint_connection(req: CreateCloudHsmC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.CreateCloudHsmClusterPrivateEndpointConnection", method: "Hardwaresecuritymodules/CreateCloudHsmClusterPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/privateEndpointConnections/{peConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone())), ("azure.pe_connection_name", .Str(req.pe_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("peConnectionName", distilled.to_value(req.pe_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateCloudHsmClusterPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn dedicated_hsm_create_or_update(req: DedicatedHsmCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.DedicatedHsmCreateOrUpdate", method: "Hardwaresecuritymodules/DedicatedHsmCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dedicated_hsm_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn delete_cloud_hsm_cluster(req: DeleteCloudHsmClusterRequest) -> DeleteClou
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.DeleteCloudHsmCluster", method: "Hardwaresecuritymodules/DeleteCloudHsmCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cloud_hsm_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -237,6 +243,7 @@ pub fn delete_cloud_hsm_cluster_private_endpoint_connection(req: DeleteCloudHsmC
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.DeleteCloudHsmClusterPrivateEndpointConnection", method: "Hardwaresecuritymodules/DeleteCloudHsmClusterPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/privateEndpointConnections/{peConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone())), ("azure.pe_connection_name", .Str(req.pe_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("peConnectionName", distilled.to_value(req.pe_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cloud_hsm_cluster_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -264,6 +271,7 @@ pub fn delete_dedicated_hsm(req: DeleteDedicatedHsmRequest) -> DeleteDedicatedHs
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.DeleteDedicatedHsm", method: "Hardwaresecuritymodules/DeleteDedicatedHsm", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dedicated_hsm_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -284,6 +292,7 @@ pub fn get_cloud_hsm_cluster(req: GetCloudHsmClusterRequest) -> GetCloudHsmClust
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.GetCloudHsmCluster", method: "Hardwaresecuritymodules/GetCloudHsmCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudHsmClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +324,7 @@ pub fn get_cloud_hsm_cluster_backup_status(req: GetCloudHsmClusterBackupStatusRe
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.GetCloudHsmClusterBackupStatus", method: "Hardwaresecuritymodules/GetCloudHsmClusterBackupStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/backupOperationStatus/{jobId}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("jobId", distilled.to_value(req.job_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_cloud_hsm_cluster_backup_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -337,6 +347,7 @@ pub fn get_cloud_hsm_cluster_private_endpoint_connection(req: GetCloudHsmCluster
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.GetCloudHsmClusterPrivateEndpointConnection", method: "Hardwaresecuritymodules/GetCloudHsmClusterPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/privateEndpointConnections/{peConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone())), ("azure.pe_connection_name", .Str(req.pe_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("peConnectionName", distilled.to_value(req.pe_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudHsmClusterPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -368,6 +379,7 @@ pub fn get_cloud_hsm_cluster_restore_status(req: GetCloudHsmClusterRestoreStatus
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.GetCloudHsmClusterRestoreStatus", method: "Hardwaresecuritymodules/GetCloudHsmClusterRestoreStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/restoreOperationStatus/{jobId}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone())), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("jobId", distilled.to_value(req.job_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_cloud_hsm_cluster_restore_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -388,6 +400,7 @@ pub fn get_dedicated_hsm(req: GetDedicatedHsmRequest) -> GetDedicatedHsmResponse
     distilled.push_query(mut target, "api-version", "2025-03-31")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.GetDedicatedHsm", method: "Hardwaresecuritymodules/GetDedicatedHsm", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDedicatedHsmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -412,6 +425,7 @@ pub fn list_cloud_hsm_cluster_by_resource_group(req: ListCloudHsmClusterByResour
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListCloudHsmClusterByResourceGroup", method: "Hardwaresecuritymodules/ListCloudHsmClusterByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudHsmClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -468,6 +482,7 @@ pub fn list_cloud_hsm_cluster_by_subscription(req: ListCloudHsmClusterBySubscrip
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListCloudHsmClusterBySubscription", method: "Hardwaresecuritymodules/ListCloudHsmClusterBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudHsmClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -524,6 +539,7 @@ pub fn list_cloud_hsm_cluster_private_link_resource_by_cloud_hsm_cluster(req: Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListCloudHsmClusterPrivateLinkResourceByCloudHsmCluster", method: "Hardwaresecuritymodules/ListCloudHsmClusterPrivateLinkResourceByCloudHsmCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListCloudHsmClusterPrivateLinkResourceByCloudHsmClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -582,6 +598,7 @@ pub fn list_dedicated_hsm_by_resource_group(req: ListDedicatedHsmByResourceGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListDedicatedHsmByResourceGroup", method: "Hardwaresecuritymodules/ListDedicatedHsmByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DedicatedHsmListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -637,6 +654,7 @@ pub fn list_dedicated_hsm_by_subscription(req: ListDedicatedHsmBySubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListDedicatedHsmBySubscription", method: "Hardwaresecuritymodules/ListDedicatedHsmBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DedicatedHsmListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -694,6 +712,7 @@ pub fn list_dedicated_hsm_outbound_network_dependencies_endpoints(req: ListDedic
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListDedicatedHsmOutboundNetworkDependenciesEndpoints", method: "Hardwaresecuritymodules/ListDedicatedHsmOutboundNetworkDependenciesEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs/{name}/outboundNetworkDependenciesEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OutboundEnvironmentEndpointCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -744,6 +763,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListOperations", method: "Hardwaresecuritymodules/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.HardwareSecurityModules/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -801,6 +821,7 @@ pub fn list_private_endpoint_connection_by_cloud_hsm_cluster(req: ListPrivateEnd
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-31")? }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ListPrivateEndpointConnectionByCloudHsmCluster", method: "Hardwaresecuritymodules/ListPrivateEndpointConnectionByCloudHsmCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -873,6 +894,7 @@ pub fn restore_cloud_hsm_cluster(req: RestoreCloudHsmClusterRequest) -> RestoreR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.RestoreCloudHsmCluster", method: "Hardwaresecuritymodules/RestoreCloudHsmCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/restore")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restore_cloud_hsm_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -908,6 +930,7 @@ pub fn update_cloud_hsm_cluster(req: UpdateCloudHsmClusterRequest) -> UpdateClou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.UpdateCloudHsmCluster", method: "Hardwaresecuritymodules/UpdateCloudHsmCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cloud_hsm_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -942,6 +965,7 @@ pub fn update_dedicated_hsm(req: UpdateDedicatedHsmRequest) -> UpdateDedicatedHs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.UpdateDedicatedHsm", method: "Hardwaresecuritymodules/UpdateDedicatedHsm", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/dedicatedHSMs/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dedicated_hsm_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -980,6 +1004,7 @@ pub fn validate_cloud_hsm_cluster_backup_properties(req: ValidateCloudHsmCluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hardwaresecuritymodules.ValidateCloudHsmClusterBackupProperties", method: "Hardwaresecuritymodules/ValidateCloudHsmClusterBackupProperties", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HardwareSecurityModules/cloudHsmClusters/{cloudHsmClusterName}/validateBackupProperties")), ("azure.resource_provider.namespace", .Str("Microsoft.HardwareSecurityModules")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cloud_hsm_cluster_name", .Str(req.cloud_hsm_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cloudHsmClusterName", distilled.to_value(req.cloud_hsm_cluster_name))], ["token"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_cloud_hsm_cluster_backup_properties_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn abort_profiles_migration(req: AbortProfilesMigrationRequest) -> AbortProf
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.AbortProfilesMigration", method: "Cdn/AbortProfilesMigration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/migrationAbort")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => abort_profiles_migration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn afd_profiles_upgrade(req: AFDProfilesUpgradeRequest) -> AFDProfilesUpgrad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.AFDProfilesUpgrade", method: "Cdn/AFDProfilesUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/upgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => afd_profiles_upgrade_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -92,6 +94,7 @@ pub fn check_afd_profile_endpoint_name_availability(req: CheckAFDProfileEndpoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CheckAFDProfileEndpointNameAvailability", method: "Cdn/CheckAFDProfileEndpointNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/checkEndpointNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckEndpointNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn check_afd_profile_host_name_availability(req: CheckAFDProfileHostNameAvai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CheckAFDProfileHostNameAvailability", method: "Cdn/CheckAFDProfileHostNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/checkHostNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn check_endpoint_name_availability(req: CheckEndpointNameAvailabilityReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CheckEndpointNameAvailability", method: "Cdn/CheckEndpointNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/checkEndpointNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckEndpointNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +176,7 @@ pub fn check_name_availability(req: CheckNameAvailabilityRequest) -> CheckNameAv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CheckNameAvailability", method: "Cdn/CheckNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Cdn/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn check_name_availability_with_subscription(req: CheckNameAvailabilityWithS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CheckNameAvailabilityWithSubscription", method: "Cdn/CheckNameAvailabilityWithSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +232,7 @@ pub fn commit_profiles_migration(req: CommitProfilesMigrationRequest) -> CommitP
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.CommitProfilesMigration", method: "Cdn/CommitProfilesMigration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/migrationCommit")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => commit_profiles_migration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -261,6 +269,7 @@ pub fn create_afd_custom_domain(req: CreateAFDCustomDomainRequest) -> CreateAFDC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateAFDCustomDomain", method: "Cdn/CreateAFDCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], ["validationToken"], [("Location", "location"), ("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_afd_custom_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +310,7 @@ pub fn create_afd_endpoint(req: CreateAFDEndpointRequest) -> CreateAFDEndpointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateAFDEndpoint", method: "Cdn/CreateAFDEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Retry-After", "retry-after"), ("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_afd_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +349,7 @@ pub fn create_afd_origin(req: CreateAFDOriginRequest) -> CreateAFDOriginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateAFDOrigin", method: "Cdn/CreateAFDOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name)), ("originName", distilled.to_value(req.origin_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_afd_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -376,6 +387,7 @@ pub fn create_afd_origin_group(req: CreateAFDOriginGroupRequest) -> CreateAFDOri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateAFDOriginGroup", method: "Cdn/CreateAFDOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], [("Retry-After", "retry-after"), ("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_afd_origin_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -414,6 +426,7 @@ pub fn create_custom_domain(req: CreateCustomDomainRequest) -> CreateCustomDomai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateCustomDomain", method: "Cdn/CreateCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_custom_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -451,6 +464,7 @@ pub fn create_edge_action(req: CreateEdgeActionRequest) -> CreateEdgeActionRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateEdgeAction", method: "Cdn/CreateEdgeAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_edge_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +503,7 @@ pub fn create_edge_action_execution_filter(req: CreateEdgeActionExecutionFilterR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateEdgeActionExecutionFilter", method: "Cdn/CreateEdgeActionExecutionFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters/{executionFilter}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.execution_filter", .Str(req.execution_filter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("executionFilter", distilled.to_value(req.execution_filter))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_edge_action_execution_filter_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -527,6 +542,7 @@ pub fn create_edge_action_version(req: CreateEdgeActionVersionRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateEdgeActionVersion", method: "Cdn/CreateEdgeActionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_edge_action_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -566,6 +582,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateEndpoint", method: "Cdn/CreateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -604,6 +621,7 @@ pub fn create_origin(req: CreateOriginRequest) -> CreateOriginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateOrigin", method: "Cdn/CreateOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originName", distilled.to_value(req.origin_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -642,6 +660,7 @@ pub fn create_origin_group(req: CreateOriginGroupRequest) -> CreateOriginGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateOriginGroup", method: "Cdn/CreateOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_origin_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -681,6 +700,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateProfile", method: "Cdn/CreateProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -721,6 +741,7 @@ pub fn create_route(req: CreateRouteRequest) -> CreateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateRoute", method: "Cdn/CreateRoute", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/routes/{routeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.route_name", .Str(req.route_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("routeName", distilled.to_value(req.route_name))], [], [], [("Retry-After", "retry-after"), ("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_route_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -760,6 +781,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateRule", method: "Cdn/CreateRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}/rules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], [("Retry-After", "retry-after"), ("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -798,6 +820,7 @@ pub fn create_rule_set(req: CreateRuleSetRequest) -> CreateRuleSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateRuleSet", method: "Cdn/CreateRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_rule_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -835,6 +858,7 @@ pub fn create_secret(req: CreateSecretRequest) -> CreateSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateSecret", method: "Cdn/CreateSecret", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/secrets/{secretName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("secretName", distilled.to_value(req.secret_name))], [], [], [("Retry-After", "retry-after"), ("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_secret_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -872,6 +896,7 @@ pub fn create_security_policy(req: CreateSecurityPolicyRequest) -> CreateSecurit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.CreateSecurityPolicy", method: "Cdn/CreateSecurityPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], [("Retry-After", "retry-after"), ("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_security_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -903,6 +928,7 @@ pub fn delete_afd_custom_domain(req: DeleteAFDCustomDomainRequest) -> DeleteAFDC
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteAFDCustomDomain", method: "Cdn/DeleteAFDCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_afd_custom_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -933,6 +959,7 @@ pub fn delete_afd_endpoint(req: DeleteAFDEndpointRequest) -> DeleteAFDEndpointRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteAFDEndpoint", method: "Cdn/DeleteAFDEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_afd_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -965,6 +992,7 @@ pub fn delete_afd_origin(req: DeleteAFDOriginRequest) -> DeleteAFDOriginResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteAFDOrigin", method: "Cdn/DeleteAFDOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name)), ("originName", distilled.to_value(req.origin_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_afd_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -994,6 +1022,7 @@ pub fn delete_afd_origin_group(req: DeleteAFDOriginGroupRequest) -> DeleteAFDOri
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteAFDOriginGroup", method: "Cdn/DeleteAFDOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_afd_origin_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1024,6 +1053,7 @@ pub fn delete_custom_domain(req: DeleteCustomDomainRequest) -> DeleteCustomDomai
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteCustomDomain", method: "Cdn/DeleteCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_custom_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1052,6 +1082,7 @@ pub fn delete_edge_action(req: DeleteEdgeActionRequest) -> DeleteEdgeActionRespo
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteEdgeAction", method: "Cdn/DeleteEdgeAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_edge_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1082,6 +1113,7 @@ pub fn delete_edge_action_execution_filter(req: DeleteEdgeActionExecutionFilterR
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteEdgeActionExecutionFilter", method: "Cdn/DeleteEdgeActionExecutionFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters/{executionFilter}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.execution_filter", .Str(req.execution_filter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("executionFilter", distilled.to_value(req.execution_filter))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_edge_action_execution_filter_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1112,6 +1144,7 @@ pub fn delete_edge_action_version(req: DeleteEdgeActionVersionRequest) -> Delete
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteEdgeActionVersion", method: "Cdn/DeleteEdgeActionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_edge_action_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1141,6 +1174,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> DeleteEndpointResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteEndpoint", method: "Cdn/DeleteEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1171,6 +1205,7 @@ pub fn delete_origin(req: DeleteOriginRequest) -> DeleteOriginResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteOrigin", method: "Cdn/DeleteOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originName", distilled.to_value(req.origin_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1201,6 +1236,7 @@ pub fn delete_origin_group(req: DeleteOriginGroupRequest) -> DeleteOriginGroupRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteOriginGroup", method: "Cdn/DeleteOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_origin_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1221,6 +1257,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeletePolicy", method: "Cdn/DeletePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/cdnWebApplicationFirewallPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1249,6 +1286,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> DeleteProfileResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteProfile", method: "Cdn/DeleteProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1282,6 +1320,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> DeleteRouteResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteRoute", method: "Cdn/DeleteRoute", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/routes/{routeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.route_name", .Str(req.route_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("routeName", distilled.to_value(req.route_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_route_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1314,6 +1353,7 @@ pub fn delete_rule2(req: DeleteRuleRequest) -> DeleteRuleResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteRule2", method: "Cdn/DeleteRule2", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}/rules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_rule2_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1345,6 +1385,7 @@ pub fn delete_rule_set(req: DeleteRuleSetRequest) -> DeleteRuleSetResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteRuleSet", method: "Cdn/DeleteRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_rule_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1375,6 +1416,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> DeleteSecretResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteSecret", method: "Cdn/DeleteSecret", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/secrets/{secretName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("secretName", distilled.to_value(req.secret_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_secret_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1405,6 +1447,7 @@ pub fn delete_security_policy(req: DeleteSecurityPolicyRequest) -> DeleteSecurit
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cdn.DeleteSecurityPolicy", method: "Cdn/DeleteSecurityPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_security_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1444,6 +1487,7 @@ pub fn deploy_edge_action_version_version_code(req: DeployEdgeActionVersionVersi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.DeployEdgeActionVersionVersionCode", method: "Cdn/DeployEdgeActionVersionVersionCode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}/deployVersionCode")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => deploy_edge_action_version_version_code_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1476,6 +1520,7 @@ pub fn disable_custom_domain_custom_https(req: DisableCustomDomainCustomHttpsReq
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.DisableCustomDomainCustomHttps", method: "Cdn/DisableCustomDomainCustomHttps", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}/disableCustomHttps")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => disable_custom_domain_custom_https_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1513,6 +1558,7 @@ pub fn enable_custom_domain_custom_https(req: EnableCustomDomainCustomHttpsReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.EnableCustomDomainCustomHttps", method: "Cdn/EnableCustomDomainCustomHttps", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}/enableCustomHttps")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enable_custom_domain_custom_https_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1549,6 +1595,7 @@ pub fn endpoints_load_content(req: EndpointsLoadContentRequest) -> EndpointsLoad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.EndpointsLoadContent", method: "Cdn/EndpointsLoadContent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/load")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => endpoints_load_content_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1574,6 +1621,7 @@ pub fn generate_profile_sso_uri(req: GenerateProfileSsoUriRequest) -> SsoUri
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.GenerateProfileSsoUri", method: "Cdn/GenerateProfileSsoUri", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/generateSsoUri")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SsoUri>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1597,6 +1645,7 @@ pub fn get_afd_custom_domain(req: GetAFDCustomDomainRequest) -> GetAFDCustomDoma
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetAFDCustomDomain", method: "Cdn/GetAFDCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], ["validationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAFDCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1620,6 +1669,7 @@ pub fn get_afd_endpoint(req: GetAFDEndpointRequest) -> GetAFDEndpointResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetAFDEndpoint", method: "Cdn/GetAFDEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAFDEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1644,6 +1694,7 @@ pub fn get_afd_origin(req: GetAFDOriginRequest) -> GetAFDOriginResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetAFDOrigin", method: "Cdn/GetAFDOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name)), ("originName", distilled.to_value(req.origin_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAFDOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1666,6 +1717,7 @@ pub fn get_afd_origin_group(req: GetAFDOriginGroupRequest) -> GetAFDOriginGroupR
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetAFDOriginGroup", method: "Cdn/GetAFDOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAFDOriginGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1690,6 +1742,7 @@ pub fn get_custom_domain(req: GetCustomDomainRequest) -> GetCustomDomainResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetCustomDomain", method: "Cdn/GetCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1710,6 +1763,7 @@ pub fn get_edge_action(req: GetEdgeActionRequest) -> GetEdgeActionResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetEdgeAction", method: "Cdn/GetEdgeAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEdgeActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1732,6 +1786,7 @@ pub fn get_edge_action_execution_filter(req: GetEdgeActionExecutionFilterRequest
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetEdgeActionExecutionFilter", method: "Cdn/GetEdgeActionExecutionFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters/{executionFilter}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.execution_filter", .Str(req.execution_filter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("executionFilter", distilled.to_value(req.execution_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEdgeActionExecutionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1754,6 +1809,7 @@ pub fn get_edge_action_version(req: GetEdgeActionVersionRequest) -> GetEdgeActio
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetEdgeActionVersion", method: "Cdn/GetEdgeActionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEdgeActionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1786,6 +1842,7 @@ pub fn get_edge_action_version_version_code(req: GetEdgeActionVersionVersionCode
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.GetEdgeActionVersionVersionCode", method: "Cdn/GetEdgeActionVersionVersionCode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}/getVersionCode")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_edge_action_version_version_code_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1809,6 +1866,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> GetEndpointResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetEndpoint", method: "Cdn/GetEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1830,6 +1888,7 @@ pub fn get_log_analytics_log_analytics_locations(req: GetLogAnalyticsLogAnalytic
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetLogAnalyticsLogAnalyticsLocations", method: "Cdn/GetLogAnalyticsLogAnalyticsLocations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getLogAnalyticsLocations")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContinentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1866,6 +1925,7 @@ pub fn get_log_analytics_log_analytics_metrics(req: GetLogAnalyticsLogAnalyticsM
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetLogAnalyticsLogAnalyticsMetrics", method: "Cdn/GetLogAnalyticsLogAnalyticsMetrics", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getLogAnalyticsMetrics")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("metrics", distilled.to_value(req.metrics)), ("dateTimeBegin", distilled.to_value(req.date_time_begin)), ("dateTimeEnd", distilled.to_value(req.date_time_end)), ("granularity", distilled.to_value(req.granularity)), ("groupBy", distilled.told(req.group_by)), ("continents", distilled.told(req.continents)), ("countryOrRegions", distilled.told(req.country_or_regions)), ("customDomains", distilled.to_value(req.custom_domains)), ("protocols", distilled.to_value(req.protocols))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1895,6 +1955,7 @@ pub fn get_log_analytics_log_analytics_rankings(req: GetLogAnalyticsLogAnalytics
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetLogAnalyticsLogAnalyticsRankings", method: "Cdn/GetLogAnalyticsLogAnalyticsRankings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getLogAnalyticsRankings")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("rankings", distilled.to_value(req.rankings)), ("metrics", distilled.to_value(req.metrics)), ("maxRanking", distilled.to_value(req.max_ranking)), ("dateTimeBegin", distilled.to_value(req.date_time_begin)), ("dateTimeEnd", distilled.to_value(req.date_time_end)), ("customDomains", distilled.told(req.custom_domains))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RankingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1916,6 +1977,7 @@ pub fn get_log_analytics_log_analytics_resources(req: GetLogAnalyticsLogAnalytic
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetLogAnalyticsLogAnalyticsResources", method: "Cdn/GetLogAnalyticsLogAnalyticsResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getLogAnalyticsResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1950,6 +2012,7 @@ pub fn get_log_analytics_waf_log_analytics_metrics(req: GetLogAnalyticsWafLogAna
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetLogAnalyticsWafLogAnalyticsMetrics", method: "Cdn/GetLogAnalyticsWafLogAnalyticsMetrics", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getWafLogAnalyticsMetrics")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("metrics", distilled.to_value(req.metrics)), ("dateTimeBegin", distilled.to_value(req.date_time_begin)), ("dateTimeEnd", distilled.to_value(req.date_time_end)), ("granularity", distilled.to_value(req.granularity)), ("actions", distilled.told(req.actions)), ("groupBy", distilled.told(req.group_by)), ("ruleTypes", distilled.told(req.rule_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WafMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1982,6 +2045,7 @@ pub fn get_log_analytics_waf_log_analytics_rankings(req: GetLogAnalyticsWafLogAn
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetLogAnalyticsWafLogAnalyticsRankings", method: "Cdn/GetLogAnalyticsWafLogAnalyticsRankings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getWafLogAnalyticsRankings")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("metrics", distilled.to_value(req.metrics)), ("dateTimeBegin", distilled.to_value(req.date_time_begin)), ("dateTimeEnd", distilled.to_value(req.date_time_end)), ("maxRanking", distilled.to_value(req.max_ranking)), ("rankings", distilled.to_value(req.rankings)), ("actions", distilled.told(req.actions)), ("ruleTypes", distilled.told(req.rule_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WafRankingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2006,6 +2070,7 @@ pub fn get_origin(req: GetOriginRequest) -> GetOriginResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetOrigin", method: "Cdn/GetOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originName", distilled.to_value(req.origin_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOriginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2030,6 +2095,7 @@ pub fn get_origin_group(req: GetOriginGroupRequest) -> GetOriginGroupResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetOriginGroup", method: "Cdn/GetOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOriginGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2050,6 +2116,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetPolicy", method: "Cdn/GetPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/cdnWebApplicationFirewallPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2071,6 +2138,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetProfile", method: "Cdn/GetProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2096,6 +2164,7 @@ pub fn get_route(req: GetRouteRequest) -> GetRouteResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetRoute", method: "Cdn/GetRoute", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/routes/{routeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.route_name", .Str(req.route_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("routeName", distilled.to_value(req.route_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2120,6 +2189,7 @@ pub fn get_rule(req: GetRuleRequest) -> GetRuleResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetRule", method: "Cdn/GetRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}/rules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2143,6 +2213,7 @@ pub fn get_rule_set(req: GetRuleSetRequest) -> GetRuleSetResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetRuleSet", method: "Cdn/GetRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2165,6 +2236,7 @@ pub fn get_secret(req: GetSecretRequest) -> GetSecretResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetSecret", method: "Cdn/GetSecret", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/secrets/{secretName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("secretName", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2187,6 +2259,7 @@ pub fn get_security_policy(req: GetSecurityPolicyRequest) -> GetSecurityPolicyRe
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cdn.GetSecurityPolicy", method: "Cdn/GetSecurityPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSecurityPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2209,6 +2282,7 @@ pub fn list_afd_custom_domain_by_profile(req: ListAFDCustomDomainByProfileReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDCustomDomainByProfile", method: "Cdn/ListAFDCustomDomainByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/customDomains")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], ["validationToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AFDDomainListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2265,6 +2339,7 @@ pub fn list_afd_endpoint_by_profile(req: ListAFDEndpointByProfileRequest) -> AFD
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDEndpointByProfile", method: "Cdn/ListAFDEndpointByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AFDEndpointListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2323,6 +2398,7 @@ pub fn list_afd_endpoint_resource_usage(req: ListAFDEndpointResourceUsageRequest
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDEndpointResourceUsage", method: "Cdn/ListAFDEndpointResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2381,6 +2457,7 @@ pub fn list_afd_origin_by_origin_group(req: ListAFDOriginByOriginGroupRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDOriginByOriginGroup", method: "Cdn/ListAFDOriginByOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}/origins")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AFDOriginListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2437,6 +2514,7 @@ pub fn list_afd_origin_group_by_profile(req: ListAFDOriginGroupByProfileRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDOriginGroupByProfile", method: "Cdn/ListAFDOriginGroupByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AFDOriginGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2495,6 +2573,7 @@ pub fn list_afd_origin_group_resource_usage(req: ListAFDOriginGroupResourceUsage
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDOriginGroupResourceUsage", method: "Cdn/ListAFDOriginGroupResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2551,6 +2630,7 @@ pub fn list_afd_profile_resource_usage(req: ListAFDProfileResourceUsageRequest) 
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListAFDProfileResourceUsage", method: "Cdn/ListAFDProfileResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2609,6 +2689,7 @@ pub fn list_custom_domain_by_endpoint(req: ListCustomDomainByEndpointRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListCustomDomainByEndpoint", method: "Cdn/ListCustomDomainByEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/customDomains")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomDomainListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2663,6 +2744,7 @@ pub fn list_edge_action_by_resource_group(req: ListEdgeActionByResourceGroupRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEdgeActionByResourceGroup", method: "Cdn/ListEdgeActionByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EdgeActionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2715,6 +2797,7 @@ pub fn list_edge_action_by_subscription(req: ListEdgeActionBySubscriptionRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEdgeActionBySubscription", method: "Cdn/ListEdgeActionBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/edgeActions")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EdgeActionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2771,6 +2854,7 @@ pub fn list_edge_action_execution_filter_by_edge_action(req: ListEdgeActionExecu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEdgeActionExecutionFilterByEdgeAction", method: "Cdn/ListEdgeActionExecutionFilterByEdgeAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EdgeActionExecutionFilterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2827,6 +2911,7 @@ pub fn list_edge_action_version_by_edge_action(req: ListEdgeActionVersionByEdgeA
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEdgeActionVersionByEdgeAction", method: "Cdn/ListEdgeActionVersionByEdgeAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EdgeActionVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2878,6 +2963,7 @@ pub fn list_edge_nodes(req: ListEdgeNodesRequest) -> EdgenodeResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEdgeNodes", method: "Cdn/ListEdgeNodes", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Cdn/edgenodes")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EdgenodeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2934,6 +3020,7 @@ pub fn list_endpoint_by_profile(req: ListEndpointByProfileRequest) -> EndpointLi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEndpointByProfile", method: "Cdn/ListEndpointByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EndpointListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2992,6 +3079,7 @@ pub fn list_endpoint_resource_usage(req: ListEndpointResourceUsageRequest) -> Re
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListEndpointResourceUsage", method: "Cdn/ListEndpointResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/checkResourceUsage")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceUsageListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3044,6 +3132,7 @@ pub fn list_managed_rule_sets(req: ListManagedRuleSetsRequest) -> ManagedRuleSet
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListManagedRuleSets", method: "Cdn/ListManagedRuleSets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/cdnWebApplicationFirewallManagedRuleSets")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagedRuleSetDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3094,6 +3183,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListOperations", method: "Cdn/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Cdn/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3152,6 +3242,7 @@ pub fn list_origin_by_endpoint(req: ListOriginByEndpointRequest) -> OriginListRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListOriginByEndpoint", method: "Cdn/ListOriginByEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/origins")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OriginListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3210,6 +3301,7 @@ pub fn list_origin_group_by_endpoint(req: ListOriginGroupByEndpointRequest) -> O
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListOriginGroupByEndpoint", method: "Cdn/ListOriginGroupByEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/originGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OriginGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3264,6 +3356,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> CdnWebApplicationFirewallPolic
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListPolicies", method: "Cdn/ListPolicies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/cdnWebApplicationFirewallPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CdnWebApplicationFirewallPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3319,6 +3412,7 @@ pub fn list_profile_by_resource_group(req: ListProfileByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListProfileByResourceGroup", method: "Cdn/ListProfileByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3376,6 +3470,7 @@ pub fn list_profile_resource_usage(req: ListProfileResourceUsageRequest) -> Reso
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListProfileResourceUsage", method: "Cdn/ListProfileResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/checkResourceUsage")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceUsageListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3429,6 +3524,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ProfileListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListProfiles", method: "Cdn/ListProfiles", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/profiles")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProfileListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3485,6 +3581,7 @@ pub fn list_profile_supported_optimization_types(req: ListProfileSupportedOptimi
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.ListProfileSupportedOptimizationTypes", method: "Cdn/ListProfileSupportedOptimizationTypes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/getSupportedOptimizationTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SupportedOptimizationTypesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3503,6 +3600,7 @@ pub fn list_resource_usage(req: ListResourceUsageRequest) -> ResourceUsageListRe
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListResourceUsage", method: "Cdn/ListResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/checkResourceUsage")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceUsageListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3561,6 +3659,7 @@ pub fn list_route_by_endpoint(req: ListRouteByEndpointRequest) -> RouteListResul
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListRouteByEndpoint", method: "Cdn/ListRouteByEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/routes")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RouteListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3619,6 +3718,7 @@ pub fn list_rule_by_rule_set(req: ListRuleByRuleSetRequest) -> RuleListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListRuleByRuleSet", method: "Cdn/ListRuleByRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}/rules")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3675,6 +3775,7 @@ pub fn list_rule_set_by_profile(req: ListRuleSetByProfileRequest) -> RuleSetList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListRuleSetByProfile", method: "Cdn/ListRuleSetByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RuleSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3733,6 +3834,7 @@ pub fn list_rule_set_resource_usage(req: ListRuleSetResourceUsageRequest) -> Usa
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListRuleSetResourceUsage", method: "Cdn/ListRuleSetResourceUsage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsagesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3789,6 +3891,7 @@ pub fn list_secret_by_profile(req: ListSecretByProfileRequest) -> SecretListResu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListSecretByProfile", method: "Cdn/ListSecretByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/secrets")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecretListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3845,6 +3948,7 @@ pub fn list_security_policy_by_profile(req: ListSecurityPolicyByProfileRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Cdn.ListSecurityPolicyByProfile", method: "Cdn/ListSecurityPolicyByProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/securityPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecurityPolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3916,6 +4020,7 @@ pub fn migrate_profile(req: MigrateProfileRequest) -> MigrateResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.MigrateProfile", method: "Cdn/MigrateProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/migrate")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => migrate_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3949,6 +4054,7 @@ pub fn migrate_profiles_can(req: MigrateProfilesCanRequest) -> CanMigrateResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.MigrateProfilesCan", method: "Cdn/MigrateProfilesCan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/canMigrate")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => migrate_profiles_can_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3985,6 +4091,7 @@ pub fn patch_security_policy(req: PatchSecurityPolicyRequest) -> PatchSecurityPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.PatchSecurityPolicy", method: "Cdn/PatchSecurityPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => patch_security_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4023,6 +4130,7 @@ pub fn policies_create_or_update(req: PoliciesCreateOrUpdateRequest) -> Policies
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.PoliciesCreateOrUpdate", method: "Cdn/PoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/cdnWebApplicationFirewallPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => policies_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4052,6 +4160,7 @@ pub fn profiles_cdn_can_migrate_to_afd(req: ProfilesCdnCanMigrateToAfdRequest) -
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.ProfilesCdnCanMigrateToAfd", method: "Cdn/ProfilesCdnCanMigrateToAfd", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/cdnCanMigrateToAfd")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => profiles_cdn_can_migrate_to_afd_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4089,6 +4198,7 @@ pub fn profiles_cdn_migrate_to_afd(req: ProfilesCdnMigrateToAfdRequest) -> Migra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.ProfilesCdnMigrateToAfd", method: "Cdn/ProfilesCdnMigrateToAfd", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/cdnMigrateToAfd")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => profiles_cdn_migrate_to_afd_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4127,6 +4237,7 @@ pub fn purge_afd_endpoint_content(req: PurgeAFDEndpointContentRequest) -> PurgeA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.PurgeAFDEndpointContent", method: "Cdn/PurgeAFDEndpointContent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/purge")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => purge_afd_endpoint_content_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4163,6 +4274,7 @@ pub fn purge_endpoint_content(req: PurgeEndpointContentRequest) -> PurgeEndpoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.PurgeEndpointContent", method: "Cdn/PurgeEndpointContent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/purge")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => purge_endpoint_content_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4194,6 +4306,7 @@ pub fn refresh_afd_custom_domain_validation_token(req: RefreshAFDCustomDomainVal
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.RefreshAFDCustomDomainValidationToken", method: "Cdn/RefreshAFDCustomDomainValidationToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/customDomains/{customDomainName}/refreshValidationToken")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => refresh_afd_custom_domain_validation_token_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4224,6 +4337,7 @@ pub fn start_endpoint(req: StartEndpointRequest) -> StartEndpointResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.StartEndpoint", method: "Cdn/StartEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4254,6 +4368,7 @@ pub fn stop_endpoint(req: StopEndpointRequest) -> StopEndpointResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.StopEndpoint", method: "Cdn/StopEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4285,6 +4400,7 @@ pub fn swap_edge_action_version_default(req: SwapEdgeActionVersionDefaultRequest
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cdn.SwapEdgeActionVersionDefault", method: "Cdn/SwapEdgeActionVersionDefault", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}/swapDefault")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => swap_edge_action_version_default_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4322,6 +4438,7 @@ pub fn update_afd_custom_domain(req: UpdateAFDCustomDomainRequest) -> UpdateAFDC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateAFDCustomDomain", method: "Cdn/UpdateAFDCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/customDomains/{customDomainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.custom_domain_name", .Str(req.custom_domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("customDomainName", distilled.to_value(req.custom_domain_name))], [], ["validationToken"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_afd_custom_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4362,6 +4479,7 @@ pub fn update_afd_endpoint(req: UpdateAFDEndpointRequest) -> UpdateAFDEndpointRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateAFDEndpoint", method: "Cdn/UpdateAFDEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_afd_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4400,6 +4518,7 @@ pub fn update_afd_origin(req: UpdateAFDOriginRequest) -> UpdateAFDOriginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateAFDOrigin", method: "Cdn/UpdateAFDOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name)), ("originName", distilled.to_value(req.origin_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_afd_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4437,6 +4556,7 @@ pub fn update_afd_origin_group(req: UpdateAFDOriginGroupRequest) -> UpdateAFDOri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateAFDOriginGroup", method: "Cdn/UpdateAFDOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_afd_origin_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4477,6 +4597,7 @@ pub fn update_edge_action(req: UpdateEdgeActionRequest) -> UpdateEdgeActionRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateEdgeAction", method: "Cdn/UpdateEdgeAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_edge_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4517,6 +4638,7 @@ pub fn update_edge_action_execution_filter(req: UpdateEdgeActionExecutionFilterR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateEdgeActionExecutionFilter", method: "Cdn/UpdateEdgeActionExecutionFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/executionFilters/{executionFilter}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.execution_filter", .Str(req.execution_filter.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("executionFilter", distilled.to_value(req.execution_filter))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_edge_action_execution_filter_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4558,6 +4680,7 @@ pub fn update_edge_action_version(req: UpdateEdgeActionVersionRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateEdgeActionVersion", method: "Cdn/UpdateEdgeActionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/edgeActions/{edgeActionName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.edge_action_name", .Str(req.edge_action_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("edgeActionName", distilled.to_value(req.edge_action_name)), ("version", distilled.to_value(req.version))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_edge_action_version_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4597,6 +4720,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateEndpoint", method: "Cdn/UpdateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4634,6 +4758,7 @@ pub fn update_origin(req: UpdateOriginRequest) -> UpdateOriginResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateOrigin", method: "Cdn/UpdateOrigin", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/origins/{originName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_name", .Str(req.origin_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originName", distilled.to_value(req.origin_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_origin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4671,6 +4796,7 @@ pub fn update_origin_group(req: UpdateOriginGroupRequest) -> UpdateOriginGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateOriginGroup", method: "Cdn/UpdateOriginGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/originGroups/{originGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.origin_group_name", .Str(req.origin_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("originGroupName", distilled.to_value(req.origin_group_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_origin_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4705,6 +4831,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdatePolicy", method: "Cdn/UpdatePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/cdnWebApplicationFirewallPolicies/{policyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.policy_name", .Str(req.policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("policyName", distilled.to_value(req.policy_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4741,6 +4868,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateProfile", method: "Cdn/UpdateProfile", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_profile_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4781,6 +4909,7 @@ pub fn update_route(req: UpdateRouteRequest) -> UpdateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateRoute", method: "Cdn/UpdateRoute", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/routes/{routeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone())), ("azure.route_name", .Str(req.route_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name)), ("routeName", distilled.to_value(req.route_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_route_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4819,6 +4948,7 @@ pub fn update_rule2(req: UpdateRuleRequest) -> UpdateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.UpdateRule2", method: "Cdn/UpdateRule2", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/ruleSets/{ruleSetName}/rules/{ruleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone())), ("azure.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("ruleSetName", distilled.to_value(req.rule_set_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_rule2_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4849,6 +4979,7 @@ pub fn validate_afd_endpoint_custom_domain(req: ValidateAFDEndpointCustomDomainR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.ValidateAFDEndpointCustomDomain", method: "Cdn/ValidateAFDEndpointCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/afdEndpoints/{endpointName}/validateCustomDomain")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateCustomDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4878,6 +5009,7 @@ pub fn validate_afd_profile_secret(req: ValidateAFDProfileSecretRequest) -> Vali
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.ValidateAFDProfileSecret", method: "Cdn/ValidateAFDProfileSecret", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/validateSecret")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateSecretOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4907,6 +5039,7 @@ pub fn validate_endpoint_custom_domain(req: ValidateEndpointCustomDomainRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.ValidateEndpointCustomDomain", method: "Cdn/ValidateEndpointCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cdn/profiles/{profileName}/endpoints/{endpointName}/validateCustomDomain")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.profile_name", .Str(req.profile_name.clone())), ("azure.endpoint_name", .Str(req.endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("profileName", distilled.to_value(req.profile_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateCustomDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4932,6 +5065,7 @@ pub fn validate_probe(req: ValidateProbeRequest) -> ValidateProbeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cdn.ValidateProbe", method: "Cdn/ValidateProbe", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Cdn/validateProbe")), ("azure.resource_provider.namespace", .Str("Microsoft.Cdn")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateProbeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

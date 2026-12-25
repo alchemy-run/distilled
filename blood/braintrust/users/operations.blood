@@ -47,6 +47,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetUser", method: "Users/GetUser", system: "braintrust-api", attributes: [("url.template", .Str("/v1/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("given_name", distilled.told(req.given_name)), ("family_name", distilled.told(req.family_name)), ("email", distilled.told(req.email)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +108,7 @@ pub fn get_user_by_user_id(req: GetUserByUserIdRequest) -> User
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetUserByUserId", method: "Users/GetUserByUserId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/user/{user_id}")), ("braintrust.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_by_user_id_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

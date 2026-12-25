@@ -46,6 +46,7 @@ pub fn associate_contract(req: AssociateContractRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.AssociateContract", method: "Billing/AssociateContract", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["contractDocumentId"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_contract_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn associate_source_views(req: AssociateSourceViewsRequest) -> AssociateSour
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.AssociateSourceViews", method: "Billing/AssociateSourceViews", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_source_views_match(f) }, { res, mode => distilled.json_body<AssociateSourceViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn cancel_contractual_investment_attestation(req: CancelContractualInvestmen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.CancelContractualInvestmentAttestation", method: "Billing/CancelContractualInvestmentAttestation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_contractual_investment_attestation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn create_billing_view(req: CreateBillingViewRequest) -> CreateBillingViewRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.CreateBillingView", method: "Billing/CreateBillingView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_billing_view_match(f) }, { res, mode => distilled.json_body<CreateBillingViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +273,7 @@ pub fn create_contractual_investment_attestation(req: CreateContractualInvestmen
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.CreateContractualInvestmentAttestation", method: "Billing/CreateContractualInvestmentAttestation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["contractDocumentId", "email", "name", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => create_contractual_investment_attestation_match(f) }, { res, mode => distilled.json_body<CreateContractualInvestmentAttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +320,7 @@ pub fn delete_billing_view(req: DeleteBillingViewRequest) -> DeleteBillingViewRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.DeleteBillingView", method: "Billing/DeleteBillingView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_billing_view_match(f) }, { res, mode => distilled.json_body<DeleteBillingViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +367,7 @@ pub fn disassociate_contract(req: DisassociateContractRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.DisassociateContract", method: "Billing/DisassociateContract", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_contract_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +417,7 @@ pub fn disassociate_source_views(req: DisassociateSourceViewsRequest) -> Disasso
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.DisassociateSourceViews", method: "Billing/DisassociateSourceViews", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_source_views_match(f) }, { res, mode => distilled.json_body<DisassociateSourceViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +468,7 @@ pub fn get_billing_preferences(req: GetBillingPreferencesRequest) -> GetBillingP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetBillingPreferences", method: "Billing/GetBillingPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_preferences_match(f) }, { res, mode => distilled.json_body<GetBillingPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +512,7 @@ pub fn get_billing_view(req: GetBillingViewRequest) -> GetBillingViewResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetBillingView", method: "Billing/GetBillingView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_billing_view_match(f) }, { res, mode => distilled.json_body<GetBillingViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +559,7 @@ pub fn get_contract_information(req: GetContractInformationRequest) -> GetContra
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetContractInformation", method: "Billing/GetContractInformation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["legalEntityName"], []) }
     match move distilled.execute(op, to, call, { f => get_contract_information_match(f) }, { res, mode => distilled.json_body<GetContractInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +609,7 @@ pub fn get_credit_allocation_history(req: GetCreditAllocationHistoryRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetCreditAllocationHistory", method: "Billing/GetCreditAllocationHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credit_allocation_history_match(f) }, { res, mode => distilled.json_body<GetCreditAllocationHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +693,7 @@ pub fn get_credits(req: GetCreditsRequest) -> GetCreditsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetCredits", method: "Billing/GetCredits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credits_match(f) }, { res, mode => distilled.json_body<GetCreditsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +738,7 @@ pub fn get_enterprise_support_charge_summary(req: GetEnterpriseSupportChargeSumm
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetEnterpriseSupportChargeSummary", method: "Billing/GetEnterpriseSupportChargeSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enterprise_support_charge_summary_match(f) }, { res, mode => distilled.json_body<GetEnterpriseSupportChargeSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +783,7 @@ pub fn get_enterprise_support_contract_details(req: GetEnterpriseSupportContract
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetEnterpriseSupportContractDetails", method: "Billing/GetEnterpriseSupportContractDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enterprise_support_contract_details_match(f) }, { res, mode => distilled.json_body<GetEnterpriseSupportContractDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +829,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.GetResourcePolicy", method: "Billing/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +882,7 @@ pub fn list_billing_views(req: ListBillingViewsRequest) -> ListBillingViewsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListBillingViews", method: "Billing/ListBillingViews", system: "aws-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_billing_views_match(f) }, { res, mode => distilled.json_body<ListBillingViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +970,7 @@ pub fn list_billing_view_segments(req: ListBillingViewSegmentsRequest) -> ListBi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListBillingViewSegments", method: "Billing/ListBillingViewSegments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_view_segments_match(f) }, { res, mode => distilled.json_body<ListBillingViewSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1054,7 @@ pub fn list_business_support_account_charges(req: ListBusinessSupportAccountChar
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListBusinessSupportAccountCharges", method: "Billing/ListBusinessSupportAccountCharges", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_business_support_account_charges_match(f) }, { res, mode => distilled.json_body<ListBusinessSupportAccountChargesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1119,6 +1138,7 @@ pub fn list_business_support_subscription_history(req: ListBusinessSupportSubscr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListBusinessSupportSubscriptionHistory", method: "Billing/ListBusinessSupportSubscriptionHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_business_support_subscription_history_match(f) }, { res, mode => distilled.json_body<ListBusinessSupportSubscriptionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1217,7 @@ pub fn list_contracts(req: ListContractsRequest) -> ListContractsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListContracts", method: "Billing/ListContracts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contracts_match(f) }, { res, mode => distilled.json_body<ListContractsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1301,7 @@ pub fn list_contractual_investment_attestations(req: ListContractualInvestmentAt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListContractualInvestmentAttestations", method: "Billing/ListContractualInvestmentAttestations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contractual_investment_attestations_match(f) }, { res, mode => distilled.json_body<ListContractualInvestmentAttestationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1384,7 @@ pub fn list_contractual_investments(req: ListContractualInvestmentsRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListContractualInvestments", method: "Billing/ListContractualInvestments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contractual_investments_match(f) }, { res, mode => distilled.json_body<ListContractualInvestmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1466,7 @@ pub fn list_contractual_investment_summaries(req: ListContractualInvestmentSumma
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListContractualInvestmentSummaries", method: "Billing/ListContractualInvestmentSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contractual_investment_summaries_match(f) }, { res, mode => distilled.json_body<ListContractualInvestmentSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1548,7 @@ pub fn list_enterprise_support_linked_account_charges(req: ListEnterpriseSupport
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListEnterpriseSupportLinkedAccountCharges", method: "Billing/ListEnterpriseSupportLinkedAccountCharges", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enterprise_support_linked_account_charges_match(f) }, { res, mode => distilled.json_body<ListEnterpriseSupportLinkedAccountChargesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1605,6 +1630,7 @@ pub fn list_source_views_for_billing_view(req: ListSourceViewsForBillingViewRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListSourceViewsForBillingView", method: "Billing/ListSourceViewsForBillingView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_views_for_billing_view_match(f) }, { res, mode => distilled.json_body<ListSourceViewsForBillingViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1709,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.ListTagsForResource", method: "Billing/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1755,7 @@ pub fn redeem_credits(req: RedeemCreditsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.RedeemCredits", method: "Billing/RedeemCredits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => redeem_credits_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1817,7 @@ pub fn split_credit(req: SplitCreditRequest) -> SplitCreditResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.SplitCredit", method: "Billing/SplitCredit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => split_credit_match(f) }, { res, mode => distilled.json_body<SplitCreditResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1838,6 +1867,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.TagResource", method: "Billing/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1898,6 +1928,7 @@ pub fn transfer_credit(req: TransferCreditRequest) -> TransferCreditResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.TransferCredit", method: "Billing/TransferCredit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_credit_match(f) }, { res, mode => distilled.json_body<TransferCreditResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1946,6 +1977,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.UntagResource", method: "Billing/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1996,6 +2028,7 @@ pub fn update_billing_preferences(req: UpdateBillingPreferencesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.UpdateBillingPreferences", method: "Billing/UpdateBillingPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_billing_preferences_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2047,6 +2080,7 @@ pub fn update_billing_view(req: UpdateBillingViewRequest) -> UpdateBillingViewRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Billing.UpdateBillingView", method: "Billing/UpdateBillingView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_billing_view_match(f) }, { res, mode => distilled.json_body<UpdateBillingViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -47,6 +47,7 @@ pub fn create_support_permit(req: CreateSupportPermitInput) -> CreateSupportPerm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.CreateSupportPermit", method: "SupportAuthZ/CreateSupportPermit", system: "aws-api", attributes: [("url.template", .Str("/support-permits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_support_permit_match(f) }, { res, mode => distilled.json_body<CreateSupportPermitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn delete_support_permit(req: DeleteSupportPermitInput) -> DeleteSupportPerm
     distilled.push_label(mut target, "supportPermitIdentifier", req.support_permit_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.DeleteSupportPermit", method: "SupportAuthZ/DeleteSupportPermit", system: "aws-api", attributes: [("url.template", .Str("/support-permits/{supportPermitIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportPermitIdentifier", distilled.to_value(req.support_permit_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_support_permit_match(f) }, { res, mode => distilled.json_body<DeleteSupportPermitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn get_action(req: GetActionInput) -> GetActionOutput
     distilled.push_label(mut target, "action", req.action)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.GetAction", method: "SupportAuthZ/GetAction", system: "aws-api", attributes: [("url.template", .Str("/actions/{action}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("action", distilled.to_value(req.action))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_match(f) }, { res, mode => distilled.json_body<GetActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +160,7 @@ pub fn get_support_permit(req: GetSupportPermitInput) -> GetSupportPermitOutput
     distilled.push_label(mut target, "supportPermitIdentifier", req.support_permit_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.GetSupportPermit", method: "SupportAuthZ/GetSupportPermit", system: "aws-api", attributes: [("url.template", .Str("/support-permits/{supportPermitIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("supportPermitIdentifier", distilled.to_value(req.support_permit_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_support_permit_match(f) }, { res, mode => distilled.json_body<GetSupportPermitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn list_actions(req: ListActionsInput) -> ListActionsOutput
     distilled.push_query(mut target, "service", req.r#service)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.ListActions", method: "SupportAuthZ/ListActions", system: "aws-api", attributes: [("url.template", .Str("/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actions_match(f) }, { res, mode => distilled.json_body<ListActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +279,7 @@ pub fn list_support_permit_requests(req: ListSupportPermitRequestsInput) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.ListSupportPermitRequests", method: "SupportAuthZ/ListSupportPermitRequests", system: "aws-api", attributes: [("url.template", .Str("/support-permit-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("supportCaseDisplayId", distilled.told(req.support_case_display_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_support_permit_requests_match(f) }, { res, mode => distilled.json_body<ListSupportPermitRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +356,7 @@ pub fn list_support_permits(req: ListSupportPermitsInput) -> ListSupportPermitsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.ListSupportPermits", method: "SupportAuthZ/ListSupportPermits", system: "aws-api", attributes: [("url.template", .Str("/support-permits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("supportPermitStatuses", distilled.told(req.support_permit_statuses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_support_permits_match(f) }, { res, mode => distilled.json_body<ListSupportPermitsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +426,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.ListTagsForResource", method: "SupportAuthZ/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +467,7 @@ pub fn reject_support_permit_request(req: RejectSupportPermitRequestInput) -> Re
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.RejectSupportPermitRequest", method: "SupportAuthZ/RejectSupportPermitRequest", system: "aws-api", attributes: [("url.template", .Str("/support-permit-requests/{requestArn}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestArn", distilled.to_value(req.request_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_support_permit_request_match(f) }, { res, mode => distilled.json_body<RejectSupportPermitRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +511,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.TagResource", method: "SupportAuthZ/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +549,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportAuthZ.UntagResource", method: "SupportAuthZ/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

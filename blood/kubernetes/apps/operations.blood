@@ -45,6 +45,7 @@ pub fn create_apps_v1_namespaced_controller_revision(req: CreateAppsV1Namespaced
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAppsV1NamespacedControllerRevision", method: "Apps/CreateAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apps_v1_namespaced_controller_revision_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ControllerRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_apps_v1_namespaced_daemon_set(req: CreateAppsV1NamespacedDaemonSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAppsV1NamespacedDaemonSet", method: "Apps/CreateAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apps_v1_namespaced_daemon_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_apps_v1_namespaced_deployment(req: CreateAppsV1NamespacedDeploymen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAppsV1NamespacedDeployment", method: "Apps/CreateAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apps_v1_namespaced_deployment_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn create_apps_v1_namespaced_replica_set(req: CreateAppsV1NamespacedReplicaS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAppsV1NamespacedReplicaSet", method: "Apps/CreateAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apps_v1_namespaced_replica_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn create_apps_v1_namespaced_stateful_set(req: CreateAppsV1NamespacedStatefu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAppsV1NamespacedStatefulSet", method: "Apps/CreateAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apps_v1_namespaced_stateful_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +315,7 @@ pub fn delete_apps_v1_collection_namespaced_controller_revision(req: DeleteAppsV
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1CollectionNamespacedControllerRevision", method: "Apps/DeleteAppsV1CollectionNamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -379,6 +385,7 @@ pub fn delete_apps_v1_collection_namespaced_daemon_set(req: DeleteAppsV1Collecti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1CollectionNamespacedDaemonSet", method: "Apps/DeleteAppsV1CollectionNamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -448,6 +455,7 @@ pub fn delete_apps_v1_collection_namespaced_deployment(req: DeleteAppsV1Collecti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1CollectionNamespacedDeployment", method: "Apps/DeleteAppsV1CollectionNamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -517,6 +525,7 @@ pub fn delete_apps_v1_collection_namespaced_replica_set(req: DeleteAppsV1Collect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1CollectionNamespacedReplicaSet", method: "Apps/DeleteAppsV1CollectionNamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -586,6 +595,7 @@ pub fn delete_apps_v1_collection_namespaced_stateful_set(req: DeleteAppsV1Collec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1CollectionNamespacedStatefulSet", method: "Apps/DeleteAppsV1CollectionNamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -635,6 +645,7 @@ pub fn delete_apps_v1_namespaced_controller_revision(req: DeleteAppsV1Namespaced
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1NamespacedControllerRevision", method: "Apps/DeleteAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_v1_namespaced_controller_revision_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +699,7 @@ pub fn delete_apps_v1_namespaced_daemon_set(req: DeleteAppsV1NamespacedDaemonSet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1NamespacedDaemonSet", method: "Apps/DeleteAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_v1_namespaced_daemon_set_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +753,7 @@ pub fn delete_apps_v1_namespaced_deployment(req: DeleteAppsV1NamespacedDeploymen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1NamespacedDeployment", method: "Apps/DeleteAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_v1_namespaced_deployment_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -794,6 +807,7 @@ pub fn delete_apps_v1_namespaced_replica_set(req: DeleteAppsV1NamespacedReplicaS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1NamespacedReplicaSet", method: "Apps/DeleteAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_v1_namespaced_replica_set_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +861,7 @@ pub fn delete_apps_v1_namespaced_stateful_set(req: DeleteAppsV1NamespacedStatefu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAppsV1NamespacedStatefulSet", method: "Apps/DeleteAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_v1_namespaced_stateful_set_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +880,7 @@ pub fn get_apps_api_group(req: GetAppsAPIGroupRequest) -> IoK8sApimachineryPkgAp
     let target: str = "/apis/apps/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAppsAPIGroup", method: "Apps/GetAppsAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -879,6 +895,7 @@ pub fn get_apps_v1_api_resources(req: GetAppsV1APIResourcesRequest) -> IoK8sApim
     let target: str = "/apis/apps/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAppsV1APIResources", method: "Apps/GetAppsV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -929,6 +946,7 @@ pub fn list_apps_v1_controller_revision_for_all_namespaces(req: ListAppsV1Contro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1ControllerRevisionForAllNamespaces", method: "Apps/ListAppsV1ControllerRevisionForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/controllerrevisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ControllerRevisionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -979,6 +997,7 @@ pub fn list_apps_v1_daemon_set_for_all_namespaces(req: ListAppsV1DaemonSetForAll
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1DaemonSetForAllNamespaces", method: "Apps/ListAppsV1DaemonSetForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/daemonsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1029,6 +1048,7 @@ pub fn list_apps_v1_deployment_for_all_namespaces(req: ListAppsV1DeploymentForAl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1DeploymentForAllNamespaces", method: "Apps/ListAppsV1DeploymentForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DeploymentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1081,6 +1101,7 @@ pub fn list_apps_v1_namespaced_controller_revision(req: ListAppsV1NamespacedCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1NamespacedControllerRevision", method: "Apps/ListAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ControllerRevisionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1133,6 +1154,7 @@ pub fn list_apps_v1_namespaced_daemon_set(req: ListAppsV1NamespacedDaemonSetRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1NamespacedDaemonSet", method: "Apps/ListAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1185,6 +1207,7 @@ pub fn list_apps_v1_namespaced_deployment(req: ListAppsV1NamespacedDeploymentReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1NamespacedDeployment", method: "Apps/ListAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DeploymentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1237,6 +1260,7 @@ pub fn list_apps_v1_namespaced_replica_set(req: ListAppsV1NamespacedReplicaSetRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1NamespacedReplicaSet", method: "Apps/ListAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1289,6 +1313,7 @@ pub fn list_apps_v1_namespaced_stateful_set(req: ListAppsV1NamespacedStatefulSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1NamespacedStatefulSet", method: "Apps/ListAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1339,6 +1364,7 @@ pub fn list_apps_v1_replica_set_for_all_namespaces(req: ListAppsV1ReplicaSetForA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1ReplicaSetForAllNamespaces", method: "Apps/ListAppsV1ReplicaSetForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/replicasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1389,6 +1415,7 @@ pub fn list_apps_v1_stateful_set_for_all_namespaces(req: ListAppsV1StatefulSetFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAppsV1StatefulSetForAllNamespaces", method: "Apps/ListAppsV1StatefulSetForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/statefulsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1443,6 +1470,7 @@ pub fn patch_apps_v1_namespaced_controller_revision(req: PatchAppsV1NamespacedCo
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedControllerRevision", method: "Apps/PatchAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_controller_revision_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ControllerRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1530,7 @@ pub fn patch_apps_v1_namespaced_daemon_set(req: PatchAppsV1NamespacedDaemonSetRe
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedDaemonSet", method: "Apps/PatchAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_daemon_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1591,7 @@ pub fn patch_apps_v1_namespaced_daemon_set_status(req: PatchAppsV1NamespacedDaem
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedDaemonSetStatus", method: "Apps/PatchAppsV1NamespacedDaemonSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_daemon_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1651,7 @@ pub fn patch_apps_v1_namespaced_deployment(req: PatchAppsV1NamespacedDeploymentR
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedDeployment", method: "Apps/PatchAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_deployment_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1681,6 +1712,7 @@ pub fn patch_apps_v1_namespaced_deployment_scale(req: PatchAppsV1NamespacedDeplo
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedDeploymentScale", method: "Apps/PatchAppsV1NamespacedDeploymentScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_deployment_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1741,6 +1773,7 @@ pub fn patch_apps_v1_namespaced_deployment_status(req: PatchAppsV1NamespacedDepl
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedDeploymentStatus", method: "Apps/PatchAppsV1NamespacedDeploymentStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_deployment_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1833,7 @@ pub fn patch_apps_v1_namespaced_replica_set(req: PatchAppsV1NamespacedReplicaSet
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedReplicaSet", method: "Apps/PatchAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_replica_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1860,6 +1894,7 @@ pub fn patch_apps_v1_namespaced_replica_set_scale(req: PatchAppsV1NamespacedRepl
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedReplicaSetScale", method: "Apps/PatchAppsV1NamespacedReplicaSetScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_replica_set_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1955,7 @@ pub fn patch_apps_v1_namespaced_replica_set_status(req: PatchAppsV1NamespacedRep
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedReplicaSetStatus", method: "Apps/PatchAppsV1NamespacedReplicaSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_replica_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1979,6 +2015,7 @@ pub fn patch_apps_v1_namespaced_stateful_set(req: PatchAppsV1NamespacedStatefulS
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedStatefulSet", method: "Apps/PatchAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_stateful_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2039,6 +2076,7 @@ pub fn patch_apps_v1_namespaced_stateful_set_scale(req: PatchAppsV1NamespacedSta
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedStatefulSetScale", method: "Apps/PatchAppsV1NamespacedStatefulSetScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_stateful_set_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2099,6 +2137,7 @@ pub fn patch_apps_v1_namespaced_stateful_set_status(req: PatchAppsV1NamespacedSt
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAppsV1NamespacedStatefulSetStatus", method: "Apps/PatchAppsV1NamespacedStatefulSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_v1_namespaced_stateful_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2129,6 +2168,7 @@ pub fn read_apps_v1_namespaced_controller_revision(req: ReadAppsV1NamespacedCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedControllerRevision", method: "Apps/ReadAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_controller_revision_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ControllerRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2197,7 @@ pub fn read_apps_v1_namespaced_daemon_set(req: ReadAppsV1NamespacedDaemonSetRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedDaemonSet", method: "Apps/ReadAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_daemon_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2186,6 +2227,7 @@ pub fn read_apps_v1_namespaced_daemon_set_status(req: ReadAppsV1NamespacedDaemon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedDaemonSetStatus", method: "Apps/ReadAppsV1NamespacedDaemonSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_daemon_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2214,6 +2256,7 @@ pub fn read_apps_v1_namespaced_deployment(req: ReadAppsV1NamespacedDeploymentReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedDeployment", method: "Apps/ReadAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_deployment_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2286,7 @@ pub fn read_apps_v1_namespaced_deployment_scale(req: ReadAppsV1NamespacedDeploym
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedDeploymentScale", method: "Apps/ReadAppsV1NamespacedDeploymentScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_deployment_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2272,6 +2316,7 @@ pub fn read_apps_v1_namespaced_deployment_status(req: ReadAppsV1NamespacedDeploy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedDeploymentStatus", method: "Apps/ReadAppsV1NamespacedDeploymentStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_deployment_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2345,7 @@ pub fn read_apps_v1_namespaced_replica_set(req: ReadAppsV1NamespacedReplicaSetRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedReplicaSet", method: "Apps/ReadAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_replica_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2329,6 +2375,7 @@ pub fn read_apps_v1_namespaced_replica_set_scale(req: ReadAppsV1NamespacedReplic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedReplicaSetScale", method: "Apps/ReadAppsV1NamespacedReplicaSetScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_replica_set_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2358,6 +2405,7 @@ pub fn read_apps_v1_namespaced_replica_set_status(req: ReadAppsV1NamespacedRepli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedReplicaSetStatus", method: "Apps/ReadAppsV1NamespacedReplicaSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_replica_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2386,6 +2434,7 @@ pub fn read_apps_v1_namespaced_stateful_set(req: ReadAppsV1NamespacedStatefulSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedStatefulSet", method: "Apps/ReadAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_stateful_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2464,7 @@ pub fn read_apps_v1_namespaced_stateful_set_scale(req: ReadAppsV1NamespacedState
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedStatefulSetScale", method: "Apps/ReadAppsV1NamespacedStatefulSetScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_stateful_set_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2494,7 @@ pub fn read_apps_v1_namespaced_stateful_set_status(req: ReadAppsV1NamespacedStat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAppsV1NamespacedStatefulSetStatus", method: "Apps/ReadAppsV1NamespacedStatefulSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_apps_v1_namespaced_stateful_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2493,6 +2544,7 @@ pub fn replace_apps_v1_namespaced_controller_revision(req: ReplaceAppsV1Namespac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedControllerRevision", method: "Apps/ReplaceAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/controllerrevisions/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_controller_revision_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ControllerRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2544,6 +2596,7 @@ pub fn replace_apps_v1_namespaced_daemon_set(req: ReplaceAppsV1NamespacedDaemonS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedDaemonSet", method: "Apps/ReplaceAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_daemon_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2649,7 @@ pub fn replace_apps_v1_namespaced_daemon_set_status(req: ReplaceAppsV1Namespaced
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedDaemonSetStatus", method: "Apps/ReplaceAppsV1NamespacedDaemonSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/daemonsets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_daemon_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1DaemonSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2647,6 +2701,7 @@ pub fn replace_apps_v1_namespaced_deployment(req: ReplaceAppsV1NamespacedDeploym
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedDeployment", method: "Apps/ReplaceAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_deployment_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2754,7 @@ pub fn replace_apps_v1_namespaced_deployment_scale(req: ReplaceAppsV1NamespacedD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedDeploymentScale", method: "Apps/ReplaceAppsV1NamespacedDeploymentScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_deployment_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2807,7 @@ pub fn replace_apps_v1_namespaced_deployment_status(req: ReplaceAppsV1Namespaced
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedDeploymentStatus", method: "Apps/ReplaceAppsV1NamespacedDeploymentStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/deployments/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_deployment_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2802,6 +2859,7 @@ pub fn replace_apps_v1_namespaced_replica_set(req: ReplaceAppsV1NamespacedReplic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedReplicaSet", method: "Apps/ReplaceAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_replica_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2854,6 +2912,7 @@ pub fn replace_apps_v1_namespaced_replica_set_scale(req: ReplaceAppsV1Namespaced
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedReplicaSetScale", method: "Apps/ReplaceAppsV1NamespacedReplicaSetScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_replica_set_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2906,6 +2965,7 @@ pub fn replace_apps_v1_namespaced_replica_set_status(req: ReplaceAppsV1Namespace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedReplicaSetStatus", method: "Apps/ReplaceAppsV1NamespacedReplicaSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/replicasets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_replica_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1ReplicaSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2957,6 +3017,7 @@ pub fn replace_apps_v1_namespaced_stateful_set(req: ReplaceAppsV1NamespacedState
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedStatefulSet", method: "Apps/ReplaceAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_stateful_set_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3009,6 +3070,7 @@ pub fn replace_apps_v1_namespaced_stateful_set_scale(req: ReplaceAppsV1Namespace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedStatefulSetScale", method: "Apps/ReplaceAppsV1NamespacedStatefulSetScale", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}/scale")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_stateful_set_scale_match(f) }, { res, mode => distilled.json_body<IoK8sApiAutoscalingV1Scale>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3061,6 +3123,7 @@ pub fn replace_apps_v1_namespaced_stateful_set_status(req: ReplaceAppsV1Namespac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAppsV1NamespacedStatefulSetStatus", method: "Apps/ReplaceAppsV1NamespacedStatefulSetStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/namespaces/{namespace}/statefulsets/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_apps_v1_namespaced_stateful_set_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAppsV1StatefulSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3117,6 +3180,7 @@ pub fn watch_apps_v1_controller_revision_list_for_all_namespaces(req: WatchAppsV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1ControllerRevisionListForAllNamespaces", method: "Apps/WatchAppsV1ControllerRevisionListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/controllerrevisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3168,6 +3232,7 @@ pub fn watch_apps_v1_daemon_set_list_for_all_namespaces(req: WatchAppsV1DaemonSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1DaemonSetListForAllNamespaces", method: "Apps/WatchAppsV1DaemonSetListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/daemonsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3219,6 +3284,7 @@ pub fn watch_apps_v1_deployment_list_for_all_namespaces(req: WatchAppsV1Deployme
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1DeploymentListForAllNamespaces", method: "Apps/WatchAppsV1DeploymentListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3273,6 +3339,7 @@ pub fn watch_apps_v1_namespaced_controller_revision(req: WatchAppsV1NamespacedCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedControllerRevision", method: "Apps/WatchAppsV1NamespacedControllerRevision", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/controllerrevisions/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3326,6 +3393,7 @@ pub fn watch_apps_v1_namespaced_controller_revision_list(req: WatchAppsV1Namespa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedControllerRevisionList", method: "Apps/WatchAppsV1NamespacedControllerRevisionList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/controllerrevisions")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3380,6 +3448,7 @@ pub fn watch_apps_v1_namespaced_daemon_set(req: WatchAppsV1NamespacedDaemonSetRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedDaemonSet", method: "Apps/WatchAppsV1NamespacedDaemonSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/daemonsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3433,6 +3502,7 @@ pub fn watch_apps_v1_namespaced_daemon_set_list(req: WatchAppsV1NamespacedDaemon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedDaemonSetList", method: "Apps/WatchAppsV1NamespacedDaemonSetList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/daemonsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3487,6 +3557,7 @@ pub fn watch_apps_v1_namespaced_deployment(req: WatchAppsV1NamespacedDeploymentR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedDeployment", method: "Apps/WatchAppsV1NamespacedDeployment", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/deployments/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3540,6 +3611,7 @@ pub fn watch_apps_v1_namespaced_deployment_list(req: WatchAppsV1NamespacedDeploy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedDeploymentList", method: "Apps/WatchAppsV1NamespacedDeploymentList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/deployments")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3594,6 +3666,7 @@ pub fn watch_apps_v1_namespaced_replica_set(req: WatchAppsV1NamespacedReplicaSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedReplicaSet", method: "Apps/WatchAppsV1NamespacedReplicaSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/replicasets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3647,6 +3720,7 @@ pub fn watch_apps_v1_namespaced_replica_set_list(req: WatchAppsV1NamespacedRepli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedReplicaSetList", method: "Apps/WatchAppsV1NamespacedReplicaSetList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/replicasets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3701,6 +3775,7 @@ pub fn watch_apps_v1_namespaced_stateful_set(req: WatchAppsV1NamespacedStatefulS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedStatefulSet", method: "Apps/WatchAppsV1NamespacedStatefulSet", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/statefulsets/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3754,6 +3829,7 @@ pub fn watch_apps_v1_namespaced_stateful_set_list(req: WatchAppsV1NamespacedStat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1NamespacedStatefulSetList", method: "Apps/WatchAppsV1NamespacedStatefulSetList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/namespaces/{namespace}/statefulsets")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3805,6 +3881,7 @@ pub fn watch_apps_v1_replica_set_list_for_all_namespaces(req: WatchAppsV1Replica
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1ReplicaSetListForAllNamespaces", method: "Apps/WatchAppsV1ReplicaSetListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/replicasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -3856,6 +3933,7 @@ pub fn watch_apps_v1_stateful_set_list_for_all_namespaces(req: WatchAppsV1Statef
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAppsV1StatefulSetListForAllNamespaces", method: "Apps/WatchAppsV1StatefulSetListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/apps/v1/watch/statefulsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

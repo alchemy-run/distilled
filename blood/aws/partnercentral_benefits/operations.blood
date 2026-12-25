@@ -41,6 +41,7 @@ pub fn amend_benefit_application(req: AmendBenefitApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.AmendBenefitApplication", method: "PartnerCentralBenefits/AmendBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/AmendBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => amend_benefit_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn associate_benefit_application_resource(req: AssociateBenefitApplicationRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.AssociateBenefitApplicationResource", method: "PartnerCentralBenefits/AssociateBenefitApplicationResource", system: "aws-api", attributes: [("url.template", .Str("/AssociateBenefitApplicationResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_benefit_application_resource_match(f) }, { res, mode => distilled.json_body<AssociateBenefitApplicationResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn cancel_benefit_application(req: CancelBenefitApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.CancelBenefitApplication", method: "PartnerCentralBenefits/CancelBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/CancelBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_benefit_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_benefit_application(req: CreateBenefitApplicationInput) -> CreateB
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.CreateBenefitApplication", method: "PartnerCentralBenefits/CreateBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/CreateBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Email", "FirstName", "LastName", "Phone"], [], []) }
     match move distilled.execute(op, to, call, { f => create_benefit_application_match(f) }, { res, mode => distilled.json_body<CreateBenefitApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +229,7 @@ pub fn disassociate_benefit_application_resource(req: DisassociateBenefitApplica
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.DisassociateBenefitApplicationResource", method: "PartnerCentralBenefits/DisassociateBenefitApplicationResource", system: "aws-api", attributes: [("url.template", .Str("/DisassociateBenefitApplicationResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_benefit_application_resource_match(f) }, { res, mode => distilled.json_body<DisassociateBenefitApplicationResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn get_benefit(req: GetBenefitInput) -> GetBenefitOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.GetBenefit", method: "PartnerCentralBenefits/GetBenefit", system: "aws-api", attributes: [("url.template", .Str("/GetBenefit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_benefit_match(f) }, { res, mode => distilled.json_body<GetBenefitOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +313,7 @@ pub fn get_benefit_allocation(req: GetBenefitAllocationInput) -> GetBenefitAlloc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.GetBenefitAllocation", method: "PartnerCentralBenefits/GetBenefitAllocation", system: "aws-api", attributes: [("url.template", .Str("/GetBenefitAllocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_benefit_allocation_match(f) }, { res, mode => distilled.json_body<GetBenefitAllocationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +355,7 @@ pub fn get_benefit_application(req: GetBenefitApplicationInput) -> GetBenefitApp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.GetBenefitApplication", method: "PartnerCentralBenefits/GetBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/GetBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Email", "FirstName", "LastName", "Phone"], []) }
     match move distilled.execute(op, to, call, { f => get_benefit_application_match(f) }, { res, mode => distilled.json_body<GetBenefitApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +402,7 @@ pub fn list_benefit_allocations(req: ListBenefitAllocationsInput) -> ListBenefit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.ListBenefitAllocations", method: "PartnerCentralBenefits/ListBenefitAllocations", system: "aws-api", attributes: [("url.template", .Str("/ListBenefitAllocations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_benefit_allocations_match(f) }, { res, mode => distilled.json_body<ListBenefitAllocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +485,7 @@ pub fn list_benefit_applications(req: ListBenefitApplicationsInput) -> ListBenef
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.ListBenefitApplications", method: "PartnerCentralBenefits/ListBenefitApplications", system: "aws-api", attributes: [("url.template", .Str("/ListBenefitApplications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_benefit_applications_match(f) }, { res, mode => distilled.json_body<ListBenefitApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +564,7 @@ pub fn list_benefits(req: ListBenefitsInput) -> ListBenefitsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.ListBenefits", method: "PartnerCentralBenefits/ListBenefits", system: "aws-api", attributes: [("url.template", .Str("/ListBenefits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_benefits_match(f) }, { res, mode => distilled.json_body<ListBenefitsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +638,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.ListTagsForResource", method: "PartnerCentralBenefits/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +683,7 @@ pub fn recall_benefit_application(req: RecallBenefitApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.RecallBenefitApplication", method: "PartnerCentralBenefits/RecallBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/RecallBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => recall_benefit_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +726,7 @@ pub fn submit_benefit_application(req: SubmitBenefitApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.SubmitBenefitApplication", method: "PartnerCentralBenefits/SubmitBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/SubmitBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_benefit_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +770,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.TagResource", method: "PartnerCentralBenefits/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +815,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.UntagResource", method: "PartnerCentralBenefits/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -851,6 +867,7 @@ pub fn update_benefit_application(req: UpdateBenefitApplicationInput) -> UpdateB
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PartnerCentralBenefits.UpdateBenefitApplication", method: "PartnerCentralBenefits/UpdateBenefitApplication", system: "aws-api", attributes: [("url.template", .Str("/UpdateBenefitApplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Email", "FirstName", "LastName", "Phone"], [], []) }
     match move distilled.execute(op, to, call, { f => update_benefit_application_match(f) }, { res, mode => distilled.json_body<UpdateBenefitApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -40,6 +40,7 @@ pub fn batch_get_projects_databases_documents(req: BatchGetProjectsDatabasesDocu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.BatchGetProjectsDatabasesDocuments", method: "firestore/BatchGetProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:batchGet")), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<BatchGetDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn batch_write_projects_databases_documents(req: BatchWriteProjectsDatabases
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.BatchWriteProjectsDatabasesDocuments", method: "firestore/BatchWriteProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:batchWrite")), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_write_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<BatchWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn begin_transaction_projects_databases_documents(req: BeginTransactionProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.BeginTransactionProjectsDatabasesDocuments", method: "firestore/BeginTransactionProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:beginTransaction")), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => begin_transaction_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<BeginTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn commit_projects_databases_documents(req: CommitProjectsDatabasesDocuments
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.CommitProjectsDatabasesDocuments", method: "firestore/CommitProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:commit")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<CommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn create_document_projects_databases_documents(req: CreateDocumentProjectsD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.CreateDocumentProjectsDatabasesDocuments", method: "firestore/CreateDocumentProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}/{collectionId}")), ("gcp.collection_id", .Str(req.collection_id.clone())), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("mask.fieldPaths", distilled.told(req.mask_field_paths)), ("requestOptions.requestTags", distilled.told(req.request_options_request_tags)), ("collectionId", distilled.to_value(req.collection_id)), ("parent", distilled.to_value(req.parent)), ("documentId", distilled.told(req.document_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_document_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn create_projects_databases_indexes(req: CreateProjectsDatabasesIndexesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.CreateProjectsDatabasesIndexes", method: "firestore/CreateProjectsDatabasesIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}/indexes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_databases_indexes_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn delete_projects_databases_documents(req: DeleteProjectsDatabasesDocuments
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firestore.DeleteProjectsDatabasesDocuments", method: "firestore/DeleteProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("currentDocument.exists", distilled.told(req.current_document_exists)), ("requestOptions.requestTags", distilled.told(req.request_options_request_tags)), ("currentDocument.updateTime", distilled.told(req.current_document_update_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_databases_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn delete_projects_databases_indexes(req: DeleteProjectsDatabasesIndexesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firestore.DeleteProjectsDatabasesIndexes", method: "firestore/DeleteProjectsDatabasesIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_databases_indexes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +383,7 @@ pub fn execute_pipeline_projects_databases_documents(req: ExecutePipelineProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ExecutePipelineProjectsDatabasesDocuments", method: "firestore/ExecutePipelineProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:executePipeline")), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_pipeline_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<ExecutePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +429,7 @@ pub fn export_documents_projects_databases(req: ExportDocumentsProjectsDatabases
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ExportDocumentsProjectsDatabases", method: "firestore/ExportDocumentsProjectsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}:exportDocuments")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_documents_projects_databases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +472,7 @@ pub fn get_projects_databases_documents(req: GetProjectsDatabasesDocumentsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.GetProjectsDatabasesDocuments", method: "firestore/GetProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readTime", distilled.told(req.read_time)), ("requestOptions.requestTags", distilled.told(req.request_options_request_tags)), ("mask.fieldPaths", distilled.told(req.mask_field_paths)), ("name", distilled.to_value(req.name)), ("transaction", distilled.told(req.transaction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +501,7 @@ pub fn get_projects_databases_indexes(req: GetProjectsDatabasesIndexesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.GetProjectsDatabasesIndexes", method: "firestore/GetProjectsDatabasesIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_databases_indexes_match(f) }, { res, mode => distilled.json_body<GoogleFirestoreAdminV1beta1Index>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +543,7 @@ pub fn import_documents_projects_databases(req: ImportDocumentsProjectsDatabases
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ImportDocumentsProjectsDatabases", method: "firestore/ImportDocumentsProjectsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}:importDocuments")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_documents_projects_databases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +586,7 @@ pub fn list_collection_ids_projects_databases_documents(req: ListCollectionIdsPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ListCollectionIdsProjectsDatabasesDocuments", method: "firestore/ListCollectionIdsProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}:listCollectionIds")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collection_ids_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<ListCollectionIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +646,7 @@ pub fn list_documents_projects_databases_documents(req: ListDocumentsProjectsDat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.ListDocumentsProjectsDatabasesDocuments", method: "firestore/ListDocumentsProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}/{collectionId}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("readTime", distilled.told(req.read_time)), ("showMissing", distilled.told(req.show_missing)), ("pageToken", distilled.told(req.page_token)), ("collectionId", distilled.to_value(req.collection_id)), ("mask.fieldPaths", distilled.told(req.mask_field_paths)), ("recursive", distilled.told(req.recursive)), ("transaction", distilled.told(req.transaction)), ("requestOptions.requestTags", distilled.told(req.request_options_request_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_documents_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<ListDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +703,7 @@ pub fn listen_projects_databases_documents(req: ListenProjectsDatabasesDocuments
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ListenProjectsDatabasesDocuments", method: "firestore/ListenProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:listen")), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => listen_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<ListenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +763,7 @@ pub fn list_projects_databases_documents(req: ListProjectsDatabasesDocumentsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.ListProjectsDatabasesDocuments", method: "firestore/ListProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}/{collectionId}")), ("gcp.collection_id", .Str(req.collection_id.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("readTime", distilled.told(req.read_time)), ("recursive", distilled.told(req.recursive)), ("showMissing", distilled.told(req.show_missing)), ("collectionId", distilled.to_value(req.collection_id)), ("mask.fieldPaths", distilled.told(req.mask_field_paths)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("requestOptions.requestTags", distilled.told(req.request_options_request_tags)), ("pageToken", distilled.told(req.page_token)), ("transaction", distilled.told(req.transaction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<ListDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +818,7 @@ pub fn list_projects_databases_indexes(req: ListProjectsDatabasesIndexesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.ListProjectsDatabasesIndexes", method: "firestore/ListProjectsDatabasesIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}/indexes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_databases_indexes_match(f) }, { res, mode => distilled.json_body<GoogleFirestoreAdminV1beta1ListIndexesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +879,7 @@ pub fn partition_query_projects_databases_documents(req: PartitionQueryProjectsD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.PartitionQueryProjectsDatabasesDocuments", method: "firestore/PartitionQueryProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}:partitionQuery")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partition_query_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<PartitionQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +932,7 @@ pub fn patch_projects_databases_documents(req: PatchProjectsDatabasesDocumentsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.PatchProjectsDatabasesDocuments", method: "firestore/PatchProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("mask.fieldPaths", distilled.told(req.mask_field_paths)), ("name", distilled.to_value(req.name)), ("requestOptions.requestTags", distilled.told(req.request_options_request_tags)), ("currentDocument.updateTime", distilled.told(req.current_document_update_time)), ("currentDocument.exists", distilled.told(req.current_document_exists)), ("updateMask.fieldPaths", distilled.told(req.update_mask_field_paths))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +973,7 @@ pub fn rollback_projects_databases_documents(req: RollbackProjectsDatabasesDocum
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.RollbackProjectsDatabasesDocuments", method: "firestore/RollbackProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:rollback")), ("gcp.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_projects_databases_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1021,7 @@ pub fn run_aggregation_query_projects_databases_documents(req: RunAggregationQue
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.RunAggregationQueryProjectsDatabasesDocuments", method: "firestore/RunAggregationQueryProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}:runAggregationQuery")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_aggregation_query_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<RunAggregationQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1066,7 @@ pub fn run_query_projects_databases_documents(req: RunQueryProjectsDatabasesDocu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.RunQueryProjectsDatabasesDocuments", method: "firestore/RunQueryProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+parent}:runQuery")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_query_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<RunQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1111,7 @@ pub fn write_projects_databases_documents(req: WriteProjectsDatabasesDocumentsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.WriteProjectsDatabasesDocuments", method: "firestore/WriteProjectsDatabasesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta1/{+database}/documents:write")), ("gcp.database", .Str(req.database.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_projects_databases_documents_match(f) }, { res, mode => distilled.json_body<WriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

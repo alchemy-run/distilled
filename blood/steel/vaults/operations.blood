@@ -30,6 +30,7 @@ pub fn create_vault(req: CreateVaultRequest) -> Vault
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.CreateVault", method: "Vaults/CreateVault", system: "steel-api", attributes: [("url.template", .Str("/v1/vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vault_match(f) }, { res, mode => distilled.json_body<Vault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_vault(req: DeleteVaultRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DeleteVault", method: "Vaults/DeleteVault", system: "steel-api", attributes: [("url.template", .Str("/v1/vaults/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vault_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn get_vault(req: GetVaultRequest) -> Vault
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetVault", method: "Vaults/GetVault", system: "steel-api", attributes: [("url.template", .Str("/v1/vaults/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_match(f) }, { res, mode => distilled.json_body<Vault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn list_vaults(req: ListVaultsRequest) -> VaultList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListVaults", method: "Vaults/ListVaults", system: "steel-api", attributes: [("url.template", .Str("/v1/vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vaults_match(f) }, { res, mode => distilled.json_body<VaultList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn update_vault(req: UpdateVaultRequest) -> Vault
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Steel.UpdateVault", method: "Vaults/UpdateVault", system: "steel-api", attributes: [("url.template", .Str("/v1/vaults/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vault_match(f) }, { res, mode => distilled.json_body<Vault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

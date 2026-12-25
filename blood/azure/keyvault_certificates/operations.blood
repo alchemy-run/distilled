@@ -31,6 +31,7 @@ pub fn backup_certificate(req: BackupCertificateRequest) -> BackupCertificateRes
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.BackupCertificate", method: "KeyvaultCertificates/BackupCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/backup")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => backup_certificate_match(f) }, { res, mode => distilled.json_body<BackupCertificateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> CertificateOperation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.CreateCertificate", method: "KeyvaultCertificates/CreateCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/create")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_match(f) }, { res, mode => distilled.json_body<CertificateOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> DeletedCertificateBu
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.DeleteCertificate", method: "KeyvaultCertificates/DeleteCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_match(f) }, { res, mode => distilled.json_body<DeletedCertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn delete_certificate_contacts(req: DeleteCertificateContactsRequest) -> Con
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.DeleteCertificateContacts", method: "KeyvaultCertificates/DeleteCertificateContacts", system: "azure-api", attributes: [("url.template", .Str("/certificates/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_contacts_match(f) }, { res, mode => distilled.json_body<Contacts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn delete_certificate_issuer(req: DeleteCertificateIssuerRequest) -> IssuerB
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.DeleteCertificateIssuer", method: "KeyvaultCertificates/DeleteCertificateIssuer", system: "azure-api", attributes: [("url.template", .Str("/certificates/issuers/{issuerName}")), ("azure.issuer_name", .Str(req.issuer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("issuerName", distilled.to_value(req.issuer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_issuer_match(f) }, { res, mode => distilled.json_body<IssuerBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn delete_certificate_operation(req: DeleteCertificateOperationRequest) -> C
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.DeleteCertificateOperation", method: "KeyvaultCertificates/DeleteCertificateOperation", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/pending")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_operation_match(f) }, { res, mode => distilled.json_body<CertificateOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +257,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> CertificateBundle
         distilled.set_fact(mut facts, "azure.certificate_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificate", method: "KeyvaultCertificates/GetCertificate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name)), ("certificateVersion", distilled.told(req.certificate_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_match(f) }, { res, mode => distilled.json_body<CertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +291,7 @@ pub fn get_certificate_contacts(req: GetCertificateContactsRequest) -> Contacts
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificateContacts", method: "KeyvaultCertificates/GetCertificateContacts", system: "azure-api", attributes: [("url.template", .Str("/certificates/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_contacts_match(f) }, { res, mode => distilled.json_body<Contacts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +326,7 @@ pub fn get_certificate_issuer(req: GetCertificateIssuerRequest) -> IssuerBundle
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificateIssuer", method: "KeyvaultCertificates/GetCertificateIssuer", system: "azure-api", attributes: [("url.template", .Str("/certificates/issuers/{issuerName}")), ("azure.issuer_name", .Str(req.issuer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("issuerName", distilled.to_value(req.issuer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_issuer_match(f) }, { res, mode => distilled.json_body<IssuerBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +364,7 @@ pub fn get_certificate_issuers(req: GetCertificateIssuersRequest) -> Certificate
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificateIssuers", method: "KeyvaultCertificates/GetCertificateIssuers", system: "azure-api", attributes: [("url.template", .Str("/certificates/issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_issuers_match(f) }, { res, mode => distilled.json_body<CertificateIssuerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +433,7 @@ pub fn get_certificate_operation(req: GetCertificateOperationRequest) -> Certifi
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificateOperation", method: "KeyvaultCertificates/GetCertificateOperation", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/pending")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_operation_match(f) }, { res, mode => distilled.json_body<CertificateOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +469,7 @@ pub fn get_certificate_policy(req: GetCertificatePolicyRequest) -> CertificatePo
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificatePolicy", method: "KeyvaultCertificates/GetCertificatePolicy", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/policy")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_policy_match(f) }, { res, mode => distilled.json_body<CertificatePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +510,7 @@ pub fn get_certificates(req: GetCertificatesRequest) -> CertificateListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificates", method: "KeyvaultCertificates/GetCertificates", system: "azure-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("includePending", distilled.told(req.include_pending)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificates_match(f) }, { res, mode => distilled.json_body<CertificateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +584,7 @@ pub fn get_certificate_versions(req: GetCertificateVersionsRequest) -> Certifica
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetCertificateVersions", method: "KeyvaultCertificates/GetCertificateVersions", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/versions")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_versions_match(f) }, { res, mode => distilled.json_body<CertificateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +654,7 @@ pub fn get_deleted_certificate(req: GetDeletedCertificateRequest) -> DeletedCert
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetDeletedCertificate", method: "KeyvaultCertificates/GetDeletedCertificate", system: "azure-api", attributes: [("url.template", .Str("/deletedcertificates/{certificateName}")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deleted_certificate_match(f) }, { res, mode => distilled.json_body<DeletedCertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +697,7 @@ pub fn get_deleted_certificates(req: GetDeletedCertificatesRequest) -> DeletedCe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.GetDeletedCertificates", method: "KeyvaultCertificates/GetDeletedCertificates", system: "azure-api", attributes: [("url.template", .Str("/deletedcertificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("includePending", distilled.told(req.include_pending)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deleted_certificates_match(f) }, { res, mode => distilled.json_body<DeletedCertificateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +780,7 @@ pub fn import_certificate(req: ImportCertificateRequest) -> CertificateBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.ImportCertificate", method: "KeyvaultCertificates/ImportCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/import")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_certificate_match(f) }, { res, mode => distilled.json_body<CertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +825,7 @@ pub fn merge_certificate(req: MergeCertificateRequest) -> CertificateBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.MergeCertificate", method: "KeyvaultCertificates/MergeCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/pending/merge")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_certificate_match(f) }, { res, mode => distilled.json_body<CertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +861,7 @@ pub fn purge_deleted_certificate(req: PurgeDeletedCertificateRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.PurgeDeletedCertificate", method: "KeyvaultCertificates/PurgeDeletedCertificate", system: "azure-api", attributes: [("url.template", .Str("/deletedcertificates/{certificateName}")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_deleted_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +900,7 @@ pub fn recover_deleted_certificate(req: RecoverDeletedCertificateRequest) -> Cer
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.RecoverDeletedCertificate", method: "KeyvaultCertificates/RecoverDeletedCertificate", system: "azure-api", attributes: [("url.template", .Str("/deletedcertificates/{certificateName}/recover")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recover_deleted_certificate_match(f) }, { res, mode => distilled.json_body<CertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +939,7 @@ pub fn restore_certificate(req: RestoreCertificateRequest) -> CertificateBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.RestoreCertificate", method: "KeyvaultCertificates/RestoreCertificate", system: "azure-api", attributes: [("url.template", .Str("/certificates/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_certificate_match(f) }, { res, mode => distilled.json_body<CertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +978,7 @@ pub fn set_certificate_contacts(req: SetCertificateContactsRequest) -> Contacts
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.SetCertificateContacts", method: "KeyvaultCertificates/SetCertificateContacts", system: "azure-api", attributes: [("url.template", .Str("/certificates/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_certificate_contacts_match(f) }, { res, mode => distilled.json_body<Contacts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1021,7 @@ pub fn set_certificate_issuer(req: SetCertificateIssuerRequest) -> IssuerBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.SetCertificateIssuer", method: "KeyvaultCertificates/SetCertificateIssuer", system: "azure-api", attributes: [("url.template", .Str("/certificates/issuers/{issuerName}")), ("azure.issuer_name", .Str(req.issuer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("issuerName", distilled.to_value(req.issuer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_certificate_issuer_match(f) }, { res, mode => distilled.json_body<IssuerBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1072,7 @@ pub fn update_certificate(req: UpdateCertificateRequest) -> CertificateBundle
         distilled.set_fact(mut facts, "azure.certificate_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.UpdateCertificate", method: "KeyvaultCertificates/UpdateCertificate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name)), ("certificateVersion", distilled.told(req.certificate_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_match(f) }, { res, mode => distilled.json_body<CertificateBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1116,7 @@ pub fn update_certificate_issuer(req: UpdateCertificateIssuerRequest) -> IssuerB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.UpdateCertificateIssuer", method: "KeyvaultCertificates/UpdateCertificateIssuer", system: "azure-api", attributes: [("url.template", .Str("/certificates/issuers/{issuerName}")), ("azure.issuer_name", .Str(req.issuer_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("issuerName", distilled.to_value(req.issuer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_issuer_match(f) }, { res, mode => distilled.json_body<IssuerBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1157,7 @@ pub fn update_certificate_operation(req: UpdateCertificateOperationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.UpdateCertificateOperation", method: "KeyvaultCertificates/UpdateCertificateOperation", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/pending")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_operation_match(f) }, { res, mode => distilled.json_body<CertificateOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1204,7 @@ pub fn update_certificate_policy(req: UpdateCertificatePolicyRequest) -> Certifi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultCertificates.UpdateCertificatePolicy", method: "KeyvaultCertificates/UpdateCertificatePolicy", system: "azure-api", attributes: [("url.template", .Str("/certificates/{certificateName}/policy")), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_policy_match(f) }, { res, mode => distilled.json_body<CertificatePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

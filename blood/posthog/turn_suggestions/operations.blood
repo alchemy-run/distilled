@@ -25,6 +25,7 @@ pub fn create_turn_suggestions_resolve(req: CreateTurnSuggestionsResolveRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTurnSuggestionsResolve", method: "TurnSuggestions/CreateTurnSuggestionsResolve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/turn_suggestions/resolve/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ResolveTurnSuggestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn get_turn_suggestions_state(req: GetTurnSuggestionsStateRequest) -> TurnSu
     distilled.push_query(mut target, "task_id", req.task_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTurnSuggestionsState", method: "TurnSuggestions/GetTurnSuggestionsState", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/turn_suggestions/state/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TurnSuggestionState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -50,6 +50,7 @@ pub fn batch_create_user(req: BatchCreateUserRequest) -> BatchCreateUserResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.BatchCreateUser", method: "Wickr/BatchCreateUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token", "firstName", "lastName"], ["firstName", "lastName"], []) }
     match move distilled.execute(op, to, call, { f => batch_create_user_match(f) }, { res, mode => distilled.json_body<BatchCreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn batch_delete_user(req: BatchDeleteUserRequest) -> BatchDeleteUserResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.BatchDeleteUser", method: "Wickr/BatchDeleteUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/batch-delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_user_match(f) }, { res, mode => distilled.json_body<BatchDeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +162,7 @@ pub fn batch_lookup_user_uname(req: BatchLookupUserUnameRequest) -> BatchLookupU
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.BatchLookupUserUname", method: "Wickr/BatchLookupUserUname", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/uname-lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_lookup_user_uname_match(f) }, { res, mode => distilled.json_body<BatchLookupUserUnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +219,7 @@ pub fn batch_reinvite_user(req: BatchReinviteUserRequest) -> BatchReinviteUserRe
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.BatchReinviteUser", method: "Wickr/BatchReinviteUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/re-invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_reinvite_user_match(f) }, { res, mode => distilled.json_body<BatchReinviteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +278,7 @@ pub fn batch_reset_devices_for_user(req: BatchResetDevicesForUserRequest) -> Bat
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.BatchResetDevicesForUser", method: "Wickr/BatchResetDevicesForUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/{userId}/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("userId", distilled.to_value(req.user_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_reset_devices_for_user_match(f) }, { res, mode => distilled.json_body<BatchResetDevicesForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +336,7 @@ pub fn batch_toggle_user_suspend_status(req: BatchToggleUserSuspendStatusRequest
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.BatchToggleUserSuspendStatus", method: "Wickr/BatchToggleUserSuspendStatus", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/toggleSuspend"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("suspend", distilled.to_value(req.suspend)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_toggle_user_suspend_status_match(f) }, { res, mode => distilled.json_body<BatchToggleUserSuspendStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +391,7 @@ pub fn create_bot(req: CreateBotRequest) -> CreateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.CreateBot", method: "Wickr/CreateBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], ["challenge"], [], []) }
     match move distilled.execute(op, to, call, { f => create_bot_match(f) }, { res, mode => distilled.json_body<CreateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +438,7 @@ pub fn create_data_retention_bot(req: CreateDataRetentionBotRequest) -> CreateDa
     target.push("/data-retention-bots")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.CreateDataRetentionBot", method: "Wickr/CreateDataRetentionBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_retention_bot_match(f) }, { res, mode => distilled.json_body<CreateDataRetentionBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +484,7 @@ pub fn create_data_retention_bot_challenge(req: CreateDataRetentionBotChallengeR
     target.push("/data-retention-bots/challenge")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.CreateDataRetentionBotChallenge", method: "Wickr/CreateDataRetentionBotChallenge", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots/challenge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], ["challenge"], []) }
     match move distilled.execute(op, to, call, { f => create_data_retention_bot_challenge_match(f) }, { res, mode => distilled.json_body<CreateDataRetentionBotChallengeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +542,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.CreateNetwork", method: "Wickr/CreateNetwork", system: "aws-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<CreateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +599,7 @@ pub fn create_security_group(req: CreateSecurityGroupRequest) -> CreateSecurityG
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.CreateSecurityGroup", method: "Wickr/CreateSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/security-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_group_match(f) }, { res, mode => distilled.json_body<CreateSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +646,7 @@ pub fn delete_bot(req: DeleteBotRequest) -> DeleteBotResponse
     distilled.push_label(mut target, "botId", req.bot_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.DeleteBot", method: "Wickr/DeleteBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/bots/{botId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_match(f) }, { res, mode => distilled.json_body<DeleteBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +692,7 @@ pub fn delete_data_retention_bot(req: DeleteDataRetentionBotRequest) -> DeleteDa
     target.push("/data-retention-bots")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.DeleteDataRetentionBot", method: "Wickr/DeleteDataRetentionBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_retention_bot_match(f) }, { res, mode => distilled.json_body<DeleteDataRetentionBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +741,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> DeleteNetworkResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.DeleteNetwork", method: "Wickr/DeleteNetwork", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { res, mode => distilled.json_body<DeleteNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +788,7 @@ pub fn delete_security_group(req: DeleteSecurityGroupRequest) -> DeleteSecurityG
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.DeleteSecurityGroup", method: "Wickr/DeleteSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/security-groups/{groupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_group_match(f) }, { res, mode => distilled.json_body<DeleteSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +835,7 @@ pub fn get_bot(req: GetBotRequest) -> GetBotResponse
     distilled.push_label(mut target, "botId", req.bot_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetBot", method: "Wickr/GetBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/bots/{botId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bot_match(f) }, { res, mode => distilled.json_body<GetBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +881,7 @@ pub fn get_bots_count(req: GetBotsCountRequest) -> GetBotsCountResponse
     target.push("/bots/count")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetBotsCount", method: "Wickr/GetBotsCount", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/bots/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bots_count_match(f) }, { res, mode => distilled.json_body<GetBotsCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +927,7 @@ pub fn get_data_retention_bot(req: GetDataRetentionBotRequest) -> GetDataRetenti
     target.push("/data-retention-bots")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetDataRetentionBot", method: "Wickr/GetDataRetentionBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_retention_bot_match(f) }, { res, mode => distilled.json_body<GetDataRetentionBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +973,7 @@ pub fn get_guest_user_history_count(req: GetGuestUserHistoryCountRequest) -> Get
     target.push("/guest-users/count")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetGuestUserHistoryCount", method: "Wickr/GetGuestUserHistoryCount", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/guest-users/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_guest_user_history_count_match(f) }, { res, mode => distilled.json_body<GetGuestUserHistoryCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1018,7 @@ pub fn get_network(req: GetNetworkRequest) -> GetNetworkResponse
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetNetwork", method: "Wickr/GetNetwork", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_match(f) }, { res, mode => distilled.json_body<GetNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1064,7 @@ pub fn get_network_settings(req: GetNetworkSettingsRequest) -> GetNetworkSetting
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetNetworkSettings", method: "Wickr/GetNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_settings_match(f) }, { res, mode => distilled.json_body<GetNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1134,7 @@ pub fn get_oidc_info(req: GetOidcInfoRequest) -> GetOidcInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetOidcInfo", method: "Wickr/GetOidcInfo", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/oidc"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("clientId", distilled.told(req.client_id)), ("code", distilled.told(req.code)), ("grantType", distilled.told(req.grant_type)), ("redirectUri", distilled.told(req.redirect_uri)), ("url", distilled.told(req.url)), ("clientSecret", distilled.told_secret(req.client_secret is .Some(_))), ("codeVerifier", distilled.told(req.code_verifier)), ("certificate", distilled.told(req.certificate))], ["clientSecret"], ["clientSecret", "secret"], []) }
     match move distilled.execute(op, to, call, { f => get_oidc_info_match(f) }, { res, mode => distilled.json_body<GetOidcInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1179,7 @@ pub fn get_opentdf_config(req: GetOpentdfConfigRequest) -> GetOpentdfConfigRespo
     target.push("/tdf")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetOpentdfConfig", method: "Wickr/GetOpentdfConfig", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/tdf"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_opentdf_config_match(f) }, { res, mode => distilled.json_body<GetOpentdfConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1203,6 +1226,7 @@ pub fn get_security_group(req: GetSecurityGroupRequest) -> GetSecurityGroupRespo
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetSecurityGroup", method: "Wickr/GetSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/security-groups/{groupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_group_match(f) }, { res, mode => distilled.json_body<GetSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1272,7 @@ pub fn get_serverless_data_retention_resources(req: GetServerlessDataRetentionRe
     target.push("/data-retention-bots/serverless/resources")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetServerlessDataRetentionResources", method: "Wickr/GetServerlessDataRetentionResources", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots/serverless/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_serverless_data_retention_resources_match(f) }, { res, mode => distilled.json_body<GetServerlessDataRetentionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1300,6 +1325,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetUser", method: "Wickr/GetUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/{userId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("userId", distilled.to_value(req.user_id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], ["firstName", "lastName"], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1371,7 @@ pub fn get_users_count(req: GetUsersCountRequest) -> GetUsersCountResponse
     target.push("/users/count")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.GetUsersCount", method: "Wickr/GetUsersCount", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_count_match(f) }, { res, mode => distilled.json_body<GetUsersCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1408,6 +1435,7 @@ pub fn list_blocked_guest_users(req: ListBlockedGuestUsersRequest) -> ListBlocke
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListBlockedGuestUsers", method: "Wickr/ListBlockedGuestUsers", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/guest-users/blocklist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("maxResults", distilled.told(req.max_results)), ("sortDirection", distilled.told(req.sort_direction)), ("sortFields", distilled.told(req.sort_fields)), ("username", distilled.told(req.username)), ("admin", distilled.told(req.admin)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_blocked_guest_users_match(f) }, { res, mode => distilled.json_body<ListBlockedGuestUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1539,7 @@ pub fn list_bots(req: ListBotsRequest) -> ListBotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListBots", method: "Wickr/ListBots", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sortFields", distilled.told(req.sort_fields)), ("sortDirection", distilled.told(req.sort_direction)), ("displayName", distilled.told(req.display_name)), ("username", distilled.told(req.username)), ("status", distilled.told(req.status)), ("groupId", distilled.told(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bots_match(f) }, { res, mode => distilled.json_body<ListBotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1633,7 @@ pub fn list_devices_for_user(req: ListDevicesForUserRequest) -> ListDevicesForUs
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListDevicesForUser", method: "Wickr/ListDevicesForUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users/{userId}/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("userId", distilled.to_value(req.user_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sortFields", distilled.told(req.sort_fields)), ("sortDirection", distilled.told(req.sort_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_for_user_match(f) }, { res, mode => distilled.json_body<ListDevicesForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1702,6 +1732,7 @@ pub fn list_guest_users(req: ListGuestUsersRequest) -> ListGuestUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListGuestUsers", method: "Wickr/ListGuestUsers", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/guest-users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("maxResults", distilled.told(req.max_results)), ("sortDirection", distilled.told(req.sort_direction)), ("sortFields", distilled.told(req.sort_fields)), ("username", distilled.told(req.username)), ("billingPeriod", distilled.told(req.billing_period)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_guest_users_match(f) }, { res, mode => distilled.json_body<ListGuestUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1820,7 @@ pub fn list_networks(req: ListNetworksRequest) -> ListNetworksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListNetworks", method: "Wickr/ListNetworks", system: "aws-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("sortFields", distilled.told(req.sort_fields)), ("sortDirection", distilled.told(req.sort_direction)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<ListNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1879,6 +1911,7 @@ pub fn list_security_groups(req: ListSecurityGroupsRequest) -> ListSecurityGroup
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListSecurityGroups", method: "Wickr/ListSecurityGroups", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/security-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sortFields", distilled.told(req.sort_fields)), ("sortDirection", distilled.told(req.sort_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_groups_match(f) }, { res, mode => distilled.json_body<ListSecurityGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1972,6 +2005,7 @@ pub fn list_security_group_users(req: ListSecurityGroupUsersRequest) -> ListSecu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListSecurityGroupUsers", method: "Wickr/ListSecurityGroupUsers", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/security-groups/{groupId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("groupId", distilled.to_value(req.group_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sortFields", distilled.told(req.sort_fields)), ("sortDirection", distilled.told(req.sort_direction))], [], ["firstName", "lastName"], []) }
     match move distilled.execute(op, to, call, { f => list_security_group_users_match(f) }, { res, mode => distilled.json_body<ListSecurityGroupUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2083,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListTagsForResource", method: "Wickr/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2121,6 +2156,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.ListUsers", method: "Wickr/ListUsers", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sortFields", distilled.told(req.sort_fields)), ("sortDirection", distilled.told(req.sort_direction)), ("firstName", distilled.told_secret(req.first_name is .Some(_))), ("lastName", distilled.told_secret(req.last_name is .Some(_))), ("username", distilled.told(req.username)), ("status", distilled.told(req.status)), ("groupId", distilled.told(req.group_id))], ["firstName", "lastName"], ["firstName", "lastName"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2244,7 @@ pub fn put_serverless_data_retention_resources(req: PutServerlessDataRetentionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.PutServerlessDataRetentionResources", method: "Wickr/PutServerlessDataRetentionResources", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots/serverless/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_serverless_data_retention_resources_match(f) }, { res, mode => distilled.json_body<PutServerlessDataRetentionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2266,6 +2303,7 @@ pub fn register_oidc_config(req: RegisterOidcConfigRequest) -> RegisterOidcConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.RegisterOidcConfig", method: "Wickr/RegisterOidcConfig", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/oidc/save"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], ["secret"], ["clientSecret", "secret"], []) }
     match move distilled.execute(op, to, call, { f => register_oidc_config_match(f) }, { res, mode => distilled.json_body<RegisterOidcConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2358,7 @@ pub fn register_oidc_config_test(req: RegisterOidcConfigTestRequest) -> Register
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.RegisterOidcConfigTest", method: "Wickr/RegisterOidcConfigTest", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/oidc/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_oidc_config_test_match(f) }, { res, mode => distilled.json_body<RegisterOidcConfigTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2377,6 +2416,7 @@ pub fn register_opentdf_config(req: RegisterOpentdfConfigRequest) -> RegisterOpe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.RegisterOpentdfConfig", method: "Wickr/RegisterOpentdfConfig", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/tdf"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("dryRun", distilled.told(req.dry_run))], ["clientSecret"], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => register_opentdf_config_match(f) }, { res, mode => distilled.json_body<RegisterOpentdfConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2422,6 +2462,7 @@ pub fn register_serverless_data_retention_portfolio(req: RegisterServerlessDataR
     target.push("/data-retention-bots/serverless/portfolio")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.RegisterServerlessDataRetentionPortfolio", method: "Wickr/RegisterServerlessDataRetentionPortfolio", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots/serverless/portfolio"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_serverless_data_retention_portfolio_match(f) }, { res, mode => distilled.json_body<RegisterServerlessDataRetentionPortfolioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2466,6 +2507,7 @@ pub fn start_serverless_data_retention_bot_device(req: StartServerlessDataRetent
     target.push("/data-retention-bots/device/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.StartServerlessDataRetentionBotDevice", method: "Wickr/StartServerlessDataRetentionBotDevice", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots/device/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_serverless_data_retention_bot_device_match(f) }, { res, mode => distilled.json_body<StartServerlessDataRetentionBotDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2558,7 @@ pub fn stop_data_retention_bot_device(req: StopDataRetentionBotDeviceRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.StopDataRetentionBotDevice", method: "Wickr/StopDataRetentionBotDevice", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots/device/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_data_retention_bot_device_match(f) }, { res, mode => distilled.json_body<StopDataRetentionBotDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2609,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.TagResource", method: "Wickr/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2610,6 +2654,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UntagResource", method: "Wickr/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2665,6 +2710,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateBot", method: "Wickr/UpdateBot", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/bots/{botId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("botId", distilled.to_value(req.bot_id))], ["challenge"], [], []) }
     match move distilled.execute(op, to, call, { f => update_bot_match(f) }, { res, mode => distilled.json_body<UpdateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2716,6 +2762,7 @@ pub fn update_data_retention(req: UpdateDataRetentionRequest) -> UpdateDataReten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateDataRetention", method: "Wickr/UpdateDataRetention", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/data-retention-bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_retention_match(f) }, { res, mode => distilled.json_body<UpdateDataRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2768,6 +2815,7 @@ pub fn update_guest_user(req: UpdateGuestUserRequest) -> UpdateGuestUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateGuestUser", method: "Wickr/UpdateGuestUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/guest-users/{usernameHash}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("usernameHash", distilled.to_value(req.username_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_guest_user_match(f) }, { res, mode => distilled.json_body<UpdateGuestUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2823,6 +2871,7 @@ pub fn update_network(req: UpdateNetworkRequest) -> UpdateNetworkResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateNetwork", method: "Wickr/UpdateNetwork", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("X-Client-Token", distilled.told_secret(req.client_token is .Some(_)))], ["X-Client-Token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_match(f) }, { res, mode => distilled.json_body<UpdateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2874,6 +2923,7 @@ pub fn update_network_settings(req: UpdateNetworkSettingsRequest) -> UpdateNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateNetworkSettings", method: "Wickr/UpdateNetworkSettings", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_settings_match(f) }, { res, mode => distilled.json_body<UpdateNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2927,6 +2977,7 @@ pub fn update_security_group(req: UpdateSecurityGroupRequest) -> UpdateSecurityG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateSecurityGroup", method: "Wickr/UpdateSecurityGroup", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/security-groups/{groupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_group_match(f) }, { res, mode => distilled.json_body<UpdateSecurityGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2981,6 +3032,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Wickr.UpdateUser", method: "Wickr/UpdateUser", system: "aws-api", attributes: [("url.template", .Str("/networks/{networkId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], ["firstName", "lastName"], ["firstName", "lastName"], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

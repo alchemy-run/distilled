@@ -41,6 +41,7 @@ pub fn put_action_interactions(req: PutActionInteractionsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeEvents.PutActionInteractions", method: "PersonalizeEvents/PutActionInteractions", system: "aws-api", attributes: [("url.template", .Str("/action-interactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["actionId", "impression", "properties", "userId"], [], []) }
     match move distilled.execute(op, to, call, { f => put_action_interactions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn put_actions(req: PutActionsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeEvents.PutActions", method: "PersonalizeEvents/PutActions", system: "aws-api", attributes: [("url.template", .Str("/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["properties"], [], []) }
     match move distilled.execute(op, to, call, { f => put_actions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn put_events(req: PutEventsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeEvents.PutEvents", method: "PersonalizeEvents/PutEvents", system: "aws-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["eventList", "userId"], [], []) }
     match move distilled.execute(op, to, call, { f => put_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn put_items(req: PutItemsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeEvents.PutItems", method: "PersonalizeEvents/PutItems", system: "aws-api", attributes: [("url.template", .Str("/items"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["properties"], [], []) }
     match move distilled.execute(op, to, call, { f => put_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn put_users(req: PutUsersRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeEvents.PutUsers", method: "PersonalizeEvents/PutUsers", system: "aws-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["properties"], [], []) }
     match move distilled.execute(op, to, call, { f => put_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

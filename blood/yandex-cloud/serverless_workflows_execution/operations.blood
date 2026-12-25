@@ -16,6 +16,7 @@ pub fn get_execution(req: GetExecutionRequest) -> GetExecutionResponse
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetExecution", method: "ExecutionService/GetExecution", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/execution/{executionId}")), ("yandex_cloud.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -32,6 +33,7 @@ pub fn get_history(req: GetHistoryRequest) -> GetHistoryResponse
     target.push("/history")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetHistory", method: "ExecutionService/GetHistory", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/execution/{executionId}/history")), ("yandex_cloud.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn list_executions(req: ListExecutionsRequest) -> ListExecutionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListExecutions", method: "ExecutionService/ListExecutions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/execution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.told(req.workflow_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn stop_execution(req: StopExecutionRequest) -> StopExecutionResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopExecution", method: "ExecutionService/StopExecution", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/execution/{executionId}/stop")), ("yandex_cloud.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn terminate_execution(req: TerminateExecutionRequest) -> TerminateExecution
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.TerminateExecution", method: "ExecutionService/TerminateExecution", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/execution/{executionId}/terminate")), ("yandex_cloud.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<TerminateExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

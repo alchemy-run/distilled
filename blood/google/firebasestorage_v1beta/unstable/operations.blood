@@ -33,6 +33,7 @@ pub fn add_firebase_projects_buckets(req: AddFirebaseProjectsBucketsRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasestorage.AddFirebaseProjectsBuckets", method: "firebasestorage/AddFirebaseProjectsBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+bucket}:addFirebase")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_firebase_projects_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_projects_default_bucket(req: CreateProjectsDefaultBucketRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasestorage.CreateProjectsDefaultBucket", method: "firebasestorage/CreateProjectsDefaultBucket", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+parent}/defaultBucket")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_default_bucket_match(f) }, { res, mode => distilled.json_body<DefaultBucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn delete_default_bucket_projects(req: DeleteDefaultBucketProjectsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasestorage.DeleteDefaultBucketProjects", method: "firebasestorage/DeleteDefaultBucketProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_default_bucket_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn get_default_bucket_projects(req: GetDefaultBucketProjectsRequest) -> Defa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasestorage.GetDefaultBucketProjects", method: "firebasestorage/GetDefaultBucketProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_bucket_projects_match(f) }, { res, mode => distilled.json_body<DefaultBucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn get_projects_buckets(req: GetProjectsBucketsRequest) -> Bucket
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasestorage.GetProjectsBuckets", method: "firebasestorage/GetProjectsBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_buckets_match(f) }, { res, mode => distilled.json_body<Bucket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +207,7 @@ pub fn list_projects_buckets(req: ListProjectsBucketsRequest) -> ListBucketsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasestorage.ListProjectsBuckets", method: "firebasestorage/ListProjectsBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+parent}/buckets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_buckets_match(f) }, { res, mode => distilled.json_body<ListBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +260,7 @@ pub fn remove_firebase_projects_buckets(req: RemoveFirebaseProjectsBucketsReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasestorage.RemoveFirebaseProjectsBuckets", method: "firebasestorage/RemoveFirebaseProjectsBuckets", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasestorage")), ("url.template", .Str("v1beta/{+bucket}:removeFirebase")), ("gcp.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("bucket", distilled.to_value(req.bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_firebase_projects_buckets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

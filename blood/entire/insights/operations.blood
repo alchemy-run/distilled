@@ -39,6 +39,7 @@ pub fn get_change_totals(req: GetChangeTotalsRequest) -> ChangeTotals
     for item in req.change { distilled.push_query(mut target, "change", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeTotals", method: "Insights/GetChangeTotals", system: "entire-api", attributes: [("url.template", .Str("/api/v1/insights/projects/{project_id}/change-totals")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("change", distilled.to_value(req.change))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ChangeTotals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn get_repo_status(req: GetRepoStatusRequest) -> RepoStatus
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoStatus", method: "Insights/GetRepoStatus", system: "entire-api", attributes: [("url.template", .Str("/api/v1/insights/projects/{project_id}/repos/{repo_id}/status")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -117,6 +119,7 @@ pub fn get_single_trail_metrics(req: GetSingleTrailMetricsRequest) -> GetSingleT
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/insights/projects/{project_id}/repos/{repo_id}/trails/{number}/metrics")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.number", .Int(req.number))
     let op = described(distilled.Operation { name: "Entire.GetSingleTrailMetrics", method: "Insights/GetSingleTrailMetrics", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetSingleTrailMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -153,6 +156,7 @@ pub fn get_trail_activity(req: GetTrailActivityRequest) -> TrailActivity
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/insights/projects/{project_id}/repos/{repo_id}/trails/{number}/activity")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.number", .Int(req.number))
     let op = described(distilled.Operation { name: "Entire.GetTrailActivity", method: "Insights/GetTrailActivity", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailActivity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -201,6 +205,7 @@ pub fn get_trail_activity_summary(req: GetTrailActivitySummaryRequest) -> TrailA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailActivitySummary", method: "Insights/GetTrailActivitySummary", system: "entire-api", attributes: [("url.template", .Str("/api/v1/insights/projects/{project_id}/trail-activity-summary")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.told(req.repo_id)), ("repo_id[eq]", distilled.told(req.repo_id_eq_)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailActivitySummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -242,6 +247,7 @@ pub fn get_trail_breakdown(req: GetTrailBreakdownRequest) -> TrailBreakdown
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/insights/projects/{project_id}/repos/{repo_id}/trails/{number}/breakdown")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.number", .Int(req.number))
     let op = described(distilled.Operation { name: "Entire.GetTrailBreakdown", method: "Insights/GetTrailBreakdown", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailBreakdown>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -292,6 +298,7 @@ pub fn get_trail_metrics(req: GetTrailMetricsRequest) -> TrailMetricsPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailMetrics", method: "Insights/GetTrailMetrics", system: "entire-api", attributes: [("url.template", .Str("/api/v1/insights/projects/{project_id}/trail-metrics")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.told(req.repo_id)), ("repo_id[eq]", distilled.told(req.repo_id_eq_)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("has_agent_data", distilled.told(req.has_agent_data)), ("has_activity", distilled.told(req.has_activity)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailMetricsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -360,6 +367,7 @@ pub fn get_trail_stats(req: GetTrailStatsRequest) -> TrailStats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailStats", method: "Insights/GetTrailStats", system: "entire-api", attributes: [("url.template", .Str("/api/v1/insights/projects/{project_id}/repos/{repo_id}/trail-stats")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("bucket", distilled.to_value(req.bucket)), ("since", distilled.to_value(req.since)), ("trail", distilled.told(req.trail)), ("phase", distilled.told(req.phase))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -408,6 +416,7 @@ pub fn get_trail_turns(req: GetTrailTurnsRequest) -> TrailTurns
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/insights/projects/{project_id}/repos/{repo_id}/trails/{number}/turns")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.number", .Int(req.number))
     let op = described(distilled.Operation { name: "Entire.GetTrailTurns", method: "Insights/GetTrailTurns", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("phase", distilled.to_value(req.phase)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailTurns>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

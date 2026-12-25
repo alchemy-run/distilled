@@ -31,6 +31,7 @@ pub fn accept_convo(req: AcceptConvoRequest) -> AcceptConvoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AcceptConvo", method: "ChatConvo/AcceptConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.acceptConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_convo_match(f) }, { res, mode => distilled.json_body<AcceptConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn add_reaction(req: AddReactionRequest) -> AddReactionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AddReaction", method: "ChatConvo/AddReaction", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.addReaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_reaction_match(f) }, { res, mode => distilled.json_body<AddReactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn delete_message_for_self(req: DeleteMessageForSelfRequest) -> DeletedMessa
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteMessageForSelf", method: "ChatConvo/DeleteMessageForSelf", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.deleteMessageForSelf"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_for_self_match(f) }, { res, mode => distilled.json_body<DeletedMessageView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +140,7 @@ pub fn get_convo(req: GetConvoRequest) -> GetConvoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetConvo", method: "ChatConvo/GetConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("convoId", distilled.to_value(req.convo_id)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_convo_match(f) }, { res, mode => distilled.json_body<GetConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +165,7 @@ pub fn get_convo_availability(req: GetConvoAvailabilityRequest) -> GetConvoAvail
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetConvoAvailability", method: "ChatConvo/GetConvoAvailability", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getConvoAvailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("members", distilled.to_value(req.members)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetConvoAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -191,6 +196,7 @@ pub fn get_convo_for_members(req: GetConvoForMembersRequest) -> GetConvoForMembe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetConvoForMembers", method: "ChatConvo/GetConvoForMembers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getConvoForMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("members", distilled.to_value(req.members)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_convo_for_members_match(f) }, { res, mode => distilled.json_body<GetConvoForMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +235,7 @@ pub fn get_convo_members(req: GetConvoMembersRequest) -> GetConvoMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetConvoMembers", method: "ChatConvo/GetConvoMembers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getConvoMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("convoId", distilled.to_value(req.convo_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_convo_members_match(f) }, { res, mode => distilled.json_body<GetConvoMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +293,7 @@ pub fn get_log(req: GetLogRequest) -> GetLogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetLog", method: "ChatConvo/GetLog", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getLog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -350,6 +358,7 @@ pub fn get_messages(req: GetMessagesRequest) -> GetMessagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetMessages", method: "ChatConvo/GetMessages", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("convoId", distilled.to_value(req.convo_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_messages_match(f) }, { res, mode => distilled.json_body<GetMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +420,7 @@ pub fn get_unread_counts(req: GetUnreadCountsRequest) -> GetUnreadCountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetUnreadCounts", method: "ChatConvo/GetUnreadCounts", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.getUnreadCounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeGroupChats", distilled.told(req.include_group_chats)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetUnreadCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -444,6 +454,7 @@ pub fn leave_convo(req: LeaveConvoRequest) -> LeaveConvoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.LeaveConvo", method: "ChatConvo/LeaveConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.leaveConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => leave_convo_match(f) }, { res, mode => distilled.json_body<LeaveConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +486,7 @@ pub fn list_convo_requests(req: ListConvoRequestsRequest) -> ListConvoRequestsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListConvoRequests", method: "ChatConvo/ListConvoRequests", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.listConvoRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListConvoRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -545,6 +557,7 @@ pub fn list_convos(req: ListConvosRequest) -> ListConvosResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListConvos", method: "ChatConvo/ListConvos", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.listConvos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("readState", distilled.told(req.read_state)), ("status", distilled.told(req.status)), ("kind", distilled.told(req.kind)), ("lockStatus", distilled.told(req.lock_status)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListConvosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -610,6 +623,7 @@ pub fn lock_convo(req: LockConvoRequest) -> LockConvoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.LockConvo", method: "ChatConvo/LockConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.lockConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lock_convo_match(f) }, { res, mode => distilled.json_body<LockConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +658,7 @@ pub fn mute_convo(req: MuteConvoRequest) -> MuteConvoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.MuteConvo", method: "ChatConvo/MuteConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.muteConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mute_convo_match(f) }, { res, mode => distilled.json_body<MuteConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +698,7 @@ pub fn remove_reaction(req: RemoveReactionRequest) -> RemoveReactionResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RemoveReaction", method: "ChatConvo/RemoveReaction", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.removeReaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_reaction_match(f) }, { res, mode => distilled.json_body<RemoveReactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +737,7 @@ pub fn send_message(req: SendMessageRequest) -> MessageView
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.SendMessage", method: "ChatConvo/SendMessage", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.sendMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_match(f) }, { res, mode => distilled.json_body<MessageView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +774,7 @@ pub fn send_message_batch(req: SendMessageBatchRequest) -> SendMessageBatchRespo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.SendMessageBatch", method: "ChatConvo/SendMessageBatch", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.sendMessageBatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_batch_match(f) }, { res, mode => distilled.json_body<SendMessageBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +811,7 @@ pub fn unlock_convo(req: UnlockConvoRequest) -> UnlockConvoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UnlockConvo", method: "ChatConvo/UnlockConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.unlockConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlock_convo_match(f) }, { res, mode => distilled.json_body<UnlockConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +846,7 @@ pub fn unmute_convo(req: UnmuteConvoRequest) -> UnmuteConvoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UnmuteConvo", method: "ChatConvo/UnmuteConvo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.unmuteConvo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unmute_convo_match(f) }, { res, mode => distilled.json_body<UnmuteConvoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +874,7 @@ pub fn update_all_read(req: UpdateAllReadRequest) -> UpdateAllReadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateAllRead", method: "ChatConvo/UpdateAllRead", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.updateAllRead"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<UpdateAllReadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -884,6 +905,7 @@ pub fn update_read(req: UpdateReadRequest) -> UpdateReadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateRead", method: "ChatConvo/UpdateRead", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.convo.updateRead"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_read_match(f) }, { res, mode => distilled.json_body<UpdateReadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

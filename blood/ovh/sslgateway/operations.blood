@@ -26,6 +26,7 @@ pub fn confirm_ssl_gateway_termination(req: ConfirmSslGatewayTerminationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmSslGatewayTermination", method: "Sslgateway/ConfirmSslGatewayTermination", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_ssl_gateway_change_contact(req: CreateSslGatewayChangeContactReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSslGatewayChangeContact", method: "Sslgateway/CreateSslGatewayChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn create_ssl_gateway_domain(req: CreateSslGatewayDomainRequest) -> SslGatew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSslGatewayDomain", method: "Sslgateway/CreateSslGatewayDomain", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/domain")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewayDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn create_ssl_gateway_server(req: CreateSslGatewayServerRequest) -> SslGatew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSslGatewayServer", method: "Sslgateway/CreateSslGatewayServer", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/server")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewayServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn delete_ssl_gateway_domain(req: DeleteSslGatewayDomainRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sslGateway/{serviceName}/domain/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSslGatewayDomain", method: "Sslgateway/DeleteSslGatewayDomain", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn delete_ssl_gateway_server(req: DeleteSslGatewayServerRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sslGateway/{serviceName}/server/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSslGatewayServer", method: "Sslgateway/DeleteSslGatewayServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -148,6 +154,7 @@ pub fn get_ssl_gateway(req: GetSslGatewayRequest) -> SslGatewaySslGatewayWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSslGateway", method: "Sslgateway/GetSslGateway", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["metricsToken"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewaySslGatewayWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn get_ssl_gateway_domain(req: GetSslGatewayDomainRequest) -> SslGatewayDoma
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sslGateway/{serviceName}/domain/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSslGatewayDomain", method: "Sslgateway/GetSslGatewayDomain", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewayDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -186,6 +194,7 @@ pub fn get_ssl_gateway_server(req: GetSslGatewayServerRequest) -> SslGatewayServ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sslGateway/{serviceName}/server/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSslGatewayServer", method: "Sslgateway/GetSslGatewayServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewayServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -202,6 +211,7 @@ pub fn get_ssl_gateway_service_infos(req: GetSslGatewayServiceInfosRequest) -> S
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSslGatewayServiceInfos", method: "Sslgateway/GetSslGatewayServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -221,6 +231,7 @@ pub fn get_ssl_gateway_task(req: GetSslGatewayTaskRequest) -> SslGatewayTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sslGateway/{serviceName}/task/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSslGatewayTask", method: "Sslgateway/GetSslGatewayTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewayTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -238,6 +249,7 @@ pub fn list_ssl_gateway(req: ListSslGatewayRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGateway", method: "Sslgateway/ListSslGateway", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -252,6 +264,7 @@ pub fn list_ssl_gateway_available_zones(req: ListSslGatewayAvailableZonesRequest
     let target: str = "/sslGateway/availableZones"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGatewayAvailableZones", method: "Sslgateway/ListSslGatewayAvailableZones", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/availableZones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -268,6 +281,7 @@ pub fn list_ssl_gateway_domain(req: ListSslGatewayDomainRequest) -> Vec<i64>
     target.push("/domain")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGatewayDomain", method: "Sslgateway/ListSslGatewayDomain", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/domain")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -283,6 +297,7 @@ pub fn list_ssl_gateway_eligibility(req: ListSslGatewayEligibilityRequest) -> Ss
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGatewayEligibility", method: "Sslgateway/ListSslGatewayEligibility", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/eligibility"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SslGatewayEligibilityStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -299,6 +314,7 @@ pub fn list_ssl_gateway_nat_ip(req: ListSslGatewayNatIpRequest) -> Vec<SslGatewa
     target.push("/natIp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGatewayNatIp", method: "Sslgateway/ListSslGatewayNatIp", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/natIp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SslGatewayNatIps>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -315,6 +331,7 @@ pub fn list_ssl_gateway_server(req: ListSslGatewayServerRequest) -> Vec<i64>
     target.push("/server")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGatewayServer", method: "Sslgateway/ListSslGatewayServer", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/server")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -331,6 +348,7 @@ pub fn list_ssl_gateway_task(req: ListSslGatewayTaskRequest) -> Vec<i64>
     target.push("/task")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSslGatewayTask", method: "Sslgateway/ListSslGatewayTask", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -358,6 +376,7 @@ pub fn put_ssl_gateway(req: PutSslGatewayRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSslGateway", method: "Sslgateway/PutSslGateway", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -384,6 +403,7 @@ pub fn put_ssl_gateway_server(req: PutSslGatewayServerRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sslGateway/{serviceName}/server/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutSslGatewayServer", method: "Sslgateway/PutSslGatewayServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -406,6 +426,7 @@ pub fn put_ssl_gateway_service_infos(req: PutSslGatewayServiceInfosRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSslGatewayServiceInfos", method: "Sslgateway/PutSslGatewayServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -428,6 +449,7 @@ pub fn renew_ssl_gateway_certificate(req: RenewSslGatewayCertificateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RenewSslGatewayCertificate", method: "Sslgateway/RenewSslGatewayCertificate", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/renewCertificate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -446,6 +468,7 @@ pub fn terminate_ssl_gateway(req: TerminateSslGatewayRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateSslGateway", method: "Sslgateway/TerminateSslGateway", system: "ovh-api", attributes: [("url.template", .Str("/sslGateway/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

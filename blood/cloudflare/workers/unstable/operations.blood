@@ -38,6 +38,7 @@ pub fn create_preview(req: CreatePreviewRequest) -> CreatePreviewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePreview", method: "Workers/CreatePreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("ignore_base_config", distilled.told(req.ignore_base_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_preview_match(f) }, { res, mode => distilled.json_body<CreatePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_preview_deployment(req: CreatePreviewDeploymentRequest) -> CreateP
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePreviewDeployment", method: "Workers/CreatePreviewDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id))], ["jwt", "key_base64", "key_jwk", "text"], ["jwt"], []) }
     match move distilled.execute(op, to, call, { f => create_preview_deployment_match(f) }, { res, mode => distilled.json_body<CreatePreviewDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn create_preview_deployment_profile(req: CreatePreviewDeploymentProfileRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePreviewDeploymentProfile", method: "Workers/CreatePreviewDeploymentProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}/profile")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone())), ("cloudflare.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id)), ("deployment_id", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => cloudflare.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -151,6 +154,7 @@ pub fn create_version_profile(req: CreateVersionProfileRequest, f: ([u8]) -> () 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVersionProfile", method: "Workers/CreateVersionProfile", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.download(op, to, call, { f => cloudflare.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -172,6 +176,7 @@ pub fn delete_preview_deployment(req: DeletePreviewDeploymentRequest) -> DeleteD
     distilled.push_label(mut target, "deployment_id", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePreviewDeployment", method: "Workers/DeletePreviewDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone())), ("cloudflare.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id)), ("deployment_id", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn edit_preview(req: EditPreviewRequest) -> EditPreviewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPreview", method: "Workers/EditPreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_preview_match(f) }, { res, mode => distilled.json_body<EditPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +261,7 @@ pub fn edit_preview_deployment(req: EditPreviewDeploymentRequest) -> EditPreview
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPreviewDeployment", method: "Workers/EditPreviewDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/latest")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id))], ["jwt", "key_base64", "key_jwk", "text"], ["jwt"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditPreviewDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -281,6 +288,7 @@ pub fn get_preview(req: GetPreviewRequest) -> GetPreviewResponse
     distilled.push_label(mut target, "preview_id", req.preview_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPreview", method: "Workers/GetPreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_preview_match(f) }, { res, mode => distilled.json_body<GetPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +325,7 @@ pub fn get_preview_deployment(req: GetPreviewDeploymentRequest) -> GetPreviewDep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPreviewDeployment", method: "Workers/GetPreviewDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone())), ("cloudflare.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id)), ("deployment_id", distilled.to_value(req.deployment_id)), ("include", distilled.told(req.include))], [], ["jwt"], []) }
     match move distilled.execute(op, to, call, { f => get_preview_deployment_match(f) }, { res, mode => distilled.json_body<GetPreviewDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +361,7 @@ priv fn list_preview_deployments_linked(req: ListPreviewDeploymentsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPreviewDeployments", method: "Workers/ListPreviewDeployments", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["jwt"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_preview_deployments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -433,6 +443,7 @@ priv fn list_previews_linked(req: ListPreviewsRequest) -> (Option<Vec<WorkersPre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPreviews", method: "Workers/ListPreviews", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("slug", distilled.told(req.slug)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_previews_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -507,6 +518,7 @@ pub fn update_preview(req: UpdatePreviewRequest) -> UpdatePreviewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePreview", method: "Workers/UpdatePreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id)), ("ignore_base_config", distilled.told(req.ignore_base_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdatePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

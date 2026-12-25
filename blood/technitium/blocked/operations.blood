@@ -23,6 +23,7 @@ pub fn block_zone(req: BlockZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.BlockZone", method: "Service/BlockZone", system: "technitium-api", attributes: [("url.template", .Str("/api/blocked/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_blocked_zone(req: DeleteBlockedZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteBlockedZone", method: "Service/DeleteBlockedZone", system: "technitium-api", attributes: [("url.template", .Str("/api/blocked/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn flush_blocked_zone(req: FlushBlockedZoneRequest) -> ()
     let target: str = "/api/blocked/flush"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.FlushBlockedZone", method: "Service/FlushBlockedZone", system: "technitium-api", attributes: [("url.template", .Str("/api/blocked/flush"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn import_blocked_zones(req: ImportBlockedZonesRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ImportBlockedZones", method: "Service/ImportBlockedZones", system: "technitium-api", attributes: [("url.template", .Str("/api/blocked/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn list_blocked_zones(req: ListBlockedZonesRequest) -> ListBlockedZonesRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListBlockedZones", method: "Service/ListBlockedZones", system: "technitium-api", attributes: [("url.template", .Str("/api/blocked/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListBlockedZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

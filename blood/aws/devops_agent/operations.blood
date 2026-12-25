@@ -52,6 +52,7 @@ pub fn associate_service(req: AssociateServiceInput) -> AssociateServiceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.AssociateService", method: "DevOpsAgent/AssociateService", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], ["customerEmail", "message", "targetAgentSpaceDescription"], ["apiKey", "customerEmail", "message", "targetAgentSpaceDescription", "webhookSecret"], []) }
     match move distilled.execute(op, to, call, { f => associate_service_match(f) }, { res, mode => distilled.json_body<AssociateServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +117,7 @@ pub fn create_agent_space(req: CreateAgentSpaceInput) -> CreateAgentSpaceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreateAgentSpace", method: "DevOpsAgent/CreateAgentSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => create_agent_space_match(f) }, { res, mode => distilled.json_body<CreateAgentSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +179,7 @@ pub fn create_asset(req: CreateAssetRequest) -> CreateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreateAsset", method: "DevOpsAgent/CreateAsset", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_match(f) }, { res, mode => distilled.json_body<CreateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +243,7 @@ pub fn create_asset_file(req: CreateAssetFileRequest) -> CreateAssetFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreateAssetFile", method: "DevOpsAgent/CreateAssetFile", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_file_match(f) }, { res, mode => distilled.json_body<CreateAssetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +307,7 @@ pub fn create_backlog_task(req: CreateBacklogTaskRequest) -> CreateBacklogTaskRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreateBacklogTask", method: "DevOpsAgent/CreateBacklogTask", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backlog_task_match(f) }, { res, mode => distilled.json_body<CreateBacklogTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +365,7 @@ pub fn create_chat(req: CreateChatRequest) -> CreateChatResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreateChat", method: "DevOpsAgent/CreateChat", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/chat/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("userId", distilled.told(req.user_id)), ("userType", distilled.told(req.user_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_chat_match(f) }, { res, mode => distilled.json_body<CreateChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +423,7 @@ pub fn create_private_connection(req: CreatePrivateConnectionInput) -> CreatePri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreatePrivateConnection", method: "DevOpsAgent/CreatePrivateConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/private-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_connection_match(f) }, { res, mode => distilled.json_body<CreatePrivateConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +486,7 @@ pub fn create_trigger(req: CreateTriggerRequest) -> CreateTriggerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.CreateTrigger", method: "DevOpsAgent/CreateTrigger", system: "aws-api", attributes: [("url.template", .Str("/trigger/agent-space/{agentSpaceId}/triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trigger_match(f) }, { res, mode => distilled.json_body<CreateTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +538,7 @@ pub fn delete_agent_space(req: DeleteAgentSpaceInput) -> ()
     distilled.push_label(mut target, "agentSpaceId", req.agent_space_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DeleteAgentSpace", method: "DevOpsAgent/DeleteAgentSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +591,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     distilled.push_label(mut target, "assetId", req.asset_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DeleteAsset", method: "DevOpsAgent/DeleteAsset", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +646,7 @@ pub fn delete_asset_file(req: DeleteAssetFileRequest) -> ()
     distilled.push_greedy_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DeleteAssetFile", method: "DevOpsAgent/DeleteAssetFile", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +698,7 @@ pub fn delete_private_connection(req: DeletePrivateConnectionInput) -> DeletePri
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DeletePrivateConnection", method: "DevOpsAgent/DeletePrivateConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/private-connections/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_connection_match(f) }, { res, mode => distilled.json_body<DeletePrivateConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +751,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> ()
     distilled.push_label(mut target, "triggerId", req.trigger_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DeleteTrigger", method: "DevOpsAgent/DeleteTrigger", system: "aws-api", attributes: [("url.template", .Str("/trigger/agent-space/{agentSpaceId}/triggers/{triggerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trigger_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +802,7 @@ pub fn deregister_service(req: DeregisterServiceInput) -> ()
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DeregisterService", method: "DevOpsAgent/DeregisterService", system: "aws-api", attributes: [("url.template", .Str("/v1/services/{serviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +853,7 @@ pub fn describe_private_connection(req: DescribePrivateConnectionInput) -> Descr
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DescribePrivateConnection", method: "DevOpsAgent/DescribePrivateConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/private-connections/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_private_connection_match(f) }, { res, mode => distilled.json_body<DescribePrivateConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +909,7 @@ pub fn disable_operator_app(req: DisableOperatorAppInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DisableOperatorApp", method: "DevOpsAgent/DisableOperatorApp", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/operator"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("x-amzn-app-auth-flow", distilled.told(req.auth_flow))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_operator_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -948,6 +964,7 @@ pub fn disassociate_service(req: DisassociateServiceInput) -> ()
     distilled.push_label(mut target, "associationId", req.association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.DisassociateService", method: "DevOpsAgent/DisassociateService", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations/{associationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("associationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1028,7 @@ pub fn enable_operator_app(req: EnableOperatorAppInput) -> EnableOperatorAppOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.EnableOperatorApp", method: "DevOpsAgent/EnableOperatorApp", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/operator"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], ["idpClientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => enable_operator_app_match(f) }, { res, mode => distilled.json_body<EnableOperatorAppOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1079,7 @@ pub fn get_account_usage(req: GetAccountUsageInput) -> GetAccountUsageOutput
     let target: str = "/usage/account"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetAccountUsage", method: "DevOpsAgent/GetAccountUsage", system: "aws-api", attributes: [("url.template", .Str("/usage/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_usage_match(f) }, { res, mode => distilled.json_body<GetAccountUsageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1133,7 @@ pub fn get_agent_space(req: GetAgentSpaceInput) -> GetAgentSpaceOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetAgentSpace", method: "DevOpsAgent/GetAgentSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("includedData", distilled.told(req.included_data))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_agent_space_match(f) }, { res, mode => distilled.json_body<GetAgentSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1189,7 @@ pub fn get_asset(req: GetAssetRequest) -> GetAssetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetAsset", method: "DevOpsAgent/GetAsset", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("assetVersion", distilled.told(req.asset_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_match(f) }, { res, mode => distilled.json_body<GetAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1246,7 @@ pub fn get_asset_content(req: GetAssetContentRequest) -> GetAssetContentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetAssetContent", method: "DevOpsAgent/GetAssetContent", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/content"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("assetVersion", distilled.told(req.asset_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_content_match(f) }, { res, mode => distilled.json_body<GetAssetContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1304,7 @@ pub fn get_asset_file(req: GetAssetFileRequest) -> GetAssetFileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetAssetFile", method: "DevOpsAgent/GetAssetFile", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("path", distilled.to_value(req.path)), ("assetVersion", distilled.told(req.asset_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_file_match(f) }, { res, mode => distilled.json_body<GetAssetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1357,7 @@ pub fn get_association(req: GetAssociationInput) -> GetAssociationOutput
     distilled.push_label(mut target, "associationId", req.association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetAssociation", method: "DevOpsAgent/GetAssociation", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations/{associationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("associationId", distilled.to_value(req.association_id))], [], ["customerEmail", "message", "targetAgentSpaceDescription"], []) }
     match move distilled.execute(op, to, call, { f => get_association_match(f) }, { res, mode => distilled.json_body<GetAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1410,7 @@ pub fn get_backlog_task(req: GetBacklogTaskRequest) -> GetBacklogTaskResponse
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetBacklogTask", method: "DevOpsAgent/GetBacklogTask", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/tasks/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backlog_task_match(f) }, { res, mode => distilled.json_body<GetBacklogTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1439,6 +1464,7 @@ pub fn get_chat(req: GetChatRequest) -> GetChatResponse
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetChat", method: "DevOpsAgent/GetChat", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/chat/get/{executionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_match(f) }, { res, mode => distilled.json_body<GetChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1516,7 @@ pub fn get_operator_app(req: GetOperatorAppInput) -> GetOperatorAppOutput
     target.push("/operator")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetOperatorApp", method: "DevOpsAgent/GetOperatorApp", system: "aws-api", attributes: [("url.template", .Str("/v2/agentspaces/{agentSpaceId}/operator"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operator_app_match(f) }, { res, mode => distilled.json_body<GetOperatorAppOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1572,7 @@ pub fn get_recommendation(req: GetRecommendationRequest) -> GetRecommendationRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetRecommendation", method: "DevOpsAgent/GetRecommendation", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/recommendations/{recommendationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("recommendationId", distilled.to_value(req.recommendation_id)), ("recommendationVersion", distilled.told(req.recommendation_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_match(f) }, { res, mode => distilled.json_body<GetRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1623,7 @@ pub fn get_service(req: GetServiceInput) -> GetServiceOutput
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetService", method: "DevOpsAgent/GetService", system: "aws-api", attributes: [("url.template", .Str("/v1/services/{serviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], ["customHeaders", "description"], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<GetServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1647,6 +1676,7 @@ pub fn get_trigger(req: GetTriggerRequest) -> GetTriggerResponse
     distilled.push_label(mut target, "triggerId", req.trigger_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.GetTrigger", method: "DevOpsAgent/GetTrigger", system: "aws-api", attributes: [("url.template", .Str("/trigger/agent-space/{agentSpaceId}/triggers/{triggerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trigger_match(f) }, { res, mode => distilled.json_body<GetTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1735,7 @@ pub fn list_agent_spaces(req: ListAgentSpacesInput) -> ListAgentSpacesOutput
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListAgentSpaces", method: "DevOpsAgent/ListAgentSpaces", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("includedData", distilled.told(req.included_data))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_agent_spaces_match(f) }, { res, mode => distilled.json_body<ListAgentSpacesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1832,7 @@ pub fn list_asset_files(req: ListAssetFilesRequest) -> ListAssetFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListAssetFiles", method: "DevOpsAgent/ListAssetFiles", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("assetVersion", distilled.told(req.asset_version)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_files_match(f) }, { res, mode => distilled.json_body<ListAssetFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1933,7 @@ pub fn list_assets(req: ListAssetsRequest) -> ListAssetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListAssets", method: "DevOpsAgent/ListAssets", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetType", distilled.told(req.asset_type)), ("updatedAfter", distilled.told(req.updated_after)), ("updatedBefore", distilled.told(req.updated_before)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1990,6 +2023,7 @@ pub fn list_asset_types(req: ListAssetTypesRequest) -> ListAssetTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListAssetTypes", method: "DevOpsAgent/ListAssetTypes", system: "aws-api", attributes: [("url.template", .Str("/asset/types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_types_match(f) }, { res, mode => distilled.json_body<ListAssetTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2083,6 +2117,7 @@ pub fn list_asset_versions(req: ListAssetVersionsRequest) -> ListAssetVersionsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListAssetVersions", method: "DevOpsAgent/ListAssetVersions", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_versions_match(f) }, { res, mode => distilled.json_body<ListAssetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2177,6 +2212,7 @@ pub fn list_associations(req: ListAssociationsInput) -> ListAssociationsOutput
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListAssociations", method: "DevOpsAgent/ListAssociations", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("filterServiceTypes", distilled.told(req.filter_service_types))], [], ["customerEmail", "message", "targetAgentSpaceDescription"], []) }
     match move distilled.execute(op, to, call, { f => list_associations_match(f) }, { res, mode => distilled.json_body<ListAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2272,6 +2308,7 @@ pub fn list_backlog_tasks(req: ListBacklogTasksRequest) -> ListBacklogTasksRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListBacklogTasks", method: "DevOpsAgent/ListBacklogTasks", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/tasks/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backlog_tasks_match(f) }, { res, mode => distilled.json_body<ListBacklogTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2406,7 @@ pub fn list_chats(req: ListChatsRequest) -> ListChatsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListChats", method: "DevOpsAgent/ListChats", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/chat/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("userId", distilled.told(req.user_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("archiveStatus", distilled.told(req.archive_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chats_match(f) }, { res, mode => distilled.json_body<ListChatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2466,7 @@ pub fn list_executions(req: ListExecutionsRequest) -> ListExecutionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListExecutions", method: "DevOpsAgent/ListExecutions", system: "aws-api", attributes: [("url.template", .Str("/journal/agent-space/{agentSpaceId}/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2561,7 @@ pub fn list_goals(req: ListGoalsRequest) -> ListGoalsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListGoals", method: "DevOpsAgent/ListGoals", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/goals/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_goals_match(f) }, { res, mode => distilled.json_body<ListGoalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2657,7 @@ pub fn list_journal_records(req: ListJournalRecordsRequest) -> ListJournalRecord
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListJournalRecords", method: "DevOpsAgent/ListJournalRecords", system: "aws-api", attributes: [("url.template", .Str("/journal/agent-space/{agentSpaceId}/journalRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_journal_records_match(f) }, { res, mode => distilled.json_body<ListJournalRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2708,6 +2749,7 @@ pub fn list_pending_messages(req: ListPendingMessagesRequest) -> ListPendingMess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListPendingMessages", method: "DevOpsAgent/ListPendingMessages", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/pendingMessages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pending_messages_match(f) }, { res, mode => distilled.json_body<ListPendingMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2757,6 +2799,7 @@ pub fn list_private_connections(req: ListPrivateConnectionsInput) -> ListPrivate
     let target: str = "/v1/private-connections"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListPrivateConnections", method: "DevOpsAgent/ListPrivateConnections", system: "aws-api", attributes: [("url.template", .Str("/v1/private-connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_private_connections_match(f) }, { res, mode => distilled.json_body<ListPrivateConnectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2819,6 +2862,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListRecommendations", method: "DevOpsAgent/ListRecommendations", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/recommendations/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => distilled.json_body<ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2877,6 +2921,7 @@ pub fn list_services(req: ListServicesInput) -> ListServicesOutput
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListServices", method: "DevOpsAgent/ListServices", system: "aws-api", attributes: [("url.template", .Str("/v1/services/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("filterServiceType", distilled.told(req.filter_service_type))], [], ["customHeaders", "description"], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2961,6 +3006,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListTagsForResource", method: "DevOpsAgent/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3021,6 +3067,7 @@ pub fn list_triggers(req: ListTriggersRequest) -> ListTriggersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListTriggers", method: "DevOpsAgent/ListTriggers", system: "aws-api", attributes: [("url.template", .Str("/trigger/agent-space/{agentSpaceId}/triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_triggers_match(f) }, { res, mode => distilled.json_body<ListTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3155,7 @@ pub fn list_webhooks(req: ListWebhooksInput) -> ListWebhooksOutput
     target.push("/webhooks/list")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ListWebhooks", method: "DevOpsAgent/ListWebhooks", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations/{associationId}/webhooks/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("associationId", distilled.to_value(req.association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3170,6 +3218,7 @@ pub fn register_service(req: RegisterServiceInput) -> RegisterServiceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.RegisterService", method: "DevOpsAgent/RegisterService", system: "aws-api", attributes: [("url.template", .Str("/v1/register/{service}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("service", distilled.to_value(req.r#service))], ["apiKey", "apiKeyValue", "authorizationConfig", "clientId", "clientSecret", "customHeaders", "description", "exchangeParameters", "headers", "tokenValue"], [], []) }
     match move distilled.execute(op, to, call, { f => register_service_match(f) }, { res, mode => distilled.json_body<RegisterServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3234,6 +3283,7 @@ pub fn send_message(req: SendMessageRequest, f: (move SendMessageEvents) -> () f
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.SendMessage", method: "DevOpsAgent/SendMessage", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/chat/sendMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.stream<SendMessageEvents>(op, to, call, { f => send_message_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -3290,6 +3340,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.TagResource", method: "DevOpsAgent/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3341,6 +3392,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UntagResource", method: "DevOpsAgent/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3401,6 +3453,7 @@ pub fn update_agent_space(req: UpdateAgentSpaceInput) -> UpdateAgentSpaceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateAgentSpace", method: "DevOpsAgent/UpdateAgentSpace", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], ["description"], ["description"], []) }
     match move distilled.execute(op, to, call, { f => update_agent_space_match(f) }, { res, mode => distilled.json_body<UpdateAgentSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3465,6 +3518,7 @@ pub fn update_approval_action(req: UpdateApprovalActionRequest) -> UpdateApprova
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateApprovalAction", method: "DevOpsAgent/UpdateApprovalAction", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/approvals/{approvalId}/update-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("approvalId", distilled.to_value(req.approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_approval_action_match(f) }, { res, mode => distilled.json_body<UpdateApprovalActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3526,6 +3580,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> UpdateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateAsset", method: "DevOpsAgent/UpdateAsset", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_match(f) }, { res, mode => distilled.json_body<UpdateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3589,6 +3644,7 @@ pub fn update_asset_file(req: UpdateAssetFileRequest) -> UpdateAssetFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateAssetFile", method: "DevOpsAgent/UpdateAssetFile", system: "aws-api", attributes: [("url.template", .Str("/asset/agent-space/{agentSpaceId}/assets/{assetId}/files/{path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("assetId", distilled.to_value(req.asset_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_file_match(f) }, { res, mode => distilled.json_body<UpdateAssetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3651,6 +3707,7 @@ pub fn update_association(req: UpdateAssociationInput) -> UpdateAssociationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateAssociation", method: "DevOpsAgent/UpdateAssociation", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations/{associationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("associationId", distilled.to_value(req.association_id))], ["customerEmail", "message", "targetAgentSpaceDescription"], ["apiKey", "customerEmail", "message", "targetAgentSpaceDescription", "webhookSecret"], []) }
     match move distilled.execute(op, to, call, { f => update_association_match(f) }, { res, mode => distilled.json_body<UpdateAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3711,6 +3768,7 @@ pub fn update_backlog_task(req: UpdateBacklogTaskRequest) -> UpdateBacklogTaskRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateBacklogTask", method: "DevOpsAgent/UpdateBacklogTask", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/tasks/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_backlog_task_match(f) }, { res, mode => distilled.json_body<UpdateBacklogTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3774,6 +3832,7 @@ pub fn update_chat(req: UpdateChatRequest) -> UpdateChatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateChat", method: "DevOpsAgent/UpdateChat", system: "aws-api", attributes: [("url.template", .Str("/agents/agent-space/{agentSpaceId}/chat/{executionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chat_match(f) }, { res, mode => distilled.json_body<UpdateChatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3834,6 +3893,7 @@ pub fn update_goal(req: UpdateGoalRequest) -> UpdateGoalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateGoal", method: "DevOpsAgent/UpdateGoal", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/goals/{goalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("goalId", distilled.to_value(req.goal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_goal_match(f) }, { res, mode => distilled.json_body<UpdateGoalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3891,6 +3951,7 @@ pub fn update_operator_app_idp_config(req: UpdateOperatorAppIdpConfigInput) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateOperatorAppIdpConfig", method: "DevOpsAgent/UpdateOperatorAppIdpConfig", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/operator/idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], ["idpClientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_operator_app_idp_config_match(f) }, { res, mode => distilled.json_body<UpdateOperatorAppIdpConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3948,6 +4009,7 @@ pub fn update_private_connection_certificate(req: UpdatePrivateConnectionCertifi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdatePrivateConnectionCertificate", method: "DevOpsAgent/UpdatePrivateConnectionCertificate", system: "aws-api", attributes: [("url.template", .Str("/v1/private-connections/{name}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_private_connection_certificate_match(f) }, { res, mode => distilled.json_body<UpdatePrivateConnectionCertificateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4009,6 +4071,7 @@ pub fn update_recommendation(req: UpdateRecommendationRequest) -> UpdateRecommen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateRecommendation", method: "DevOpsAgent/UpdateRecommendation", system: "aws-api", attributes: [("url.template", .Str("/backlog/agent-space/{agentSpaceId}/recommendations/{recommendationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("recommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recommendation_match(f) }, { res, mode => distilled.json_body<UpdateRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4069,6 +4132,7 @@ pub fn update_trigger(req: UpdateTriggerRequest) -> UpdateTriggerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.UpdateTrigger", method: "DevOpsAgent/UpdateTrigger", system: "aws-api", attributes: [("url.template", .Str("/trigger/agent-space/{agentSpaceId}/triggers/{triggerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trigger_match(f) }, { res, mode => distilled.json_body<UpdateTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4121,6 +4185,7 @@ pub fn validate_aws_associations(req: ValidateAwsAssociationsInput) -> ()
     target.push("/associations/validate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DevOpsAgent.ValidateAwsAssociations", method: "DevOpsAgent/ValidateAwsAssociations", system: "aws-api", attributes: [("url.template", .Str("/v1/agentspaces/{agentSpaceId}/associations/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentSpaceId", distilled.to_value(req.agent_space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_aws_associations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

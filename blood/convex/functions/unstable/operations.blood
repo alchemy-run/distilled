@@ -41,6 +41,7 @@ pub fn evaluate_push(req: EvaluatePushRequest) -> EvaluatePushResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.EvaluatePush", method: "ConvexFunctions/EvaluatePush", system: "convex-api", attributes: [("url.template", .Str("/deploy2/evaluate_push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey"], [], []) }
     match move distilled.execute(op, to, call, { f => evaluate_push_match(f) }, { res, mode => distilled.json_body<EvaluatePushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn evaluate_schema(req: EvaluateSchemaRequest) -> EvaluateSchemaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.EvaluateSchema", method: "ConvexFunctions/EvaluateSchema", system: "convex-api", attributes: [("url.template", .Str("/deploy2/evaluate_schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey"], [], []) }
     match move distilled.execute(op, to, call, { f => evaluate_schema_match(f) }, { res, mode => distilled.json_body<EvaluateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn finish_push(req: FinishPushRequest) -> FinishPushResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.FinishPush", method: "ConvexFunctions/FinishPush", system: "convex-api", attributes: [("url.template", .Str("/deploy2/finish_push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey", "applicationID", "domain", "environmentVariables", "issuer", "jwks"], ["added", "removed"], []) }
     match move distilled.execute(op, to, call, { f => finish_push_match(f) }, { res, mode => distilled.json_body<FinishPushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn get_config_hashes(req: GetConfigHashesRequest) -> GetConfigHashesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.GetConfigHashes", method: "ConvexFunctions/GetConfigHashes", system: "convex-api", attributes: [("url.template", .Str("/get_config_hashes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey"], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_hashes_match(f) }, { res, mode => distilled.json_body<GetConfigHashesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +210,7 @@ pub fn report_push_completed(req: ReportPushCompletedRequest) -> Option<std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.ReportPushCompleted", method: "ConvexFunctions/ReportPushCompleted", system: "convex-api", attributes: [("url.template", .Str("/deploy2/report_push_completed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey"], [], []) }
     match move distilled.execute(op, to, call, { f => report_push_completed_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn start_push(req: StartPushRequest) -> StartPushResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.StartPush", method: "ConvexFunctions/StartPush", system: "convex-api", attributes: [("url.template", .Str("/deploy2/start_push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey"], ["applicationID", "domain", "environmentVariables", "issuer", "jwks"], []) }
     match move distilled.execute(op, to, call, { f => start_push_match(f) }, { res, mode => distilled.json_body<StartPushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn wait_for_schema(req: WaitForSchemaRequest) -> SchemaStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.WaitForSchema", method: "ConvexFunctions/WaitForSchema", system: "convex-api", attributes: [("url.template", .Str("/deploy2/wait_for_schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminKey"], [], []) }
     match move distilled.execute(op, to, call, { f => wait_for_schema_match(f) }, { res, mode => distilled.json_body<SchemaStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

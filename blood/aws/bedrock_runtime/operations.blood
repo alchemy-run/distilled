@@ -48,6 +48,7 @@ pub fn apply_guardrail(req: ApplyGuardrailRequest) -> ApplyGuardrailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.ApplyGuardrail", method: "BedrockRuntime/ApplyGuardrail", system: "aws-api", attributes: [("url.template", .Str("/guardrail/{guardrailIdentifier}/version/{guardrailVersion}/apply"))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailIdentifier", distilled.to_value(req.guardrail_identifier)), ("guardrailVersion", distilled.to_value(req.guardrail_version))], ["image"], ["logic", "naturalLanguage", "text"], []) }
     match move distilled.execute(op, to, call, { f => apply_guardrail_match(f) }, { res, mode => distilled.json_body<ApplyGuardrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +165,7 @@ pub fn converse(req: ConverseRequest) -> ConverseResponse
         distilled.push_fact(mut facts, "aws.bedrock.guardrail.id", distilled.to_value(v), "/guardrailIdentifier", .Plain)
     }
     let op = described(distilled.Operation { name: distilled.span_name("chat {gen_ai.request.model}", facts) ?? "BedrockRuntime.Converse", method: "BedrockRuntime/Converse", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], ["error", "image", "promptVariables", "reasoningContent", "requestMetadata", "source", "structure"], ["error", "image", "logic", "naturalLanguage", "reasoningContent", "source", "text"], []) }
     match move distilled.execute_noting(op, to, call, { f => converse_match(f) }, { res, mode => distilled.json_body<ConverseResponse>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         distilled.set_fact(mut facts, "gen_ai.response.finish_reasons", .Strs([value.stop_reason.to_str()]))
@@ -297,6 +299,7 @@ pub fn converse_stream(req: ConverseStreamRequest, f: (move ConverseStreamOutput
         distilled.push_fact(mut facts, "aws.bedrock.guardrail.id", distilled.to_value(v), "/guardrailIdentifier", .Plain)
     }
     let op = described(distilled.Operation { name: distilled.span_name("chat {gen_ai.request.model}", facts) ?? "BedrockRuntime.ConverseStream", method: "BedrockRuntime/ConverseStream", system: "aws-api", attributes: facts, until_read: true, stream_member: "stream", first_item: .Some("gen_ai.response.time_to_first_chunk"), item_facts: [distilled.ItemFact { at: "/metadata/usage/inputTokens", name: "gen_ai.usage.input_tokens", how: .Plain }, distilled.ItemFact { at: "/metadata/usage/outputTokens", name: "gen_ai.usage.output_tokens", how: .Plain }, distilled.ItemFact { at: "/metadata/usage/cacheReadInputTokens", name: "gen_ai.usage.cache_read.input_tokens", how: .NonZero }, distilled.ItemFact { at: "/metadata/usage/cacheWriteInputTokens", name: "gen_ai.usage.cache_write.input_tokens", how: .NonZero }, distilled.ItemFact { at: "/messageStop/stopReason", name: "gen_ai.response.finish_reasons", how: .List }] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], ["error", "image", "promptVariables", "reasoningContent", "requestMetadata", "source", "structure"], ["error", "logic", "naturalLanguage", "reasoningContent", "source", "text"], []) }
     match move distilled.stream<ConverseStreamOutput>(op, to, call, { f => converse_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -362,6 +365,7 @@ pub fn count_tokens(req: CountTokensRequest) -> CountTokensResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.CountTokens", method: "BedrockRuntime/CountTokens", system: "aws-api", attributes: [("url.template", .Str("/model/{modelId}/count-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], ["body", "error", "image", "reasoningContent", "source"], [], []) }
     match move distilled.execute(op, to, call, { f => count_tokens_match(f) }, { res, mode => distilled.json_body<CountTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +402,7 @@ pub fn get_async_invoke(req: GetAsyncInvokeRequest) -> GetAsyncInvokeResponse
     distilled.push_label(mut target, "invocationArn", req.invocation_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.GetAsyncInvoke", method: "BedrockRuntime/GetAsyncInvoke", system: "aws-api", attributes: [("url.template", .Str("/async-invoke/{invocationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("invocationArn", distilled.to_value(req.invocation_arn))], [], ["failureMessage"], []) }
     match move distilled.execute(op, to, call, { f => get_async_invoke_match(f) }, { res, mode => distilled.json_body<GetAsyncInvokeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +447,7 @@ pub fn invoke_guardrail_checks(req: InvokeGuardrailChecksRequest) -> InvokeGuard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.InvokeGuardrailChecks", method: "BedrockRuntime/InvokeGuardrailChecks", system: "aws-api", attributes: [("url.template", .Str("/guardrail-checks/invoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["text"], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_guardrail_checks_match(f) }, { res, mode => distilled.json_body<InvokeGuardrailChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +544,7 @@ pub fn invoke_model(req: InvokeModelRequest, f: ([u8]) -> () fails E) -> http.Cl
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.InvokeModel", method: "BedrockRuntime/InvokeModel", system: "aws-api", attributes: [("url.template", .Str("/model/{modelId}/invoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Content-Type", distilled.told(req.content_type)), ("Accept", distilled.told(req.accept)), ("modelId", distilled.to_value(req.model_id)), ("X-Amzn-Bedrock-Trace", distilled.told(req.trace)), ("X-Amzn-Bedrock-GuardrailIdentifier", distilled.told(req.guardrail_identifier)), ("X-Amzn-Bedrock-GuardrailVersion", distilled.told(req.guardrail_version)), ("X-Amzn-Bedrock-PerformanceConfig-Latency", distilled.told(req.performance_config_latency)), ("X-Amzn-Bedrock-Service-Tier", distilled.told(req.service_tier)), ("X-Amzn-Bedrock-Request-Metadata", distilled.told_secret(req.request_metadata is .Some(_))), ("X-Amzn-Bedrock-ProjectIdentifier", distilled.told(req.project_identifier))], ["*"], ["*"], [("Content-Type", "content-type"), ("X-Amzn-Bedrock-PerformanceConfig-Latency", "x-amzn-bedrock-performanceconfig-latency"), ("X-Amzn-Bedrock-Service-Tier", "x-amzn-bedrock-service-tier")]) }
     match move distilled.download(op, to, call, { f => invoke_model_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -600,6 +607,7 @@ pub fn invoke_model_with_bidirectional_stream(req: InvokeModelWithBidirectionalS
     headers.push(("Content-Type", "application/vnd.amazon.eventstream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.InvokeModelWithBidirectionalStream", method: "BedrockRuntime/InvokeModelWithBidirectionalStream", system: "aws-api", attributes: [("url.template", .Str("/model/{modelId}/invoke-with-bidirectional-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("modelId", distilled.to_value(req.model_id))], ["chunk"], ["chunk"], []) }
     match move distilled.stream<InvokeModelWithBidirectionalStreamOutput>(op, to, call, { f => invoke_model_with_bidirectional_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -709,6 +717,7 @@ pub fn invoke_model_with_response_stream(req: InvokeModelWithResponseStreamReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.InvokeModelWithResponseStream", method: "BedrockRuntime/InvokeModelWithResponseStream", system: "aws-api", attributes: [("url.template", .Str("/model/{modelId}/invoke-with-response-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Content-Type", distilled.told(req.content_type)), ("X-Amzn-Bedrock-Accept", distilled.told(req.accept)), ("modelId", distilled.to_value(req.model_id)), ("X-Amzn-Bedrock-Trace", distilled.told(req.trace)), ("X-Amzn-Bedrock-GuardrailIdentifier", distilled.told(req.guardrail_identifier)), ("X-Amzn-Bedrock-GuardrailVersion", distilled.told(req.guardrail_version)), ("X-Amzn-Bedrock-PerformanceConfig-Latency", distilled.told(req.performance_config_latency)), ("X-Amzn-Bedrock-Service-Tier", distilled.told(req.service_tier)), ("X-Amzn-Bedrock-Request-Metadata", distilled.told_secret(req.request_metadata is .Some(_))), ("X-Amzn-Bedrock-ProjectIdentifier", distilled.told(req.project_identifier))], ["*"], ["chunk"], [("X-Amzn-Bedrock-Content-Type", "x-amzn-bedrock-content-type"), ("X-Amzn-Bedrock-PerformanceConfig-Latency", "x-amzn-bedrock-performanceconfig-latency"), ("X-Amzn-Bedrock-Service-Tier", "x-amzn-bedrock-service-tier")]) }
     match move distilled.stream<ResponseStream>(op, to, call, { f => invoke_model_with_response_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -770,6 +779,7 @@ pub fn list_async_invokes(req: ListAsyncInvokesRequest) -> ListAsyncInvokesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.ListAsyncInvokes", method: "BedrockRuntime/ListAsyncInvokes", system: "aws-api", attributes: [("url.template", .Str("/async-invoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("submitTimeAfter", distilled.told(req.submit_time_after)), ("submitTimeBefore", distilled.told(req.submit_time_before)), ("statusEquals", distilled.told(req.status_equals)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order))], [], ["failureMessage"], []) }
     match move distilled.execute(op, to, call, { f => list_async_invokes_match(f) }, { res, mode => distilled.json_body<ListAsyncInvokesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +873,7 @@ pub fn start_async_invoke(req: StartAsyncInvokeRequest) -> StartAsyncInvokeRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "BedrockRuntime.StartAsyncInvoke", method: "BedrockRuntime/StartAsyncInvoke", system: "aws-api", attributes: [("url.template", .Str("/async-invoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["modelInput"], [], []) }
     match move distilled.execute(op, to, call, { f => start_async_invoke_match(f) }, { res, mode => distilled.json_body<StartAsyncInvokeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

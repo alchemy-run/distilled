@@ -39,6 +39,7 @@ pub fn activate_projects_locations_datasets_consent_stores_consents(req: Activat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ActivateProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/ActivateProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<Consent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn analyze_entities_projects_locations_services_nlp(req: AnalyzeEntitiesProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.AnalyzeEntitiesProjectsLocationsServicesNlp", method: "healthcare/AnalyzeEntitiesProjectsLocationsServicesNlp", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+nlpService}:analyzeEntities")), ("gcp.nlp_service", .Str(req.nlp_service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("nlpService", distilled.to_value(req.nlp_service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => analyze_entities_projects_locations_services_nlp_match(f) }, { res, mode => distilled.json_body<AnalyzeEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn apply_admin_consents_projects_locations_datasets_fhir_stores(req: ApplyAd
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ApplyAdminConsentsProjectsLocationsDatasetsFhirStores", method: "healthcare/ApplyAdminConsentsProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:applyAdminConsents")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_admin_consents_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn apply_consents_projects_locations_datasets_fhir_stores(req: ApplyConsents
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ApplyConsentsProjectsLocationsDatasetsFhirStores", method: "healthcare/ApplyConsentsProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:applyConsents")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_consents_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +226,7 @@ pub fn archive_projects_locations_datasets_consent_stores_user_data_mappings(req
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ArchiveProjectsLocationsDatasetsConsentStoresUserDataMappings", method: "healthcare/ArchiveProjectsLocationsDatasetsConsentStoresUserDataMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:archive")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_projects_locations_datasets_consent_stores_user_data_mappings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn binary_vread_projects_locations_datasets_fhir_stores_fhir(req: BinaryVrea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.Binary_vreadProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/Binary_vreadProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => binary_vread_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn bulk_delete_projects_locations_datasets_fhir_stores(req: BulkDeleteProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.BulkDeleteProjectsLocationsDatasetsFhirStores", method: "healthcare/BulkDeleteProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:bulkDelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +377,7 @@ pub fn bulk_export_group_projects_locations_datasets_fhir_stores(req: BulkExport
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.BulkExportGroupProjectsLocationsDatasetsFhirStores", method: "healthcare/BulkExportGroupProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/$$export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("organizeOutputBy", distilled.told(req.organize_output_by)), ("outputFormat", distilled.told(req.output_format)), ("_since", distilled.told(req.since)), ("_type", distilled.told(req.r#type)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_export_group_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +436,7 @@ pub fn bulk_export_projects_locations_datasets_fhir_stores_fhir(req: BulkExportP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.BulkExportProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/BulkExportProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/fhir/$$export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("_type", distilled.told(req.r#type)), ("outputFormat", distilled.told(req.output_format)), ("_since", distilled.told(req.since)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_export_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +479,7 @@ pub fn cancel_projects_locations_datasets_operations(req: CancelProjectsLocation
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CancelProjectsLocationsDatasetsOperations", method: "healthcare/CancelProjectsLocationsDatasetsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_datasets_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +520,7 @@ pub fn capabilities_projects_locations_datasets_fhir_stores_fhir(req: Capabiliti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.CapabilitiesProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/CapabilitiesProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/fhir/metadata")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => capabilities_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +562,7 @@ pub fn check_data_access_projects_locations_datasets_consent_stores(req: CheckDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CheckDataAccessProjectsLocationsDatasetsConsentStores", method: "healthcare/CheckDataAccessProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+consentStore}:checkDataAccess")), ("gcp.consent_store", .Str(req.consent_store.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("consentStore", distilled.to_value(req.consent_store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_data_access_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<CheckDataAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +606,7 @@ pub fn conditional_delete_projects_locations_datasets_fhir_stores_fhir(req: Cond
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ConditionalDeleteProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/{+type}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.type", .Str(req.r#type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conditional_delete_projects_locations_datasets_fhir_stores_fhir_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +665,7 @@ pub fn conditional_patch_projects_locations_datasets_fhir_stores_fhir(req: Condi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ConditionalPatchProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ConditionalPatchProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/{+type}")), ("gcp.type", .Str(req.r#type.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("type", distilled.to_value(req.r#type)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conditional_patch_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +728,7 @@ pub fn conditional_update_projects_locations_datasets_fhir_stores_fhir(req: Cond
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ConditionalUpdateProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/{+type}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.type", .Str(req.r#type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conditional_update_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +763,7 @@ pub fn consent_enforcement_status_projects_locations_datasets_fhir_stores_fhir(r
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.Consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/Consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/$$consent-enforcement-status")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => consent_enforcement_status_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +825,7 @@ pub fn create_binary_projects_locations_datasets_fhir_stores_fhir(req: CreateBin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateBinaryProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/CreateBinaryProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/Binary")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_binary_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +874,7 @@ pub fn create_projects_locations_datasets(req: CreateProjectsLocationsDatasetsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasets", method: "healthcare/CreateProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/datasets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.told(req.dataset_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +921,7 @@ pub fn create_projects_locations_datasets_consent_stores(req: CreateProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsConsentStores", method: "healthcare/CreateProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/consentStores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("consentStoreId", distilled.told(req.consent_store_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<ConsentStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +969,7 @@ pub fn create_projects_locations_datasets_consent_stores_attribute_definitions(r
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsConsentStoresAttributeDefinitions", method: "healthcare/CreateProjectsLocationsDatasetsConsentStoresAttributeDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/attributeDefinitions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("attributeDefinitionId", distilled.told(req.attribute_definition_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_consent_stores_attribute_definitions_match(f) }, { res, mode => distilled.json_body<AttributeDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1016,7 @@ pub fn create_projects_locations_datasets_consent_stores_consent_artifacts(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsConsentStoresConsentArtifacts", method: "healthcare/CreateProjectsLocationsDatasetsConsentStoresConsentArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/consentArtifacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_consent_stores_consent_artifacts_match(f) }, { res, mode => distilled.json_body<ConsentArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1065,7 @@ pub fn create_projects_locations_datasets_consent_stores_consents(req: CreatePro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/CreateProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/consents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<Consent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1110,7 @@ pub fn create_projects_locations_datasets_consent_stores_user_data_mappings(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsConsentStoresUserDataMappings", method: "healthcare/CreateProjectsLocationsDatasetsConsentStoresUserDataMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/userDataMappings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_consent_stores_user_data_mappings_match(f) }, { res, mode => distilled.json_body<UserDataMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1134,6 +1157,7 @@ pub fn create_projects_locations_datasets_dicom_stores(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsDicomStores", method: "healthcare/CreateProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomStores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomStoreId", distilled.told(req.dicom_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<DicomStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1213,7 @@ pub fn create_projects_locations_datasets_fhir_stores(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsFhirStores", method: "healthcare/CreateProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhirStores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fhirStoreId", distilled.told(req.fhir_store_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<FhirStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1276,7 @@ pub fn create_projects_locations_datasets_fhir_stores_fhir(req: CreateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/CreateProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/{+type}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.type", .Str(req.r#type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1323,7 @@ pub fn create_projects_locations_datasets_hl7_v2_stores(req: CreateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/CreateProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/hl7V2Stores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("hl7V2StoreId", distilled.told(req.hl7_v2_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Hl7V2Store>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1366,7 @@ pub fn create_projects_locations_datasets_hl7_v2_stores_messages(req: CreateProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.CreateProjectsLocationsDatasetsHl7V2StoresMessages", method: "healthcare/CreateProjectsLocationsDatasetsHl7V2StoresMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/messages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_datasets_hl7_v2_stores_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1414,7 @@ pub fn deidentify_projects_locations_datasets(req: DeidentifyProjectsLocationsDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.DeidentifyProjectsLocationsDatasets", method: "healthcare/DeidentifyProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+sourceDataset}:deidentify")), ("gcp.source_dataset", .Str(req.source_dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sourceDataset", distilled.to_value(req.source_dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deidentify_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1463,7 @@ pub fn deidentify_projects_locations_datasets_dicom_stores(req: DeidentifyProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.DeidentifyProjectsLocationsDatasetsDicomStores", method: "healthcare/DeidentifyProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+sourceStore}:deidentify")), ("gcp.source_store", .Str(req.source_store.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sourceStore", distilled.to_value(req.source_store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deidentify_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1481,6 +1511,7 @@ pub fn deidentify_projects_locations_datasets_fhir_stores(req: DeidentifyProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.DeidentifyProjectsLocationsDatasetsFhirStores", method: "healthcare/DeidentifyProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+sourceStore}:deidentify")), ("gcp.source_store", .Str(req.source_store.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sourceStore", distilled.to_value(req.source_store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deidentify_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1517,6 +1548,7 @@ pub fn delete_fhir_operation_projects_locations_datasets_fhir_stores_operations(
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteFhirOperationProjectsLocationsDatasetsFhirStoresOperations", method: "healthcare/DeleteFhirOperationProjectsLocationsDatasetsFhirStoresOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fhir_operation_projects_locations_datasets_fhir_stores_operations_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1582,7 @@ pub fn delete_projects_locations_datasets(req: DeleteProjectsLocationsDatasetsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasets", method: "healthcare/DeleteProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1582,6 +1615,7 @@ pub fn delete_projects_locations_datasets_consent_stores(req: DeleteProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsConsentStores", method: "healthcare/DeleteProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_consent_stores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1615,6 +1649,7 @@ pub fn delete_projects_locations_datasets_consent_stores_attribute_definitions(r
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsConsentStoresAttributeDefinitions", method: "healthcare/DeleteProjectsLocationsDatasetsConsentStoresAttributeDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_consent_stores_attribute_definitions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1648,6 +1683,7 @@ pub fn delete_projects_locations_datasets_consent_stores_consent_artifacts(req: 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsConsentStoresConsentArtifacts", method: "healthcare/DeleteProjectsLocationsDatasetsConsentStoresConsentArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_consent_stores_consent_artifacts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1682,6 +1718,7 @@ pub fn delete_projects_locations_datasets_consent_stores_consents(req: DeletePro
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/DeleteProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_consent_stores_consents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1751,7 @@ pub fn delete_projects_locations_datasets_consent_stores_user_data_mappings(req:
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsConsentStoresUserDataMappings", method: "healthcare/DeleteProjectsLocationsDatasetsConsentStoresUserDataMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_consent_stores_user_data_mappings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1784,7 @@ pub fn delete_projects_locations_datasets_dicom_stores(req: DeleteProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsDicomStores", method: "healthcare/DeleteProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_dicom_stores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1785,6 +1824,7 @@ pub fn delete_projects_locations_datasets_dicom_stores_studies(req: DeleteProjec
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsDicomStoresStudies", method: "healthcare/DeleteProjectsLocationsDatasetsDicomStoresStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_dicom_stores_studies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1864,7 @@ pub fn delete_projects_locations_datasets_dicom_stores_studies_series(req: Delet
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsDicomStoresStudiesSeries", method: "healthcare/DeleteProjectsLocationsDatasetsDicomStoresStudiesSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_dicom_stores_studies_series_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1904,7 @@ pub fn delete_projects_locations_datasets_dicom_stores_studies_series_instances(
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", method: "healthcare/DeleteProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_dicom_stores_studies_series_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1895,6 +1937,7 @@ pub fn delete_projects_locations_datasets_fhir_stores(req: DeleteProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsFhirStores", method: "healthcare/DeleteProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_fhir_stores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1935,6 +1978,7 @@ pub fn delete_projects_locations_datasets_fhir_stores_fhir(req: DeleteProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/DeleteProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2011,7 @@ pub fn delete_projects_locations_datasets_hl7_v2_stores(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/DeleteProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_hl7_v2_stores_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1999,6 +2044,7 @@ pub fn delete_projects_locations_datasets_hl7_v2_stores_messages(req: DeleteProj
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteProjectsLocationsDatasetsHl7V2StoresMessages", method: "healthcare/DeleteProjectsLocationsDatasetsHl7V2StoresMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_datasets_hl7_v2_stores_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2079,7 @@ pub fn delete_revision_projects_locations_datasets_consent_stores_consents(req: 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.DeleteRevisionProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/DeleteRevisionProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:deleteRevision")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_revision_projects_locations_datasets_consent_stores_consents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2080,6 +2127,7 @@ pub fn evaluate_user_consents_projects_locations_datasets_consent_stores(req: Ev
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.EvaluateUserConsentsProjectsLocationsDatasetsConsentStores", method: "healthcare/EvaluateUserConsentsProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+consentStore}:evaluateUserConsents")), ("gcp.consent_store", .Str(req.consent_store.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("consentStore", distilled.to_value(req.consent_store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => evaluate_user_consents_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<EvaluateUserConsentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2149,6 +2197,7 @@ pub fn execute_bundle_projects_locations_datasets_fhir_stores_fhir(req: ExecuteB
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ExecuteBundleProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ExecuteBundleProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_bundle_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2184,6 +2233,7 @@ pub fn explain_data_access_projects_locations_datasets_fhir_stores(req: ExplainD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ExplainDataAccessProjectsLocationsDatasetsFhirStores", method: "healthcare/ExplainDataAccessProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:explainDataAccess")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("resourceId", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => explain_data_access_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<ExplainDataAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2226,6 +2276,7 @@ pub fn export_projects_locations_datasets_dicom_stores(req: ExportProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ExportProjectsLocationsDatasetsDicomStores", method: "healthcare/ExportProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2329,7 @@ pub fn export_projects_locations_datasets_fhir_stores(req: ExportProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ExportProjectsLocationsDatasetsFhirStores", method: "healthcare/ExportProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2326,6 +2378,7 @@ pub fn export_projects_locations_datasets_hl7_v2_stores(req: ExportProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ExportProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/ExportProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2365,6 +2418,7 @@ pub fn get_bulkdata_projects_locations_datasets_dicom_stores_studies_series_inst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesBulkdata", method: "healthcare/GetBulkdataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesBulkdata", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bulkdata_projects_locations_datasets_dicom_stores_studies_series_instances_bulkdata_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2394,6 +2448,7 @@ pub fn get_dicom_store_metrics_projects_locations_datasets_dicom_stores(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStores", method: "healthcare/GetDICOMStoreMetricsProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:getDICOMStoreMetrics")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dicom_store_metrics_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<DicomStoreMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2431,6 +2486,7 @@ pub fn get_fhir_operation_status_projects_locations_datasets_fhir_stores_operati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperations", method: "healthcare/GetFhirOperationStatusProjectsLocationsDatasetsFhirStoresOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fhir_operation_status_projects_locations_datasets_fhir_stores_operations_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2460,6 +2516,7 @@ pub fn get_fhir_store_metrics_projects_locations_datasets_fhir_stores(req: GetFH
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStores", method: "healthcare/GetFHIRStoreMetricsProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:getFHIRStoreMetrics")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fhir_store_metrics_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<FhirStoreMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2496,6 +2553,7 @@ pub fn get_frames_projects_locations_datasets_dicom_stores_studies_series_instan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFrames", method: "healthcare/GetFramesProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFrames", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_frames_projects_locations_datasets_dicom_stores_studies_series_instances_frames_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2525,6 +2583,7 @@ pub fn get_hl7v2_store_metrics_projects_locations_datasets_hl7_v2_stores(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/GetHL7v2StoreMetricsProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:getHL7v2StoreMetrics")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hl7v2_store_metrics_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Hl7V2StoreMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2617,7 @@ pub fn get_iam_policy_projects_locations_datasets(req: GetIamPolicyProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetIamPolicyProjectsLocationsDatasets", method: "healthcare/GetIamPolicyProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2591,6 +2651,7 @@ pub fn get_iam_policy_projects_locations_datasets_consent_stores(req: GetIamPoli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetIamPolicyProjectsLocationsDatasetsConsentStores", method: "healthcare/GetIamPolicyProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2624,6 +2685,7 @@ pub fn get_iam_policy_projects_locations_datasets_data_mapper_workspaces(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces", method: "healthcare/GetIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_datasets_data_mapper_workspaces_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2657,6 +2719,7 @@ pub fn get_iam_policy_projects_locations_datasets_dicom_stores(req: GetIamPolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetIamPolicyProjectsLocationsDatasetsDicomStores", method: "healthcare/GetIamPolicyProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2690,6 +2753,7 @@ pub fn get_iam_policy_projects_locations_datasets_fhir_stores(req: GetIamPolicyP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetIamPolicyProjectsLocationsDatasetsFhirStores", method: "healthcare/GetIamPolicyProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2723,6 +2787,7 @@ pub fn get_iam_policy_projects_locations_datasets_hl7_v2_stores(req: GetIamPolic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetIamPolicyProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/GetIamPolicyProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2761,6 +2826,7 @@ pub fn get_instance_projects_locations_datasets_dicom_stores_studies_series_inst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", method: "healthcare/GetInstanceProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_projects_locations_datasets_dicom_stores_studies_series_instances_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2798,6 +2864,7 @@ pub fn get_metadata_projects_locations_datasets_dicom_stores_studies(req: GetMet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetMetadataProjectsLocationsDatasetsDicomStoresStudies", method: "healthcare/GetMetadataProjectsLocationsDatasetsDicomStoresStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_projects_locations_datasets_dicom_stores_studies_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2835,6 +2902,7 @@ pub fn get_metadata_projects_locations_datasets_dicom_stores_studies_series(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeries", method: "healthcare/GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_projects_locations_datasets_dicom_stores_studies_series_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2940,7 @@ pub fn get_metadata_projects_locations_datasets_dicom_stores_studies_series_inst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", method: "healthcare/GetMetadataProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_projects_locations_datasets_dicom_stores_studies_series_instances_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2900,6 +2969,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocations", method: "healthcare/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2928,6 +2998,7 @@ pub fn get_projects_locations_datasets(req: GetProjectsLocationsDatasetsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasets", method: "healthcare/GetProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2956,6 +3027,7 @@ pub fn get_projects_locations_datasets_consent_stores(req: GetProjectsLocationsD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsConsentStores", method: "healthcare/GetProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<ConsentStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2984,6 +3056,7 @@ pub fn get_projects_locations_datasets_consent_stores_attribute_definitions(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsConsentStoresAttributeDefinitions", method: "healthcare/GetProjectsLocationsDatasetsConsentStoresAttributeDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_consent_stores_attribute_definitions_match(f) }, { res, mode => distilled.json_body<AttributeDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3012,6 +3085,7 @@ pub fn get_projects_locations_datasets_consent_stores_consent_artifacts(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsConsentStoresConsentArtifacts", method: "healthcare/GetProjectsLocationsDatasetsConsentStoresConsentArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_consent_stores_consent_artifacts_match(f) }, { res, mode => distilled.json_body<ConsentArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3041,6 +3115,7 @@ pub fn get_projects_locations_datasets_consent_stores_consents(req: GetProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/GetProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<Consent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3144,7 @@ pub fn get_projects_locations_datasets_consent_stores_user_data_mappings(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsConsentStoresUserDataMappings", method: "healthcare/GetProjectsLocationsDatasetsConsentStoresUserDataMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_consent_stores_user_data_mappings_match(f) }, { res, mode => distilled.json_body<UserDataMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3097,6 +3173,7 @@ pub fn get_projects_locations_datasets_dicom_stores(req: GetProjectsLocationsDat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsDicomStores", method: "healthcare/GetProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<DicomStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3125,6 +3202,7 @@ pub fn get_projects_locations_datasets_fhir_stores(req: GetProjectsLocationsData
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsFhirStores", method: "healthcare/GetProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<FhirStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3153,6 +3231,7 @@ pub fn get_projects_locations_datasets_hl7_v2_stores(req: GetProjectsLocationsDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/GetProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Hl7V2Store>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3184,6 +3263,7 @@ pub fn get_projects_locations_datasets_hl7_v2_stores_messages(req: GetProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsHl7V2StoresMessages", method: "healthcare/GetProjectsLocationsDatasetsHl7V2StoresMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_hl7_v2_stores_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3213,6 +3293,7 @@ pub fn get_projects_locations_datasets_operations(req: GetProjectsLocationsDatas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetProjectsLocationsDatasetsOperations", method: "healthcare/GetProjectsLocationsDatasetsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_datasets_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3253,6 +3334,7 @@ pub fn get_rendered_projects_locations_datasets_dicom_stores_studies_series_inst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", method: "healthcare/GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("viewport", distilled.told(req.viewport)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rendered_projects_locations_datasets_dicom_stores_studies_series_instances_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3293,6 +3375,7 @@ pub fn get_rendered_projects_locations_datasets_dicom_stores_studies_series_inst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFrames", method: "healthcare/GetRenderedProjectsLocationsDatasetsDicomStoresStudiesSeriesInstancesFrames", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("viewport", distilled.told(req.viewport)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rendered_projects_locations_datasets_dicom_stores_studies_series_instances_frames_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3322,6 +3405,7 @@ pub fn get_series_metrics_projects_locations_datasets_dicom_stores_dicom_web_stu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeries", method: "healthcare/GetSeriesMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+series}:getSeriesMetrics")), ("gcp.series", .Str(req.series.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("series", distilled.to_value(req.series))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_series_metrics_projects_locations_datasets_dicom_stores_dicom_web_studies_series_match(f) }, { res, mode => distilled.json_body<SeriesMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3359,6 +3443,7 @@ pub fn get_series_projects_locations_datasets_dicom_stores_studies_series(req: G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeries", method: "healthcare/GetSeriesProjectsLocationsDatasetsDicomStoresStudiesSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_series_projects_locations_datasets_dicom_stores_studies_series_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3388,6 +3473,7 @@ pub fn get_storage_info_projects_locations_datasets_dicom_stores_dicom_web_studi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesInstances", method: "healthcare/GetStorageInfoProjectsLocationsDatasetsDicomStoresDicomWebStudiesSeriesInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:getStorageInfo")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_info_projects_locations_datasets_dicom_stores_dicom_web_studies_series_instances_match(f) }, { res, mode => distilled.json_body<StorageInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3417,6 +3503,7 @@ pub fn get_study_metrics_projects_locations_datasets_dicom_stores_dicom_web_stud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudies", method: "healthcare/GetStudyMetricsProjectsLocationsDatasetsDicomStoresDicomWebStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+study}:getStudyMetrics")), ("gcp.study", .Str(req.study.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("study", distilled.to_value(req.study))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_study_metrics_projects_locations_datasets_dicom_stores_dicom_web_studies_match(f) }, { res, mode => distilled.json_body<StudyMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3540,7 @@ pub fn get_study_projects_locations_datasets_dicom_stores_studies(req: GetStudyP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.GetStudyProjectsLocationsDatasetsDicomStoresStudies", method: "healthcare/GetStudyProjectsLocationsDatasetsDicomStoresStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_study_projects_locations_datasets_dicom_stores_studies_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3505,6 +3593,7 @@ pub fn history_projects_locations_datasets_fhir_stores_fhir(req: HistoryProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.HistoryProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/HistoryProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/_history")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("_at", distilled.told(req.at)), ("_count", distilled.told(req.count)), ("_since", distilled.told(req.since)), ("_page_token", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => history_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3546,6 +3635,7 @@ pub fn import_projects_locations_datasets_dicom_stores(req: ImportProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ImportProjectsLocationsDatasetsDicomStores", method: "healthcare/ImportProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:import")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3628,6 +3718,7 @@ pub fn import_projects_locations_datasets_fhir_stores(req: ImportProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ImportProjectsLocationsDatasetsFhirStores", method: "healthcare/ImportProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:import")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3685,6 +3776,7 @@ pub fn import_projects_locations_datasets_hl7_v2_stores(req: ImportProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ImportProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/ImportProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:import")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3730,6 +3822,7 @@ pub fn ingest_projects_locations_datasets_hl7_v2_stores_messages(req: IngestProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.IngestProjectsLocationsDatasetsHl7V2StoresMessages", method: "healthcare/IngestProjectsLocationsDatasetsHl7V2StoresMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/messages:ingest")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_projects_locations_datasets_hl7_v2_stores_messages_match(f) }, { res, mode => distilled.json_body<IngestMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3781,6 +3874,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocations", method: "healthcare/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3832,6 +3926,7 @@ pub fn list_projects_locations_datasets(req: ListProjectsLocationsDatasetsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasets", method: "healthcare/ListProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/datasets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3886,6 +3981,7 @@ pub fn list_projects_locations_datasets_consent_stores(req: ListProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsConsentStores", method: "healthcare/ListProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/consentStores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<ListConsentStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3940,6 +4036,7 @@ pub fn list_projects_locations_datasets_consent_stores_attribute_definitions(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsConsentStoresAttributeDefinitions", method: "healthcare/ListProjectsLocationsDatasetsConsentStoresAttributeDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/attributeDefinitions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_consent_stores_attribute_definitions_match(f) }, { res, mode => distilled.json_body<ListAttributeDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3994,6 +4091,7 @@ pub fn list_projects_locations_datasets_consent_stores_consent_artifacts(req: Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsConsentStoresConsentArtifacts", method: "healthcare/ListProjectsLocationsDatasetsConsentStoresConsentArtifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/consentArtifacts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_consent_stores_consent_artifacts_match(f) }, { res, mode => distilled.json_body<ListConsentArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4048,6 +4146,7 @@ pub fn list_projects_locations_datasets_consent_stores_consents(req: ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/ListProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/consents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<ListConsentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4102,6 +4201,7 @@ pub fn list_projects_locations_datasets_consent_stores_user_data_mappings(req: L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsConsentStoresUserDataMappings", method: "healthcare/ListProjectsLocationsDatasetsConsentStoresUserDataMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/userDataMappings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_consent_stores_user_data_mappings_match(f) }, { res, mode => distilled.json_body<ListUserDataMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4156,6 +4256,7 @@ pub fn list_projects_locations_datasets_dicom_stores(req: ListProjectsLocationsD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsDicomStores", method: "healthcare/ListProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomStores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<ListDicomStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4210,6 +4311,7 @@ pub fn list_projects_locations_datasets_fhir_stores(req: ListProjectsLocationsDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsFhirStores", method: "healthcare/ListProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhirStores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<ListFhirStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4264,6 +4366,7 @@ pub fn list_projects_locations_datasets_hl7_v2_stores(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/ListProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/hl7V2Stores")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<ListHl7V2StoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4326,6 +4429,7 @@ pub fn list_projects_locations_datasets_hl7_v2_stores_messages(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsHl7V2StoresMessages", method: "healthcare/ListProjectsLocationsDatasetsHl7V2StoresMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/messages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_hl7_v2_stores_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4384,6 +4488,7 @@ pub fn list_projects_locations_datasets_operations(req: ListProjectsLocationsDat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListProjectsLocationsDatasetsOperations", method: "healthcare/ListProjectsLocationsDatasetsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_datasets_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4438,6 +4543,7 @@ pub fn list_revisions_projects_locations_datasets_consent_stores_consents(req: L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ListRevisionsProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/ListRevisionsProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:listRevisions")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revisions_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<ListConsentRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4496,6 +4602,7 @@ pub fn patch_projects_locations_datasets(req: PatchProjectsLocationsDatasetsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasets", method: "healthcare/PatchProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4539,6 +4646,7 @@ pub fn patch_projects_locations_datasets_consent_stores(req: PatchProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsConsentStores", method: "healthcare/PatchProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<ConsentStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4584,6 +4692,7 @@ pub fn patch_projects_locations_datasets_consent_stores_attribute_definitions(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitions", method: "healthcare/PatchProjectsLocationsDatasetsConsentStoresAttributeDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_consent_stores_attribute_definitions_match(f) }, { res, mode => distilled.json_body<AttributeDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4635,6 +4744,7 @@ pub fn patch_projects_locations_datasets_consent_stores_consents(req: PatchProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/PatchProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<Consent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4680,6 +4790,7 @@ pub fn patch_projects_locations_datasets_consent_stores_user_data_mappings(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsConsentStoresUserDataMappings", method: "healthcare/PatchProjectsLocationsDatasetsConsentStoresUserDataMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_consent_stores_user_data_mappings_match(f) }, { res, mode => distilled.json_body<UserDataMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4724,6 +4835,7 @@ pub fn patch_projects_locations_datasets_dicom_stores(req: PatchProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsDicomStores", method: "healthcare/PatchProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<DicomStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4777,6 +4889,7 @@ pub fn patch_projects_locations_datasets_fhir_stores(req: PatchProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsFhirStores", method: "healthcare/PatchProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<FhirStore>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4829,6 +4942,7 @@ pub fn patch_projects_locations_datasets_fhir_stores_fhir(req: PatchProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/PatchProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4873,6 +4987,7 @@ pub fn patch_projects_locations_datasets_hl7_v2_stores(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/PatchProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Hl7V2Store>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4925,6 +5040,7 @@ pub fn patch_projects_locations_datasets_hl7_v2_stores_messages(req: PatchProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.PatchProjectsLocationsDatasetsHl7V2StoresMessages", method: "healthcare/PatchProjectsLocationsDatasetsHl7V2StoresMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_datasets_hl7_v2_stores_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4965,6 +5081,7 @@ pub fn patient_consent_enforcement_status_projects_locations_datasets_fhir_store
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.Patient_consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/Patient_consent_enforcement_statusProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/$$consent-enforcement-status")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("_count", distilled.told(req.count)), ("name", distilled.to_value(req.name)), ("_page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patient_consent_enforcement_status_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5032,6 +5149,7 @@ pub fn patient_everything_projects_locations_datasets_fhir_stores_fhir(req: Pati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.Patient_everythingProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/Patient_everythingProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/$$everything")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("_type", distilled.told(req.r#type)), ("_page_token", distilled.told(req.page_token)), ("end", distilled.told(req.end)), ("_count", distilled.told(req.count)), ("_since", distilled.told(req.since)), ("start", distilled.told(req.start)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patient_everything_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5067,6 +5185,7 @@ pub fn purge_resource_projects_locations_datasets_fhir_stores_fhir(req: PurgeRes
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Healthcare.PurgeResourceProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/PurgeResourceProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}/$$purge")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_resource_projects_locations_datasets_fhir_stores_fhir_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5128,6 +5247,7 @@ pub fn query_accessible_data_projects_locations_datasets_consent_stores(req: Que
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.QueryAccessibleDataProjectsLocationsDatasetsConsentStores", method: "healthcare/QueryAccessibleDataProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+consentStore}:queryAccessibleData")), ("gcp.consent_store", .Str(req.consent_store.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("consentStore", distilled.to_value(req.consent_store))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_accessible_data_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5164,6 +5284,7 @@ pub fn read_binary_projects_locations_datasets_fhir_stores_fhir(req: ReadBinaryP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ReadBinaryProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ReadBinaryProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_binary_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5205,6 +5326,7 @@ pub fn read_projects_locations_datasets_fhir_stores_fhir(req: ReadProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.ReadProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ReadProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5245,6 +5367,7 @@ pub fn reject_projects_locations_datasets_consent_stores_consents(req: RejectPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.RejectProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/RejectProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:reject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<Consent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5287,6 +5410,7 @@ pub fn revoke_projects_locations_datasets_consent_stores_consents(req: RevokePro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.RevokeProjectsLocationsDatasetsConsentStoresConsents", method: "healthcare/RevokeProjectsLocationsDatasetsConsentStoresConsents", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:revoke")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_projects_locations_datasets_consent_stores_consents_match(f) }, { res, mode => distilled.json_body<Consent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5338,6 +5462,7 @@ pub fn rollback_projects_locations_datasets_fhir_stores(req: RollbackProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.RollbackProjectsLocationsDatasetsFhirStores", method: "healthcare/RollbackProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:rollback")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5388,6 +5513,7 @@ pub fn rollback_projects_locations_datasets_hl7_v2_stores(req: RollbackProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.RollbackProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/RollbackProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}:rollback")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5425,6 +5551,7 @@ pub fn search_for_instances_projects_locations_datasets_dicom_stores(req: Search
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.SearchForInstancesProjectsLocationsDatasetsDicomStores", method: "healthcare/SearchForInstancesProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_instances_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5460,6 +5587,7 @@ pub fn search_for_instances_projects_locations_datasets_dicom_stores_studies(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.SearchForInstancesProjectsLocationsDatasetsDicomStoresStudies", method: "healthcare/SearchForInstancesProjectsLocationsDatasetsDicomStoresStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_instances_projects_locations_datasets_dicom_stores_studies_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5495,6 +5623,7 @@ pub fn search_for_instances_projects_locations_datasets_dicom_stores_studies_ser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeries", method: "healthcare/SearchForInstancesProjectsLocationsDatasetsDicomStoresStudiesSeries", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_instances_projects_locations_datasets_dicom_stores_studies_series_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5530,6 +5659,7 @@ pub fn search_for_series_projects_locations_datasets_dicom_stores(req: SearchFor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.SearchForSeriesProjectsLocationsDatasetsDicomStores", method: "healthcare/SearchForSeriesProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_series_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5565,6 +5695,7 @@ pub fn search_for_series_projects_locations_datasets_dicom_stores_studies(req: S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.SearchForSeriesProjectsLocationsDatasetsDicomStoresStudies", method: "healthcare/SearchForSeriesProjectsLocationsDatasetsDicomStoresStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_series_projects_locations_datasets_dicom_stores_studies_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5600,6 +5731,7 @@ pub fn search_for_studies_projects_locations_datasets_dicom_stores(req: SearchFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.SearchForStudiesProjectsLocationsDatasetsDicomStores", method: "healthcare/SearchForStudiesProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dicomWebPath", distilled.to_value(req.dicom_web_path)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_studies_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5693,6 +5825,7 @@ pub fn search_projects_locations_datasets_fhir_stores_fhir(req: SearchProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SearchProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/SearchProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/_search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("resourceType", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5787,6 +5920,7 @@ pub fn search_type_projects_locations_datasets_fhir_stores_fhir(req: SearchTypeP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SearchTypeProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/SearchTypeProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/{resourceType}/_search")), ("gcp.resource_type", .Str(req.resource_type.clone())), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceType", distilled.to_value(req.resource_type)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_type_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5827,6 +5961,7 @@ pub fn set_blob_storage_settings_projects_locations_datasets_dicom_stores(req: S
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetBlobStorageSettingsProjectsLocationsDatasetsDicomStores", method: "healthcare/SetBlobStorageSettingsProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setBlobStorageSettings")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_blob_storage_settings_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5867,6 +6002,7 @@ pub fn set_blob_storage_settings_projects_locations_datasets_dicom_stores_dicom_
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebStudies", method: "healthcare/SetBlobStorageSettingsProjectsLocationsDatasetsDicomStoresDicomWebStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setBlobStorageSettings")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_blob_storage_settings_projects_locations_datasets_dicom_stores_dicom_web_studies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5908,6 +6044,7 @@ pub fn set_iam_policy_projects_locations_datasets(req: SetIamPolicyProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetIamPolicyProjectsLocationsDatasets", method: "healthcare/SetIamPolicyProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5949,6 +6086,7 @@ pub fn set_iam_policy_projects_locations_datasets_consent_stores(req: SetIamPoli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetIamPolicyProjectsLocationsDatasetsConsentStores", method: "healthcare/SetIamPolicyProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5990,6 +6128,7 @@ pub fn set_iam_policy_projects_locations_datasets_data_mapper_workspaces(req: Se
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces", method: "healthcare/SetIamPolicyProjectsLocationsDatasetsDataMapperWorkspaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_datasets_data_mapper_workspaces_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6031,6 +6170,7 @@ pub fn set_iam_policy_projects_locations_datasets_dicom_stores(req: SetIamPolicy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetIamPolicyProjectsLocationsDatasetsDicomStores", method: "healthcare/SetIamPolicyProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6072,6 +6212,7 @@ pub fn set_iam_policy_projects_locations_datasets_fhir_stores(req: SetIamPolicyP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetIamPolicyProjectsLocationsDatasetsFhirStores", method: "healthcare/SetIamPolicyProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6113,6 +6254,7 @@ pub fn set_iam_policy_projects_locations_datasets_hl7_v2_stores(req: SetIamPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.SetIamPolicyProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/SetIamPolicyProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6161,6 +6303,7 @@ pub fn store_instances_projects_locations_datasets_dicom_stores(req: StoreInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.StoreInstancesProjectsLocationsDatasetsDicomStores", method: "healthcare/StoreInstancesProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => store_instances_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6209,6 +6352,7 @@ pub fn store_instances_projects_locations_datasets_dicom_stores_studies(req: Sto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.StoreInstancesProjectsLocationsDatasetsDicomStoresStudies", method: "healthcare/StoreInstancesProjectsLocationsDatasetsDicomStoresStudies", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/dicomWeb/{+dicomWebPath}")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.dicom_web_path", .Str(req.dicom_web_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dicomWebPath", distilled.to_value(req.dicom_web_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => store_instances_projects_locations_datasets_dicom_stores_studies_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6251,6 +6395,7 @@ pub fn test_iam_permissions_projects_locations_datasets(req: TestIamPermissionsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.TestIamPermissionsProjectsLocationsDatasets", method: "healthcare/TestIamPermissionsProjectsLocationsDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_datasets_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6293,6 +6438,7 @@ pub fn test_iam_permissions_projects_locations_datasets_consent_stores(req: Test
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.TestIamPermissionsProjectsLocationsDatasetsConsentStores", method: "healthcare/TestIamPermissionsProjectsLocationsDatasetsConsentStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_datasets_consent_stores_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6335,6 +6481,7 @@ pub fn test_iam_permissions_projects_locations_datasets_data_mapper_workspaces(r
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.TestIamPermissionsProjectsLocationsDatasetsDataMapperWorkspaces", method: "healthcare/TestIamPermissionsProjectsLocationsDatasetsDataMapperWorkspaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_datasets_data_mapper_workspaces_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6377,6 +6524,7 @@ pub fn test_iam_permissions_projects_locations_datasets_dicom_stores(req: TestIa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.TestIamPermissionsProjectsLocationsDatasetsDicomStores", method: "healthcare/TestIamPermissionsProjectsLocationsDatasetsDicomStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_datasets_dicom_stores_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6419,6 +6567,7 @@ pub fn test_iam_permissions_projects_locations_datasets_fhir_stores(req: TestIam
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.TestIamPermissionsProjectsLocationsDatasetsFhirStores", method: "healthcare/TestIamPermissionsProjectsLocationsDatasetsFhirStores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_datasets_fhir_stores_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6461,6 +6610,7 @@ pub fn test_iam_permissions_projects_locations_datasets_hl7_v2_stores(req: TestI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.TestIamPermissionsProjectsLocationsDatasetsHl7V2Stores", method: "healthcare/TestIamPermissionsProjectsLocationsDatasetsHl7V2Stores", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_datasets_hl7_v2_stores_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6528,6 +6678,7 @@ pub fn update_binary_projects_locations_datasets_fhir_stores_fhir(req: UpdateBin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.UpdateBinaryProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/UpdateBinaryProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_binary_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6586,6 +6737,7 @@ pub fn update_projects_locations_datasets_fhir_stores_fhir(req: UpdateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.UpdateProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/UpdateProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6644,6 +6796,7 @@ pub fn validate_resource_projects_locations_datasets_fhir_stores_fhir(req: Valid
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Healthcare.ValidateResourceProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/ValidateResourceProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+parent}/fhir/{+type}/$$validate")), ("gcp.parent", .Str(req.parent.clone())), ("gcp.type", .Str(req.r#type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("profile", distilled.told(req.profile)), ("parent", distilled.to_value(req.parent)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_resource_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6684,6 +6837,7 @@ pub fn vread_projects_locations_datasets_fhir_stores_fhir(req: VreadProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Healthcare.VreadProjectsLocationsDatasetsFhirStoresFhir", method: "healthcare/VreadProjectsLocationsDatasetsFhirStoresFhir", system: "gcp-api", attributes: [("gcp.client.service", .Str("healthcare")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vread_projects_locations_datasets_fhir_stores_fhir_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

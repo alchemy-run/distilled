@@ -27,6 +27,7 @@ pub fn get_default_policy(req: GetDefaultPolicyRequest) -> GetDefaultPolicyRespo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetDefaultPolicy", method: "ContainerRegistryService/GetDefaultPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/GetDefaultPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_policy_match(f) }, { res, mode => distilled.json_body<GetDefaultPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetImage", method: "ContainerRegistryService/GetImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/GetImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn get_repository_policy(req: GetRepositoryPolicyRequest) -> GetRepositoryPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetRepositoryPolicy", method: "ContainerRegistryService/GetRepositoryPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/GetRepositoryPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_policy_match(f) }, { res, mode => distilled.json_body<GetRepositoryPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListImages", method: "ContainerRegistryService/ListImages", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/ListImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_images_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn list_repositories(req: ListRepositoriesRequest) -> ListRepositoriesRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListRepositories", method: "ContainerRegistryService/ListRepositories", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/ListRepositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_match(f) }, { res, mode => distilled.json_body<ListRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +309,7 @@ pub fn list_shared_images(req: ListSharedImagesRequest) -> ListSharedImagesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListSharedImages", method: "ContainerRegistryService/ListSharedImages", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/ListSharedImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shared_images_match(f) }, { res, mode => distilled.json_body<ListSharedImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +352,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTags", method: "ContainerRegistryService/ListTags", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/ListTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +431,7 @@ pub fn list_tag_versions(req: ListTagVersionsRequest) -> ListTagVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTagVersions", method: "ContainerRegistryService/ListTagVersions", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/ListTagVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tag_versions_match(f) }, { res, mode => distilled.json_body<ListTagVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +512,7 @@ pub fn share_image(req: ShareImageRequest) -> ShareImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ShareImage", method: "ContainerRegistryService/ShareImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/ShareImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => share_image_match(f) }, { res, mode => distilled.json_body<ShareImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +554,7 @@ pub fn unshare_image(req: UnshareImageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UnshareImage", method: "ContainerRegistryService/UnshareImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/UnshareImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +598,7 @@ pub fn update_default_policy(req: UpdateDefaultPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateDefaultPolicy", method: "ContainerRegistryService/UpdateDefaultPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateDefaultPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +644,7 @@ pub fn update_image_lifetime(req: UpdateImageLifetimeRequest) -> UpdateImageLife
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateImageLifetime", method: "ContainerRegistryService/UpdateImageLifetime", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateImageLifetime"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_lifetime_match(f) }, { res, mode => distilled.json_body<UpdateImageLifetimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +689,7 @@ pub fn update_repository_policy(req: UpdateRepositoryPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateRepositoryPolicy", method: "ContainerRegistryService/UpdateRepositoryPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.registry.v1beta.ContainerRegistryService/UpdateRepositoryPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repository_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

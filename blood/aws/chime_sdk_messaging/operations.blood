@@ -52,6 +52,7 @@ pub fn associate_channel_flow(req: AssociateChannelFlowRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.AssociateChannelFlow", method: "ChimeSDKMessaging/AssociateChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/channel-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_channel_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn batch_create_channel_membership(req: BatchCreateChannelMembershipRequest)
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.BatchCreateChannelMembership", method: "ChimeSDKMessaging/BatchCreateChannelMembership", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => batch_create_channel_membership_match(f) }, { res, mode => distilled.json_body<BatchCreateChannelMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn channel_flow_callback(req: ChannelFlowCallbackRequest) -> ChannelFlowCall
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ChannelFlowCallback", method: "ChimeSDKMessaging/ChannelFlowCallback", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn))], ["Body", "Content", "ContentType", "Metadata", "StringValues", "Title"], [], []) }
     match move distilled.execute(op, to, call, { f => channel_flow_callback_match(f) }, { res, mode => distilled.json_body<ChannelFlowCallbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +231,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.CreateChannel", method: "ChimeSDKMessaging/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["ChannelId", "ClientRequestToken", "Key", "Metadata", "Name", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +291,7 @@ pub fn create_channel_ban(req: CreateChannelBanRequest) -> CreateChannelBanRespo
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.CreateChannelBan", method: "ChimeSDKMessaging/CreateChannelBan", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/bans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => create_channel_ban_match(f) }, { res, mode => distilled.json_body<CreateChannelBanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +354,7 @@ pub fn create_channel_flow(req: CreateChannelFlowRequest) -> CreateChannelFlowRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.CreateChannelFlow", method: "ChimeSDKMessaging/CreateChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channel-flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientRequestToken", "Key", "Name", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_flow_match(f) }, { res, mode => distilled.json_body<CreateChannelFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +421,7 @@ pub fn create_channel_membership(req: CreateChannelMembershipRequest) -> CreateC
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.CreateChannelMembership", method: "ChimeSDKMessaging/CreateChannelMembership", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => create_channel_membership_match(f) }, { res, mode => distilled.json_body<CreateChannelMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +482,7 @@ pub fn create_channel_moderator(req: CreateChannelModeratorRequest) -> CreateCha
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.CreateChannelModerator", method: "ChimeSDKMessaging/CreateChannelModerator", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/moderators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => create_channel_moderator_match(f) }, { res, mode => distilled.json_body<CreateChannelModeratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +532,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteChannel", method: "ChimeSDKMessaging/DeleteChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +580,7 @@ pub fn delete_channel_ban(req: DeleteChannelBanRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteChannelBan", method: "ChimeSDKMessaging/DeleteChannelBan", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/bans/{MemberArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MemberArn", distilled.to_value(req.member_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_ban_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +628,7 @@ pub fn delete_channel_flow(req: DeleteChannelFlowRequest) -> ()
     distilled.push_label(mut target, "ChannelFlowArn", req.channel_flow_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteChannelFlow", method: "ChimeSDKMessaging/DeleteChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channel-flows/{ChannelFlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelFlowArn", distilled.to_value(req.channel_flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +681,7 @@ pub fn delete_channel_membership(req: DeleteChannelMembershipRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteChannelMembership", method: "ChimeSDKMessaging/DeleteChannelMembership", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships/{MemberArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MemberArn", distilled.to_value(req.member_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +734,7 @@ pub fn delete_channel_message(req: DeleteChannelMessageRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteChannelMessage", method: "ChimeSDKMessaging/DeleteChannelMessage", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MessageId", distilled.to_value(req.message_id)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +781,7 @@ pub fn delete_channel_moderator(req: DeleteChannelModeratorRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteChannelModerator", method: "ChimeSDKMessaging/DeleteChannelModerator", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/moderators/{ChannelModeratorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("ChannelModeratorArn", distilled.to_value(req.channel_moderator_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_moderator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +825,7 @@ pub fn delete_messaging_streaming_configurations(req: DeleteMessagingStreamingCo
     target.push("/streaming-configurations")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DeleteMessagingStreamingConfigurations", method: "ChimeSDKMessaging/DeleteMessagingStreamingConfigurations", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/streaming-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_messaging_streaming_configurations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +871,7 @@ pub fn describe_channel(req: DescribeChannelRequest) -> DescribeChannelResponse
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannel", method: "ChimeSDKMessaging/DescribeChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Metadata", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_match(f) }, { res, mode => distilled.json_body<DescribeChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +920,7 @@ pub fn describe_channel_ban(req: DescribeChannelBanRequest) -> DescribeChannelBa
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannelBan", method: "ChimeSDKMessaging/DescribeChannelBan", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/bans/{MemberArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MemberArn", distilled.to_value(req.member_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_ban_match(f) }, { res, mode => distilled.json_body<DescribeChannelBanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +963,7 @@ pub fn describe_channel_flow(req: DescribeChannelFlowRequest) -> DescribeChannel
     distilled.push_label(mut target, "ChannelFlowArn", req.channel_flow_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannelFlow", method: "ChimeSDKMessaging/DescribeChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channel-flows/{ChannelFlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelFlowArn", distilled.to_value(req.channel_flow_arn))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_flow_match(f) }, { res, mode => distilled.json_body<DescribeChannelFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1016,7 @@ pub fn describe_channel_membership(req: DescribeChannelMembershipRequest) -> Des
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannelMembership", method: "ChimeSDKMessaging/DescribeChannelMembership", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships/{MemberArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MemberArn", distilled.to_value(req.member_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_membership_match(f) }, { res, mode => distilled.json_body<DescribeChannelMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1066,7 @@ pub fn describe_channel_membership_for_app_instance_user(req: DescribeChannelMem
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannelMembershipForAppInstanceUser", method: "ChimeSDKMessaging/DescribeChannelMembershipForAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("app-instance-user-arn", distilled.to_value(req.app_instance_user_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Metadata", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_membership_for_app_instance_user_match(f) }, { res, mode => distilled.json_body<DescribeChannelMembershipForAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1114,7 @@ pub fn describe_channel_moderated_by_app_instance_user(req: DescribeChannelModer
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannelModeratedByAppInstanceUser", method: "ChimeSDKMessaging/DescribeChannelModeratedByAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("app-instance-user-arn", distilled.to_value(req.app_instance_user_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Metadata", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_moderated_by_app_instance_user_match(f) }, { res, mode => distilled.json_body<DescribeChannelModeratedByAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1164,7 @@ pub fn describe_channel_moderator(req: DescribeChannelModeratorRequest) -> Descr
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DescribeChannelModerator", method: "ChimeSDKMessaging/DescribeChannelModerator", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/moderators/{ChannelModeratorArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("ChannelModeratorArn", distilled.to_value(req.channel_moderator_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_channel_moderator_match(f) }, { res, mode => distilled.json_body<DescribeChannelModeratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1218,7 @@ pub fn disassociate_channel_flow(req: DisassociateChannelFlowRequest) -> ()
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.DisassociateChannelFlow", method: "ChimeSDKMessaging/DisassociateChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/channel-flow/{ChannelFlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("ChannelFlowArn", distilled.to_value(req.channel_flow_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_channel_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1273,7 @@ pub fn get_channel_membership_preferences(req: GetChannelMembershipPreferencesRe
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.GetChannelMembershipPreferences", method: "ChimeSDKMessaging/GetChannelMembershipPreferences", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships/{MemberArn}/preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MemberArn", distilled.to_value(req.member_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], ["FilterRule", "Name"], []) }
     match move distilled.execute(op, to, call, { f => get_channel_membership_preferences_match(f) }, { res, mode => distilled.json_body<GetChannelMembershipPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1301,6 +1325,7 @@ pub fn get_channel_message(req: GetChannelMessageRequest) -> GetChannelMessageRe
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.GetChannelMessage", method: "ChimeSDKMessaging/GetChannelMessage", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MessageId", distilled.to_value(req.message_id)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], [], ["Content", "ContentType", "Metadata", "Name", "StringValues"], []) }
     match move distilled.execute(op, to, call, { f => get_channel_message_match(f) }, { res, mode => distilled.json_body<GetChannelMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1386,7 @@ pub fn get_channel_message_status(req: GetChannelMessageStatusRequest) -> GetCha
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.GetChannelMessageStatus", method: "ChimeSDKMessaging/GetChannelMessageStatus", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MessageId", distilled.to_value(req.message_id)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_channel_message_status_match(f) }, { res, mode => distilled.json_body<GetChannelMessageStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1427,7 @@ pub fn get_messaging_session_endpoint(req: GetMessagingSessionEndpointRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.GetMessagingSessionEndpoint", method: "ChimeSDKMessaging/GetMessagingSessionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/endpoints/messaging-session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("network-type", distilled.told(req.network_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_messaging_session_endpoint_match(f) }, { res, mode => distilled.json_body<GetMessagingSessionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1473,7 @@ pub fn get_messaging_streaming_configurations(req: GetMessagingStreamingConfigur
     target.push("/streaming-configurations")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.GetMessagingStreamingConfigurations", method: "ChimeSDKMessaging/GetMessagingStreamingConfigurations", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/streaming-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_messaging_streaming_configurations_match(f) }, { res, mode => distilled.json_body<GetMessagingStreamingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1527,7 @@ pub fn list_channel_bans(req: ListChannelBansRequest) -> ListChannelBansResponse
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelBans", method: "ChimeSDKMessaging/ListChannelBans", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/bans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["next-token"], ["Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_bans_match(f) }, { res, mode => distilled.json_body<ListChannelBansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1591,7 @@ pub fn list_channel_flows(req: ListChannelFlowsRequest) -> ListChannelFlowsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelFlows", method: "ChimeSDKMessaging/ListChannelFlows", system: "aws-api", attributes: [("url.template", .Str("/channel-flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app-instance-arn", distilled.to_value(req.app_instance_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_flows_match(f) }, { res, mode => distilled.json_body<ListChannelFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1668,7 @@ pub fn list_channel_memberships(req: ListChannelMembershipsRequest) -> ListChann
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelMemberships", method: "ChimeSDKMessaging/ListChannelMemberships", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("type", distilled.told(req.r#type)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], ["next-token"], ["Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_memberships_match(f) }, { res, mode => distilled.json_body<ListChannelMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1740,7 @@ pub fn list_channel_memberships_for_app_instance_user(req: ListChannelMembership
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelMembershipsForAppInstanceUser", method: "ChimeSDKMessaging/ListChannelMembershipsForAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app-instance-user-arn", distilled.told(req.app_instance_user_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_memberships_for_app_instance_user_match(f) }, { res, mode => distilled.json_body<ListChannelMembershipsForAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1824,7 @@ pub fn list_channel_messages(req: ListChannelMessagesRequest) -> ListChannelMess
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelMessages", method: "ChimeSDKMessaging/ListChannelMessages", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("sort-order", distilled.told(req.sort_order)), ("not-before", distilled.told(req.not_before)), ("not-after", distilled.told(req.not_after)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("sub-channel-id", distilled.told(req.sub_channel_id))], ["next-token"], ["Content", "ContentType", "Metadata", "Name", "NextToken", "StringValues"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_messages_match(f) }, { res, mode => distilled.json_body<ListChannelMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1892,7 @@ pub fn list_channel_moderators(req: ListChannelModeratorsRequest) -> ListChannel
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelModerators", method: "ChimeSDKMessaging/ListChannelModerators", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/moderators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["next-token"], ["Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channel_moderators_match(f) }, { res, mode => distilled.json_body<ListChannelModeratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1933,6 +1967,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannels", method: "ChimeSDKMessaging/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app-instance-arn", distilled.to_value(req.app_instance_arn)), ("privacy", distilled.told(req.privacy)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1998,6 +2033,7 @@ pub fn list_channels_associated_with_channel_flow(req: ListChannelsAssociatedWit
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelsAssociatedWithChannelFlow", method: "ChimeSDKMessaging/ListChannelsAssociatedWithChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel-flow-arn", distilled.to_value(req.channel_flow_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channels_associated_with_channel_flow_match(f) }, { res, mode => distilled.json_body<ListChannelsAssociatedWithChannelFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2068,6 +2104,7 @@ pub fn list_channels_moderated_by_app_instance_user(req: ListChannelsModeratedBy
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListChannelsModeratedByAppInstanceUser", method: "ChimeSDKMessaging/ListChannelsModeratedByAppInstanceUser", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app-instance-user-arn", distilled.told(req.app_instance_user_arn)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_))), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_channels_moderated_by_app_instance_user_match(f) }, { res, mode => distilled.json_body<ListChannelsModeratedByAppInstanceUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2134,6 +2171,7 @@ pub fn list_sub_channels(req: ListSubChannelsRequest) -> ListSubChannelsResponse
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListSubChannels", method: "ChimeSDKMessaging/ListSubChannels", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/subchannels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_sub_channels_match(f) }, { res, mode => distilled.json_body<ListSubChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2228,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "arn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.ListTagsForResource", method: "ChimeSDKMessaging/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.resource_arn))], [], ["Key", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2288,7 @@ pub fn put_channel_expiration_settings(req: PutChannelExpirationSettingsRequest)
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.PutChannelExpirationSettings", method: "ChimeSDKMessaging/PutChannelExpirationSettings", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/expiration-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.told(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_channel_expiration_settings_match(f) }, { res, mode => distilled.json_body<PutChannelExpirationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2310,6 +2350,7 @@ pub fn put_channel_membership_preferences(req: PutChannelMembershipPreferencesRe
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.PutChannelMembershipPreferences", method: "ChimeSDKMessaging/PutChannelMembershipPreferences", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/memberships/{MemberArn}/preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MemberArn", distilled.to_value(req.member_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["FilterRule"], ["FilterRule", "Name"], []) }
     match move distilled.execute(op, to, call, { f => put_channel_membership_preferences_match(f) }, { res, mode => distilled.json_body<PutChannelMembershipPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2364,6 +2405,7 @@ pub fn put_messaging_streaming_configurations(req: PutMessagingStreamingConfigur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.PutMessagingStreamingConfigurations", method: "ChimeSDKMessaging/PutMessagingStreamingConfigurations", system: "aws-api", attributes: [("url.template", .Str("/app-instances/{AppInstanceArn}/streaming-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppInstanceArn", distilled.to_value(req.app_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_messaging_streaming_configurations_match(f) }, { res, mode => distilled.json_body<PutMessagingStreamingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2423,6 +2465,7 @@ pub fn redact_channel_message(req: RedactChannelMessageRequest) -> RedactChannel
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.RedactChannelMessage", method: "ChimeSDKMessaging/RedactChannelMessage", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MessageId", distilled.to_value(req.message_id)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redact_channel_message_match(f) }, { res, mode => distilled.json_body<RedactChannelMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2485,6 +2528,7 @@ pub fn search_channels(req: SearchChannelsRequest) -> SearchChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.SearchChannels", method: "ChimeSDKMessaging/SearchChannels", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-chime-bearer", distilled.told(req.chime_bearer)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told_secret(req.next_token is .Some(_)))], ["next-token"], ["Metadata", "Name", "NextToken"], []) }
     match move distilled.execute(op, to, call, { f => search_channels_match(f) }, { res, mode => distilled.json_body<SearchChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2567,6 +2611,7 @@ pub fn send_channel_message(req: SendChannelMessageRequest) -> SendChannelMessag
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.SendChannelMessage", method: "ChimeSDKMessaging/SendChannelMessage", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["Body", "ClientRequestToken", "Content", "ContentType", "Metadata", "StringValues", "Title"], [], []) }
     match move distilled.execute(op, to, call, { f => send_channel_message_match(f) }, { res, mode => distilled.json_body<SendChannelMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2615,6 +2660,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.TagResource", method: "ChimeSDKMessaging/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2663,6 +2709,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.UntagResource", method: "ChimeSDKMessaging/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2765,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.UpdateChannel", method: "ChimeSDKMessaging/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["Metadata", "Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2768,6 +2816,7 @@ pub fn update_channel_flow(req: UpdateChannelFlowRequest) -> UpdateChannelFlowRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.UpdateChannelFlow", method: "ChimeSDKMessaging/UpdateChannelFlow", system: "aws-api", attributes: [("url.template", .Str("/channel-flows/{ChannelFlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelFlowArn", distilled.to_value(req.channel_flow_arn))], ["Name"], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_flow_match(f) }, { res, mode => distilled.json_body<UpdateChannelFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2826,6 +2875,7 @@ pub fn update_channel_message(req: UpdateChannelMessageRequest) -> UpdateChannel
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.UpdateChannelMessage", method: "ChimeSDKMessaging/UpdateChannelMessage", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("MessageId", distilled.to_value(req.message_id)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], ["Content", "ContentType", "Metadata"], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_message_match(f) }, { res, mode => distilled.json_body<UpdateChannelMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2875,6 +2925,7 @@ pub fn update_channel_read_marker(req: UpdateChannelReadMarkerRequest) -> Update
     headers.push(("x-amz-chime-bearer", req.chime_bearer.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "ChimeSDKMessaging.UpdateChannelReadMarker", method: "ChimeSDKMessaging/UpdateChannelReadMarker", system: "aws-api", attributes: [("url.template", .Str("/channels/{ChannelArn}/readMarker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ChannelArn", distilled.to_value(req.channel_arn)), ("x-amz-chime-bearer", distilled.to_value(req.chime_bearer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_read_marker_match(f) }, { res, mode => distilled.json_body<UpdateChannelReadMarkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

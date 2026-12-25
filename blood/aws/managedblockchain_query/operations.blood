@@ -41,6 +41,7 @@ pub fn batch_get_token_balance(req: BatchGetTokenBalanceInput) -> BatchGetTokenB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.BatchGetTokenBalance", method: "ManagedBlockchainQuery/BatchGetTokenBalance", system: "aws-api", attributes: [("url.template", .Str("/batch-get-token-balance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_token_balance_match(f) }, { res, mode => distilled.json_body<BatchGetTokenBalanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn get_asset_contract(req: GetAssetContractInput) -> GetAssetContractOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.GetAssetContract", method: "ManagedBlockchainQuery/GetAssetContract", system: "aws-api", attributes: [("url.template", .Str("/get-asset-contract"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_contract_match(f) }, { res, mode => distilled.json_body<GetAssetContractOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn get_token_balance(req: GetTokenBalanceInput) -> GetTokenBalanceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.GetTokenBalance", method: "ManagedBlockchainQuery/GetTokenBalance", system: "aws-api", attributes: [("url.template", .Str("/get-token-balance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_balance_match(f) }, { res, mode => distilled.json_body<GetTokenBalanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn get_transaction(req: GetTransactionInput) -> GetTransactionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.GetTransaction", method: "ManagedBlockchainQuery/GetTransaction", system: "aws-api", attributes: [("url.template", .Str("/get-transaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transaction_match(f) }, { res, mode => distilled.json_body<GetTransactionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +240,7 @@ pub fn list_asset_contracts(req: ListAssetContractsInput) -> ListAssetContractsO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.ListAssetContracts", method: "ManagedBlockchainQuery/ListAssetContracts", system: "aws-api", attributes: [("url.template", .Str("/list-asset-contracts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_contracts_match(f) }, { res, mode => distilled.json_body<ListAssetContractsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +325,7 @@ pub fn list_filtered_transaction_events(req: ListFilteredTransactionEventsInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.ListFilteredTransactionEvents", method: "ManagedBlockchainQuery/ListFilteredTransactionEvents", system: "aws-api", attributes: [("url.template", .Str("/list-filtered-transaction-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_filtered_transaction_events_match(f) }, { res, mode => distilled.json_body<ListFilteredTransactionEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +409,7 @@ pub fn list_token_balances(req: ListTokenBalancesInput) -> ListTokenBalancesOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.ListTokenBalances", method: "ManagedBlockchainQuery/ListTokenBalances", system: "aws-api", attributes: [("url.template", .Str("/list-token-balances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_token_balances_match(f) }, { res, mode => distilled.json_body<ListTokenBalancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +494,7 @@ pub fn list_transaction_events(req: ListTransactionEventsInput) -> ListTransacti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.ListTransactionEvents", method: "ManagedBlockchainQuery/ListTransactionEvents", system: "aws-api", attributes: [("url.template", .Str("/list-transaction-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transaction_events_match(f) }, { res, mode => distilled.json_body<ListTransactionEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +578,7 @@ pub fn list_transactions(req: ListTransactionsInput) -> ListTransactionsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ManagedBlockchainQuery.ListTransactions", method: "ManagedBlockchainQuery/ListTransactions", system: "aws-api", attributes: [("url.template", .Str("/list-transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transactions_match(f) }, { res, mode => distilled.json_body<ListTransactionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -41,6 +41,7 @@ pub fn export_projects(req: ExportProjectsRequest) -> GoogleLongrunningOperation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.ExportProjects", method: "datastore/ExportProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta1/projects/{projectId}:export")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn import_projects(req: ImportProjectsRequest) -> GoogleLongrunningOperation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.ImportProjects", method: "datastore/ImportProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1beta1/projects/{projectId}:import")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

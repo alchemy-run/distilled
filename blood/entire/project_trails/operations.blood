@@ -32,6 +32,7 @@ pub fn attach_trail_change(req: AttachTrailChangeRequest) -> ChangeSummaryRespon
     }
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Entire.AttachTrailChange", method: "ProjectTrails/AttachTrailChange", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/changes/{changeId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.change_id", .Str(req.change_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("changeId", distilled.to_value(req.change_id)), ("project_id", distilled.told(req.project_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ChangeSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_project_discussion(req: CreateProjectDiscussionRequest) -> Discuss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectDiscussion", method: "ProjectTrails/CreateProjectDiscussion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiscussionCreateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -98,6 +100,7 @@ pub fn create_project_discussion_message(req: CreateProjectDiscussionMessageRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectDiscussionMessage", method: "ProjectTrails/CreateProjectDiscussionMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("discussionId", distilled.to_value(req.discussion_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionMessageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -139,6 +142,7 @@ pub fn create_project_trail(req: CreateProjectTrailRequest) -> TrailResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectTrail", method: "ProjectTrails/CreateProjectTrail", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("project_id", distilled.told(req.project_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -184,6 +188,7 @@ pub fn create_trail_change(req: CreateTrailChangeRequest) -> TrailChangeCreateOu
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateTrailChange", method: "ProjectTrails/CreateTrailChange", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/changes")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("If-Match", distilled.to_value(req.if_match)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailChangeCreateOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -217,6 +222,7 @@ pub fn delete_project_discussion_message(req: DeleteProjectDiscussionMessageRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Entire.DeleteProjectDiscussionMessage", method: "ProjectTrails/DeleteProjectDiscussionMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages/{messageId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("discussionId", distilled.to_value(req.discussion_id)), ("messageId", distilled.to_value(req.message_id)), ("project_id", distilled.told(req.project_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -250,6 +256,7 @@ pub fn enable_project_mythos(req: EnableProjectMythosRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/mythos/enable")), ("entire.project", .Str(req.project.clone()))]
     distilled.set_fact(mut facts, "entire.host", .Str(req.host.to_str()))
     let op = described(distilled.Operation { name: "Entire.EnableProjectMythos", method: "ProjectTrails/EnableProjectMythos", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -277,6 +284,7 @@ pub fn get_project_discussion(req: GetProjectDiscussionRequest) -> DiscussionDet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectDiscussion", method: "ProjectTrails/GetProjectDiscussion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("discussionId", distilled.to_value(req.discussion_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiscussionDetailResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -309,6 +317,7 @@ pub fn get_project_trail(req: GetProjectTrailRequest) -> TrailResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectTrail", method: "ProjectTrails/GetProjectTrail", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("intent_document", distilled.told(req.intent_document)), ("platform_read", distilled.told(req.platform_read))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -342,6 +351,7 @@ pub fn get_project_trail_timeline(req: GetProjectTrailTimelineRequest) -> Projec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectTrailTimeline", method: "ProjectTrails/GetProjectTrailTimeline", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/timeline")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectTrailTimelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -407,6 +417,7 @@ pub fn get_trail_change(req: GetTrailChangeRequest) -> ChangeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailChange", method: "ProjectTrails/GetTrailChange", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/changes/{changeId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.change_id", .Str(req.change_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("changeId", distilled.to_value(req.change_id)), ("project_id", distilled.told(req.project_id)), ("agent_history", distilled.told(req.agent_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -446,6 +457,7 @@ pub fn list_project_discussion_events(req: ListProjectDiscussionEventsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.ListProjectDiscussionEvents", method: "ProjectTrails/ListProjectDiscussionEvents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions/stream")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit)), ("Accept", distilled.told(req.accept)), ("Last-Event-ID", distilled.told(req.last_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiscussionEventsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -479,6 +491,7 @@ pub fn list_project_discussions(req: ListProjectDiscussionsRequest) -> Discussio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectDiscussions", method: "ProjectTrails/ListProjectDiscussions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiscussionsListResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -577,6 +590,7 @@ pub fn list_project_trail_facets(req: ListProjectTrailFacetsRequest) -> GlobalPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTrailFacets", method: "ProjectTrails/ListProjectTrailFacets", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/facets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("repoId", distilled.told(req.repo_id)), ("status", distilled.told(req.status)), ("statusNot", distilled.told(req.status_not)), ("priority", distilled.told(req.priority)), ("priorityNot", distilled.told(req.priority_not)), ("type", distilled.told(req.r#type)), ("typeNot", distilled.told(req.type_not)), ("author", distilled.told(req.author)), ("authorNot", distilled.told(req.author_not)), ("assignee", distilled.told(req.assignee)), ("assigneeNot", distilled.told(req.assignee_not)), ("search", distilled.told(req.search)), ("phase", distilled.told(req.phase)), ("phaseNot", distilled.told(req.phase_not)), ("facet", distilled.told(req.facet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GlobalProjectTrailFacetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -607,6 +621,7 @@ pub fn list_project_trail_repositories(req: ListProjectTrailRepositoriesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTrailRepositories", method: "ProjectTrails/ListProjectTrailRepositories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/repos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("permission", distilled.told(req.permission))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectTrailRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -684,6 +699,7 @@ pub fn list_project_trails(req: ListProjectTrailsRequest) -> ProjectTrailsListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectTrails", method: "ProjectTrails/ListProjectTrails", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("repoId", distilled.told(req.repo_id)), ("status", distilled.told(req.status)), ("statusNot", distilled.told(req.status_not)), ("priority", distilled.told(req.priority)), ("priorityNot", distilled.told(req.priority_not)), ("type", distilled.told(req.r#type)), ("typeNot", distilled.told(req.type_not)), ("author", distilled.told(req.author)), ("authorNot", distilled.told(req.author_not)), ("assignee", distilled.told(req.assignee)), ("assigneeNot", distilled.told(req.assignee_not)), ("search", distilled.told(req.search)), ("phase", distilled.told(req.phase)), ("phaseNot", distilled.told(req.phase_not)), ("sort", distilled.told(req.sort)), ("groupBy", distilled.told(req.group_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectTrailsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -744,6 +760,7 @@ pub fn project_mythos_remove_schedule(req: ProjectMythosRemoveScheduleRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule")), ("entire.project", .Str(req.project.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.host", .Str(req.host.to_str()))
     let op = described(distilled.Operation { name: "Entire.ProjectMythosRemoveSchedule", method: "ProjectTrails/ProjectMythosRemoveSchedule", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("repo_id", distilled.to_value(req.repo_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -776,6 +793,7 @@ pub fn project_mythos_schedule(req: ProjectMythosScheduleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/mythos/repositories/{repo_id}/schedule")), ("entire.project", .Str(req.project.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.host", .Str(req.host.to_str()))
     let op = described(distilled.Operation { name: "Entire.ProjectMythosSchedule", method: "ProjectTrails/ProjectMythosSchedule", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("repo_id", distilled.to_value(req.repo_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -807,6 +825,7 @@ pub fn project_mythos_select(req: ProjectMythosSelectRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/mythos/repositories/{repo_id}")), ("entire.project", .Str(req.project.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.host", .Str(req.host.to_str()))
     let op = described(distilled.Operation { name: "Entire.ProjectMythosSelect", method: "ProjectTrails/ProjectMythosSelect", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("repo_id", distilled.to_value(req.repo_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -844,6 +863,7 @@ pub fn project_mythos_settings(req: ProjectMythosSettingsRequest) -> MythosSetti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/mythos")), ("entire.project", .Str(req.project.clone()))]
     distilled.set_fact(mut facts, "entire.host", .Str(req.host.to_str()))
     let op = described(distilled.Operation { name: "Entire.ProjectMythosSettings", method: "ProjectTrails/ProjectMythosSettings", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("project_id", distilled.told(req.project_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MythosSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -867,6 +887,7 @@ pub fn project_trail_intent_document_ensure(req: ProjectTrailIntentDocumentEnsur
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.ProjectTrailIntentDocumentEnsure", method: "ProjectTrails/ProjectTrailIntentDocumentEnsure", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trail_id}/intent-document/ensure")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trail_id", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<EditorDocumentIdentityJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -895,6 +916,7 @@ pub fn run_project_mythos(req: RunProjectMythosRequest) -> MythosRun
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/mythos/repositories/{repo_id}/runs")), ("entire.project", .Str(req.project.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))]
     distilled.set_fact(mut facts, "entire.host", .Str(req.host.to_str()))
     let op = described(distilled.Operation { name: "Entire.RunProjectMythos", method: "ProjectTrails/RunProjectMythos", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("repo_id", distilled.to_value(req.repo_id)), ("project_id", distilled.told(req.project_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MythosRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -933,6 +955,7 @@ pub fn update_project_discussion(req: UpdateProjectDiscussionRequest) -> Discuss
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateProjectDiscussion", method: "ProjectTrails/UpdateProjectDiscussion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("discussionId", distilled.to_value(req.discussion_id)), ("project_id", distilled.told(req.project_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiscussionUpdateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -972,6 +995,7 @@ pub fn update_project_discussion_message(req: UpdateProjectDiscussionMessageRequ
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateProjectDiscussionMessage", method: "ProjectTrails/UpdateProjectDiscussionMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}/discussions/{discussionId}/messages/{messageId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone())), ("entire.discussion_id", .Str(req.discussion_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("discussionId", distilled.to_value(req.discussion_id)), ("messageId", distilled.to_value(req.message_id)), ("project_id", distilled.told(req.project_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDiscussionMessageResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1020,6 +1044,7 @@ pub fn update_project_trail(req: UpdateProjectTrailRequest) -> TrailResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateProjectTrail", method: "ProjectTrails/UpdateProjectTrail", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/trails/{trailId}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("trailId", distilled.to_value(req.trail_id)), ("project_id", distilled.told(req.project_id)), ("intent_document", distilled.told(req.intent_document)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

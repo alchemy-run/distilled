@@ -28,6 +28,7 @@ pub fn delete_web_resource(req: DeleteWebResourceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SiteVerification.DeleteWebResource", method: "siteVerification/DeleteWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("webResource/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_web_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn get_token_web_resource(req: GetTokenWebResourceRequest) -> SiteVerificati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SiteVerification.GetTokenWebResource", method: "siteVerification/GetTokenWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_token_web_resource_match(f) }, { res, mode => distilled.json_body<SiteVerificationWebResourceGettokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn get_web_resource(req: GetWebResourceRequest) -> SiteVerificationWebResour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SiteVerification.GetWebResource", method: "siteVerification/GetWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("webResource/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_resource_match(f) }, { res, mode => distilled.json_body<SiteVerificationWebResourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn insert_web_resource(req: InsertWebResourceRequest) -> SiteVerificationWeb
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SiteVerification.InsertWebResource", method: "siteVerification/InsertWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("webResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("verificationMethod", distilled.to_value(req.verification_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_web_resource_match(f) }, { res, mode => distilled.json_body<SiteVerificationWebResourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +175,7 @@ pub fn list_web_resource(req: ListWebResourceRequest) -> SiteVerificationWebReso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SiteVerification.ListWebResource", method: "siteVerification/ListWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("webResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_web_resource_match(f) }, { res, mode => distilled.json_body<SiteVerificationWebResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn patch_web_resource(req: PatchWebResourceRequest) -> SiteVerificationWebRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SiteVerification.PatchWebResource", method: "siteVerification/PatchWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("webResource/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_web_resource_match(f) }, { res, mode => distilled.json_body<SiteVerificationWebResourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +257,7 @@ pub fn update_web_resource(req: UpdateWebResourceRequest) -> SiteVerificationWeb
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SiteVerification.UpdateWebResource", method: "siteVerification/UpdateWebResource", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("webResource/{id}")), ("gcp.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_resource_match(f) }, { res, mode => distilled.json_body<SiteVerificationWebResourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

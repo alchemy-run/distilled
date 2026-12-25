@@ -28,6 +28,7 @@ pub fn add_base_subscriber(req: AddBaseSubscriberRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/base_subscriber"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.AddBaseSubscriber", method: "DevTo/AddBaseSubscriber", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_base_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn add_tag_moderator(req: AddTagModeratorRequest) -> AddTagModeratorResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/tags/{id}/moderators"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.AddTagModerator", method: "DevTo/AddTagModerator", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tag_moderator_match(f) }, { res, mode => distilled.json_body<AddTagModeratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn add_users_to_segment(req: AddUsersToSegmentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/segments/{id}/add_users"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.AddUsersToSegment", method: "DevTo/AddUsersToSegment", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_users_to_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn bulk_admin_users_identity(req: BulkAdminUsersIdentityRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.BulkAdminUsersIdentity", method: "DevTo/BulkAdminUsersIdentity", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/users/identities/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn create_admin_concept(req: CreateAdminConceptRequest) -> Concept
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateAdminConcept", method: "DevTo/CreateAdminConcept", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/concepts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Concept>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn create_admin_request_redirect(req: CreateAdminRequestRedirectRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateAdminRequestRedirect", method: "DevTo/CreateAdminRequestRedirect", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/request_redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<RequestRedirect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -205,6 +211,7 @@ pub fn create_admin_user_identity(req: CreateAdminUserIdentityRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{user_id}/identities"))]
     distilled.set_fact(mut facts, "dev_to.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "DevTo.CreateAdminUserIdentity", method: "DevTo/CreateAdminUserIdentity", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn create_admin_user_note(req: CreateAdminUserNoteRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{user_id}/notes"))]
     distilled.set_fact(mut facts, "dev_to.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "DevTo.CreateAdminUserNote", method: "DevTo/CreateAdminUserNote", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -265,6 +273,7 @@ pub fn create_agent_session(req: CreateAgentSessionRequest) -> AgentSessionIndex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateAgentSession", method: "DevTo/CreateAgentSession", system: "dev-to-api", attributes: [("url.template", .Str("/api/agent_sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_session_match(f) }, { res, mode => distilled.json_body<AgentSessionIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +320,7 @@ pub fn create_article(req: CreateArticleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateArticle", method: "DevTo/CreateArticle", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_article_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +349,7 @@ pub fn create_badge(req: CreateBadgeRequest) -> Badge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateBadge", method: "DevTo/CreateBadge", system: "dev-to-api", attributes: [("url.template", .Str("/api/badges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Badge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -374,6 +385,7 @@ pub fn create_badge_achievement(req: CreateBadgeAchievementRequest) -> BadgeAchi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateBadgeAchievement", method: "DevTo/CreateBadgeAchievement", system: "dev-to-api", attributes: [("url.template", .Str("/api/badge_achievements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_badge_achievement_match(f) }, { res, mode => distilled.json_body<BadgeAchievement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +419,7 @@ pub fn create_billboard(req: CreateBillboardRequest) -> std.json.Value
     let target: str = "/api/billboards"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DevTo.CreateBillboard", method: "DevTo/CreateBillboard", system: "dev-to-api", attributes: [("url.template", .Str("/api/billboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_billboard_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +460,7 @@ pub fn create_billboard_campaign(req: CreateBillboardCampaignRequest) -> Billboa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateBillboardCampaign", method: "DevTo/CreateBillboardCampaign", system: "dev-to-api", attributes: [("url.template", .Str("/api/billboard_campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_billboard_campaign_match(f) }, { res, mode => distilled.json_body<BillboardCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +487,7 @@ pub fn create_event(req: CreateEventRequest) -> Event
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateEvent", method: "DevTo/CreateEvent", system: "dev-to-api", attributes: [("url.template", .Str("/api/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -500,6 +515,7 @@ pub fn create_event_membership(req: CreateEventMembershipRequest) -> EventMember
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/events/{event_id}/memberships"))]
     distilled.set_fact(mut facts, "dev_to.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "DevTo.CreateEventMembership", method: "DevTo/CreateEventMembership", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<EventMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -524,6 +540,7 @@ pub fn create_follow(req: CreateFollowRequest) -> CreateFollowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateFollow", method: "DevTo/CreateFollow", system: "dev-to-api", attributes: [("url.template", .Str("/api/follows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<CreateFollowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -561,6 +578,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateOrganization", method: "DevTo/CreateOrganization", system: "dev-to-api", attributes: [("url.template", .Str("/api/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +649,7 @@ pub fn create_page(req: CreatePageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreatePage", method: "DevTo/CreatePage", system: "dev-to-api", attributes: [("url.template", .Str("/api/pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_page_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +673,7 @@ pub fn create_reaction(req: CreateReactionRequest) -> ()
     distilled.push_query(mut target, "reactable_type", req.reactable_type.to_str())
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DevTo.CreateReaction", method: "DevTo/CreateReaction", system: "dev-to-api", attributes: [("url.template", .Str("/api/reactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("category", distilled.to_value(req.category)), ("reactable_id", distilled.to_value(req.reactable_id)), ("reactable_type", distilled.to_value(req.reactable_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -684,6 +704,7 @@ pub fn create_recommended_articles_list(req: CreateRecommendedArticlesListReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateRecommendedArticlesList", method: "DevTo/CreateRecommendedArticlesList", system: "dev-to-api", attributes: [("url.template", .Str("/api/recommended_articles_lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<RecommendedArticlesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -700,6 +721,7 @@ pub fn create_segment(req: CreateSegmentRequest) -> ()
     let target: str = "/api/segments"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DevTo.CreateSegment", method: "DevTo/CreateSegment", system: "dev-to-api", attributes: [("url.template", .Str("/api/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -726,6 +748,7 @@ pub fn create_survey(req: CreateSurveyRequest) -> CreateSurveyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateSurvey", method: "DevTo/CreateSurvey", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_survey_match(f) }, { res, mode => distilled.json_body<CreateSurveyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +788,7 @@ pub fn create_tag(req: CreateTagRequest) -> ExtendedTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.CreateTag", method: "DevTo/CreateTag", system: "dev-to-api", attributes: [("url.template", .Str("/api/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<ExtendedTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +809,7 @@ pub fn delete_admin_concept(req: DeleteAdminConceptRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/concepts/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteAdminConcept", method: "DevTo/DeleteAdminConcept", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -803,6 +828,7 @@ pub fn delete_admin_request_redirect(req: DeleteAdminRequestRedirectRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/request_redirects/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteAdminRequestRedirect", method: "DevTo/DeleteAdminRequestRedirect", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -824,6 +850,7 @@ pub fn delete_admin_user_identity(req: DeleteAdminUserIdentityRequest) -> ()
     distilled.set_fact(mut facts, "dev_to.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteAdminUserIdentity", method: "DevTo/DeleteAdminUserIdentity", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -843,6 +870,7 @@ pub fn delete_badge(req: DeleteBadgeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/badges/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteBadge", method: "DevTo/DeleteBadge", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -862,6 +890,7 @@ pub fn delete_badge_achievement(req: DeleteBadgeAchievementRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/badge_achievements/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteBadgeAchievement", method: "DevTo/DeleteBadgeAchievement", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -880,6 +909,7 @@ pub fn delete_event(req: DeleteEventRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/events/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteEvent", method: "DevTo/DeleteEvent", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -902,6 +932,7 @@ pub fn delete_event_membership(req: DeleteEventMembershipRequest) -> ()
     distilled.set_fact(mut facts, "dev_to.event_id", .Int(req.event_id))
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteEventMembership", method: "DevTo/DeleteEventMembership", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -920,6 +951,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/organizations/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteOrganization", method: "DevTo/DeleteOrganization", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -946,6 +978,7 @@ pub fn delete_page(req: DeletePageRequest) -> Page
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/pages/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeletePage", method: "DevTo/DeletePage", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_page_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +1007,7 @@ pub fn delete_segment(req: DeleteSegmentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/segments/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.DeleteSegment", method: "DevTo/DeleteSegment", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1033,7 @@ pub fn delete_survey(req: DeleteSurveyRequest) -> ()
     distilled.push_label(mut target, "id_or_slug", req.id_or_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DevTo.DeleteSurvey", method: "DevTo/DeleteSurvey", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys/{id_or_slug}")), ("dev_to.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_slug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_survey_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1071,7 @@ pub fn generate_image(req: GenerateImageRequest) -> ImageUrl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.GenerateImage", method: "DevTo/GenerateImage", system: "dev-to-api", attributes: [("url.template", .Str("/api/images/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_image_match(f) }, { res, mode => distilled.json_body<ImageUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1057,6 +1093,7 @@ pub fn get_admin_concept(req: GetAdminConceptRequest) -> Concept
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/concepts/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetAdminConcept", method: "DevTo/GetAdminConcept", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Concept>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1075,6 +1112,7 @@ pub fn get_admin_request_redirect(req: GetAdminRequestRedirectRequest) -> Reques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/request_redirects/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetAdminRequestRedirect", method: "DevTo/GetAdminRequestRedirect", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<RequestRedirect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1094,6 +1132,7 @@ pub fn get_admin_user(req: GetAdminUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetAdminUser", method: "DevTo/GetAdminUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1113,6 +1152,7 @@ pub fn get_admin_user_identities(req: GetAdminUserIdentitiesRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{user_id}/identities"))]
     distilled.set_fact(mut facts, "dev_to.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "DevTo.GetAdminUserIdentities", method: "DevTo/GetAdminUserIdentities", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1132,6 +1172,7 @@ pub fn get_admin_user_notes(req: GetAdminUserNotesRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{user_id}/notes"))]
     distilled.set_fact(mut facts, "dev_to.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "DevTo.GetAdminUserNotes", method: "DevTo/GetAdminUserNotes", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1161,6 +1202,7 @@ pub fn get_admin_users(req: GetAdminUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAdminUsers", method: "DevTo/GetAdminUsers", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("email", distilled.told(req.email)), ("username", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1183,6 +1225,7 @@ pub fn get_agent_session(req: GetAgentSessionRequest) -> AgentSessionShow
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAgentSession", method: "DevTo/GetAgentSession", system: "dev-to-api", attributes: [("url.template", .Str("/api/agent_sessions/{id}")), ("dev_to.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_session_match(f) }, { res, mode => distilled.json_body<AgentSessionShow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1251,7 @@ pub fn get_agent_session_raw_url(req: GetAgentSessionRawUrlRequest) -> GetAgentS
     target.push("/raw_url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAgentSessionRawUrl", method: "DevTo/GetAgentSessionRawUrl", system: "dev-to-api", attributes: [("url.template", .Str("/api/agent_sessions/{id}/raw_url")), ("dev_to.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_session_raw_url_match(f) }, { res, mode => distilled.json_body<GetAgentSessionRawUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1272,7 @@ pub fn get_agent_sessions(req: GetAgentSessionsRequest) -> Vec<AgentSessionIndex
     let target: str = "/api/agent_sessions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAgentSessions", method: "DevTo/GetAgentSessions", system: "dev-to-api", attributes: [("url.template", .Str("/api/agent_sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<AgentSessionIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1255,6 +1300,7 @@ pub fn get_analytics_dashboard(req: GetAnalyticsDashboardRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsDashboard", method: "DevTo/GetAnalyticsDashboard", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("article_id", distilled.told(req.article_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1276,6 +1322,7 @@ pub fn get_analytics_follower_engagement(req: GetAnalyticsFollowerEngagementRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsFollowerEngagement", method: "DevTo/GetAnalyticsFollowerEngagement", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/follower_engagement"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1294,6 +1341,7 @@ pub fn get_analytics_heatmap(req: GetAnalyticsHeatmapRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsHeatmap", method: "DevTo/GetAnalyticsHeatmap", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/heatmap"))] })
+    if distilled.Telemetry.verbose() { op.tell([("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1320,6 +1368,7 @@ pub fn get_analytics_historical(req: GetAnalyticsHistoricalRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsHistorical", method: "DevTo/GetAnalyticsHistorical", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/historical"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.to_value(req.start)), ("end", distilled.told(req.end)), ("article_id", distilled.told(req.article_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1341,6 +1390,7 @@ pub fn get_analytics_past_day(req: GetAnalyticsPastDayRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsPastDay", method: "DevTo/GetAnalyticsPastDay", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/past_day"))] })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.told(req.article_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1368,6 +1418,7 @@ pub fn get_analytics_referrers(req: GetAnalyticsReferrersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsReferrers", method: "DevTo/GetAnalyticsReferrers", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/referrers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("article_id", distilled.told(req.article_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1395,6 +1446,7 @@ pub fn get_analytics_top_contributors(req: GetAnalyticsTopContributorsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsTopContributors", method: "DevTo/GetAnalyticsTopContributors", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/top_contributors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("article_id", distilled.told(req.article_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1417,6 +1469,7 @@ pub fn get_analytics_totals(req: GetAnalyticsTotalsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetAnalyticsTotals", method: "DevTo/GetAnalyticsTotals", system: "dev-to-api", attributes: [("url.template", .Str("/api/analytics/totals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.told(req.article_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1443,6 +1496,7 @@ pub fn get_article(req: GetArticleRequest) -> ArticleDetail
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/articles/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetArticle", method: "DevTo/GetArticle", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_article_match(f) }, { res, mode => distilled.json_body<ArticleDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1525,7 @@ pub fn get_article_by_path(req: GetArticleByPathRequest) -> ArticleDetail
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetArticleByPath", method: "DevTo/GetArticleByPath", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/{username}/{slug}")), ("dev_to.username", .Str(req.username.clone())), ("dev_to.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_article_by_path_match(f) }, { res, mode => distilled.json_body<ArticleDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1590,7 @@ pub fn get_articles(req: GetArticlesRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetArticles", method: "DevTo/GetArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("tag", distilled.told(req.tag)), ("tags", distilled.told(req.tags)), ("tags_exclude", distilled.told(req.tags_exclude)), ("username", distilled.told(req.username)), ("state", distilled.told(req.state)), ("top", distilled.told(req.top)), ("collection_id", distilled.told(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1552,6 +1608,7 @@ pub fn get_badge(req: GetBadgeRequest) -> Badge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/badges/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetBadge", method: "DevTo/GetBadge", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Badge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1570,6 +1627,7 @@ pub fn get_badge_achievement(req: GetBadgeAchievementRequest) -> BadgeAchievemen
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/badge_achievements/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetBadgeAchievement", method: "DevTo/GetBadgeAchievement", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<BadgeAchievement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1593,6 +1651,7 @@ pub fn get_billboard(req: GetBillboardRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/billboards/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetBillboard", method: "DevTo/GetBillboard", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1619,6 +1678,7 @@ pub fn get_billboard_campaign(req: GetBillboardCampaignRequest) -> BillboardCamp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/billboard_campaigns/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetBillboardCampaign", method: "DevTo/GetBillboardCampaign", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billboard_campaign_match(f) }, { res, mode => distilled.json_body<BillboardCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1704,7 @@ pub fn get_comment(req: GetCommentRequest) -> Comment
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetComment", method: "DevTo/GetComment", system: "dev-to-api", attributes: [("url.template", .Str("/api/comments/{id}")), ("dev_to.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comment_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1747,7 @@ pub fn get_comments_by_article_id(req: GetCommentsByArticleIdRequest) -> Vec<dis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetCommentsByArticleId", method: "DevTo/GetCommentsByArticleId", system: "dev-to-api", attributes: [("url.template", .Str("/api/comments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("a_id", distilled.told(req.a_id)), ("p_id", distilled.told(req.p_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_by_article_id_match(f) }, { res, mode => distilled.json_body<Vec<distilled.Boxed<Comment>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1773,7 @@ pub fn get_concept(req: GetConceptRequest) -> Concept
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/concepts/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetConcept", method: "DevTo/GetConcept", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Concept>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1729,6 +1792,7 @@ pub fn get_event(req: GetEventRequest) -> Event
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/events/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetEvent", method: "DevTo/GetEvent", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1748,6 +1812,7 @@ pub fn get_event_memberships(req: GetEventMembershipsRequest) -> EventMembership
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/events/{event_id}/memberships"))]
     distilled.set_fact(mut facts, "dev_to.event_id", .Int(req.event_id))
     let op = described(distilled.Operation { name: "DevTo.GetEventMemberships", method: "DevTo/GetEventMemberships", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<EventMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1782,6 +1847,7 @@ pub fn get_events(req: GetEventsRequest) -> Vec<Event>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetEvents", method: "DevTo/GetEvents", system: "dev-to-api", attributes: [("url.template", .Str("/api/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("type_of", distilled.told(req.type_of)), ("scope", distilled.told(req.r#scope)), ("members", distilled.told(req.members)), ("parent_event_id", distilled.told(req.parent_event_id)), ("child_event_id", distilled.told(req.child_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Event>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1800,6 +1866,7 @@ pub fn get_followed_tags(req: GetFollowedTagsRequest) -> Vec<FollowedTag>
     let target: str = "/api/follows/tags"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetFollowedTags", method: "DevTo/GetFollowedTags", system: "dev-to-api", attributes: [("url.template", .Str("/api/follows/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<FollowedTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1827,6 +1894,7 @@ pub fn get_followers(req: GetFollowersRequest) -> Vec<GetFollowersResponseBodyIt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetFollowers", method: "DevTo/GetFollowers", system: "dev-to-api", attributes: [("url.template", .Str("/api/followers/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<GetFollowersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1844,6 +1912,7 @@ pub fn get_health_check_app(req: GetHealthCheckAppRequest) -> ()
     let target: str = "/api/health_checks/app"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetHealthCheckApp", method: "DevTo/GetHealthCheckApp", system: "dev-to-api", attributes: [("url.template", .Str("/api/health_checks/app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1860,6 +1929,7 @@ pub fn get_health_check_cache(req: GetHealthCheckCacheRequest) -> ()
     let target: str = "/api/health_checks/cache"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetHealthCheckCache", method: "DevTo/GetHealthCheckCache", system: "dev-to-api", attributes: [("url.template", .Str("/api/health_checks/cache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1876,6 +1946,7 @@ pub fn get_health_check_database(req: GetHealthCheckDatabaseRequest) -> ()
     let target: str = "/api/health_checks/database"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetHealthCheckDatabase", method: "DevTo/GetHealthCheckDatabase", system: "dev-to-api", attributes: [("url.template", .Str("/api/health_checks/database"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1892,6 +1963,7 @@ pub fn get_instance(req: GetInstanceRequest) -> InstanceInfo
     let target: str = "/api/instance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetInstance", method: "DevTo/GetInstance", system: "dev-to-api", attributes: [("url.template", .Str("/api/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<InstanceInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1918,6 +1990,7 @@ pub fn get_latest_articles(req: GetLatestArticlesRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetLatestArticles", method: "DevTo/GetLatestArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/latest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1934,6 +2007,7 @@ pub fn get_open_api_description(req: GetOpenAPIDescriptionRequest) -> GetOpenAPI
     let target: str = "/api/v1/openapi.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetOpenAPIDescription", method: "DevTo/GetOpenAPIDescription", system: "dev-to-api", attributes: [("url.template", .Str("/api/v1/openapi.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<GetOpenAPIDescriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -1956,6 +2030,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetOrganization", method: "DevTo/GetOrganization", system: "dev-to-api", attributes: [("url.template", .Str("/api/organizations/{username}")), ("dev_to.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2082,7 @@ pub fn get_organization_article_analytics(req: GetOrganizationArticleAnalyticsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/organizations/{organization_id}/article_analytics"))]
     distilled.set_fact(mut facts, "dev_to.organization_id", .Int(req.organization_id))
     let op = described(distilled.Operation { name: "DevTo.GetOrganizationArticleAnalytics", method: "DevTo/GetOrganizationArticleAnalytics", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_article_analytics_match(f) }, { res, mode => distilled.json_body<Vec<GetOrganizationArticleAnalyticsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2129,7 @@ pub fn get_organization_article_reactions(req: GetOrganizationArticleReactionsRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/organizations/{organization_id}/article_reactions"))]
     distilled.set_fact(mut facts, "dev_to.organization_id", .Int(req.organization_id))
     let op = described(distilled.Operation { name: "DevTo.GetOrganizationArticleReactions", method: "DevTo/GetOrganizationArticleReactions", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("article_id", distilled.told(req.article_id)), ("since", distilled.told(req.since)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_article_reactions_match(f) }, { res, mode => distilled.json_body<Vec<GetOrganizationArticleReactionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2080,6 +2157,7 @@ pub fn get_organization_by_id(req: GetOrganizationByIdRequest) -> Organization
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/organizations/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetOrganizationById", method: "DevTo/GetOrganizationById", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_by_id_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2104,6 +2182,7 @@ pub fn get_organizations(req: GetOrganizationsRequest) -> Vec<OrganizationSummar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetOrganizations", method: "DevTo/GetOrganizations", system: "dev-to-api", attributes: [("url.template", .Str("/api/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationSummary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2135,6 +2214,7 @@ pub fn get_org_articles(req: GetOrgArticlesRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetOrgArticles", method: "DevTo/GetOrgArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/organizations/{organization_id_or_username}/articles")), ("dev_to.organization_id_or_username", .Str(req.organization_id_or_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_username", distilled.to_value(req.organization_id_or_username)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_articles_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2161,6 +2241,7 @@ pub fn get_org_listings(req: GetOrgListingsRequest) -> Vec<std.json.Value>
     target.push("/listings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetOrgListings", method: "DevTo/GetOrgListings", system: "dev-to-api", attributes: [("url.template", .Str("/api/organizations/{organization_id_or_username}/listings")), ("dev_to.organization_id_or_username", .Str(req.organization_id_or_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_username", distilled.to_value(req.organization_id_or_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_listings_match(f) }, { res, mode => distilled.json_body<Vec<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2194,6 +2275,7 @@ pub fn get_org_users(req: GetOrgUsersRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetOrgUsers", method: "DevTo/GetOrgUsers", system: "dev-to-api", attributes: [("url.template", .Str("/api/organizations/{organization_id_or_username}/users")), ("dev_to.organization_id_or_username", .Str(req.organization_id_or_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_username", distilled.to_value(req.organization_id_or_username)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_users_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2216,6 +2298,7 @@ pub fn get_page(req: GetPageRequest) -> Page
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/pages/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetPage", method: "DevTo/GetPage", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2249,6 +2332,7 @@ pub fn get_podcast_episodes(req: GetPodcastEpisodesRequest) -> Vec<PodcastEpisod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetPodcastEpisodes", method: "DevTo/GetPodcastEpisodes", system: "dev-to-api", attributes: [("url.template", .Str("/api/podcast_episodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("username", distilled.told(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_podcast_episodes_match(f) }, { res, mode => distilled.json_body<Vec<PodcastEpisodeIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2275,6 +2359,7 @@ pub fn get_profile_image(req: GetProfileImageRequest) -> std.json.Value
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetProfileImage", method: "DevTo/GetProfileImage", system: "dev-to-api", attributes: [("url.template", .Str("/api/profile_images/{username}")), ("dev_to.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profile_image_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2302,6 +2387,7 @@ pub fn get_readinglist(req: GetReadinglistRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetReadinglist", method: "DevTo/GetReadinglist", system: "dev-to-api", attributes: [("url.template", .Str("/api/readinglist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2320,6 +2406,7 @@ pub fn get_recommended_articles_list(req: GetRecommendedArticlesListRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/recommended_articles_lists/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetRecommendedArticlesList", method: "DevTo/GetRecommendedArticlesList", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<RecommendedArticlesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2373,6 +2460,7 @@ pub fn get_related_articles(req: GetRelatedArticlesRequest) -> Vec<GetRelatedArt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetRelatedArticles", method: "DevTo/GetRelatedArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/related_articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("mode", distilled.told(req.mode)), ("q", distilled.to_value(req.q)), ("sort", distilled.told(req.sort)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_related_articles_match(f) }, { res, mode => distilled.json_body<Vec<GetRelatedArticlesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2402,6 +2490,7 @@ pub fn get_segment(req: GetSegmentRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/segments/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetSegment", method: "DevTo/GetSegment", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2516,7 @@ pub fn get_segments(req: GetSegmentsRequest) -> Vec<Segment>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetSegments", method: "DevTo/GetSegments", system: "dev-to-api", attributes: [("url.template", .Str("/api/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Segment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2444,6 +2534,7 @@ pub fn get_supported_tags(req: GetSupportedTagsRequest) -> Vec<Tag>
     let target: str = "/api/tags/supported"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetSupportedTags", method: "DevTo/GetSupportedTags", system: "dev-to-api", attributes: [("url.template", .Str("/api/tags/supported"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Tag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2466,6 +2557,7 @@ pub fn get_survey(req: GetSurveyRequest) -> GetSurveyResponse
     distilled.push_label(mut target, "id_or_slug", req.id_or_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetSurvey", method: "DevTo/GetSurvey", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys/{id_or_slug}")), ("dev_to.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_slug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_survey_match(f) }, { res, mode => distilled.json_body<GetSurveyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2499,6 +2591,7 @@ pub fn get_survey_poll_text_responses(req: GetSurveyPollTextResponsesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetSurveyPollTextResponses", method: "DevTo/GetSurveyPollTextResponses", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys/{id_or_slug}/poll_text_responses")), ("dev_to.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_slug", distilled.to_value(req.id_or_slug)), ("per_page", distilled.told(req.per_page)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_survey_poll_text_responses_match(f) }, { res, mode => distilled.json_body<Vec<PollTextResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2532,6 +2625,7 @@ pub fn get_survey_poll_votes(req: GetSurveyPollVotesRequest) -> Vec<PollVote>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetSurveyPollVotes", method: "DevTo/GetSurveyPollVotes", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys/{id_or_slug}/poll_votes")), ("dev_to.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_slug", distilled.to_value(req.id_or_slug)), ("per_page", distilled.told(req.per_page)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_survey_poll_votes_match(f) }, { res, mode => distilled.json_body<Vec<PollVote>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2561,6 +2655,7 @@ pub fn get_surveys(req: GetSurveysRequest) -> Vec<Survey>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetSurveys", method: "DevTo/GetSurveys", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("active", distilled.told(req.active))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Survey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2589,6 +2684,7 @@ pub fn get_tags(req: GetTagsRequest) -> Vec<Tag>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetTags", method: "DevTo/GetTags", system: "dev-to-api", attributes: [("url.template", .Str("/api/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Tag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2611,6 +2707,7 @@ pub fn get_trend(req: GetTrendRequest) -> std.json.Value
     distilled.push_label(mut target, "id_or_slug", req.id_or_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetTrend", method: "DevTo/GetTrend", system: "dev-to-api", attributes: [("url.template", .Str("/api/trends/{id_or_slug}")), ("dev_to.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_slug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trend_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2645,6 +2742,7 @@ pub fn get_trend_articles(req: GetTrendArticlesRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetTrendArticles", method: "DevTo/GetTrendArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/trends/{trend_id_or_slug}/articles")), ("dev_to.trend_id_or_slug", .Str(req.trend_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("trend_id_or_slug", distilled.to_value(req.trend_id_or_slug)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trend_articles_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2674,6 +2772,7 @@ pub fn get_trends(req: GetTrendsRequest) -> Vec<Trend>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetTrends", method: "DevTo/GetTrends", system: "dev-to-api", attributes: [("url.template", .Str("/api/trends"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Trend>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2695,6 +2794,7 @@ pub fn get_user(req: GetUserRequest) -> UserDetail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetUser", method: "DevTo/GetUser", system: "dev-to-api", attributes: [("url.template", .Str("/api/users/{id}")), ("dev_to.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("url", distilled.told(req.url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<UserDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2721,6 +2821,7 @@ pub fn get_user_all_articles(req: GetUserAllArticlesRequest) -> Vec<ArticleIndex
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetUserAllArticles", method: "DevTo/GetUserAllArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/me/all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2746,6 +2847,7 @@ pub fn get_user_articles(req: GetUserArticlesRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetUserArticles", method: "DevTo/GetUserArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2762,6 +2864,7 @@ pub fn get_user_me(req: GetUserMeRequest) -> std.json.Value
     let target: str = "/api/users/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetUserMe", method: "DevTo/GetUserMe", system: "dev-to-api", attributes: [("url.template", .Str("/api/users/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2787,6 +2890,7 @@ pub fn get_user_published_articles(req: GetUserPublishedArticlesRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetUserPublishedArticles", method: "DevTo/GetUserPublishedArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/me/published"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2815,6 +2919,7 @@ pub fn get_users_in_segment(req: GetUsersInSegmentRequest) -> Vec<User>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/segments/{id}/users"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.GetUsersInSegment", method: "DevTo/GetUsersInSegment", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_in_segment_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2843,6 +2948,7 @@ pub fn get_user_unpublished_articles(req: GetUserUnpublishedArticlesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.GetUserUnpublishedArticles", method: "DevTo/GetUserUnpublishedArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/me/unpublished"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2869,6 +2975,7 @@ pub fn limit_user(req: LimitUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/limited"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.LimitUser", method: "DevTo/LimitUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limit_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +3000,7 @@ pub fn list_admin_concepts(req: ListAdminConceptsRequest) -> Vec<Concept>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListAdminConcepts", method: "DevTo/ListAdminConcepts", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/concepts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Concept>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2916,6 +3024,7 @@ pub fn list_admin_request_redirects(req: ListAdminRequestRedirectsRequest) -> Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListAdminRequestRedirects", method: "DevTo/ListAdminRequestRedirects", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/request_redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<RequestRedirect>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2947,6 +3056,7 @@ pub fn list_article_semantic_search(req: ListArticleSemanticSearchRequest) -> Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListArticleSemanticSearch", method: "DevTo/ListArticleSemanticSearch", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/semantic_search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("threshold", distilled.told(req.threshold))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_article_semantic_search_match(f) }, { res, mode => distilled.json_body<Vec<ListArticleSemanticSearchResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2968,6 +3078,7 @@ pub fn list_badge_achievements(req: ListBadgeAchievementsRequest) -> Vec<BadgeAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListBadgeAchievements", method: "DevTo/ListBadgeAchievements", system: "dev-to-api", attributes: [("url.template", .Str("/api/badge_achievements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<BadgeAchievement>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -2987,6 +3098,7 @@ pub fn list_badges(req: ListBadgesRequest) -> Vec<Badge>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListBadges", method: "DevTo/ListBadges", system: "dev-to-api", attributes: [("url.template", .Str("/api/badges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Badge>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3002,6 +3114,7 @@ pub fn list_billboard_campaigns(req: ListBillboardCampaignsRequest) -> Vec<Billb
     let target: str = "/api/billboard_campaigns"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListBillboardCampaigns", method: "DevTo/ListBillboardCampaigns", system: "dev-to-api", attributes: [("url.template", .Str("/api/billboard_campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<BillboardCampaign>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3020,6 +3133,7 @@ pub fn list_billboards(req: ListBillboardsRequest) -> Vec<Billboard>
     let target: str = "/api/billboards"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListBillboards", method: "DevTo/ListBillboards", system: "dev-to-api", attributes: [("url.template", .Str("/api/billboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Billboard>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3050,6 +3164,7 @@ pub fn list_concept_articles(req: ListConceptArticlesRequest) -> Vec<ArticleInde
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/concepts/{id}/articles"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.ListConceptArticles", method: "DevTo/ListConceptArticles", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3076,6 +3191,7 @@ pub fn list_concepts(req: ListConceptsRequest) -> Vec<Concept>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListConcepts", method: "DevTo/ListConcepts", system: "dev-to-api", attributes: [("url.template", .Str("/api/concepts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Concept>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3103,6 +3219,7 @@ pub fn list_concept_search(req: ListConceptSearchRequest) -> Vec<ListConceptSear
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListConceptSearch", method: "DevTo/ListConceptSearch", system: "dev-to-api", attributes: [("url.template", .Str("/api/concepts/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("per_page", distilled.told(req.per_page)), ("threshold", distilled.told(req.threshold))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_concept_search_match(f) }, { res, mode => distilled.json_body<Vec<ListConceptSearchResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3139,6 +3256,7 @@ pub fn list_pages(req: ListPagesRequest) -> Vec<Page>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListPages", method: "DevTo/ListPages", system: "dev-to-api", attributes: [("url.template", .Str("/api/pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.told(req.organization_id)), ("event_id", distilled.told(req.event_id)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Page>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3162,6 +3280,7 @@ pub fn list_recommended_articles_lists(req: ListRecommendedArticlesListsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListRecommendedArticlesLists", method: "DevTo/ListRecommendedArticlesLists", system: "dev-to-api", attributes: [("url.template", .Str("/api/recommended_articles_lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<RecommendedArticlesList>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3179,6 +3298,7 @@ pub fn list_subforems(req: ListSubforemsRequest) -> Vec<Subforem>
     let target: str = "/api/subforems"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.ListSubforems", method: "DevTo/ListSubforems", system: "dev-to-api", attributes: [("url.template", .Str("/api/subforems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<Subforem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3207,6 +3327,7 @@ pub fn merge_admin_user(req: MergeAdminUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{id}/merge"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.MergeAdminUser", method: "DevTo/MergeAdminUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3231,6 +3352,7 @@ pub fn post_admin_users_create(req: PostAdminUsersCreateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.PostAdminUsersCreate", method: "DevTo/PostAdminUsersCreate", system: "dev-to-api", attributes: [("url.template", .Str("/api/admin/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3264,6 +3386,7 @@ pub fn presign_agent_session(req: PresignAgentSessionRequest) -> PresignAgentSes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.PresignAgentSession", method: "DevTo/PresignAgentSession", system: "dev-to-api", attributes: [("url.template", .Str("/api/agent_sessions/presign"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => presign_agent_session_match(f) }, { res, mode => distilled.json_body<PresignAgentSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3293,6 +3416,7 @@ pub fn preview_article(req: PreviewArticleRequest) -> PreviewArticleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.PreviewArticle", method: "DevTo/PreviewArticle", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_article_match(f) }, { res, mode => distilled.json_body<PreviewArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3325,6 +3449,7 @@ pub fn preview_billboard(req: PreviewBillboardRequest) -> PreviewBillboardRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.PreviewBillboard", method: "DevTo/PreviewBillboard", system: "dev-to-api", attributes: [("url.template", .Str("/api/billboards/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_billboard_match(f) }, { res, mode => distilled.json_body<PreviewBillboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3354,6 +3479,7 @@ pub fn preview_comment(req: PreviewCommentRequest) -> PreviewCommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.PreviewComment", method: "DevTo/PreviewComment", system: "dev-to-api", attributes: [("url.template", .Str("/api/comments/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_comment_match(f) }, { res, mode => distilled.json_body<PreviewCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3387,6 +3513,7 @@ pub fn preview_page(req: PreviewPageRequest) -> PreviewPageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.PreviewPage", method: "DevTo/PreviewPage", system: "dev-to-api", attributes: [("url.template", .Str("/api/pages/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_page_match(f) }, { res, mode => distilled.json_body<PreviewPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3415,6 +3542,7 @@ pub fn put_admin_user_email(req: PutAdminUserEmailRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{id}/email"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutAdminUserEmail", method: "DevTo/PutAdminUserEmail", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3441,6 +3569,7 @@ pub fn put_admin_user_notification_settings(req: PutAdminUserNotificationSetting
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{id}/notification_settings"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutAdminUserNotificationSettings", method: "DevTo/PutAdminUserNotificationSettings", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3469,6 +3598,7 @@ pub fn put_admin_user_status(req: PutAdminUserStatusRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{id}/status"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutAdminUserStatus", method: "DevTo/PutAdminUserStatus", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3499,6 +3629,7 @@ pub fn put_billboard(req: PutBillboardRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/billboards/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutBillboard", method: "DevTo/PutBillboard", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_billboard_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3543,6 +3674,7 @@ pub fn put_billboard_campaign(req: PutBillboardCampaignRequest) -> BillboardCamp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/billboard_campaigns/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutBillboardCampaign", method: "DevTo/PutBillboardCampaign", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_billboard_campaign_match(f) }, { res, mode => distilled.json_body<BillboardCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3572,6 +3704,7 @@ pub fn put_billboard_unpublish(req: PutBillboardUnpublishRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/billboards/{id}/unpublish"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutBillboardUnpublish", method: "DevTo/PutBillboardUnpublish", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_billboard_unpublish_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3615,6 +3748,7 @@ pub fn put_organization(req: PutOrganizationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/organizations/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutOrganization", method: "DevTo/PutOrganization", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3669,6 +3803,7 @@ pub fn put_page(req: PutPageRequest) -> Page
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/pages/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.PutPage", method: "DevTo/PutPage", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_page_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3696,6 +3831,7 @@ pub fn remove_base_subscriber(req: RemoveBaseSubscriberRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/base_subscriber"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.RemoveBaseSubscriber", method: "DevTo/RemoveBaseSubscriber", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_base_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3733,6 +3869,7 @@ pub fn remove_tag_moderator(req: RemoveTagModeratorRequest) -> RemoveTagModerato
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/tags/{id}/moderators"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.RemoveTagModerator", method: "DevTo/RemoveTagModerator", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tag_moderator_match(f) }, { res, mode => distilled.json_body<RemoveTagModeratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3770,6 +3907,7 @@ pub fn remove_users_from_segment(req: RemoveUsersFromSegmentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/segments/{id}/remove_users"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.RemoveUsersFromSegment", method: "DevTo/RemoveUsersFromSegment", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_users_from_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3805,6 +3943,7 @@ pub fn search_articles(req: SearchArticlesRequest) -> Vec<ArticleIndex>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.SearchArticles", method: "DevTo/SearchArticles", system: "dev-to-api", attributes: [("url.template", .Str("/api/articles/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("top", distilled.told(req.top)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<ArticleIndex>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3822,6 +3961,7 @@ pub fn search_users(req: SearchUsersRequest) -> ExtendedUser
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.SearchUsers", method: "DevTo/SearchUsers", system: "dev-to-api", attributes: [("url.template", .Str("/api/users/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<ExtendedUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3847,6 +3987,7 @@ pub fn spam_user(req: SpamUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/spam"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.SpamUser", method: "DevTo/SpamUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spam_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3877,6 +4018,7 @@ pub fn suspend_user(req: SuspendUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/suspend"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.SuspendUser", method: "DevTo/SuspendUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3901,6 +4043,7 @@ pub fn toggle_reaction(req: ToggleReactionRequest) -> ()
     distilled.push_query(mut target, "reactable_type", req.reactable_type.to_str())
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DevTo.ToggleReaction", method: "DevTo/ToggleReaction", system: "dev-to-api", attributes: [("url.template", .Str("/api/reactions/toggle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("category", distilled.to_value(req.category)), ("reactable_id", distilled.to_value(req.reactable_id)), ("reactable_type", distilled.to_value(req.reactable_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3926,6 +4069,7 @@ pub fn trigger_admin_concept_lookback(req: TriggerAdminConceptLookbackRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/concepts/{id}/trigger_lookback"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.TriggerAdminConceptLookback", method: "DevTo/TriggerAdminConceptLookback", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -3952,6 +4096,7 @@ pub fn trust_user(req: TrustUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/trusted"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.TrustUser", method: "DevTo/TrustUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trust_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3979,6 +4124,7 @@ pub fn un_limit_user(req: UnLimitUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/limited"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UnLimitUser", method: "DevTo/UnLimitUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => un_limit_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4012,6 +4158,7 @@ pub fn unpublish_article(req: UnpublishArticleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/articles/{id}/unpublish"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UnpublishArticle", method: "DevTo/UnpublishArticle", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("note", distilled.told(req.note))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpublish_article_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4037,6 +4184,7 @@ pub fn unpublish_user(req: UnpublishUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/unpublish"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UnpublishUser", method: "DevTo/UnpublishUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4061,6 +4209,7 @@ pub fn un_spam_user(req: UnSpamUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/spam"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UnSpamUser", method: "DevTo/UnSpamUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => un_spam_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4088,6 +4237,7 @@ pub fn un_trust_user(req: UnTrustUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/users/{id}/trusted"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UnTrustUser", method: "DevTo/UnTrustUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => un_trust_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4114,6 +4264,7 @@ pub fn update_admin_concept(req: UpdateAdminConceptRequest) -> Concept
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/concepts/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateAdminConcept", method: "DevTo/UpdateAdminConcept", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Concept>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4138,6 +4289,7 @@ pub fn update_admin_request_redirect(req: UpdateAdminRequestRedirectRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/request_redirects/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateAdminRequestRedirect", method: "DevTo/UpdateAdminRequestRedirect", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<RequestRedirect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4166,6 +4318,7 @@ pub fn update_admin_user(req: UpdateAdminUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/admin/users/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateAdminUser", method: "DevTo/UpdateAdminUser", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4196,6 +4349,7 @@ pub fn update_article(req: UpdateArticleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/articles/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateArticle", method: "DevTo/UpdateArticle", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_article_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4225,6 +4379,7 @@ pub fn update_badge(req: UpdateBadgeRequest) -> Badge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/badges/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateBadge", method: "DevTo/UpdateBadge", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Badge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4251,6 +4406,7 @@ pub fn update_concept(req: UpdateConceptRequest) -> Concept
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/concepts/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateConcept", method: "DevTo/UpdateConcept", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Concept>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4277,6 +4433,7 @@ pub fn update_event(req: UpdateEventRequest) -> Event
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/events/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateEvent", method: "DevTo/UpdateEvent", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4305,6 +4462,7 @@ pub fn update_event_membership(req: UpdateEventMembershipRequest) -> EventMember
     distilled.set_fact(mut facts, "dev_to.event_id", .Int(req.event_id))
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateEventMembership", method: "DevTo/UpdateEventMembership", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("event_id", distilled.to_value(req.event_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<EventMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4332,6 +4490,7 @@ pub fn update_feedback_message(req: UpdateFeedbackMessageRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/feedback_messages/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateFeedbackMessage", method: "DevTo/UpdateFeedbackMessage", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4360,6 +4519,7 @@ pub fn update_recommended_articles_list(req: UpdateRecommendedArticlesListReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/recommended_articles_lists/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateRecommendedArticlesList", method: "DevTo/UpdateRecommendedArticlesList", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<RecommendedArticlesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)
@@ -4388,6 +4548,7 @@ pub fn update_survey(req: UpdateSurveyRequest) -> UpdateSurveyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DevTo.UpdateSurvey", method: "DevTo/UpdateSurvey", system: "dev-to-api", attributes: [("url.template", .Str("/api/surveys/{id_or_slug}")), ("dev_to.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_slug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_survey_match(f) }, { res, mode => distilled.json_body<UpdateSurveyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4436,6 +4597,7 @@ pub fn update_tag(req: UpdateTagRequest) -> ExtendedTag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/tags/{id}"))]
     distilled.set_fact(mut facts, "dev_to.id", .Int(req.id))
     let op = described(distilled.Operation { name: "DevTo.UpdateTag", method: "DevTo/UpdateTag", system: "dev-to-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_match(f) }, { res, mode => distilled.json_body<ExtendedTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4472,6 +4634,7 @@ pub fn upload_image(req: UploadImageRequest) -> ImageUrl
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DevTo.UploadImage", method: "DevTo/UploadImage", system: "dev-to-api", attributes: [("url.template", .Str("/api/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_image_match(f) }, { res, mode => distilled.json_body<ImageUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4498,6 +4661,7 @@ pub fn videos(req: VideosRequest) -> Vec<VideoArticle>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevTo.Videos", method: "DevTo/Videos", system: "dev-to-api", attributes: [("url.template", .Str("/api/videos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_to.api_match(f) }, { res, mode => distilled.json_body<Vec<VideoArticle>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail dev_to.api_error(found.id, failure)

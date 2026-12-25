@@ -24,6 +24,7 @@ pub fn commit_dataset_blocks(req: CommitDatasetBlocksRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CommitDatasetBlocks", method: "CognitiveservicesSpeechToText/CommitDatasetBlocks", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}/blocks:commit")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn copy_model(req: CopyModelRequest) -> CopyModelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CopyModel", method: "CognitiveservicesSpeechToText/CopyModel", system: "azure-api", attributes: [("url.template", .Str("/models/{id}:copy")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => copy_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -102,6 +104,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CreateDataset", method: "CognitiveservicesSpeechToText/CreateDataset", system: "azure-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_dataset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +142,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CreateEndpoint", method: "CognitiveservicesSpeechToText/CreateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +183,7 @@ pub fn create_evaluation(req: CreateEvaluationRequest) -> CreateEvaluationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CreateEvaluation", method: "CognitiveservicesSpeechToText/CreateEvaluation", system: "azure-api", attributes: [("url.template", .Str("/evaluations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_evaluation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -217,6 +222,7 @@ pub fn create_model(req: CreateModelRequest) -> CreateModelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CreateModel", method: "CognitiveservicesSpeechToText/CreateModel", system: "azure-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -252,6 +258,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CreateProject", method: "CognitiveservicesSpeechToText/CreateProject", system: "azure-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_project_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -297,6 +304,7 @@ pub fn create_web_hook(req: CreateWebHookRequest) -> CreateWebHookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.CreateWebHook", method: "CognitiveservicesSpeechToText/CreateWebHook", system: "azure-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], ["secret"], ["secret"], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_web_hook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -316,6 +324,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteDataset", method: "CognitiveservicesSpeechToText/DeleteDataset", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -335,6 +344,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteEndpoint", method: "CognitiveservicesSpeechToText/DeleteEndpoint", system: "azure-api", attributes: [("url.template", .Str("/endpoints/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -354,6 +364,7 @@ pub fn delete_evaluation(req: DeleteEvaluationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteEvaluation", method: "CognitiveservicesSpeechToText/DeleteEvaluation", system: "azure-api", attributes: [("url.template", .Str("/evaluations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -373,6 +384,7 @@ pub fn delete_model(req: DeleteModelRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteModel", method: "CognitiveservicesSpeechToText/DeleteModel", system: "azure-api", attributes: [("url.template", .Str("/models/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -392,6 +404,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteProject", method: "CognitiveservicesSpeechToText/DeleteProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +424,7 @@ pub fn delete_transcription(req: DeleteTranscriptionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteTranscription", method: "CognitiveservicesSpeechToText/DeleteTranscription", system: "azure-api", attributes: [("url.template", .Str("/transcriptions/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -430,6 +444,7 @@ pub fn delete_web_hook(req: DeleteWebHookRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.DeleteWebHook", method: "CognitiveservicesSpeechToText/DeleteWebHook", system: "azure-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -456,6 +471,7 @@ pub fn get_dataset(req: GetDatasetRequest) -> GetDatasetResponse
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetDataset", method: "CognitiveservicesSpeechToText/GetDataset", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_dataset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -483,6 +499,7 @@ pub fn get_dataset_blocks(req: GetDatasetBlocksRequest) -> UploadedBlocks
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetDatasetBlocks", method: "CognitiveservicesSpeechToText/GetDatasetBlocks", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}/blocks")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_dataset_blocks_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -507,6 +524,7 @@ pub fn get_dataset_file(req: GetDatasetFileRequest) -> File
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetDatasetFile", method: "CognitiveservicesSpeechToText/GetDatasetFile", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}/files/{fileId}")), ("azure.id", .Str(req.id.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("fileId", distilled.to_value(req.file_id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -533,6 +551,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> GetEndpointResponse
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetEndpoint", method: "CognitiveservicesSpeechToText/GetEndpoint", system: "azure-api", attributes: [("url.template", .Str("/endpoints/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -559,6 +578,7 @@ pub fn get_evaluation(req: GetEvaluationRequest) -> GetEvaluationResponse
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetEvaluation", method: "CognitiveservicesSpeechToText/GetEvaluation", system: "azure-api", attributes: [("url.template", .Str("/evaluations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_evaluation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -583,6 +603,7 @@ pub fn get_evaluation_file(req: GetEvaluationFileRequest) -> File
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetEvaluationFile", method: "CognitiveservicesSpeechToText/GetEvaluationFile", system: "azure-api", attributes: [("url.template", .Str("/evaluations/{id}/files/{fileId}")), ("azure.id", .Str(req.id.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("fileId", distilled.to_value(req.file_id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -602,6 +623,7 @@ pub fn get_model_base_model(req: GetModelBaseModelRequest) -> GetModelBaseModelR
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetModelBaseModel", method: "CognitiveservicesSpeechToText/GetModelBaseModel", system: "azure-api", attributes: [("url.template", .Str("/models/base/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetModelBaseModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -623,6 +645,7 @@ pub fn get_model_base_model_manifest(req: GetModelBaseModelManifestRequest) -> M
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetModelBaseModelManifest", method: "CognitiveservicesSpeechToText/GetModelBaseModelManifest", system: "azure-api", attributes: [("url.template", .Str("/models/base/{id}/manifest")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("sasLifetimeMinutes", distilled.to_value(req.sas_lifetime_minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModelManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -649,6 +672,7 @@ pub fn get_model_custom_model(req: GetModelCustomModelRequest) -> GetModelCustom
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetModelCustomModel", method: "CognitiveservicesSpeechToText/GetModelCustomModel", system: "azure-api", attributes: [("url.template", .Str("/models/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_model_custom_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -670,6 +694,7 @@ pub fn get_model_custom_model_manifest(req: GetModelCustomModelManifestRequest) 
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetModelCustomModelManifest", method: "CognitiveservicesSpeechToText/GetModelCustomModelManifest", system: "azure-api", attributes: [("url.template", .Str("/models/{id}/manifest")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("sasLifetimeMinutes", distilled.to_value(req.sas_lifetime_minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModelManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -694,6 +719,7 @@ pub fn get_model_file(req: GetModelFileRequest) -> File
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetModelFile", method: "CognitiveservicesSpeechToText/GetModelFile", system: "azure-api", attributes: [("url.template", .Str("/models/{id}/files/{fileId}")), ("azure.id", .Str(req.id.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("fileId", distilled.to_value(req.file_id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -713,6 +739,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetProject", method: "CognitiveservicesSpeechToText/GetProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -739,6 +766,7 @@ pub fn get_transcription(req: GetTranscriptionRequest) -> GetTranscriptionRespon
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetTranscription", method: "CognitiveservicesSpeechToText/GetTranscription", system: "azure-api", attributes: [("url.template", .Str("/transcriptions/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_transcription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -763,6 +791,7 @@ pub fn get_transcription_file(req: GetTranscriptionFileRequest) -> File
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetTranscriptionFile", method: "CognitiveservicesSpeechToText/GetTranscriptionFile", system: "azure-api", attributes: [("url.template", .Str("/transcriptions/{id}/files/{fileId}")), ("azure.id", .Str(req.id.clone())), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("fileId", distilled.to_value(req.file_id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -789,6 +818,7 @@ pub fn get_web_hook(req: GetWebHookRequest) -> GetWebHookResponse
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.GetWebHook", method: "CognitiveservicesSpeechToText/GetWebHook", system: "azure-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], ["secret"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_web_hook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -829,6 +859,7 @@ pub fn list_dataset_files(req: ListDatasetFilesRequest) -> PaginatedFiles
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListDatasetFiles", method: "CognitiveservicesSpeechToText/ListDatasetFiles", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}/files")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_dataset_files_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -898,6 +929,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> PaginatedDatasets
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListDatasets", method: "CognitiveservicesSpeechToText/ListDatasets", system: "azure-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_datasets_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -950,6 +982,7 @@ pub fn list_dataset_supported_locales(req: ListDatasetSupportedLocalesRequest) -
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListDatasetSupportedLocales", method: "CognitiveservicesSpeechToText/ListDatasetSupportedLocales", system: "azure-api", attributes: [("url.template", .Str("/datasets/locales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatasetLocales>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -985,6 +1018,7 @@ pub fn list_endpoints(req: ListEndpointsRequest) -> PaginatedEndpoints
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListEndpoints", method: "CognitiveservicesSpeechToText/ListEndpoints", system: "azure-api", attributes: [("url.template", .Str("/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_endpoints_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1037,6 +1071,7 @@ pub fn list_endpoint_supported_locales(req: ListEndpointSupportedLocalesRequest)
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListEndpointSupportedLocales", method: "CognitiveservicesSpeechToText/ListEndpointSupportedLocales", system: "azure-api", attributes: [("url.template", .Str("/endpoints/locales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1077,6 +1112,7 @@ pub fn list_evaluation_files(req: ListEvaluationFilesRequest) -> PaginatedFiles
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListEvaluationFiles", method: "CognitiveservicesSpeechToText/ListEvaluationFiles", system: "azure-api", attributes: [("url.template", .Str("/evaluations/{id}/files")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_evaluation_files_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1146,6 +1182,7 @@ pub fn list_evaluations(req: ListEvaluationsRequest) -> PaginatedEvaluations
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListEvaluations", method: "CognitiveservicesSpeechToText/ListEvaluations", system: "azure-api", attributes: [("url.template", .Str("/evaluations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_evaluations_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1198,6 +1235,7 @@ pub fn list_evaluation_supported_locales(req: ListEvaluationSupportedLocalesRequ
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListEvaluationSupportedLocales", method: "CognitiveservicesSpeechToText/ListEvaluationSupportedLocales", system: "azure-api", attributes: [("url.template", .Str("/evaluations/locales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1226,6 +1264,7 @@ pub fn list_model_base_models(req: ListModelBaseModelsRequest) -> PaginatedBaseM
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListModelBaseModels", method: "CognitiveservicesSpeechToText/ListModelBaseModels", system: "azure-api", attributes: [("url.template", .Str("/models/base"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PaginatedBaseModels>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1295,6 +1334,7 @@ pub fn list_model_custom_models(req: ListModelCustomModelsRequest) -> PaginatedC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListModelCustomModels", method: "CognitiveservicesSpeechToText/ListModelCustomModels", system: "azure-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_model_custom_models_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1369,6 +1409,7 @@ pub fn list_model_files(req: ListModelFilesRequest) -> PaginatedFiles
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListModelFiles", method: "CognitiveservicesSpeechToText/ListModelFiles", system: "azure-api", attributes: [("url.template", .Str("/models/{id}/files")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_model_files_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1421,6 +1462,7 @@ pub fn list_model_supported_locales(req: ListModelSupportedLocalesRequest) -> Ve
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListModelSupportedLocales", method: "CognitiveservicesSpeechToText/ListModelSupportedLocales", system: "azure-api", attributes: [("url.template", .Str("/models/locales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1458,6 +1500,7 @@ pub fn list_project_datasets(req: ListProjectDatasetsRequest) -> PaginatedDatase
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjectDatasets", method: "CognitiveservicesSpeechToText/ListProjectDatasets", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}/datasets")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_project_datasets_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1529,6 +1572,7 @@ pub fn list_project_endpoints(req: ListProjectEndpointsRequest) -> PaginatedEndp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjectEndpoints", method: "CognitiveservicesSpeechToText/ListProjectEndpoints", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}/endpoints")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_project_endpoints_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1600,6 +1644,7 @@ pub fn list_project_evaluations(req: ListProjectEvaluationsRequest) -> Paginated
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjectEvaluations", method: "CognitiveservicesSpeechToText/ListProjectEvaluations", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}/evaluations")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_project_evaluations_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1671,6 +1716,7 @@ pub fn list_project_models(req: ListProjectModelsRequest) -> PaginatedCustomMode
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjectModels", method: "CognitiveservicesSpeechToText/ListProjectModels", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}/models")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_project_models_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1733,6 +1779,7 @@ pub fn list_projects(req: ListProjectsRequest) -> PaginatedProjects
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjects", method: "CognitiveservicesSpeechToText/ListProjects", system: "azure-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PaginatedProjects>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1785,6 +1832,7 @@ pub fn list_project_supported_locales(req: ListProjectSupportedLocalesRequest) -
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjectSupportedLocales", method: "CognitiveservicesSpeechToText/ListProjectSupportedLocales", system: "azure-api", attributes: [("url.template", .Str("/projects/locales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1822,6 +1870,7 @@ pub fn list_project_transcriptions(req: ListProjectTranscriptionsRequest) -> Pag
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListProjectTranscriptions", method: "CognitiveservicesSpeechToText/ListProjectTranscriptions", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}/transcriptions")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_project_transcriptions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1896,6 +1945,7 @@ pub fn list_transcription_files(req: ListTranscriptionFilesRequest) -> Paginated
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListTranscriptionFiles", method: "CognitiveservicesSpeechToText/ListTranscriptionFiles", system: "azure-api", attributes: [("url.template", .Str("/transcriptions/{id}/files")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("sasLifetimeMinutes", distilled.told(req.sas_lifetime_minutes)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_transcription_files_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1965,6 +2015,7 @@ pub fn list_transcriptions(req: ListTranscriptionsRequest) -> PaginatedTranscrip
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListTranscriptions", method: "CognitiveservicesSpeechToText/ListTranscriptions", system: "azure-api", attributes: [("url.template", .Str("/transcriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_transcriptions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2017,6 +2068,7 @@ pub fn list_transcription_supported_locales(req: ListTranscriptionSupportedLocal
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListTranscriptionSupportedLocales", method: "CognitiveservicesSpeechToText/ListTranscriptionSupportedLocales", system: "azure-api", attributes: [("url.template", .Str("/transcriptions/locales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TranscriptionLocales>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2052,6 +2104,7 @@ pub fn list_web_hooks(req: ListWebHooksRequest) -> PaginatedWebHooks
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-10-15")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ListWebHooks", method: "CognitiveservicesSpeechToText/ListWebHooks", system: "azure-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("top", distilled.told(req.top)), ("filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], ["secret"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_web_hooks_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2112,6 +2165,7 @@ pub fn models_authorize_copy(req: ModelsAuthorizeCopyRequest) -> ModelCopyAuthor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.ModelsAuthorizeCopy", method: "CognitiveservicesSpeechToText/ModelsAuthorizeCopy", system: "azure-api", attributes: [("url.template", .Str("/models:authorizecopy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModelCopyAuthorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2138,6 +2192,7 @@ pub fn operations_get_model_copy(req: OperationsGetModelCopyRequest) -> Operatio
     distilled.push_query(mut target, "api-version", "2025-10-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.OperationsGetModelCopy", method: "CognitiveservicesSpeechToText/OperationsGetModelCopy", system: "azure-api", attributes: [("url.template", .Str("/operations/models/copy/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => operations_get_model_copy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2170,6 +2225,7 @@ pub fn ping_web_hook(req: PingWebHookRequest) -> PingWebHookResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.PingWebHook", method: "CognitiveservicesSpeechToText/PingWebHook", system: "azure-api", attributes: [("url.template", .Str("/webhooks/{id}:ping")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => ping_web_hook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2210,6 +2266,7 @@ pub fn submit_transcription(req: SubmitTranscriptionRequest) -> SubmitTranscript
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.SubmitTranscription", method: "CognitiveservicesSpeechToText/SubmitTranscription", system: "azure-api", attributes: [("url.template", .Str("/transcriptions:submit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => submit_transcription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2243,6 +2300,7 @@ pub fn test_web_hook(req: TestWebHookRequest) -> TestWebHookResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.TestWebHook", method: "CognitiveservicesSpeechToText/TestWebHook", system: "azure-api", attributes: [("url.template", .Str("/webhooks/{id}:test")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => test_web_hook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2262,6 +2320,7 @@ pub fn transcriptions_transcribe(req: TranscriptionsTranscribeRequest) -> Transc
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.TranscriptionsTranscribe", method: "CognitiveservicesSpeechToText/TranscriptionsTranscribe", system: "azure-api", attributes: [("url.template", .Str("/transcriptions:transcribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TranscribeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2297,6 +2356,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateDataset", method: "CognitiveservicesSpeechToText/UpdateDataset", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dataset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2334,6 +2394,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateEndpoint", method: "CognitiveservicesSpeechToText/UpdateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/endpoints/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2369,6 +2430,7 @@ pub fn update_evaluation(req: UpdateEvaluationRequest) -> UpdateEvaluationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateEvaluation", method: "CognitiveservicesSpeechToText/UpdateEvaluation", system: "azure-api", attributes: [("url.template", .Str("/evaluations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_evaluation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2404,6 +2466,7 @@ pub fn update_model(req: UpdateModelRequest) -> UpdateModelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateModel", method: "CognitiveservicesSpeechToText/UpdateModel", system: "azure-api", attributes: [("url.template", .Str("/models/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2432,6 +2495,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateProject", method: "CognitiveservicesSpeechToText/UpdateProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2467,6 +2531,7 @@ pub fn update_transcription(req: UpdateTranscriptionRequest) -> UpdateTranscript
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateTranscription", method: "CognitiveservicesSpeechToText/UpdateTranscription", system: "azure-api", attributes: [("url.template", .Str("/transcriptions/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_transcription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2513,6 +2578,7 @@ pub fn update_web_hook(req: UpdateWebHookRequest) -> UpdateWebHookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UpdateWebHook", method: "CognitiveservicesSpeechToText/UpdateWebHook", system: "azure-api", attributes: [("url.template", .Str("/webhooks/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], ["secret"], ["secret"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_web_hook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2537,6 +2603,7 @@ pub fn upload_dataset_block(req: UploadDatasetBlockRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechToText.UploadDatasetBlock", method: "CognitiveservicesSpeechToText/UploadDatasetBlock", system: "azure-api", attributes: [("url.template", .Str("/datasets/{id}/blocks")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("blockid", distilled.to_value(req.blockid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

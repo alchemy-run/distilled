@@ -52,6 +52,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> SubscriptionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSubscription", method: "Subscriptions/CreateSubscription", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/subscriptions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_subscriptions_take_ownership(req: CreateSubscriptionsTakeOwnership
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSubscriptionsTakeOwnership", method: "Subscriptions/CreateSubscriptionsTakeOwnership", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/subscriptions/{id}/take_ownership/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn create_subscriptions_test_delivery(req: CreateSubscriptionsTestDeliveryRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{id}/test-delivery/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateSubscriptionsTestDelivery", method: "Subscriptions/CreateSubscriptionsTestDelivery", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriptions_test_delivery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +140,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> SubscriptionOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetSubscription", method: "Subscriptions/GetSubscription", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn get_subscriptions_delivery(req: GetSubscriptionsDeliveryRequest) -> Subsc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{subscription_id}/deliveries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "PostHog.GetSubscriptionsDelivery", method: "Subscriptions/GetSubscriptionsDelivery", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SubscriptionDelivery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -178,6 +183,7 @@ pub fn get_subscriptions_summary_quota(req: GetSubscriptionsSummaryQuotaRequest)
     target.push("/subscriptions/summary_quota/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSubscriptionsSummaryQuota", method: "Subscriptions/GetSubscriptionsSummaryQuota", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/subscriptions/summary_quota/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GetSubscriptionsSummaryQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -233,6 +239,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> PaginatedSubscriptio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSubscriptions", method: "Subscriptions/ListSubscriptions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/subscriptions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("dashboard", distilled.told(req.dashboard)), ("dashboard_tiles", distilled.told(req.dashboard_tiles)), ("insight", distilled.told(req.insight)), ("insights", distilled.told(req.insights)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ordering", distilled.told(req.ordering)), ("resource_type", distilled.told(req.resource_type)), ("search", distilled.told(req.search)), ("target_type", distilled.told(req.target_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<PaginatedSubscriptionListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn list_subscriptions_deliveries(req: ListSubscriptionsDeliveriesRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{subscription_id}/deliveries/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "PostHog.ListSubscriptionsDeliveries", method: "Subscriptions/ListSubscriptionsDeliveries", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("cursor", distilled.told(req.cursor)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedSubscriptionDeliveryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -292,6 +300,7 @@ pub fn list_subscriptions_summaries(req: ListSubscriptionsSummariesRequest) -> P
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSubscriptionsSummaries", method: "Subscriptions/ListSubscriptionsSummaries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/subscriptions/summaries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("dashboard", distilled.told(req.dashboard)), ("insight", distilled.told(req.insight))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedSubscriptionSummaryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -318,6 +327,7 @@ pub fn subscriptions_destroy(req: SubscriptionsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.SubscriptionsDestroy", method: "Subscriptions/SubscriptionsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscriptions_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +387,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> SubscriptionOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateSubscription", method: "Subscriptions/UpdateSubscription", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +448,7 @@ pub fn update_subscriptions_partial(req: UpdateSubscriptionsPartialRequest) -> S
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/subscriptions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateSubscriptionsPartial", method: "Subscriptions/UpdateSubscriptionsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriptions_partial_match(f) }, { res, mode => distilled.json_body<SubscriptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

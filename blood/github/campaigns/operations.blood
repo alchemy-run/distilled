@@ -34,6 +34,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CampaignSummary
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateCampaign", method: "Campaigns/CreateCampaign", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/campaigns")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CampaignSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/campaigns/{campaign_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.campaign_number", .Int(req.campaign_number))
     let op = described(distilled.Operation { name: "GitHub.DeleteCampaign", method: "Campaigns/DeleteCampaign", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("campaign_number", distilled.to_value(req.campaign_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn get_campaign_summary(req: GetCampaignSummaryRequest) -> CampaignSummary
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/campaigns/{campaign_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.campaign_number", .Int(req.campaign_number))
     let op = described(distilled.Operation { name: "GitHub.GetCampaignSummary", method: "Campaigns/GetCampaignSummary", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("campaign_number", distilled.to_value(req.campaign_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CampaignSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -112,6 +115,7 @@ priv fn list_org_campaigns_linked(req: ListOrgCampaignsRequest) -> (Vec<Campaign
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgCampaigns", method: "Campaigns/ListOrgCampaigns", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/campaigns")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("state", distilled.told(req.state)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_campaigns_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> CampaignSummary
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/campaigns/{campaign_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.campaign_number", .Int(req.campaign_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateCampaign", method: "Campaigns/UpdateCampaign", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("campaign_number", distilled.to_value(req.campaign_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CampaignSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

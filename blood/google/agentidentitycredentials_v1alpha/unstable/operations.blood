@@ -38,6 +38,7 @@ pub fn exchange_projects_locations_auth_providers_credentials(req: ExchangeProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agentidentitycredentials.ExchangeProjectsLocationsAuthProvidersCredentials", method: "agentidentitycredentials/ExchangeProjectsLocationsAuthProvidersCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("agentidentitycredentials")), ("url.template", .Str("v1alpha/{+authProvider}/credentials:exchange")), ("gcp.auth_provider", .Str(req.auth_provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("authProvider", distilled.to_value(req.auth_provider))], ["sourceCredential"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_projects_locations_auth_providers_credentials_match(f) }, { res, mode => distilled.json_body<GoogleCloudAgentidentitycredentialsV1alphaExchangeCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn finalize_projects_locations_auth_providers_credentials(req: FinalizeProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agentidentitycredentials.FinalizeProjectsLocationsAuthProvidersCredentials", method: "agentidentitycredentials/FinalizeProjectsLocationsAuthProvidersCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("agentidentitycredentials")), ("url.template", .Str("v1alpha/{+authProvider}/credentials:finalize")), ("gcp.auth_provider", .Str(req.auth_provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("authProvider", distilled.to_value(req.auth_provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => finalize_projects_locations_auth_providers_credentials_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn get_projects_locations_auth_providers_credentials(req: GetProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Agentidentitycredentials.GetProjectsLocationsAuthProvidersCredentials", method: "agentidentitycredentials/GetProjectsLocationsAuthProvidersCredentials", system: "gcp-api", attributes: [("gcp.client.service", .Str("agentidentitycredentials")), ("url.template", .Str("v1alpha/{+authProvider}/credentials:retrieve")), ("gcp.auth_provider", .Str(req.auth_provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("authProvider", distilled.to_value(req.auth_provider))], ["forceRefreshToken"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_auth_providers_credentials_match(f) }, { res, mode => distilled.json_body<GoogleCloudAgentidentitycredentialsV1alphaRetrieveCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

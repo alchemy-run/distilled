@@ -45,6 +45,7 @@ pub fn associate_phone_number_with_user(req: AssociatePhoneNumberWithUserRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.AssociatePhoneNumberWithUser", method: "Chime/AssociatePhoneNumberWithUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], ["E164PhoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => associate_phone_number_with_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn associate_signin_delegate_groups_with_account(req: AssociateSigninDelegat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.AssociateSigninDelegateGroupsWithAccount", method: "Chime/AssociateSigninDelegateGroupsWithAccount", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_signin_delegate_groups_with_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn batch_create_room_membership(req: BatchCreateRoomMembershipRequest) -> Ba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.BatchCreateRoomMembership", method: "Chime/BatchCreateRoomMembership", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_room_membership_match(f) }, { res, mode => distilled.json_body<BatchCreateRoomMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn batch_delete_phone_number(req: BatchDeletePhoneNumberRequest) -> BatchDel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.BatchDeletePhoneNumber", method: "Chime/BatchDeletePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_phone_number_match(f) }, { res, mode => distilled.json_body<BatchDeletePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +268,7 @@ pub fn batch_suspend_user(req: BatchSuspendUserRequest) -> BatchSuspendUserRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.BatchSuspendUser", method: "Chime/BatchSuspendUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_suspend_user_match(f) }, { res, mode => distilled.json_body<BatchSuspendUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +326,7 @@ pub fn batch_unsuspend_user(req: BatchUnsuspendUserRequest) -> BatchUnsuspendUse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.BatchUnsuspendUser", method: "Chime/BatchUnsuspendUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_unsuspend_user_match(f) }, { res, mode => distilled.json_body<BatchUnsuspendUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +382,7 @@ pub fn batch_update_phone_number(req: BatchUpdatePhoneNumberRequest) -> BatchUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.BatchUpdatePhoneNumber", method: "Chime/BatchUpdatePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CallingName"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_phone_number_match(f) }, { res, mode => distilled.json_body<BatchUpdatePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +435,7 @@ pub fn batch_update_user(req: BatchUpdateUserRequest) -> BatchUpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.BatchUpdateUser", method: "Chime/BatchUpdateUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], ["AlexaForBusinessRoomArn"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_user_match(f) }, { res, mode => distilled.json_body<BatchUpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +488,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreateAccount", method: "Chime/CreateAccount", system: "aws-api", attributes: [("url.template", .Str("/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_match(f) }, { res, mode => distilled.json_body<CreateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +540,7 @@ pub fn create_bot(req: CreateBotRequest) -> CreateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreateBot", method: "Chime/CreateBot", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], ["DisplayName"], ["BotEmail", "DisplayName", "SecurityToken"], []) }
     match move distilled.execute(op, to, call, { f => create_bot_match(f) }, { res, mode => distilled.json_body<CreateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +598,7 @@ pub fn create_meeting_dial_out(req: CreateMeetingDialOutRequest) -> CreateMeetin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreateMeetingDialOut", method: "Chime/CreateMeetingDialOut", system: "aws-api", attributes: [("url.template", .Str("/meetings/{MeetingId}/dial-outs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MeetingId", distilled.to_value(req.meeting_id))], ["FromPhoneNumber", "JoinToken", "ToPhoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => create_meeting_dial_out_match(f) }, { res, mode => distilled.json_body<CreateMeetingDialOutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +649,7 @@ pub fn create_phone_number_order(req: CreatePhoneNumberOrderRequest) -> CreatePh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreatePhoneNumberOrder", method: "Chime/CreatePhoneNumberOrder", system: "aws-api", attributes: [("url.template", .Str("/phone-number-orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["E164PhoneNumbers"], ["E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => create_phone_number_order_match(f) }, { res, mode => distilled.json_body<CreatePhoneNumberOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +702,7 @@ pub fn create_room(req: CreateRoomRequest) -> CreateRoomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreateRoom", method: "Chime/CreateRoom", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], ["ClientRequestToken", "Name"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => create_room_match(f) }, { res, mode => distilled.json_body<CreateRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +761,7 @@ pub fn create_room_membership(req: CreateRoomMembershipRequest) -> CreateRoomMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreateRoomMembership", method: "Chime/CreateRoomMembership", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id))], [], ["Email", "FullName"], []) }
     match move distilled.execute(op, to, call, { f => create_room_membership_match(f) }, { res, mode => distilled.json_body<CreateRoomMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -805,6 +819,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.CreateUser", method: "Chime/CreateUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], ["Email"], ["AlexaForBusinessRoomArn", "DisplayName", "PrimaryEmail", "PrimaryProvisionedNumber"], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +873,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> ()
     distilled.push_label(mut target, "AccountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DeleteAccount", method: "Chime/DeleteAccount", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +917,7 @@ pub fn delete_events_configuration(req: DeleteEventsConfigurationRequest) -> ()
     target.push("/events-configuration")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DeleteEventsConfiguration", method: "Chime/DeleteEventsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots/{BotId}/events-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("BotId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_events_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +963,7 @@ pub fn delete_phone_number(req: DeletePhoneNumberRequest) -> ()
     distilled.push_label(mut target, "PhoneNumberId", req.phone_number_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DeletePhoneNumber", method: "Chime/DeletePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.to_value(req.phone_number_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1009,7 @@ pub fn delete_room(req: DeleteRoomRequest) -> ()
     distilled.push_label(mut target, "RoomId", req.room_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DeleteRoom", method: "Chime/DeleteRoom", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_room_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1057,7 @@ pub fn delete_room_membership(req: DeleteRoomMembershipRequest) -> ()
     distilled.push_label(mut target, "MemberId", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DeleteRoomMembership", method: "Chime/DeleteRoomMembership", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id)), ("MemberId", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_room_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1104,7 @@ pub fn disassociate_phone_number_from_user(req: DisassociatePhoneNumberFromUserR
     target.push("?operation=disassociate-phone-number")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DisassociatePhoneNumberFromUser", method: "Chime/DisassociatePhoneNumberFromUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_phone_number_from_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1156,7 @@ pub fn disassociate_signin_delegate_groups_from_account(req: DisassociateSigninD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.DisassociateSigninDelegateGroupsFromAccount", method: "Chime/DisassociateSigninDelegateGroupsFromAccount", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_signin_delegate_groups_from_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1201,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     distilled.push_label(mut target, "AccountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetAccount", method: "Chime/GetAccount", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1249,7 @@ pub fn get_account_settings(req: GetAccountSettingsRequest) -> GetAccountSetting
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetAccountSettings", method: "Chime/GetAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1296,7 @@ pub fn get_bot(req: GetBotRequest) -> GetBotResponse
     distilled.push_label(mut target, "BotId", req.bot_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetBot", method: "Chime/GetBot", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots/{BotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("BotId", distilled.to_value(req.bot_id))], [], ["BotEmail", "DisplayName", "SecurityToken"], []) }
     match move distilled.execute(op, to, call, { f => get_bot_match(f) }, { res, mode => distilled.json_body<GetBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1342,7 @@ pub fn get_events_configuration(req: GetEventsConfigurationRequest) -> GetEvents
     target.push("/events-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetEventsConfiguration", method: "Chime/GetEventsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots/{BotId}/events-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("BotId", distilled.to_value(req.bot_id))], [], ["LambdaFunctionArn", "OutboundEventsHTTPSEndpoint"], []) }
     match move distilled.execute(op, to, call, { f => get_events_configuration_match(f) }, { res, mode => distilled.json_body<GetEventsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1384,7 @@ pub fn get_global_settings(req: GetGlobalSettingsRequest) -> GetGlobalSettingsRe
     let target: str = "/settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetGlobalSettings", method: "Chime/GetGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_global_settings_match(f) }, { res, mode => distilled.json_body<GetGlobalSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1428,7 @@ pub fn get_phone_number(req: GetPhoneNumberRequest) -> GetPhoneNumberResponse
     distilled.push_label(mut target, "PhoneNumberId", req.phone_number_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetPhoneNumber", method: "Chime/GetPhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.to_value(req.phone_number_id))], [], ["CallingName", "E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_match(f) }, { res, mode => distilled.json_body<GetPhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1445,6 +1473,7 @@ pub fn get_phone_number_order(req: GetPhoneNumberOrderRequest) -> GetPhoneNumber
     distilled.push_label(mut target, "PhoneNumberOrderId", req.phone_number_order_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetPhoneNumberOrder", method: "Chime/GetPhoneNumberOrder", system: "aws-api", attributes: [("url.template", .Str("/phone-number-orders/{PhoneNumberOrderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberOrderId", distilled.to_value(req.phone_number_order_id))], [], ["E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_order_match(f) }, { res, mode => distilled.json_body<GetPhoneNumberOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1515,7 @@ pub fn get_phone_number_settings(req: GetPhoneNumberSettingsRequest) -> GetPhone
     let target: str = "/settings/phone-number"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetPhoneNumberSettings", method: "Chime/GetPhoneNumberSettings", system: "aws-api", attributes: [("url.template", .Str("/settings/phone-number"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CallingName"], []) }
     match move distilled.execute(op, to, call, { f => get_phone_number_settings_match(f) }, { res, mode => distilled.json_body<GetPhoneNumberSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1562,7 @@ pub fn get_retention_settings(req: GetRetentionSettingsRequest) -> GetRetentionS
     target.push("/retention-settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetRetentionSettings", method: "Chime/GetRetentionSettings", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/retention-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_retention_settings_match(f) }, { res, mode => distilled.json_body<GetRetentionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1578,6 +1609,7 @@ pub fn get_room(req: GetRoomRequest) -> GetRoomResponse
     distilled.push_label(mut target, "RoomId", req.room_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetRoom", method: "Chime/GetRoom", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => get_room_match(f) }, { res, mode => distilled.json_body<GetRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1657,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "UserId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetUser", method: "Chime/GetUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], [], ["AlexaForBusinessRoomArn", "DisplayName", "PrimaryEmail", "PrimaryProvisionedNumber"], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1672,6 +1705,7 @@ pub fn get_user_settings(req: GetUserSettingsRequest) -> GetUserSettingsResponse
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.GetUserSettings", method: "Chime/GetUserSettings", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_settings_match(f) }, { res, mode => distilled.json_body<GetUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1760,7 @@ pub fn invite_users(req: InviteUsersRequest) -> InviteUsersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.InviteUsers", method: "Chime/InviteUsers", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], ["UserEmailList"], ["EmailAddress"], []) }
     match move distilled.execute(op, to, call, { f => invite_users_match(f) }, { res, mode => distilled.json_body<InviteUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1782,6 +1817,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListAccounts", method: "Chime/ListAccounts", system: "aws-api", attributes: [("url.template", .Str("/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("user-email", distilled.told_secret(req.user_email is .Some(_))), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], ["user-email"], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1848,6 +1884,7 @@ pub fn list_bots(req: ListBotsRequest) -> ListBotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListBots", method: "Chime/ListBots", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["BotEmail", "DisplayName", "SecurityToken"], []) }
     match move distilled.execute(op, to, call, { f => list_bots_match(f) }, { res, mode => distilled.json_body<ListBotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1947,7 @@ pub fn list_phone_number_orders(req: ListPhoneNumberOrdersRequest) -> ListPhoneN
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListPhoneNumberOrders", method: "Chime/ListPhoneNumberOrders", system: "aws-api", attributes: [("url.template", .Str("/phone-number-orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_phone_number_orders_match(f) }, { res, mode => distilled.json_body<ListPhoneNumberOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2024,7 @@ pub fn list_phone_numbers(req: ListPhoneNumbersRequest) -> ListPhoneNumbersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListPhoneNumbers", method: "Chime/ListPhoneNumbers", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("product-type", distilled.told(req.product_type)), ("filter-name", distilled.told(req.filter_name)), ("filter-value", distilled.told(req.filter_value)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["CallingName", "E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_phone_numbers_match(f) }, { res, mode => distilled.json_body<ListPhoneNumbersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2055,6 +2094,7 @@ pub fn list_room_memberships(req: ListRoomMembershipsRequest) -> ListRoomMembers
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListRoomMemberships", method: "Chime/ListRoomMemberships", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["Email", "FullName"], []) }
     match move distilled.execute(op, to, call, { f => list_room_memberships_match(f) }, { res, mode => distilled.json_body<ListRoomMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2126,6 +2166,7 @@ pub fn list_rooms(req: ListRoomsRequest) -> ListRoomsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListRooms", method: "Chime/ListRooms", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("member-id", distilled.told(req.member_id)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => list_rooms_match(f) }, { res, mode => distilled.json_body<ListRoomsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2183,6 +2224,7 @@ pub fn list_supported_phone_number_countries(req: ListSupportedPhoneNumberCountr
     distilled.push_query(mut target, "product-type", req.product_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListSupportedPhoneNumberCountries", method: "Chime/ListSupportedPhoneNumberCountries", system: "aws-api", attributes: [("url.template", .Str("/phone-number-countries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("product-type", distilled.to_value(req.product_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supported_phone_number_countries_match(f) }, { res, mode => distilled.json_body<ListSupportedPhoneNumberCountriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2240,6 +2282,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ListUsers", method: "Chime/ListUsers", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("user-email", distilled.told_secret(req.user_email is .Some(_))), ("user-type", distilled.told(req.user_type)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], ["user-email"], ["AlexaForBusinessRoomArn", "DisplayName", "PrimaryEmail", "PrimaryProvisionedNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2302,6 +2345,7 @@ pub fn logout_user(req: LogoutUserRequest) -> ()
     target.push("?operation=logout")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.LogoutUser", method: "Chime/LogoutUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => logout_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2399,7 @@ pub fn put_events_configuration(req: PutEventsConfigurationRequest) -> PutEvents
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.PutEventsConfiguration", method: "Chime/PutEventsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots/{BotId}/events-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("BotId", distilled.to_value(req.bot_id))], ["LambdaFunctionArn", "OutboundEventsHTTPSEndpoint"], ["LambdaFunctionArn", "OutboundEventsHTTPSEndpoint"], []) }
     match move distilled.execute(op, to, call, { f => put_events_configuration_match(f) }, { res, mode => distilled.json_body<PutEventsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2460,7 @@ pub fn put_retention_settings(req: PutRetentionSettingsRequest) -> PutRetentionS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.PutRetentionSettings", method: "Chime/PutRetentionSettings", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/retention-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_retention_settings_match(f) }, { res, mode => distilled.json_body<PutRetentionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2464,6 +2510,7 @@ pub fn redact_conversation_message(req: RedactConversationMessageRequest) -> ()
     target.push("?operation=redact")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.RedactConversationMessage", method: "Chime/RedactConversationMessage", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/conversations/{ConversationId}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("ConversationId", distilled.to_value(req.conversation_id)), ("MessageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redact_conversation_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2559,7 @@ pub fn redact_room_message(req: RedactRoomMessageRequest) -> ()
     target.push("?operation=redact")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.RedactRoomMessage", method: "Chime/RedactRoomMessage", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}/messages/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id)), ("MessageId", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redact_room_message_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2606,7 @@ pub fn regenerate_security_token(req: RegenerateSecurityTokenRequest) -> Regener
     target.push("?operation=regenerate-security-token")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.RegenerateSecurityToken", method: "Chime/RegenerateSecurityToken", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots/{BotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("BotId", distilled.to_value(req.bot_id))], [], ["BotEmail", "DisplayName", "SecurityToken"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_security_token_match(f) }, { res, mode => distilled.json_body<RegenerateSecurityTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2654,7 @@ pub fn reset_personal_pin(req: ResetPersonalPINRequest) -> ResetPersonalPINRespo
     target.push("?operation=reset-personal-pin")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.ResetPersonalPIN", method: "Chime/ResetPersonalPIN", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], [], ["AlexaForBusinessRoomArn", "DisplayName", "PrimaryEmail", "PrimaryProvisionedNumber"], []) }
     match move distilled.execute(op, to, call, { f => reset_personal_pin_match(f) }, { res, mode => distilled.json_body<ResetPersonalPINResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2650,6 +2700,7 @@ pub fn restore_phone_number(req: RestorePhoneNumberRequest) -> RestorePhoneNumbe
     target.push("?operation=restore")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.RestorePhoneNumber", method: "Chime/RestorePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.to_value(req.phone_number_id))], [], ["CallingName", "E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => restore_phone_number_match(f) }, { res, mode => distilled.json_body<RestorePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2771,7 @@ pub fn search_available_phone_numbers(req: SearchAvailablePhoneNumbersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Chime.SearchAvailablePhoneNumbers", method: "Chime/SearchAvailablePhoneNumbers", system: "aws-api", attributes: [("url.template", .Str("/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("area-code", distilled.told(req.area_code)), ("city", distilled.told(req.city)), ("country", distilled.told(req.country)), ("state", distilled.told(req.state)), ("toll-free-prefix", distilled.told(req.toll_free_prefix)), ("phone-number-type", distilled.told(req.phone_number_type)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["E164PhoneNumbers"], []) }
     match move distilled.execute(op, to, call, { f => search_available_phone_numbers_match(f) }, { res, mode => distilled.json_body<SearchAvailablePhoneNumbersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2787,6 +2839,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateAccount", method: "Chime/UpdateAccount", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_match(f) }, { res, mode => distilled.json_body<UpdateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2842,6 +2895,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateAccountSettings", method: "Chime/UpdateAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2895,6 +2949,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateBot", method: "Chime/UpdateBot", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/bots/{BotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("BotId", distilled.to_value(req.bot_id))], [], ["BotEmail", "DisplayName", "SecurityToken"], []) }
     match move distilled.execute(op, to, call, { f => update_bot_match(f) }, { res, mode => distilled.json_body<UpdateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2943,6 +2998,7 @@ pub fn update_global_settings(req: UpdateGlobalSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateGlobalSettings", method: "Chime/UpdateGlobalSettings", system: "aws-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3000,6 +3056,7 @@ pub fn update_phone_number(req: UpdatePhoneNumberRequest) -> UpdatePhoneNumberRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdatePhoneNumber", method: "Chime/UpdatePhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/phone-numbers/{PhoneNumberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PhoneNumberId", distilled.to_value(req.phone_number_id))], ["CallingName"], ["CallingName", "E164PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => update_phone_number_match(f) }, { res, mode => distilled.json_body<UpdatePhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3049,6 +3106,7 @@ pub fn update_phone_number_settings(req: UpdatePhoneNumberSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdatePhoneNumberSettings", method: "Chime/UpdatePhoneNumberSettings", system: "aws-api", attributes: [("url.template", .Str("/settings/phone-number"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CallingName"], [], []) }
     match move distilled.execute(op, to, call, { f => update_phone_number_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3100,6 +3158,7 @@ pub fn update_room(req: UpdateRoomRequest) -> UpdateRoomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateRoom", method: "Chime/UpdateRoom", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id))], ["Name"], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => update_room_match(f) }, { res, mode => distilled.json_body<UpdateRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3155,6 +3214,7 @@ pub fn update_room_membership(req: UpdateRoomMembershipRequest) -> UpdateRoomMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateRoomMembership", method: "Chime/UpdateRoomMembership", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/rooms/{RoomId}/memberships/{MemberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("RoomId", distilled.to_value(req.room_id)), ("MemberId", distilled.to_value(req.member_id))], [], ["Email", "FullName"], []) }
     match move distilled.execute(op, to, call, { f => update_room_membership_match(f) }, { res, mode => distilled.json_body<UpdateRoomMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3209,6 +3269,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateUser", method: "Chime/UpdateUser", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], ["AlexaForBusinessRoomArn"], ["AlexaForBusinessRoomArn", "DisplayName", "PrimaryEmail", "PrimaryProvisionedNumber"], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3261,6 +3322,7 @@ pub fn update_user_settings(req: UpdateUserSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Chime.UpdateUserSettings", method: "Chime/UpdateUserSettings", system: "aws-api", attributes: [("url.template", .Str("/accounts/{AccountId}/users/{UserId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountId", distilled.to_value(req.account_id)), ("UserId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

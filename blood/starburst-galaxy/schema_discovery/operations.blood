@@ -26,6 +26,7 @@ pub fn apply_schema_discovery(req: ApplySchemaDiscoveryRequest) -> SchemaDiscove
     target.push(":apply")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ApplySchemaDiscovery", method: "SchemaDiscoveryService/ApplySchemaDiscovery", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaDiscovery/{schemaDiscoveryId}:apply")), ("starburst_galaxy.schema_discovery_id", .Str(req.schema_discovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaDiscoveryId", distilled.to_value(req.schema_discovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_schema_discovery_match(f) }, { res, mode => distilled.json_body<SchemaDiscovery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_schema_discovery(req: CreateSchemaDiscoveryRequest) -> SchemaDisco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateSchemaDiscovery", method: "SchemaDiscoveryService/CreateSchemaDiscovery", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schemaDiscovery")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_discovery_match(f) }, { res, mode => distilled.json_body<SchemaDiscovery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn delete_schema_discovery(req: DeleteSchemaDiscoveryRequest) -> ()
     distilled.push_label(mut target, "schemaDiscoveryId", req.schema_discovery_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteSchemaDiscovery", method: "SchemaDiscoveryService/DeleteSchemaDiscovery", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaDiscovery/{schemaDiscoveryId}")), ("starburst_galaxy.schema_discovery_id", .Str(req.schema_discovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaDiscoveryId", distilled.to_value(req.schema_discovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_discovery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn get_schema_discovery(req: GetSchemaDiscoveryRequest) -> SchemaDiscovery
     distilled.push_label(mut target, "schemaDiscoveryId", req.schema_discovery_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetSchemaDiscovery", method: "SchemaDiscoveryService/GetSchemaDiscovery", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/schemaDiscovery/{schemaDiscoveryId}")), ("starburst_galaxy.schema_discovery_id", .Str(req.schema_discovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaDiscoveryId", distilled.to_value(req.schema_discovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_discovery_match(f) }, { res, mode => distilled.json_body<SchemaDiscovery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn list_schema_discoveries(req: ListSchemaDiscoveriesRequest) -> PaginatedSc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListSchemaDiscoveries", method: "SchemaDiscoveryService/ListSchemaDiscoveries", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/catalog/{catalogId}/schemaDiscovery")), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalogId", distilled.to_value(req.catalog_id)), ("latest", distilled.told(req.latest)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_discoveries_match(f) }, { res, mode => distilled.json_body<PaginatedSchemaDiscovery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

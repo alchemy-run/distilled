@@ -53,6 +53,7 @@ pub fn get_nodes_by_node_journal(req: GetNodesByNodeJournalRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeJournal", method: "NodesJournal/GetNodesByNodeJournal", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/journal")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endcursor", distilled.told(req.endcursor)), ("identifiers", distilled.told(req.identifiers)), ("kernel", distilled.told(req.kernel)), ("lastentries", distilled.told(req.lastentries)), ("node", distilled.to_value(req.node)), ("priority", distilled.told(req.priority)), ("service", distilled.told(req.r#service)), ("since", distilled.told(req.since)), ("startcursor", distilled.told(req.startcursor)), ("structured", distilled.told(req.structured)), ("unit", distilled.told(req.unit)), ("units", distilled.told(req.units)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

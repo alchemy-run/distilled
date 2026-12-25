@@ -54,6 +54,7 @@ pub fn create_org_private_registry(req: CreateOrgPrivateRegistryRequest) -> OrgP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrgPrivateRegistry", method: "PrivateRegistries/CreateOrgPrivateRegistry", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/private-registries")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgPrivateRegistryConfigurationWithSelectedRepositories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -73,6 +74,7 @@ pub fn delete_org_private_registry(req: DeleteOrgPrivateRegistryRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOrgPrivateRegistry", method: "PrivateRegistries/DeleteOrgPrivateRegistry", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/private-registries/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -92,6 +94,7 @@ pub fn get_org_private_registry(req: GetOrgPrivateRegistryRequest) -> OrgPrivate
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgPrivateRegistry", method: "PrivateRegistries/GetOrgPrivateRegistry", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/private-registries/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrgPrivateRegistryConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn get_org_public_key(req: GetOrgPublicKeyRequest) -> GetOrgPublicKeyRespons
     target.push("/private-registries/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgPublicKey", method: "PrivateRegistries/GetOrgPublicKey", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/private-registries/public-key")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetOrgPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -137,6 +141,7 @@ priv fn list_org_private_registries_linked(req: ListOrgPrivateRegistriesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgPrivateRegistries", method: "PrivateRegistries/ListOrgPrivateRegistries", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/private-registries")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_private_registries_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -235,6 +240,7 @@ pub fn update_org_private_registry(req: UpdateOrgPrivateRegistryRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateOrgPrivateRegistry", method: "PrivateRegistries/UpdateOrgPrivateRegistry", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/private-registries/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

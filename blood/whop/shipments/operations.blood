@@ -44,6 +44,7 @@ pub fn create_shipment(req: CreateShipmentRequest) -> Shipment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateShipment", method: "Shipments/CreateShipment", system: "whop-api", attributes: [("url.template", .Str("/shipments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_shipment_match(f) }, { res, mode => distilled.json_body<Shipment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_shipment_quote(req: CreateShipmentQuoteRequest) -> CreateShipmentQ
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateShipmentQuote", method: "Shipments/CreateShipmentQuote", system: "whop-api", attributes: [("url.template", .Str("/shipments/quotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_shipment_quote_match(f) }, { res, mode => distilled.json_body<CreateShipmentQuoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn get_shipment(req: GetShipmentRequest) -> Shipment
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetShipment", method: "Shipments/GetShipment", system: "whop-api", attributes: [("url.template", .Str("/shipments/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shipment_match(f) }, { res, mode => distilled.json_body<Shipment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn list_shipments(req: ListShipmentsRequest) -> ListShipmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListShipments", method: "Shipments/ListShipments", system: "whop-api", attributes: [("url.template", .Str("/shipments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("payment_id", distilled.told(req.payment_id)), ("membership_id", distilled.told(req.membership_id)), ("user_id", distilled.told(req.user_id)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shipments_match(f) }, { res, mode => distilled.json_body<ListShipmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn lookup_shipment(req: LookupShipmentRequest) -> ShipmentLookup
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.LookupShipment", method: "Shipments/LookupShipment", system: "whop-api", attributes: [("url.template", .Str("/shipments/lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_shipment_match(f) }, { res, mode => distilled.json_body<ShipmentLookup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +301,7 @@ pub fn update_shipment(req: UpdateShipmentRequest) -> Shipment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateShipment", method: "Shipments/UpdateShipment", system: "whop-api", attributes: [("url.template", .Str("/shipments/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_shipment_match(f) }, { res, mode => distilled.json_body<Shipment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +336,7 @@ pub fn void_shipment_label(req: VoidShipmentLabelRequest) -> Shipment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.VoidShipmentLabel", method: "Shipments/VoidShipmentLabel", system: "whop-api", attributes: [("url.template", .Str("/shipments/{id}/void_label")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => void_shipment_label_match(f) }, { res, mode => distilled.json_body<Shipment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

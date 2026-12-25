@@ -57,6 +57,7 @@ pub fn clear_message(req: ClearMessageRequest) -> ClearMessageResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.ClearMessage", method: "StorageQueue/ClearMessage", system: "azure-api", attributes: [("url.template", .Str("/{queueName}/messages")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => clear_message_match(f) }, { res, mode => clear_message_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +125,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.CreateQueue", method: "StorageQueue/CreateQueue", system: "azure-api", attributes: [("url.template", .Str("/{queueName}")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("metadata", distilled.told(req.metadata))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => create_queue_match(f) }, { res, mode => create_queue_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +190,7 @@ pub fn delete_message_id(req: DeleteMessageIdRequest) -> DeleteMessageIdResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.DeleteMessageId", method: "StorageQueue/DeleteMessageId", system: "azure-api", attributes: [("url.template", .Str("/{queueName}/messages/{messageid}")), ("azure.queue_name", .Str(req.queue_name.clone())), ("azure.messageid", .Str(req.messageid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("messageid", distilled.to_value(req.messageid)), ("popreceipt", distilled.to_value(req.popreceipt)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => delete_message_id_match(f) }, { res, mode => delete_message_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +252,7 @@ pub fn delete_queue(req: DeleteQueueRequest) -> DeleteQueueResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.DeleteQueue", method: "StorageQueue/DeleteQueue", system: "azure-api", attributes: [("url.template", .Str("/{queueName}")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => delete_queue_match(f) }, { res, mode => delete_queue_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +309,7 @@ pub fn get_queue_access_policy(req: GetQueueAccessPolicyRequest) -> Vec<SignedId
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.GetQueueAccessPolicy", method: "StorageQueue/GetQueueAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/{queueName}")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_access_policy_match(f) }, { res, mode => distilled.json_body<Vec<SignedIdentifier>>(azure.from_xml(res, "[]SignedIdentifier", XML), mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +376,7 @@ pub fn get_queue_properties(req: GetQueuePropertiesRequest) -> GetQueuePropertie
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.GetQueueProperties", method: "StorageQueue/GetQueueProperties", system: "azure-api", attributes: [("url.template", .Str("/{queueName}")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-approximate-messages-count", "x-ms-approximate-messages-count"), ("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => get_queue_properties_match(f) }, { res, mode => get_queue_properties_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +440,7 @@ pub fn get_service_properties(req: GetServicePropertiesRequest) -> GetServicePro
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.GetServiceProperties", method: "StorageQueue/GetServiceProperties", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version")]) }
     match move distilled.execute(op, to, call, { f => get_service_properties_match(f) }, { res, mode => get_service_properties_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +506,7 @@ pub fn get_service_statistics(req: GetServiceStatisticsRequest) -> GetServiceSta
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.GetServiceStatistics", method: "StorageQueue/GetServiceStatistics", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => get_service_statistics_match(f) }, { res, mode => get_service_statistics_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +581,7 @@ pub fn get_service_user_delegation_key(req: GetServiceUserDelegationKeyRequest) 
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.GetServiceUserDelegationKey", method: "StorageQueue/GetServiceUserDelegationKey", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-client-request-id", "x-ms-client-request-id"), ("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => get_service_user_delegation_key_match(f) }, { res, mode => get_service_user_delegation_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -650,6 +659,7 @@ pub fn list_service_queues_segment(req: ListServiceQueuesSegmentRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.ListServiceQueuesSegment", method: "StorageQueue/ListServiceQueuesSegment", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("prefix", distilled.told(req.prefix)), ("marker", distilled.told(req.marker)), ("maxresults", distilled.told(req.maxresults)), ("include", distilled.told(req.include)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => list_service_queues_segment_match(f) }, { res, mode => list_service_queues_segment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +754,7 @@ pub fn messages_dequeue(req: MessagesDequeueRequest) -> Vec<DequeuedMessageItem>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.MessagesDequeue", method: "StorageQueue/MessagesDequeue", system: "azure-api", attributes: [("url.template", .Str("/{queueName}/messages")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("numofmessages", distilled.told(req.numofmessages)), ("visibilitytimeout", distilled.told(req.visibilitytimeout)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messages_dequeue_match(f) }, { res, mode => distilled.json_body<Vec<DequeuedMessageItem>>(azure.from_xml(res, "[]DequeuedMessageItem", XML), mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +826,7 @@ pub fn messages_enqueue(req: MessagesEnqueueRequest) -> Vec<EnqueuedMessage>
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.MessagesEnqueue", method: "StorageQueue/MessagesEnqueue", system: "azure-api", attributes: [("url.template", .Str("/{queueName}/messages")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("visibilitytimeout", distilled.told(req.visibilitytimeout)), ("messagettl", distilled.told(req.messagettl)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messages_enqueue_match(f) }, { res, mode => distilled.json_body<Vec<EnqueuedMessage>>(azure.from_xml(res, "[]EnqueuedMessage", XML), mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +887,7 @@ pub fn messages_peek(req: MessagesPeekRequest) -> Vec<PeekedMessageItem>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.MessagesPeek", method: "StorageQueue/MessagesPeek", system: "azure-api", attributes: [("url.template", .Str("/{queueName}/messages")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("numofmessages", distilled.told(req.numofmessages)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => messages_peek_match(f) }, { res, mode => distilled.json_body<Vec<PeekedMessageItem>>(azure.from_xml(res, "[]PeekedMessageItem", XML), mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +957,7 @@ pub fn set_queue_access_policy(req: SetQueueAccessPolicyRequest) -> SetQueueAcce
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.SetQueueAccessPolicy", method: "StorageQueue/SetQueueAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/{queueName}")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => set_queue_access_policy_match(f) }, { res, mode => set_queue_access_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1014,6 +1028,7 @@ pub fn set_queue_metadata(req: SetQueueMetadataRequest) -> SetQueueMetadataRespo
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.SetQueueMetadata", method: "StorageQueue/SetQueueMetadata", system: "azure-api", attributes: [("url.template", .Str("/{queueName}")), ("azure.queue_name", .Str(req.queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("metadata", distilled.told(req.metadata))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date")]) }
     match move distilled.execute(op, to, call, { f => set_queue_metadata_match(f) }, { res, mode => set_queue_metadata_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1101,7 @@ pub fn set_service_properties(req: SetServicePropertiesRequest) -> SetServicePro
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.SetServiceProperties", method: "StorageQueue/SetServiceProperties", system: "azure-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version")]) }
     match move distilled.execute(op, to, call, { f => set_service_properties_match(f) }, { res, mode => set_service_properties_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1179,7 @@ pub fn update_message_id(req: UpdateMessageIdRequest) -> UpdateMessageIdResponse
     headers.push(("Content-Type", "application/xml"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "StorageQueue.UpdateMessageId", method: "StorageQueue/UpdateMessageId", system: "azure-api", attributes: [("url.template", .Str("/{queueName}/messages/{messageid}")), ("azure.queue_name", .Str(req.queue_name.clone())), ("azure.messageid", .Str(req.messageid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("queueName", distilled.to_value(req.queue_name)), ("messageid", distilled.to_value(req.messageid)), ("popreceipt", distilled.to_value(req.popreceipt)), ("visibilitytimeout", distilled.to_value(req.visibilitytimeout)), ("timeout", distilled.told(req.timeout)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("x-ms-request-id", "x-ms-request-id"), ("x-ms-version", "x-ms-version"), ("Date", "date"), ("x-ms-popreceipt", "x-ms-popreceipt"), ("x-ms-time-next-visible", "x-ms-time-next-visible")]) }
     match move distilled.execute(op, to, call, { f => update_message_id_match(f) }, { res, mode => update_message_id_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

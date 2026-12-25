@@ -24,6 +24,7 @@ pub fn list_custom_emojis(req: ListCustomEmojisRequest) -> ListCustomEmojisRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListCustomEmojis", method: "CustomEmojis/ListCustomEmojis", system: "notion-api", attributes: [("url.template", .Str("/v1/custom_emojis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListCustomEmojisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

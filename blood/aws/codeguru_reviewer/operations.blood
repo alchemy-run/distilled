@@ -58,6 +58,7 @@ pub fn associate_repository(req: AssociateRepositoryRequest) -> AssociateReposit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.AssociateRepository", method: "CodeGuruReviewer/AssociateRepository", system: "aws-api", attributes: [("url.template", .Str("/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_repository_match(f) }, { res, mode => distilled.json_body<AssociateRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_code_review(req: CreateCodeReviewRequest) -> CreateCodeReviewRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.CreateCodeReview", method: "CodeGuruReviewer/CreateCodeReview", system: "aws-api", attributes: [("url.template", .Str("/codereviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_code_review_match(f) }, { res, mode => distilled.json_body<CreateCodeReviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +150,7 @@ pub fn describe_code_review(req: DescribeCodeReviewRequest) -> DescribeCodeRevie
     distilled.push_label(mut target, "CodeReviewArn", req.code_review_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.DescribeCodeReview", method: "CodeGuruReviewer/DescribeCodeReview", system: "aws-api", attributes: [("url.template", .Str("/codereviews/{CodeReviewArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CodeReviewArn", distilled.to_value(req.code_review_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_code_review_match(f) }, { res, mode => distilled.json_body<DescribeCodeReviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn describe_recommendation_feedback(req: DescribeRecommendationFeedbackReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.DescribeRecommendationFeedback", method: "CodeGuruReviewer/DescribeRecommendationFeedback", system: "aws-api", attributes: [("url.template", .Str("/feedback/{CodeReviewArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CodeReviewArn", distilled.to_value(req.code_review_arn)), ("RecommendationId", distilled.to_value(req.recommendation_id)), ("UserId", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recommendation_feedback_match(f) }, { res, mode => distilled.json_body<DescribeRecommendationFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn describe_repository_association(req: DescribeRepositoryAssociationRequest
     distilled.push_label(mut target, "AssociationArn", req.association_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.DescribeRepositoryAssociation", method: "CodeGuruReviewer/DescribeRepositoryAssociation", system: "aws-api", attributes: [("url.template", .Str("/associations/{AssociationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssociationArn", distilled.to_value(req.association_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_repository_association_match(f) }, { res, mode => distilled.json_body<DescribeRepositoryAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +272,7 @@ pub fn disassociate_repository(req: DisassociateRepositoryRequest) -> Disassocia
     distilled.push_label(mut target, "AssociationArn", req.association_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.DisassociateRepository", method: "CodeGuruReviewer/DisassociateRepository", system: "aws-api", attributes: [("url.template", .Str("/associations/{AssociationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssociationArn", distilled.to_value(req.association_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_repository_match(f) }, { res, mode => distilled.json_body<DisassociateRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +324,7 @@ pub fn list_code_reviews(req: ListCodeReviewsRequest) -> ListCodeReviewsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.ListCodeReviews", method: "CodeGuruReviewer/ListCodeReviews", system: "aws-api", attributes: [("url.template", .Str("/codereviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProviderTypes", distilled.told(req.provider_types)), ("States", distilled.told(req.states)), ("RepositoryNames", distilled.told(req.repository_names)), ("Type", distilled.to_value(req.r#type)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_reviews_match(f) }, { res, mode => distilled.json_body<ListCodeReviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +392,7 @@ pub fn list_recommendation_feedback(req: ListRecommendationFeedbackRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.ListRecommendationFeedback", method: "CodeGuruReviewer/ListRecommendationFeedback", system: "aws-api", attributes: [("url.template", .Str("/feedback/{CodeReviewArn}/RecommendationFeedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("CodeReviewArn", distilled.to_value(req.code_review_arn)), ("UserIds", distilled.told(req.user_ids)), ("RecommendationIds", distilled.told(req.recommendation_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendation_feedback_match(f) }, { res, mode => distilled.json_body<ListRecommendationFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +453,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.ListRecommendations", method: "CodeGuruReviewer/ListRecommendations", system: "aws-api", attributes: [("url.template", .Str("/codereviews/{CodeReviewArn}/Recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("CodeReviewArn", distilled.to_value(req.code_review_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => distilled.json_body<ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +530,7 @@ pub fn list_repository_associations(req: ListRepositoryAssociationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.ListRepositoryAssociations", method: "CodeGuruReviewer/ListRepositoryAssociations", system: "aws-api", attributes: [("url.template", .Str("/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ProviderType", distilled.told(req.provider_types)), ("State", distilled.told(req.states)), ("Name", distilled.told(req.names)), ("Owner", distilled.told(req.owners)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_associations_match(f) }, { res, mode => distilled.json_body<ListRepositoryAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +596,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.ListTagsForResource", method: "CodeGuruReviewer/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -629,6 +640,7 @@ pub fn put_recommendation_feedback(req: PutRecommendationFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.PutRecommendationFeedback", method: "CodeGuruReviewer/PutRecommendationFeedback", system: "aws-api", attributes: [("url.template", .Str("/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_recommendation_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +680,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.TagResource", method: "CodeGuruReviewer/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +713,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruReviewer.UntagResource", method: "CodeGuruReviewer/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

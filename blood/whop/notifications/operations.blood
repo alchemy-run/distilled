@@ -22,6 +22,7 @@ pub fn get_notification(req: GetNotificationRequest) -> Notification
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetNotification", method: "Notifications/GetNotification", system: "whop-api", attributes: [("url.template", .Str("/notifications/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_match(f) }, { res, mode => distilled.json_body<Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn list_notification_badges(req: ListNotificationBadgesRequest) -> ListNotif
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListNotificationBadges", method: "Notifications/ListNotificationBadges", system: "whop-api", attributes: [("url.template", .Str("/notifications/badges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experience_ids", distilled.told(req.experience_ids)), ("last_fetched_at", distilled.told(req.last_fetched_at)), ("unread", distilled.told(req.unread))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_badges_match(f) }, { res, mode => distilled.json_body<ListNotificationBadgesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> ListNotificationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListNotifications", method: "Notifications/ListNotifications", system: "whop-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("unread", distilled.told(req.unread)), ("experience_id", distilled.told(req.experience_id)), ("account_id", distilled.told(req.account_id)), ("mentions", distilled.told(req.mentions)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notifications_match(f) }, { res, mode => distilled.json_body<ListNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn list_notification_topics(req: ListNotificationTopicsRequest) -> ListNotif
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListNotificationTopics", method: "Notifications/ListNotificationTopics", system: "whop-api", attributes: [("url.template", .Str("/notifications/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("topic_type", distilled.told(req.topic_type)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_topics_match(f) }, { res, mode => distilled.json_body<ListNotificationTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +238,7 @@ pub fn read_mark_notification(req: ReadMarkNotificationRequest) -> ReadMarkNotif
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReadMarkNotification", method: "Notifications/ReadMarkNotification", system: "whop-api", attributes: [("url.template", .Str("/notifications/mark_read"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mark_notification_match(f) }, { res, mode => distilled.json_body<ReadMarkNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +283,7 @@ pub fn send_notification(req: SendNotificationRequest) -> SendNotificationRespon
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.SendNotification", method: "Notifications/SendNotification", system: "whop-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_notification_match(f) }, { res, mode => distilled.json_body<SendNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

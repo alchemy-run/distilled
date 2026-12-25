@@ -35,6 +35,7 @@ pub fn create_managed_warehouse_console_estimate(req: CreateManagedWarehouseCons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateManagedWarehouseConsoleEstimate", method: "ManagedWarehouseConsole/CreateManagedWarehouseConsoleEstimate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/estimate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_warehouse_console_estimate_match(f) }, { res, mode => distilled.json_body<QueryEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_managed_warehouse_console_login(req: CreateManagedWarehouseConsole
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateManagedWarehouseConsoleLogin", method: "ManagedWarehouseConsole/CreateManagedWarehouseConsoleLogin", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/logins/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_managed_warehouse_console_login_match(f) }, { res, mode => distilled.json_body<WarehouseLoginCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn create_managed_warehouse_console_logins_full_access(req: CreateManagedWar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateManagedWarehouseConsoleLoginsFullAccess", method: "ManagedWarehouseConsole/CreateManagedWarehouseConsoleLoginsFullAccess", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/logins/full_access/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_managed_warehouse_console_logins_full_access_match(f) }, { res, mode => distilled.json_body<WarehouseLoginCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn get_managed_warehouse_console_login(req: GetManagedWarehouseConsoleLoginR
     target.push("/managed_warehouse_console/logins/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetManagedWarehouseConsoleLogin", method: "ManagedWarehouseConsole/GetManagedWarehouseConsoleLogin", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/logins/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_warehouse_console_login_match(f) }, { res, mode => distilled.json_body<WarehouseLoginList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +194,7 @@ pub fn get_managed_warehouse_console_query(req: GetManagedWarehouseConsoleQueryR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetManagedWarehouseConsoleQuery", method: "ManagedWarehouseConsole/GetManagedWarehouseConsoleQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/queries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("from", distilled.told(req.r#from)), ("include_internal", distilled.told(req.include_internal)), ("limit", distilled.told(req.limit)), ("principal", distilled.told(req.principal)), ("source", distilled.told(req.source)), ("state", distilled.told(req.state)), ("team_id", distilled.told(req.team_id)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_warehouse_console_query_match(f) }, { res, mode => distilled.json_body<QueryHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn get_managed_warehouse_console_settings(req: GetManagedWarehouseConsoleSet
     target.push("/managed_warehouse_console/settings/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetManagedWarehouseConsoleSettings", method: "ManagedWarehouseConsole/GetManagedWarehouseConsoleSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_warehouse_console_settings_match(f) }, { res, mode => distilled.json_body<ConsoleSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +250,7 @@ pub fn get_managed_warehouse_console_storage(req: GetManagedWarehouseConsoleStor
     target.push("/managed_warehouse_console/storage/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetManagedWarehouseConsoleStorage", method: "ManagedWarehouseConsole/GetManagedWarehouseConsoleStorage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/storage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_warehouse_console_storage_match(f) }, { res, mode => distilled.json_body<StorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn get_managed_warehouse_console_usage(req: GetManagedWarehouseConsoleUsageR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetManagedWarehouseConsoleUsage", method: "ManagedWarehouseConsole/GetManagedWarehouseConsoleUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/usage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("group_by", distilled.told(req.group_by)), ("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_warehouse_console_usage_match(f) }, { res, mode => distilled.json_body<UsageSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +315,7 @@ pub fn managed_warehouse_console_logins_destroy(req: ManagedWarehouseConsoleLogi
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ManagedWarehouseConsoleLoginsDestroy", method: "ManagedWarehouseConsole/ManagedWarehouseConsoleLoginsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/logins/{username}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => managed_warehouse_console_logins_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +347,7 @@ pub fn managed_warehouse_console_logins_rotate_create(req: ManagedWarehouseConso
     target.push("/rotate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ManagedWarehouseConsoleLoginsRotateCreate", method: "ManagedWarehouseConsole/ManagedWarehouseConsoleLoginsRotateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/logins/{username}/rotate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("username", distilled.to_value(req.username))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => managed_warehouse_console_logins_rotate_create_match(f) }, { res, mode => distilled.json_body<WarehouseLoginCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +385,7 @@ pub fn managed_warehouse_console_queries_cancel_create(req: ManagedWarehouseCons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ManagedWarehouseConsoleQueriesCancelCreate", method: "ManagedWarehouseConsole/ManagedWarehouseConsoleQueriesCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/queries/{query_id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("query_id", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => managed_warehouse_console_queries_cancel_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +423,7 @@ pub fn update_managed_warehouse_console_logins_partial(req: UpdateManagedWarehou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateManagedWarehouseConsoleLoginsPartial", method: "ManagedWarehouseConsole/UpdateManagedWarehouseConsoleLoginsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/logins/{username}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_warehouse_console_logins_partial_match(f) }, { res, mode => distilled.json_body<WarehouseLogin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +459,7 @@ pub fn update_managed_warehouse_console_settings_partial(req: UpdateManagedWareh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateManagedWarehouseConsoleSettingsPartial", method: "ManagedWarehouseConsole/UpdateManagedWarehouseConsoleSettingsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/managed_warehouse_console/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_warehouse_console_settings_partial_match(f) }, { res, mode => distilled.json_body<ConsoleSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn delete_docker_volume_file(req: DeleteDockerVolumeFileRequest) -> std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteDockerVolumeFile", method: "DockerVolume/DeleteDockerVolumeFile", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.deleteVolumeFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_docker_volume_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_docker_volume_config(req: GetDockerVolumeConfigRequest) -> std.json.V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerVolumeConfig", method: "DockerVolume/GetDockerVolumeConfig", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.getVolumeConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeName", distilled.to_value(req.volume_name)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_volume_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn get_docker_volumes(req: GetDockerVolumesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerVolumes", method: "DockerVolume/GetDockerVolumes", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.getVolumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_volumes_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +115,7 @@ pub fn get_docker_volumes_size(req: GetDockerVolumesSizeRequest) -> std.json.Val
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerVolumesSize", method: "DockerVolume/GetDockerVolumesSize", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.getVolumesSize"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_volumes_size_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn list_docker_volume_files(req: ListDockerVolumeFilesRequest) -> std.json.V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDockerVolumeFiles", method: "DockerVolume/ListDockerVolumeFiles", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.listVolumeFiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeName", distilled.to_value(req.volume_name)), ("path", distilled.to_value(req.path)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_docker_volume_files_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +177,7 @@ pub fn read_docker_volume_file(req: ReadDockerVolumeFileRequest) -> std.json.Val
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadDockerVolumeFile", method: "DockerVolume/ReadDockerVolumeFile", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.readVolumeFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeName", distilled.to_value(req.volume_name)), ("path", distilled.to_value(req.path)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_docker_volume_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn remove_docker_volume(req: RemoveDockerVolumeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveDockerVolume", method: "DockerVolume/RemoveDockerVolume", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.removeVolume"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_docker_volume_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +242,7 @@ pub fn write_docker_volume_file(req: WriteDockerVolumeFileRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.WriteDockerVolumeFile", method: "DockerVolume/WriteDockerVolumeFile", system: "dokploy-api", attributes: [("url.template", .Str("/dockerVolume.writeVolumeFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_docker_volume_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

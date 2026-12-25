@@ -28,6 +28,7 @@ pub fn connect_serial_port(req: ConnectSerialPortRequest) -> SerialPortConnectRe
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Serialconsole.ConnectSerialPort", method: "Serialconsole/ConnectSerialPort", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource}/providers/Microsoft.SerialConsole/serialPorts/{serialPort}/connect")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource", .Str(req.parent_resource.clone())), ("azure.serial_port", .Str(req.serial_port.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResource", distilled.to_value(req.parent_resource)), ("serialPort", distilled.to_value(req.serial_port))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SerialPortConnectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn create_serial_port(req: CreateSerialPortRequest) -> CreateSerialPortRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Serialconsole.CreateSerialPort", method: "Serialconsole/CreateSerialPort", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource}/providers/Microsoft.SerialConsole/serialPorts/{serialPort}")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource", .Str(req.parent_resource.clone())), ("azure.serial_port", .Str(req.serial_port.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResource", distilled.to_value(req.parent_resource)), ("serialPort", distilled.to_value(req.serial_port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSerialPortResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_serial_port(req: DeleteSerialPortRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Serialconsole.DeleteSerialPort", method: "Serialconsole/DeleteSerialPort", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource}/providers/Microsoft.SerialConsole/serialPorts/{serialPort}")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource", .Str(req.parent_resource.clone())), ("azure.serial_port", .Str(req.serial_port.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResource", distilled.to_value(req.parent_resource)), ("serialPort", distilled.to_value(req.serial_port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn disable_console(req: DisableConsoleRequest) -> DisableSerialConsoleResult
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Serialconsole.DisableConsole", method: "Serialconsole/DisableConsole", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SerialConsole/consoleServices/{default}/disableConsole")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.default", .Str(req.r#default.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("default", distilled.to_value(req.r#default))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DisableSerialConsoleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn enable_console(req: EnableConsoleRequest) -> EnableSerialConsoleResult
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Serialconsole.EnableConsole", method: "Serialconsole/EnableConsole", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SerialConsole/consoleServices/{default}/enableConsole")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.default", .Str(req.r#default.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("default", distilled.to_value(req.r#default))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnableSerialConsoleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn get_console_status(req: GetConsoleStatusRequest) -> SerialConsoleStatus
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serialconsole.GetConsoleStatus", method: "Serialconsole/GetConsoleStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SerialConsole/consoleServices/{default}")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.default", .Str(req.r#default.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("default", distilled.to_value(req.r#default))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SerialConsoleStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +177,7 @@ pub fn get_serial_port(req: GetSerialPortRequest) -> GetSerialPortResponse
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serialconsole.GetSerialPort", method: "Serialconsole/GetSerialPort", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource}/providers/Microsoft.SerialConsole/serialPorts/{serialPort}")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource", .Str(req.parent_resource.clone())), ("azure.serial_port", .Str(req.serial_port.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResource", distilled.to_value(req.parent_resource)), ("serialPort", distilled.to_value(req.serial_port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSerialPortResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn list_operations(req: ListOperationsRequest) -> SerialConsoleOperations
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serialconsole.ListOperations", method: "Serialconsole/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SerialConsole/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SerialConsoleOperations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -203,6 +211,7 @@ pub fn list_serial_port_by_subscriptions(req: ListSerialPortBySubscriptionsReque
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serialconsole.ListSerialPortBySubscriptions", method: "Serialconsole/ListSerialPortBySubscriptions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SerialConsole/serialPorts")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SerialPortListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -228,6 +237,7 @@ pub fn list_serial_ports(req: ListSerialPortsRequest) -> SerialPortListResult
     distilled.push_query(mut target, "api-version", "2024-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serialconsole.ListSerialPorts", method: "Serialconsole/ListSerialPorts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourceType}/{parentResource}/providers/Microsoft.SerialConsole/serialPorts")), ("azure.resource_provider.namespace", .Str("Microsoft.SerialConsole")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_provider_namespace", .Str(req.resource_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource", .Str(req.parent_resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceProviderNamespace", distilled.to_value(req.resource_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResource", distilled.to_value(req.parent_resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SerialPortListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

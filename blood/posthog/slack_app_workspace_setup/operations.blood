@@ -25,6 +25,7 @@ pub fn create_slack_app_workspace_setup_default_project(req: CreateSlackAppWorks
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSlackAppWorkspaceSetupDefaultProject", method: "SlackAppWorkspaceSetup/CreateSlackAppWorkspaceSetupDefaultProject", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/slack_app_workspace_setup/{id}/default_project/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SlackAppWorkspaceSetup2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_slack_app_workspace_setup_join_channel(req: CreateSlackAppWorkspac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSlackAppWorkspaceSetupJoinChannel", method: "SlackAppWorkspaceSetup/CreateSlackAppWorkspaceSetupJoinChannel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/slack_app_workspace_setup/{id}/join_channels/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SlackAppJoinChannelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_slack_app_workspace_setup(req: GetSlackAppWorkspaceSetupRequest) -> S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSlackAppWorkspaceSetup", method: "SlackAppWorkspaceSetup/GetSlackAppWorkspaceSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/slack_app_workspace_setup/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("entry", distilled.told(req.entry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SlackAppWorkspaceSetup2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn get_slack_app_workspace_setup_channel(req: GetSlackAppWorkspaceSetupChann
     target.push("/channels/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSlackAppWorkspaceSetupChannel", method: "SlackAppWorkspaceSetup/GetSlackAppWorkspaceSetupChannel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/slack_app_workspace_setup/{id}/channels/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SlackAppChannelOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

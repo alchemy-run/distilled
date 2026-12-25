@@ -39,6 +39,7 @@ pub fn create_function(req: CreateFunctionRequest) -> Function
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateFunction", method: "Functions/CreateFunction", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["credentials_secret"], ["credentials_secret"], []) }
     match move distilled.execute(op, to, call, { f => create_function_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn create_function_invoke(req: CreateFunctionInvokeRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateFunctionInvoke", method: "Functions/CreateFunctionInvoke", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function/{function_id}/invoke")), ("braintrust.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("function_id", distilled.to_value(req.function_id))], ["oauth_token"], [], []) }
     match move distilled.execute(op, to, call, { f => braintrust.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail braintrust.api_error(found.id, failure)
@@ -103,6 +105,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> Function
     distilled.push_label(mut target, "function_id", req.function_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteFunction", method: "Functions/DeleteFunction", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function/{function_id}")), ("braintrust.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("function_id", distilled.to_value(req.function_id))], [], ["credentials_secret"], []) }
     match move distilled.execute(op, to, call, { f => delete_function_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn get_function(req: GetFunctionRequest) -> GetFunctionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetFunction", method: "Functions/GetFunction", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("function_name", distilled.told(req.function_name)), ("project_name", distilled.told(req.project_name)), ("project_id", distilled.told(req.project_id)), ("slug", distilled.told(req.slug)), ("version", distilled.told(req.version)), ("environment", distilled.told(req.environment)), ("org_name", distilled.told(req.org_name))], [], ["credentials_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_function_match(f) }, { res, mode => distilled.json_body<GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn get_function_by_function_id(req: GetFunctionByFunctionIdRequest) -> Funct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetFunctionByFunctionId", method: "Functions/GetFunctionByFunctionId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function/{function_id}")), ("braintrust.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("function_id", distilled.to_value(req.function_id)), ("version", distilled.told(req.version)), ("environment", distilled.told(req.environment))], [], ["credentials_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_function_by_function_id_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +275,7 @@ pub fn put_function(req: PutFunctionRequest) -> Function
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutFunction", method: "Functions/PutFunction", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["credentials_secret"], ["credentials_secret"], []) }
     match move distilled.execute(op, to, call, { f => put_function_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> Function
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateFunction", method: "Functions/UpdateFunction", system: "braintrust-api", attributes: [("url.template", .Str("/v1/function/{function_id}")), ("braintrust.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("function_id", distilled.to_value(req.function_id))], ["credentials_secret"], ["credentials_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_function_match(f) }, { res, mode => distilled.json_body<Function>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

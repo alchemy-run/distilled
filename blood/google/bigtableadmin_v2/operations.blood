@@ -37,6 +37,7 @@ pub fn check_consistency_projects_instances_tables(req: CheckConsistencyProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CheckConsistencyProjectsInstancesTables", method: "bigtableadmin/CheckConsistencyProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}:checkConsistency")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(100), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_consistency_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<CheckConsistencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn copy_projects_instances_clusters_backups(req: CopyProjectsInstancesCluste
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CopyProjectsInstancesClustersBackups", method: "bigtableadmin/CopyProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/backups:copy")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn create_projects_instances(req: CreateProjectsInstancesRequest) -> Operati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstances", method: "bigtableadmin/CreateProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn create_projects_instances_app_profiles(req: CreateProjectsInstancesAppPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesAppProfiles", method: "bigtableadmin/CreateProjectsInstancesAppProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/appProfiles")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ignoreWarnings", distilled.told(req.ignore_warnings)), ("parent", distilled.to_value(req.parent)), ("appProfileId", distilled.told(req.app_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_app_profiles_match(f) }, { res, mode => distilled.json_body<AppProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +231,7 @@ pub fn create_projects_instances_clusters(req: CreateProjectsInstancesClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesClusters", method: "bigtableadmin/CreateProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterId", distilled.told(req.cluster_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +287,7 @@ pub fn create_projects_instances_clusters_backups(req: CreateProjectsInstancesCl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesClustersBackups", method: "bigtableadmin/CreateProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("backupId", distilled.told(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +333,7 @@ pub fn create_projects_instances_logical_views(req: CreateProjectsInstancesLogic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesLogicalViews", method: "bigtableadmin/CreateProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/logicalViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("logicalViewId", distilled.told(req.logical_view_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +384,7 @@ pub fn create_projects_instances_materialized_views(req: CreateProjectsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesMaterializedViews", method: "bigtableadmin/CreateProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/materializedViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("materializedViewId", distilled.told(req.materialized_view_id)), ("parent", distilled.to_value(req.parent)), ("ignoreWarnings", distilled.told(req.ignore_warnings))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +428,7 @@ pub fn create_projects_instances_tables(req: CreateProjectsInstancesTablesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesTables", method: "bigtableadmin/CreateProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/tables")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +474,7 @@ pub fn create_projects_instances_tables_authorized_views(req: CreateProjectsInst
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/CreateProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/authorizedViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("authorizedViewId", distilled.told(req.authorized_view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +520,7 @@ pub fn create_projects_instances_tables_schema_bundles(req: CreateProjectsInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.CreateProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/CreateProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/schemaBundles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("schemaBundleId", distilled.told(req.schema_bundle_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +553,7 @@ pub fn delete_projects_instances(req: DeleteProjectsInstancesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstances", method: "bigtableadmin/DeleteProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +589,7 @@ pub fn delete_projects_instances_app_profiles(req: DeleteProjectsInstancesAppPro
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesAppProfiles", method: "bigtableadmin/DeleteProjectsInstancesAppProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ignoreWarnings", distilled.told(req.ignore_warnings)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_app_profiles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +623,7 @@ pub fn delete_projects_instances_clusters(req: DeleteProjectsInstancesClustersRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesClusters", method: "bigtableadmin/DeleteProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_clusters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +657,7 @@ pub fn delete_projects_instances_clusters_backups(req: DeleteProjectsInstancesCl
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesClustersBackups", method: "bigtableadmin/DeleteProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_clusters_backups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +693,7 @@ pub fn delete_projects_instances_logical_views(req: DeleteProjectsInstancesLogic
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesLogicalViews", method: "bigtableadmin/DeleteProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_logical_views_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +729,7 @@ pub fn delete_projects_instances_materialized_views(req: DeleteProjectsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesMaterializedViews", method: "bigtableadmin/DeleteProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_materialized_views_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +764,7 @@ pub fn delete_projects_instances_tables(req: DeleteProjectsInstancesTablesReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesTables", method: "bigtableadmin/DeleteProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_tables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +801,7 @@ pub fn delete_projects_instances_tables_authorized_views(req: DeleteProjectsInst
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/DeleteProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_tables_authorized_views_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +837,7 @@ pub fn delete_projects_instances_tables_schema_bundles(req: DeleteProjectsInstan
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.DeleteProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/DeleteProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_instances_tables_schema_bundles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +882,7 @@ pub fn drop_row_range_projects_instances_tables(req: DropRowRangeProjectsInstanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.DropRowRangeProjectsInstancesTables", method: "bigtableadmin/DropRowRangeProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}:dropRowRange")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => drop_row_range_projects_instances_tables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +923,7 @@ pub fn generate_consistency_token_projects_instances_tables(req: GenerateConsist
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GenerateConsistencyTokenProjectsInstancesTables", method: "bigtableadmin/GenerateConsistencyTokenProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}:generateConsistencyToken")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_consistency_token_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<GenerateConsistencyTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +964,7 @@ pub fn get_iam_policy_projects_instances(req: GetIamPolicyProjectsInstancesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstances", method: "bigtableadmin/GetIamPolicyProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1005,7 @@ pub fn get_iam_policy_projects_instances_clusters_backups(req: GetIamPolicyProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstancesClustersBackups", method: "bigtableadmin/GetIamPolicyProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1046,7 @@ pub fn get_iam_policy_projects_instances_logical_views(req: GetIamPolicyProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstancesLogicalViews", method: "bigtableadmin/GetIamPolicyProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1087,7 @@ pub fn get_iam_policy_projects_instances_materialized_views(req: GetIamPolicyPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstancesMaterializedViews", method: "bigtableadmin/GetIamPolicyProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1130,7 @@ pub fn get_iam_policy_projects_instances_tables(req: GetIamPolicyProjectsInstanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstancesTables", method: "bigtableadmin/GetIamPolicyProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1172,7 @@ pub fn get_iam_policy_projects_instances_tables_authorized_views(req: GetIamPoli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/GetIamPolicyProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1213,7 @@ pub fn get_iam_policy_projects_instances_tables_schema_bundles(req: GetIamPolicy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetIamPolicyProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/GetIamPolicyProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1244,7 @@ pub fn get_memory_layer_projects_instances_clusters(req: GetMemoryLayerProjectsI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetMemoryLayerProjectsInstancesClusters", method: "bigtableadmin/GetMemoryLayerProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_memory_layer_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<MemoryLayer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1274,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetOperations", method: "bigtableadmin/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1303,7 @@ pub fn get_projects_instances(req: GetProjectsInstancesRequest) -> Instance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstances", method: "bigtableadmin/GetProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1300,6 +1332,7 @@ pub fn get_projects_instances_app_profiles(req: GetProjectsInstancesAppProfilesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesAppProfiles", method: "bigtableadmin/GetProjectsInstancesAppProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_app_profiles_match(f) }, { res, mode => distilled.json_body<AppProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1361,7 @@ pub fn get_projects_instances_clusters(req: GetProjectsInstancesClustersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesClusters", method: "bigtableadmin/GetProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1390,7 @@ pub fn get_projects_instances_clusters_backups(req: GetProjectsInstancesClusters
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesClustersBackups", method: "bigtableadmin/GetProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1384,6 +1419,7 @@ pub fn get_projects_instances_logical_views(req: GetProjectsInstancesLogicalView
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesLogicalViews", method: "bigtableadmin/GetProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<LogicalView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1415,6 +1451,7 @@ pub fn get_projects_instances_materialized_views(req: GetProjectsInstancesMateri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesMaterializedViews", method: "bigtableadmin/GetProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<MaterializedView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1448,6 +1485,7 @@ pub fn get_projects_instances_tables(req: GetProjectsInstancesTablesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesTables", method: "bigtableadmin/GetProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1480,6 +1518,7 @@ pub fn get_projects_instances_tables_authorized_views(req: GetProjectsInstancesT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/GetProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<AuthorizedView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1547,7 @@ pub fn get_projects_instances_tables_schema_bundles(req: GetProjectsInstancesTab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.GetProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/GetProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<SchemaBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1590,7 @@ pub fn list_operations_projects_operations(req: ListOperationsProjectsOperations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListOperationsProjectsOperations", method: "bigtableadmin/ListOperationsProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_projects_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1639,7 @@ pub fn list_projects_instances(req: ListProjectsInstancesRequest) -> ListInstanc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstances", method: "bigtableadmin/ListProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1691,7 @@ pub fn list_projects_instances_app_profiles(req: ListProjectsInstancesAppProfile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesAppProfiles", method: "bigtableadmin/ListProjectsInstancesAppProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/appProfiles")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_app_profiles_match(f) }, { res, mode => distilled.json_body<ListAppProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1697,6 +1740,7 @@ pub fn list_projects_instances_clusters(req: ListProjectsInstancesClustersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesClusters", method: "bigtableadmin/ListProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1754,6 +1798,7 @@ pub fn list_projects_instances_clusters_backups(req: ListProjectsInstancesCluste
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesClustersBackups", method: "bigtableadmin/ListProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1812,6 +1857,7 @@ pub fn list_projects_instances_clusters_hot_tablets(req: ListProjectsInstancesCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesClustersHotTablets", method: "bigtableadmin/ListProjectsInstancesClustersHotTablets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/hotTablets")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("endTime", distilled.told(req.end_time)), ("parent", distilled.to_value(req.parent)), ("startTime", distilled.told(req.start_time)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_clusters_hot_tablets_match(f) }, { res, mode => distilled.json_body<ListHotTabletsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1909,7 @@ pub fn list_projects_instances_clusters_memory_layers(req: ListProjectsInstances
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesClustersMemoryLayers", method: "bigtableadmin/ListProjectsInstancesClustersMemoryLayers", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/memoryLayers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_clusters_memory_layers_match(f) }, { res, mode => distilled.json_body<ListMemoryLayersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1961,7 @@ pub fn list_projects_instances_logical_views(req: ListProjectsInstancesLogicalVi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesLogicalViews", method: "bigtableadmin/ListProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/logicalViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<ListLogicalViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +2016,7 @@ pub fn list_projects_instances_materialized_views(req: ListProjectsInstancesMate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesMaterializedViews", method: "bigtableadmin/ListProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/materializedViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<ListMaterializedViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2071,7 @@ pub fn list_projects_instances_tables(req: ListProjectsInstancesTablesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesTables", method: "bigtableadmin/ListProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/tables")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2076,6 +2126,7 @@ pub fn list_projects_instances_tables_authorized_views(req: ListProjectsInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/ListProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/authorizedViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<ListAuthorizedViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2130,6 +2181,7 @@ pub fn list_projects_instances_tables_schema_bundles(req: ListProjectsInstancesT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/ListProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/schemaBundles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<ListSchemaBundlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2247,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigtableadmin.ListProjectsLocations", method: "bigtableadmin/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2251,6 +2304,7 @@ pub fn modify_column_families_projects_instances_tables(req: ModifyColumnFamilie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.ModifyColumnFamiliesProjectsInstancesTables", method: "bigtableadmin/ModifyColumnFamiliesProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}:modifyColumnFamilies")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_column_families_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2304,6 +2358,7 @@ pub fn partial_update_cluster_projects_instances_clusters(req: PartialUpdateClus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PartialUpdateClusterProjectsInstancesClusters", method: "bigtableadmin/PartialUpdateClusterProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_cluster_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2410,7 @@ pub fn partial_update_instance_projects_instances(req: PartialUpdateInstanceProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PartialUpdateInstanceProjectsInstances", method: "bigtableadmin/PartialUpdateInstanceProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_instance_projects_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2405,6 +2461,7 @@ pub fn patch_projects_instances_app_profiles(req: PatchProjectsInstancesAppProfi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesAppProfiles", method: "bigtableadmin/PatchProjectsInstancesAppProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ignoreWarnings", distilled.told(req.ignore_warnings)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_app_profiles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2455,6 +2512,7 @@ pub fn patch_projects_instances_clusters_backups(req: PatchProjectsInstancesClus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesClustersBackups", method: "bigtableadmin/PatchProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2498,6 +2556,7 @@ pub fn patch_projects_instances_logical_views(req: PatchProjectsInstancesLogical
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesLogicalViews", method: "bigtableadmin/PatchProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2542,6 +2601,7 @@ pub fn patch_projects_instances_materialized_views(req: PatchProjectsInstancesMa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesMaterializedViews", method: "bigtableadmin/PatchProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2656,7 @@ pub fn patch_projects_instances_tables(req: PatchProjectsInstancesTablesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesTables", method: "bigtableadmin/PatchProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("ignoreWarnings", distilled.told(req.ignore_warnings))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2703,7 @@ pub fn patch_projects_instances_tables_authorized_views(req: PatchProjectsInstan
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/PatchProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ignoreWarnings", distilled.told(req.ignore_warnings)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2688,6 +2750,7 @@ pub fn patch_projects_instances_tables_schema_bundles(req: PatchProjectsInstance
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.PatchProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/PatchProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ignoreWarnings", distilled.told(req.ignore_warnings)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2732,6 +2795,7 @@ pub fn restore_projects_instances_tables(req: RestoreProjectsInstancesTablesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.RestoreProjectsInstancesTables", method: "bigtableadmin/RestoreProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+parent}/tables:restore")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2772,6 +2836,7 @@ pub fn set_iam_policy_projects_instances(req: SetIamPolicyProjectsInstancesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstances", method: "bigtableadmin/SetIamPolicyProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2812,6 +2877,7 @@ pub fn set_iam_policy_projects_instances_clusters_backups(req: SetIamPolicyProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstancesClustersBackups", method: "bigtableadmin/SetIamPolicyProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2918,7 @@ pub fn set_iam_policy_projects_instances_logical_views(req: SetIamPolicyProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstancesLogicalViews", method: "bigtableadmin/SetIamPolicyProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2892,6 +2959,7 @@ pub fn set_iam_policy_projects_instances_materialized_views(req: SetIamPolicyPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstancesMaterializedViews", method: "bigtableadmin/SetIamPolicyProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2932,6 +3000,7 @@ pub fn set_iam_policy_projects_instances_tables(req: SetIamPolicyProjectsInstanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstancesTables", method: "bigtableadmin/SetIamPolicyProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2972,6 +3041,7 @@ pub fn set_iam_policy_projects_instances_tables_authorized_views(req: SetIamPoli
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/SetIamPolicyProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3012,6 +3082,7 @@ pub fn set_iam_policy_projects_instances_tables_schema_bundles(req: SetIamPolicy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.SetIamPolicyProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/SetIamPolicyProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3051,6 +3122,7 @@ pub fn test_iam_permissions_projects_instances(req: TestIamPermissionsProjectsIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstances", method: "bigtableadmin/TestIamPermissionsProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3090,6 +3162,7 @@ pub fn test_iam_permissions_projects_instances_clusters_backups(req: TestIamPerm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstancesClustersBackups", method: "bigtableadmin/TestIamPermissionsProjectsInstancesClustersBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_clusters_backups_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3202,7 @@ pub fn test_iam_permissions_projects_instances_logical_views(req: TestIamPermiss
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstancesLogicalViews", method: "bigtableadmin/TestIamPermissionsProjectsInstancesLogicalViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_logical_views_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3168,6 +3242,7 @@ pub fn test_iam_permissions_projects_instances_materialized_views(req: TestIamPe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstancesMaterializedViews", method: "bigtableadmin/TestIamPermissionsProjectsInstancesMaterializedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_materialized_views_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3207,6 +3282,7 @@ pub fn test_iam_permissions_projects_instances_tables(req: TestIamPermissionsPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstancesTables", method: "bigtableadmin/TestIamPermissionsProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3246,6 +3322,7 @@ pub fn test_iam_permissions_projects_instances_tables_authorized_views(req: Test
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstancesTablesAuthorizedViews", method: "bigtableadmin/TestIamPermissionsProjectsInstancesTablesAuthorizedViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_tables_authorized_views_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3285,6 +3362,7 @@ pub fn test_iam_permissions_projects_instances_tables_schema_bundles(req: TestIa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.TestIamPermissionsProjectsInstancesTablesSchemaBundles", method: "bigtableadmin/TestIamPermissionsProjectsInstancesTablesSchemaBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_instances_tables_schema_bundles_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3325,6 +3403,7 @@ pub fn undelete_projects_instances_tables(req: UndeleteProjectsInstancesTablesRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.UndeleteProjectsInstancesTables", method: "bigtableadmin/UndeleteProjectsInstancesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_projects_instances_tables_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3449,7 @@ pub fn update_memory_layer_projects_instances_clusters(req: UpdateMemoryLayerPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.UpdateMemoryLayerProjectsInstancesClusters", method: "bigtableadmin/UpdateMemoryLayerProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_memory_layer_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3421,6 +3501,7 @@ pub fn update_node_scaling_factor_projects_instances_clusters(req: UpdateNodeSca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.UpdateNodeScalingFactorProjectsInstancesClusters", method: "bigtableadmin/UpdateNodeScalingFactorProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}:updateNodeScalingFactor")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_node_scaling_factor_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3469,6 +3550,7 @@ pub fn update_projects_instances(req: UpdateProjectsInstancesRequest) -> Instanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.UpdateProjectsInstances", method: "bigtableadmin/UpdateProjectsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3515,6 +3597,7 @@ pub fn update_projects_instances_clusters(req: UpdateProjectsInstancesClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bigtableadmin.UpdateProjectsInstancesClusters", method: "bigtableadmin/UpdateProjectsInstancesClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigtableadmin")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_instances_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

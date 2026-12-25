@@ -39,6 +39,7 @@ pub fn cancel_projects_operations(req: CancelProjectsOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webrisk.CancelProjectsOperations", method: "webrisk/CancelProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn compute_diff_threat_lists(req: ComputeDiffThreatListsRequest) -> GoogleCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webrisk.ComputeDiffThreatLists", method: "webrisk/ComputeDiffThreatLists", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/threatLists:computeDiff"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("constraints.maxDatabaseEntries", distilled.told(req.constraints_max_database_entries)), ("threatType", distilled.told(req.threat_type)), ("versionToken", distilled.told(req.version_token)), ("constraints.supportedCompressions", distilled.told(req.constraints_supported_compressions)), ("constraints.maxDiffEntries", distilled.told(req.constraints_max_diff_entries))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_diff_threat_lists_match(f) }, { res, mode => distilled.json_body<GoogleCloudWebriskV1ComputeThreatListDiffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn create_projects_submissions(req: CreateProjectsSubmissionsRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webrisk.CreateProjectsSubmissions", method: "webrisk/CreateProjectsSubmissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/{+parent}/submissions")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_submissions_match(f) }, { res, mode => distilled.json_body<GoogleCloudWebriskV1Submission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn delete_projects_operations(req: DeleteProjectsOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webrisk.DeleteProjectsOperations", method: "webrisk/DeleteProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +197,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> GoogleLongr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webrisk.GetProjectsOperations", method: "webrisk/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn list_projects_operations(req: ListProjectsOperationsRequest) -> GoogleLon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webrisk.ListProjectsOperations", method: "webrisk/ListProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +293,7 @@ pub fn search_hashes(req: SearchHashesRequest) -> GoogleCloudWebriskV1SearchHash
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webrisk.SearchHashes", method: "webrisk/SearchHashes", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/hashes:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("hashPrefix", distilled.told(req.hash_prefix)), ("threatTypes", distilled.told(req.threat_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_hashes_match(f) }, { res, mode => distilled.json_body<GoogleCloudWebriskV1SearchHashesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +330,7 @@ pub fn search_uris(req: SearchUrisRequest) -> GoogleCloudWebriskV1SearchUrisResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webrisk.SearchUris", method: "webrisk/SearchUris", system: "gcp-api", attributes: [("gcp.client.service", .Str("webrisk")), ("url.template", .Str("v1/uris:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("threatTypes", distilled.told(req.threat_types)), ("uri", distilled.told(req.uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_uris_match(f) }, { res, mode => distilled.json_body<GoogleCloudWebriskV1SearchUrisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

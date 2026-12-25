@@ -21,6 +21,7 @@ pub fn delete_lab(req: DeleteLabRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Labservices.DeleteLab", method: "Labservices/DeleteLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_lab_plan(req: DeleteLabPlanRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Labservices.DeleteLabPlan", method: "Labservices/DeleteLabPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn delete_schedule(req: DeleteScheduleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Labservices.DeleteSchedule", method: "Labservices/DeleteSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/schedules/{scheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.schedule_name", .Str(req.schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("scheduleName", distilled.to_value(req.schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Labservices.DeleteUser", method: "Labservices/DeleteUser", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/users/{userName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetImage", method: "Labservices/GetImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}/images/{imageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name)), ("imageName", distilled.to_value(req.image_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_lab(req: GetLabRequest) -> GetLabResponse
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetLab", method: "Labservices/GetLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLabResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +155,7 @@ pub fn get_lab_plan(req: GetLabPlanRequest) -> GetLabPlanResponse
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetLabPlan", method: "Labservices/GetLabPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLabPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn get_operation_result(req: GetOperationResultRequest) -> OperationResult
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetOperationResult", method: "Labservices/GetOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.LabServices/operationResults/{operationResultId}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.operation_result_id", .Str(req.operation_result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("operationResultId", distilled.to_value(req.operation_result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -189,6 +197,7 @@ pub fn get_schedule(req: GetScheduleRequest) -> GetScheduleResponse
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetSchedule", method: "Labservices/GetSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/schedules/{scheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.schedule_name", .Str(req.schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("scheduleName", distilled.to_value(req.schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -211,6 +220,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetUser", method: "Labservices/GetUser", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/users/{userName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -233,6 +243,7 @@ pub fn get_virtual_machine(req: GetVirtualMachineRequest) -> GetVirtualMachineRe
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Labservices.GetVirtualMachine", method: "Labservices/GetVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines/{virtualMachineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.virtual_machine_name", .Str(req.virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("virtualMachineName", distilled.to_value(req.virtual_machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn images_create_or_update(req: ImagesCreateOrUpdateRequest) -> ImagesCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.ImagesCreateOrUpdate", method: "Labservices/ImagesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}/images/{imageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name)), ("imageName", distilled.to_value(req.image_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -291,6 +303,7 @@ pub fn invite_user(req: InviteUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.InviteUser", method: "Labservices/InviteUser", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/users/{userName}/invite")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -320,6 +333,7 @@ pub fn lab_plans_create_or_update(req: LabPlansCreateOrUpdateRequest) -> LabPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.LabPlansCreateOrUpdate", method: "Labservices/LabPlansCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LabPlansCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -349,6 +363,7 @@ pub fn lab_plans_save_image(req: LabPlansSaveImageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.LabPlansSaveImage", method: "Labservices/LabPlansSaveImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}/saveImage")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -377,6 +392,7 @@ pub fn labs_create_or_update(req: LabsCreateOrUpdateRequest) -> LabsCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.LabsCreateOrUpdate", method: "Labservices/LabsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LabsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -402,6 +418,7 @@ pub fn list_image_by_lab_plan(req: ListImageByLabPlanRequest) -> PagedImages
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListImageByLabPlan", method: "Labservices/ListImageByLabPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}/images")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedImages>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -457,6 +474,7 @@ pub fn list_lab_by_resource_group(req: ListLabByResourceGroupRequest) -> PagedLa
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListLabByResourceGroup", method: "Labservices/ListLabByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLabs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +530,7 @@ pub fn list_lab_by_subscription(req: ListLabBySubscriptionRequest) -> PagedLabs
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListLabBySubscription", method: "Labservices/ListLabBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.LabServices/labs")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLabs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -567,6 +586,7 @@ pub fn list_lab_plan_by_resource_group(req: ListLabPlanByResourceGroupRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListLabPlanByResourceGroup", method: "Labservices/ListLabPlanByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLabPlans>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -622,6 +642,7 @@ pub fn list_lab_plan_by_subscription(req: ListLabPlanBySubscriptionRequest) -> P
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListLabPlanBySubscription", method: "Labservices/ListLabPlanBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.LabServices/labPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLabPlans>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -672,6 +693,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListOperations", method: "Labservices/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.LabServices/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -731,6 +753,7 @@ pub fn list_schedule_by_lab(req: ListScheduleByLabRequest) -> PagedSchedules
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListScheduleByLab", method: "Labservices/ListScheduleByLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/schedules")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedSchedules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -786,6 +809,7 @@ pub fn list_skus(req: ListSkusRequest) -> PagedLabServicesSkus
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListSkus", method: "Labservices/ListSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.LabServices/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLabServicesSkus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -844,6 +868,7 @@ pub fn list_usage_by_location(req: ListUsageByLocationRequest) -> ListUsagesResu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListUsageByLocation", method: "Labservices/ListUsageByLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.LabServices/locations/{location}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListUsagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -903,6 +928,7 @@ pub fn list_user_by_lab(req: ListUserByLabRequest) -> PagedUsers
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListUserByLab", method: "Labservices/ListUserByLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/users")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -962,6 +988,7 @@ pub fn list_virtual_machine_by_lab(req: ListVirtualMachineByLabRequest) -> Paged
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-06-07")? }
     let op = described(distilled.Operation { name: "Labservices.ListVirtualMachineByLab", method: "Labservices/ListVirtualMachineByLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedVirtualMachines>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1018,6 +1045,7 @@ pub fn publish_lab(req: PublishLabRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Labservices.PublishLab", method: "Labservices/PublishLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/publish")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1043,6 +1071,7 @@ pub fn redeploy_virtual_machine(req: RedeployVirtualMachineRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Labservices.RedeployVirtualMachine", method: "Labservices/RedeployVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines/{virtualMachineName}/redeploy")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.virtual_machine_name", .Str(req.virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("virtualMachineName", distilled.to_value(req.virtual_machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1073,6 +1102,7 @@ pub fn reset_virtual_machine_password(req: ResetVirtualMachinePasswordRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.ResetVirtualMachinePassword", method: "Labservices/ResetVirtualMachinePassword", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines/{virtualMachineName}/resetPassword")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.virtual_machine_name", .Str(req.virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("virtualMachineName", distilled.to_value(req.virtual_machine_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1101,6 +1131,7 @@ pub fn schedules_create_or_update(req: SchedulesCreateOrUpdateRequest) -> Schedu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.SchedulesCreateOrUpdate", method: "Labservices/SchedulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/schedules/{scheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.schedule_name", .Str(req.schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("scheduleName", distilled.to_value(req.schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchedulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1124,6 +1155,7 @@ pub fn start_virtual_machine(req: StartVirtualMachineRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Labservices.StartVirtualMachine", method: "Labservices/StartVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines/{virtualMachineName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.virtual_machine_name", .Str(req.virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("virtualMachineName", distilled.to_value(req.virtual_machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1147,6 +1179,7 @@ pub fn stop_virtual_machine(req: StopVirtualMachineRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Labservices.StopVirtualMachine", method: "Labservices/StopVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines/{virtualMachineName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.virtual_machine_name", .Str(req.virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("virtualMachineName", distilled.to_value(req.virtual_machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1168,6 +1201,7 @@ pub fn sync_lab_group(req: SyncLabGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Labservices.SyncLabGroup", method: "Labservices/SyncLabGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/syncGroup")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1196,6 +1230,7 @@ pub fn update_image(req: UpdateImageRequest) -> UpdateImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.UpdateImage", method: "Labservices/UpdateImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}/images/{imageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone())), ("azure.image_name", .Str(req.image_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name)), ("imageName", distilled.to_value(req.image_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1223,6 +1258,7 @@ pub fn update_lab(req: UpdateLabRequest) -> UpdateLabResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.UpdateLab", method: "Labservices/UpdateLab", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateLabResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1251,6 +1287,7 @@ pub fn update_lab_plan(req: UpdateLabPlanRequest) -> UpdateLabPlanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.UpdateLabPlan", method: "Labservices/UpdateLabPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labPlans/{labPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_plan_name", .Str(req.lab_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labPlanName", distilled.to_value(req.lab_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateLabPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1279,6 +1316,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> UpdateScheduleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.UpdateSchedule", method: "Labservices/UpdateSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/schedules/{scheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.schedule_name", .Str(req.schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("scheduleName", distilled.to_value(req.schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1307,6 +1345,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.UpdateUser", method: "Labservices/UpdateUser", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/users/{userName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1335,6 +1374,7 @@ pub fn users_create_or_update(req: UsersCreateOrUpdateRequest) -> UsersCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Labservices.UsersCreateOrUpdate", method: "Labservices/UsersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/users/{userName}")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1360,6 +1400,7 @@ pub fn virtual_machines_reimage(req: VirtualMachinesReimageRequest) -> ()
     distilled.push_query(mut target, "api-version", "2023-06-07")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Labservices.VirtualMachinesReimage", method: "Labservices/VirtualMachinesReimage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.LabServices/labs/{labName}/virtualMachines/{virtualMachineName}/reimage")), ("azure.resource_provider.namespace", .Str("Microsoft.LabServices")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.lab_name", .Str(req.lab_name.clone())), ("azure.virtual_machine_name", .Str(req.virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("labName", distilled.to_value(req.lab_name)), ("virtualMachineName", distilled.to_value(req.virtual_machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

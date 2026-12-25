@@ -23,6 +23,7 @@ pub fn create_llm_analytics_clustering_config_set_enabled(req: CreateLlmAnalytic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsClusteringConfigSetEnabled", method: "LlmAnalytics/CreateLlmAnalyticsClusteringConfigSetEnabled", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_config/set_enabled/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_llm_analytics_clustering_config_set_event_filter(req: CreateLlmAna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsClusteringConfigSetEventFilter", method: "LlmAnalytics/CreateLlmAnalyticsClusteringConfigSetEventFilter", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_config/set_event_filters/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_llm_analytics_clustering_job(req: CreateLlmAnalyticsClusteringJobR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsClusteringJob", method: "LlmAnalytics/CreateLlmAnalyticsClusteringJob", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_jobs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn create_llm_analytics_clustering_run(req: CreateLlmAnalyticsClusteringRunR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsClusteringRun", method: "LlmAnalytics/CreateLlmAnalyticsClusteringRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringRunRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn create_llm_analytics_evaluation_report(req: CreateLlmAnalyticsEvaluationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsEvaluationReport", method: "LlmAnalytics/CreateLlmAnalyticsEvaluationReport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn create_llm_analytics_parser_recipe(req: CreateLlmAnalyticsParserRecipeReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsParserRecipe", method: "LlmAnalytics/CreateLlmAnalyticsParserRecipe", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/parser_recipes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_llm_analytics_parser_recipe_match(f) }, { res, mode => distilled.json_body<ParserRecipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +201,7 @@ pub fn create_llm_analytics_provider_key(req: CreateLlmAnalyticsProviderKeyReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsProviderKey", method: "LlmAnalytics/CreateLlmAnalyticsProviderKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMProviderKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -211,6 +218,7 @@ pub fn create_llm_analytics_provider_key_validation(req: CreateLlmAnalyticsProvi
     target.push("/llm_analytics/provider_key_validations/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsProviderKeyValidation", method: "LlmAnalytics/CreateLlmAnalyticsProviderKeyValidation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_key_validations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -232,6 +240,7 @@ pub fn create_llm_analytics_review_queue(req: CreateLlmAnalyticsReviewQueueReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsReviewQueue", method: "LlmAnalytics/CreateLlmAnalyticsReviewQueue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewQueue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -254,6 +263,7 @@ pub fn create_llm_analytics_review_queue_item(req: CreateLlmAnalyticsReviewQueue
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsReviewQueueItem", method: "LlmAnalytics/CreateLlmAnalyticsReviewQueueItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queue_items/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewQueueItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -285,6 +295,7 @@ pub fn create_llm_analytics_score_definition(req: CreateLlmAnalyticsScoreDefinit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsScoreDefinition", method: "LlmAnalytics/CreateLlmAnalyticsScoreDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoreDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -314,6 +325,7 @@ pub fn create_llm_analytics_score_definitions_new_version(req: CreateLlmAnalytic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsScoreDefinitionsNewVersion", method: "LlmAnalytics/CreateLlmAnalyticsScoreDefinitionsNewVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/{id}/new_version/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoreDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -338,6 +350,7 @@ pub fn create_llm_analytics_trace_review(req: CreateLlmAnalyticsTraceReviewReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsTraceReview", method: "LlmAnalytics/CreateLlmAnalyticsTraceReview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/trace_reviews/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TraceReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -361,6 +374,7 @@ pub fn create_llm_analytics_translate(req: CreateLlmAnalyticsTranslateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsTranslate", method: "LlmAnalytics/CreateLlmAnalyticsTranslate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/translate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -379,6 +393,7 @@ pub fn get_llm_analytics_clustering_job(req: GetLlmAnalyticsClusteringJobRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsClusteringJob", method: "LlmAnalytics/GetLlmAnalyticsClusteringJob", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_jobs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -397,6 +412,7 @@ pub fn get_llm_analytics_evaluation_report(req: GetLlmAnalyticsEvaluationReportR
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsEvaluationReport", method: "LlmAnalytics/GetLlmAnalyticsEvaluationReport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -419,6 +435,7 @@ pub fn get_llm_analytics_model(req: GetLlmAnalyticsModelRequest) -> LLMModelsLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsModel", method: "LlmAnalytics/GetLlmAnalyticsModel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/models/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("key_id", distilled.told(req.key_id)), ("provider", distilled.told(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMModelsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -441,6 +458,7 @@ pub fn get_llm_analytics_parser_recipe(req: GetLlmAnalyticsParserRecipeRequest) 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsParserRecipe", method: "LlmAnalytics/GetLlmAnalyticsParserRecipe", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/parser_recipes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_llm_analytics_parser_recipe_match(f) }, { res, mode => distilled.json_body<ParserRecipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +479,7 @@ pub fn get_llm_analytics_provider_key(req: GetLlmAnalyticsProviderKeyRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsProviderKey", method: "LlmAnalytics/GetLlmAnalyticsProviderKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMProviderKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -479,6 +498,7 @@ pub fn get_llm_analytics_provider_keys_dependent_config(req: GetLlmAnalyticsProv
     target.push("/dependent_configs/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsProviderKeysDependentConfig", method: "LlmAnalytics/GetLlmAnalyticsProviderKeysDependentConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/dependent_configs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ProviderKeyDependentConfigs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -496,6 +516,7 @@ pub fn get_llm_analytics_review_queue(req: GetLlmAnalyticsReviewQueueRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsReviewQueue", method: "LlmAnalytics/GetLlmAnalyticsReviewQueue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewQueue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -513,6 +534,7 @@ pub fn get_llm_analytics_review_queue_item(req: GetLlmAnalyticsReviewQueueItemRe
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsReviewQueueItem", method: "LlmAnalytics/GetLlmAnalyticsReviewQueueItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queue_items/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewQueueItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -530,6 +552,7 @@ pub fn get_llm_analytics_score_definition(req: GetLlmAnalyticsScoreDefinitionReq
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsScoreDefinition", method: "LlmAnalytics/GetLlmAnalyticsScoreDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoreDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -549,6 +572,7 @@ pub fn get_llm_analytics_score_definitions_version(req: GetLlmAnalyticsScoreDefi
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsScoreDefinitionsVersion", method: "LlmAnalytics/GetLlmAnalyticsScoreDefinitionsVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/{id}/versions/{version_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoreDefinitionVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -566,6 +590,7 @@ pub fn get_llm_analytics_trace_review(req: GetLlmAnalyticsTraceReviewRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetLlmAnalyticsTraceReview", method: "LlmAnalytics/GetLlmAnalyticsTraceReview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/trace_reviews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TraceReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -582,6 +607,7 @@ pub fn list_llm_analytics_clustering_config(req: ListLlmAnalyticsClusteringConfi
     target.push("/llm_analytics/clustering_config/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsClusteringConfig", method: "LlmAnalytics/ListLlmAnalyticsClusteringConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_config/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -604,6 +630,7 @@ pub fn list_llm_analytics_clustering_jobs(req: ListLlmAnalyticsClusteringJobsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsClusteringJobs", method: "LlmAnalytics/ListLlmAnalyticsClusteringJobs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_jobs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedClusteringJobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -629,6 +656,7 @@ pub fn list_llm_analytics_evaluation_reports(req: ListLlmAnalyticsEvaluationRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsEvaluationReports", method: "LlmAnalytics/ListLlmAnalyticsEvaluationReports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("evaluation", distilled.told(req.evaluation)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedEvaluationReportList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -653,6 +681,7 @@ pub fn list_llm_analytics_evaluation_reports_runs(req: ListLlmAnalyticsEvaluatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsEvaluationReportsRuns", method: "LlmAnalytics/ListLlmAnalyticsEvaluationReportsRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/{id}/runs/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedEvaluationReportRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -674,6 +703,7 @@ pub fn list_llm_analytics_parser_recipes(req: ListLlmAnalyticsParserRecipesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsParserRecipes", method: "LlmAnalytics/ListLlmAnalyticsParserRecipes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/parser_recipes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedParserRecipeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -695,6 +725,7 @@ pub fn list_llm_analytics_provider_keys(req: ListLlmAnalyticsProviderKeysRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsProviderKeys", method: "LlmAnalytics/ListLlmAnalyticsProviderKeys", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedLLMProviderKeyListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -714,6 +745,7 @@ pub fn list_llm_analytics_provider_keys_models(req: ListLlmAnalyticsProviderKeys
     target.push("/models/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsProviderKeysModels", method: "LlmAnalytics/ListLlmAnalyticsProviderKeysModels", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/models/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<LLMProxyModelInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -750,6 +782,7 @@ pub fn list_llm_analytics_review_queue_items(req: ListLlmAnalyticsReviewQueueIte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsReviewQueueItems", method: "LlmAnalytics/ListLlmAnalyticsReviewQueueItems", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queue_items/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("queue_id", distilled.told(req.queue_id)), ("search", distilled.told(req.search)), ("trace_id", distilled.told(req.trace_id)), ("trace_id__in", distilled.told(req.trace_id_in))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReviewQueueItemList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -780,6 +813,7 @@ pub fn list_llm_analytics_review_queues(req: ListLlmAnalyticsReviewQueuesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsReviewQueues", method: "LlmAnalytics/ListLlmAnalyticsReviewQueues", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queues/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedReviewQueueList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -831,6 +865,7 @@ pub fn list_llm_analytics_score_definitions(req: ListLlmAnalyticsScoreDefinition
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsScoreDefinitions", method: "LlmAnalytics/ListLlmAnalyticsScoreDefinitions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("archived", distilled.told(req.archived)), ("calculation", distilled.told(req.calculation)), ("created_by", distilled.told(req.created_by)), ("input_definition_id", distilled.told(req.input_definition_id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("scope", distilled.told(req.r#scope)), ("search", distilled.told(req.search)), ("tag_match", distilled.told(req.tag_match)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedScoreDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -854,6 +889,7 @@ pub fn list_llm_analytics_score_definitions_versions(req: ListLlmAnalyticsScoreD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsScoreDefinitionsVersions", method: "LlmAnalytics/ListLlmAnalyticsScoreDefinitionsVersions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/{id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoreDefinitionVersionPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -893,6 +929,7 @@ pub fn list_llm_analytics_trace_reviews(req: ListLlmAnalyticsTraceReviewsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsTraceReviews", method: "LlmAnalytics/ListLlmAnalyticsTraceReviews", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/trace_reviews/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("definition_id", distilled.told(req.definition_id)), ("definition_id__in", distilled.told(req.definition_id_in)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("search", distilled.told(req.search)), ("trace_id", distilled.told(req.trace_id)), ("trace_id__in", distilled.told(req.trace_id_in))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTraceReviewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -911,6 +948,7 @@ pub fn llm_analytics_clustering_jobs_destroy(req: LlmAnalyticsClusteringJobsDest
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsClusteringJobsDestroy", method: "LlmAnalytics/LlmAnalyticsClusteringJobsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_jobs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -930,6 +968,7 @@ pub fn llm_analytics_evaluation_reports_destroy(req: LlmAnalyticsEvaluationRepor
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsEvaluationReportsDestroy", method: "LlmAnalytics/LlmAnalyticsEvaluationReportsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -948,6 +987,7 @@ pub fn llm_analytics_evaluation_reports_generate_create(req: LlmAnalyticsEvaluat
     target.push("/generate/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsEvaluationReportsGenerateCreate", method: "LlmAnalytics/LlmAnalyticsEvaluationReportsGenerateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/{id}/generate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -970,6 +1010,7 @@ pub fn llm_analytics_parser_recipes_destroy(req: LlmAnalyticsParserRecipesDestro
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsParserRecipesDestroy", method: "LlmAnalytics/LlmAnalyticsParserRecipesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/parser_recipes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => llm_analytics_parser_recipes_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1031,7 @@ pub fn llm_analytics_provider_keys_destroy(req: LlmAnalyticsProviderKeysDestroyR
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsProviderKeysDestroy", method: "LlmAnalytics/LlmAnalyticsProviderKeysDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1019,6 +1061,7 @@ pub fn llm_analytics_provider_keys_validate_create(req: LlmAnalyticsProviderKeys
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsProviderKeysValidateCreate", method: "LlmAnalytics/LlmAnalyticsProviderKeysValidateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/validate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMProviderKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1043,6 +1086,7 @@ pub fn llm_analytics_score_definitions_validate_composition_create(req: LlmAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsScoreDefinitionsValidateCompositionCreate", method: "LlmAnalytics/LlmAnalyticsScoreDefinitionsValidateCompositionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/validate_composition/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CompositeValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1060,6 +1104,7 @@ pub fn llm_analytics_trace_reviews_destroy(req: LlmAnalyticsTraceReviewsDestroyR
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.LlmAnalyticsTraceReviewsDestroy", method: "LlmAnalytics/LlmAnalyticsTraceReviewsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/trace_reviews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1077,6 +1122,7 @@ pub fn review_llm_analytics_queue_items_destroy(req: ReviewLlmAnalyticsQueueItem
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ReviewLlmAnalyticsQueueItemsDestroy", method: "LlmAnalytics/ReviewLlmAnalyticsQueueItemsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queue_items/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1094,6 +1140,7 @@ pub fn review_llm_analytics_queues_destroy(req: ReviewLlmAnalyticsQueuesDestroyR
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ReviewLlmAnalyticsQueuesDestroy", method: "LlmAnalytics/ReviewLlmAnalyticsQueuesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1122,6 +1169,7 @@ pub fn update_llm_analytics_clustering_job(req: UpdateLlmAnalyticsClusteringJobR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsClusteringJob", method: "LlmAnalytics/UpdateLlmAnalyticsClusteringJob", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_jobs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1150,6 +1198,7 @@ pub fn update_llm_analytics_clustering_jobs_partial(req: UpdateLlmAnalyticsClust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsClusteringJobsPartial", method: "LlmAnalytics/UpdateLlmAnalyticsClusteringJobsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/clustering_jobs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusteringJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1182,6 +1231,7 @@ pub fn update_llm_analytics_evaluation_report(req: UpdateLlmAnalyticsEvaluationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsEvaluationReport", method: "LlmAnalytics/UpdateLlmAnalyticsEvaluationReport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationReportUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1214,6 +1264,7 @@ pub fn update_llm_analytics_evaluation_reports_partial(req: UpdateLlmAnalyticsEv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsEvaluationReportsPartial", method: "LlmAnalytics/UpdateLlmAnalyticsEvaluationReportsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/evaluation_reports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EvaluationReportUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1244,6 +1295,7 @@ pub fn update_llm_analytics_parser_recipes_partial(req: UpdateLlmAnalyticsParser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsParserRecipesPartial", method: "LlmAnalytics/UpdateLlmAnalyticsParserRecipesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/parser_recipes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_llm_analytics_parser_recipes_partial_match(f) }, { res, mode => distilled.json_body<ParserRecipe>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1329,7 @@ pub fn update_llm_analytics_provider_key(req: UpdateLlmAnalyticsProviderKeyReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsProviderKey", method: "LlmAnalytics/UpdateLlmAnalyticsProviderKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMProviderKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1306,6 +1359,7 @@ pub fn update_llm_analytics_provider_keys_partial(req: UpdateLlmAnalyticsProvide
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsProviderKeysPartial", method: "LlmAnalytics/UpdateLlmAnalyticsProviderKeysPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/provider_keys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LLMProviderKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1329,6 +1383,7 @@ pub fn update_llm_analytics_review_queue_item_partial(req: UpdateLlmAnalyticsRev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsReviewQueueItemPartial", method: "LlmAnalytics/UpdateLlmAnalyticsReviewQueueItemPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queue_items/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewQueueItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1352,6 +1407,7 @@ pub fn update_llm_analytics_review_queue_partial(req: UpdateLlmAnalyticsReviewQu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsReviewQueuePartial", method: "LlmAnalytics/UpdateLlmAnalyticsReviewQueuePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/review_queues/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReviewQueue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1381,6 +1437,7 @@ pub fn update_llm_analytics_score_definitions_partial(req: UpdateLlmAnalyticsSco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsScoreDefinitionsPartial", method: "LlmAnalytics/UpdateLlmAnalyticsScoreDefinitionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/score_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ScoreDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1407,6 +1464,7 @@ pub fn update_llm_analytics_trace_reviews_partial(req: UpdateLlmAnalyticsTraceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateLlmAnalyticsTraceReviewsPartial", method: "LlmAnalytics/UpdateLlmAnalyticsTraceReviewsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/trace_reviews/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TraceReview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

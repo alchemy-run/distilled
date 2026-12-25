@@ -36,6 +36,7 @@ pub fn attach_session_credentials(req: AttachSessionCredentialsRequest) -> Sessi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.AttachSessionCredentials", method: "Sessions/AttachSessionCredentials", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/credentials")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_session_credentials_match(f) }, { res, mode => distilled.json_body<SessionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn cancel_command_execution(req: CancelCommandExecutionRequest) -> RunComman
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Steel.CancelCommandExecution", method: "Sessions/CancelCommandExecution", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/commands/executions/{executionId}/cancel")), ("steel.session_id", .Str(req.session_id.clone())), ("steel.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_command_execution_match(f) }, { res, mode => distilled.json_body<RunCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_session(req: CreateSessionRequest) -> SessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.CreateSession", method: "Sessions/CreateSession", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["debugUrl", "websocketUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<SessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn create_session_live_stream(req: CreateSessionLiveStreamRequest) -> Sessio
     target.push("/live-stream")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Steel.CreateSessionLiveStream", method: "Sessions/CreateSessionLiveStream", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/live-stream")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_session_live_stream_match(f) }, { res, mode => distilled.json_body<SessionLiveStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn detach_session_credential(req: DetachSessionCredentialRequest) -> Session
     distilled.push_label(mut target, "credentialId", req.credential_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DetachSessionCredential", method: "Sessions/DetachSessionCredential", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/credentials/{credentialId}")), ("steel.id", .Str(req.id.clone())), ("steel.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("credentialId", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_session_credential_match(f) }, { res, mode => distilled.json_body<SessionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +241,7 @@ pub fn detach_session_vault_binding(req: DetachSessionVaultBindingRequest) -> Se
     distilled.push_query(mut target, "reference", req.reference)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Steel.DetachSessionVaultBinding", method: "Sessions/DetachSessionVaultBinding", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/credentials/bindings")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("reference", distilled.to_value(req.reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_session_vault_binding_match(f) }, { res, mode => distilled.json_body<SessionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +272,7 @@ pub fn execute_computer_action(req: ExecuteComputerActionRequest) -> ComputerAct
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.ExecuteComputerAction", method: "Sessions/ExecuteComputerAction", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/computer")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_computer_action_match(f) }, { res, mode => distilled.json_body<ComputerActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +303,7 @@ pub fn get_command_execution(req: GetCommandExecutionRequest) -> RunCommandsResp
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetCommandExecution", method: "Sessions/GetCommandExecution", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/commands/executions/{executionId}")), ("steel.session_id", .Str(req.session_id.clone())), ("steel.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_command_execution_match(f) }, { res, mode => distilled.json_body<RunCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +332,7 @@ pub fn get_session(req: GetSessionRequest) -> SessionResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSession", method: "Sessions/GetSession", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["debugUrl", "websocketUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<SessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +379,7 @@ pub fn get_session_agent_logs(req: GetSessionAgentLogsRequest) -> GetSessionAgen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionAgentLogs", method: "Sessions/GetSessionAgentLogs", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/agent-logs")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("namespace", distilled.told(req.r#namespace)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("eventTypes", distilled.told(req.event_types)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_agent_logs_match(f) }, { res, mode => distilled.json_body<GetSessionAgentLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +427,7 @@ pub fn get_session_agent_traces(req: GetSessionAgentTracesRequest) -> GetSession
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionAgentTraces", method: "Sessions/GetSessionAgentTraces", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/agent-traces")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("namespace", distilled.told(req.r#namespace)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("eventTypes", distilled.told(req.event_types)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_agent_traces_match(f) }, { res, mode => distilled.json_body<GetSessionAgentTracesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +453,7 @@ pub fn get_session_context(req: GetSessionContextRequest) -> SessionContextRespo
     target.push("/context")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionContext", method: "Sessions/GetSessionContext", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/context")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_context_match(f) }, { res, mode => distilled.json_body<SessionContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +482,7 @@ pub fn get_session_cost(req: GetSessionCostRequest) -> SessionCostResponse
     target.push("/cost")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionCost", method: "Sessions/GetSessionCost", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/cost")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_cost_match(f) }, { res, mode => distilled.json_body<SessionCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +519,7 @@ pub fn get_session_events(req: GetSessionEventsRequest) -> Vec<std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionEvents", method: "Sessions/GetSessionEvents", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/events")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("compressed", distilled.told(req.compressed)), ("limit", distilled.told(req.limit)), ("pointer", distilled.told(req.pointer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_events_match(f) }, { res, mode => distilled.json_body<Vec<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +546,7 @@ pub fn get_session_hls_playlist(req: GetSessionHlsPlaylistRequest, f: ([u8]) -> 
     target.push("/hls")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Steel.GetSessionHlsPlaylist", method: "Sessions/GetSessionHlsPlaylist", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/hls")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_session_hls_playlist_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -558,6 +573,7 @@ pub fn get_session_live_details(req: GetSessionLiveDetailsRequest) -> SessionLiv
     target.push("/live-details")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionLiveDetails", method: "Sessions/GetSessionLiveDetails", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/live-details")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_live_details_match(f) }, { res, mode => distilled.json_body<SessionLiveDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +618,7 @@ pub fn get_session_logs(req: GetSessionLogsRequest) -> GetSessionLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionLogs", method: "Sessions/GetSessionLogs", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/logs")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("namespace", distilled.told(req.r#namespace)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("eventTypes", distilled.told(req.event_types)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_logs_match(f) }, { res, mode => distilled.json_body<GetSessionLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +640,7 @@ pub fn get_session_signal_catalog(req: GetSessionSignalCatalogRequest) -> Sessio
     let target: str = "/v1/sessions/signals/catalog"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.GetSessionSignalCatalog", method: "Sessions/GetSessionSignalCatalog", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/signals/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => steel.api_match(f) }, { res, mode => distilled.json_body<SessionSignalCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail steel.api_error(found.id, failure)
@@ -647,6 +665,7 @@ pub fn list_session_credentials(req: ListSessionCredentialsRequest) -> SessionCr
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListSessionCredentials", method: "Sessions/ListSessionCredentials", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/credentials")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_session_credentials_match(f) }, { res, mode => distilled.json_body<SessionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +712,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> SessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Steel.ListSessions", method: "Sessions/ListSessions", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursorId", distilled.told(req.cursor_id)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("releaseReason", distilled.told(req.release_reason)), ("projectId", distilled.told(req.project_id)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("signal", distilled.told(req.signal)), ("metadata", distilled.told(req.metadata))], [], ["debugUrl", "websocketUrl"], []) }
     match move distilled.execute(op, to, call, { f => steel.api_match(f) }, { res, mode => distilled.json_body<SessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail steel.api_error(found.id, failure)
@@ -749,6 +769,7 @@ pub fn release_all_sessions(req: ReleaseAllSessionsRequest) -> ReleaseSessionsRe
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Steel.ReleaseAllSessions", method: "Sessions/ReleaseAllSessions", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/release"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_all_sessions_match(f) }, { res, mode => distilled.json_body<ReleaseSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +795,7 @@ pub fn release_session(req: ReleaseSessionRequest) -> ReleaseSessionResponse
     target.push("/release")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Steel.ReleaseSession", method: "Sessions/ReleaseSession", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/release")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_session_match(f) }, { res, mode => distilled.json_body<ReleaseSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +833,7 @@ pub fn replace_session_credentials(req: ReplaceSessionCredentialsRequest) -> Ses
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Steel.ReplaceSessionCredentials", method: "Sessions/ReplaceSessionCredentials", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/credentials")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_session_credentials_match(f) }, { res, mode => distilled.json_body<SessionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +869,7 @@ pub fn replace_session_metadata(req: ReplaceSessionMetadataRequest) -> SessionMe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Steel.ReplaceSessionMetadata", method: "Sessions/ReplaceSessionMetadata", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/metadata")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_session_metadata_match(f) }, { res, mode => distilled.json_body<SessionMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +910,7 @@ pub fn run_commands(req: RunCommandsRequest) -> RunCommandsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Steel.RunCommands", method: "Sessions/RunCommands", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{sessionId}/commands")), ("steel.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_commands_match(f) }, { res, mode => distilled.json_body<RunCommandsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +950,7 @@ pub fn update_session_metadata(req: UpdateSessionMetadataRequest) -> SessionMeta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Steel.UpdateSessionMetadata", method: "Sessions/UpdateSessionMetadata", system: "steel-api", attributes: [("url.template", .Str("/v1/sessions/{id}/metadata")), ("steel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_metadata_match(f) }, { res, mode => distilled.json_body<SessionMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

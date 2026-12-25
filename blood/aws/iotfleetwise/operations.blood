@@ -36,6 +36,7 @@ pub fn associate_vehicle_fleet(req: AssociateVehicleFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.AssociateVehicleFleet", method: "IoTFleetWise/AssociateVehicleFleet", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_vehicle_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn batch_create_vehicle(req: BatchCreateVehicleRequest) -> BatchCreateVehicl
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.BatchCreateVehicle", method: "IoTFleetWise/BatchCreateVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_vehicle_match(f) }, { res, mode => distilled.json_body<BatchCreateVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn batch_update_vehicle(req: BatchUpdateVehicleRequest) -> BatchUpdateVehicl
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.BatchUpdateVehicle", method: "IoTFleetWise/BatchUpdateVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_vehicle_match(f) }, { res, mode => distilled.json_body<BatchUpdateVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +197,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateCampaign", method: "IoTFleetWise/CreateCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["dataExtraDimensions", "expression", "signalsToCollect", "signalsToFetch", "storageLocation"], [], []) }
     match move distilled.execute(op, to, call, { f => create_campaign_match(f) }, { res, mode => distilled.json_body<CreateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +252,7 @@ pub fn create_decoder_manifest(req: CreateDecoderManifestRequest) -> CreateDecod
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateDecoderManifest", method: "IoTFleetWise/CreateDecoderManifest", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_decoder_manifest_match(f) }, { res, mode => distilled.json_body<CreateDecoderManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn create_fleet(req: CreateFleetRequest) -> CreateFleetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateFleet", method: "IoTFleetWise/CreateFleet", system: "aws-api", attributes: [("url.template", .Str("/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_match(f) }, { res, mode => distilled.json_body<CreateFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +356,7 @@ pub fn create_model_manifest(req: CreateModelManifestRequest) -> CreateModelMani
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateModelManifest", method: "IoTFleetWise/CreateModelManifest", system: "aws-api", attributes: [("url.template", .Str("/model-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_manifest_match(f) }, { res, mode => distilled.json_body<CreateModelManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn create_signal_catalog(req: CreateSignalCatalogRequest) -> CreateSignalCat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateSignalCatalog", method: "IoTFleetWise/CreateSignalCatalog", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_signal_catalog_match(f) }, { res, mode => distilled.json_body<CreateSignalCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +464,7 @@ pub fn create_state_template(req: CreateStateTemplateRequest) -> CreateStateTemp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateStateTemplate", method: "IoTFleetWise/CreateStateTemplate", system: "aws-api", attributes: [("url.template", .Str("/state-templates/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_state_template_match(f) }, { res, mode => distilled.json_body<CreateStateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +521,7 @@ pub fn create_vehicle(req: CreateVehicleRequest) -> CreateVehicleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.CreateVehicle", method: "IoTFleetWise/CreateVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vehicle_match(f) }, { res, mode => distilled.json_body<CreateVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +564,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> DeleteCampaignResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteCampaign", method: "IoTFleetWise/DeleteCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_campaign_match(f) }, { res, mode => distilled.json_body<DeleteCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +605,7 @@ pub fn delete_decoder_manifest(req: DeleteDecoderManifestRequest) -> DeleteDecod
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteDecoderManifest", method: "IoTFleetWise/DeleteDecoderManifest", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_decoder_manifest_match(f) }, { res, mode => distilled.json_body<DeleteDecoderManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +647,7 @@ pub fn delete_fleet(req: DeleteFleetRequest) -> DeleteFleetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteFleet", method: "IoTFleetWise/DeleteFleet", system: "aws-api", attributes: [("url.template", .Str("/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_match(f) }, { res, mode => distilled.json_body<DeleteFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +686,7 @@ pub fn delete_model_manifest(req: DeleteModelManifestRequest) -> DeleteModelMani
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteModelManifest", method: "IoTFleetWise/DeleteModelManifest", system: "aws-api", attributes: [("url.template", .Str("/model-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_model_manifest_match(f) }, { res, mode => distilled.json_body<DeleteModelManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +726,7 @@ pub fn delete_signal_catalog(req: DeleteSignalCatalogRequest) -> DeleteSignalCat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteSignalCatalog", method: "IoTFleetWise/DeleteSignalCatalog", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_signal_catalog_match(f) }, { res, mode => distilled.json_body<DeleteSignalCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +765,7 @@ pub fn delete_state_template(req: DeleteStateTemplateRequest) -> DeleteStateTemp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteStateTemplate", method: "IoTFleetWise/DeleteStateTemplate", system: "aws-api", attributes: [("url.template", .Str("/state-templates/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_state_template_match(f) }, { res, mode => distilled.json_body<DeleteStateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +803,7 @@ pub fn delete_vehicle(req: DeleteVehicleRequest) -> DeleteVehicleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DeleteVehicle", method: "IoTFleetWise/DeleteVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vehicle_match(f) }, { res, mode => distilled.json_body<DeleteVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +844,7 @@ pub fn disassociate_vehicle_fleet(req: DisassociateVehicleFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.DisassociateVehicleFleet", method: "IoTFleetWise/DisassociateVehicleFleet", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_vehicle_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +888,7 @@ pub fn get_campaign(req: GetCampaignRequest) -> GetCampaignResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetCampaign", method: "IoTFleetWise/GetCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["dataExtraDimensions", "expression", "signalsToCollect", "signalsToFetch", "storageLocation"], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_match(f) }, { res, mode => distilled.json_body<GetCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +928,7 @@ pub fn get_decoder_manifest(req: GetDecoderManifestRequest) -> GetDecoderManifes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetDecoderManifest", method: "IoTFleetWise/GetDecoderManifest", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_decoder_manifest_match(f) }, { res, mode => distilled.json_body<GetDecoderManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +964,7 @@ pub fn get_encryption_configuration(req: GetEncryptionConfigurationRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetEncryptionConfiguration", method: "IoTFleetWise/GetEncryptionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/encryptionConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_encryption_configuration_match(f) }, { res, mode => distilled.json_body<GetEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1004,7 @@ pub fn get_fleet(req: GetFleetRequest) -> GetFleetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetFleet", method: "IoTFleetWise/GetFleet", system: "aws-api", attributes: [("url.template", .Str("/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fleet_match(f) }, { res, mode => distilled.json_body<GetFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1037,7 @@ pub fn get_logging_options(req: GetLoggingOptionsRequest) -> GetLoggingOptionsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetLoggingOptions", method: "IoTFleetWise/GetLoggingOptions", system: "aws-api", attributes: [("url.template", .Str("/loggingOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logging_options_match(f) }, { res, mode => distilled.json_body<GetLoggingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1075,7 @@ pub fn get_model_manifest(req: GetModelManifestRequest) -> GetModelManifestRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetModelManifest", method: "IoTFleetWise/GetModelManifest", system: "aws-api", attributes: [("url.template", .Str("/model-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_manifest_match(f) }, { res, mode => distilled.json_body<GetModelManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1116,7 @@ pub fn get_register_account_status(req: GetRegisterAccountStatusRequest) -> GetR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetRegisterAccountStatus", method: "IoTFleetWise/GetRegisterAccountStatus", system: "aws-api", attributes: [("url.template", .Str("/account/registration_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_register_account_status_match(f) }, { res, mode => distilled.json_body<GetRegisterAccountStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1156,7 @@ pub fn get_signal_catalog(req: GetSignalCatalogRequest) -> GetSignalCatalogRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetSignalCatalog", method: "IoTFleetWise/GetSignalCatalog", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signal_catalog_match(f) }, { res, mode => distilled.json_body<GetSignalCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1200,7 @@ pub fn get_state_template(req: GetStateTemplateRequest) -> GetStateTemplateRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetStateTemplate", method: "IoTFleetWise/GetStateTemplate", system: "aws-api", attributes: [("url.template", .Str("/state-templates/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_state_template_match(f) }, { res, mode => distilled.json_body<GetStateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1213,6 +1240,7 @@ pub fn get_vehicle(req: GetVehicleRequest) -> GetVehicleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetVehicle", method: "IoTFleetWise/GetVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vehicle_match(f) }, { res, mode => distilled.json_body<GetVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1283,7 @@ pub fn get_vehicle_status(req: GetVehicleStatusRequest) -> GetVehicleStatusRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.GetVehicleStatus", method: "IoTFleetWise/GetVehicleStatus", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vehicle_status_match(f) }, { res, mode => distilled.json_body<GetVehicleStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1363,7 @@ pub fn import_decoder_manifest(req: ImportDecoderManifestRequest) -> ImportDecod
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ImportDecoderManifest", method: "IoTFleetWise/ImportDecoderManifest", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_decoder_manifest_match(f) }, { res, mode => distilled.json_body<ImportDecoderManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1413,7 @@ pub fn import_signal_catalog(req: ImportSignalCatalogRequest) -> ImportSignalCat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ImportSignalCatalog", method: "IoTFleetWise/ImportSignalCatalog", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs/{name}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_signal_catalog_match(f) }, { res, mode => distilled.json_body<ImportSignalCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1460,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListCampaigns", method: "IoTFleetWise/ListCampaigns", system: "aws-api", attributes: [("url.template", .Str("/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_campaigns_match(f) }, { res, mode => distilled.json_body<ListCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1505,6 +1537,7 @@ pub fn list_decoder_manifest_network_interfaces(req: ListDecoderManifestNetworkI
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListDecoderManifestNetworkInterfaces", method: "IoTFleetWise/ListDecoderManifestNetworkInterfaces", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}/network-interfaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_decoder_manifest_network_interfaces_match(f) }, { res, mode => distilled.json_body<ListDecoderManifestNetworkInterfacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1614,7 @@ pub fn list_decoder_manifests(req: ListDecoderManifestsRequest) -> ListDecoderMa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListDecoderManifests", method: "IoTFleetWise/ListDecoderManifests", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_decoder_manifests_match(f) }, { res, mode => distilled.json_body<ListDecoderManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1657,6 +1691,7 @@ pub fn list_decoder_manifest_signals(req: ListDecoderManifestSignalsRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListDecoderManifestSignals", method: "IoTFleetWise/ListDecoderManifestSignals", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}/signals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_decoder_manifest_signals_match(f) }, { res, mode => distilled.json_body<ListDecoderManifestSignalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1769,7 @@ pub fn list_fleets(req: ListFleetsRequest) -> ListFleetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListFleets", method: "IoTFleetWise/ListFleets", system: "aws-api", attributes: [("url.template", .Str("/fleets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleets_match(f) }, { res, mode => distilled.json_body<ListFleetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1847,7 @@ pub fn list_fleets_for_vehicle(req: ListFleetsForVehicleRequest) -> ListFleetsFo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListFleetsForVehicle", method: "IoTFleetWise/ListFleetsForVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}/fleets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleets_for_vehicle_match(f) }, { res, mode => distilled.json_body<ListFleetsForVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1889,6 +1926,7 @@ pub fn list_model_manifest_nodes(req: ListModelManifestNodesRequest) -> ListMode
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListModelManifestNodes", method: "IoTFleetWise/ListModelManifestNodes", system: "aws-api", attributes: [("url.template", .Str("/model-manifests/{name}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_model_manifest_nodes_match(f) }, { res, mode => distilled.json_body<ListModelManifestNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2005,7 @@ pub fn list_model_manifests(req: ListModelManifestsRequest) -> ListModelManifest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListModelManifests", method: "IoTFleetWise/ListModelManifests", system: "aws-api", attributes: [("url.template", .Str("/model-manifests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_model_manifests_match(f) }, { res, mode => distilled.json_body<ListModelManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2045,6 +2084,7 @@ pub fn list_signal_catalog_nodes(req: ListSignalCatalogNodesRequest) -> ListSign
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListSignalCatalogNodes", method: "IoTFleetWise/ListSignalCatalogNodes", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs/{name}/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signal_catalog_nodes_match(f) }, { res, mode => distilled.json_body<ListSignalCatalogNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2162,7 @@ pub fn list_signal_catalogs(req: ListSignalCatalogsRequest) -> ListSignalCatalog
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListSignalCatalogs", method: "IoTFleetWise/ListSignalCatalogs", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_signal_catalogs_match(f) }, { res, mode => distilled.json_body<ListSignalCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2240,7 @@ pub fn list_state_templates(req: ListStateTemplatesRequest) -> ListStateTemplate
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListStateTemplates", method: "IoTFleetWise/ListStateTemplates", system: "aws-api", attributes: [("url.template", .Str("/state-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_state_templates_match(f) }, { res, mode => distilled.json_body<ListStateTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2271,6 +2313,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListTagsForResource", method: "IoTFleetWise/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2316,6 +2359,7 @@ pub fn list_vehicles(req: ListVehiclesRequest) -> ListVehiclesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListVehicles", method: "IoTFleetWise/ListVehicles", system: "aws-api", attributes: [("url.template", .Str("/vehicles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vehicles_match(f) }, { res, mode => distilled.json_body<ListVehiclesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2392,6 +2436,7 @@ pub fn list_vehicles_in_fleet(req: ListVehiclesInFleetRequest) -> ListVehiclesIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.ListVehiclesInFleet", method: "IoTFleetWise/ListVehiclesInFleet", system: "aws-api", attributes: [("url.template", .Str("/fleets/{fleetId}/vehicles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vehicles_in_fleet_match(f) }, { res, mode => distilled.json_body<ListVehiclesInFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2471,6 +2516,7 @@ pub fn put_encryption_configuration(req: PutEncryptionConfigurationRequest) -> P
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.PutEncryptionConfiguration", method: "IoTFleetWise/PutEncryptionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/encryptionConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_encryption_configuration_match(f) }, { res, mode => distilled.json_body<PutEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2558,7 @@ pub fn put_logging_options(req: PutLoggingOptionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.PutLoggingOptions", method: "IoTFleetWise/PutLoggingOptions", system: "aws-api", attributes: [("url.template", .Str("/loggingOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_logging_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2579,6 +2626,7 @@ pub fn register_account(req: RegisterAccountRequest) -> RegisterAccountResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.RegisterAccount", method: "IoTFleetWise/RegisterAccount", system: "aws-api", attributes: [("url.template", .Str("/account/registration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_account_match(f) }, { res, mode => distilled.json_body<RegisterAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2621,6 +2669,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.TagResource", method: "IoTFleetWise/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2661,6 +2710,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UntagResource", method: "IoTFleetWise/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2704,6 +2754,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateCampaign", method: "IoTFleetWise/UpdateCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["dataExtraDimensions"], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_match(f) }, { res, mode => distilled.json_body<UpdateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2758,6 +2809,7 @@ pub fn update_decoder_manifest(req: UpdateDecoderManifestRequest) -> UpdateDecod
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateDecoderManifest", method: "IoTFleetWise/UpdateDecoderManifest", system: "aws-api", attributes: [("url.template", .Str("/decoder-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_decoder_manifest_match(f) }, { res, mode => distilled.json_body<UpdateDecoderManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2802,6 +2854,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> UpdateFleetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateFleet", method: "IoTFleetWise/UpdateFleet", system: "aws-api", attributes: [("url.template", .Str("/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_match(f) }, { res, mode => distilled.json_body<UpdateFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2849,6 +2902,7 @@ pub fn update_model_manifest(req: UpdateModelManifestRequest) -> UpdateModelMani
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateModelManifest", method: "IoTFleetWise/UpdateModelManifest", system: "aws-api", attributes: [("url.template", .Str("/model-manifests/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_model_manifest_match(f) }, { res, mode => distilled.json_body<UpdateModelManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2898,6 +2952,7 @@ pub fn update_signal_catalog(req: UpdateSignalCatalogRequest) -> UpdateSignalCat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateSignalCatalog", method: "IoTFleetWise/UpdateSignalCatalog", system: "aws-api", attributes: [("url.template", .Str("/signal-catalogs/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_signal_catalog_match(f) }, { res, mode => distilled.json_body<UpdateSignalCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2952,6 +3007,7 @@ pub fn update_state_template(req: UpdateStateTemplateRequest) -> UpdateStateTemp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateStateTemplate", method: "IoTFleetWise/UpdateStateTemplate", system: "aws-api", attributes: [("url.template", .Str("/state-templates/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_state_template_match(f) }, { res, mode => distilled.json_body<UpdateStateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3006,6 +3062,7 @@ pub fn update_vehicle(req: UpdateVehicleRequest) -> UpdateVehicleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTFleetWise.UpdateVehicle", method: "IoTFleetWise/UpdateVehicle", system: "aws-api", attributes: [("url.template", .Str("/vehicles/{vehicleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vehicle_match(f) }, { res, mode => distilled.json_body<UpdateVehicleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

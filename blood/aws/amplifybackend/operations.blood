@@ -39,6 +39,7 @@ pub fn clone_backend(req: CloneBackendRequest) -> CloneBackendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CloneBackend", method: "AmplifyBackend/CloneBackend", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/environments/{BackendEnvironmentName}/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_backend_match(f) }, { res, mode => distilled.json_body<CloneBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_backend(req: CreateBackendRequest) -> CreateBackendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CreateBackend", method: "AmplifyBackend/CreateBackend", system: "aws-api", attributes: [("url.template", .Str("/backend"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backend_match(f) }, { res, mode => distilled.json_body<CreateBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_backend_api(req: CreateBackendAPIRequest) -> CreateBackendAPIRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CreateBackendAPI", method: "AmplifyBackend/CreateBackendAPI", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/api"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backend_api_match(f) }, { res, mode => distilled.json_body<CreateBackendAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn create_backend_auth(req: CreateBackendAuthRequest) -> CreateBackendAuthRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CreateBackendAuth", method: "AmplifyBackend/CreateBackendAuth", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/auth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], ["Facebook", "Google", "LoginWithAmazon", "SignInWithApple", "emailSettings", "smsSettings"], [], []) }
     match move distilled.execute(op, to, call, { f => create_backend_auth_match(f) }, { res, mode => distilled.json_body<CreateBackendAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn create_backend_config(req: CreateBackendConfigRequest) -> CreateBackendCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CreateBackendConfig", method: "AmplifyBackend/CreateBackendConfig", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backend_config_match(f) }, { res, mode => distilled.json_body<CreateBackendConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn create_backend_storage(req: CreateBackendStorageRequest) -> CreateBackend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CreateBackendStorage", method: "AmplifyBackend/CreateBackendStorage", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backend_storage_match(f) }, { res, mode => distilled.json_body<CreateBackendStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     target.push("/challenge")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.CreateToken", method: "AmplifyBackend/CreateToken", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/challenge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +332,7 @@ pub fn delete_backend(req: DeleteBackendRequest) -> DeleteBackendResponse
     target.push("/remove")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.DeleteBackend", method: "AmplifyBackend/DeleteBackend", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/environments/{BackendEnvironmentName}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backend_match(f) }, { res, mode => distilled.json_body<DeleteBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn delete_backend_api(req: DeleteBackendAPIRequest) -> DeleteBackendAPIRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.DeleteBackendAPI", method: "AmplifyBackend/DeleteBackendAPI", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/api/{BackendEnvironmentName}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backend_api_match(f) }, { res, mode => distilled.json_body<DeleteBackendAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +421,7 @@ pub fn delete_backend_auth(req: DeleteBackendAuthRequest) -> DeleteBackendAuthRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.DeleteBackendAuth", method: "AmplifyBackend/DeleteBackendAuth", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/auth/{BackendEnvironmentName}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backend_auth_match(f) }, { res, mode => distilled.json_body<DeleteBackendAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn delete_backend_storage(req: DeleteBackendStorageRequest) -> DeleteBackend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.DeleteBackendStorage", method: "AmplifyBackend/DeleteBackendStorage", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/storage/{BackendEnvironmentName}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backend_storage_match(f) }, { res, mode => distilled.json_body<DeleteBackendStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +504,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> DeleteTokenResponse
     target.push("/remove")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.DeleteToken", method: "AmplifyBackend/DeleteToken", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/challenge/{SessionId}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("SessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { res, mode => distilled.json_body<DeleteTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +548,7 @@ pub fn generate_backend_api_models(req: GenerateBackendAPIModelsRequest) -> Gene
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GenerateBackendAPIModels", method: "AmplifyBackend/GenerateBackendAPIModels", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/api/{BackendEnvironmentName}/generateModels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_backend_api_models_match(f) }, { res, mode => distilled.json_body<GenerateBackendAPIModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +590,7 @@ pub fn get_backend(req: GetBackendRequest) -> GetBackendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetBackend", method: "AmplifyBackend/GetBackend", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backend_match(f) }, { res, mode => distilled.json_body<GetBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +635,7 @@ pub fn get_backend_api(req: GetBackendAPIRequest) -> GetBackendAPIResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetBackendAPI", method: "AmplifyBackend/GetBackendAPI", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/api/{BackendEnvironmentName}/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backend_api_match(f) }, { res, mode => distilled.json_body<GetBackendAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +679,7 @@ pub fn get_backend_api_models(req: GetBackendAPIModelsRequest) -> GetBackendAPIM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetBackendAPIModels", method: "AmplifyBackend/GetBackendAPIModels", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/api/{BackendEnvironmentName}/getModels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backend_api_models_match(f) }, { res, mode => distilled.json_body<GetBackendAPIModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +723,7 @@ pub fn get_backend_auth(req: GetBackendAuthRequest) -> GetBackendAuthResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetBackendAuth", method: "AmplifyBackend/GetBackendAuth", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/auth/{BackendEnvironmentName}/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], ["Facebook", "Google", "LoginWithAmazon", "SignInWithApple", "emailSettings", "smsSettings"], []) }
     match move distilled.execute(op, to, call, { f => get_backend_auth_match(f) }, { res, mode => distilled.json_body<GetBackendAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +762,7 @@ pub fn get_backend_job(req: GetBackendJobRequest) -> GetBackendJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetBackendJob", method: "AmplifyBackend/GetBackendJob", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/job/{BackendEnvironmentName}/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backend_job_match(f) }, { res, mode => distilled.json_body<GetBackendJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +806,7 @@ pub fn get_backend_storage(req: GetBackendStorageRequest) -> GetBackendStorageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetBackendStorage", method: "AmplifyBackend/GetBackendStorage", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/storage/{BackendEnvironmentName}/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backend_storage_match(f) }, { res, mode => distilled.json_body<GetBackendStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +843,7 @@ pub fn get_token(req: GetTokenRequest) -> GetTokenResponse
     distilled.push_label(mut target, "SessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.GetToken", method: "AmplifyBackend/GetToken", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/challenge/{SessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("SessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_match(f) }, { res, mode => distilled.json_body<GetTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +890,7 @@ pub fn import_backend_auth(req: ImportBackendAuthRequest) -> ImportBackendAuthRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.ImportBackendAuth", method: "AmplifyBackend/ImportBackendAuth", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/auth/{BackendEnvironmentName}/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_backend_auth_match(f) }, { res, mode => distilled.json_body<ImportBackendAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +935,7 @@ pub fn import_backend_storage(req: ImportBackendStorageRequest) -> ImportBackend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.ImportBackendStorage", method: "AmplifyBackend/ImportBackendStorage", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/storage/{BackendEnvironmentName}/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_backend_storage_match(f) }, { res, mode => distilled.json_body<ImportBackendStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +982,7 @@ pub fn list_backend_jobs(req: ListBackendJobsRequest) -> ListBackendJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.ListBackendJobs", method: "AmplifyBackend/ListBackendJobs", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/job/{BackendEnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backend_jobs_match(f) }, { res, mode => distilled.json_body<ListBackendJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1022,7 @@ pub fn list_s3_buckets(req: ListS3BucketsRequest) -> ListS3BucketsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.ListS3Buckets", method: "AmplifyBackend/ListS3Buckets", system: "aws-api", attributes: [("url.template", .Str("/s3Buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_s3_buckets_match(f) }, { res, mode => distilled.json_body<ListS3BucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1064,7 @@ pub fn remove_all_backends(req: RemoveAllBackendsRequest) -> RemoveAllBackendsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.RemoveAllBackends", method: "AmplifyBackend/RemoveAllBackends", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_all_backends_match(f) }, { res, mode => distilled.json_body<RemoveAllBackendsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1100,7 @@ pub fn remove_backend_config(req: RemoveBackendConfigRequest) -> RemoveBackendCo
     target.push("/config/remove")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.RemoveBackendConfig", method: "AmplifyBackend/RemoveBackendConfig", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/config/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_backend_config_match(f) }, { res, mode => distilled.json_body<RemoveBackendConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1144,7 @@ pub fn update_backend_api(req: UpdateBackendAPIRequest) -> UpdateBackendAPIRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.UpdateBackendAPI", method: "AmplifyBackend/UpdateBackendAPI", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/api/{BackendEnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_backend_api_match(f) }, { res, mode => distilled.json_body<UpdateBackendAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1161,6 +1188,7 @@ pub fn update_backend_auth(req: UpdateBackendAuthRequest) -> UpdateBackendAuthRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.UpdateBackendAuth", method: "AmplifyBackend/UpdateBackendAuth", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/auth/{BackendEnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], ["Facebook", "Google", "LoginWithAmazon", "SignInWithApple", "emailSettings", "smsSettings"], [], []) }
     match move distilled.execute(op, to, call, { f => update_backend_auth_match(f) }, { res, mode => distilled.json_body<UpdateBackendAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1230,7 @@ pub fn update_backend_config(req: UpdateBackendConfigRequest) -> UpdateBackendCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.UpdateBackendConfig", method: "AmplifyBackend/UpdateBackendConfig", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/config/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_backend_config_match(f) }, { res, mode => distilled.json_body<UpdateBackendConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1276,7 @@ pub fn update_backend_job(req: UpdateBackendJobRequest) -> UpdateBackendJobRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.UpdateBackendJob", method: "AmplifyBackend/UpdateBackendJob", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/job/{BackendEnvironmentName}/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_backend_job_match(f) }, { res, mode => distilled.json_body<UpdateBackendJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1320,7 @@ pub fn update_backend_storage(req: UpdateBackendStorageRequest) -> UpdateBackend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyBackend.UpdateBackendStorage", method: "AmplifyBackend/UpdateBackendStorage", system: "aws-api", attributes: [("url.template", .Str("/backend/{AppId}/storage/{BackendEnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppId", distilled.to_value(req.app_id)), ("BackendEnvironmentName", distilled.to_value(req.backend_environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_backend_storage_match(f) }, { res, mode => distilled.json_body<UpdateBackendStorageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

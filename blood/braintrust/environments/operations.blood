@@ -31,6 +31,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> Environment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateEnvironment", method: "Environments/CreateEnvironment", system: "braintrust-api", attributes: [("url.template", .Str("/environment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> Environment
     distilled.push_label(mut target, "environment_id", req.environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteEnvironment", method: "Environments/DeleteEnvironment", system: "braintrust-api", attributes: [("url.template", .Str("/environment/{environment_id}")), ("braintrust.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> Environment
     distilled.push_label(mut target, "environment_id", req.environment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetEnvironment", method: "Environments/GetEnvironment", system: "braintrust-api", attributes: [("url.template", .Str("/environment/{environment_id}")), ("braintrust.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.ListEnvironments", method: "Environments/ListEnvironments", system: "braintrust-api", attributes: [("url.template", .Str("/environment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ids", distilled.told(req.ids)), ("name", distilled.told(req.name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> Environment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateEnvironment", method: "Environments/UpdateEnvironment", system: "braintrust-api", attributes: [("url.template", .Str("/environment/{environment_id}")), ("braintrust.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

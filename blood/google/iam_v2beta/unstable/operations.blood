@@ -45,6 +45,7 @@ pub fn create_policy_policies(req: CreatePolicyPoliciesRequest) -> GoogleLongrun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iam.CreatePolicyPolicies", method: "iam/CreatePolicyPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("iam")), ("url.template", .Str("v2beta/{+parent}")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("policyId", distilled.told(req.policy_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_policies_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn delete_policies(req: DeletePoliciesRequest) -> GoogleLongrunningOperation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iam.DeletePolicies", method: "iam/DeletePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("iam")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policies_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn get_policies(req: GetPoliciesRequest) -> GoogleIamV2betaPolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iam.GetPolicies", method: "iam/GetPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("iam")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policies_match(f) }, { res, mode => distilled.json_body<GoogleIamV2betaPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn get_policies_operations(req: GetPoliciesOperationsRequest) -> GoogleLongr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iam.GetPoliciesOperations", method: "iam/GetPoliciesOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("iam")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policies_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn list_policies_policies(req: ListPoliciesPoliciesRequest) -> GoogleIamV2be
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iam.ListPoliciesPolicies", method: "iam/ListPoliciesPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("iam")), ("url.template", .Str("v2beta/{+parent}")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_policies_match(f) }, { res, mode => distilled.json_body<GoogleIamV2betaListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +242,7 @@ pub fn update_policies(req: UpdatePoliciesRequest) -> GoogleLongrunningOperation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iam.UpdatePolicies", method: "iam/UpdatePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("iam")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policies_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -26,6 +26,7 @@ pub fn get_section_details(req: GetSectionDetailsRequest) -> SectionDetails
     target.push("/details")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSectionDetails", method: "ArenasV2/GetSectionDetails", system: "ticketco-api", attributes: [("url.template", .Str("/arenas/v2/{account_id}/{arena_id}/sections/{section_id}/details")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.arena_id", .Str(req.arena_id.clone())), ("ticketco.section_id", .Str(req.section_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("arena_id", distilled.to_value(req.arena_id)), ("section_id", distilled.to_value(req.section_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_section_details_match(f) }, { res, mode => distilled.json_body<SectionDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn list_sections(req: ListSectionsRequest) -> Sections
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSections", method: "ArenasV2/ListSections", system: "ticketco-api", attributes: [("url.template", .Str("/arenas/v2/{account_id}/{arena_id}/sections")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.arena_id", .Str(req.arena_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("arena_id", distilled.to_value(req.arena_id)), ("filter[category_ids][]", distilled.told(req.filter_category_ids_)), ("filter[product_ids][]", distilled.told(req.filter_product_ids_)), ("offer_link", distilled.told(req.offer_link)), ("profile_id", distilled.told(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sections_match(f) }, { res, mode => distilled.json_body<Sections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

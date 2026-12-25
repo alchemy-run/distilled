@@ -27,6 +27,7 @@ pub fn get_review_case(req: GetReviewCaseRequest) -> BetaComplianceReviewCase
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetReviewCase", method: "BetaCompliance/GetReviewCase", system: "anthropic-api", attributes: [("url.template", .Str("/v1/compliance/review/cases/{case_id}")), ("anthropic.case_id", .Str(req.case_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("case_id", distilled.to_value(req.case_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaComplianceReviewCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn get_review_item(req: GetReviewItemRequest) -> BetaComplianceReviewItem
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetReviewItem", method: "BetaCompliance/GetReviewItem", system: "anthropic-api", attributes: [("url.template", .Str("/v1/compliance/review/items/{item_id}")), ("anthropic.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("item_id", distilled.to_value(req.item_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-user-profile-id", distilled.told(req.anthropic_user_profile_id))], [], ["fallback_credit_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaComplianceReviewItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -137,6 +139,7 @@ pub fn list_review_cases(req: ListReviewCasesRequest) -> BetaListReviewCasesResp
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListReviewCases", method: "BetaCompliance/ListReviewCases", system: "anthropic-api", attributes: [("url.template", .Str("/v1/compliance/review/cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("created_at[gte]", distilled.told(req.created_at_gte_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lte]", distilled.told(req.created_at_lte_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("updated_at[gte]", distilled.told(req.updated_at_gte_)), ("updated_at[gt]", distilled.told(req.updated_at_gt_)), ("updated_at[lte]", distilled.told(req.updated_at_lte_)), ("updated_at[lt]", distilled.told(req.updated_at_lt_)), ("user_profile_id", distilled.told(req.user_profile_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListReviewCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -223,6 +226,7 @@ pub fn list_review_notices(req: ListReviewNoticesRequest) -> BetaListReviewNotic
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListReviewNotices", method: "BetaCompliance/ListReviewNotices", system: "anthropic-api", attributes: [("url.template", .Str("/v1/compliance/review/notices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("case_id", distilled.told(req.case_id)), ("created_at[gte]", distilled.told(req.created_at_gte_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lte]", distilled.told(req.created_at_lte_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListReviewNoticesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -297,6 +301,7 @@ pub fn respond_to_review_case(req: RespondToReviewCaseRequest) -> BetaCompliance
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.RespondToReviewCase", method: "BetaCompliance/RespondToReviewCase", system: "anthropic-api", attributes: [("url.template", .Str("/v1/compliance/review/cases/{case_id}/respond")), ("anthropic.case_id", .Str(req.case_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("case_id", distilled.to_value(req.case_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaComplianceReviewCase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

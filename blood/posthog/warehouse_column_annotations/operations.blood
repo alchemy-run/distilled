@@ -29,6 +29,7 @@ pub fn create_warehouse_column_annotation(req: CreateWarehouseColumnAnnotationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseColumnAnnotation", method: "WarehouseColumnAnnotations/CreateWarehouseColumnAnnotation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_annotations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseColumnAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn get_warehouse_column_annotation(req: GetWarehouseColumnAnnotationRequest)
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseColumnAnnotation", method: "WarehouseColumnAnnotations/GetWarehouseColumnAnnotation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_annotations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseColumnAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn list_warehouse_column_annotations(req: ListWarehouseColumnAnnotationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseColumnAnnotations", method: "WarehouseColumnAnnotations/ListWarehouseColumnAnnotations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_annotations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("table_id", distilled.told(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWarehouseColumnAnnotationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn update_warehouse_column_annotation(req: UpdateWarehouseColumnAnnotationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseColumnAnnotation", method: "WarehouseColumnAnnotations/UpdateWarehouseColumnAnnotation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_annotations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseColumnAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn update_warehouse_column_annotations_partial(req: UpdateWarehouseColumnAnn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWarehouseColumnAnnotationsPartial", method: "WarehouseColumnAnnotations/UpdateWarehouseColumnAnnotationsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_annotations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseColumnAnnotation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn warehouse_column_annotations_destroy(req: WarehouseColumnAnnotationsDestr
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WarehouseColumnAnnotationsDestroy", method: "WarehouseColumnAnnotations/WarehouseColumnAnnotationsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_column_annotations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

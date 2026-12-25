@@ -22,6 +22,7 @@ pub fn create_ig_comment_replies(req: CreateIGCommentRepliesRequest) -> IGCommen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGCommentReplies", method: "MetaBusiness/CreateIGCommentReplies", system: "meta-api", attributes: [("url.template", .Str("/{ig_comment_id}/replies")), ("meta.ig_comment_id", .Str(req.ig_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_comment_id", distilled.to_value(req.ig_comment_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn create_ig_media_branded_content_partner_promote(req: CreateIGMediaBranded
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGMediaBrandedContentPartnerPromote", method: "MetaBusiness/CreateIGMediaBrandedContentPartnerPromote", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/branded_content_partner_promote")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<BrandedContentShadowIGUserID>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn create_ig_media_comments(req: CreateIGMediaCommentsRequest) -> IGComment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGMediaComments", method: "MetaBusiness/CreateIGMediaComments", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/comments")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn create_ig_media_for_ig_only_api_comments(req: CreateIGMediaForIGOnlyAPICo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGMediaForIGOnlyAPIComments", method: "MetaBusiness/CreateIGMediaForIGOnlyAPIComments", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_for_ig_only_api_id}/comments")), ("meta.ig_media_for_ig_only_api_id", .Str(req.ig_media_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_for_ig_only_api_id", distilled.to_value(req.ig_media_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn create_ig_media_partnership_ad_code(req: CreateIGMediaPartnershipAdCodeRe
     target.push("/partnership_ad_code")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meta.CreateIGMediaPartnershipAdCode", method: "MetaBusiness/CreateIGMediaPartnershipAdCode", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/partnership_ad_code")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn create_ig_media_product_tags(req: CreateIGMediaProductTagsRequest) -> Sha
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGMediaProductTags", method: "MetaBusiness/CreateIGMediaProductTags", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/product_tags")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ShadowIGMediaProductTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -146,6 +152,7 @@ pub fn create_ig_user_authorized_adaccounts(req: CreateIGUserAuthorizedAdaccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserAuthorizedAdaccounts", method: "MetaBusiness/CreateIGUserAuthorizedAdaccounts", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/authorized_adaccounts")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -169,6 +176,7 @@ pub fn create_ig_user_branded_content_ad_permissions(req: CreateIGUserBrandedCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserBrandedContentAdPermissions", method: "MetaBusiness/CreateIGUserBrandedContentAdPermissions", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/branded_content_ad_permissions")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGBCAdsPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -190,6 +198,7 @@ pub fn create_ig_user_branded_content_tag_approval(req: CreateIGUserBrandedConte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserBrandedContentTagApproval", method: "MetaBusiness/CreateIGUserBrandedContentTagApproval", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/branded_content_tag_approval")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<BrandedContentShadowIGUserID>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -211,6 +220,7 @@ pub fn create_ig_user_business_messaging_feature_status(req: CreateIGUserBusines
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserBusinessMessagingFeatureStatus", method: "MetaBusiness/CreateIGUserBusinessMessagingFeatureStatus", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/business_messaging_feature_status")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -233,6 +243,7 @@ pub fn create_ig_user_collaboration_invites(req: CreateIGUserCollaborationInvite
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserCollaborationInvites", method: "MetaBusiness/CreateIGUserCollaborationInvites", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/collaboration_invites")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ShadowIGUserCollaborationInvites>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -254,6 +265,7 @@ pub fn create_ig_user_dataset(req: CreateIGUserDatasetRequest) -> Dataset
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserDataset", method: "MetaBusiness/CreateIGUserDataset", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/dataset")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -276,6 +288,7 @@ pub fn create_ig_user_extend_thread_control(req: CreateIGUserExtendThreadControl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserExtendThreadControl", method: "MetaBusiness/CreateIGUserExtendThreadControl", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/extend_thread_control")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -315,6 +328,7 @@ pub fn create_ig_user_for_ig_only_api_media(req: CreateIGUserForIGOnlyAPIMediaRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIMedia", method: "MetaBusiness/CreateIGUserForIGOnlyAPIMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/media")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -336,6 +350,7 @@ pub fn create_ig_user_for_ig_only_api_mediapublish(req: CreateIGUserForIGOnlyAPI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIMediapublish", method: "MetaBusiness/CreateIGUserForIGOnlyAPIMediapublish", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/media_publish")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -359,6 +374,7 @@ pub fn create_ig_user_for_ig_only_api_mentions(req: CreateIGUserForIGOnlyAPIMent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIMentions", method: "MetaBusiness/CreateIGUserForIGOnlyAPIMentions", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/mentions")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -380,6 +396,7 @@ pub fn create_ig_user_for_ig_only_api_messageattachments(req: CreateIGUserForIGO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIMessageattachments", method: "MetaBusiness/CreateIGUserForIGOnlyAPIMessageattachments", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/messageattachments")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -409,6 +426,7 @@ pub fn create_ig_user_for_ig_only_api_messages(req: CreateIGUserForIGOnlyAPIMess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIMessages", method: "MetaBusiness/CreateIGUserForIGOnlyAPIMessages", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/messages")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -431,6 +449,7 @@ pub fn create_ig_user_for_ig_only_api_messenger_profile(req: CreateIGUserForIGOn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIMessengerProfile", method: "MetaBusiness/CreateIGUserForIGOnlyAPIMessengerProfile", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/messenger_profile")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -454,6 +473,7 @@ pub fn create_ig_user_for_ig_only_api_passthreadcontrol(req: CreateIGUserForIGOn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIPassthreadcontrol", method: "MetaBusiness/CreateIGUserForIGOnlyAPIPassthreadcontrol", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/passthreadcontrol")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -475,6 +495,7 @@ pub fn create_ig_user_for_ig_only_api_releasethreadcontrol(req: CreateIGUserForI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIReleasethreadcontrol", method: "MetaBusiness/CreateIGUserForIGOnlyAPIReleasethreadcontrol", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/releasethreadcontrol")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -496,6 +517,7 @@ pub fn create_ig_user_for_ig_only_api_subscribed_apps(req: CreateIGUserForIGOnly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPISubscribedApps", method: "MetaBusiness/CreateIGUserForIGOnlyAPISubscribedApps", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/subscribed_apps")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -520,6 +542,7 @@ pub fn create_ig_user_for_ig_only_api_welcome_message_flows(req: CreateIGUserFor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserForIGOnlyAPIWelcomeMessageFlows", method: "MetaBusiness/CreateIGUserForIGOnlyAPIWelcomeMessageFlows", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/welcome_message_flows")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -535,6 +558,7 @@ pub fn create_ig_user_instagram_backed_threads_user(req: CreateIGUserInstagramBa
     target.push("/instagram_backed_threads_user")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserInstagramBackedThreadsUser", method: "MetaBusiness/CreateIGUserInstagramBackedThreadsUser", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/instagram_backed_threads_user")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ThreadsUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -582,6 +606,7 @@ pub fn create_ig_user_media(req: CreateIGUserMediaRequest) -> IGMedia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserMedia", method: "MetaBusiness/CreateIGUserMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/media")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -603,6 +628,7 @@ pub fn create_ig_user_media_publish(req: CreateIGUserMediaPublishRequest) -> IGM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserMediaPublish", method: "MetaBusiness/CreateIGUserMediaPublish", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/media_publish")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -626,6 +652,7 @@ pub fn create_ig_user_mentions(req: CreateIGUserMentionsRequest) -> Map<str, std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserMentions", method: "MetaBusiness/CreateIGUserMentions", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/mentions")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -647,6 +674,7 @@ pub fn create_ig_user_message_attachments(req: CreateIGUserMessageAttachmentsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserMessageAttachments", method: "MetaBusiness/CreateIGUserMessageAttachments", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/message_attachments")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -676,6 +704,7 @@ pub fn create_ig_user_messages(req: CreateIGUserMessagesRequest) -> Map<str, std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserMessages", method: "MetaBusiness/CreateIGUserMessages", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/messages")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -698,6 +727,7 @@ pub fn create_ig_user_messenger_profile(req: CreateIGUserMessengerProfileRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserMessengerProfile", method: "MetaBusiness/CreateIGUserMessengerProfile", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/messenger_profile")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUserMessengerProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -720,6 +750,7 @@ pub fn create_ig_user_moderate_conversations(req: CreateIGUserModerateConversati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserModerateConversations", method: "MetaBusiness/CreateIGUserModerateConversations", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/moderate_conversations")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -743,6 +774,7 @@ pub fn create_ig_user_pass_thread_control(req: CreateIGUserPassThreadControlRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserPassThreadControl", method: "MetaBusiness/CreateIGUserPassThreadControl", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/pass_thread_control")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -765,6 +797,7 @@ pub fn create_ig_user_product_appeal(req: CreateIGUserProductAppealRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserProductAppeal", method: "MetaBusiness/CreateIGUserProductAppeal", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/product_appeal")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGShoppingProductAppeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -786,6 +819,7 @@ pub fn create_ig_user_release_thread_control(req: CreateIGUserReleaseThreadContr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserReleaseThreadControl", method: "MetaBusiness/CreateIGUserReleaseThreadControl", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/release_thread_control")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -808,6 +842,7 @@ pub fn create_ig_user_request_thread_control(req: CreateIGUserRequestThreadContr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserRequestThreadControl", method: "MetaBusiness/CreateIGUserRequestThreadControl", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/request_thread_control")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -829,6 +864,7 @@ pub fn create_ig_user_subscribed_apps(req: CreateIGUserSubscribedAppsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserSubscribedApps", method: "MetaBusiness/CreateIGUserSubscribedApps", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/subscribed_apps")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -851,6 +887,7 @@ pub fn create_ig_user_take_thread_control(req: CreateIGUserTakeThreadControlRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserTakeThreadControl", method: "MetaBusiness/CreateIGUserTakeThreadControl", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/take_thread_control")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -875,6 +912,7 @@ pub fn create_ig_user_upcoming_events(req: CreateIGUserUpcomingEventsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserUpcomingEvents", method: "MetaBusiness/CreateIGUserUpcomingEvents", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/upcoming_events")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -899,6 +937,7 @@ pub fn create_ig_user_welcome_message_flows(req: CreateIGUserWelcomeMessageFlows
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateIGUserWelcomeMessageFlows", method: "MetaBusiness/CreateIGUserWelcomeMessageFlows", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/welcome_message_flows")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ShadowIGUserCTXPartnerAppWelcomeMessageFlow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -921,6 +960,7 @@ pub fn create_instagram_business_asset_agencies(req: CreateInstagramBusinessAsse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateInstagramBusinessAssetAgencies", method: "MetaBusiness/CreateInstagramBusinessAssetAgencies", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}/agencies")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<InstagramBusinessAsset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -943,6 +983,7 @@ pub fn create_instagram_business_asset_assigned_users(req: CreateInstagramBusine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.CreateInstagramBusinessAssetAssignedUsers", method: "MetaBusiness/CreateInstagramBusinessAssetAssignedUsers", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}/assigned_users")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<InstagramBusinessAsset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -960,6 +1001,7 @@ pub fn delete_ig_comment(req: DeleteIGCommentRequest) -> GraphSuccess
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGComment", method: "MetaBusiness/DeleteIGComment", system: "meta-api", attributes: [("url.template", .Str("/{ig_comment_id}")), ("meta.ig_comment_id", .Str(req.ig_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_comment_id", distilled.to_value(req.ig_comment_id)), ("ad_id", distilled.told(req.ad_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -974,6 +1016,7 @@ pub fn delete_ig_media(req: DeleteIGMediaRequest) -> GraphSuccess
     distilled.push_label(mut target, "ig_media_id", req.ig_media_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGMedia", method: "MetaBusiness/DeleteIGMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -989,6 +1032,7 @@ pub fn delete_ig_media_partnership_ad_code(req: DeleteIGMediaPartnershipAdCodeRe
     target.push("/partnership_ad_code")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGMediaPartnershipAdCode", method: "MetaBusiness/DeleteIGMediaPartnershipAdCode", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/partnership_ad_code")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1005,6 +1049,7 @@ pub fn delete_ig_user_branded_content_tag_approval(req: DeleteIGUserBrandedConte
     distilled.push_query(mut target, "user_ids", distilled.encode(req.user_ids))
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserBrandedContentTagApproval", method: "MetaBusiness/DeleteIGUserBrandedContentTagApproval", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/branded_content_tag_approval")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("user_ids", distilled.to_value(req.user_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1023,6 +1068,7 @@ pub fn delete_ig_user_for_ig_only_api_messenger_profile(req: DeleteIGUserForIGOn
     if parts.len() > 0 { distilled.push_query(mut target, "fields", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserForIGOnlyAPIMessengerProfile", method: "MetaBusiness/DeleteIGUserForIGOnlyAPIMessengerProfile", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/messenger_profile")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("fields", distilled.to_value(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1038,6 +1084,7 @@ pub fn delete_ig_user_for_ig_only_api_subscribed_apps(req: DeleteIGUserForIGOnly
     target.push("/subscribed_apps")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserForIGOnlyAPISubscribedApps", method: "MetaBusiness/DeleteIGUserForIGOnlyAPISubscribedApps", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/subscribed_apps")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1056,6 +1103,7 @@ pub fn delete_ig_user_for_ig_only_api_welcome_message_flows(req: DeleteIGUserFor
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserForIGOnlyAPIWelcomeMessageFlows", method: "MetaBusiness/DeleteIGUserForIGOnlyAPIWelcomeMessageFlows", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/welcome_message_flows")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("flow_id", distilled.told(req.flow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1074,6 +1122,7 @@ pub fn delete_ig_user_messenger_profile(req: DeleteIGUserMessengerProfileRequest
     if parts.len() > 0 { distilled.push_query(mut target, "fields", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserMessengerProfile", method: "MetaBusiness/DeleteIGUserMessengerProfile", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/messenger_profile")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.to_value(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1089,6 +1138,7 @@ pub fn delete_ig_user_subscribed_apps(req: DeleteIGUserSubscribedAppsRequest) ->
     target.push("/subscribed_apps")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserSubscribedApps", method: "MetaBusiness/DeleteIGUserSubscribedApps", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/subscribed_apps")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1107,6 +1157,7 @@ pub fn delete_ig_user_welcome_message_flows(req: DeleteIGUserWelcomeMessageFlows
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteIGUserWelcomeMessageFlows", method: "MetaBusiness/DeleteIGUserWelcomeMessageFlows", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/welcome_message_flows")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("flow_id", distilled.told(req.flow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1123,6 +1174,7 @@ pub fn delete_instagram_business_asset_agencies(req: DeleteInstagramBusinessAsse
     distilled.push_query(mut target, "business", req.business)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteInstagramBusinessAssetAgencies", method: "MetaBusiness/DeleteInstagramBusinessAssetAgencies", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}/agencies")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id)), ("business", distilled.to_value(req.business))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1139,6 +1191,7 @@ pub fn delete_instagram_business_asset_assigned_users(req: DeleteInstagramBusine
     distilled.push_query(mut target, "user", "${req.user}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Meta.DeleteInstagramBusinessAssetAssignedUsers", method: "MetaBusiness/DeleteInstagramBusinessAssetAssignedUsers", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}/assigned_users")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id)), ("user", distilled.to_value(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1160,6 +1213,7 @@ pub fn get_ig_access_token_for_ig_only_api(req: GetIGAccessTokenForIGOnlyAPIRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGAccessTokenForIGOnlyAPI", method: "MetaBusiness/GetIGAccessTokenForIGOnlyAPI", system: "meta-api", attributes: [("url.template", .Str("/access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(true)), ("client_secret", distilled.told_secret(true)), ("grant_type", distilled.to_value(req.grant_type)), ("fields", distilled.told(req.fields))], ["access_token", "client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GetIGAccessTokenForIGOnlyAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1179,6 +1233,7 @@ pub fn get_igbc_ads_permission(req: GetIGBCAdsPermissionRequest) -> IGBCAdsPermi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGBCAdsPermission", method: "MetaBusiness/GetIGBCAdsPermission", system: "meta-api", attributes: [("url.template", .Str("/{igbc_ads_permission_id}")), ("meta.igbc_ads_permission_id", .Str(req.igbc_ads_permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("igbc_ads_permission_id", distilled.to_value(req.igbc_ads_permission_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGBCAdsPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1198,6 +1253,7 @@ pub fn get_ig_boost_media_ad(req: GetIGBoostMediaAdRequest) -> IGBoostMediaAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGBoostMediaAd", method: "MetaBusiness/GetIGBoostMediaAd", system: "meta-api", attributes: [("url.template", .Str("/{ig_boost_media_ad_id}")), ("meta.ig_boost_media_ad_id", .Str(req.ig_boost_media_ad_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_boost_media_ad_id", distilled.to_value(req.ig_boost_media_ad_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGBoostMediaAd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1217,6 +1273,7 @@ pub fn get_ig_comment(req: GetIGCommentRequest) -> IGComment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGComment", method: "MetaBusiness/GetIGComment", system: "meta-api", attributes: [("url.template", .Str("/{ig_comment_id}")), ("meta.ig_comment_id", .Str(req.ig_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_comment_id", distilled.to_value(req.ig_comment_id)), ("fields", distilled.told(req.fields))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1257,6 +1314,7 @@ pub fn get_ig_media(req: GetIGMediaRequest) -> IGMedia
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGMedia", method: "MetaBusiness/GetIGMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("ad_account_id", distilled.told(req.ad_account_id)), ("boostable_media_callsite", distilled.told(req.boostable_media_callsite)), ("business_id", distilled.told(req.business_id)), ("primary_fb_page_id", distilled.told(req.primary_fb_page_id)), ("primary_ig_user_id", distilled.told(req.primary_ig_user_id)), ("secondary_fb_page_id", distilled.told(req.secondary_fb_page_id)), ("secondary_ig_user_id", distilled.told(req.secondary_ig_user_id)), ("fields", distilled.told(req.fields))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1276,6 +1334,7 @@ pub fn get_ig_media_boost_eligibility_info(req: GetIGMediaBoostEligibilityInfoRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGMediaBoostEligibilityInfo", method: "MetaBusiness/GetIGMediaBoostEligibilityInfo", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_boost_eligibility_info_id}")), ("meta.ig_media_boost_eligibility_info_id", .Str(req.ig_media_boost_eligibility_info_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_boost_eligibility_info_id", distilled.to_value(req.ig_media_boost_eligibility_info_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGMediaBoostEligibilityInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1295,6 +1354,7 @@ pub fn get_ig_media_for_ig_only_api(req: GetIGMediaForIGOnlyAPIRequest) -> Map<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGMediaForIGOnlyAPI", method: "MetaBusiness/GetIGMediaForIGOnlyAPI", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_for_ig_only_api_id}")), ("meta.ig_media_for_ig_only_api_id", .Str(req.ig_media_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_for_ig_only_api_id", distilled.to_value(req.ig_media_for_ig_only_api_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1315,6 +1375,7 @@ pub fn get_ig_refresh_access_token_for_ig_only_api(req: GetIGRefreshAccessTokenF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGRefreshAccessTokenForIGOnlyAPI", method: "MetaBusiness/GetIGRefreshAccessTokenForIGOnlyAPI", system: "meta-api", attributes: [("url.template", .Str("/refresh_access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(true)), ("grant_type", distilled.to_value(req.grant_type)), ("fields", distilled.told(req.fields))], ["access_token"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GetIGRefreshAccessTokenForIGOnlyAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1334,6 +1395,7 @@ pub fn get_ig_upcoming_event(req: GetIGUpcomingEventRequest) -> IGUpcomingEvent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGUpcomingEvent", method: "MetaBusiness/GetIGUpcomingEvent", system: "meta-api", attributes: [("url.template", .Str("/{ig_upcoming_event_id}")), ("meta.ig_upcoming_event_id", .Str(req.ig_upcoming_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_upcoming_event_id", distilled.to_value(req.ig_upcoming_event_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUpcomingEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1356,6 +1418,7 @@ pub fn get_ig_user(req: GetIGUserRequest) -> IGUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGUser", method: "MetaBusiness/GetIGUser", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("adgroup_id", distilled.told(req.adgroup_id)), ("fields", distilled.told(req.fields))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<IGUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1375,6 +1438,7 @@ pub fn get_ig_user_for_ig_only_api(req: GetIGUserForIGOnlyAPIRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetIGUserForIGOnlyAPI", method: "MetaBusiness/GetIGUserForIGOnlyAPI", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("fields", distilled.told(req.fields))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1394,6 +1458,7 @@ pub fn get_instagram_business_asset(req: GetInstagramBusinessAssetRequest) -> In
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetInstagramBusinessAsset", method: "MetaBusiness/GetInstagramBusinessAsset", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<InstagramBusinessAsset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1416,6 +1481,7 @@ pub fn get_instagram_user(req: GetInstagramUserRequest) -> InstagramUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetInstagramUser", method: "MetaBusiness/GetInstagramUser", system: "meta-api", attributes: [("url.template", .Str("/{instagram_user_id}")), ("meta.instagram_user_id", .Str(req.instagram_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_user_id", distilled.to_value(req.instagram_user_id)), ("adgroup_id", distilled.told(req.adgroup_id)), ("fields", distilled.told(req.fields))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<InstagramUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1435,6 +1501,7 @@ pub fn get_shadow_ig_hashtag(req: GetShadowIGHashtagRequest) -> ShadowIGHashtag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetShadowIGHashtag", method: "MetaBusiness/GetShadowIGHashtag", system: "meta-api", attributes: [("url.template", .Str("/{shadow_ig_hashtag_id}")), ("meta.shadow_ig_hashtag_id", .Str(req.shadow_ig_hashtag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("shadow_ig_hashtag_id", distilled.to_value(req.shadow_ig_hashtag_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ShadowIGHashtag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1454,6 +1521,7 @@ pub fn get_shadow_ig_media_builder(req: GetShadowIGMediaBuilderRequest) -> Shado
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetShadowIGMediaBuilder", method: "MetaBusiness/GetShadowIGMediaBuilder", system: "meta-api", attributes: [("url.template", .Str("/{shadow_ig_media_builder_id}")), ("meta.shadow_ig_media_builder_id", .Str(req.shadow_ig_media_builder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("shadow_ig_media_builder_id", distilled.to_value(req.shadow_ig_media_builder_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ShadowIGMediaBuilder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1473,6 +1541,7 @@ pub fn get_shadow_ig_scheduled_media(req: GetShadowIGScheduledMediaRequest) -> S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.GetShadowIGScheduledMedia", method: "MetaBusiness/GetShadowIGScheduledMedia", system: "meta-api", attributes: [("url.template", .Str("/{shadow_ig_scheduled_media_id}")), ("meta.shadow_ig_scheduled_media_id", .Str(req.shadow_ig_scheduled_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("shadow_ig_scheduled_media_id", distilled.to_value(req.shadow_ig_scheduled_media_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ShadowIGScheduledMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1502,6 +1571,7 @@ pub fn list_ig_comment_replies(req: ListIGCommentRepliesRequest) -> ListIGCommen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGCommentReplies", method: "MetaBusiness/ListIGCommentReplies", system: "meta-api", attributes: [("url.template", .Str("/{ig_comment_id}/replies")), ("meta.ig_comment_id", .Str(req.ig_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_comment_id", distilled.to_value(req.ig_comment_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGCommentRepliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1565,6 +1635,7 @@ pub fn list_ig_media_boost_ads_list(req: ListIGMediaBoostAdsListRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaBoostAdsList", method: "MetaBusiness/ListIGMediaBoostAdsList", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/boost_ads_list")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaBoostAdsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1628,6 +1699,7 @@ pub fn list_ig_media_branded_content_partner_promote(req: ListIGMediaBrandedCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaBrandedContentPartnerPromote", method: "MetaBusiness/ListIGMediaBrandedContentPartnerPromote", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/branded_content_partner_promote")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaBrandedContentPartnerPromoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1691,6 +1763,7 @@ pub fn list_ig_media_children(req: ListIGMediaChildrenRequest) -> ListIGMediaChi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaChildren", method: "MetaBusiness/ListIGMediaChildren", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/children")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1754,6 +1827,7 @@ pub fn list_ig_media_collaborators(req: ListIGMediaCollaboratorsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaCollaborators", method: "MetaBusiness/ListIGMediaCollaborators", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/collaborators")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaCollaboratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1817,6 +1891,7 @@ pub fn list_ig_media_comments(req: ListIGMediaCommentsRequest) -> ListIGMediaCom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaComments", method: "MetaBusiness/ListIGMediaComments", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/comments")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1880,6 +1955,7 @@ pub fn list_ig_media_for_ig_only_api_children(req: ListIGMediaForIGOnlyAPIChildr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaForIGOnlyAPIChildren", method: "MetaBusiness/ListIGMediaForIGOnlyAPIChildren", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_for_ig_only_api_id}/children")), ("meta.ig_media_for_ig_only_api_id", .Str(req.ig_media_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_for_ig_only_api_id", distilled.to_value(req.ig_media_for_ig_only_api_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaForIGOnlyAPIChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -1943,6 +2019,7 @@ pub fn list_ig_media_for_ig_only_api_comments(req: ListIGMediaForIGOnlyAPICommen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaForIGOnlyAPIComments", method: "MetaBusiness/ListIGMediaForIGOnlyAPIComments", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_for_ig_only_api_id}/comments")), ("meta.ig_media_for_ig_only_api_id", .Str(req.ig_media_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_for_ig_only_api_id", distilled.to_value(req.ig_media_for_ig_only_api_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token", "logging_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaForIGOnlyAPICommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2013,6 +2090,7 @@ pub fn list_ig_media_for_ig_only_api_insights(req: ListIGMediaForIGOnlyAPIInsigh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaForIGOnlyAPIInsights", method: "MetaBusiness/ListIGMediaForIGOnlyAPIInsights", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_for_ig_only_api_id}/insights")), ("meta.ig_media_for_ig_only_api_id", .Str(req.ig_media_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_for_ig_only_api_id", distilled.to_value(req.ig_media_for_ig_only_api_id)), ("breakdown", distilled.told(req.breakdown)), ("metric", distilled.to_value(req.metric)), ("period", distilled.told(req.period)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaForIGOnlyAPIInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2087,6 +2165,7 @@ pub fn list_ig_media_insights(req: ListIGMediaInsightsRequest) -> ListIGMediaIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaInsights", method: "MetaBusiness/ListIGMediaInsights", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/insights")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("breakdown", distilled.told(req.breakdown)), ("metric", distilled.to_value(req.metric)), ("period", distilled.told(req.period)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2150,6 +2229,7 @@ pub fn list_ig_media_product_tags(req: ListIGMediaProductTagsRequest) -> ListIGM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGMediaProductTags", method: "MetaBusiness/ListIGMediaProductTags", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}/product_tags")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGMediaProductTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2213,6 +2293,7 @@ pub fn list_ig_user_agencies(req: ListIGUserAgenciesRequest) -> ListIGUserAgenci
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserAgencies", method: "MetaBusiness/ListIGUserAgencies", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/agencies")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserAgenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2277,6 +2358,7 @@ pub fn list_ig_user_authorized_adaccounts(req: ListIGUserAuthorizedAdaccountsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserAuthorizedAdaccounts", method: "MetaBusiness/ListIGUserAuthorizedAdaccounts", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/authorized_adaccounts")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("business", distilled.to_value(req.business)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserAuthorizedAdaccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2340,6 +2422,7 @@ pub fn list_ig_user_available_catalogs(req: ListIGUserAvailableCatalogsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserAvailableCatalogs", method: "MetaBusiness/ListIGUserAvailableCatalogs", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/available_catalogs")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserAvailableCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2406,6 +2489,7 @@ pub fn list_ig_user_branded_content_ad_permissions(req: ListIGUserBrandedContent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserBrandedContentAdPermissions", method: "MetaBusiness/ListIGUserBrandedContentAdPermissions", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/branded_content_ad_permissions")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("creator_username", distilled.told(req.creator_username)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserBrandedContentAdPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2487,6 +2571,7 @@ pub fn list_ig_user_branded_content_advertisable_medias(req: ListIGUserBrandedCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserBrandedContentAdvertisableMedias", method: "MetaBusiness/ListIGUserBrandedContentAdvertisableMedias", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/branded_content_advertisable_medias")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("ad_code", distilled.told(req.ad_code)), ("creator_username", distilled.told(req.creator_username)), ("media_relationship", distilled.told(req.media_relationship)), ("only_fetch_allowlisted", distilled.told(req.only_fetch_allowlisted)), ("only_fetch_recommended_content", distilled.told(req.only_fetch_recommended_content)), ("permalinks", distilled.told(req.permalinks)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserBrandedContentAdvertisableMediasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2551,6 +2636,7 @@ pub fn list_ig_user_branded_content_tag_approval(req: ListIGUserBrandedContentTa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserBrandedContentTagApproval", method: "MetaBusiness/ListIGUserBrandedContentTagApproval", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/branded_content_tag_approval")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("user_ids", distilled.to_value(req.user_ids)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserBrandedContentTagApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2618,6 +2704,7 @@ pub fn list_ig_user_catalog_product_search(req: ListIGUserCatalogProductSearchRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserCatalogProductSearch", method: "MetaBusiness/ListIGUserCatalogProductSearch", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/catalog_product_search")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("catalog_id", distilled.to_value(req.catalog_id)), ("q", distilled.told(req.q)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserCatalogProductSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2681,6 +2768,7 @@ pub fn list_ig_user_collaboration_invites(req: ListIGUserCollaborationInvitesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserCollaborationInvites", method: "MetaBusiness/ListIGUserCollaborationInvites", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/collaboration_invites")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserCollaborationInvitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2744,6 +2832,7 @@ pub fn list_ig_user_collaborative_media(req: ListIGUserCollaborativeMediaRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserCollaborativeMedia", method: "MetaBusiness/ListIGUserCollaborativeMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/collaborative_media")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserCollaborativeMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2807,6 +2896,7 @@ pub fn list_ig_user_connected_threads_user(req: ListIGUserConnectedThreadsUserRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserConnectedThreadsUser", method: "MetaBusiness/ListIGUserConnectedThreadsUser", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/connected_threads_user")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserConnectedThreadsUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2873,6 +2963,7 @@ pub fn list_ig_user_content_publishing_limit(req: ListIGUserContentPublishingLim
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserContentPublishingLimit", method: "MetaBusiness/ListIGUserContentPublishingLimit", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/content_publishing_limit")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("since", distilled.told(req.since)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserContentPublishingLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -2954,6 +3045,7 @@ pub fn list_ig_user_conversations(req: ListIGUserConversationsRequest) -> ListIG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserConversations", method: "MetaBusiness/ListIGUserConversations", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/conversations")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("folder", distilled.told(req.folder)), ("platform", distilled.told(req.platform)), ("tags", distilled.told(req.tags)), ("updated_after_ms", distilled.told(req.updated_after_ms)), ("updated_before_ms", distilled.told(req.updated_before_ms)), ("user_id", distilled.told(req.user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserConversationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3116,6 +3208,7 @@ pub fn list_ig_user_creator_marketplace_creators(req: ListIGUserCreatorMarketpla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserCreatorMarketplaceCreators", method: "MetaBusiness/ListIGUserCreatorMarketplaceCreators", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/creator_marketplace_creators")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("creator_age_bucket", distilled.told(req.creator_age_bucket)), ("creator_countries", distilled.told(req.creator_countries)), ("creator_follower_growth", distilled.told(req.creator_follower_growth)), ("creator_gender", distilled.told(req.creator_gender)), ("creator_interests", distilled.told(req.creator_interests)), ("creator_language", distilled.told(req.creator_language)), ("creator_latest_post_activity", distilled.told(req.creator_latest_post_activity)), ("creator_max_engaged_accounts", distilled.told(req.creator_max_engaged_accounts)), ("creator_max_followers", distilled.told(req.creator_max_followers)), ("creator_min_engaged_accounts", distilled.told(req.creator_min_engaged_accounts)), ("creator_min_followers", distilled.told(req.creator_min_followers)), ("creator_states", distilled.told(req.creator_states)), ("custom_audience_id", distilled.told(req.custom_audience_id)), ("exclude_messaged_creators", distilled.told(req.exclude_messaged_creators)), ("featured_in_paid_ads", distilled.told(req.featured_in_paid_ads)), ("has_portfolio", distilled.told(req.has_portfolio)), ("has_public_contact_email", distilled.told(req.has_public_contact_email)), ("is_paid_partnership_messages_enabled", distilled.told(req.is_paid_partnership_messages_enabled)), ("major_audience_age_bucket", distilled.told(req.major_audience_age_bucket)), ("major_audience_countries", distilled.told(req.major_audience_countries)), ("major_audience_device_type", distilled.told(req.major_audience_device_type)), ("major_audience_gender", distilled.told(req.major_audience_gender)), ("major_audience_states", distilled.told(req.major_audience_states)), ("page_name", distilled.told(req.page_name)), ("platform", distilled.told(req.platform)), ("query", distilled.told(req.query)), ("recommendation_type", distilled.told(req.recommendation_type)), ("reels_interaction_rate", distilled.told(req.reels_interaction_rate)), ("show_onboarded_creators_only", distilled.told(req.show_onboarded_creators_only)), ("similar_to_creators", distilled.told(req.similar_to_creators)), ("username", distilled.told(req.username)), ("usernames", distilled.told(req.usernames)), ("verified_account", distilled.told(req.verified_account)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserCreatorMarketplaceCreatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3179,6 +3272,7 @@ pub fn list_ig_user_dataset(req: ListIGUserDatasetRequest) -> ListIGUserDatasetR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserDataset", method: "MetaBusiness/ListIGUserDataset", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/dataset")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3243,6 +3337,7 @@ pub fn list_ig_user_for_ig_only_api_business_messaging_feature_status(req: ListI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIBusinessMessagingFeatureStatus", method: "MetaBusiness/ListIGUserForIGOnlyAPIBusinessMessagingFeatureStatus", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/business_messaging_feature_status")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("feature", distilled.to_value(req.feature)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIBusinessMessagingFeatureStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3309,6 +3404,7 @@ pub fn list_ig_user_for_ig_only_api_content_publishing_limit(req: ListIGUserForI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIContentPublishingLimit", method: "MetaBusiness/ListIGUserForIGOnlyAPIContentPublishingLimit", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/content_publishing_limit")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("since", distilled.told(req.since)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIContentPublishingLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3390,6 +3486,7 @@ pub fn list_ig_user_for_ig_only_api_conversations(req: ListIGUserForIGOnlyAPICon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIConversations", method: "MetaBusiness/ListIGUserForIGOnlyAPIConversations", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/conversations")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("folder", distilled.told(req.folder)), ("platform", distilled.told(req.platform)), ("tags", distilled.told(req.tags)), ("updated_after_ms", distilled.told(req.updated_after_ms)), ("updated_before_ms", distilled.told(req.updated_before_ms)), ("user_id", distilled.told(req.user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIConversationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3474,6 +3571,7 @@ pub fn list_ig_user_for_ig_only_api_insights(req: ListIGUserForIGOnlyAPIInsights
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIInsights", method: "MetaBusiness/ListIGUserForIGOnlyAPIInsights", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/insights")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("breakdown", distilled.told(req.breakdown)), ("metric", distilled.to_value(req.metric)), ("metric_type", distilled.told(req.metric_type)), ("period", distilled.to_value(req.period)), ("since", distilled.told(req.since)), ("timeframe", distilled.told(req.timeframe)), ("until", distilled.told(req.until)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3537,6 +3635,7 @@ pub fn list_ig_user_for_ig_only_api_live_media(req: ListIGUserForIGOnlyAPILiveMe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPILiveMedia", method: "MetaBusiness/ListIGUserForIGOnlyAPILiveMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/live_media")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPILiveMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3606,6 +3705,7 @@ pub fn list_ig_user_for_ig_only_api_media(req: ListIGUserForIGOnlyAPIMediaReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIMedia", method: "MetaBusiness/ListIGUserForIGOnlyAPIMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/media")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3669,6 +3769,7 @@ pub fn list_ig_user_for_ig_only_api_messenger_profile(req: ListIGUserForIGOnlyAP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIMessengerProfile", method: "MetaBusiness/ListIGUserForIGOnlyAPIMessengerProfile", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/messenger_profile")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIMessengerProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3732,6 +3833,7 @@ pub fn list_ig_user_for_ig_only_api_stories(req: ListIGUserForIGOnlyAPIStoriesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIStories", method: "MetaBusiness/ListIGUserForIGOnlyAPIStories", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/stories")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIStoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3795,6 +3897,7 @@ pub fn list_ig_user_for_ig_only_api_subscribed_apps(req: ListIGUserForIGOnlyAPIS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPISubscribedApps", method: "MetaBusiness/ListIGUserForIGOnlyAPISubscribedApps", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/subscribed_apps")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPISubscribedAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3867,6 +3970,7 @@ pub fn list_ig_user_for_ig_only_api_tags(req: ListIGUserForIGOnlyAPITagsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPITags", method: "MetaBusiness/ListIGUserForIGOnlyAPITags", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/tags")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("media_type", distilled.told(req.media_type)), ("posted_after", distilled.told(req.posted_after)), ("posted_before", distilled.told(req.posted_before)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPITagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -3936,6 +4040,7 @@ pub fn list_ig_user_for_ig_only_api_welcome_message_flows(req: ListIGUserForIGOn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserForIGOnlyAPIWelcomeMessageFlows", method: "MetaBusiness/ListIGUserForIGOnlyAPIWelcomeMessageFlows", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_for_ig_only_api_id}/welcome_message_flows")), ("meta.ig_user_for_ig_only_api_id", .Str(req.ig_user_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_for_ig_only_api_id", distilled.to_value(req.ig_user_for_ig_only_api_id)), ("app_id", distilled.told(req.app_id)), ("flow_id", distilled.told(req.flow_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserForIGOnlyAPIWelcomeMessageFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4020,6 +4125,7 @@ pub fn list_ig_user_insights(req: ListIGUserInsightsRequest) -> ListIGUserInsigh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserInsights", method: "MetaBusiness/ListIGUserInsights", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/insights")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("breakdown", distilled.told(req.breakdown)), ("metric", distilled.to_value(req.metric)), ("metric_type", distilled.told(req.metric_type)), ("period", distilled.to_value(req.period)), ("since", distilled.told(req.since)), ("timeframe", distilled.told(req.timeframe)), ("until", distilled.told(req.until)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4083,6 +4189,7 @@ pub fn list_ig_user_instagram_backed_threads_user(req: ListIGUserInstagramBacked
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserInstagramBackedThreadsUser", method: "MetaBusiness/ListIGUserInstagramBackedThreadsUser", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/instagram_backed_threads_user")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserInstagramBackedThreadsUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4152,6 +4259,7 @@ pub fn list_ig_user_live_media(req: ListIGUserLiveMediaRequest) -> ListIGUserLiv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserLiveMedia", method: "MetaBusiness/ListIGUserLiveMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/live_media")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserLiveMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4221,6 +4329,7 @@ pub fn list_ig_user_media(req: ListIGUserMediaRequest) -> ListIGUserMediaRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserMedia", method: "MetaBusiness/ListIGUserMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/media")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4284,6 +4393,7 @@ pub fn list_ig_user_messenger_profile(req: ListIGUserMessengerProfileRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserMessengerProfile", method: "MetaBusiness/ListIGUserMessengerProfile", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/messenger_profile")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserMessengerProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4347,6 +4457,7 @@ pub fn list_ig_user_notification_message_tokens(req: ListIGUserNotificationMessa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserNotificationMessageTokens", method: "MetaBusiness/ListIGUserNotificationMessageTokens", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/notification_message_tokens")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["notification_messages_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserNotificationMessageTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4411,6 +4522,7 @@ pub fn list_ig_user_product_appeal(req: ListIGUserProductAppealRequest) -> ListI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserProductAppeal", method: "MetaBusiness/ListIGUserProductAppeal", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/product_appeal")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("product_id", distilled.to_value(req.product_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserProductAppealResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4474,6 +4586,7 @@ pub fn list_ig_user_recently_searched_hashtags(req: ListIGUserRecentlySearchedHa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserRecentlySearchedHashtags", method: "MetaBusiness/ListIGUserRecentlySearchedHashtags", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/recently_searched_hashtags")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserRecentlySearchedHashtagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4537,6 +4650,7 @@ pub fn list_ig_user_scheduled_media(req: ListIGUserScheduledMediaRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserScheduledMedia", method: "MetaBusiness/ListIGUserScheduledMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/scheduled_media")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserScheduledMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4600,6 +4714,7 @@ pub fn list_ig_user_stories(req: ListIGUserStoriesRequest) -> ListIGUserStoriesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserStories", method: "MetaBusiness/ListIGUserStories", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/stories")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserStoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4663,6 +4778,7 @@ pub fn list_ig_user_subscribed_apps(req: ListIGUserSubscribedAppsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserSubscribedApps", method: "MetaBusiness/ListIGUserSubscribedApps", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/subscribed_apps")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserSubscribedAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4735,6 +4851,7 @@ pub fn list_ig_user_tags(req: ListIGUserTagsRequest) -> ListIGUserTagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserTags", method: "MetaBusiness/ListIGUserTags", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/tags")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("media_type", distilled.told(req.media_type)), ("posted_after", distilled.told(req.posted_after)), ("posted_before", distilled.told(req.posted_before)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4799,6 +4916,7 @@ pub fn list_ig_user_thread_owner(req: ListIGUserThreadOwnerRequest) -> ListIGUse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserThreadOwner", method: "MetaBusiness/ListIGUserThreadOwner", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/thread_owner")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("recipient", distilled.to_value(req.recipient)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserThreadOwnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4862,6 +4980,7 @@ pub fn list_ig_user_upcoming_events(req: ListIGUserUpcomingEventsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserUpcomingEvents", method: "MetaBusiness/ListIGUserUpcomingEvents", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/upcoming_events")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserUpcomingEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4931,6 +5050,7 @@ pub fn list_ig_user_welcome_message_flows(req: ListIGUserWelcomeMessageFlowsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListIGUserWelcomeMessageFlows", method: "MetaBusiness/ListIGUserWelcomeMessageFlows", system: "meta-api", attributes: [("url.template", .Str("/{ig_user_id}/welcome_message_flows")), ("meta.ig_user_id", .Str(req.ig_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_user_id", distilled.to_value(req.ig_user_id)), ("app_id", distilled.told(req.app_id)), ("flow_id", distilled.told(req.flow_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListIGUserWelcomeMessageFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -4994,6 +5114,7 @@ pub fn list_instagram_business_asset_agencies(req: ListInstagramBusinessAssetAge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListInstagramBusinessAssetAgencies", method: "MetaBusiness/ListInstagramBusinessAssetAgencies", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}/agencies")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListInstagramBusinessAssetAgenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5058,6 +5179,7 @@ pub fn list_instagram_business_asset_assigned_users(req: ListInstagramBusinessAs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListInstagramBusinessAssetAssignedUsers", method: "MetaBusiness/ListInstagramBusinessAssetAssignedUsers", system: "meta-api", attributes: [("url.template", .Str("/{instagram_business_asset_id}/assigned_users")), ("meta.instagram_business_asset_id", .Str(req.instagram_business_asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_business_asset_id", distilled.to_value(req.instagram_business_asset_id)), ("business", distilled.to_value(req.business)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListInstagramBusinessAssetAssignedUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5121,6 +5243,7 @@ pub fn list_instagram_user_upcoming_events(req: ListInstagramUserUpcomingEventsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListInstagramUserUpcomingEvents", method: "MetaBusiness/ListInstagramUserUpcomingEvents", system: "meta-api", attributes: [("url.template", .Str("/{instagram_user_id}/upcoming_events")), ("meta.instagram_user_id", .Str(req.instagram_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instagram_user_id", distilled.to_value(req.instagram_user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListInstagramUserUpcomingEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5185,6 +5308,7 @@ pub fn list_shadow_ig_hashtag_recent_media(req: ListShadowIGHashtagRecentMediaRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListShadowIGHashtagRecentMedia", method: "MetaBusiness/ListShadowIGHashtagRecentMedia", system: "meta-api", attributes: [("url.template", .Str("/{shadow_ig_hashtag_id}/recent_media")), ("meta.shadow_ig_hashtag_id", .Str(req.shadow_ig_hashtag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("shadow_ig_hashtag_id", distilled.to_value(req.shadow_ig_hashtag_id)), ("user_id", distilled.to_value(req.user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListShadowIGHashtagRecentMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5249,6 +5373,7 @@ pub fn list_shadow_ig_hashtag_top_media(req: ListShadowIGHashtagTopMediaRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Meta.ListShadowIGHashtagTopMedia", method: "MetaBusiness/ListShadowIGHashtagTopMedia", system: "meta-api", attributes: [("url.template", .Str("/{shadow_ig_hashtag_id}/top_media")), ("meta.shadow_ig_hashtag_id", .Str(req.shadow_ig_hashtag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("shadow_ig_hashtag_id", distilled.to_value(req.shadow_ig_hashtag_id)), ("user_id", distilled.to_value(req.user_id)), ("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<ListShadowIGHashtagTopMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5304,6 +5429,7 @@ pub fn update_ig_comment(req: UpdateIGCommentRequest) -> GraphSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.UpdateIGComment", method: "MetaBusiness/UpdateIGComment", system: "meta-api", attributes: [("url.template", .Str("/{ig_comment_id}")), ("meta.ig_comment_id", .Str(req.ig_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_comment_id", distilled.to_value(req.ig_comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5325,6 +5451,7 @@ pub fn update_ig_media(req: UpdateIGMediaRequest) -> GraphSuccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.UpdateIGMedia", method: "MetaBusiness/UpdateIGMedia", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_id}")), ("meta.ig_media_id", .Str(req.ig_media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_id", distilled.to_value(req.ig_media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5345,6 +5472,7 @@ pub fn update_ig_media_for_ig_only_api(req: UpdateIGMediaForIGOnlyAPIRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.UpdateIGMediaForIGOnlyAPI", method: "MetaBusiness/UpdateIGMediaForIGOnlyAPI", system: "meta-api", attributes: [("url.template", .Str("/{ig_media_for_ig_only_api_id}")), ("meta.ig_media_for_ig_only_api_id", .Str(req.ig_media_for_ig_only_api_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_media_for_ig_only_api_id", distilled.to_value(req.ig_media_for_ig_only_api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)
@@ -5369,6 +5497,7 @@ pub fn update_ig_upcoming_event(req: UpdateIGUpcomingEventRequest) -> GraphSucce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Meta.UpdateIGUpcomingEvent", method: "MetaBusiness/UpdateIGUpcomingEvent", system: "meta-api", attributes: [("url.template", .Str("/{ig_upcoming_event_id}")), ("meta.ig_upcoming_event_id", .Str(req.ig_upcoming_event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ig_upcoming_event_id", distilled.to_value(req.ig_upcoming_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => meta.api_match(f) }, { res, mode => distilled.json_body<GraphSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail meta.api_error(found.id, failure)

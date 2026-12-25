@@ -39,6 +39,7 @@ pub fn compute_insights_v1(req: ComputeInsightsV1Request) -> ComputeInsightsResp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Areainsights.ComputeInsightsV1", method: "areainsights/ComputeInsightsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("areainsights")), ("url.template", .Str("v1:computeInsights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_insights_v1_match(f) }, { res, mode => distilled.json_body<ComputeInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

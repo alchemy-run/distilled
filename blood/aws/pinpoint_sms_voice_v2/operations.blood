@@ -44,6 +44,7 @@ pub fn associate_origination_identity(req: AssociateOriginationIdentityRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.AssociateOriginationIdentity", method: "PinpointSMSVoiceV2/AssociateOriginationIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_origination_identity_match(f) }, { res, mode => distilled.json_body<AssociateOriginationIdentityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn associate_protect_configuration(req: AssociateProtectConfigurationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.AssociateProtectConfiguration", method: "PinpointSMSVoiceV2/AssociateProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_protect_configuration_match(f) }, { res, mode => distilled.json_body<AssociateProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn carrier_lookup(req: CarrierLookupRequest) -> CarrierLookupResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CarrierLookup", method: "PinpointSMSVoiceV2/CarrierLookup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => carrier_lookup_match(f) }, { res, mode => distilled.json_body<CarrierLookupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn create_configuration_set(req: CreateConfigurationSetRequest) -> CreateCon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateConfigurationSet", method: "PinpointSMSVoiceV2/CreateConfigurationSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_match(f) }, { res, mode => distilled.json_body<CreateConfigurationSetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn create_event_destination(req: CreateEventDestinationRequest) -> CreateEve
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateEventDestination", method: "PinpointSMSVoiceV2/CreateEventDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_destination_match(f) }, { res, mode => distilled.json_body<CreateEventDestinationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn create_notify_configuration(req: CreateNotifyConfigurationRequest) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateNotifyConfiguration", method: "PinpointSMSVoiceV2/CreateNotifyConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notify_configuration_match(f) }, { res, mode => distilled.json_body<CreateNotifyConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +349,7 @@ pub fn create_opt_out_list(req: CreateOptOutListRequest) -> CreateOptOutListResu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateOptOutList", method: "PinpointSMSVoiceV2/CreateOptOutList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_opt_out_list_match(f) }, { res, mode => distilled.json_body<CreateOptOutListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +405,7 @@ pub fn create_pool(req: CreatePoolRequest) -> CreatePoolResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreatePool", method: "PinpointSMSVoiceV2/CreatePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pool_match(f) }, { res, mode => distilled.json_body<CreatePoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +455,7 @@ pub fn create_protect_configuration(req: CreateProtectConfigurationRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateProtectConfiguration", method: "PinpointSMSVoiceV2/CreateProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_protect_configuration_match(f) }, { res, mode => distilled.json_body<CreateProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +503,7 @@ pub fn create_rcs_agent(req: CreateRcsAgentRequest) -> CreateRcsAgentResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateRcsAgent", method: "PinpointSMSVoiceV2/CreateRcsAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rcs_agent_match(f) }, { res, mode => distilled.json_body<CreateRcsAgentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +549,7 @@ pub fn create_registration(req: CreateRegistrationRequest) -> CreateRegistration
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateRegistration", method: "PinpointSMSVoiceV2/CreateRegistration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_registration_match(f) }, { res, mode => distilled.json_body<CreateRegistrationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +594,7 @@ pub fn create_registration_association(req: CreateRegistrationAssociationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateRegistrationAssociation", method: "PinpointSMSVoiceV2/CreateRegistrationAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_registration_association_match(f) }, { res, mode => distilled.json_body<CreateRegistrationAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -633,6 +645,7 @@ pub fn create_registration_attachment(req: CreateRegistrationAttachmentRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateRegistrationAttachment", method: "PinpointSMSVoiceV2/CreateRegistrationAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_registration_attachment_match(f) }, { res, mode => distilled.json_body<CreateRegistrationAttachmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +689,7 @@ pub fn create_registration_version(req: CreateRegistrationVersionRequest) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateRegistrationVersion", method: "PinpointSMSVoiceV2/CreateRegistrationVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_registration_version_match(f) }, { res, mode => distilled.json_body<CreateRegistrationVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +738,7 @@ pub fn create_verified_destination_number(req: CreateVerifiedDestinationNumberRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.CreateVerifiedDestinationNumber", method: "PinpointSMSVoiceV2/CreateVerifiedDestinationNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_verified_destination_number_match(f) }, { res, mode => distilled.json_body<CreateVerifiedDestinationNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +775,7 @@ pub fn delete_account_default_protect_configuration(req: DeleteAccountDefaultPro
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteAccountDefaultProtectConfiguration", method: "PinpointSMSVoiceV2/DeleteAccountDefaultProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_default_protect_configuration_match(f) }, { res, mode => distilled.json_body<DeleteAccountDefaultProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +817,7 @@ pub fn delete_configuration_set(req: DeleteConfigurationSetRequest) -> DeleteCon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteConfigurationSet", method: "PinpointSMSVoiceV2/DeleteConfigurationSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationSetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -844,6 +861,7 @@ pub fn delete_default_message_type(req: DeleteDefaultMessageTypeRequest) -> Dele
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteDefaultMessageType", method: "PinpointSMSVoiceV2/DeleteDefaultMessageType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_default_message_type_match(f) }, { res, mode => distilled.json_body<DeleteDefaultMessageTypeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +903,7 @@ pub fn delete_default_sender_id(req: DeleteDefaultSenderIdRequest) -> DeleteDefa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteDefaultSenderId", method: "PinpointSMSVoiceV2/DeleteDefaultSenderId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_default_sender_id_match(f) }, { res, mode => distilled.json_body<DeleteDefaultSenderIdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +947,7 @@ pub fn delete_event_destination(req: DeleteEventDestinationRequest) -> DeleteEve
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteEventDestination", method: "PinpointSMSVoiceV2/DeleteEventDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_destination_match(f) }, { res, mode => distilled.json_body<DeleteEventDestinationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +994,7 @@ pub fn delete_keyword(req: DeleteKeywordRequest) -> DeleteKeywordResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteKeyword", method: "PinpointSMSVoiceV2/DeleteKeyword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_keyword_match(f) }, { res, mode => distilled.json_body<DeleteKeywordResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1013,6 +1034,7 @@ pub fn delete_media_message_spend_limit_override(req: DeleteMediaMessageSpendLim
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteMediaMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/DeleteMediaMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_media_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<DeleteMediaMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1053,6 +1075,7 @@ pub fn delete_notify_configuration(req: DeleteNotifyConfigurationRequest) -> Del
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteNotifyConfiguration", method: "PinpointSMSVoiceV2/DeleteNotifyConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notify_configuration_match(f) }, { res, mode => distilled.json_body<DeleteNotifyConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1115,7 @@ pub fn delete_notify_message_spend_limit_override(req: DeleteNotifyMessageSpendL
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteNotifyMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/DeleteNotifyMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notify_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<DeleteNotifyMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1159,7 @@ pub fn delete_opted_out_number(req: DeleteOptedOutNumberRequest) -> DeleteOptedO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteOptedOutNumber", method: "PinpointSMSVoiceV2/DeleteOptedOutNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_opted_out_number_match(f) }, { res, mode => distilled.json_body<DeleteOptedOutNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1203,7 @@ pub fn delete_opt_out_list(req: DeleteOptOutListRequest) -> DeleteOptOutListResu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteOptOutList", method: "PinpointSMSVoiceV2/DeleteOptOutList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_opt_out_list_match(f) }, { res, mode => distilled.json_body<DeleteOptOutListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1249,7 @@ pub fn delete_pool(req: DeletePoolRequest) -> DeletePoolResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeletePool", method: "PinpointSMSVoiceV2/DeletePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pool_match(f) }, { res, mode => distilled.json_body<DeletePoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1293,7 @@ pub fn delete_protect_configuration(req: DeleteProtectConfigurationRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteProtectConfiguration", method: "PinpointSMSVoiceV2/DeleteProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_protect_configuration_match(f) }, { res, mode => distilled.json_body<DeleteProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1335,7 @@ pub fn delete_protect_configuration_rule_set_number_override(req: DeleteProtectC
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteProtectConfigurationRuleSetNumberOverride", method: "PinpointSMSVoiceV2/DeleteProtectConfigurationRuleSetNumberOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_protect_configuration_rule_set_number_override_match(f) }, { res, mode => distilled.json_body<DeleteProtectConfigurationRuleSetNumberOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1376,7 @@ pub fn delete_rcs_agent(req: DeleteRcsAgentRequest) -> DeleteRcsAgentResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteRcsAgent", method: "PinpointSMSVoiceV2/DeleteRcsAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rcs_agent_match(f) }, { res, mode => distilled.json_body<DeleteRcsAgentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1413,7 @@ pub fn delete_rcs_message_spend_limit_override(req: DeleteRcsMessageSpendLimitOv
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteRcsMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/DeleteRcsMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rcs_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<DeleteRcsMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1453,7 @@ pub fn delete_registration(req: DeleteRegistrationRequest) -> DeleteRegistration
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteRegistration", method: "PinpointSMSVoiceV2/DeleteRegistration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registration_match(f) }, { res, mode => distilled.json_body<DeleteRegistrationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1495,7 @@ pub fn delete_registration_attachment(req: DeleteRegistrationAttachmentRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteRegistrationAttachment", method: "PinpointSMSVoiceV2/DeleteRegistrationAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registration_attachment_match(f) }, { res, mode => distilled.json_body<DeleteRegistrationAttachmentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1505,6 +1538,7 @@ pub fn delete_registration_field_value(req: DeleteRegistrationFieldValueRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteRegistrationFieldValue", method: "PinpointSMSVoiceV2/DeleteRegistrationFieldValue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registration_field_value_match(f) }, { res, mode => distilled.json_body<DeleteRegistrationFieldValueResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1580,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> DeleteResourc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteResourcePolicy", method: "PinpointSMSVoiceV2/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1619,7 @@ pub fn delete_text_message_spend_limit_override(req: DeleteTextMessageSpendLimit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteTextMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/DeleteTextMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_text_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<DeleteTextMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1659,7 @@ pub fn delete_verified_destination_number(req: DeleteVerifiedDestinationNumberRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteVerifiedDestinationNumber", method: "PinpointSMSVoiceV2/DeleteVerifiedDestinationNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_verified_destination_number_match(f) }, { res, mode => distilled.json_body<DeleteVerifiedDestinationNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1698,7 @@ pub fn delete_voice_message_spend_limit_override(req: DeleteVoiceMessageSpendLim
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DeleteVoiceMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/DeleteVoiceMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<DeleteVoiceMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1742,7 @@ pub fn describe_account_attributes(req: DescribeAccountAttributesRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeAccountAttributes", method: "PinpointSMSVoiceV2/DescribeAccountAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_attributes_match(f) }, { res, mode => distilled.json_body<DescribeAccountAttributesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1782,6 +1821,7 @@ pub fn describe_account_limits(req: DescribeAccountLimitsRequest) -> DescribeAcc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeAccountLimits", method: "PinpointSMSVoiceV2/DescribeAccountLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_limits_match(f) }, { res, mode => distilled.json_body<DescribeAccountLimitsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1862,6 +1902,7 @@ pub fn describe_configuration_sets(req: DescribeConfigurationSetsRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeConfigurationSets", method: "PinpointSMSVoiceV2/DescribeConfigurationSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_sets_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationSetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1985,7 @@ pub fn describe_keywords(req: DescribeKeywordsRequest) -> DescribeKeywordsResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeKeywords", method: "PinpointSMSVoiceV2/DescribeKeywords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_keywords_match(f) }, { res, mode => distilled.json_body<DescribeKeywordsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2068,7 @@ pub fn describe_notify_configurations(req: DescribeNotifyConfigurationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeNotifyConfigurations", method: "PinpointSMSVoiceV2/DescribeNotifyConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notify_configurations_match(f) }, { res, mode => distilled.json_body<DescribeNotifyConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2107,6 +2150,7 @@ pub fn describe_notify_templates(req: DescribeNotifyTemplatesRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeNotifyTemplates", method: "PinpointSMSVoiceV2/DescribeNotifyTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_notify_templates_match(f) }, { res, mode => distilled.json_body<DescribeNotifyTemplatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2234,7 @@ pub fn describe_opted_out_numbers(req: DescribeOptedOutNumbersRequest) -> Descri
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeOptedOutNumbers", method: "PinpointSMSVoiceV2/DescribeOptedOutNumbers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_opted_out_numbers_match(f) }, { res, mode => distilled.json_body<DescribeOptedOutNumbersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2270,6 +2315,7 @@ pub fn describe_opt_out_lists(req: DescribeOptOutListsRequest) -> DescribeOptOut
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeOptOutLists", method: "PinpointSMSVoiceV2/DescribeOptOutLists", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_opt_out_lists_match(f) }, { res, mode => distilled.json_body<DescribeOptOutListsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2352,6 +2398,7 @@ pub fn describe_phone_numbers(req: DescribePhoneNumbersRequest) -> DescribePhone
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribePhoneNumbers", method: "PinpointSMSVoiceV2/DescribePhoneNumbers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_phone_numbers_match(f) }, { res, mode => distilled.json_body<DescribePhoneNumbersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2482,7 @@ pub fn describe_pools(req: DescribePoolsRequest) -> DescribePoolsResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribePools", method: "PinpointSMSVoiceV2/DescribePools", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pools_match(f) }, { res, mode => distilled.json_body<DescribePoolsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2560,7 @@ pub fn describe_protect_configurations(req: DescribeProtectConfigurationsRequest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeProtectConfigurations", method: "PinpointSMSVoiceV2/DescribeProtectConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_protect_configurations_match(f) }, { res, mode => distilled.json_body<DescribeProtectConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2590,6 +2639,7 @@ pub fn describe_rcs_agent_country_launch_status(req: DescribeRcsAgentCountryLaun
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRcsAgentCountryLaunchStatus", method: "PinpointSMSVoiceV2/DescribeRcsAgentCountryLaunchStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rcs_agent_country_launch_status_match(f) }, { res, mode => distilled.json_body<DescribeRcsAgentCountryLaunchStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2671,6 +2721,7 @@ pub fn describe_rcs_agents(req: DescribeRcsAgentsRequest) -> DescribeRcsAgentsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRcsAgents", method: "PinpointSMSVoiceV2/DescribeRcsAgents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rcs_agents_match(f) }, { res, mode => distilled.json_body<DescribeRcsAgentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2748,6 +2799,7 @@ pub fn describe_registration_attachments(req: DescribeRegistrationAttachmentsReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrationAttachments", method: "PinpointSMSVoiceV2/DescribeRegistrationAttachments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registration_attachments_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationAttachmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2826,6 +2878,7 @@ pub fn describe_registration_field_definitions(req: DescribeRegistrationFieldDef
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrationFieldDefinitions", method: "PinpointSMSVoiceV2/DescribeRegistrationFieldDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registration_field_definitions_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationFieldDefinitionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2956,7 @@ pub fn describe_registration_field_values(req: DescribeRegistrationFieldValuesRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrationFieldValues", method: "PinpointSMSVoiceV2/DescribeRegistrationFieldValues", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registration_field_values_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationFieldValuesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2979,6 +3033,7 @@ pub fn describe_registrations(req: DescribeRegistrationsRequest) -> DescribeRegi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrations", method: "PinpointSMSVoiceV2/DescribeRegistrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registrations_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3056,6 +3111,7 @@ pub fn describe_registration_section_definitions(req: DescribeRegistrationSectio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrationSectionDefinitions", method: "PinpointSMSVoiceV2/DescribeRegistrationSectionDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registration_section_definitions_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationSectionDefinitionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3132,6 +3188,7 @@ pub fn describe_registration_type_definitions(req: DescribeRegistrationTypeDefin
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrationTypeDefinitions", method: "PinpointSMSVoiceV2/DescribeRegistrationTypeDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registration_type_definitions_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationTypeDefinitionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3208,6 +3265,7 @@ pub fn describe_registration_versions(req: DescribeRegistrationVersionsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeRegistrationVersions", method: "PinpointSMSVoiceV2/DescribeRegistrationVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registration_versions_match(f) }, { res, mode => distilled.json_body<DescribeRegistrationVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3290,6 +3348,7 @@ pub fn describe_sender_ids(req: DescribeSenderIdsRequest) -> DescribeSenderIdsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeSenderIds", method: "PinpointSMSVoiceV2/DescribeSenderIds", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_sender_ids_match(f) }, { res, mode => distilled.json_body<DescribeSenderIdsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3368,6 +3427,7 @@ pub fn describe_spend_limits(req: DescribeSpendLimitsRequest) -> DescribeSpendLi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeSpendLimits", method: "PinpointSMSVoiceV2/DescribeSpendLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_spend_limits_match(f) }, { res, mode => distilled.json_body<DescribeSpendLimitsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3444,6 +3504,7 @@ pub fn describe_verified_destination_numbers(req: DescribeVerifiedDestinationNum
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DescribeVerifiedDestinationNumbers", method: "PinpointSMSVoiceV2/DescribeVerifiedDestinationNumbers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_verified_destination_numbers_match(f) }, { res, mode => distilled.json_body<DescribeVerifiedDestinationNumbersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3523,6 +3584,7 @@ pub fn disassociate_origination_identity(req: DisassociateOriginationIdentityReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DisassociateOriginationIdentity", method: "PinpointSMSVoiceV2/DisassociateOriginationIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_origination_identity_match(f) }, { res, mode => distilled.json_body<DisassociateOriginationIdentityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3565,6 +3627,7 @@ pub fn disassociate_protect_configuration(req: DisassociateProtectConfigurationR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DisassociateProtectConfiguration", method: "PinpointSMSVoiceV2/DisassociateProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_protect_configuration_match(f) }, { res, mode => distilled.json_body<DisassociateProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3606,6 +3669,7 @@ pub fn discard_registration_version(req: DiscardRegistrationVersionRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.DiscardRegistrationVersion", method: "PinpointSMSVoiceV2/DiscardRegistrationVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => discard_registration_version_match(f) }, { res, mode => distilled.json_body<DiscardRegistrationVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3648,6 +3712,7 @@ pub fn get_protect_configuration_country_rule_set(req: GetProtectConfigurationCo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.GetProtectConfigurationCountryRuleSet", method: "PinpointSMSVoiceV2/GetProtectConfigurationCountryRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_protect_configuration_country_rule_set_match(f) }, { res, mode => distilled.json_body<GetProtectConfigurationCountryRuleSetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3689,6 +3754,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.GetResourcePolicy", method: "PinpointSMSVoiceV2/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3739,6 +3805,7 @@ pub fn list_available_phone_numbers(req: ListAvailablePhoneNumbersRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ListAvailablePhoneNumbers", method: "PinpointSMSVoiceV2/ListAvailablePhoneNumbers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_phone_numbers_match(f) }, { res, mode => distilled.json_body<ListAvailablePhoneNumbersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3817,6 +3884,7 @@ pub fn list_notify_countries(req: ListNotifyCountriesRequest) -> ListNotifyCount
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ListNotifyCountries", method: "PinpointSMSVoiceV2/ListNotifyCountries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notify_countries_match(f) }, { res, mode => distilled.json_body<ListNotifyCountriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3894,6 +3962,7 @@ pub fn list_pool_origination_identities(req: ListPoolOriginationIdentitiesReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ListPoolOriginationIdentities", method: "PinpointSMSVoiceV2/ListPoolOriginationIdentities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pool_origination_identities_match(f) }, { res, mode => distilled.json_body<ListPoolOriginationIdentitiesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3971,6 +4040,7 @@ pub fn list_protect_configuration_rule_set_number_overrides(req: ListProtectConf
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ListProtectConfigurationRuleSetNumberOverrides", method: "PinpointSMSVoiceV2/ListProtectConfigurationRuleSetNumberOverrides", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_protect_configuration_rule_set_number_overrides_match(f) }, { res, mode => distilled.json_body<ListProtectConfigurationRuleSetNumberOverridesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4047,6 +4117,7 @@ pub fn list_registration_associations(req: ListRegistrationAssociationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ListRegistrationAssociations", method: "PinpointSMSVoiceV2/ListRegistrationAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_registration_associations_match(f) }, { res, mode => distilled.json_body<ListRegistrationAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4120,6 +4191,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ListTagsForResource", method: "PinpointSMSVoiceV2/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4169,6 +4241,7 @@ pub fn put_keyword(req: PutKeywordRequest) -> PutKeywordResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.PutKeyword", method: "PinpointSMSVoiceV2/PutKeyword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_keyword_match(f) }, { res, mode => distilled.json_body<PutKeywordResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4215,6 +4288,7 @@ pub fn put_message_feedback(req: PutMessageFeedbackRequest) -> PutMessageFeedbac
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.PutMessageFeedback", method: "PinpointSMSVoiceV2/PutMessageFeedback", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_message_feedback_match(f) }, { res, mode => distilled.json_body<PutMessageFeedbackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4257,6 +4331,7 @@ pub fn put_opted_out_number(req: PutOptedOutNumberRequest) -> PutOptedOutNumberR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.PutOptedOutNumber", method: "PinpointSMSVoiceV2/PutOptedOutNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_opted_out_number_match(f) }, { res, mode => distilled.json_body<PutOptedOutNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4304,6 +4379,7 @@ pub fn put_protect_configuration_rule_set_number_override(req: PutProtectConfigu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.PutProtectConfigurationRuleSetNumberOverride", method: "PinpointSMSVoiceV2/PutProtectConfigurationRuleSetNumberOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_protect_configuration_rule_set_number_override_match(f) }, { res, mode => distilled.json_body<PutProtectConfigurationRuleSetNumberOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4350,6 +4426,7 @@ pub fn put_registration_field_value(req: PutRegistrationFieldValueRequest) -> Pu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.PutRegistrationFieldValue", method: "PinpointSMSVoiceV2/PutRegistrationFieldValue", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_registration_field_value_match(f) }, { res, mode => distilled.json_body<PutRegistrationFieldValueResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4396,6 +4473,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.PutResourcePolicy", method: "PinpointSMSVoiceV2/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4438,6 +4516,7 @@ pub fn release_phone_number(req: ReleasePhoneNumberRequest) -> ReleasePhoneNumbe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ReleasePhoneNumber", method: "PinpointSMSVoiceV2/ReleasePhoneNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_phone_number_match(f) }, { res, mode => distilled.json_body<ReleasePhoneNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4480,6 +4559,7 @@ pub fn release_sender_id(req: ReleaseSenderIdRequest) -> ReleaseSenderIdResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.ReleaseSenderId", method: "PinpointSMSVoiceV2/ReleaseSenderId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_sender_id_match(f) }, { res, mode => distilled.json_body<ReleaseSenderIdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4537,6 +4617,7 @@ pub fn request_phone_number(req: RequestPhoneNumberRequest) -> RequestPhoneNumbe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.RequestPhoneNumber", method: "PinpointSMSVoiceV2/RequestPhoneNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_phone_number_match(f) }, { res, mode => distilled.json_body<RequestPhoneNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4585,6 +4666,7 @@ pub fn request_sender_id(req: RequestSenderIdRequest) -> RequestSenderIdResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.RequestSenderId", method: "PinpointSMSVoiceV2/RequestSenderId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_sender_id_match(f) }, { res, mode => distilled.json_body<RequestSenderIdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4637,6 +4719,7 @@ pub fn send_destination_number_verification_code(req: SendDestinationNumberVerif
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendDestinationNumberVerificationCode", method: "PinpointSMSVoiceV2/SendDestinationNumberVerificationCode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_destination_number_verification_code_match(f) }, { res, mode => distilled.json_body<SendDestinationNumberVerificationCodeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4690,6 +4773,7 @@ pub fn send_media_message(req: SendMediaMessageRequest) -> SendMediaMessageResul
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendMediaMessage", method: "PinpointSMSVoiceV2/SendMediaMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_media_message_match(f) }, { res, mode => distilled.json_body<SendMediaMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4742,6 +4826,7 @@ pub fn send_notify_text_message(req: SendNotifyTextMessageRequest) -> SendNotify
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendNotifyTextMessage", method: "PinpointSMSVoiceV2/SendNotifyTextMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_notify_text_message_match(f) }, { res, mode => distilled.json_body<SendNotifyTextMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4795,6 +4880,7 @@ pub fn send_notify_voice_message(req: SendNotifyVoiceMessageRequest) -> SendNoti
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendNotifyVoiceMessage", method: "PinpointSMSVoiceV2/SendNotifyVoiceMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_notify_voice_message_match(f) }, { res, mode => distilled.json_body<SendNotifyVoiceMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4851,6 +4937,7 @@ pub fn send_rcs_message(req: SendRcsMessageRequest) -> SendRcsMessageResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendRcsMessage", method: "PinpointSMSVoiceV2/SendRcsMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_rcs_message_match(f) }, { res, mode => distilled.json_body<SendRcsMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4912,6 +4999,7 @@ pub fn send_text_message(req: SendTextMessageRequest) -> SendTextMessageResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendTextMessage", method: "PinpointSMSVoiceV2/SendTextMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_text_message_match(f) }, { res, mode => distilled.json_body<SendTextMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4968,6 +5056,7 @@ pub fn send_voice_message(req: SendVoiceMessageRequest) -> SendVoiceMessageResul
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SendVoiceMessage", method: "PinpointSMSVoiceV2/SendVoiceMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_voice_message_match(f) }, { res, mode => distilled.json_body<SendVoiceMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5011,6 +5100,7 @@ pub fn set_account_default_protect_configuration(req: SetAccountDefaultProtectCo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetAccountDefaultProtectConfiguration", method: "PinpointSMSVoiceV2/SetAccountDefaultProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_account_default_protect_configuration_match(f) }, { res, mode => distilled.json_body<SetAccountDefaultProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5051,6 +5141,7 @@ pub fn set_default_message_feedback_enabled(req: SetDefaultMessageFeedbackEnable
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetDefaultMessageFeedbackEnabled", method: "PinpointSMSVoiceV2/SetDefaultMessageFeedbackEnabled", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_message_feedback_enabled_match(f) }, { res, mode => distilled.json_body<SetDefaultMessageFeedbackEnabledResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5095,6 +5186,7 @@ pub fn set_default_message_type(req: SetDefaultMessageTypeRequest) -> SetDefault
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetDefaultMessageType", method: "PinpointSMSVoiceV2/SetDefaultMessageType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_message_type_match(f) }, { res, mode => distilled.json_body<SetDefaultMessageTypeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5138,6 +5230,7 @@ pub fn set_default_sender_id(req: SetDefaultSenderIdRequest) -> SetDefaultSender
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetDefaultSenderId", method: "PinpointSMSVoiceV2/SetDefaultSenderId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_sender_id_match(f) }, { res, mode => distilled.json_body<SetDefaultSenderIdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5178,6 +5271,7 @@ pub fn set_media_message_spend_limit_override(req: SetMediaMessageSpendLimitOver
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetMediaMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/SetMediaMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_media_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<SetMediaMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5217,6 +5311,7 @@ pub fn set_notify_message_spend_limit_override(req: SetNotifyMessageSpendLimitOv
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetNotifyMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/SetNotifyMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_notify_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<SetNotifyMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5256,6 +5351,7 @@ pub fn set_rcs_message_spend_limit_override(req: SetRcsMessageSpendLimitOverride
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetRcsMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/SetRcsMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_rcs_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<SetRcsMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5295,6 +5391,7 @@ pub fn set_text_message_spend_limit_override(req: SetTextMessageSpendLimitOverri
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetTextMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/SetTextMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_text_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<SetTextMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5334,6 +5431,7 @@ pub fn set_voice_message_spend_limit_override(req: SetVoiceMessageSpendLimitOver
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SetVoiceMessageSpendLimitOverride", method: "PinpointSMSVoiceV2/SetVoiceMessageSpendLimitOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_voice_message_spend_limit_override_match(f) }, { res, mode => distilled.json_body<SetVoiceMessageSpendLimitOverrideResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5374,6 +5472,7 @@ pub fn submit_registration_version(req: SubmitRegistrationVersionRequest) -> Sub
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.SubmitRegistrationVersion", method: "PinpointSMSVoiceV2/SubmitRegistrationVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_registration_version_match(f) }, { res, mode => distilled.json_body<SubmitRegistrationVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5420,6 +5519,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.TagResource", method: "PinpointSMSVoiceV2/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5464,6 +5564,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UntagResource", method: "PinpointSMSVoiceV2/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5514,6 +5615,7 @@ pub fn update_event_destination(req: UpdateEventDestinationRequest) -> UpdateEve
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdateEventDestination", method: "PinpointSMSVoiceV2/UpdateEventDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_destination_match(f) }, { res, mode => distilled.json_body<UpdateEventDestinationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5561,6 +5663,7 @@ pub fn update_notify_configuration(req: UpdateNotifyConfigurationRequest) -> Upd
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdateNotifyConfiguration", method: "PinpointSMSVoiceV2/UpdateNotifyConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notify_configuration_match(f) }, { res, mode => distilled.json_body<UpdateNotifyConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5612,6 +5715,7 @@ pub fn update_phone_number(req: UpdatePhoneNumberRequest) -> UpdatePhoneNumberRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdatePhoneNumber", method: "PinpointSMSVoiceV2/UpdatePhoneNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_phone_number_match(f) }, { res, mode => distilled.json_body<UpdatePhoneNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5663,6 +5767,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdatePool", method: "PinpointSMSVoiceV2/UpdatePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pool_match(f) }, { res, mode => distilled.json_body<UpdatePoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5704,6 +5809,7 @@ pub fn update_protect_configuration(req: UpdateProtectConfigurationRequest) -> U
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdateProtectConfiguration", method: "PinpointSMSVoiceV2/UpdateProtectConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_protect_configuration_match(f) }, { res, mode => distilled.json_body<UpdateProtectConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5748,6 +5854,7 @@ pub fn update_protect_configuration_country_rule_set(req: UpdateProtectConfigura
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdateProtectConfigurationCountryRuleSet", method: "PinpointSMSVoiceV2/UpdateProtectConfigurationCountryRuleSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_protect_configuration_country_rule_set_match(f) }, { res, mode => distilled.json_body<UpdateProtectConfigurationCountryRuleSetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5799,6 +5906,7 @@ pub fn update_rcs_agent(req: UpdateRcsAgentRequest) -> UpdateRcsAgentResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdateRcsAgent", method: "PinpointSMSVoiceV2/UpdateRcsAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rcs_agent_match(f) }, { res, mode => distilled.json_body<UpdateRcsAgentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5841,6 +5949,7 @@ pub fn update_sender_id(req: UpdateSenderIdRequest) -> UpdateSenderIdResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.UpdateSenderId", method: "PinpointSMSVoiceV2/UpdateSenderId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sender_id_match(f) }, { res, mode => distilled.json_body<UpdateSenderIdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5883,6 +5992,7 @@ pub fn verify_destination_number(req: VerifyDestinationNumberRequest) -> VerifyD
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PinpointSMSVoiceV2.VerifyDestinationNumber", method: "PinpointSMSVoiceV2/VerifyDestinationNumber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_destination_number_match(f) }, { res, mode => distilled.json_body<VerifyDestinationNumberResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

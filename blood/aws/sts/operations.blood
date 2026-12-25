@@ -112,6 +112,7 @@ pub fn assume_role(req: AssumeRoleRequest) -> AssumeRoleResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.AssumeRole", method: "STS/AssumeRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => assume_role_match(f) }, { res, mode => aws.xml_body<AssumeRoleResponse>(res, ["AssumeRoleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +250,7 @@ pub fn assume_role_with_saml(req: AssumeRoleWithSAMLRequest) -> AssumeRoleWithSA
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.AssumeRoleWithSAML", method: "STS/AssumeRoleWithSAML", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SAMLAssertion"], ["SecretAccessKey", "SessionToken", "TrustedIdentityPropagationContext"], []) }
     match move distilled.execute(op, to, call, { f => assume_role_with_saml_match(f) }, { res, mode => aws.xml_body<AssumeRoleWithSAMLResponse>(res, ["AssumeRoleWithSAMLResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +397,7 @@ pub fn assume_role_with_web_identity(req: AssumeRoleWithWebIdentityRequest) -> A
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.AssumeRoleWithWebIdentity", method: "STS/AssumeRoleWithWebIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["WebIdentityToken"], ["SecretAccessKey", "SessionToken", "TrustedIdentityPropagationContext"], []) }
     match move distilled.execute(op, to, call, { f => assume_role_with_web_identity_match(f) }, { res, mode => aws.xml_body<AssumeRoleWithWebIdentityResponse>(res, ["AssumeRoleWithWebIdentityResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +456,7 @@ pub fn assume_root(req: AssumeRootRequest) -> AssumeRootResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.AssumeRoot", method: "STS/AssumeRoot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => assume_root_match(f) }, { res, mode => aws.xml_body<AssumeRootResponse>(res, ["AssumeRootResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +505,7 @@ pub fn decode_authorization_message(req: DecodeAuthorizationMessageRequest) -> D
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.DecodeAuthorizationMessage", method: "STS/DecodeAuthorizationMessage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decode_authorization_message_match(f) }, { res, mode => aws.xml_body<DecodeAuthorizationMessageResponse>(res, ["DecodeAuthorizationMessageResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +547,7 @@ pub fn get_access_key_info(req: GetAccessKeyInfoRequest) -> GetAccessKeyInfoResp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetAccessKeyInfo", method: "STS/GetAccessKeyInfo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetAccessKeyInfoResponse>(res, ["GetAccessKeyInfoResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -568,6 +574,7 @@ pub fn get_caller_identity(req: GetCallerIdentityRequest) -> GetCallerIdentityRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetCallerIdentity", method: "STS/GetCallerIdentity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetCallerIdentityResponse>(res, ["GetCallerIdentityResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -621,6 +628,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetCertificate", method: "STS/GetCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_match(f) }, { res, mode => aws.xml_body<GetCertificateResponse>(res, ["GetCertificateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +664,7 @@ pub fn get_delegated_access_token(req: GetDelegatedAccessTokenRequest) -> GetDel
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetDelegatedAccessToken", method: "STS/GetDelegatedAccessToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TradeInToken"], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_delegated_access_token_match(f) }, { res, mode => aws.xml_body<GetDelegatedAccessTokenResponse>(res, ["GetDelegatedAccessTokenResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +777,7 @@ pub fn get_federation_token(req: GetFederationTokenRequest) -> GetFederationToke
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetFederationToken", method: "STS/GetFederationToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_federation_token_match(f) }, { res, mode => aws.xml_body<GetFederationTokenResponse>(res, ["GetFederationTokenResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +831,7 @@ pub fn get_scoped_credentials(req: GetScopedCredentialsRequest) -> GetScopedCred
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetScopedCredentials", method: "STS/GetScopedCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_scoped_credentials_match(f) }, { res, mode => aws.xml_body<GetScopedCredentialsResponse>(res, ["GetScopedCredentialsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +908,7 @@ pub fn get_session_token(req: GetSessionTokenRequest) -> GetSessionTokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetSessionToken", method: "STS/GetSessionToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_session_token_match(f) }, { res, mode => aws.xml_body<GetSessionTokenResponse>(res, ["GetSessionTokenResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +952,7 @@ pub fn get_trust_bundles(req: GetTrustBundlesRequest) -> GetTrustBundlesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetTrustBundles", method: "STS/GetTrustBundles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_bundles_match(f) }, { res, mode => aws.xml_body<GetTrustBundlesResponse>(res, ["GetTrustBundlesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1018,7 @@ pub fn get_web_identity_token(req: GetWebIdentityTokenRequest) -> GetWebIdentity
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.GetWebIdentityToken", method: "STS/GetWebIdentityToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["WebIdentityToken"], []) }
     match move distilled.execute(op, to, call, { f => get_web_identity_token_match(f) }, { res, mode => aws.xml_body<GetWebIdentityTokenResponse>(res, ["GetWebIdentityTokenResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1082,7 @@ pub fn issue_workload_identity_context(req: IssueWorkloadIdentityContextRequest)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "STS.IssueWorkloadIdentityContext", method: "STS/IssueWorkloadIdentityContext", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_workload_identity_context_match(f) }, { res, mode => aws.xml_body<IssueWorkloadIdentityContextResponse>(res, ["IssueWorkloadIdentityContextResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn create_federation(req: CreateFederationRequest) -> CreateFederationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFederation", method: "FederationService/CreateFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_federation(req: DeleteFederationRequest) -> DeleteFederationRespon
     distilled.push_label(mut target, "federationId", req.federation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFederation", method: "FederationService/DeleteFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations/{federationId}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_federation(req: GetFederationRequest) -> GetFederationResponse
     distilled.push_label(mut target, "federationId", req.federation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFederation", method: "FederationService/GetFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations/{federationId}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "FederationService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn list_federations(req: ListFederationsRequest) -> ListFederationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFederations", method: "FederationService/ListFederations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFederationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "FederationService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -216,6 +222,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "FederationService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -243,6 +250,7 @@ pub fn update_federation(req: UpdateFederationRequest) -> UpdateFederationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFederation", method: "FederationService/UpdateFederation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/workload/oidc/federations/{federationId}")), ("yandex_cloud.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

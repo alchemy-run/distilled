@@ -28,6 +28,7 @@ pub fn get_organizations_locations_notifications(req: GetOrganizationsLocationsN
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisorynotifications.GetOrganizationsLocationsNotifications", method: "advisorynotifications/GetOrganizationsLocationsNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_locations_notifications_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_projects_locations_notifications(req: GetProjectsLocationsNotificatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisorynotifications.GetProjectsLocationsNotifications", method: "advisorynotifications/GetProjectsLocationsNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_notifications_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn get_settings_organizations_locations(req: GetSettingsOrganizationsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisorynotifications.GetSettingsOrganizationsLocations", method: "advisorynotifications/GetSettingsOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_organizations_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +118,7 @@ pub fn get_settings_projects_locations(req: GetSettingsProjectsLocationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisorynotifications.GetSettingsProjectsLocations", method: "advisorynotifications/GetSettingsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +160,7 @@ pub fn list_organizations_locations_notifications(req: ListOrganizationsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisorynotifications.ListOrganizationsLocationsNotifications", method: "advisorynotifications/ListOrganizationsLocationsNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+parent}/notifications")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("languageCode", distilled.told(req.language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_locations_notifications_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1ListNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn list_projects_locations_notifications(req: ListProjectsLocationsNotificat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Advisorynotifications.ListProjectsLocationsNotifications", method: "advisorynotifications/ListProjectsLocationsNotifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+parent}/notifications")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_notifications_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1ListNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +272,7 @@ pub fn update_settings_organizations_locations(req: UpdateSettingsOrganizationsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Advisorynotifications.UpdateSettingsOrganizationsLocations", method: "advisorynotifications/UpdateSettingsOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_organizations_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +312,7 @@ pub fn update_settings_projects_locations(req: UpdateSettingsProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Advisorynotifications.UpdateSettingsProjectsLocations", method: "advisorynotifications/UpdateSettingsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("advisorynotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudAdvisorynotificationsV1Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

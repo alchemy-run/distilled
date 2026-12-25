@@ -27,6 +27,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateOrganization", method: "Organization/CreateOrganization", system: "dokploy-api", attributes: [("url.template", .Str("/organization.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteOrganization", method: "Organization/DeleteOrganization", system: "dokploy-api", attributes: [("url.template", .Str("/organization.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> std.json.Value
     distilled.push_query(mut target, "organizationId", req.organization_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOrganization", method: "Organization/GetOrganization", system: "dokploy-api", attributes: [("url.template", .Str("/organization.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +109,7 @@ pub fn get_organization_active(req: GetOrganizationActiveRequest) -> std.json.Va
     let target: str = "/organization.active"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOrganizationActive", method: "Organization/GetOrganizationActive", system: "dokploy-api", attributes: [("url.template", .Str("/organization.active"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_active_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +135,7 @@ pub fn get_organization_sign_in_compliance(req: GetOrganizationSignInComplianceR
     let target: str = "/organization.signInCompliance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOrganizationSignInCompliance", method: "Organization/GetOrganizationSignInCompliance", system: "dokploy-api", attributes: [("url.template", .Str("/organization.signInCompliance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_sign_in_compliance_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +167,7 @@ pub fn invite_organization_member(req: InviteOrganizationMemberRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.InviteOrganizationMember", method: "Organization/InviteOrganizationMember", system: "dokploy-api", attributes: [("url.template", .Str("/organization.inviteMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_organization_member_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +192,7 @@ pub fn list_organization_invitations(req: ListOrganizationInvitationsRequest) ->
     let target: str = "/organization.allInvitations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListOrganizationInvitations", method: "Organization/ListOrganizationInvitations", system: "dokploy-api", attributes: [("url.template", .Str("/organization.allInvitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_invitations_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +218,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> std.json.Value
     let target: str = "/organization.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListOrganizations", method: "Organization/ListOrganizations", system: "dokploy-api", attributes: [("url.template", .Str("/organization.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +249,7 @@ pub fn remove_organization_invitation(req: RemoveOrganizationInvitationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveOrganizationInvitation", method: "Organization/RemoveOrganizationInvitation", system: "dokploy-api", attributes: [("url.template", .Str("/organization.removeInvitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_organization_invitation_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +279,7 @@ pub fn set_organization_default(req: SetOrganizationDefaultRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetOrganizationDefault", method: "Organization/SetOrganizationDefault", system: "dokploy-api", attributes: [("url.template", .Str("/organization.setDefault"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_organization_default_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +312,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateOrganization", method: "Organization/UpdateOrganization", system: "dokploy-api", attributes: [("url.template", .Str("/organization.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +343,7 @@ pub fn update_organization_member_role(req: UpdateOrganizationMemberRoleRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateOrganizationMemberRole", method: "Organization/UpdateOrganizationMemberRole", system: "dokploy-api", attributes: [("url.template", .Str("/organization.updateMemberRole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_member_role_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +373,7 @@ pub fn update_organization_sensitive_action_verification(req: UpdateOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateOrganizationSensitiveActionVerification", method: "Organization/UpdateOrganizationSensitiveActionVerification", system: "dokploy-api", attributes: [("url.template", .Str("/organization.updateSensitiveActionVerification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_sensitive_action_verification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +403,7 @@ pub fn update_organization_sign_in_requirement(req: UpdateOrganizationSignInRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateOrganizationSignInRequirement", method: "Organization/UpdateOrganizationSignInRequirement", system: "dokploy-api", attributes: [("url.template", .Str("/organization.updateSignInRequirement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_sign_in_requirement_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

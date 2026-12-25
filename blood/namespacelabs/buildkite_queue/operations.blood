@@ -32,6 +32,7 @@ pub fn get_queue(req: GetQueueRequest) -> GetQueueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetQueue", method: "QueueService/GetQueue", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.buildkite.QueueService/GetQueue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_match(f) }, { res, mode => distilled.json_body<GetQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn list_queues(req: ListQueuesRequest) -> ListQueuesResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListQueues", method: "QueueService/ListQueues", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.buildkite.QueueService/ListQueues"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queues_match(f) }, { res, mode => distilled.json_body<ListQueuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn update_queue(req: UpdateQueueRequest) -> UpdateQueueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateQueue", method: "QueueService/UpdateQueue", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.buildkite.QueueService/UpdateQueue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_match(f) }, { res, mode => distilled.json_body<UpdateQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

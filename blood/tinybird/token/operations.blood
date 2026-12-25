@@ -40,6 +40,7 @@ pub fn create_token(req: CreateTokenRequest) -> Token
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tinybird.CreateToken", method: "token/CreateToken", system: "tinybird-api", attributes: [("url.template", .Str("/v0/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("scope", distilled.told(req.r#scope)), ("expiration_time", distilled.told(req.expiration_time))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> Map<str, std.json.Value>
     distilled.push_label(mut target, "token", "${req.token.expose()}")?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeleteToken", method: "token/DeleteToken", system: "tinybird-api", attributes: [("url.template", .Str("/v0/tokens/{token}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_token(req: GetTokenRequest) -> Token
     distilled.push_label(mut target, "token", "${req.token.expose()}")?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetToken", method: "token/GetToken", system: "tinybird-api", attributes: [("url.template", .Str("/v0/tokens/{token}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn list_tokens(req: ListTokensRequest) -> Tokens
     let target: str = "/v0/tokens"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ListTokens", method: "token/ListTokens", system: "tinybird-api", attributes: [("url.template", .Str("/v0/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Tokens>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn refresh_token(req: RefreshTokenRequest) -> Token
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.RefreshToken", method: "token/RefreshToken", system: "tinybird-api", attributes: [("url.template", .Str("/v0/tokens/{token}/refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true)), ("auth_token", distilled.told_secret(req.auth_token is .Some(_)))], ["auth_token", "token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -134,6 +139,7 @@ pub fn update_token(req: UpdateTokenRequest) -> Token
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Tinybird.UpdateToken", method: "token/UpdateToken", system: "tinybird-api", attributes: [("url.template", .Str("/v0/tokens/{token}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true)), ("name", distilled.told(req.name)), ("description", distilled.told(req.description)), ("scope", distilled.told(req.r#scope))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn evict_cell(req: EvictCellRequest) -> OkResponse
     distilled.push_label(mut target, "scope", req.r#scope)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Celld.EvictCell", method: "Celld/EvictCell", system: "celld-api", attributes: [("url.template", .Str("/evict/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => evict_cell_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -48,6 +49,7 @@ pub fn get_node_state(req: GetNodeStateRequest) -> NodeState
     let target: str = "/state"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Celld.GetNodeState", method: "Celld/GetNodeState", system: "celld-api", attributes: [("url.template", .Str("/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => celld.api_match(f) }, { res, mode => distilled.json_body<NodeState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail celld.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn pause_rebalancing(req: PauseRebalancingRequest) -> RebalanceResponse
     let target: str = "/rebalance/pause"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Celld.PauseRebalancing", method: "Celld/PauseRebalancing", system: "celld-api", attributes: [("url.template", .Str("/rebalance/pause"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_rebalancing_match(f) }, { res, mode => distilled.json_body<RebalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +94,7 @@ pub fn reload_deployment(req: ReloadDeploymentRequest) -> ReloadResponse
     let target: str = "/reload"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Celld.ReloadDeployment", method: "Celld/ReloadDeployment", system: "celld-api", attributes: [("url.template", .Str("/reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_deployment_match(f) }, { res, mode => distilled.json_body<ReloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +117,7 @@ pub fn resume_rebalancing(req: ResumeRebalancingRequest) -> RebalanceResponse
     let target: str = "/rebalance/resume"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Celld.ResumeRebalancing", method: "Celld/ResumeRebalancing", system: "celld-api", attributes: [("url.template", .Str("/rebalance/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_rebalancing_match(f) }, { res, mode => distilled.json_body<RebalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +143,7 @@ pub fn route_cell(req: RouteCellRequest) -> RouteCellResponse
     distilled.push_label(mut target, "scope", req.r#scope)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Celld.RouteCell", method: "Celld/RouteCell", system: "celld-api", attributes: [("url.template", .Str("/cell/{scope}")), ("celld.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => route_cell_match(f) }, { res, mode => distilled.json_body<RouteCellResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +166,7 @@ pub fn shutdown_node(req: ShutdownNodeRequest) -> OkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Celld.ShutdownNode", method: "Celld/ShutdownNode", system: "celld-api", attributes: [("url.template", .Str("/shutdown"))] })
+    if distilled.Telemetry.verbose() { op.tell([("handoff", distilled.told(req.handoff))], [], [], []) }
     match move distilled.execute(op, to, call, { f => celld.api_match(f) }, { res, mode => distilled.json_body<OkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail celld.api_error(found.id, failure)

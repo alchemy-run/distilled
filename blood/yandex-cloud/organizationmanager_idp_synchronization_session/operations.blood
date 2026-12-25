@@ -24,6 +24,7 @@ pub fn close_session(req: CloseSessionRequest) -> CloseSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CloseSession", method: "SynchronizationSessionService/CloseSession", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-sessions/{sessionId}:close")), ("yandex_cloud.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CloseSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSession", method: "SynchronizationSessionService/GetSession", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-sessions/{sessionId}")), ("yandex_cloud.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn heartbeat_synchronization_session(req: HeartbeatSynchronizationSessionReq
     target.push(":heartbeat")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.HeartbeatSynchronizationSession", method: "SynchronizationSessionService/HeartbeatSynchronizationSession", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-sessions/{sessionId}:heartbeat")), ("yandex_cloud.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<HeartbeatSynchronizationSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSessions", method: "SynchronizationSessionService/ListSessions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectContainerId", distilled.told(req.subject_container_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn open_session(req: OpenSessionRequest) -> OpenSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.OpenSession", method: "SynchronizationSessionService/OpenSession", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-sessions:open"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<OpenSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn report_session_progress(req: ReportSessionProgressRequest) -> ReportSessi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ReportSessionProgress", method: "SynchronizationSessionService/ReportSessionProgress", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-sessions/{sessionId}:reportProgress")), ("yandex_cloud.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ReportSessionProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

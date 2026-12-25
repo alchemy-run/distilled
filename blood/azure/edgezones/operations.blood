@@ -19,6 +19,7 @@ pub fn get_extended_zone(req: GetExtendedZoneRequest) -> GetExtendedZoneResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Edgezones.GetExtendedZone", method: "Edgezones/GetExtendedZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EdgeZones/extendedZones/{extendedZoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeZones")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.extended_zone_name", .Str(req.extended_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("extendedZoneName", distilled.to_value(req.extended_zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExtendedZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn list_extended_zone_by_subscription(req: ListExtendedZoneBySubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Edgezones.ListExtendedZoneBySubscription", method: "Edgezones/ListExtendedZoneBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EdgeZones/extendedZones")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeZones")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExtendedZoneListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Edgezones.ListOperations", method: "Edgezones/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.EdgeZones/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeZones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +143,7 @@ pub fn register_extended_zone(req: RegisterExtendedZoneRequest) -> RegisterExten
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Edgezones.RegisterExtendedZone", method: "Edgezones/RegisterExtendedZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EdgeZones/extendedZones/{extendedZoneName}/register")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeZones")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.extended_zone_name", .Str(req.extended_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("extendedZoneName", distilled.to_value(req.extended_zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegisterExtendedZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -159,6 +163,7 @@ pub fn unregister_extended_zone(req: UnregisterExtendedZoneRequest) -> Unregiste
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Edgezones.UnregisterExtendedZone", method: "Edgezones/UnregisterExtendedZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EdgeZones/extendedZones/{extendedZoneName}/unregister")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeZones")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.extended_zone_name", .Str(req.extended_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("extendedZoneName", distilled.to_value(req.extended_zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UnregisterExtendedZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -43,6 +43,7 @@ pub fn add_bridge_outputs(req: AddBridgeOutputsRequest) -> AddBridgeOutputsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.AddBridgeOutputs", method: "MediaConnect/AddBridgeOutputs", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/outputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_bridge_outputs_match(f) }, { res, mode => distilled.json_body<AddBridgeOutputsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn add_bridge_sources(req: AddBridgeSourcesRequest) -> AddBridgeSourcesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.AddBridgeSources", method: "MediaConnect/AddBridgeSources", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_bridge_sources_match(f) }, { res, mode => distilled.json_body<AddBridgeSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn add_flow_media_streams(req: AddFlowMediaStreamsRequest) -> AddFlowMediaSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.AddFlowMediaStreams", method: "MediaConnect/AddFlowMediaStreams", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/mediaStreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_flow_media_streams_match(f) }, { res, mode => distilled.json_body<AddFlowMediaStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +194,7 @@ pub fn add_flow_outputs(req: AddFlowOutputsRequest) -> AddFlowOutputsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.AddFlowOutputs", method: "MediaConnect/AddFlowOutputs", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/outputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_flow_outputs_match(f) }, { res, mode => distilled.json_body<AddFlowOutputsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +243,7 @@ pub fn add_flow_sources(req: AddFlowSourcesRequest) -> AddFlowSourcesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.AddFlowSources", method: "MediaConnect/AddFlowSources", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/source"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_flow_sources_match(f) }, { res, mode => distilled.json_body<AddFlowSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +291,7 @@ pub fn add_flow_vpc_interfaces(req: AddFlowVpcInterfacesRequest) -> AddFlowVpcIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.AddFlowVpcInterfaces", method: "MediaConnect/AddFlowVpcInterfaces", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/vpcInterfaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_flow_vpc_interfaces_match(f) }, { res, mode => distilled.json_body<AddFlowVpcInterfacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +330,7 @@ pub fn batch_get_destination_endpoint(req: BatchGetDestinationEndpointRequest) -
     for item in req.arns { distilled.push_query(mut target, "arns", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.BatchGetDestinationEndpoint", method: "MediaConnect/BatchGetDestinationEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/destinationEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arns", distilled.to_value(req.arns))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_destination_endpoint_match(f) }, { res, mode => distilled.json_body<BatchGetDestinationEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +368,7 @@ pub fn batch_get_router_input(req: BatchGetRouterInputRequest) -> BatchGetRouter
     for item in req.arns { distilled.push_query(mut target, "arns", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.BatchGetRouterInput", method: "MediaConnect/BatchGetRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arns", distilled.to_value(req.arns))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_router_input_match(f) }, { res, mode => distilled.json_body<BatchGetRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +407,7 @@ pub fn batch_get_router_network_interface(req: BatchGetRouterNetworkInterfaceReq
     for item in req.arns { distilled.push_query(mut target, "arns", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.BatchGetRouterNetworkInterface", method: "MediaConnect/BatchGetRouterNetworkInterface", system: "aws-api", attributes: [("url.template", .Str("/v1/routerNetworkInterfaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arns", distilled.to_value(req.arns))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_router_network_interface_match(f) }, { res, mode => distilled.json_body<BatchGetRouterNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +445,7 @@ pub fn batch_get_router_output(req: BatchGetRouterOutputRequest) -> BatchGetRout
     for item in req.arns { distilled.push_query(mut target, "arns", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.BatchGetRouterOutput", method: "MediaConnect/BatchGetRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arns", distilled.to_value(req.arns))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_router_output_match(f) }, { res, mode => distilled.json_body<BatchGetRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +483,7 @@ pub fn batch_get_source_endpoint(req: BatchGetSourceEndpointRequest) -> BatchGet
     for item in req.arns { distilled.push_query(mut target, "arns", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.BatchGetSourceEndpoint", method: "MediaConnect/BatchGetSourceEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/sourceEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arns", distilled.to_value(req.arns))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_source_endpoint_match(f) }, { res, mode => distilled.json_body<BatchGetSourceEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +531,7 @@ pub fn connect_endpoints(req: ConnectEndpointsRequest) -> ConnectEndpointsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ConnectEndpoints", method: "MediaConnect/ConnectEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v1/connectEndpoints/{DestinationEndpointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DestinationEndpointArn", distilled.to_value(req.destination_endpoint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_endpoints_match(f) }, { res, mode => distilled.json_body<ConnectEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +586,7 @@ pub fn create_bridge(req: CreateBridgeRequest) -> CreateBridgeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.CreateBridge", method: "MediaConnect/CreateBridge", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bridge_match(f) }, { res, mode => distilled.json_body<CreateBridgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +648,7 @@ pub fn create_flow(req: CreateFlowRequest) -> CreateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.CreateFlow", method: "MediaConnect/CreateFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flow_match(f) }, { res, mode => distilled.json_body<CreateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +698,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.CreateGateway", method: "MediaConnect/CreateGateway", system: "aws-api", attributes: [("url.template", .Str("/v1/gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_match(f) }, { res, mode => distilled.json_body<CreateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +759,7 @@ pub fn create_router_input(req: CreateRouterInputRequest) -> CreateRouterInputRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.CreateRouterInput", method: "MediaConnect/CreateRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_router_input_match(f) }, { res, mode => distilled.json_body<CreateRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +813,7 @@ pub fn create_router_network_interface(req: CreateRouterNetworkInterfaceRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.CreateRouterNetworkInterface", method: "MediaConnect/CreateRouterNetworkInterface", system: "aws-api", attributes: [("url.template", .Str("/v1/routerNetworkInterface"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_router_network_interface_match(f) }, { res, mode => distilled.json_body<CreateRouterNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +874,7 @@ pub fn create_router_output(req: CreateRouterOutputRequest) -> CreateRouterOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.CreateRouterOutput", method: "MediaConnect/CreateRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_router_output_match(f) }, { res, mode => distilled.json_body<CreateRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +918,7 @@ pub fn delete_bridge(req: DeleteBridgeRequest) -> DeleteBridgeResponse
     distilled.push_label(mut target, "BridgeArn", req.bridge_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeleteBridge", method: "MediaConnect/DeleteBridge", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bridge_match(f) }, { res, mode => distilled.json_body<DeleteBridgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -941,6 +960,7 @@ pub fn delete_flow(req: DeleteFlowRequest) -> DeleteFlowResponse
     distilled.push_label(mut target, "FlowArn", req.flow_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeleteFlow", method: "MediaConnect/DeleteFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flow_match(f) }, { res, mode => distilled.json_body<DeleteFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1004,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> DeleteGatewayResponse
     distilled.push_label(mut target, "GatewayArn", req.gateway_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeleteGateway", method: "MediaConnect/DeleteGateway", system: "aws-api", attributes: [("url.template", .Str("/v1/gateways/{GatewayArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GatewayArn", distilled.to_value(req.gateway_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { res, mode => distilled.json_body<DeleteGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1048,7 @@ pub fn delete_router_input(req: DeleteRouterInputRequest) -> DeleteRouterInputRe
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeleteRouterInput", method: "MediaConnect/DeleteRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_router_input_match(f) }, { res, mode => distilled.json_body<DeleteRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1092,7 @@ pub fn delete_router_network_interface(req: DeleteRouterNetworkInterfaceRequest)
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeleteRouterNetworkInterface", method: "MediaConnect/DeleteRouterNetworkInterface", system: "aws-api", attributes: [("url.template", .Str("/v1/routerNetworkInterface/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_router_network_interface_match(f) }, { res, mode => distilled.json_body<DeleteRouterNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1136,7 @@ pub fn delete_router_output(req: DeleteRouterOutputRequest) -> DeleteRouterOutpu
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeleteRouterOutput", method: "MediaConnect/DeleteRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_router_output_match(f) }, { res, mode => distilled.json_body<DeleteRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1156,6 +1180,7 @@ pub fn deregister_destination_endpoint(req: DeregisterDestinationEndpointRequest
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeregisterDestinationEndpoint", method: "MediaConnect/DeregisterDestinationEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/destinationEndpoint/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_destination_endpoint_match(f) }, { res, mode => distilled.json_body<DeregisterDestinationEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1229,7 @@ pub fn deregister_gateway_instance(req: DeregisterGatewayInstanceRequest) -> Der
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeregisterGatewayInstance", method: "MediaConnect/DeregisterGatewayInstance", system: "aws-api", attributes: [("url.template", .Str("/v1/gateway-instances/{GatewayInstanceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("force", distilled.told(req.force)), ("GatewayInstanceArn", distilled.to_value(req.gateway_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_gateway_instance_match(f) }, { res, mode => distilled.json_body<DeregisterGatewayInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1273,7 @@ pub fn deregister_source_endpoint(req: DeregisterSourceEndpointRequest) -> Dereg
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DeregisterSourceEndpoint", method: "MediaConnect/DeregisterSourceEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/sourceEndpoint/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_source_endpoint_match(f) }, { res, mode => distilled.json_body<DeregisterSourceEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1317,7 @@ pub fn describe_bridge(req: DescribeBridgeRequest) -> DescribeBridgeResponse
     distilled.push_label(mut target, "BridgeArn", req.bridge_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeBridge", method: "MediaConnect/DescribeBridge", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bridge_match(f) }, { res, mode => distilled.json_body<DescribeBridgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1332,6 +1360,7 @@ pub fn describe_flow(req: DescribeFlowRequest) -> DescribeFlowResponse
     distilled.push_label(mut target, "FlowArn", req.flow_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeFlow", method: "MediaConnect/DescribeFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flow_match(f) }, { res, mode => distilled.json_body<DescribeFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1404,7 @@ pub fn describe_flow_source_metadata(req: DescribeFlowSourceMetadataRequest) -> 
     target.push("/source-metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeFlowSourceMetadata", method: "MediaConnect/DescribeFlowSourceMetadata", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/source-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flow_source_metadata_match(f) }, { res, mode => distilled.json_body<DescribeFlowSourceMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1416,6 +1446,7 @@ pub fn describe_flow_source_thumbnail(req: DescribeFlowSourceThumbnailRequest) -
     target.push("/source-thumbnail")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeFlowSourceThumbnail", method: "MediaConnect/DescribeFlowSourceThumbnail", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/source-thumbnail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flow_source_thumbnail_match(f) }, { res, mode => distilled.json_body<DescribeFlowSourceThumbnailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1490,7 @@ pub fn describe_gateway(req: DescribeGatewayRequest) -> DescribeGatewayResponse
     distilled.push_label(mut target, "GatewayArn", req.gateway_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeGateway", method: "MediaConnect/DescribeGateway", system: "aws-api", attributes: [("url.template", .Str("/v1/gateways/{GatewayArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GatewayArn", distilled.to_value(req.gateway_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_match(f) }, { res, mode => distilled.json_body<DescribeGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1534,7 @@ pub fn describe_gateway_instance(req: DescribeGatewayInstanceRequest) -> Describ
     distilled.push_label(mut target, "GatewayInstanceArn", req.gateway_instance_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeGatewayInstance", method: "MediaConnect/DescribeGatewayInstance", system: "aws-api", attributes: [("url.template", .Str("/v1/gateway-instances/{GatewayInstanceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GatewayInstanceArn", distilled.to_value(req.gateway_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_instance_match(f) }, { res, mode => distilled.json_body<DescribeGatewayInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1575,7 @@ pub fn describe_offering(req: DescribeOfferingRequest) -> DescribeOfferingRespon
     distilled.push_label(mut target, "OfferingArn", req.offering_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeOffering", method: "MediaConnect/DescribeOffering", system: "aws-api", attributes: [("url.template", .Str("/v1/offerings/{OfferingArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OfferingArn", distilled.to_value(req.offering_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_offering_match(f) }, { res, mode => distilled.json_body<DescribeOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1615,7 @@ pub fn describe_reservation(req: DescribeReservationRequest) -> DescribeReservat
     distilled.push_label(mut target, "ReservationArn", req.reservation_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DescribeReservation", method: "MediaConnect/DescribeReservation", system: "aws-api", attributes: [("url.template", .Str("/v1/reservations/{ReservationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReservationArn", distilled.to_value(req.reservation_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reservation_match(f) }, { res, mode => distilled.json_body<DescribeReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1663,7 @@ pub fn disconnect_endpoints(req: DisconnectEndpointsRequest) -> DisconnectEndpoi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.DisconnectEndpoints", method: "MediaConnect/DisconnectEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v1/disconnectEndpoints/{DestinationEndpointArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DestinationEndpointArn", distilled.to_value(req.destination_endpoint_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_endpoints_match(f) }, { res, mode => distilled.json_body<DisconnectEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1707,7 @@ pub fn get_destination_endpoint(req: GetDestinationEndpointRequest) -> GetDestin
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetDestinationEndpoint", method: "MediaConnect/GetDestinationEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/destinationEndpoint/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_destination_endpoint_match(f) }, { res, mode => distilled.json_body<GetDestinationEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1751,7 @@ pub fn get_router_input(req: GetRouterInputRequest) -> GetRouterInputResponse
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetRouterInput", method: "MediaConnect/GetRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_router_input_match(f) }, { res, mode => distilled.json_body<GetRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1757,6 +1795,7 @@ pub fn get_router_input_source_metadata(req: GetRouterInputSourceMetadataRequest
     target.push("/source-metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetRouterInputSourceMetadata", method: "MediaConnect/GetRouterInputSourceMetadata", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/{Arn}/source-metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_router_input_source_metadata_match(f) }, { res, mode => distilled.json_body<GetRouterInputSourceMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1798,6 +1837,7 @@ pub fn get_router_input_thumbnail(req: GetRouterInputThumbnailRequest) -> GetRou
     target.push("/thumbnail")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetRouterInputThumbnail", method: "MediaConnect/GetRouterInputThumbnail", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/{Arn}/thumbnail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_router_input_thumbnail_match(f) }, { res, mode => distilled.json_body<GetRouterInputThumbnailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1841,6 +1881,7 @@ pub fn get_router_network_interface(req: GetRouterNetworkInterfaceRequest) -> Ge
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetRouterNetworkInterface", method: "MediaConnect/GetRouterNetworkInterface", system: "aws-api", attributes: [("url.template", .Str("/v1/routerNetworkInterface/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_router_network_interface_match(f) }, { res, mode => distilled.json_body<GetRouterNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1884,6 +1925,7 @@ pub fn get_router_output(req: GetRouterOutputRequest) -> GetRouterOutputResponse
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetRouterOutput", method: "MediaConnect/GetRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_router_output_match(f) }, { res, mode => distilled.json_body<GetRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1925,6 +1967,7 @@ pub fn get_source_endpoint(req: GetSourceEndpointRequest) -> GetSourceEndpointRe
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GetSourceEndpoint", method: "MediaConnect/GetSourceEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/sourceEndpoint/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_source_endpoint_match(f) }, { res, mode => distilled.json_body<GetSourceEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1974,6 +2017,7 @@ pub fn grant_flow_entitlements(req: GrantFlowEntitlementsRequest) -> GrantFlowEn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.GrantFlowEntitlements", method: "MediaConnect/GrantFlowEntitlements", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/entitlements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_flow_entitlements_match(f) }, { res, mode => distilled.json_body<GrantFlowEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2066,7 @@ pub fn list_bridges(req: ListBridgesRequest) -> ListBridgesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListBridges", method: "MediaConnect/ListBridges", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filterArn", distilled.told(req.filter_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bridges_match(f) }, { res, mode => distilled.json_body<ListBridgesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2105,6 +2150,7 @@ pub fn list_destination_endpoints(req: ListDestinationEndpointsRequest) -> ListD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListDestinationEndpoints", method: "MediaConnect/ListDestinationEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v1/destinationEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_destination_endpoints_match(f) }, { res, mode => distilled.json_body<ListDestinationEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2180,6 +2226,7 @@ pub fn list_entitlements(req: ListEntitlementsRequest) -> ListEntitlementsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListEntitlements", method: "MediaConnect/ListEntitlements", system: "aws-api", attributes: [("url.template", .Str("/v1/entitlements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entitlements_match(f) }, { res, mode => distilled.json_body<ListEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2254,6 +2301,7 @@ pub fn list_flows(req: ListFlowsRequest) -> ListFlowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListFlows", method: "MediaConnect/ListFlows", system: "aws-api", attributes: [("url.template", .Str("/v1/flows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flows_match(f) }, { res, mode => distilled.json_body<ListFlowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2334,6 +2382,7 @@ pub fn list_gateway_instances(req: ListGatewayInstancesRequest) -> ListGatewayIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListGatewayInstances", method: "MediaConnect/ListGatewayInstances", system: "aws-api", attributes: [("url.template", .Str("/v1/gateway-instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filterArn", distilled.told(req.filter_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_instances_match(f) }, { res, mode => distilled.json_body<ListGatewayInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2411,6 +2460,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> ListGatewaysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListGateways", method: "MediaConnect/ListGateways", system: "aws-api", attributes: [("url.template", .Str("/v1/gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateways_match(f) }, { res, mode => distilled.json_body<ListGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2488,6 +2538,7 @@ pub fn list_offerings(req: ListOfferingsRequest) -> ListOfferingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListOfferings", method: "MediaConnect/ListOfferings", system: "aws-api", attributes: [("url.template", .Str("/v1/offerings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offerings_match(f) }, { res, mode => distilled.json_body<ListOfferingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2614,7 @@ pub fn list_reservations(req: ListReservationsRequest) -> ListReservationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListReservations", method: "MediaConnect/ListReservations", system: "aws-api", attributes: [("url.template", .Str("/v1/reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reservations_match(f) }, { res, mode => distilled.json_body<ListReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2644,6 +2696,7 @@ pub fn list_router_inputs(req: ListRouterInputsRequest) -> ListRouterInputsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListRouterInputs", method: "MediaConnect/ListRouterInputs", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_router_inputs_match(f) }, { res, mode => distilled.json_body<ListRouterInputsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2779,7 @@ pub fn list_router_network_interfaces(req: ListRouterNetworkInterfacesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListRouterNetworkInterfaces", method: "MediaConnect/ListRouterNetworkInterfaces", system: "aws-api", attributes: [("url.template", .Str("/v1/routerNetworkInterfaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_router_network_interfaces_match(f) }, { res, mode => distilled.json_body<ListRouterNetworkInterfacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2808,6 +2862,7 @@ pub fn list_router_outputs(req: ListRouterOutputsRequest) -> ListRouterOutputsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListRouterOutputs", method: "MediaConnect/ListRouterOutputs", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutputs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_router_outputs_match(f) }, { res, mode => distilled.json_body<ListRouterOutputsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2946,7 @@ pub fn list_source_endpoints(req: ListSourceEndpointsRequest) -> ListSourceEndpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListSourceEndpoints", method: "MediaConnect/ListSourceEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v1/sourceEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_source_endpoints_match(f) }, { res, mode => distilled.json_body<ListSourceEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2960,6 +3016,7 @@ pub fn list_tags_for_global_resource(req: ListTagsForGlobalResourceRequest) -> L
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListTagsForGlobalResource", method: "MediaConnect/ListTagsForGlobalResource", system: "aws-api", attributes: [("url.template", .Str("/tags/global/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_global_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForGlobalResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2991,6 +3048,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.ListTagsForResource", method: "MediaConnect/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3036,6 +3094,7 @@ pub fn purchase_offering(req: PurchaseOfferingRequest) -> PurchaseOfferingRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.PurchaseOffering", method: "MediaConnect/PurchaseOffering", system: "aws-api", attributes: [("url.template", .Str("/v1/offerings/{OfferingArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OfferingArn", distilled.to_value(req.offering_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_offering_match(f) }, { res, mode => distilled.json_body<PurchaseOfferingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3088,6 +3147,7 @@ pub fn register_destination_endpoint(req: RegisterDestinationEndpointRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RegisterDestinationEndpoint", method: "MediaConnect/RegisterDestinationEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/destinationEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_destination_endpoint_match(f) }, { res, mode => distilled.json_body<RegisterDestinationEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3141,6 +3201,7 @@ pub fn register_source_endpoint(req: RegisterSourceEndpointRequest) -> RegisterS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RegisterSourceEndpoint", method: "MediaConnect/RegisterSourceEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/sourceEndpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_source_endpoint_match(f) }, { res, mode => distilled.json_body<RegisterSourceEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3186,6 +3247,7 @@ pub fn remove_bridge_output(req: RemoveBridgeOutputRequest) -> RemoveBridgeOutpu
     distilled.push_label(mut target, "OutputName", req.output_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RemoveBridgeOutput", method: "MediaConnect/RemoveBridgeOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/outputs/{OutputName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn)), ("OutputName", distilled.to_value(req.output_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_bridge_output_match(f) }, { res, mode => distilled.json_body<RemoveBridgeOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3231,6 +3293,7 @@ pub fn remove_bridge_source(req: RemoveBridgeSourceRequest) -> RemoveBridgeSourc
     distilled.push_label(mut target, "SourceName", req.source_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RemoveBridgeSource", method: "MediaConnect/RemoveBridgeSource", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/sources/{SourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn)), ("SourceName", distilled.to_value(req.source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_bridge_source_match(f) }, { res, mode => distilled.json_body<RemoveBridgeSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3275,6 +3338,7 @@ pub fn remove_flow_media_stream(req: RemoveFlowMediaStreamRequest) -> RemoveFlow
     distilled.push_label(mut target, "MediaStreamName", req.media_stream_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RemoveFlowMediaStream", method: "MediaConnect/RemoveFlowMediaStream", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("MediaStreamName", distilled.to_value(req.media_stream_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_flow_media_stream_match(f) }, { res, mode => distilled.json_body<RemoveFlowMediaStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3320,6 +3384,7 @@ pub fn remove_flow_output(req: RemoveFlowOutputRequest) -> RemoveFlowOutputRespo
     distilled.push_label(mut target, "OutputArn", req.output_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RemoveFlowOutput", method: "MediaConnect/RemoveFlowOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/outputs/{OutputArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("OutputArn", distilled.to_value(req.output_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_flow_output_match(f) }, { res, mode => distilled.json_body<RemoveFlowOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3363,6 +3428,7 @@ pub fn remove_flow_source(req: RemoveFlowSourceRequest) -> RemoveFlowSourceRespo
     distilled.push_label(mut target, "SourceArn", req.source_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RemoveFlowSource", method: "MediaConnect/RemoveFlowSource", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/source/{SourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("SourceArn", distilled.to_value(req.source_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_flow_source_match(f) }, { res, mode => distilled.json_body<RemoveFlowSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3408,6 +3474,7 @@ pub fn remove_flow_vpc_interface(req: RemoveFlowVpcInterfaceRequest) -> RemoveFl
     distilled.push_label(mut target, "VpcInterfaceName", req.vpc_interface_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RemoveFlowVpcInterface", method: "MediaConnect/RemoveFlowVpcInterface", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/vpcInterfaces/{VpcInterfaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("VpcInterfaceName", distilled.to_value(req.vpc_interface_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_flow_vpc_interface_match(f) }, { res, mode => distilled.json_body<RemoveFlowVpcInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3451,6 +3518,7 @@ pub fn restart_router_input(req: RestartRouterInputRequest) -> RestartRouterInpu
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RestartRouterInput", method: "MediaConnect/RestartRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/restart/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_router_input_match(f) }, { res, mode => distilled.json_body<RestartRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3495,6 +3563,7 @@ pub fn restart_router_output(req: RestartRouterOutputRequest) -> RestartRouterOu
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RestartRouterOutput", method: "MediaConnect/RestartRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/restart/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_router_output_match(f) }, { res, mode => distilled.json_body<RestartRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3539,6 +3608,7 @@ pub fn revoke_flow_entitlement(req: RevokeFlowEntitlementRequest) -> RevokeFlowE
     distilled.push_label(mut target, "EntitlementArn", req.entitlement_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.RevokeFlowEntitlement", method: "MediaConnect/RevokeFlowEntitlement", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/entitlements/{EntitlementArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EntitlementArn", distilled.to_value(req.entitlement_arn)), ("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_flow_entitlement_match(f) }, { res, mode => distilled.json_body<RevokeFlowEntitlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3579,6 +3649,7 @@ pub fn start_flow(req: StartFlowRequest) -> StartFlowResponse
     distilled.push_label(mut target, "FlowArn", req.flow_arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.StartFlow", method: "MediaConnect/StartFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/start/{FlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_flow_match(f) }, { res, mode => distilled.json_body<StartFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3692,7 @@ pub fn start_router_input(req: StartRouterInputRequest) -> StartRouterInputRespo
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.StartRouterInput", method: "MediaConnect/StartRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/start/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_router_input_match(f) }, { res, mode => distilled.json_body<StartRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3664,6 +3736,7 @@ pub fn start_router_output(req: StartRouterOutputRequest) -> StartRouterOutputRe
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.StartRouterOutput", method: "MediaConnect/StartRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/start/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_router_output_match(f) }, { res, mode => distilled.json_body<StartRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3705,6 +3778,7 @@ pub fn stop_flow(req: StopFlowRequest) -> StopFlowResponse
     distilled.push_label(mut target, "FlowArn", req.flow_arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.StopFlow", method: "MediaConnect/StopFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/stop/{FlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_flow_match(f) }, { res, mode => distilled.json_body<StopFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3747,6 +3821,7 @@ pub fn stop_router_input(req: StopRouterInputRequest) -> StopRouterInputResponse
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.StopRouterInput", method: "MediaConnect/StopRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/stop/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_router_input_match(f) }, { res, mode => distilled.json_body<StopRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3790,6 +3865,7 @@ pub fn stop_router_output(req: StopRouterOutputRequest) -> StopRouterOutputRespo
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.StopRouterOutput", method: "MediaConnect/StopRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/stop/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_router_output_match(f) }, { res, mode => distilled.json_body<StopRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3832,6 +3908,7 @@ pub fn tag_global_resource(req: TagGlobalResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.TagGlobalResource", method: "MediaConnect/TagGlobalResource", system: "aws-api", attributes: [("url.template", .Str("/tags/global/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_global_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3872,6 +3949,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.TagResource", method: "MediaConnect/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3917,6 +3995,7 @@ pub fn take_router_input(req: TakeRouterInputRequest) -> TakeRouterInputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.TakeRouterInput", method: "MediaConnect/TakeRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/takeRouterInput/{RouterOutputArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RouterOutputArn", distilled.to_value(req.router_output_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => take_router_input_match(f) }, { res, mode => distilled.json_body<TakeRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3954,6 +4033,7 @@ pub fn untag_global_resource(req: UntagGlobalResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UntagGlobalResource", method: "MediaConnect/UntagGlobalResource", system: "aws-api", attributes: [("url.template", .Str("/tags/global/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_global_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3986,6 +4066,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UntagResource", method: "MediaConnect/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4033,6 +4114,7 @@ pub fn update_bridge(req: UpdateBridgeRequest) -> UpdateBridgeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateBridge", method: "MediaConnect/UpdateBridge", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bridge_match(f) }, { res, mode => distilled.json_body<UpdateBridgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4084,6 +4166,7 @@ pub fn update_bridge_output(req: UpdateBridgeOutputRequest) -> UpdateBridgeOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateBridgeOutput", method: "MediaConnect/UpdateBridgeOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/outputs/{OutputName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn)), ("OutputName", distilled.to_value(req.output_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bridge_output_match(f) }, { res, mode => distilled.json_body<UpdateBridgeOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4136,6 +4219,7 @@ pub fn update_bridge_source(req: UpdateBridgeSourceRequest) -> UpdateBridgeSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateBridgeSource", method: "MediaConnect/UpdateBridgeSource", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/sources/{SourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn)), ("SourceName", distilled.to_value(req.source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bridge_source_match(f) }, { res, mode => distilled.json_body<UpdateBridgeSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4186,6 +4270,7 @@ pub fn update_bridge_state(req: UpdateBridgeStateRequest) -> UpdateBridgeStateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateBridgeState", method: "MediaConnect/UpdateBridgeState", system: "aws-api", attributes: [("url.template", .Str("/v1/bridges/{BridgeArn}/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BridgeArn", distilled.to_value(req.bridge_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bridge_state_match(f) }, { res, mode => distilled.json_body<UpdateBridgeStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4236,6 +4321,7 @@ pub fn update_destination_endpoint(req: UpdateDestinationEndpointRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateDestinationEndpoint", method: "MediaConnect/UpdateDestinationEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/destinationEndpoint/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_destination_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateDestinationEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4298,6 +4384,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateFlow", method: "MediaConnect/UpdateFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_match(f) }, { res, mode => distilled.json_body<UpdateFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4351,6 +4438,7 @@ pub fn update_flow_entitlement(req: UpdateFlowEntitlementRequest) -> UpdateFlowE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateFlowEntitlement", method: "MediaConnect/UpdateFlowEntitlement", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/entitlements/{EntitlementArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EntitlementArn", distilled.to_value(req.entitlement_arn)), ("FlowArn", distilled.to_value(req.flow_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_entitlement_match(f) }, { res, mode => distilled.json_body<UpdateFlowEntitlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4403,6 +4491,7 @@ pub fn update_flow_media_stream(req: UpdateFlowMediaStreamRequest) -> UpdateFlow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateFlowMediaStream", method: "MediaConnect/UpdateFlowMediaStream", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/mediaStreams/{MediaStreamName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("MediaStreamName", distilled.to_value(req.media_stream_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_media_stream_match(f) }, { res, mode => distilled.json_body<UpdateFlowMediaStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4473,6 +4562,7 @@ pub fn update_flow_output(req: UpdateFlowOutputRequest) -> UpdateFlowOutputRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateFlowOutput", method: "MediaConnect/UpdateFlowOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/outputs/{OutputArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("OutputArn", distilled.to_value(req.output_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_output_match(f) }, { res, mode => distilled.json_body<UpdateFlowOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4552,6 +4642,7 @@ pub fn update_flow_source(req: UpdateFlowSourceRequest) -> UpdateFlowSourceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateFlowSource", method: "MediaConnect/UpdateFlowSource", system: "aws-api", attributes: [("url.template", .Str("/v1/flows/{FlowArn}/source/{SourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FlowArn", distilled.to_value(req.flow_arn)), ("SourceArn", distilled.to_value(req.source_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flow_source_match(f) }, { res, mode => distilled.json_body<UpdateFlowSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4600,6 +4691,7 @@ pub fn update_gateway_instance(req: UpdateGatewayInstanceRequest) -> UpdateGatew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateGatewayInstance", method: "MediaConnect/UpdateGatewayInstance", system: "aws-api", attributes: [("url.template", .Str("/v1/gateway-instances/{GatewayInstanceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GatewayInstanceArn", distilled.to_value(req.gateway_instance_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_instance_match(f) }, { res, mode => distilled.json_body<UpdateGatewayInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4656,6 +4748,7 @@ pub fn update_router_input(req: UpdateRouterInputRequest) -> UpdateRouterInputRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateRouterInput", method: "MediaConnect/UpdateRouterInput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerInput/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_router_input_match(f) }, { res, mode => distilled.json_body<UpdateRouterInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4705,6 +4798,7 @@ pub fn update_router_network_interface(req: UpdateRouterNetworkInterfaceRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateRouterNetworkInterface", method: "MediaConnect/UpdateRouterNetworkInterface", system: "aws-api", attributes: [("url.template", .Str("/v1/routerNetworkInterface/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_router_network_interface_match(f) }, { res, mode => distilled.json_body<UpdateRouterNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4760,6 +4854,7 @@ pub fn update_router_output(req: UpdateRouterOutputRequest) -> UpdateRouterOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateRouterOutput", method: "MediaConnect/UpdateRouterOutput", system: "aws-api", attributes: [("url.template", .Str("/v1/routerOutput/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_router_output_match(f) }, { res, mode => distilled.json_body<UpdateRouterOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4810,6 +4905,7 @@ pub fn update_source_endpoint(req: UpdateSourceEndpointRequest) -> UpdateSourceE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaConnect.UpdateSourceEndpoint", method: "MediaConnect/UpdateSourceEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/sourceEndpoint/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_source_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateSourceEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn create_topic(req: CreateTopicRequest) -> APIEntitiesProjectsTopic
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateTopic", method: "GitLabProjectTopics/CreateTopic", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_topics_merge(req: CreateTopicsMergeRequest) -> APIEntitiesProjects
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateTopicsMerge", method: "GitLabProjectTopics/CreateTopicsMerge", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/topics/merge"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn delete_topic(req: DeleteTopicRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/topics/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteTopic", method: "GitLabProjectTopics/DeleteTopic", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn get_topic(req: GetTopicRequest) -> APIEntitiesProjectsTopic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/topics/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetTopic", method: "GitLabProjectTopics/GetTopic", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -126,6 +130,7 @@ priv fn get_topics_linked(req: GetTopicsRequest) -> (Vec<APIEntitiesProjectsTopi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTopics", method: "GitLabProjectTopics/GetTopics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/topics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("without_projects", distilled.told(req.without_projects)), ("organization_id", distilled.told(req.organization_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_topics_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -201,6 +206,7 @@ pub fn put_topic(req: PutTopicRequest) -> APIEntitiesProjectsTopic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/topics/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutTopic", method: "GitLabProjectTopics/PutTopic", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

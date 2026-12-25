@@ -30,6 +30,7 @@ pub fn delete_enterprise_mcc_cache_nodes_operation(req: DeleteEnterpriseMccCache
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Connectedcache.DeleteEnterpriseMccCacheNodesOperation", method: "Connectedcache/DeleteEnterpriseMccCacheNodesOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_enterprise_mcc_cache_nodes_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn delete_enterprise_mcc_customer(req: DeleteEnterpriseMccCustomerRequest) -
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Connectedcache.DeleteEnterpriseMccCustomer", method: "Connectedcache/DeleteEnterpriseMccCustomer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_enterprise_mcc_customer_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_isp_cache_nodes_operation(req: DeleteIspCacheNodesOperationRequest
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Connectedcache.DeleteIspCacheNodesOperation", method: "Connectedcache/DeleteIspCacheNodesOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_isp_cache_nodes_operation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn delete_isp_customer(req: DeleteIspCustomerRequest) -> DeleteIspCustomerRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Connectedcache.DeleteIspCustomer", method: "Connectedcache/DeleteIspCustomer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_isp_customer_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn enterprise_mcc_cache_nodes_operations_create_or_update(req: EnterpriseMcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.EnterpriseMccCacheNodesOperationsCreateOrUpdate", method: "Connectedcache/EnterpriseMccCacheNodesOperationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enterprise_mcc_cache_nodes_operations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -174,6 +179,7 @@ pub fn enterprise_mcc_cache_nodes_operations_get_cache_node_auto_update_history(
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.EnterpriseMccCacheNodesOperationsGetCacheNodeAutoUpdateHistory", method: "Connectedcache/EnterpriseMccCacheNodesOperationsGetCacheNodeAutoUpdateHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}/getCacheNodeAutoUpdateHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnterpriseMccCacheNodesOperationsGetCacheNodeAutoUpdateHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn enterprise_mcc_cache_nodes_operations_get_cache_node_install_details(req:
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.EnterpriseMccCacheNodesOperationsGetCacheNodeInstallDetails", method: "Connectedcache/EnterpriseMccCacheNodesOperationsGetCacheNodeInstallDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}/getCacheNodeInstallDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], ["primaryAccountKey", "registrationKey", "secondaryAccountKey", "tlsCertificateProvisioningKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnterpriseMccCacheNodesOperationsGetCacheNodeInstallDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn enterprise_mcc_customers_create_or_update(req: EnterpriseMccCustomersCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.EnterpriseMccCustomersCreateOrUpdate", method: "Connectedcache/EnterpriseMccCustomersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], ["verifySignupPhrase"], ["verifySignupPhrase"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enterprise_mcc_customers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -255,6 +263,7 @@ pub fn get_enterprise_mcc_cache_nodes_operation(req: GetEnterpriseMccCacheNodesO
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetEnterpriseMccCacheNodesOperation", method: "Connectedcache/GetEnterpriseMccCacheNodesOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnterpriseMccCacheNodesOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -278,6 +287,7 @@ pub fn get_enterprise_mcc_cache_nodes_operation_cache_node_mcc_issue_details_his
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory", method: "Connectedcache/GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}/getCacheNodeMccIssueDetailsHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +311,7 @@ pub fn get_enterprise_mcc_cache_nodes_operation_cache_node_tls_certificate_histo
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistory", method: "Connectedcache/GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}/getCacheNodeTlsCertificateHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +332,7 @@ pub fn get_enterprise_mcc_customer(req: GetEnterpriseMccCustomerRequest) -> GetE
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetEnterpriseMccCustomer", method: "Connectedcache/GetEnterpriseMccCustomer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnterpriseMccCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -343,6 +355,7 @@ pub fn get_isp_cache_nodes_operation(req: GetIspCacheNodesOperationRequest) -> G
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetIspCacheNodesOperation", method: "Connectedcache/GetIspCacheNodesOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIspCacheNodesOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -366,6 +379,7 @@ pub fn get_isp_cache_nodes_operation_bgp_cidrs(req: GetIspCacheNodesOperationBgp
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetIspCacheNodesOperationBgpCidrs", method: "Connectedcache/GetIspCacheNodesOperationBgpCidrs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}/getBgpCidrs")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIspCacheNodesOperationBgpCidrsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -389,6 +403,7 @@ pub fn get_isp_cache_nodes_operation_cache_node_mcc_issue_details_history(req: G
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistory", method: "Connectedcache/GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}/getCacheNodeMccIssueDetailsHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +424,7 @@ pub fn get_isp_customer(req: GetIspCustomerRequest) -> GetIspCustomerResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Connectedcache.GetIspCustomer", method: "Connectedcache/GetIspCustomer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIspCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -447,6 +463,7 @@ pub fn isp_cache_nodes_operations_create_or_update(req: IspCacheNodesOperationsC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.IspCacheNodesOperationsCreateOrUpdate", method: "Connectedcache/IspCacheNodesOperationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => isp_cache_nodes_operations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -470,6 +487,7 @@ pub fn isp_cache_nodes_operations_get_cache_node_auto_update_history(req: IspCac
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.IspCacheNodesOperationsGetCacheNodeAutoUpdateHistory", method: "Connectedcache/IspCacheNodesOperationsGetCacheNodeAutoUpdateHistory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}/getCacheNodeAutoUpdateHistory")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IspCacheNodesOperationsGetCacheNodeAutoUpdateHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -493,6 +511,7 @@ pub fn isp_cache_nodes_operations_get_cache_node_install_details(req: IspCacheNo
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Connectedcache.IspCacheNodesOperationsGetCacheNodeInstallDetails", method: "Connectedcache/IspCacheNodesOperationsGetCacheNodeInstallDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}/getCacheNodeInstallDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], ["primaryAccountKey", "registrationKey", "secondaryAccountKey", "tlsCertificateProvisioningKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IspCacheNodesOperationsGetCacheNodeInstallDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -529,6 +548,7 @@ pub fn isp_customers_create_or_update(req: IspCustomersCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.IspCustomersCreateOrUpdate", method: "Connectedcache/IspCustomersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], ["verifySignupPhrase"], ["verifySignupPhrase"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => isp_customers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -552,6 +572,7 @@ pub fn list_enterprise_mcc_cache_nodes_operation_by_enterprise_mcc_customer_reso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListEnterpriseMccCacheNodesOperationByEnterpriseMccCustomerResource", method: "Connectedcache/ListEnterpriseMccCacheNodesOperationByEnterpriseMccCustomerResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnterpriseMccCacheNodeResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -607,6 +628,7 @@ pub fn list_enterprise_mcc_customer_by_resource_group(req: ListEnterpriseMccCust
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListEnterpriseMccCustomerByResourceGroup", method: "Connectedcache/ListEnterpriseMccCustomerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnterpriseMccCustomerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -659,6 +681,7 @@ pub fn list_enterprise_mcc_customer_by_subscription(req: ListEnterpriseMccCustom
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListEnterpriseMccCustomerBySubscription", method: "Connectedcache/ListEnterpriseMccCustomerBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnterpriseMccCustomerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -716,6 +739,7 @@ pub fn list_isp_cache_nodes_operation_by_isp_customer_resource(req: ListIspCache
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListIspCacheNodesOperationByIspCustomerResource", method: "Connectedcache/ListIspCacheNodesOperationByIspCustomerResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IspCacheNodeResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -771,6 +795,7 @@ pub fn list_isp_customer_by_resource_group(req: ListIspCustomerByResourceGroupRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListIspCustomerByResourceGroup", method: "Connectedcache/ListIspCustomerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IspCustomerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -823,6 +848,7 @@ pub fn list_isp_customer_by_subscription(req: ListIspCustomerBySubscriptionReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListIspCustomerBySubscription", method: "Connectedcache/ListIspCustomerBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ConnectedCache/ispCustomers")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IspCustomerResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -873,6 +899,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Connectedcache.ListOperations", method: "Connectedcache/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ConnectedCache/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -935,6 +962,7 @@ pub fn update_enterprise_mcc_cache_nodes_operation(req: UpdateEnterpriseMccCache
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.UpdateEnterpriseMccCacheNodesOperation", method: "Connectedcache/UpdateEnterpriseMccCacheNodesOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}/enterpriseMccCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateEnterpriseMccCacheNodesOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -961,6 +989,7 @@ pub fn update_enterprise_mcc_customer(req: UpdateEnterpriseMccCustomerRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.UpdateEnterpriseMccCustomer", method: "Connectedcache/UpdateEnterpriseMccCustomer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/enterpriseMccCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateEnterpriseMccCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -989,6 +1018,7 @@ pub fn update_isp_cache_nodes_operation(req: UpdateIspCacheNodesOperationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.UpdateIspCacheNodesOperation", method: "Connectedcache/UpdateIspCacheNodesOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}/ispCacheNodes/{cacheNodeResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone())), ("azure.cache_node_resource_name", .Str(req.cache_node_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name)), ("cacheNodeResourceName", distilled.to_value(req.cache_node_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIspCacheNodesOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1015,6 +1045,7 @@ pub fn update_isp_customer(req: UpdateIspCustomerRequest) -> UpdateIspCustomerRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Connectedcache.UpdateIspCustomer", method: "Connectedcache/UpdateIspCustomer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ConnectedCache/ispCustomers/{customerResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ConnectedCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.customer_resource_name", .Str(req.customer_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("customerResourceName", distilled.to_value(req.customer_resource_name))], [], ["verifySignupPhrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIspCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

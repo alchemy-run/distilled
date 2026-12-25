@@ -21,6 +21,7 @@ pub fn delete_storage_discovery_workspace(req: DeleteStorageDiscoveryWorkspaceRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagediscovery.DeleteStorageDiscoveryWorkspace", method: "Storagediscovery/DeleteStorageDiscoveryWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn generate_report_report(req: GenerateReportReportRequest) -> GetReportResu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagediscovery.GenerateReportReport", method: "Storagediscovery/GenerateReportReport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}/reports/{discoveryResourceName}/generateReport")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone())), ("azure.discovery_resource_name", .Str(req.discovery_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name)), ("discoveryResourceName", distilled.to_value(req.discovery_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_report_report_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagediscovery.GetReport", method: "Storagediscovery/GetReport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}/reports/{discoveryResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone())), ("azure.discovery_resource_name", .Str(req.discovery_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name)), ("discoveryResourceName", distilled.to_value(req.discovery_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn get_storage_discovery_workspace(req: GetStorageDiscoveryWorkspaceRequest)
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagediscovery.GetStorageDiscoveryWorkspace", method: "Storagediscovery/GetStorageDiscoveryWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageDiscoveryWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Storagediscovery.ListOperations", method: "Storagediscovery/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.StorageDiscovery/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn list_report_by_resource_group(req: ListReportByResourceGroupRequest) -> R
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Storagediscovery.ListReportByResourceGroup", method: "Storagediscovery/ListReportByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}/reports")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +232,7 @@ pub fn list_report_by_subscription(req: ListReportBySubscriptionRequest) -> Repo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Storagediscovery.ListReportBySubscription", method: "Storagediscovery/ListReportBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}/reports")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReportResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -280,6 +287,7 @@ pub fn list_storage_discovery_workspace_by_resource_group(req: ListStorageDiscov
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Storagediscovery.ListStorageDiscoveryWorkspaceByResourceGroup", method: "Storagediscovery/ListStorageDiscoveryWorkspaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageDiscoveryWorkspaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -332,6 +340,7 @@ pub fn list_storage_discovery_workspace_by_subscription(req: ListStorageDiscover
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Storagediscovery.ListStorageDiscoveryWorkspaceBySubscription", method: "Storagediscovery/ListStorageDiscoveryWorkspaceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageDiscoveryWorkspaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -394,6 +403,7 @@ pub fn storage_discovery_workspaces_create_or_update(req: StorageDiscoveryWorksp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagediscovery.StorageDiscoveryWorkspacesCreateOrUpdate", method: "Storagediscovery/StorageDiscoveryWorkspacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageDiscoveryWorkspacesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -429,6 +439,7 @@ pub fn storage_discovery_workspaces_report(req: StorageDiscoveryWorkspacesReport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagediscovery.StorageDiscoveryWorkspacesReport", method: "Storagediscovery/StorageDiscoveryWorkspacesReport", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}/report")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => storage_discovery_workspaces_report_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -456,6 +467,7 @@ pub fn update_storage_discovery_workspace(req: UpdateStorageDiscoveryWorkspaceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagediscovery.UpdateStorageDiscoveryWorkspace", method: "Storagediscovery/UpdateStorageDiscoveryWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageDiscovery/storageDiscoveryWorkspaces/{storageDiscoveryWorkspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageDiscovery")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_discovery_workspace_name", .Str(req.storage_discovery_workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageDiscoveryWorkspaceName", distilled.to_value(req.storage_discovery_workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateStorageDiscoveryWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

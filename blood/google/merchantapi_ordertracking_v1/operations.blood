@@ -45,6 +45,7 @@ pub fn create_accounts_order_tracking_signals(req: CreateAccountsOrderTrackingSi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsOrderTrackingSignals", method: "merchantapi/CreateAccountsOrderTrackingSignals", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("ordertracking/v1/{+parent}/orderTrackingSignals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("orderTrackingSignalId", distilled.told(req.order_tracking_signal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_order_tracking_signals_match(f) }, { res, mode => distilled.json_body<OrderTrackingSignal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -18,6 +18,7 @@ pub fn activate_customer(req: ActivateCustomerRequest) -> ActivateCustomerRespon
     target.push(":activate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ActivateCustomer", method: "CustomerService/ActivateCustomer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/customers/{customerId}:activate")), ("yandex_cloud.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ActivateCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn create_reseller_served(req: CreateResellerServedRequest) -> CreateReselle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateResellerServed", method: "CustomerService/CreateResellerServed", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/customers:createResellerServedCustomer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateResellerServedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn invite_customer(req: InviteCustomerRequest) -> InviteCustomerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.InviteCustomer", method: "CustomerService/InviteCustomer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/customers:invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<InviteCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn list_customers(req: ListCustomersRequest) -> ListCustomersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCustomers", method: "CustomerService/ListCustomers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resellerId", distilled.told(req.reseller_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn suspend_customer(req: SuspendCustomerRequest) -> SuspendCustomerResponse
     target.push(":suspend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.SuspendCustomer", method: "CustomerService/SuspendCustomer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/customers/{customerId}:suspend")), ("yandex_cloud.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SuspendCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

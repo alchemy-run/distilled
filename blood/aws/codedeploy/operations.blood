@@ -37,6 +37,7 @@ pub fn add_tags_to_on_premises_instances(req: AddTagsToOnPremisesInstancesInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.AddTagsToOnPremisesInstances", method: "CodeDeploy/AddTagsToOnPremisesInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_on_premises_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn batch_get_application_revisions(req: BatchGetApplicationRevisionsInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetApplicationRevisions", method: "CodeDeploy/BatchGetApplicationRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_application_revisions_match(f) }, { res, mode => distilled.json_body<BatchGetApplicationRevisionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn batch_get_applications(req: BatchGetApplicationsInput) -> BatchGetApplica
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetApplications", method: "CodeDeploy/BatchGetApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_applications_match(f) }, { res, mode => distilled.json_body<BatchGetApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn batch_get_deployment_groups(req: BatchGetDeploymentGroupsInput) -> BatchG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetDeploymentGroups", method: "CodeDeploy/BatchGetDeploymentGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_deployment_groups_match(f) }, { res, mode => distilled.json_body<BatchGetDeploymentGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn batch_get_deployment_instances(req: BatchGetDeploymentInstancesInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetDeploymentInstances", method: "CodeDeploy/BatchGetDeploymentInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_deployment_instances_match(f) }, { res, mode => distilled.json_body<BatchGetDeploymentInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +255,7 @@ pub fn batch_get_deployments(req: BatchGetDeploymentsInput) -> BatchGetDeploymen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetDeployments", method: "CodeDeploy/BatchGetDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_deployments_match(f) }, { res, mode => distilled.json_body<BatchGetDeploymentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +306,7 @@ pub fn batch_get_deployment_targets(req: BatchGetDeploymentTargetsInput) -> Batc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetDeploymentTargets", method: "CodeDeploy/BatchGetDeploymentTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_deployment_targets_match(f) }, { res, mode => distilled.json_body<BatchGetDeploymentTargetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +349,7 @@ pub fn batch_get_on_premises_instances(req: BatchGetOnPremisesInstancesInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.BatchGetOnPremisesInstances", method: "CodeDeploy/BatchGetOnPremisesInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_on_premises_instances_match(f) }, { res, mode => distilled.json_body<BatchGetOnPremisesInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +395,7 @@ pub fn continue_deployment(req: ContinueDeploymentInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ContinueDeployment", method: "CodeDeploy/ContinueDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => continue_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +442,7 @@ pub fn create_application(req: CreateApplicationInput) -> CreateApplicationOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.CreateApplication", method: "CodeDeploy/CreateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +522,7 @@ pub fn create_deployment(req: CreateDeploymentInput) -> CreateDeploymentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.CreateDeployment", method: "CodeDeploy/CreateDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +594,7 @@ pub fn create_deployment_config(req: CreateDeploymentConfigInput) -> CreateDeplo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.CreateDeploymentConfig", method: "CodeDeploy/CreateDeploymentConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_config_match(f) }, { res, mode => distilled.json_body<CreateDeploymentConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +686,7 @@ pub fn create_deployment_group(req: CreateDeploymentGroupInput) -> CreateDeploym
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.CreateDeploymentGroup", method: "CodeDeploy/CreateDeploymentGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_group_match(f) }, { res, mode => distilled.json_body<CreateDeploymentGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +753,7 @@ pub fn delete_application(req: DeleteApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.DeleteApplication", method: "CodeDeploy/DeleteApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +791,7 @@ pub fn delete_deployment_config(req: DeleteDeploymentConfigInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.DeleteDeploymentConfig", method: "CodeDeploy/DeleteDeploymentConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +831,7 @@ pub fn delete_deployment_group(req: DeleteDeploymentGroupInput) -> DeleteDeploym
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.DeleteDeploymentGroup", method: "CodeDeploy/DeleteDeploymentGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_group_match(f) }, { res, mode => distilled.json_body<DeleteDeploymentGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +871,7 @@ pub fn delete_git_hub_account_token(req: DeleteGitHubAccountTokenInput) -> Delet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.DeleteGitHubAccountToken", method: "CodeDeploy/DeleteGitHubAccountToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_git_hub_account_token_match(f) }, { res, mode => distilled.json_body<DeleteGitHubAccountTokenOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +906,7 @@ pub fn delete_resources_by_external_id(req: DeleteResourcesByExternalIdInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.DeleteResourcesByExternalId", method: "CodeDeploy/DeleteResourcesByExternalId", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -918,6 +936,7 @@ pub fn deregister_on_premises_instance(req: DeregisterOnPremisesInstanceInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.DeregisterOnPremisesInstance", method: "CodeDeploy/DeregisterOnPremisesInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_on_premises_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +971,7 @@ pub fn get_application(req: GetApplicationInput) -> GetApplicationOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetApplication", method: "CodeDeploy/GetApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1011,7 @@ pub fn get_application_revision(req: GetApplicationRevisionInput) -> GetApplicat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetApplicationRevision", method: "CodeDeploy/GetApplicationRevision", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_revision_match(f) }, { res, mode => distilled.json_body<GetApplicationRevisionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1054,7 @@ pub fn get_deployment(req: GetDeploymentInput) -> GetDeploymentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetDeployment", method: "CodeDeploy/GetDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1091,7 @@ pub fn get_deployment_config(req: GetDeploymentConfigInput) -> GetDeploymentConf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetDeploymentConfig", method: "CodeDeploy/GetDeploymentConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_config_match(f) }, { res, mode => distilled.json_body<GetDeploymentConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1133,7 @@ pub fn get_deployment_group(req: GetDeploymentGroupInput) -> GetDeploymentGroupO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetDeploymentGroup", method: "CodeDeploy/GetDeploymentGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_group_match(f) }, { res, mode => distilled.json_body<GetDeploymentGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1154,6 +1178,7 @@ pub fn get_deployment_instance(req: GetDeploymentInstanceInput) -> GetDeployment
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetDeploymentInstance", method: "CodeDeploy/GetDeploymentInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_instance_match(f) }, { res, mode => distilled.json_body<GetDeploymentInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1224,7 @@ pub fn get_deployment_target(req: GetDeploymentTargetInput) -> GetDeploymentTarg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetDeploymentTarget", method: "CodeDeploy/GetDeploymentTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_target_match(f) }, { res, mode => distilled.json_body<GetDeploymentTargetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1265,7 @@ pub fn get_on_premises_instance(req: GetOnPremisesInstanceInput) -> GetOnPremise
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.GetOnPremisesInstance", method: "CodeDeploy/GetOnPremisesInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_on_premises_instance_match(f) }, { res, mode => distilled.json_body<GetOnPremisesInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1287,6 +1314,7 @@ pub fn list_application_revisions(req: ListApplicationRevisionsInput) -> ListApp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListApplicationRevisions", method: "CodeDeploy/ListApplicationRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_revisions_match(f) }, { res, mode => distilled.json_body<ListApplicationRevisionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1389,7 @@ pub fn list_applications(req: ListApplicationsInput) -> ListApplicationsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListApplications", method: "CodeDeploy/ListApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1455,7 @@ pub fn list_deployment_configs(req: ListDeploymentConfigsInput) -> ListDeploymen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListDeploymentConfigs", method: "CodeDeploy/ListDeploymentConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_configs_match(f) }, { res, mode => distilled.json_body<ListDeploymentConfigsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1526,7 @@ pub fn list_deployment_groups(req: ListDeploymentGroupsInput) -> ListDeploymentG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListDeploymentGroups", method: "CodeDeploy/ListDeploymentGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_groups_match(f) }, { res, mode => distilled.json_body<ListDeploymentGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1612,7 @@ pub fn list_deployment_instances(req: ListDeploymentInstancesInput) -> ListDeplo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListDeploymentInstances", method: "CodeDeploy/ListDeploymentInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_instances_match(f) }, { res, mode => distilled.json_body<ListDeploymentInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1673,6 +1705,7 @@ pub fn list_deployments(req: ListDeploymentsInput) -> ListDeploymentsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListDeployments", method: "CodeDeploy/ListDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1760,6 +1793,7 @@ pub fn list_deployment_targets(req: ListDeploymentTargetsInput) -> ListDeploymen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListDeploymentTargets", method: "CodeDeploy/ListDeploymentTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_targets_match(f) }, { res, mode => distilled.json_body<ListDeploymentTargetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1837,7 @@ pub fn list_git_hub_account_token_names(req: ListGitHubAccountTokenNamesInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListGitHubAccountTokenNames", method: "CodeDeploy/ListGitHubAccountTokenNames", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_git_hub_account_token_names_match(f) }, { res, mode => distilled.json_body<ListGitHubAccountTokenNamesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1878,7 @@ pub fn list_on_premises_instances(req: ListOnPremisesInstancesInput) -> ListOnPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListOnPremisesInstances", method: "CodeDeploy/ListOnPremisesInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_on_premises_instances_match(f) }, { res, mode => distilled.json_body<ListOnPremisesInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1880,6 +1916,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.ListTagsForResource", method: "CodeDeploy/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1968,7 @@ pub fn put_lifecycle_event_hook_execution_status(req: PutLifecycleEventHookExecu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.PutLifecycleEventHookExecutionStatus", method: "CodeDeploy/PutLifecycleEventHookExecutionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_lifecycle_event_hook_execution_status_match(f) }, { res, mode => distilled.json_body<PutLifecycleEventHookExecutionStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2013,7 @@ pub fn register_application_revision(req: RegisterApplicationRevisionInput) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.RegisterApplicationRevision", method: "CodeDeploy/RegisterApplicationRevision", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_application_revision_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2062,7 @@ pub fn register_on_premises_instance(req: RegisterOnPremisesInstanceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.RegisterOnPremisesInstance", method: "CodeDeploy/RegisterOnPremisesInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_on_premises_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2070,6 +2110,7 @@ pub fn remove_tags_from_on_premises_instances(req: RemoveTagsFromOnPremisesInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.RemoveTagsFromOnPremisesInstances", method: "CodeDeploy/RemoveTagsFromOnPremisesInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_on_premises_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2113,6 +2154,7 @@ pub fn skip_wait_time_for_instance_termination(req: SkipWaitTimeForInstanceTermi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.SkipWaitTimeForInstanceTermination", method: "CodeDeploy/SkipWaitTimeForInstanceTermination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => skip_wait_time_for_instance_termination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2155,6 +2197,7 @@ pub fn stop_deployment(req: StopDeploymentInput) -> StopDeploymentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.StopDeployment", method: "CodeDeploy/StopDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_deployment_match(f) }, { res, mode => distilled.json_body<StopDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2243,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.TagResource", method: "CodeDeploy/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2248,6 +2292,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.UntagResource", method: "CodeDeploy/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2290,6 +2335,7 @@ pub fn update_application(req: UpdateApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.UpdateApplication", method: "CodeDeploy/UpdateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2375,6 +2421,7 @@ pub fn update_deployment_group(req: UpdateDeploymentGroupInput) -> UpdateDeploym
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeDeploy.UpdateDeploymentGroup", method: "CodeDeploy/UpdateDeploymentGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_deployment_group_match(f) }, { res, mode => distilled.json_body<UpdateDeploymentGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,7 @@ pub fn attach_experience(req: AttachExperienceRequest) -> Experience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.AttachExperience", method: "Experiences/AttachExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences/{id}/attach")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_experience_match(f) }, { res, mode => distilled.json_body<Experience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn create_experience(req: CreateExperienceRequest) -> Experience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateExperience", method: "Experiences/CreateExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experience_match(f) }, { res, mode => distilled.json_body<Experience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn delete_experience(req: DeleteExperienceRequest) -> bool
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteExperience", method: "Experiences/DeleteExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experience_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn detach_experience(req: DetachExperienceRequest) -> Experience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.DetachExperience", method: "Experiences/DetachExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences/{id}/detach")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_experience_match(f) }, { res, mode => distilled.json_body<Experience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn duplicate_experience(req: DuplicateExperienceRequest) -> Experience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.DuplicateExperience", method: "Experiences/DuplicateExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences/{id}/duplicate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_experience_match(f) }, { res, mode => distilled.json_body<Experience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +214,7 @@ pub fn get_experience(req: GetExperienceRequest) -> Experience
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetExperience", method: "Experiences/GetExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experience_match(f) }, { res, mode => distilled.json_body<Experience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn list_experience(req: ListExperienceRequest) -> ListExperienceResponse
     distilled.push_query(mut target, "account_id", req.account_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListExperience", method: "Experiences/ListExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("product_id", distilled.told(req.product_id)), ("app_id", distilled.told(req.app_id)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experience_match(f) }, { res, mode => distilled.json_body<ListExperienceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +346,7 @@ pub fn update_experience(req: UpdateExperienceRequest) -> Experience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateExperience", method: "Experiences/UpdateExperience", system: "whop-api", attributes: [("url.template", .Str("/experiences/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experience_match(f) }, { res, mode => distilled.json_body<Experience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

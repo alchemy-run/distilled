@@ -34,6 +34,7 @@ pub fn attach_trust_projects_locations_global_domains(req: AttachTrustProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.AttachTrustProjectsLocationsGlobalDomains", method: "managedidentities/AttachTrustProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:attachTrust")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["trustHandshakeSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => attach_trust_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn cancel_projects_locations_global_operations(req: CancelProjectsLocationsG
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.CancelProjectsLocationsGlobalOperations", method: "managedidentities/CancelProjectsLocationsGlobalOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_global_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn check_migration_permission_projects_locations_global_domains(req: CheckMi
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.CheckMigrationPermissionProjectsLocationsGlobalDomains", method: "managedidentities/CheckMigrationPermissionProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+domain}:checkMigrationPermission")), ("gcp.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_migration_permission_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<CheckMigrationPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn create_projects_locations_global_domains(req: CreateProjectsLocationsGlob
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.CreateProjectsLocationsGlobalDomains", method: "managedidentities/CreateProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/domains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domainName", distilled.told(req.domain_name)), ("parent", distilled.to_value(req.parent))], ["trustHandshakeSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn create_projects_locations_global_domains_backups(req: CreateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.CreateProjectsLocationsGlobalDomainsBackups", method: "managedidentities/CreateProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("backupId", distilled.told(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +272,7 @@ pub fn create_projects_locations_global_peerings(req: CreateProjectsLocationsGlo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.CreateProjectsLocationsGlobalPeerings", method: "managedidentities/CreateProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/peerings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("peeringId", distilled.told(req.peering_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn delete_projects_locations_global_domains(req: DeleteProjectsLocationsGlob
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedidentities.DeleteProjectsLocationsGlobalDomains", method: "managedidentities/DeleteProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn delete_projects_locations_global_domains_backups(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedidentities.DeleteProjectsLocationsGlobalDomainsBackups", method: "managedidentities/DeleteProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +373,7 @@ pub fn delete_projects_locations_global_operations(req: DeleteProjectsLocationsG
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedidentities.DeleteProjectsLocationsGlobalOperations", method: "managedidentities/DeleteProjectsLocationsGlobalOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_global_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +406,7 @@ pub fn delete_projects_locations_global_peerings(req: DeleteProjectsLocationsGlo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedidentities.DeleteProjectsLocationsGlobalPeerings", method: "managedidentities/DeleteProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +446,7 @@ pub fn detach_trust_projects_locations_global_domains(req: DetachTrustProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.DetachTrustProjectsLocationsGlobalDomains", method: "managedidentities/DetachTrustProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:detachTrust")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["trustHandshakeSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => detach_trust_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn disable_migration_projects_locations_global_domains(req: DisableMigration
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.DisableMigrationProjectsLocationsGlobalDomains", method: "managedidentities/DisableMigrationProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+domain}:disableMigration")), ("gcp.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_migration_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +527,7 @@ pub fn domain_join_machine_projects_locations_global_domains(req: DomainJoinMach
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.DomainJoinMachineProjectsLocationsGlobalDomains", method: "managedidentities/DomainJoinMachineProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+domain}:domainJoinMachine")), ("gcp.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.to_value(req.domain))], ["vmIdToken"], [], []) }
     match move distilled.execute(op, to, call, { f => domain_join_machine_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<DomainJoinMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +567,7 @@ pub fn enable_migration_projects_locations_global_domains(req: EnableMigrationPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.EnableMigrationProjectsLocationsGlobalDomains", method: "managedidentities/EnableMigrationProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+domain}:enableMigration")), ("gcp.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_migration_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +609,7 @@ pub fn extend_schema_projects_locations_global_domains(req: ExtendSchemaProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.ExtendSchemaProjectsLocationsGlobalDomains", method: "managedidentities/ExtendSchemaProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+domain}:extendSchema")), ("gcp.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_schema_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +645,7 @@ pub fn get_iam_policy_projects_locations_global_domains(req: GetIamPolicyProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetIamPolicyProjectsLocationsGlobalDomains", method: "managedidentities/GetIamPolicyProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +679,7 @@ pub fn get_iam_policy_projects_locations_global_domains_backups(req: GetIamPolic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetIamPolicyProjectsLocationsGlobalDomainsBackups", method: "managedidentities/GetIamPolicyProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +713,7 @@ pub fn get_iam_policy_projects_locations_global_peerings(req: GetIamPolicyProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetIamPolicyProjectsLocationsGlobalPeerings", method: "managedidentities/GetIamPolicyProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +743,7 @@ pub fn get_ldapssettings_projects_locations_global_domains(req: GetLdapssettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetLdapssettingsProjectsLocationsGlobalDomains", method: "managedidentities/GetLdapssettingsProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}/ldapssettings")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["certificatePassword"], []) }
     match move distilled.execute(op, to, call, { f => get_ldapssettings_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<LDAPSSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +772,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetProjectsLocations", method: "managedidentities/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +801,7 @@ pub fn get_projects_locations_global_domains(req: GetProjectsLocationsGlobalDoma
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetProjectsLocationsGlobalDomains", method: "managedidentities/GetProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["trustHandshakeSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +830,7 @@ pub fn get_projects_locations_global_domains_backups(req: GetProjectsLocationsGl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetProjectsLocationsGlobalDomainsBackups", method: "managedidentities/GetProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +859,7 @@ pub fn get_projects_locations_global_domains_sql_integrations(req: GetProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetProjectsLocationsGlobalDomainsSqlIntegrations", method: "managedidentities/GetProjectsLocationsGlobalDomainsSqlIntegrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_global_domains_sql_integrations_match(f) }, { res, mode => distilled.json_body<SqlIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +889,7 @@ pub fn get_projects_locations_global_operations(req: GetProjectsLocationsGlobalO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetProjectsLocationsGlobalOperations", method: "managedidentities/GetProjectsLocationsGlobalOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_global_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +918,7 @@ pub fn get_projects_locations_global_peerings(req: GetProjectsLocationsGlobalPee
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.GetProjectsLocationsGlobalPeerings", method: "managedidentities/GetProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<Peering>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +968,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.ListProjectsLocations", method: "managedidentities/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1026,7 @@ pub fn list_projects_locations_global_domains(req: ListProjectsLocationsGlobalDo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.ListProjectsLocationsGlobalDomains", method: "managedidentities/ListProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/domains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], ["trustHandshakeSecret"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1057,6 +1084,7 @@ pub fn list_projects_locations_global_domains_backups(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.ListProjectsLocationsGlobalDomainsBackups", method: "managedidentities/ListProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1142,7 @@ pub fn list_projects_locations_global_domains_sql_integrations(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.ListProjectsLocationsGlobalDomainsSqlIntegrations", method: "managedidentities/ListProjectsLocationsGlobalDomainsSqlIntegrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/sqlIntegrations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_global_domains_sql_integrations_match(f) }, { res, mode => distilled.json_body<ListSqlIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1200,7 @@ pub fn list_projects_locations_global_operations(req: ListProjectsLocationsGloba
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.ListProjectsLocationsGlobalOperations", method: "managedidentities/ListProjectsLocationsGlobalOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_global_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1258,7 @@ pub fn list_projects_locations_global_peerings(req: ListProjectsLocationsGlobalP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedidentities.ListProjectsLocationsGlobalPeerings", method: "managedidentities/ListProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+parent}/peerings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<ListPeeringsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1325,7 @@ pub fn patch_projects_locations_global_domains(req: PatchProjectsLocationsGlobal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.PatchProjectsLocationsGlobalDomains", method: "managedidentities/PatchProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["trustHandshakeSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1340,6 +1372,7 @@ pub fn patch_projects_locations_global_domains_backups(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.PatchProjectsLocationsGlobalDomainsBackups", method: "managedidentities/PatchProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1420,7 @@ pub fn patch_projects_locations_global_peerings(req: PatchProjectsLocationsGloba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.PatchProjectsLocationsGlobalPeerings", method: "managedidentities/PatchProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1461,7 @@ pub fn reconfigure_trust_projects_locations_global_domains(req: ReconfigureTrust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.ReconfigureTrustProjectsLocationsGlobalDomains", method: "managedidentities/ReconfigureTrustProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:reconfigureTrust")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reconfigure_trust_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1500,7 @@ pub fn reset_admin_password_projects_locations_global_domains(req: ResetAdminPas
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.ResetAdminPasswordProjectsLocationsGlobalDomains", method: "managedidentities/ResetAdminPasswordProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:resetAdminPassword")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => reset_admin_password_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<ResetAdminPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1504,6 +1540,7 @@ pub fn restore_projects_locations_global_domains(req: RestoreProjectsLocationsGl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.RestoreProjectsLocationsGlobalDomains", method: "managedidentities/RestoreProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:restore")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1581,7 @@ pub fn set_iam_policy_projects_locations_global_domains(req: SetIamPolicyProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.SetIamPolicyProjectsLocationsGlobalDomains", method: "managedidentities/SetIamPolicyProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1622,7 @@ pub fn set_iam_policy_projects_locations_global_domains_backups(req: SetIamPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.SetIamPolicyProjectsLocationsGlobalDomainsBackups", method: "managedidentities/SetIamPolicyProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1663,7 @@ pub fn set_iam_policy_projects_locations_global_peerings(req: SetIamPolicyProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.SetIamPolicyProjectsLocationsGlobalPeerings", method: "managedidentities/SetIamPolicyProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1706,7 @@ pub fn test_iam_permissions_projects_locations_global_domains(req: TestIamPermis
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.TestIamPermissionsProjectsLocationsGlobalDomains", method: "managedidentities/TestIamPermissionsProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1749,7 @@ pub fn test_iam_permissions_projects_locations_global_domains_backups(req: TestI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.TestIamPermissionsProjectsLocationsGlobalDomainsBackups", method: "managedidentities/TestIamPermissionsProjectsLocationsGlobalDomainsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_global_domains_backups_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1792,7 @@ pub fn test_iam_permissions_projects_locations_global_peerings(req: TestIamPermi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.TestIamPermissionsProjectsLocationsGlobalPeerings", method: "managedidentities/TestIamPermissionsProjectsLocationsGlobalPeerings", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_global_peerings_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1796,6 +1839,7 @@ pub fn update_ldapssettings_projects_locations_global_domains(req: UpdateLdapsse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.UpdateLdapssettingsProjectsLocationsGlobalDomains", method: "managedidentities/UpdateLdapssettingsProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}/ldapssettings")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["certificatePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_ldapssettings_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1880,7 @@ pub fn validate_trust_projects_locations_global_domains(req: ValidateTrustProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedidentities.ValidateTrustProjectsLocationsGlobalDomains", method: "managedidentities/ValidateTrustProjectsLocationsGlobalDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedidentities")), ("url.template", .Str("v1/{+name}:validateTrust")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["trustHandshakeSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => validate_trust_projects_locations_global_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

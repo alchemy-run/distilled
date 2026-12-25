@@ -33,6 +33,7 @@ pub fn act_on_subscription(req: ActOnSubscriptionRequest) -> SubscriptionAction
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/action")), ("ticketco.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "ticketco.subscription_id", .Int(req.subscription_id))
     let op = described(distilled.Operation { name: "Ticketco.ActOnSubscription", method: "SubscriptionsV1/ActOnSubscription", system: "ticketco-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => act_on_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn adjust_subscription(req: AdjustSubscriptionRequest) -> SubscriptionAdjust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.AdjustSubscription", method: "SubscriptionsV1/AdjustSubscription", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/adjustments")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adjust_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionAdjustment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn delete_subscription_adjustment(req: DeleteSubscriptionAdjustmentRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteSubscriptionAdjustment", method: "SubscriptionsV1/DeleteSubscriptionAdjustment", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/adjustments")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("emails[]", distilled.told(req.emails_)), ("phones[]", distilled.told(req.phones_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_adjustment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn freeze_subscription(req: FreezeSubscriptionRequest) -> SubscriptionEvent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.FreezeSubscription", method: "SubscriptionsV1/FreezeSubscription", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/freeze")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => freeze_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn get_subscription_adjustment(req: GetSubscriptionAdjustmentRequest) -> Sub
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSubscriptionAdjustment", method: "SubscriptionsV1/GetSubscriptionAdjustment", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/adjustments")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("emails[]", distilled.told(req.emails_)), ("phones[]", distilled.told(req.phones_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_adjustment_match(f) }, { res, mode => distilled.json_body<SubscriptionAdjustment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +196,7 @@ pub fn get_subscription_stats(req: GetSubscriptionStatsRequest) -> Subscriptions
     target.push("/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSubscriptionStats", method: "SubscriptionsV1/GetSubscriptionStats", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/stats")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_stats_match(f) }, { res, mode => distilled.json_body<SubscriptionsStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +224,7 @@ pub fn list_subscription_events(req: ListSubscriptionEventsRequest) -> Subscript
     target.push("/events")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSubscriptionEvents", method: "SubscriptionsV1/ListSubscriptionEvents", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/events")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_events_match(f) }, { res, mode => distilled.json_body<SubscriptionEvents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +251,7 @@ pub fn list_subscription_items(req: ListSubscriptionItemsRequest) -> Items
     target.push("/items")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSubscriptionItems", method: "SubscriptionsV1/ListSubscriptionItems", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/items")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_items_match(f) }, { res, mode => distilled.json_body<Items>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +284,7 @@ pub fn list_subscription_payments(req: ListSubscriptionPaymentsRequest) -> Subsc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSubscriptionPayments", method: "SubscriptionsV1/ListSubscriptionPayments", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/payments")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_payments_match(f) }, { res, mode => distilled.json_body<SubscriptionPayments>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +327,7 @@ pub fn list_subscription_products(req: ListSubscriptionProductsRequest) -> Subsc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSubscriptionProducts", method: "SubscriptionsV1/ListSubscriptionProducts", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/products")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("filter[section_id]", distilled.told(req.filter_section_id_)), ("filter[row]", distilled.told(req.filter_row_)), ("filter[seat]", distilled.told(req.filter_seat_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_products_match(f) }, { res, mode => distilled.json_body<SubscriptionProducts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +357,7 @@ pub fn list_subscription_tiles(req: ListSubscriptionTilesRequest) -> Subscriptio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSubscriptionTiles", method: "SubscriptionsV1/ListSubscriptionTiles", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/tiles")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stubbed", distilled.told(req.stubbed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscription_tiles_match(f) }, { res, mode => distilled.json_body<SubscriptionsTiles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +390,7 @@ pub fn notify_subscription_users(req: NotifySubscriptionUsersRequest) -> Subscri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.NotifySubscriptionUsers", method: "SubscriptionsV1/NotifySubscriptionUsers", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/notify")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_subscription_users_match(f) }, { res, mode => distilled.json_body<SubscriptionNotify>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +421,7 @@ pub fn refund_subscription_payment(req: RefundSubscriptionPaymentRequest) -> Sub
     target.push("/refund")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Ticketco.RefundSubscriptionPayment", method: "SubscriptionsV1/RefundSubscriptionPayment", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/payments/{payment_id}/refund")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone())), ("ticketco.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id)), ("payment_id", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refund_subscription_payment_match(f) }, { res, mode => distilled.json_body<SubscriptionEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +455,7 @@ pub fn update_subscription(req: UpdateSubscriptionRequest) -> SubscriptionEvent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateSubscription", method: "SubscriptionsV1/UpdateSubscription", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { res, mode => distilled.json_body<SubscriptionEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +490,7 @@ pub fn update_subscription_items(req: UpdateSubscriptionItemsRequest) -> Subscri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateSubscriptionItems", method: "SubscriptionsV1/UpdateSubscriptionItems", system: "ticketco-api", attributes: [("url.template", .Str("/subscriptions/v1/{account_id}/{subscription_id}/items")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscription_items_match(f) }, { res, mode => distilled.json_body<SubscriptionUpdate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

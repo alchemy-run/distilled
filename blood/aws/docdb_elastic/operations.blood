@@ -42,6 +42,7 @@ pub fn apply_pending_maintenance_action(req: ApplyPendingMaintenanceActionInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.ApplyPendingMaintenanceAction", method: "DocDBElastic/ApplyPendingMaintenanceAction", system: "aws-api", attributes: [("url.template", .Str("/pending-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_pending_maintenance_action_match(f) }, { res, mode => distilled.json_body<ApplyPendingMaintenanceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn copy_cluster_snapshot(req: CopyClusterSnapshotInput) -> CopyClusterSnapsh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.CopyClusterSnapshot", method: "DocDBElastic/CopyClusterSnapshot", system: "aws-api", attributes: [("url.template", .Str("/cluster-snapshot/{snapshotArn}/copy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotArn", distilled.to_value(req.snapshot_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_cluster_snapshot_match(f) }, { res, mode => distilled.json_body<CopyClusterSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +157,7 @@ pub fn create_cluster(req: CreateClusterInput) -> CreateClusterOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.CreateCluster", method: "DocDBElastic/CreateCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["adminUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn create_cluster_snapshot(req: CreateClusterSnapshotInput) -> CreateCluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.CreateClusterSnapshot", method: "DocDBElastic/CreateClusterSnapshot", system: "aws-api", attributes: [("url.template", .Str("/cluster-snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_snapshot_match(f) }, { res, mode => distilled.json_body<CreateClusterSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn delete_cluster(req: DeleteClusterInput) -> DeleteClusterOutput
     distilled.push_label(mut target, "clusterArn", req.cluster_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.DeleteCluster", method: "DocDBElastic/DeleteCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{clusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn delete_cluster_snapshot(req: DeleteClusterSnapshotInput) -> DeleteCluster
     distilled.push_label(mut target, "snapshotArn", req.snapshot_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.DeleteClusterSnapshot", method: "DocDBElastic/DeleteClusterSnapshot", system: "aws-api", attributes: [("url.template", .Str("/cluster-snapshot/{snapshotArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotArn", distilled.to_value(req.snapshot_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteClusterSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +329,7 @@ pub fn get_cluster(req: GetClusterInput) -> GetClusterOutput
     distilled.push_label(mut target, "clusterArn", req.cluster_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.GetCluster", method: "DocDBElastic/GetCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{clusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_match(f) }, { res, mode => distilled.json_body<GetClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +367,7 @@ pub fn get_cluster_snapshot(req: GetClusterSnapshotInput) -> GetClusterSnapshotO
     distilled.push_label(mut target, "snapshotArn", req.snapshot_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.GetClusterSnapshot", method: "DocDBElastic/GetClusterSnapshot", system: "aws-api", attributes: [("url.template", .Str("/cluster-snapshot/{snapshotArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotArn", distilled.to_value(req.snapshot_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_snapshot_match(f) }, { res, mode => distilled.json_body<GetClusterSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +407,7 @@ pub fn get_pending_maintenance_action(req: GetPendingMaintenanceActionInput) -> 
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.GetPendingMaintenanceAction", method: "DocDBElastic/GetPendingMaintenanceAction", system: "aws-api", attributes: [("url.template", .Str("/pending-action/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pending_maintenance_action_match(f) }, { res, mode => distilled.json_body<GetPendingMaintenanceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +449,7 @@ pub fn list_clusters(req: ListClustersInput) -> ListClustersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.ListClusters", method: "DocDBElastic/ListClusters", system: "aws-api", attributes: [("url.template", .Str("/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +529,7 @@ pub fn list_cluster_snapshots(req: ListClusterSnapshotsInput) -> ListClusterSnap
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.ListClusterSnapshots", method: "DocDBElastic/ListClusterSnapshots", system: "aws-api", attributes: [("url.template", .Str("/cluster-snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.told(req.cluster_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("snapshotType", distilled.told(req.snapshot_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cluster_snapshots_match(f) }, { res, mode => distilled.json_body<ListClusterSnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +603,7 @@ pub fn list_pending_maintenance_actions(req: ListPendingMaintenanceActionsInput)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.ListPendingMaintenanceActions", method: "DocDBElastic/ListPendingMaintenanceActions", system: "aws-api", attributes: [("url.template", .Str("/pending-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pending_maintenance_actions_match(f) }, { res, mode => distilled.json_body<ListPendingMaintenanceActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +672,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.ListTagsForResource", method: "DocDBElastic/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +726,7 @@ pub fn restore_cluster_from_snapshot(req: RestoreClusterFromSnapshotInput) -> Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.RestoreClusterFromSnapshot", method: "DocDBElastic/RestoreClusterFromSnapshot", system: "aws-api", attributes: [("url.template", .Str("/cluster-snapshot/{snapshotArn}/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotArn", distilled.to_value(req.snapshot_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_cluster_from_snapshot_match(f) }, { res, mode => distilled.json_body<RestoreClusterFromSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +767,7 @@ pub fn start_cluster(req: StartClusterInput) -> StartClusterOutput
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.StartCluster", method: "DocDBElastic/StartCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{clusterArn}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_cluster_match(f) }, { res, mode => distilled.json_body<StartClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +807,7 @@ pub fn stop_cluster(req: StopClusterInput) -> StopClusterOutput
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.StopCluster", method: "DocDBElastic/StopCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{clusterArn}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.to_value(req.cluster_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_cluster_match(f) }, { res, mode => distilled.json_body<StopClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +849,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.TagResource", method: "DocDBElastic/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +885,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.UntagResource", method: "DocDBElastic/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +942,7 @@ pub fn update_cluster(req: UpdateClusterInput) -> UpdateClusterOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DocDBElastic.UpdateCluster", method: "DocDBElastic/UpdateCluster", system: "aws-api", attributes: [("url.template", .Str("/cluster/{clusterArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterArn", distilled.to_value(req.cluster_arn))], ["adminUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -30,6 +30,7 @@ pub fn create_waf_profile(req: CreateWafProfileRequest) -> CreateWafProfileRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateWafProfile", method: "WafProfileService/CreateWafProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/wafProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateWafProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_waf_profile(req: DeleteWafProfileRequest) -> DeleteWafProfileRespo
     distilled.push_label(mut target, "wafProfileId", req.waf_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteWafProfile", method: "WafProfileService/DeleteWafProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/wafProfiles/{wafProfileId}")), ("yandex_cloud.waf_profile_id", .Str(req.waf_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("wafProfileId", distilled.to_value(req.waf_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteWafProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_waf_profile(req: GetWafProfileRequest) -> GetWafProfileResponse
     distilled.push_label(mut target, "wafProfileId", req.waf_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetWafProfile", method: "WafProfileService/GetWafProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/wafProfiles/{wafProfileId}")), ("yandex_cloud.waf_profile_id", .Str(req.waf_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("wafProfileId", distilled.to_value(req.waf_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetWafProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn list_waf_profiles(req: ListWafProfilesRequest) -> ListWafProfilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListWafProfiles", method: "WafProfileService/ListWafProfiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/wafProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListWafProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn update_waf_profile(req: UpdateWafProfileRequest) -> UpdateWafProfileRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateWafProfile", method: "WafProfileService/UpdateWafProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/wafProfiles/{wafProfileId}")), ("yandex_cloud.waf_profile_id", .Str(req.waf_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("wafProfileId", distilled.to_value(req.waf_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateWafProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

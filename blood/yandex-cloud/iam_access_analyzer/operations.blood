@@ -27,6 +27,7 @@ pub fn list_subject_access_bindings(req: ListSubjectAccessBindingsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSubjectAccessBindings", method: "AccessAnalyzerService/ListSubjectAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/listSubjectAccessBindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectId", distilled.told(req.subject_id)), ("organizationId", distilled.told(req.organization_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSubjectAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

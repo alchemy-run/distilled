@@ -33,6 +33,7 @@ pub fn create_role(req: CreateRoleRequest) -> Role
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateRole", method: "Roles/CreateRole", system: "braintrust-api", attributes: [("url.template", .Str("/v1/role"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> Role
     distilled.push_label(mut target, "role_id", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteRole", method: "Roles/DeleteRole", system: "braintrust-api", attributes: [("url.template", .Str("/v1/role/{role_id}")), ("braintrust.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn get_role(req: GetRoleRequest) -> GetRoleResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetRole", method: "Roles/GetRole", system: "braintrust-api", attributes: [("url.template", .Str("/v1/role"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("role_name", distilled.told(req.role_name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_match(f) }, { res, mode => distilled.json_body<GetRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn get_role_by_role_id(req: GetRoleByRoleIdRequest) -> Role
     distilled.push_label(mut target, "role_id", req.role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetRoleByRoleId", method: "Roles/GetRoleByRoleId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/role/{role_id}")), ("braintrust.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_by_role_id_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn put_role(req: PutRoleRequest) -> Role
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutRole", method: "Roles/PutRole", system: "braintrust-api", attributes: [("url.template", .Str("/v1/role"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn update_role(req: UpdateRoleRequest) -> Role
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateRole", method: "Roles/UpdateRole", system: "braintrust-api", attributes: [("url.template", .Str("/v1/role/{role_id}")), ("braintrust.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("role_id", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

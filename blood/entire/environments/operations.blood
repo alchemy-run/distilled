@@ -30,6 +30,7 @@ pub fn archive_project_environment(req: ArchiveProjectEnvironmentRequest) -> Env
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.ArchiveProjectEnvironment", method: "Environments/ArchiveProjectEnvironment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}/archive")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn bind_project_environment_runner(req: BindProjectEnvironmentRunnerRequest)
     distilled.push_label(mut target, "service_account_id", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.BindProjectEnvironmentRunner", method: "Environments/BindProjectEnvironmentRunner", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}/runners/{service_account_id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone())), ("entire.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<EnvironmentRunnerBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn create_project_environment(req: CreateProjectEnvironmentRequest) -> Envir
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateProjectEnvironment", method: "Environments/CreateProjectEnvironment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn get_project_environment(req: GetProjectEnvironmentRequest) -> Environment
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectEnvironment", method: "Environments/GetProjectEnvironment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn get_project_environment_version(req: GetProjectEnvironmentVersionRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}/versions/{version}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "entire.version", .Int(req.version))
     let op = described(distilled.Operation { name: "Entire.GetProjectEnvironmentVersion", method: "Environments/GetProjectEnvironmentVersion", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<EnvironmentVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn list_project_environment_runners(req: ListProjectEnvironmentRunnersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectEnvironmentRunners", method: "Environments/ListProjectEnvironmentRunners", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}/runners")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("include_unbound", distilled.told(req.include_unbound))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageEnvironmentRunnerBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn list_project_environments(req: ListProjectEnvironmentsRequest) -> ConfigP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectEnvironments", method: "Environments/ListProjectEnvironments", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("include_archived", distilled.told(req.include_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -261,6 +268,7 @@ pub fn list_project_environment_versions(req: ListProjectEnvironmentVersionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectEnvironmentVersions", method: "Environments/ListProjectEnvironmentVersions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}/versions")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageEnvironmentVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -335,6 +343,7 @@ pub fn replace_project_environment(req: ReplaceProjectEnvironmentRequest) -> Env
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.ReplaceProjectEnvironment", method: "Environments/ReplaceProjectEnvironment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -359,6 +368,7 @@ pub fn unbind_project_environment_runner(req: UnbindProjectEnvironmentRunnerRequ
     distilled.push_label(mut target, "service_account_id", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.UnbindProjectEnvironmentRunner", method: "Environments/UnbindProjectEnvironmentRunner", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/environments/{id}/runners/{service_account_id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone())), ("entire.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

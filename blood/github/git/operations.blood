@@ -26,6 +26,7 @@ pub fn create_blob(req: CreateBlobRequest) -> ShortBlob
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateBlob", method: "Git/CreateBlob", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/blobs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ShortBlob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn create_commit(req: CreateCommitRequest) -> GitCommit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateCommit", method: "Git/CreateCommit", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/commits")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitCommit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn create_ref(req: CreateRefRequest) -> GitRef
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRef", method: "Git/CreateRef", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/refs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn create_tag(req: CreateTagRequest) -> GitTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateTag", method: "Git/CreateTag", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/tags")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn create_tree(req: CreateTreeRequest) -> GitTree
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateTree", method: "Git/CreateTree", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/trees")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitTree>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn delete_ref(req: DeleteRefRequest) -> ()
     distilled.push_label(mut target, "ref", req.ref)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRef", method: "Git/DeleteRef", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/refs/{ref}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn get_blob(req: GetBlobRequest) -> Blob
     distilled.push_label(mut target, "file_sha", req.file_sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetBlob", method: "Git/GetBlob", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/blobs/{file_sha}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.file_sha", .Str(req.file_sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("file_sha", distilled.to_value(req.file_sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Blob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -222,6 +229,7 @@ pub fn get_commit(req: GetCommitRequest) -> GitCommit
     distilled.push_label(mut target, "commit_sha", req.commit_sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCommit", method: "Git/GetCommit", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/commits/{commit_sha}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.commit_sha", .Str(req.commit_sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("commit_sha", distilled.to_value(req.commit_sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitCommit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn get_ref(req: GetRefRequest) -> GitRef
     distilled.push_label(mut target, "ref", req.ref)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRef", method: "Git/GetRef", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/ref/{ref}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -269,6 +278,7 @@ pub fn get_tag(req: GetTagRequest) -> GitTag
     distilled.push_label(mut target, "tag_sha", req.tag_sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetTag", method: "Git/GetTag", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/tags/{tag_sha}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.tag_sha", .Str(req.tag_sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tag_sha", distilled.to_value(req.tag_sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -295,6 +305,7 @@ pub fn get_tree(req: GetTreeRequest) -> GitTree
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetTree", method: "Git/GetTree", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/trees/{tree_sha}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.tree_sha", .Str(req.tree_sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("tree_sha", distilled.to_value(req.tree_sha)), ("recursive", distilled.told(req.recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitTree>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -333,6 +344,7 @@ pub fn list_matching_refs(req: ListMatchingRefsRequest) -> Vec<GitRef>
         distilled.set_fact(mut facts, "github.ref", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "GitHub.ListMatchingRefs", method: "Git/ListMatchingRefs", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<GitRef>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -361,6 +373,7 @@ pub fn update_ref(req: UpdateRefRequest) -> GitRef
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRef", method: "Git/UpdateRef", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/git/refs/{ref}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitRef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

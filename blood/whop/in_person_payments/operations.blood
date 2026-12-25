@@ -33,6 +33,7 @@ pub fn create_card_present_payment_method_type_session(req: CreateCardPresentPay
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateCardPresentPaymentMethodTypeSession", method: "InPersonPayments/CreateCardPresentPaymentMethodTypeSession", system: "whop-api", attributes: [("url.template", .Str("/payment_method_types/card_present/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_card_present_payment_method_type_session_match(f) }, { res, mode => distilled.json_body<CreateCardPresentPaymentMethodTypeSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_card_present_onboarding(req: GetCardPresentOnboardingRequest) -> Card
     distilled.push_query(mut target, "platform", req.platform.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCardPresentOnboarding", method: "InPersonPayments/GetCardPresentOnboarding", system: "whop-api", attributes: [("url.template", .Str("/payment_method_types/card_present/onboarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("platform", distilled.to_value(req.platform))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<CardPresentOnboarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)

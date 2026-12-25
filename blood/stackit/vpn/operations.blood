@@ -40,6 +40,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateGateway", method: "Vpn/CreateGateway", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_match(f) }, { res, mode => distilled.json_body<CreateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_gateway_bgp_filter(req: CreateGatewayBGPFilterRequest) -> BGPFilte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateGatewayBGPFilter", method: "Vpn/CreateGatewayBGPFilter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_bgp_filter_match(f) }, { res, mode => distilled.json_body<BGPFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn create_gateway_bgp_filter_rule(req: CreateGatewayBGPFilterRuleRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}/rules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateGatewayBGPFilterRule", method: "Vpn/CreateGatewayBGPFilterRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_bgp_filter_rule_match(f) }, { res, mode => distilled.json_body<BGPFilterRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn create_gateway_connection(req: CreateGatewayConnectionRequest) -> Connect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/connections")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateGatewayConnection", method: "Vpn/CreateGatewayConnection", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], ["preSharedKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_connection_match(f) }, { res, mode => distilled.json_body<ConnectionResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteGateway", method: "Vpn/DeleteGateway", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +255,7 @@ pub fn delete_gateway_bgp_filter(req: DeleteGatewayBGPFilterRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteGatewayBGPFilter", method: "Vpn/DeleteGatewayBGPFilter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_bgp_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn delete_gateway_bgp_filter_rule(req: DeleteGatewayBGPFilterRuleRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}/rules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteGatewayBGPFilterRule", method: "Vpn/DeleteGatewayBGPFilterRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_bgp_filter_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +331,7 @@ pub fn delete_gateway_connection(req: DeleteGatewayConnectionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/connections/{connectionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteGatewayConnection", method: "Vpn/DeleteGatewayConnection", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +365,7 @@ pub fn get_gateway(req: GetGatewayRequest) -> GetGatewayResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetGateway", method: "Vpn/GetGateway", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_match(f) }, { res, mode => distilled.json_body<GetGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +401,7 @@ pub fn get_gateway_bgp_filter(req: GetGatewayBGPFilterRequest) -> BGPFilter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetGatewayBGPFilter", method: "Vpn/GetGatewayBGPFilter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_bgp_filter_match(f) }, { res, mode => distilled.json_body<BGPFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +439,7 @@ pub fn get_gateway_bgp_filter_rule(req: GetGatewayBGPFilterRuleRequest) -> BGPFi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}/rules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetGatewayBGPFilterRule", method: "Vpn/GetGatewayBGPFilterRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_bgp_filter_rule_match(f) }, { res, mode => distilled.json_body<BGPFilterRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +476,7 @@ pub fn get_gateway_connection(req: GetGatewayConnectionRequest) -> ConnectionRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/connections/{connectionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetGatewayConnection", method: "Vpn/GetGatewayConnection", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_connection_match(f) }, { res, mode => distilled.json_body<ConnectionResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +513,7 @@ pub fn get_gateway_connection_status(req: GetGatewayConnectionStatusRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/connections/{connectionId}/status")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetGatewayConnectionStatus", method: "Vpn/GetGatewayConnectionStatus", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_connection_status_match(f) }, { res, mode => distilled.json_body<ConnectionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +548,7 @@ pub fn get_gateway_status(req: GetGatewayStatusRequest) -> GatewayStatusResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/status")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetGatewayStatus", method: "Vpn/GetGatewayStatus", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gateway_status_match(f) }, { res, mode => distilled.json_body<GatewayStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +585,7 @@ pub fn list_gateway_bgp_filter_rules(req: ListGatewayBGPFilterRulesRequest) -> B
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}/rules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListGatewayBGPFilterRules", method: "Vpn/ListGatewayBGPFilterRules", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_bgp_filter_rules_match(f) }, { res, mode => distilled.json_body<BGPFilterRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +620,7 @@ pub fn list_gateway_bgp_filters(req: ListGatewayBGPFiltersRequest) -> BGPFilterL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListGatewayBGPFilters", method: "Vpn/ListGatewayBGPFilters", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_bgp_filters_match(f) }, { res, mode => distilled.json_body<BGPFilterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +658,7 @@ pub fn list_gateway_connections(req: ListGatewayConnectionsRequest) -> Connectio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/connections")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListGatewayConnections", method: "Vpn/ListGatewayConnections", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_connections_match(f) }, { res, mode => distilled.json_body<ConnectionListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +694,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> GatewayList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListGateways", method: "Vpn/ListGateways", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateways_match(f) }, { res, mode => distilled.json_body<GatewayList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +724,7 @@ pub fn list_plans(req: ListPlansRequest) -> PlanList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/regions/{region}/plans"))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListPlans", method: "Vpn/ListPlans", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_match(f) }, { res, mode => distilled.json_body<PlanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +754,7 @@ pub fn list_quotas(req: ListQuotasRequest) -> QuotaListResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/quotas")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListQuotas", method: "Vpn/ListQuotas", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_quotas_match(f) }, { res, mode => distilled.json_body<QuotaListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +799,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> UpdateGatewayResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateGateway", method: "Vpn/UpdateGateway", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_match(f) }, { res, mode => distilled.json_body<UpdateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +843,7 @@ pub fn update_gateway_bgp_filter(req: UpdateGatewayBGPFilterRequest) -> BGPFilte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateGatewayBGPFilter", method: "Vpn/UpdateGatewayBGPFilter", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_bgp_filter_match(f) }, { res, mode => distilled.json_body<BGPFilter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +892,7 @@ pub fn update_gateway_bgp_filter_rule(req: UpdateGatewayBGPFilterRuleRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/bgp-filters/{filterId}/rules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.filter_id", .Str(req.filter_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateGatewayBGPFilterRule", method: "Vpn/UpdateGatewayBGPFilterRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("filterId", distilled.to_value(req.filter_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_bgp_filter_rule_match(f) }, { res, mode => distilled.json_body<BGPFilterRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +943,7 @@ pub fn update_gateway_connection(req: UpdateGatewayConnectionRequest) -> Connect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/gateways/{gatewayId}/connections/{connectionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.gateway_id", .Str(req.gateway_id.clone())), ("stackit.connection_id", .Str(req.connection_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region", .Str(req.r#region.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateGatewayConnection", method: "Vpn/UpdateGatewayConnection", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("gatewayId", distilled.to_value(req.gateway_id)), ("connectionId", distilled.to_value(req.connection_id))], ["preSharedKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_connection_match(f) }, { res, mode => distilled.json_body<ConnectionResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

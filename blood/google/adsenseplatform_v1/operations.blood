@@ -34,6 +34,7 @@ pub fn close_platforms_accounts(req: ClosePlatformsAccountsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adsenseplatform.ClosePlatformsAccounts", method: "adsenseplatform/ClosePlatformsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+name}:close")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_platforms_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn create_platforms_accounts(req: CreatePlatformsAccountsRequest) -> Account
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adsenseplatform.CreatePlatformsAccounts", method: "adsenseplatform/CreatePlatformsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+parent}/accounts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platforms_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn create_platforms_accounts_events(req: CreatePlatformsAccountsEventsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adsenseplatform.CreatePlatformsAccountsEvents", method: "adsenseplatform/CreatePlatformsAccountsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+parent}/events")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platforms_accounts_events_match(f) }, { res, mode => distilled.json_body<Event>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +170,7 @@ pub fn create_platforms_accounts_sites(req: CreatePlatformsAccountsSitesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adsenseplatform.CreatePlatformsAccountsSites", method: "adsenseplatform/CreatePlatformsAccountsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+parent}/sites")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platforms_accounts_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +205,7 @@ pub fn delete_platforms_accounts_sites(req: DeletePlatformsAccountsSitesRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.DeletePlatformsAccountsSites", method: "adsenseplatform/DeletePlatformsAccountsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_platforms_accounts_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn get_platforms_accounts(req: GetPlatformsAccountsRequest) -> Account
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.GetPlatformsAccounts", method: "adsenseplatform/GetPlatformsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_platforms_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn get_platforms_accounts_sites(req: GetPlatformsAccountsSitesRequest) -> Si
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.GetPlatformsAccountsSites", method: "adsenseplatform/GetPlatformsAccountsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_platforms_accounts_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +307,7 @@ pub fn list_platforms_accounts(req: ListPlatformsAccountsRequest) -> ListAccount
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.ListPlatformsAccounts", method: "adsenseplatform/ListPlatformsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+parent}/accounts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +361,7 @@ pub fn list_platforms_accounts_sites(req: ListPlatformsAccountsSitesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.ListPlatformsAccountsSites", method: "adsenseplatform/ListPlatformsAccountsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+parent}/sites")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_accounts_sites_match(f) }, { res, mode => distilled.json_body<ListSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn lookup_platforms_accounts(req: LookupPlatformsAccountsRequest) -> LookupA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.LookupPlatformsAccounts", method: "adsenseplatform/LookupPlatformsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+parent}/accounts:lookup")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("creationRequestId", distilled.told(req.creation_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_platforms_accounts_match(f) }, { res, mode => distilled.json_body<LookupAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +450,7 @@ pub fn request_review_platforms_accounts_sites(req: RequestReviewPlatformsAccoun
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Adsenseplatform.RequestReviewPlatformsAccountsSites", method: "adsenseplatform/RequestReviewPlatformsAccountsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("adsenseplatform")), ("url.template", .Str("v1/{+name}:requestReview")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_review_platforms_accounts_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

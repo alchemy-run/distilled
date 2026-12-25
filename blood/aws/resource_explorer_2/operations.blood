@@ -42,6 +42,7 @@ pub fn associate_default_view(req: AssociateDefaultViewInput) -> AssociateDefaul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.AssociateDefaultView", method: "ResourceExplorer2/AssociateDefaultView", system: "aws-api", attributes: [("url.template", .Str("/AssociateDefaultView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_default_view_match(f) }, { res, mode => distilled.json_body<AssociateDefaultViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn batch_get_view(req: BatchGetViewInput) -> BatchGetViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.BatchGetView", method: "ResourceExplorer2/BatchGetView", system: "aws-api", attributes: [("url.template", .Str("/BatchGetView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Filters"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_view_match(f) }, { res, mode => distilled.json_body<BatchGetViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +163,7 @@ pub fn create_index(req: CreateIndexInput) -> CreateIndexOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.CreateIndex", method: "ResourceExplorer2/CreateIndex", system: "aws-api", attributes: [("url.template", .Str("/CreateIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { res, mode => distilled.json_body<CreateIndexOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn create_resource_explorer_setup(req: CreateResourceExplorerSetupInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.CreateResourceExplorerSetup", method: "ResourceExplorer2/CreateResourceExplorerSetup", system: "aws-api", attributes: [("url.template", .Str("/CreateResourceExplorerSetup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_explorer_setup_match(f) }, { res, mode => distilled.json_body<CreateResourceExplorerSetupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +273,7 @@ pub fn create_view(req: CreateViewInput) -> CreateViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.CreateView", method: "ResourceExplorer2/CreateView", system: "aws-api", attributes: [("url.template", .Str("/CreateView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Filters", "Tags"], ["Filters"], []) }
     match move distilled.execute(op, to, call, { f => create_view_match(f) }, { res, mode => distilled.json_body<CreateViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +326,7 @@ pub fn delete_index(req: DeleteIndexInput) -> DeleteIndexOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.DeleteIndex", method: "ResourceExplorer2/DeleteIndex", system: "aws-api", attributes: [("url.template", .Str("/DeleteIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { res, mode => distilled.json_body<DeleteIndexOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +371,7 @@ pub fn delete_resource_explorer_setup(req: DeleteResourceExplorerSetupInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.DeleteResourceExplorerSetup", method: "ResourceExplorer2/DeleteResourceExplorerSetup", system: "aws-api", attributes: [("url.template", .Str("/DeleteResourceExplorerSetup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_explorer_setup_match(f) }, { res, mode => distilled.json_body<DeleteResourceExplorerSetupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +419,7 @@ pub fn delete_view(req: DeleteViewInput) -> DeleteViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.DeleteView", method: "ResourceExplorer2/DeleteView", system: "aws-api", attributes: [("url.template", .Str("/DeleteView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_view_match(f) }, { res, mode => distilled.json_body<DeleteViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -454,6 +462,7 @@ pub fn disassociate_default_view(req: DisassociateDefaultViewRequest) -> ()
     let target: str = "/DisassociateDefaultView"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.DisassociateDefaultView", method: "ResourceExplorer2/DisassociateDefaultView", system: "aws-api", attributes: [("url.template", .Str("/DisassociateDefaultView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_default_view_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +499,7 @@ pub fn get_account_level_service_configuration(req: GetAccountLevelServiceConfig
     let target: str = "/GetAccountLevelServiceConfiguration"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetAccountLevelServiceConfiguration", method: "ResourceExplorer2/GetAccountLevelServiceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetAccountLevelServiceConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_level_service_configuration_match(f) }, { res, mode => distilled.json_body<GetAccountLevelServiceConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +537,7 @@ pub fn get_default_view(req: GetDefaultViewRequest) -> GetDefaultViewOutput
     let target: str = "/GetDefaultView"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetDefaultView", method: "ResourceExplorer2/GetDefaultView", system: "aws-api", attributes: [("url.template", .Str("/GetDefaultView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_view_match(f) }, { res, mode => distilled.json_body<GetDefaultViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -564,6 +575,7 @@ pub fn get_index(req: GetIndexRequest) -> GetIndexOutput
     let target: str = "/GetIndex"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetIndex", method: "ResourceExplorer2/GetIndex", system: "aws-api", attributes: [("url.template", .Str("/GetIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { res, mode => distilled.json_body<GetIndexOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +622,7 @@ pub fn get_managed_view(req: GetManagedViewInput) -> GetManagedViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetManagedView", method: "ResourceExplorer2/GetManagedView", system: "aws-api", attributes: [("url.template", .Str("/GetManagedView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Filters"], []) }
     match move distilled.execute(op, to, call, { f => get_managed_view_match(f) }, { res, mode => distilled.json_body<GetManagedViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +670,7 @@ pub fn get_resource_explorer_setup(req: GetResourceExplorerSetupInput) -> GetRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetResourceExplorerSetup", method: "ResourceExplorer2/GetResourceExplorerSetup", system: "aws-api", attributes: [("url.template", .Str("/GetResourceExplorerSetup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Filters"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_explorer_setup_match(f) }, { res, mode => distilled.json_body<GetResourceExplorerSetupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +742,7 @@ pub fn get_service_index(req: GetServiceIndexRequest) -> GetServiceIndexOutput
     let target: str = "/GetServiceIndex"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetServiceIndex", method: "ResourceExplorer2/GetServiceIndex", system: "aws-api", attributes: [("url.template", .Str("/GetServiceIndex"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_index_match(f) }, { res, mode => distilled.json_body<GetServiceIndexOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +786,7 @@ pub fn get_service_view(req: GetServiceViewInput) -> GetServiceViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetServiceView", method: "ResourceExplorer2/GetServiceView", system: "aws-api", attributes: [("url.template", .Str("/GetServiceView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Filters"], []) }
     match move distilled.execute(op, to, call, { f => get_service_view_match(f) }, { res, mode => distilled.json_body<GetServiceViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +831,7 @@ pub fn get_view(req: GetViewInput) -> GetViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.GetView", method: "ResourceExplorer2/GetView", system: "aws-api", attributes: [("url.template", .Str("/GetView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Filters", "Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_view_match(f) }, { res, mode => distilled.json_body<GetViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +877,7 @@ pub fn list_indexes(req: ListIndexesInput) -> ListIndexesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListIndexes", method: "ResourceExplorer2/ListIndexes", system: "aws-api", attributes: [("url.template", .Str("/ListIndexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indexes_match(f) }, { res, mode => distilled.json_body<ListIndexesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +955,7 @@ pub fn list_indexes_for_members(req: ListIndexesForMembersInput) -> ListIndexesF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListIndexesForMembers", method: "ResourceExplorer2/ListIndexesForMembers", system: "aws-api", attributes: [("url.template", .Str("/ListIndexesForMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indexes_for_members_match(f) }, { res, mode => distilled.json_body<ListIndexesForMembersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1036,7 @@ pub fn list_managed_views(req: ListManagedViewsInput) -> ListManagedViewsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListManagedViews", method: "ResourceExplorer2/ListManagedViews", system: "aws-api", attributes: [("url.template", .Str("/ListManagedViews"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_views_match(f) }, { res, mode => distilled.json_body<ListManagedViewsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1120,7 @@ pub fn list_resources(req: ListResourcesInput) -> ListResourcesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListResources", method: "ResourceExplorer2/ListResources", system: "aws-api", attributes: [("url.template", .Str("/ListResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Filters"], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<ListResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1199,7 @@ pub fn list_service_indexes(req: ListServiceIndexesInput) -> ListServiceIndexesO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListServiceIndexes", method: "ResourceExplorer2/ListServiceIndexes", system: "aws-api", attributes: [("url.template", .Str("/ListServiceIndexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_indexes_match(f) }, { res, mode => distilled.json_body<ListServiceIndexesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1275,7 @@ pub fn list_service_views(req: ListServiceViewsInput) -> ListServiceViewsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListServiceViews", method: "ResourceExplorer2/ListServiceViews", system: "aws-api", attributes: [("url.template", .Str("/ListServiceViews"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_views_match(f) }, { res, mode => distilled.json_body<ListServiceViewsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1350,7 @@ pub fn list_streaming_access_for_services(req: ListStreamingAccessForServicesInp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListStreamingAccessForServices", method: "ResourceExplorer2/ListStreamingAccessForServices", system: "aws-api", attributes: [("url.template", .Str("/ListStreamingAccessForServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streaming_access_for_services_match(f) }, { res, mode => distilled.json_body<ListStreamingAccessForServicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1425,7 @@ pub fn list_supported_resource_types(req: ListSupportedResourceTypesInput) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListSupportedResourceTypes", method: "ResourceExplorer2/ListSupportedResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/ListSupportedResourceTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supported_resource_types_match(f) }, { res, mode => distilled.json_body<ListSupportedResourceTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1498,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListTagsForResource", method: "ResourceExplorer2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1522,6 +1548,7 @@ pub fn list_views(req: ListViewsInput) -> ListViewsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.ListViews", method: "ResourceExplorer2/ListViews", system: "aws-api", attributes: [("url.template", .Str("/ListViews"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_views_match(f) }, { res, mode => distilled.json_body<ListViewsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1640,7 @@ pub fn search(req: SearchInput) -> SearchOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.Search", method: "ResourceExplorer2/Search", system: "aws-api", attributes: [("url.template", .Str("/Search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["QueryString"], [], []) }
     match move distilled.execute(op, to, call, { f => search_match(f) }, { res, mode => distilled.json_body<SearchOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1722,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.TagResource", method: "ResourceExplorer2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1765,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.UntagResource", method: "ResourceExplorer2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1849,7 @@ pub fn update_index_type(req: UpdateIndexTypeInput) -> UpdateIndexTypeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.UpdateIndexType", method: "ResourceExplorer2/UpdateIndexType", system: "aws-api", attributes: [("url.template", .Str("/UpdateIndexType"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_type_match(f) }, { res, mode => distilled.json_body<UpdateIndexTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1899,7 @@ pub fn update_view(req: UpdateViewInput) -> UpdateViewOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceExplorer2.UpdateView", method: "ResourceExplorer2/UpdateView", system: "aws-api", attributes: [("url.template", .Str("/UpdateView"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Filters"], ["Filters"], []) }
     match move distilled.execute(op, to, call, { f => update_view_match(f) }, { res, mode => distilled.json_body<UpdateViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

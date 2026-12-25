@@ -37,6 +37,7 @@ pub fn approve_pipeline_connection(req: ApprovePipelineConnectionRequest) -> App
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ApprovePipelineConnection", method: "Azuredatatransfer/ApprovePipelineConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}/approveConnection")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => approve_pipeline_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn connections_create_or_update(req: ConnectionsCreateOrUpdateRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ConnectionsCreateOrUpdate", method: "Azuredatatransfer/ConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => connections_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +112,7 @@ pub fn connections_link(req: ConnectionsLinkRequest) -> ConnectionsLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ConnectionsLink", method: "Azuredatatransfer/ConnectionsLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/link")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => connections_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +140,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> DeleteConnectionRespon
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.DeleteConnection", method: "Azuredatatransfer/DeleteConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn delete_flow(req: DeleteFlowRequest) -> DeleteFlowResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.DeleteFlow", method: "Azuredatatransfer/DeleteFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_flow_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +198,7 @@ pub fn delete_pipeline(req: DeletePipelineRequest) -> DeletePipelineResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.DeletePipeline", method: "Azuredatatransfer/DeletePipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_pipeline_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -224,6 +230,7 @@ pub fn disable_flow(req: DisableFlowRequest) -> DisableFlowResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.DisableFlow", method: "Azuredatatransfer/DisableFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/disable")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => disable_flow_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -255,6 +262,7 @@ pub fn enable_flow(req: EnableFlowRequest) -> EnableFlowResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.EnableFlow", method: "Azuredatatransfer/EnableFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/enable")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enable_flow_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -293,6 +301,7 @@ pub fn execute_pipeline_action(req: ExecutePipelineActionRequest) -> ExecutePipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ExecutePipelineAction", method: "Azuredatatransfer/ExecutePipelineAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}/executeAction")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => execute_pipeline_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -333,6 +342,7 @@ pub fn flows_create_or_update(req: FlowsCreateOrUpdateRequest) -> FlowsCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.FlowsCreateOrUpdate", method: "Azuredatatransfer/FlowsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], ["passphrase"], ["passphrase"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => flows_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +381,7 @@ pub fn flows_link(req: FlowsLinkRequest) -> FlowsLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.FlowsLink", method: "Azuredatatransfer/FlowsLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/link")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => flows_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -402,6 +413,7 @@ pub fn generate_flow_passphrase(req: GenerateFlowPassphraseRequest) -> GenerateF
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GenerateFlowPassphrase", method: "Azuredatatransfer/GenerateFlowPassphrase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/generatePassphrase")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_flow_passphrase_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -422,6 +434,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetConnection", method: "Azuredatatransfer/GetConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -444,6 +457,7 @@ pub fn get_flow(req: GetFlowRequest) -> GetFlowResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetFlow", method: "Azuredatatransfer/GetFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -467,6 +481,7 @@ pub fn get_flow_destination_endpoint_ports(req: GetFlowDestinationEndpointPortsR
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetFlowDestinationEndpointPorts", method: "Azuredatatransfer/GetFlowDestinationEndpointPorts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/getDestinationEndpointPorts")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDestinationEndpointPortsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -490,6 +505,7 @@ pub fn get_flow_destination_endpoints(req: GetFlowDestinationEndpointsRequest) -
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetFlowDestinationEndpoints", method: "Azuredatatransfer/GetFlowDestinationEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/getDestinationEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDestinationEndpointsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -513,6 +529,7 @@ pub fn get_flow_source_addresses(req: GetFlowSourceAddressesRequest) -> StreamSo
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetFlowSourceAddresses", method: "Azuredatatransfer/GetFlowSourceAddresses", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/getSourceAddresses")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StreamSourceAddresses>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -536,6 +553,7 @@ pub fn get_flow_stream_connection_string(req: GetFlowStreamConnectionStringReque
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetFlowStreamConnectionString", method: "Azuredatatransfer/GetFlowStreamConnectionString", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/getStreamConnectionString")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStreamConnectionStringResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -556,6 +574,7 @@ pub fn get_pipeline(req: GetPipelineRequest) -> GetPipelineResponse
     distilled.push_query(mut target, "api-version", "2025-05-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azuredatatransfer.GetPipeline", method: "Azuredatatransfer/GetPipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -580,6 +599,7 @@ pub fn list_azure_data_transfer_approved_schemas(req: ListAzureDataTransferAppro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListAzureDataTransferApprovedSchemas", method: "Azuredatatransfer/ListAzureDataTransferApprovedSchemas", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureDataTransfer/listApprovedSchemas")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemasListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -600,6 +620,7 @@ pub fn list_connection_by_resource_group(req: ListConnectionByResourceGroupReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListConnectionByResourceGroup", method: "Azuredatatransfer/ListConnectionByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -652,6 +673,7 @@ pub fn list_connection_by_subscription(req: ListConnectionBySubscriptionRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListConnectionBySubscription", method: "Azuredatatransfer/ListConnectionBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/connections")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -708,6 +730,7 @@ pub fn list_flow_by_connection(req: ListFlowByConnectionRequest) -> FlowListResu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListFlowByConnection", method: "Azuredatatransfer/ListFlowByConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("nextLink", distilled.told(req.next_link))], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FlowListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +792,7 @@ pub fn list_list_flows_by_pipeline(req: ListListFlowsByPipelineRequest) -> ListF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListListFlowsByPipeline", method: "Azuredatatransfer/ListListFlowsByPipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}/listFlows")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListFlowsByPipelineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -791,6 +815,7 @@ pub fn list_list_pending_connections(req: ListListPendingConnectionsRequest) -> 
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListListPendingConnections", method: "Azuredatatransfer/ListListPendingConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/listPendingConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PendingConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -847,6 +872,7 @@ pub fn list_list_pending_flows(req: ListListPendingFlowsRequest) -> PendingFlowL
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListListPendingFlows", method: "Azuredatatransfer/ListListPendingFlows", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/listPendingFlows")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("nextLink", distilled.told(req.next_link))], [], ["passphrase"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PendingFlowListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -917,6 +943,7 @@ pub fn list_list_schemas(req: ListListSchemasRequest) -> SchemasListResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListListSchemas", method: "Azuredatatransfer/ListListSchemas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}/listSchemas")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemasListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -933,6 +960,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListOperations", method: "Azuredatatransfer/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureDataTransfer/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -987,6 +1015,7 @@ pub fn list_pipeline_by_resource_group(req: ListPipelineByResourceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListPipelineByResourceGroup", method: "Azuredatatransfer/ListPipelineByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1039,6 +1068,7 @@ pub fn list_pipeline_by_subscription(req: ListPipelineBySubscriptionRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-21")? }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ListPipelineBySubscription", method: "Azuredatatransfer/ListPipelineBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureDataTransfer/pipelines")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1111,6 +1141,7 @@ pub fn pipelines_create_or_update(req: PipelinesCreateOrUpdateRequest) -> Pipeli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.PipelinesCreateOrUpdate", method: "Azuredatatransfer/PipelinesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pipelines_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1147,6 +1178,7 @@ pub fn reject_pipeline_connection(req: RejectPipelineConnectionRequest) -> Rejec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.RejectPipelineConnection", method: "Azuredatatransfer/RejectPipelineConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}/rejectConnection")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => reject_pipeline_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1184,6 +1216,7 @@ pub fn set_flow_destination_endpoint_ports(req: SetFlowDestinationEndpointPortsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.SetFlowDestinationEndpointPorts", method: "Azuredatatransfer/SetFlowDestinationEndpointPorts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/setDestinationEndpointPorts")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => set_flow_destination_endpoint_ports_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1221,6 +1254,7 @@ pub fn set_flow_destination_endpoints(req: SetFlowDestinationEndpointsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.SetFlowDestinationEndpoints", method: "Azuredatatransfer/SetFlowDestinationEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/setDestinationEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => set_flow_destination_endpoints_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1258,6 +1292,7 @@ pub fn set_flow_passphrase(req: SetFlowPassphraseRequest) -> SetFlowPassphraseRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.SetFlowPassphrase", method: "Azuredatatransfer/SetFlowPassphrase", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/setPassphrase")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => set_flow_passphrase_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1295,6 +1330,7 @@ pub fn set_flow_source_addresses(req: SetFlowSourceAddressesRequest) -> SetFlowS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.SetFlowSourceAddresses", method: "Azuredatatransfer/SetFlowSourceAddresses", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}/setSourceAddresses")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => set_flow_source_addresses_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1330,6 +1366,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.UpdateConnection", method: "Azuredatatransfer/UpdateConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1367,6 +1404,7 @@ pub fn update_flow(req: UpdateFlowRequest) -> UpdateFlowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.UpdateFlow", method: "Azuredatatransfer/UpdateFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/connections/{connectionName}/flows/{flowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone())), ("azure.flow_name", .Str(req.flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("connectionName", distilled.to_value(req.connection_name)), ("flowName", distilled.to_value(req.flow_name))], [], ["passphrase"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_flow_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1404,6 +1442,7 @@ pub fn update_pipeline(req: UpdatePipelineRequest) -> UpdatePipelineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.UpdatePipeline", method: "Azuredatatransfer/UpdatePipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureDataTransfer/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_pipeline_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1434,6 +1473,7 @@ pub fn validate_azure_data_transfer_schema(req: ValidateAzureDataTransferSchemaR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azuredatatransfer.ValidateAzureDataTransferSchema", method: "Azuredatatransfer/ValidateAzureDataTransferSchema", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureDataTransfer/validateSchema")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureDataTransfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateSchemaResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

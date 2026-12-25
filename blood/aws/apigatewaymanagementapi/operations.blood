@@ -28,6 +28,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> ()
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ApiGatewayManagementApi.DeleteConnection", method: "ApiGatewayManagementApi/DeleteConnection", system: "aws-api", attributes: [("url.template", .Str("/@connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ApiGatewayManagementApi.GetConnection", method: "ApiGatewayManagementApi/GetConnection", system: "aws-api", attributes: [("url.template", .Str("/@connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn post_to_connection(req: PostToConnectionRequest) -> ()
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ApiGatewayManagementApi.PostToConnection", method: "ApiGatewayManagementApi/PostToConnection", system: "aws-api", attributes: [("url.template", .Str("/@connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_to_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

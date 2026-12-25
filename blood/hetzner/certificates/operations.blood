@@ -33,6 +33,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> CreateCertificateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateCertificate", method: "Certificates/CreateCertificate", system: "hetzner-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["private_key"], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/certificates/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteCertificate", method: "Certificates/DeleteCertificate", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/certificates/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetCertificate", method: "Certificates/GetCertificate", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListCertificates", method: "Certificates/ListCertificates", system: "hetzner-api", attributes: [("url.template", .Str("/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("name", distilled.told(req.name)), ("label_selector", distilled.told(req.label_selector)), ("type", distilled.told(req.r#type)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn update_certificate(req: UpdateCertificateRequest) -> UpdateCertificateRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/certificates/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateCertificate", method: "Certificates/UpdateCertificate", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

@@ -35,6 +35,7 @@ pub fn delete_tags_for_account(req: DeleteTagsForAccountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTagsForAccount", method: "Tags/DeleteTagsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_for_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn delete_tags_for_zone(req: DeleteTagsForZoneRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTagsForZone", method: "Tags/DeleteTagsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/tags")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_for_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ priv fn get_summary_linked(req: GetSummaryRequest) -> (Option<Vec<TagKeySummary>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSummary", method: "Tags/GetSummary", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags/summary")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => get_summary_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -165,6 +168,7 @@ pub fn get_tags_for_account(req: GetTagsForAccountRequest) -> Option<TaggedResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTagsForAccount", method: "Tags/GetTagsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("resource_id", distilled.to_value(req.resource_id)), ("resource_type", distilled.to_value(req.resource_type)), ("worker_id", distilled.told(req.worker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_for_account_match(f) }, { res, mode => distilled.json_body<Option<TaggedResourceObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn get_tags_for_zone(req: GetTagsForZoneRequest) -> Option<TaggedResourceObj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTagsForZone", method: "Tags/GetTagsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/tags")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("resource_id", distilled.to_value(req.resource_id)), ("resource_type", distilled.to_value(req.resource_type)), ("access_application_id", distilled.told(req.access_application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tags_for_zone_match(f) }, { res, mode => distilled.json_body<Option<TaggedResourceObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ priv fn list_keys_linked(req: ListKeysRequest) -> (Option<Vec<str>>, Option<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListKeys", method: "Tags/ListKeys", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags/keys")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_keys_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -304,6 +310,7 @@ priv fn list_resources_linked(req: ListResourcesRequest) -> (Option<Vec<TaggedRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListResources", method: "Tags/ListResources", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags/resources")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("include_navigation", distilled.told(req.include_navigation)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name)), ("id", distilled.told(req.id)), ("case_insensitive", distilled.told(req.case_insensitive)), ("tag", distilled.told(req.tag)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_resources_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -376,6 +383,7 @@ priv fn list_suggestions_linked(req: ListSuggestionsRequest) -> (Option<Vec<TagS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSuggestions", method: "Tags/ListSuggestions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags/suggestions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("kind", distilled.to_value(req.kind)), ("key", distilled.told(req.key)), ("q", distilled.to_value(req.q)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_suggestions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -451,6 +459,7 @@ priv fn list_values_linked(req: ListValuesRequest) -> (Option<Vec<str>>, Option<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListValues", method: "Tags/ListValues", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags/values/{tag_key}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tag_key", .Str(req.tag_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tag_key", distilled.to_value(req.tag_key)), ("type", distilled.told(req.r#type)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_values_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -529,6 +538,7 @@ pub fn update_tags_for_account(req: UpdateTagsForAccountRequest) -> Option<Tagge
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateTagsForAccount", method: "Tags/UpdateTagsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/tags")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tags_for_account_match(f) }, { res, mode => distilled.json_body<Option<TaggedResourceObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +580,7 @@ pub fn update_tags_for_zone(req: UpdateTagsForZoneRequest) -> Option<TaggedResou
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateTagsForZone", method: "Tags/UpdateTagsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/tags")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tags_for_zone_match(f) }, { res, mode => distilled.json_body<Option<TaggedResourceObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

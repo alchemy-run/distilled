@@ -33,6 +33,7 @@ pub fn delete_project_repository_file(req: DeleteProjectRepositoryFileRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRepositoryFile", method: "GitLabFiles/DeleteProjectRepositoryFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/files/{file_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_path", distilled.to_value(req.file_path)), ("branch", distilled.to_value(req.branch)), ("commit_message", distilled.to_value(req.commit_message)), ("start_branch", distilled.told(req.start_branch)), ("author_email", distilled.told(req.author_email)), ("author_name", distilled.told(req.author_name)), ("last_commit_id", distilled.told(req.last_commit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn get_project_repository_file(req: GetProjectRepositoryFileRequest) -> ()
     distilled.push_query(mut target, "ref", req.ref)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryFile", method: "GitLabFiles/GetProjectRepositoryFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/files/{file_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_path", distilled.to_value(req.file_path)), ("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn get_project_repository_file_blame(req: GetProjectRepositoryFileBlameReque
     distilled.push_query(mut target, "range[end]", "${req.range_end_}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryFileBlame", method: "GitLabFiles/GetProjectRepositoryFileBlame", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/files/{file_path}/blame")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_path", distilled.to_value(req.file_path)), ("ref", distilled.to_value(req.ref)), ("range", distilled.told(req.range)), ("range[start]", distilled.to_value(req.range_start_)), ("range[end]", distilled.to_value(req.range_end_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesBlameRange>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn get_project_repository_file_raw(req: GetProjectRepositoryFileRawRequest, 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryFileRaw", method: "GitLabFiles/GetProjectRepositoryFileRaw", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/files/{file_path}/raw")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_path", distilled.to_value(req.file_path)), ("ref", distilled.told(req.ref)), ("lfs", distilled.told(req.lfs))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -155,6 +159,7 @@ pub fn put_project_repository_file(req: PutProjectRepositoryFileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectRepositoryFile", method: "GitLabFiles/PutProjectRepositoryFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/files/{file_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_path", distilled.to_value(req.file_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -188,6 +193,7 @@ pub fn update_project_repository_file(req: UpdateProjectRepositoryFileRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectRepositoryFile", method: "GitLabFiles/UpdateProjectRepositoryFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/files/{file_path}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_path", distilled.to_value(req.file_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

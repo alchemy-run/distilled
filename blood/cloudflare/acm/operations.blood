@@ -31,6 +31,7 @@ pub fn create_custom_trust_store(req: CreateCustomTrustStoreRequest) -> CreateCu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomTrustStore", method: "Acm/CreateCustomTrustStore", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/acm/custom_trust_store")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_trust_store_match(f) }, { res, mode => distilled.json_body<CreateCustomTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn delete_custom_trust_store(req: DeleteCustomTrustStoreRequest) -> DeleteCu
     distilled.push_label(mut target, "custom_origin_trust_store_id", req.custom_origin_trust_store_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomTrustStore", method: "Acm/DeleteCustomTrustStore", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/acm/custom_trust_store/{custom_origin_trust_store_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_origin_trust_store_id", .Str(req.custom_origin_trust_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_origin_trust_store_id", distilled.to_value(req.custom_origin_trust_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_trust_store_match(f) }, { res, mode => distilled.json_body<DeleteCustomTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn edit_total_tls(req: EditTotalTlsRequest) -> EditTotalTlsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTotalTls", method: "Acm/EditTotalTls", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/acm/total_tls")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_total_tls_match(f) }, { res, mode => distilled.json_body<EditTotalTlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn get_custom_trust_store(req: GetCustomTrustStoreRequest) -> GetCustomTrust
     distilled.push_label(mut target, "custom_origin_trust_store_id", req.custom_origin_trust_store_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomTrustStore", method: "Acm/GetCustomTrustStore", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/acm/custom_trust_store/{custom_origin_trust_store_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_origin_trust_store_id", .Str(req.custom_origin_trust_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_origin_trust_store_id", distilled.to_value(req.custom_origin_trust_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_trust_store_match(f) }, { res, mode => distilled.json_body<GetCustomTrustStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +166,7 @@ pub fn get_total_tls(req: GetTotalTlsRequest) -> GetTotalTlsResponse
     target.push("/acm/total_tls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTotalTls", method: "Acm/GetTotalTls", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/acm/total_tls")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_total_tls_match(f) }, { res, mode => distilled.json_body<GetTotalTlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +210,7 @@ priv fn list_custom_trust_store_linked(req: ListCustomTrustStoreRequest) -> (Opt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomTrustStore", method: "Acm/ListCustomTrustStore", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/acm/custom_trust_store")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_trust_store_match(f) }, { res, mode => list_custom_trust_store_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

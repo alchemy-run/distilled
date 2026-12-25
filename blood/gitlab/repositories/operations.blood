@@ -29,6 +29,7 @@ pub fn create_project_repository_blobs_batch(req: CreateProjectRepositoryBlobsBa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRepositoryBlobsBatch", method: "GitLabRepositories/CreateProjectRepositoryBlobsBatch", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/blobs/batch")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesBatchBlob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_project_repository_changelog(req: CreateProjectRepositoryChangelog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRepositoryChangelog", method: "GitLabRepositories/CreateProjectRepositoryChangelog", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/changelog")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -103,6 +105,7 @@ pub fn get_project_repository_archive(req: GetProjectRepositoryArchiveRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryArchive", method: "GitLabRepositories/GetProjectRepositoryArchive", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/archive")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha", distilled.told(req.sha)), ("ref_type", distilled.told(req.ref_type)), ("format", distilled.told(req.format)), ("path", distilled.told(req.path)), ("include_lfs_blobs", distilled.told(req.include_lfs_blobs)), ("exclude_paths", distilled.told(req.exclude_paths))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn get_project_repository_blob(req: GetProjectRepositoryBlobRequest) -> ()
     distilled.push_label(mut target, "sha", req.sha)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryBlob", method: "GitLabRepositories/GetProjectRepositoryBlob", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/blobs/{sha}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn get_project_repository_blob_raw(req: GetProjectRepositoryBlobRawRequest) 
     target.push("/raw")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryBlobRaw", method: "GitLabRepositories/GetProjectRepositoryBlobRaw", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/blobs/{sha}/raw")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -175,6 +180,7 @@ priv fn get_project_repository_changed_paths_linked(req: GetProjectRepositoryCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryChangedPaths", method: "GitLabRepositories/GetProjectRepositoryChangedPaths", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/changed_paths")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("find_renames", distilled.told(req.find_renames)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_changed_paths_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -258,6 +264,7 @@ pub fn get_project_repository_changelog(req: GetProjectRepositoryChangelogReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryChangelog", method: "GitLabRepositories/GetProjectRepositoryChangelog", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/changelog")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.to_value(req.version)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("date", distilled.told(req.date)), ("trailer", distilled.told(req.trailer)), ("config_file", distilled.told(req.config_file)), ("config_file_ref", distilled.told(req.config_file_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesChangelog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -304,6 +311,7 @@ pub fn get_project_repository_compare(req: GetProjectRepositoryCompareRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryCompare", method: "GitLabRepositories/GetProjectRepositoryCompare", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/compare")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("from_project_id", distilled.told(req.from_project_id)), ("straight", distilled.told(req.straight)), ("unidiff", distilled.told(req.unidiff))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCompare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -339,6 +347,7 @@ priv fn get_project_repository_contributors_linked(req: GetProjectRepositoryCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryContributors", method: "GitLabRepositories/GetProjectRepositoryContributors", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/contributors")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("ref", distilled.told(req.ref)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_contributors_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -410,6 +419,7 @@ priv fn get_project_repository_diff_stats_linked(req: GetProjectRepositoryDiffSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryDiffStats", method: "GitLabRepositories/GetProjectRepositoryDiffStats", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/diff_stats")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_diff_stats_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -479,6 +489,7 @@ pub fn get_project_repository_diverging_commits(req: GetProjectRepositoryDivergi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryDivergingCommits", method: "GitLabRepositories/GetProjectRepositoryDivergingCommits", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/diverging_commits")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("max_count", distilled.told(req.max_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesDivergingCommitCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -501,6 +512,7 @@ pub fn get_project_repository_health(req: GetProjectRepositoryHealthRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryHealth", method: "GitLabRepositories/GetProjectRepositoryHealth", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/health")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("generate", distilled.told(req.generate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRepositoryHealth>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -521,6 +533,7 @@ pub fn get_project_repository_merge_base(req: GetProjectRepositoryMergeBaseReque
     if parts.len() > 0 { distilled.push_query(mut target, "refs", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryMergeBase", method: "GitLabRepositories/GetProjectRepositoryMergeBase", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/merge_base")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("refs", distilled.to_value(req.refs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCommit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -565,6 +578,7 @@ priv fn get_project_repository_tree_linked(req: GetProjectRepositoryTreeRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRepositoryTree", method: "GitLabRepositories/GetProjectRepositoryTree", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository/tree")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("ref", distilled.told(req.ref)), ("path", distilled.told(req.path)), ("recursive", distilled.told(req.recursive)), ("with_last_commit", distilled.told(req.with_last_commit)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("pagination", distilled.told(req.pagination)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_repository_tree_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

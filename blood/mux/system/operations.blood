@@ -17,6 +17,7 @@ pub fn create_signing_key(req: CreateSigningKeyRequest) -> SigningKeyResponse
     let target: str = "/system/v1/signing-keys"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mux.CreateSigningKey", method: "MuxSystem/CreateSigningKey", system: "mux-api", attributes: [("url.template", .Str("/system/v1/signing-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<SigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> WebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateWebhook", method: "MuxSystem/CreateWebhook", system: "mux-api", attributes: [("url.template", .Str("/system/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +68,7 @@ pub fn delete_signing_key(req: DeleteSigningKeyRequest) -> ()
     distilled.push_label(mut target, "SIGNING_KEY_ID", req.signing_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteSigningKey", method: "MuxSystem/DeleteSigningKey", system: "mux-api", attributes: [("url.template", .Str("/system/v1/signing-keys/{SIGNING_KEY_ID}")), ("mux.signing_key_id", .Str(req.signing_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("SIGNING_KEY_ID", distilled.to_value(req.signing_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "WEBHOOK_ID", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteWebhook", method: "MuxSystem/DeleteWebhook", system: "mux-api", attributes: [("url.template", .Str("/system/v1/webhooks/{WEBHOOK_ID}")), ("mux.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("WEBHOOK_ID", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +113,7 @@ pub fn get_signing_key(req: GetSigningKeyRequest) -> SigningKeyResponse
     distilled.push_label(mut target, "SIGNING_KEY_ID", req.signing_key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetSigningKey", method: "MuxSystem/GetSigningKey", system: "mux-api", attributes: [("url.template", .Str("/system/v1/signing-keys/{SIGNING_KEY_ID}")), ("mux.signing_key_id", .Str(req.signing_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("SIGNING_KEY_ID", distilled.to_value(req.signing_key_id))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<SigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> WebhookResponse
     distilled.push_label(mut target, "WEBHOOK_ID", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetWebhook", method: "MuxSystem/GetWebhook", system: "mux-api", attributes: [("url.template", .Str("/system/v1/webhooks/{WEBHOOK_ID}")), ("mux.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("WEBHOOK_ID", distilled.to_value(req.webhook_id))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +156,7 @@ pub fn get_whoami(req: GetWhoamiRequest) -> WhoAmIResponse
     let target: str = "/system/v1/whoami"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetWhoami", method: "MuxSystem/GetWhoami", system: "mux-api", attributes: [("url.template", .Str("/system/v1/whoami"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<WhoAmIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -170,6 +177,7 @@ pub fn list_signing_keys(req: ListSigningKeysRequest) -> ListSigningKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListSigningKeys", method: "MuxSystem/ListSigningKeys", system: "mux-api", attributes: [("url.template", .Str("/system/v1/signing-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], ["private_key"], []) }
     match move distilled.execute(op, to, call, { f => mux.api_match(f) }, { res, mode => distilled.json_body<ListSigningKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mux.api_error(found.id, failure)
@@ -240,6 +248,7 @@ pub fn list_usage_exports(req: ListUsageExportsRequest) -> ListUsageExportsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListUsageExports", method: "MuxSystem/ListUsageExports", system: "mux-api", attributes: [("url.template", .Str("/system/v1/usage/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("timeframe[]", distilled.told(req.timeframe_)), ("download_url_ttl", distilled.told(req.download_url_ttl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_usage_exports_match(f) }, { res, mode => distilled.json_body<ListUsageExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +316,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListWebhooks", method: "MuxSystem/ListWebhooks", system: "mux-api", attributes: [("url.template", .Str("/system/v1/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +385,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> WebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateWebhook", method: "MuxSystem/UpdateWebhook", system: "mux-api", attributes: [("url.template", .Str("/system/v1/webhooks/{WEBHOOK_ID}")), ("mux.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("WEBHOOK_ID", distilled.to_value(req.webhook_id))], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<WebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

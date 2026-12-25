@@ -31,6 +31,7 @@ pub fn create_endpoint_healthcheck(req: CreateEndpointHealthcheckRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateEndpointHealthcheck", method: "Diagnostics/CreateEndpointHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/diagnostics/endpoint-healthchecks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_endpoint_healthcheck_match(f) }, { res, mode => distilled.json_body<CreateEndpointHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn create_traceroute(req: CreateTracerouteRequest) -> Option<Vec<TargetResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTraceroute", method: "Diagnostics/CreateTraceroute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/diagnostics/traceroute")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TargetResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn delete_endpoint_healthcheck(req: DeleteEndpointHealthcheckRequest) -> Del
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteEndpointHealthcheck", method: "Diagnostics/DeleteEndpointHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_healthcheck_match(f) }, { res, mode => distilled.json_body<DeleteEndpointHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn get_endpoint_healthcheck(req: GetEndpointHealthcheckRequest) -> GetEndpoi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetEndpointHealthcheck", method: "Diagnostics/GetEndpointHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_endpoint_healthcheck_match(f) }, { res, mode => distilled.json_body<GetEndpointHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +138,7 @@ pub fn list_endpoint_healthchecks(req: ListEndpointHealthchecksRequest) -> Optio
     target.push("/diagnostics/endpoint-healthchecks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEndpointHealthchecks", method: "Diagnostics/ListEndpointHealthchecks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/diagnostics/endpoint-healthchecks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_endpoint_healthchecks_match(f) }, { res, mode => distilled.json_body<Option<Vec<EndpointHealthCheckResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +174,7 @@ pub fn update_endpoint_healthcheck(req: UpdateEndpointHealthcheckRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateEndpointHealthcheck", method: "Diagnostics/UpdateEndpointHealthcheck", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_endpoint_healthcheck_match(f) }, { res, mode => distilled.json_body<UpdateEndpointHealthcheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

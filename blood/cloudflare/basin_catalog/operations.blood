@@ -26,6 +26,7 @@ pub fn create_credentials(req: CreateCredentialsRequest) -> Option<std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCredentials", method: "BasinCatalog/CreateCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/credential")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_namespace_table_maintenance_config_queue(req: CreateNamespaceTable
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}/maintenance-configs/{configuration_type}/queue")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.table_name", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "cloudflare.configuration_type", .Str(req.configuration_type.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.CreateNamespaceTableMaintenanceConfigQueue", method: "BasinCatalog/CreateNamespaceTableMaintenanceConfigQueue", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("namespace", distilled.to_value(req.r#namespace)), ("table_name", distilled.to_value(req.table_name)), ("configuration_type", distilled.to_value(req.configuration_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateNamespaceTableMaintenanceConfigQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn delete_basin_catalog(req: DeleteBasinCatalogRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBasinCatalog", method: "BasinCatalog/DeleteBasinCatalog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/delete")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn disable_basin_catalog(req: DisableBasinCatalogRequest) -> ()
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.DisableBasinCatalog", method: "BasinCatalog/DisableBasinCatalog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/disable")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn enable_basin_catalog(req: EnableBasinCatalogRequest) -> EnableBasinCatalo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EnableBasinCatalog", method: "BasinCatalog/EnableBasinCatalog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/enable")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EnableBasinCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn get_basin_catalog(req: GetBasinCatalogRequest) -> GetBasinCatalogResponse
     distilled.push_label(mut target, "bucket_name", req.bucket_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBasinCatalog", method: "BasinCatalog/GetBasinCatalog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBasinCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn get_credentials_status(req: GetCredentialsStatusRequest) -> GetCredential
     target.push("/credential/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCredentialsStatus", method: "BasinCatalog/GetCredentialsStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/credential/status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCredentialsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -183,6 +190,7 @@ pub fn get_maintenance_config(req: GetMaintenanceConfigRequest) -> GetMaintenanc
     target.push("/maintenance-configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMaintenanceConfig", method: "BasinCatalog/GetMaintenanceConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/maintenance-configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetMaintenanceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn get_namespace_table(req: GetNamespaceTableRequest) -> GetNamespaceTableRe
     distilled.push_label(mut target, "table_name", req.table_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceTable", method: "BasinCatalog/GetNamespaceTable", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.table_name", .Str(req.table_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("namespace", distilled.to_value(req.r#namespace)), ("table_name", distilled.to_value(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -232,6 +241,7 @@ pub fn get_namespace_table_maintenance_config(req: GetNamespaceTableMaintenanceC
     target.push("/maintenance-configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNamespaceTableMaintenanceConfig", method: "BasinCatalog/GetNamespaceTableMaintenanceConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}/maintenance-configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.table_name", .Str(req.table_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("namespace", distilled.to_value(req.r#namespace)), ("table_name", distilled.to_value(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceTableMaintenanceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -250,6 +260,7 @@ pub fn list_basin_catalog(req: ListBasinCatalogRequest) -> ListBasinCatalogRespo
     target.push("/basin-catalog")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListBasinCatalog", method: "BasinCatalog/ListBasinCatalog", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListBasinCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -284,6 +295,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> ListNamespacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaces", method: "BasinCatalog/ListNamespaces", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("page_token", distilled.told(req.page_token)), ("page_size", distilled.told(req.page_size)), ("parent", distilled.told(req.parent)), ("return_uuids", distilled.told(req.return_uuids)), ("return_details", distilled.told(req.return_details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -312,6 +324,7 @@ pub fn list_namespace_table_maintenance_runs(req: ListNamespaceTableMaintenanceR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceTableMaintenanceRuns", method: "BasinCatalog/ListNamespaceTableMaintenanceRuns", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}/maintenance-runs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.table_name", .Str(req.table_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("namespace", distilled.to_value(req.r#namespace)), ("table_name", distilled.to_value(req.table_name)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListNamespaceTableMaintenanceRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -345,6 +358,7 @@ pub fn list_namespace_tables(req: ListNamespaceTablesRequest) -> ListNamespaceTa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceTables", method: "BasinCatalog/ListNamespaceTables", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("namespace", distilled.to_value(req.r#namespace)), ("page_token", distilled.told(req.page_token)), ("page_size", distilled.told(req.page_size)), ("return_uuids", distilled.told(req.return_uuids)), ("return_details", distilled.told(req.return_details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListNamespaceTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -371,6 +385,7 @@ pub fn update_maintenance_config(req: UpdateMaintenanceConfigRequest) -> UpdateM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateMaintenanceConfig", method: "BasinCatalog/UpdateMaintenanceConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/maintenance-configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateMaintenanceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -407,6 +422,7 @@ pub fn update_namespace_table_maintenance_config(req: UpdateNamespaceTableMainte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateNamespaceTableMaintenanceConfig", method: "BasinCatalog/UpdateNamespaceTableMaintenanceConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}/maintenance-configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.namespace", .Str(req.r#namespace.clone())), ("cloudflare.table_name", .Str(req.table_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("namespace", distilled.to_value(req.r#namespace)), ("table_name", distilled.to_value(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_namespace_table_maintenance_config_match(f) }, { res, mode => distilled.json_body<UpdateNamespaceTableMaintenanceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

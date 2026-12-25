@@ -18,6 +18,7 @@ pub fn create_group(req: CreateGroupRequest) -> ()
     target.push("/scim/v2/Groups")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateGroup", method: "Scim/CreateGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     target.push("/scim/v2/Users")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateUser", method: "Scim/CreateUser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Users")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteGroup", method: "Scim/DeleteGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -72,6 +75,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteUser", method: "Scim/DeleteUser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Users/{user_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -91,6 +95,7 @@ pub fn edit_group(req: EditGroupRequest) -> ()
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditGroup", method: "Scim/EditGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -111,6 +116,7 @@ pub fn edit_user(req: EditUserRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditUser", method: "Scim/EditUser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Users/{user_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -128,6 +134,7 @@ pub fn get_group(req: GetGroupRequest) -> ()
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetGroup", method: "Scim/GetGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -148,6 +155,7 @@ pub fn get_resource_type(req: GetResourceTypeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/scim/v2/ResourceTypes/{resource_type_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.resource_type_id", .Str(req.resource_type_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetResourceType", method: "Scim/GetResourceType", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("resource_type_id", distilled.to_value(req.resource_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -167,6 +175,7 @@ pub fn get_schema(req: GetSchemaRequest) -> ()
     distilled.push_label(mut target, "schema_id", req.schema_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchema", method: "Scim/GetSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Schemas/{schema_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("schema_id", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -185,6 +194,7 @@ pub fn get_service_provider_config(req: GetServiceProviderConfigRequest) -> ()
     target.push("/scim/v2/ServiceProviderConfig")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetServiceProviderConfig", method: "Scim/GetServiceProviderConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/ServiceProviderConfig")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -202,6 +212,7 @@ pub fn get_user(req: GetUserRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUser", method: "Scim/GetUser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Users/{user_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -229,6 +240,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListGroups", method: "Scim/ListGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("startIndex", distilled.told(req.start_index)), ("count", distilled.told(req.count)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -248,6 +260,7 @@ pub fn list_resource_types(req: ListResourceTypesRequest) -> ()
     target.push("/scim/v2/ResourceTypes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListResourceTypes", method: "Scim/ListResourceTypes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/ResourceTypes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -266,6 +279,7 @@ pub fn list_schemas(req: ListSchemasRequest) -> ()
     target.push("/scim/v2/Schemas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemas", method: "Scim/ListSchemas", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Schemas")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -294,6 +308,7 @@ pub fn list_users(req: ListUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListUsers", method: "Scim/ListUsers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Users")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("startIndex", distilled.told(req.start_index)), ("count", distilled.told(req.count)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -314,6 +329,7 @@ pub fn update_group(req: UpdateGroupRequest) -> ()
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateGroup", method: "Scim/UpdateGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -332,6 +348,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateUser", method: "Scim/UpdateUser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/scim/v2/Users/{user_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

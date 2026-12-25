@@ -38,6 +38,7 @@ pub fn associate_service_role_to_account(req: AssociateServiceRoleToAccountReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.AssociateServiceRoleToAccount", method: "GreengrassV2/AssociateServiceRoleToAccount", system: "aws-api", attributes: [("url.template", .Str("/greengrass/servicerole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_service_role_to_account_match(f) }, { res, mode => distilled.json_body<AssociateServiceRoleToAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn batch_associate_client_device_with_core_device(req: BatchAssociateClientD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.BatchAssociateClientDeviceWithCoreDevice", method: "GreengrassV2/BatchAssociateClientDeviceWithCoreDevice", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}/associateClientDevices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_client_device_with_core_device_match(f) }, { res, mode => distilled.json_body<BatchAssociateClientDeviceWithCoreDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn batch_disassociate_client_device_from_core_device(req: BatchDisassociateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.BatchDisassociateClientDeviceFromCoreDevice", method: "GreengrassV2/BatchDisassociateClientDeviceFromCoreDevice", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}/disassociateClientDevices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_client_device_from_core_device_match(f) }, { res, mode => distilled.json_body<BatchDisassociateClientDeviceFromCoreDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn cancel_deployment(req: CancelDeploymentRequest) -> CancelDeploymentRespon
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.CancelDeployment", method: "GreengrassV2/CancelDeployment", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/deployments/{deploymentId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_deployment_match(f) }, { res, mode => distilled.json_body<CancelDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn create_component_version(req: CreateComponentVersionRequest) -> CreateCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.CreateComponentVersion", method: "GreengrassV2/CreateComponentVersion", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/createComponentVersion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_component_version_match(f) }, { res, mode => distilled.json_body<CreateComponentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +313,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.CreateDeployment", method: "GreengrassV2/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn delete_component(req: DeleteComponentRequest) -> ()
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.DeleteComponent", method: "GreengrassV2/DeleteComponent", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/components/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_component_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +403,7 @@ pub fn delete_core_device(req: DeleteCoreDeviceRequest) -> ()
     distilled.push_label(mut target, "coreDeviceThingName", req.core_device_thing_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.DeleteCoreDevice", method: "GreengrassV2/DeleteCoreDevice", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_core_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +449,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> ()
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.DeleteDeployment", method: "GreengrassV2/DeleteDeployment", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/deployments/{deploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +489,7 @@ pub fn describe_component(req: DescribeComponentRequest) -> DescribeComponentRes
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.DescribeComponent", method: "GreengrassV2/DescribeComponent", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/components/{arn}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_component_match(f) }, { res, mode => distilled.json_body<DescribeComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +523,7 @@ pub fn disassociate_service_role_from_account(req: DisassociateServiceRoleFromAc
     let target: str = "/greengrass/servicerole"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.DisassociateServiceRoleFromAccount", method: "GreengrassV2/DisassociateServiceRoleFromAccount", system: "aws-api", attributes: [("url.template", .Str("/greengrass/servicerole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_service_role_from_account_match(f) }, { res, mode => distilled.json_body<DisassociateServiceRoleFromAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +560,7 @@ pub fn get_component(req: GetComponentRequest) -> GetComponentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.GetComponent", method: "GreengrassV2/GetComponent", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/components/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recipeOutputFormat", distilled.told(req.recipe_output_format)), ("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_match(f) }, { res, mode => distilled.json_body<GetComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +609,7 @@ pub fn get_component_version_artifact(req: GetComponentVersionArtifactRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.GetComponentVersionArtifact", method: "GreengrassV2/GetComponentVersionArtifact", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/components/{arn}/artifacts/{artifactName+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("artifactName", distilled.to_value(req.artifact_name)), ("s3EndpointType", distilled.told(req.s3_endpoint_type)), ("x-amz-iot-endpoint-type", distilled.told(req.iot_endpoint_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_version_artifact_match(f) }, { res, mode => distilled.json_body<GetComponentVersionArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +649,7 @@ pub fn get_connectivity_info(req: GetConnectivityInfoRequest) -> GetConnectivity
     target.push("/connectivityInfo")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.GetConnectivityInfo", method: "GreengrassV2/GetConnectivityInfo", system: "aws-api", attributes: [("url.template", .Str("/greengrass/things/{thingName}/connectivityInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connectivity_info_match(f) }, { res, mode => distilled.json_body<GetConnectivityInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +696,7 @@ pub fn get_core_device(req: GetCoreDeviceRequest) -> GetCoreDeviceResponse
     distilled.push_label(mut target, "coreDeviceThingName", req.core_device_thing_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.GetCoreDevice", method: "GreengrassV2/GetCoreDevice", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_core_device_match(f) }, { res, mode => distilled.json_body<GetCoreDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -719,6 +734,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.GetDeployment", method: "GreengrassV2/GetDeployment", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/deployments/{deploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +767,7 @@ pub fn get_service_role_for_account(req: GetServiceRoleForAccountRequest) -> Get
     let target: str = "/greengrass/servicerole"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.GetServiceRoleForAccount", method: "GreengrassV2/GetServiceRoleForAccount", system: "aws-api", attributes: [("url.template", .Str("/greengrass/servicerole"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_role_for_account_match(f) }, { res, mode => distilled.json_body<GetServiceRoleForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +808,7 @@ pub fn list_client_devices_associated_with_core_device(req: ListClientDevicesAss
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListClientDevicesAssociatedWithCoreDevice", method: "GreengrassV2/ListClientDevicesAssociatedWithCoreDevice", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}/associatedClientDevices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_client_devices_associated_with_core_device_match(f) }, { res, mode => distilled.json_body<ListClientDevicesAssociatedWithCoreDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +889,7 @@ pub fn list_components(req: ListComponentsRequest) -> ListComponentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListComponents", method: "GreengrassV2/ListComponents", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/components"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.told(req.r#scope)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_components_match(f) }, { res, mode => distilled.json_body<ListComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +969,7 @@ pub fn list_component_versions(req: ListComponentVersionsRequest) -> ListCompone
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListComponentVersions", method: "GreengrassV2/ListComponentVersions", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/components/{arn}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_component_versions_match(f) }, { res, mode => distilled.json_body<ListComponentVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1069,7 @@ pub fn list_core_devices(req: ListCoreDevicesRequest) -> ListCoreDevicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListCoreDevices", method: "GreengrassV2/ListCoreDevices", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingGroupArn", distilled.told(req.thing_group_arn)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("runtime", distilled.told(req.runtime))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_core_devices_match(f) }, { res, mode => distilled.json_body<ListCoreDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1152,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> ListDeploymentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListDeployments", method: "GreengrassV2/ListDeployments", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetArn", distilled.told(req.target_arn)), ("historyFilter", distilled.told(req.history_filter)), ("parentTargetArn", distilled.told(req.parent_target_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1231,7 @@ pub fn list_effective_deployments(req: ListEffectiveDeploymentsRequest) -> ListE
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListEffectiveDeployments", method: "GreengrassV2/ListEffectiveDeployments", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}/effectiveDeployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_effective_deployments_match(f) }, { res, mode => distilled.json_body<ListEffectiveDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1305,6 +1328,7 @@ pub fn list_installed_components(req: ListInstalledComponentsRequest) -> ListIns
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListInstalledComponents", method: "GreengrassV2/ListInstalledComponents", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/coreDevices/{coreDeviceThingName}/installedComponents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreDeviceThingName", distilled.to_value(req.core_device_thing_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("topologyFilter", distilled.told(req.topology_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_installed_components_match(f) }, { res, mode => distilled.json_body<ListInstalledComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1372,6 +1396,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ListTagsForResource", method: "GreengrassV2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1453,7 @@ pub fn resolve_component_candidates(req: ResolveComponentCandidatesRequest) -> R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.ResolveComponentCandidates", method: "GreengrassV2/ResolveComponentCandidates", system: "aws-api", attributes: [("url.template", .Str("/greengrass/v2/resolveComponentCandidates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_component_candidates_match(f) }, { res, mode => distilled.json_body<ResolveComponentCandidatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1495,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.TagResource", method: "GreengrassV2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1501,6 +1528,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.UntagResource", method: "GreengrassV2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1572,7 @@ pub fn update_connectivity_info(req: UpdateConnectivityInfoRequest) -> UpdateCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GreengrassV2.UpdateConnectivityInfo", method: "GreengrassV2/UpdateConnectivityInfo", system: "aws-api", attributes: [("url.template", .Str("/greengrass/things/{thingName}/connectivityInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connectivity_info_match(f) }, { res, mode => distilled.json_body<UpdateConnectivityInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

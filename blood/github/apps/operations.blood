@@ -22,6 +22,7 @@ pub fn add_repo_to_installation_for_authenticated_user(req: AddRepoToInstallatio
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddRepoToInstallationForAuthenticatedUser", method: "Apps/AddRepoToInstallationForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn check_token(req: CheckTokenRequest) -> Authorization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CheckToken", method: "Apps/CheckToken", system: "github-api", attributes: [("url.template", .Str("/applications/{client_id}/token")), ("github.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], ["access_token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_from_manifest(req: CreateFromManifestRequest) -> CreateFromManifes
     target.push("/conversions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateFromManifest", method: "Apps/CreateFromManifest", system: "github-api", attributes: [("url.template", .Str("/app-manifests/{code}/conversions")), ("github.code", .Str(req.code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("code", distilled.to_value(req.code))], [], ["client_secret", "webhook_secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateFromManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn create_installation_access_token(req: CreateInstallationAccessTokenReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/installations/{installation_id}/access_tokens"))]
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     let op = described(distilled.Operation { name: "GitHub.CreateInstallationAccessToken", method: "Apps/CreateInstallationAccessToken", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id)), ("client_id", distilled.told(req.client_id))], [], ["temp_clone_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<InstallationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn delete_authorization(req: DeleteAuthorizationRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.DeleteAuthorization", method: "Apps/DeleteAuthorization", system: "github-api", attributes: [("url.template", .Str("/applications/{client_id}/grant")), ("github.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn delete_installation(req: DeleteInstallationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/installations/{installation_id}"))]
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteInstallation", method: "Apps/DeleteInstallation", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -195,6 +201,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.DeleteToken", method: "Apps/DeleteToken", system: "github-api", attributes: [("url.template", .Str("/applications/{client_id}/token")), ("github.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn get_authenticated(req: GetAuthenticatedRequest) -> Integration
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAuthenticated", method: "Apps/GetAuthenticated", system: "github-api", attributes: [("url.template", .Str("/app"))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.told(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn get_by_slug(req: GetBySlugRequest) -> Integration
     distilled.push_label(mut target, "app_slug", req.app_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetBySlug", method: "Apps/GetBySlug", system: "github-api", attributes: [("url.template", .Str("/apps/{app_slug}")), ("github.app_slug", .Str(req.app_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_slug", distilled.to_value(req.app_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Integration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -263,6 +272,7 @@ pub fn get_installation(req: GetInstallationRequest) -> Installation
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/installations/{installation_id}"))]
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     let op = described(distilled.Operation { name: "GitHub.GetInstallation", method: "Apps/GetInstallation", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_installation_match(f) }, { res, mode => distilled.json_body<Installation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +299,7 @@ pub fn get_org_installation(req: GetOrgInstallationRequest) -> Installation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgInstallation", method: "Apps/GetOrgInstallation", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/installation")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("client_id", distilled.told(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Installation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -316,6 +327,7 @@ pub fn get_repo_installation(req: GetRepoInstallationRequest) -> Installation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoInstallation", method: "Apps/GetRepoInstallation", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/installation")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("client_id", distilled.told(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Installation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -340,6 +352,7 @@ pub fn get_subscription_plan_for_account(req: GetSubscriptionPlanForAccountReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/marketplace_listing/accounts/{account_id}"))]
     distilled.set_fact(mut facts, "github.account_id", .Int(req.account_id))
     let op = described(distilled.Operation { name: "GitHub.GetSubscriptionPlanForAccount", method: "Apps/GetSubscriptionPlanForAccount", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<MarketplacePurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -364,6 +377,7 @@ pub fn get_subscription_plan_for_account_stubbed(req: GetSubscriptionPlanForAcco
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/marketplace_listing/stubbed/accounts/{account_id}"))]
     distilled.set_fact(mut facts, "github.account_id", .Int(req.account_id))
     let op = described(distilled.Operation { name: "GitHub.GetSubscriptionPlanForAccountStubbed", method: "Apps/GetSubscriptionPlanForAccountStubbed", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<MarketplacePurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -387,6 +401,7 @@ pub fn get_user_installation(req: GetUserInstallationRequest) -> Installation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetUserInstallation", method: "Apps/GetUserInstallation", system: "github-api", attributes: [("url.template", .Str("/users/{username}/installation")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("client_id", distilled.told(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Installation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -405,6 +420,7 @@ pub fn get_webhook_config_for_app(req: GetWebhookConfigForAppRequest) -> Webhook
     let target: str = "/app/hook/config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetWebhookConfigForApp", method: "Apps/GetWebhookConfigForApp", system: "github-api", attributes: [("url.template", .Str("/app/hook/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WebhookConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -425,6 +441,7 @@ pub fn get_webhook_delivery(req: GetWebhookDeliveryRequest) -> HookDelivery
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/hook/deliveries/{delivery_id}"))]
     distilled.set_fact(mut facts, "github.delivery_id", .Int(req.delivery_id))
     let op = described(distilled.Operation { name: "GitHub.GetWebhookDelivery", method: "Apps/GetWebhookDelivery", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("delivery_id", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<HookDelivery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -459,6 +476,7 @@ priv fn list_accounts_for_plan_linked(req: ListAccountsForPlanRequest) -> (Vec<M
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/marketplace_listing/plans/{plan_id}/accounts"))]
     distilled.set_fact(mut facts, "github.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "GitHub.ListAccountsForPlan", method: "Apps/ListAccountsForPlan", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("plan_id", distilled.to_value(req.plan_id)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_accounts_for_plan_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -542,6 +560,7 @@ priv fn list_accounts_for_plan_stubbed_linked(req: ListAccountsForPlanStubbedReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/marketplace_listing/stubbed/plans/{plan_id}/accounts"))]
     distilled.set_fact(mut facts, "github.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "GitHub.ListAccountsForPlanStubbed", method: "Apps/ListAccountsForPlanStubbed", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("plan_id", distilled.to_value(req.plan_id)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_accounts_for_plan_stubbed_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -619,6 +638,7 @@ priv fn list_installation_repos_for_authenticated_user_linked(req: ListInstallat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/installations/{installation_id}/repositories"))]
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     let op = described(distilled.Operation { name: "GitHub.ListInstallationReposForAuthenticatedUser", method: "Apps/ListInstallationReposForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_installation_repos_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -689,6 +709,7 @@ priv fn list_installation_requests_for_authenticated_app_linked(req: ListInstall
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListInstallationRequestsForAuthenticatedApp", method: "Apps/ListInstallationRequestsForAuthenticatedApp", system: "github-api", attributes: [("url.template", .Str("/app/installation-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_installation_requests_for_authenticated_app_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -767,6 +788,7 @@ priv fn list_installations_linked(req: ListInstallationsRequest) -> (Vec<Install
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListInstallations", method: "Apps/ListInstallations", system: "github-api", attributes: [("url.template", .Str("/app/installations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("since", distilled.told(req.since)), ("outdated", distilled.told(req.outdated))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_installations_match(f) }, { res, mode => list_installations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +860,7 @@ priv fn list_installations_for_authenticated_user_linked(req: ListInstallationsF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListInstallationsForAuthenticatedUser", method: "Apps/ListInstallationsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/installations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_installations_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -908,6 +931,7 @@ priv fn list_plans_linked(req: ListPlansRequest) -> (Vec<MarketplaceListingPlan>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPlans", method: "Apps/ListPlans", system: "github-api", attributes: [("url.template", .Str("/marketplace_listing/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_plans_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -978,6 +1002,7 @@ priv fn list_plans_stubbed_linked(req: ListPlansStubbedRequest) -> (Vec<Marketpl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPlansStubbed", method: "Apps/ListPlansStubbed", system: "github-api", attributes: [("url.template", .Str("/marketplace_listing/stubbed/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_plans_stubbed_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1048,6 +1073,7 @@ priv fn list_repos_accessible_to_installation_linked(req: ListReposAccessibleToI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListReposAccessibleToInstallation", method: "Apps/ListReposAccessibleToInstallation", system: "github-api", attributes: [("url.template", .Str("/installation/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repos_accessible_to_installation_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1114,6 +1140,7 @@ priv fn list_subscriptions_for_authenticated_user_linked(req: ListSubscriptionsF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSubscriptionsForAuthenticatedUser", method: "Apps/ListSubscriptionsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/marketplace_purchases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_subscriptions_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1180,6 +1207,7 @@ priv fn list_subscriptions_for_authenticated_user_stubbed_linked(req: ListSubscr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSubscriptionsForAuthenticatedUserStubbed", method: "Apps/ListSubscriptionsForAuthenticatedUserStubbed", system: "github-api", attributes: [("url.template", .Str("/user/marketplace_purchases/stubbed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_subscriptions_for_authenticated_user_stubbed_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1248,6 +1276,7 @@ pub fn list_webhook_deliveries(req: ListWebhookDeliveriesRequest) -> Vec<HookDel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListWebhookDeliveries", method: "Apps/ListWebhookDeliveries", system: "github-api", attributes: [("url.template", .Str("/app/hook/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<HookDeliveryItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1269,6 +1298,7 @@ pub fn redeliver_webhook_delivery(req: RedeliverWebhookDeliveryRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/hook/deliveries/{delivery_id}/attempts"))]
     distilled.set_fact(mut facts, "github.delivery_id", .Int(req.delivery_id))
     let op = described(distilled.Operation { name: "GitHub.RedeliverWebhookDelivery", method: "Apps/RedeliverWebhookDelivery", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("delivery_id", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1292,6 +1322,7 @@ pub fn remove_repo_from_installation_for_authenticated_user(req: RemoveRepoFromI
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveRepoFromInstallationForAuthenticatedUser", method: "Apps/RemoveRepoFromInstallationForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1317,6 +1348,7 @@ pub fn reset_token(req: ResetTokenRequest) -> Authorization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ResetToken", method: "Apps/ResetToken", system: "github-api", attributes: [("url.template", .Str("/applications/{client_id}/token")), ("github.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], ["access_token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1337,6 +1369,7 @@ pub fn revoke_installation_access_token(req: RevokeInstallationAccessTokenReques
     let target: str = "/installation/token"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.RevokeInstallationAccessToken", method: "Apps/RevokeInstallationAccessToken", system: "github-api", attributes: [("url.template", .Str("/installation/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1367,6 +1400,7 @@ pub fn scope_token(req: ScopeTokenRequest) -> Authorization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ScopeToken", method: "Apps/ScopeToken", system: "github-api", attributes: [("url.template", .Str("/applications/{client_id}/token/scoped")), ("github.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id))], ["access_token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1396,6 +1430,7 @@ pub fn suspend_installation(req: SuspendInstallationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/installations/{installation_id}/suspended"))]
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     let op = described(distilled.Operation { name: "GitHub.SuspendInstallation", method: "Apps/SuspendInstallation", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_installation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1425,6 +1460,7 @@ pub fn unsuspend_installation(req: UnsuspendInstallationRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/app/installations/{installation_id}/suspended"))]
     distilled.set_fact(mut facts, "github.installation_id", .Int(req.installation_id))
     let op = described(distilled.Operation { name: "GitHub.UnsuspendInstallation", method: "Apps/UnsuspendInstallation", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("installation_id", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unsuspend_installation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1455,6 +1491,7 @@ pub fn update_webhook_config_for_app(req: UpdateWebhookConfigForAppRequest) -> W
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateWebhookConfigForApp", method: "Apps/UpdateWebhookConfigForApp", system: "github-api", attributes: [("url.template", .Str("/app/hook/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WebhookConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

@@ -41,6 +41,7 @@ pub fn apply_archive_rule(req: ApplyArchiveRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ApplyArchiveRule", method: "AccessAnalyzer/ApplyArchiveRule", system: "aws-api", attributes: [("url.template", .Str("/archive-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_archive_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn cancel_policy_generation(req: CancelPolicyGenerationRequest) -> ()
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CancelPolicyGeneration", method: "AccessAnalyzer/CancelPolicyGeneration", system: "aws-api", attributes: [("url.template", .Str("/policy/generation/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_policy_generation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn check_access_not_granted(req: CheckAccessNotGrantedRequest) -> CheckAcces
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CheckAccessNotGranted", method: "AccessAnalyzer/CheckAccessNotGranted", system: "aws-api", attributes: [("url.template", .Str("/policy/check-access-not-granted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["policyDocument"], [], []) }
     match move distilled.execute(op, to, call, { f => check_access_not_granted_match(f) }, { res, mode => distilled.json_body<CheckAccessNotGrantedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn check_no_new_access(req: CheckNoNewAccessRequest) -> CheckNoNewAccessResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CheckNoNewAccess", method: "AccessAnalyzer/CheckNoNewAccess", system: "aws-api", attributes: [("url.template", .Str("/policy/check-no-new-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["existingPolicyDocument", "newPolicyDocument"], [], []) }
     match move distilled.execute(op, to, call, { f => check_no_new_access_match(f) }, { res, mode => distilled.json_body<CheckNoNewAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn check_no_public_access(req: CheckNoPublicAccessRequest) -> CheckNoPublicA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CheckNoPublicAccess", method: "AccessAnalyzer/CheckNoPublicAccess", system: "aws-api", attributes: [("url.template", .Str("/policy/check-no-public-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["policyDocument"], [], []) }
     match move distilled.execute(op, to, call, { f => check_no_public_access_match(f) }, { res, mode => distilled.json_body<CheckNoPublicAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn create_access_preview(req: CreateAccessPreviewRequest) -> CreateAccessPre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CreateAccessPreview", method: "AccessAnalyzer/CreateAccessPreview", system: "aws-api", attributes: [("url.template", .Str("/access-preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_preview_match(f) }, { res, mode => distilled.json_body<CreateAccessPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +323,7 @@ pub fn create_analyzer(req: CreateAnalyzerRequest) -> CreateAnalyzerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CreateAnalyzer", method: "AccessAnalyzer/CreateAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/analyzer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_analyzer_match(f) }, { res, mode => distilled.json_body<CreateAnalyzerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +380,7 @@ pub fn create_archive_rule(req: CreateArchiveRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CreateArchiveRule", method: "AccessAnalyzer/CreateArchiveRule", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}/archive-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_archive_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +435,7 @@ pub fn create_service_linked_analyzer(req: CreateServiceLinkedAnalyzerRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.CreateServiceLinkedAnalyzer", method: "AccessAnalyzer/CreateServiceLinkedAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/service-linked-analyzer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_linked_analyzer_match(f) }, { res, mode => distilled.json_body<CreateServiceLinkedAnalyzerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +479,7 @@ pub fn delete_analyzer(req: DeleteAnalyzerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.DeleteAnalyzer", method: "AccessAnalyzer/DeleteAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_analyzer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +522,7 @@ pub fn delete_archive_rule(req: DeleteArchiveRuleRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.DeleteArchiveRule", method: "AccessAnalyzer/DeleteArchiveRule", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}/archive-rule/{ruleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name)), ("ruleName", distilled.to_value(req.rule_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_archive_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +569,7 @@ pub fn delete_service_linked_analyzer(req: DeleteServiceLinkedAnalyzerRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.DeleteServiceLinkedAnalyzer", method: "AccessAnalyzer/DeleteServiceLinkedAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/service-linked-analyzer/{analyzerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_linked_analyzer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +607,7 @@ pub fn generate_finding_recommendation(req: GenerateFindingRecommendationRequest
     distilled.push_query(mut target, "analyzerArn", req.analyzer_arn)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GenerateFindingRecommendation", method: "AccessAnalyzer/GenerateFindingRecommendation", system: "aws-api", attributes: [("url.template", .Str("/recommendation/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerArn", distilled.to_value(req.analyzer_arn)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_finding_recommendation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +645,7 @@ pub fn get_access_preview(req: GetAccessPreviewRequest) -> GetAccessPreviewRespo
     distilled.push_query(mut target, "analyzerArn", req.analyzer_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetAccessPreview", method: "AccessAnalyzer/GetAccessPreview", system: "aws-api", attributes: [("url.template", .Str("/access-preview/{accessPreviewId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPreviewId", distilled.to_value(req.access_preview_id)), ("analyzerArn", distilled.to_value(req.analyzer_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_preview_match(f) }, { res, mode => distilled.json_body<GetAccessPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +685,7 @@ pub fn get_analyzed_resource(req: GetAnalyzedResourceRequest) -> GetAnalyzedReso
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetAnalyzedResource", method: "AccessAnalyzer/GetAnalyzedResource", system: "aws-api", attributes: [("url.template", .Str("/analyzed-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerArn", distilled.to_value(req.analyzer_arn)), ("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analyzed_resource_match(f) }, { res, mode => distilled.json_body<GetAnalyzedResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +723,7 @@ pub fn get_analyzer(req: GetAnalyzerRequest) -> GetAnalyzerResponse
     distilled.push_label(mut target, "analyzerName", req.analyzer_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetAnalyzer", method: "AccessAnalyzer/GetAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analyzer_match(f) }, { res, mode => distilled.json_body<GetAnalyzerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +766,7 @@ pub fn get_archive_rule(req: GetArchiveRuleRequest) -> GetArchiveRuleResponse
     distilled.push_label(mut target, "ruleName", req.rule_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetArchiveRule", method: "AccessAnalyzer/GetArchiveRule", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}/archive-rule/{ruleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_archive_rule_match(f) }, { res, mode => distilled.json_body<GetArchiveRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +809,7 @@ pub fn get_finding(req: GetFindingRequest) -> GetFindingResponse
     distilled.push_query(mut target, "analyzerArn", req.analyzer_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetFinding", method: "AccessAnalyzer/GetFinding", system: "aws-api", attributes: [("url.template", .Str("/finding/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerArn", distilled.to_value(req.analyzer_arn)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_finding_match(f) }, { res, mode => distilled.json_body<GetFindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +854,7 @@ pub fn get_finding_recommendation(req: GetFindingRecommendationRequest) -> GetFi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetFindingRecommendation", method: "AccessAnalyzer/GetFindingRecommendation", system: "aws-api", attributes: [("url.template", .Str("/recommendation/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerArn", distilled.to_value(req.analyzer_arn)), ("id", distilled.to_value(req.id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_finding_recommendation_match(f) }, { res, mode => distilled.json_body<GetFindingRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +932,7 @@ pub fn get_findings_statistics(req: GetFindingsStatisticsRequest) -> GetFindings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetFindingsStatistics", method: "AccessAnalyzer/GetFindingsStatistics", system: "aws-api", attributes: [("url.template", .Str("/analyzer/findings/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_statistics_match(f) }, { res, mode => distilled.json_body<GetFindingsStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +980,7 @@ pub fn get_finding_v2(req: GetFindingV2Request) -> GetFindingV2Response
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetFindingV2", method: "AccessAnalyzer/GetFindingV2", system: "aws-api", attributes: [("url.template", .Str("/findingv2/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerArn", distilled.to_value(req.analyzer_arn)), ("id", distilled.to_value(req.id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_finding_v2_match(f) }, { res, mode => distilled.json_body<GetFindingV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1035,6 +1056,7 @@ pub fn get_generated_policy(req: GetGeneratedPolicyRequest) -> GetGeneratedPolic
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.GetGeneratedPolicy", method: "AccessAnalyzer/GetGeneratedPolicy", system: "aws-api", attributes: [("url.template", .Str("/policy/generation/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("includeResourcePlaceholders", distilled.told(req.include_resource_placeholders)), ("includeServiceLevelTemplate", distilled.told(req.include_service_level_template))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generated_policy_match(f) }, { res, mode => distilled.json_body<GetGeneratedPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1104,7 @@ pub fn list_access_preview_findings(req: ListAccessPreviewFindingsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListAccessPreviewFindings", method: "AccessAnalyzer/ListAccessPreviewFindings", system: "aws-api", attributes: [("url.template", .Str("/access-preview/{accessPreviewId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPreviewId", distilled.to_value(req.access_preview_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_preview_findings_match(f) }, { res, mode => distilled.json_body<ListAccessPreviewFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1183,7 @@ pub fn list_access_previews(req: ListAccessPreviewsRequest) -> ListAccessPreview
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListAccessPreviews", method: "AccessAnalyzer/ListAccessPreviews", system: "aws-api", attributes: [("url.template", .Str("/access-preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerArn", distilled.to_value(req.analyzer_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_previews_match(f) }, { res, mode => distilled.json_body<ListAccessPreviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1264,7 @@ pub fn list_analyzed_resources(req: ListAnalyzedResourcesRequest) -> ListAnalyze
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListAnalyzedResources", method: "AccessAnalyzer/ListAnalyzedResources", system: "aws-api", attributes: [("url.template", .Str("/analyzed-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_analyzed_resources_match(f) }, { res, mode => distilled.json_body<ListAnalyzedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1342,7 @@ pub fn list_analyzers(req: ListAnalyzersRequest) -> ListAnalyzersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListAnalyzers", method: "AccessAnalyzer/ListAnalyzers", system: "aws-api", attributes: [("url.template", .Str("/analyzer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_analyzers_match(f) }, { res, mode => distilled.json_body<ListAnalyzersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1418,7 @@ pub fn list_archive_rules(req: ListArchiveRulesRequest) -> ListArchiveRulesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListArchiveRules", method: "AccessAnalyzer/ListArchiveRules", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}/archive-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_archive_rules_match(f) }, { res, mode => distilled.json_body<ListArchiveRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1506,7 @@ pub fn list_findings(req: ListFindingsRequest) -> ListFindingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListFindings", method: "AccessAnalyzer/ListFindings", system: "aws-api", attributes: [("url.template", .Str("/finding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1565,6 +1593,7 @@ pub fn list_findings_v2(req: ListFindingsV2Request) -> ListFindingsV2Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListFindingsV2", method: "AccessAnalyzer/ListFindingsV2", system: "aws-api", attributes: [("url.template", .Str("/findingv2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_v2_match(f) }, { res, mode => distilled.json_body<ListFindingsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1671,7 @@ pub fn list_policy_generations(req: ListPolicyGenerationsRequest) -> ListPolicyG
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListPolicyGenerations", method: "AccessAnalyzer/ListPolicyGenerations", system: "aws-api", attributes: [("url.template", .Str("/policy/generation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("principalArn", distilled.told(req.principal_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_generations_match(f) }, { res, mode => distilled.json_body<ListPolicyGenerationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1742,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ListTagsForResource", method: "AccessAnalyzer/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1759,6 +1790,7 @@ pub fn start_policy_generation(req: StartPolicyGenerationRequest) -> StartPolicy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.StartPolicyGeneration", method: "AccessAnalyzer/StartPolicyGeneration", system: "aws-api", attributes: [("url.template", .Str("/policy/generation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_policy_generation_match(f) }, { res, mode => distilled.json_body<StartPolicyGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1805,6 +1837,7 @@ pub fn start_resource_scan(req: StartResourceScanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.StartResourceScan", method: "AccessAnalyzer/StartResourceScan", system: "aws-api", attributes: [("url.template", .Str("/resource/scan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_scan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1848,6 +1881,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.TagResource", method: "AccessAnalyzer/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1920,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.UntagResource", method: "AccessAnalyzer/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1967,7 @@ pub fn update_analyzer(req: UpdateAnalyzerRequest) -> UpdateAnalyzerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.UpdateAnalyzer", method: "AccessAnalyzer/UpdateAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_analyzer_match(f) }, { res, mode => distilled.json_body<UpdateAnalyzerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1980,6 +2016,7 @@ pub fn update_archive_rule(req: UpdateArchiveRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.UpdateArchiveRule", method: "AccessAnalyzer/UpdateArchiveRule", system: "aws-api", attributes: [("url.template", .Str("/analyzer/{analyzerName}/archive-rule/{ruleName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("analyzerName", distilled.to_value(req.analyzer_name)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_archive_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2027,6 +2064,7 @@ pub fn update_findings(req: UpdateFindingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.UpdateFindings", method: "AccessAnalyzer/UpdateFindings", system: "aws-api", attributes: [("url.template", .Str("/finding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_findings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2116,7 @@ pub fn validate_policy(req: ValidatePolicyRequest) -> ValidatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccessAnalyzer.ValidatePolicy", method: "AccessAnalyzer/ValidatePolicy", system: "aws-api", attributes: [("url.template", .Str("/policy/validation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_policy_match(f) }, { res, mode => distilled.json_body<ValidatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

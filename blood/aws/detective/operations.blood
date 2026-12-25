@@ -40,6 +40,7 @@ pub fn accept_invitation(req: AcceptInvitationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.AcceptInvitation", method: "Detective/AcceptInvitation", system: "aws-api", attributes: [("url.template", .Str("/invitation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn batch_get_graph_member_datasources(req: BatchGetGraphMemberDatasourcesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.BatchGetGraphMemberDatasources", method: "Detective/BatchGetGraphMemberDatasources", system: "aws-api", attributes: [("url.template", .Str("/graph/datasources/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_graph_member_datasources_match(f) }, { res, mode => distilled.json_body<BatchGetGraphMemberDatasourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn batch_get_membership_datasources(req: BatchGetMembershipDatasourcesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.BatchGetMembershipDatasources", method: "Detective/BatchGetMembershipDatasources", system: "aws-api", attributes: [("url.template", .Str("/membership/datasources/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_membership_datasources_match(f) }, { res, mode => distilled.json_body<BatchGetMembershipDatasourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn create_graph(req: CreateGraphRequest) -> CreateGraphResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.CreateGraph", method: "Detective/CreateGraph", system: "aws-api", attributes: [("url.template", .Str("/graph"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_graph_match(f) }, { res, mode => distilled.json_body<CreateGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn create_members(req: CreateMembersRequest) -> CreateMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.CreateMembers", method: "Detective/CreateMembers", system: "aws-api", attributes: [("url.template", .Str("/graph/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EmailAddress", "Message"], ["EmailAddress"], []) }
     match move distilled.execute(op, to, call, { f => create_members_match(f) }, { res, mode => distilled.json_body<CreateMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn delete_graph(req: DeleteGraphRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.DeleteGraph", method: "Detective/DeleteGraph", system: "aws-api", attributes: [("url.template", .Str("/graph/removal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_graph_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +329,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> DeleteMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.DeleteMembers", method: "Detective/DeleteMembers", system: "aws-api", attributes: [("url.template", .Str("/graph/members/removal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_members_match(f) }, { res, mode => distilled.json_body<DeleteMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn describe_organization_configuration(req: DescribeOrganizationConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.DescribeOrganizationConfiguration", method: "Detective/DescribeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/orgs/describeOrganizationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_configuration_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +412,7 @@ pub fn disable_organization_admin_account(req: DisableOrganizationAdminAccountRe
     let target: str = "/orgs/disableAdminAccount"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Detective.DisableOrganizationAdminAccount", method: "Detective/DisableOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/orgs/disableAdminAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +458,7 @@ pub fn disassociate_membership(req: DisassociateMembershipRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.DisassociateMembership", method: "Detective/DisassociateMembership", system: "aws-api", attributes: [("url.template", .Str("/membership/removal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +509,7 @@ pub fn enable_organization_admin_account(req: EnableOrganizationAdminAccountRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.EnableOrganizationAdminAccount", method: "Detective/EnableOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/orgs/enableAdminAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +556,7 @@ pub fn get_investigation(req: GetInvestigationRequest) -> GetInvestigationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.GetInvestigation", method: "Detective/GetInvestigation", system: "aws-api", attributes: [("url.template", .Str("/investigations/getInvestigation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_investigation_match(f) }, { res, mode => distilled.json_body<GetInvestigationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +598,7 @@ pub fn get_members(req: GetMembersRequest) -> GetMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.GetMembers", method: "Detective/GetMembers", system: "aws-api", attributes: [("url.template", .Str("/graph/members/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["EmailAddress"], []) }
     match move distilled.execute(op, to, call, { f => get_members_match(f) }, { res, mode => distilled.json_body<GetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +640,7 @@ pub fn list_datasource_packages(req: ListDatasourcePackagesRequest) -> ListDatas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListDatasourcePackages", method: "Detective/ListDatasourcePackages", system: "aws-api", attributes: [("url.template", .Str("/graph/datasources/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasource_packages_match(f) }, { res, mode => distilled.json_body<ListDatasourcePackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +698,7 @@ pub fn list_graphs(req: ListGraphsRequest) -> ListGraphsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListGraphs", method: "Detective/ListGraphs", system: "aws-api", attributes: [("url.template", .Str("/graphs/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_graphs_match(f) }, { res, mode => distilled.json_body<ListGraphsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +761,7 @@ pub fn list_indicators(req: ListIndicatorsRequest) -> ListIndicatorsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListIndicators", method: "Detective/ListIndicators", system: "aws-api", attributes: [("url.template", .Str("/investigations/listIndicators"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_indicators_match(f) }, { res, mode => distilled.json_body<ListIndicatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +812,7 @@ pub fn list_investigations(req: ListInvestigationsRequest) -> ListInvestigations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListInvestigations", method: "Detective/ListInvestigations", system: "aws-api", attributes: [("url.template", .Str("/investigations/listInvestigations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_investigations_match(f) }, { res, mode => distilled.json_body<ListInvestigationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +856,7 @@ pub fn list_invitations(req: ListInvitationsRequest) -> ListInvitationsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListInvitations", method: "Detective/ListInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitations/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["EmailAddress"], []) }
     match move distilled.execute(op, to, call, { f => list_invitations_match(f) }, { res, mode => distilled.json_body<ListInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +916,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListMembers", method: "Detective/ListMembers", system: "aws-api", attributes: [("url.template", .Str("/graph/members/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["EmailAddress"], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +975,7 @@ pub fn list_organization_admin_accounts(req: ListOrganizationAdminAccountsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListOrganizationAdminAccounts", method: "Detective/ListOrganizationAdminAccounts", system: "aws-api", attributes: [("url.template", .Str("/orgs/adminAccountslist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_admin_accounts_match(f) }, { res, mode => distilled.json_body<ListOrganizationAdminAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1026,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Detective.ListTagsForResource", method: "Detective/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1072,7 @@ pub fn reject_invitation(req: RejectInvitationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.RejectInvitation", method: "Detective/RejectInvitation", system: "aws-api", attributes: [("url.template", .Str("/invitation/removal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1100,6 +1122,7 @@ pub fn start_investigation(req: StartInvestigationRequest) -> StartInvestigation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.StartInvestigation", method: "Detective/StartInvestigation", system: "aws-api", attributes: [("url.template", .Str("/investigations/startInvestigation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_investigation_match(f) }, { res, mode => distilled.json_body<StartInvestigationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1172,7 @@ pub fn start_monitoring_member(req: StartMonitoringMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.StartMonitoringMember", method: "Detective/StartMonitoringMember", system: "aws-api", attributes: [("url.template", .Str("/graph/member/monitoringstate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_monitoring_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1215,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.TagResource", method: "Detective/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1251,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Detective.UntagResource", method: "Detective/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1294,7 @@ pub fn update_datasource_packages(req: UpdateDatasourcePackagesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.UpdateDatasourcePackages", method: "Detective/UpdateDatasourcePackages", system: "aws-api", attributes: [("url.template", .Str("/graph/datasources/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_datasource_packages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1312,6 +1339,7 @@ pub fn update_investigation_state(req: UpdateInvestigationStateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.UpdateInvestigationState", method: "Detective/UpdateInvestigationState", system: "aws-api", attributes: [("url.template", .Str("/investigations/updateInvestigationState"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_investigation_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1382,7 @@ pub fn update_organization_configuration(req: UpdateOrganizationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Detective.UpdateOrganizationConfiguration", method: "Detective/UpdateOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/orgs/updateOrganizationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

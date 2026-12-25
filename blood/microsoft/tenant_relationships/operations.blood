@@ -29,6 +29,7 @@ pub fn create_access_assignments(req: CreateAccessAssignmentsRequest) -> CreateA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAccessAssignments", method: "TenantRelationships/CreateAccessAssignments", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/accessAssignments")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAccessAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_delegated_admin_customers(req: CreateDelegatedAdminCustomersReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDelegatedAdminCustomers", method: "TenantRelationships/CreateDelegatedAdminCustomers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDelegatedAdminCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn create_delegated_admin_relationships(req: CreateDelegatedAdminRelationshi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDelegatedAdminRelationships", method: "TenantRelationships/CreateDelegatedAdminRelationships", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDelegatedAdminRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOperations", method: "TenantRelationships/CreateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/operations")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn create_requests(req: CreateRequestsRequest) -> CreateRequestsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRequests", method: "TenantRelationships/CreateRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/requests")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn create_service_management_details(req: CreateServiceManagementDetailsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateServiceManagementDetails", method: "TenantRelationships/CreateServiceManagementDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}/serviceManagementDetails")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateServiceManagementDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn create_tenants(req: CreateTenantsRequest) -> CreateTenantsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTenants", method: "TenantRelationships/CreateTenants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/tenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -218,6 +225,7 @@ pub fn delete_access_assignments(req: DeleteAccessAssignmentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAccessAssignments", method: "TenantRelationships/DeleteAccessAssignments", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/accessAssignments/{delegatedAdminAccessAssignmentId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_access_assignment_id", .Str(req.delegated_admin_access_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminAccessAssignmentId", distilled.to_value(req.delegated_admin_access_assignment_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn delete_delegated_admin_customers(req: DeleteDelegatedAdminCustomersReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDelegatedAdminCustomers", method: "TenantRelationships/DeleteDelegatedAdminCustomers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -257,6 +266,7 @@ pub fn delete_delegated_admin_relationships(req: DeleteDelegatedAdminRelationshi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDelegatedAdminRelationships", method: "TenantRelationships/DeleteDelegatedAdminRelationships", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -278,6 +288,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOperations", method: "TenantRelationships/DeleteOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/operations/{delegatedAdminRelationshipOperationId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_relationship_operation_id", .Str(req.delegated_admin_relationship_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminRelationshipOperationId", distilled.to_value(req.delegated_admin_relationship_operation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -299,6 +310,7 @@ pub fn delete_requests(req: DeleteRequestsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRequests", method: "TenantRelationships/DeleteRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/requests/{delegatedAdminRelationshipRequestId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_relationship_request_id", .Str(req.delegated_admin_relationship_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminRelationshipRequestId", distilled.to_value(req.delegated_admin_relationship_request_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -320,6 +332,7 @@ pub fn delete_service_management_details(req: DeleteServiceManagementDetailsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteServiceManagementDetails", method: "TenantRelationships/DeleteServiceManagementDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}/serviceManagementDetails/{delegatedAdminServiceManagementDetailId}")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone())), ("microsoft_graph.delegated_admin_service_management_detail_id", .Str(req.delegated_admin_service_management_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("delegatedAdminServiceManagementDetailId", distilled.to_value(req.delegated_admin_service_management_detail_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -340,6 +353,7 @@ pub fn delete_tenants(req: DeleteTenantsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTenants", method: "TenantRelationships/DeleteTenants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/tenants/{multiTenantOrganizationMemberId}")), ("microsoft_graph.multi_tenant_organization_member_id", .Str(req.multi_tenant_organization_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("multiTenantOrganizationMemberId", distilled.to_value(req.multi_tenant_organization_member_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -358,6 +372,7 @@ pub fn find_tenant_information_by_domain_name(req: FindTenantInformationByDomain
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.FindTenantInformationByDomainName", method: "TenantRelationships/FindTenantInformationByDomainName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/findTenantInformationByDomainName(domainName='{domainName}')")), ("microsoft_graph.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<TenantInformation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -376,6 +391,7 @@ pub fn find_tenant_information_by_tenant_id(req: FindTenantInformationByTenantId
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.FindTenantInformationByTenantId", method: "TenantRelationships/FindTenantInformationByTenantId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/findTenantInformationByTenantId(tenantId='{tenantId}')")), ("microsoft_graph.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenantId", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<TenantInformation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -404,6 +420,7 @@ pub fn get_access_assignments(req: GetAccessAssignmentsRequest) -> GetAccessAssi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAccessAssignments", method: "TenantRelationships/GetAccessAssignments", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/accessAssignments/{delegatedAdminAccessAssignmentId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_access_assignment_id", .Str(req.delegated_admin_access_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminAccessAssignmentId", distilled.to_value(req.delegated_admin_access_assignment_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAccessAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -426,6 +443,7 @@ pub fn get_access_assignments_count(req: GetAccessAssignmentsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAccessAssignmentsCount", method: "TenantRelationships/GetAccessAssignmentsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/accessAssignments/$$count")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -446,6 +464,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "TenantRelationships/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -471,6 +490,7 @@ pub fn get_delegated_admin_customers(req: GetDelegatedAdminCustomersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDelegatedAdminCustomers", method: "TenantRelationships/GetDelegatedAdminCustomers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDelegatedAdminCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -496,6 +516,7 @@ pub fn get_delegated_admin_relationships(req: GetDelegatedAdminRelationshipsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDelegatedAdminRelationships", method: "TenantRelationships/GetDelegatedAdminRelationships", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDelegatedAdminRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -516,6 +537,7 @@ pub fn get_delegated_admin_relationships_count(req: GetDelegatedAdminRelationshi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDelegatedAdminRelationshipsCount", method: "TenantRelationships/GetDelegatedAdminRelationshipsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -541,6 +563,7 @@ pub fn get_join_request(req: GetJoinRequestRequest) -> GetJoinRequestResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetJoinRequest", method: "TenantRelationships/GetJoinRequest", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/joinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetJoinRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -565,6 +588,7 @@ pub fn get_multi_tenant_organization(req: GetMultiTenantOrganizationRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMultiTenantOrganization", method: "TenantRelationships/GetMultiTenantOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMultiTenantOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -593,6 +617,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GetOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperations", method: "TenantRelationships/GetOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/operations/{delegatedAdminRelationshipOperationId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_relationship_operation_id", .Str(req.delegated_admin_relationship_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminRelationshipOperationId", distilled.to_value(req.delegated_admin_relationship_operation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -615,6 +640,7 @@ pub fn get_operations_count(req: GetOperationsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperationsCount", method: "TenantRelationships/GetOperationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/operations/$$count")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -643,6 +669,7 @@ pub fn get_requests(req: GetRequestsRequest) -> GetRequestsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRequests", method: "TenantRelationships/GetRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/requests/{delegatedAdminRelationshipRequestId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_relationship_request_id", .Str(req.delegated_admin_relationship_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminRelationshipRequestId", distilled.to_value(req.delegated_admin_relationship_request_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -665,6 +692,7 @@ pub fn get_requests_count(req: GetRequestsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRequestsCount", method: "TenantRelationships/GetRequestsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/requests/$$count")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -693,6 +721,7 @@ pub fn get_service_management_details(req: GetServiceManagementDetailsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceManagementDetails", method: "TenantRelationships/GetServiceManagementDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}/serviceManagementDetails/{delegatedAdminServiceManagementDetailId}")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone())), ("microsoft_graph.delegated_admin_service_management_detail_id", .Str(req.delegated_admin_service_management_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("delegatedAdminServiceManagementDetailId", distilled.to_value(req.delegated_admin_service_management_detail_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetServiceManagementDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -715,6 +744,7 @@ pub fn get_service_management_details_count(req: GetServiceManagementDetailsCoun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceManagementDetailsCount", method: "TenantRelationships/GetServiceManagementDetailsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}/serviceManagementDetails/$$count")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -739,6 +769,7 @@ pub fn get_tenant_relationship(req: GetTenantRelationshipRequest) -> TenantRelat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTenantRelationship", method: "TenantRelationships/GetTenantRelationship", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<TenantRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -765,6 +796,7 @@ pub fn get_tenants(req: GetTenantsRequest) -> GetTenantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTenants", method: "TenantRelationships/GetTenants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/tenants/{multiTenantOrganizationMemberId}")), ("microsoft_graph.multi_tenant_organization_member_id", .Str(req.multi_tenant_organization_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("multiTenantOrganizationMemberId", distilled.to_value(req.multi_tenant_organization_member_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -785,6 +817,7 @@ pub fn get_tenants_count(req: GetTenantsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTenantsCount", method: "TenantRelationships/GetTenantsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/tenants/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -833,6 +866,7 @@ pub fn list_access_assignments(req: ListAccessAssignmentsRequest) -> ListAccessA
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAccessAssignments", method: "TenantRelationships/ListAccessAssignments", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/accessAssignments")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAccessAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -913,6 +947,7 @@ pub fn list_delegated_admin_customers(req: ListDelegatedAdminCustomersRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDelegatedAdminCustomers", method: "TenantRelationships/ListDelegatedAdminCustomers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDelegatedAdminCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -993,6 +1028,7 @@ pub fn list_delegated_admin_relationships(req: ListDelegatedAdminRelationshipsRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDelegatedAdminRelationships", method: "TenantRelationships/ListDelegatedAdminRelationships", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDelegatedAdminRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1075,6 +1111,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOperations", method: "TenantRelationships/ListOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/operations")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1156,6 +1193,7 @@ pub fn list_requests(req: ListRequestsRequest) -> ListRequestsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRequests", method: "TenantRelationships/ListRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/requests")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1238,6 +1276,7 @@ pub fn list_service_management_details(req: ListServiceManagementDetailsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListServiceManagementDetails", method: "TenantRelationships/ListServiceManagementDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}/serviceManagementDetails")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListServiceManagementDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1318,6 +1357,7 @@ pub fn list_tenants(req: ListTenantsRequest) -> ListTenantsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTenants", method: "TenantRelationships/ListTenants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/tenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1382,6 +1422,7 @@ pub fn update_access_assignments(req: UpdateAccessAssignmentsRequest) -> UpdateA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAccessAssignments", method: "TenantRelationships/UpdateAccessAssignments", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/accessAssignments/{delegatedAdminAccessAssignmentId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_access_assignment_id", .Str(req.delegated_admin_access_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminAccessAssignmentId", distilled.to_value(req.delegated_admin_access_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1406,6 +1447,7 @@ pub fn update_delegated_admin_customers(req: UpdateDelegatedAdminCustomersReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDelegatedAdminCustomers", method: "TenantRelationships/UpdateDelegatedAdminCustomers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDelegatedAdminCustomersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1442,6 +1484,7 @@ pub fn update_delegated_admin_relationships(req: UpdateDelegatedAdminRelationshi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDelegatedAdminRelationships", method: "TenantRelationships/UpdateDelegatedAdminRelationships", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDelegatedAdminRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1472,6 +1515,7 @@ pub fn update_join_request(req: UpdateJoinRequestRequest) -> UpdateJoinRequestRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateJoinRequest", method: "TenantRelationships/UpdateJoinRequest", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/joinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateJoinRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1497,6 +1541,7 @@ pub fn update_multi_tenant_organization(req: UpdateMultiTenantOrganizationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMultiTenantOrganization", method: "TenantRelationships/UpdateMultiTenantOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMultiTenantOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1526,6 +1571,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOperations", method: "TenantRelationships/UpdateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/operations/{delegatedAdminRelationshipOperationId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_relationship_operation_id", .Str(req.delegated_admin_relationship_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminRelationshipOperationId", distilled.to_value(req.delegated_admin_relationship_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1554,6 +1600,7 @@ pub fn update_requests(req: UpdateRequestsRequest) -> UpdateRequestsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRequests", method: "TenantRelationships/UpdateRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminRelationships/{delegatedAdminRelationshipId}/requests/{delegatedAdminRelationshipRequestId}")), ("microsoft_graph.delegated_admin_relationship_id", .Str(req.delegated_admin_relationship_id.clone())), ("microsoft_graph.delegated_admin_relationship_request_id", .Str(req.delegated_admin_relationship_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminRelationshipId", distilled.to_value(req.delegated_admin_relationship_id)), ("delegatedAdminRelationshipRequestId", distilled.to_value(req.delegated_admin_relationship_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1580,6 +1627,7 @@ pub fn update_service_management_details(req: UpdateServiceManagementDetailsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateServiceManagementDetails", method: "TenantRelationships/UpdateServiceManagementDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/delegatedAdminCustomers/{delegatedAdminCustomerId}/serviceManagementDetails/{delegatedAdminServiceManagementDetailId}")), ("microsoft_graph.delegated_admin_customer_id", .Str(req.delegated_admin_customer_id.clone())), ("microsoft_graph.delegated_admin_service_management_detail_id", .Str(req.delegated_admin_service_management_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegatedAdminCustomerId", distilled.to_value(req.delegated_admin_customer_id)), ("delegatedAdminServiceManagementDetailId", distilled.to_value(req.delegated_admin_service_management_detail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateServiceManagementDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1600,6 +1648,7 @@ pub fn update_tenant_relationship(req: UpdateTenantRelationshipRequest) -> Tenan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTenantRelationship", method: "TenantRelationships/UpdateTenantRelationship", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<TenantRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1632,6 +1681,7 @@ pub fn update_tenants(req: UpdateTenantsRequest) -> UpdateTenantsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTenants", method: "TenantRelationships/UpdateTenants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/tenantRelationships/multiTenantOrganization/tenants/{multiTenantOrganizationMemberId}")), ("microsoft_graph.multi_tenant_organization_member_id", .Str(req.multi_tenant_organization_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("multiTenantOrganizationMemberId", distilled.to_value(req.multi_tenant_organization_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

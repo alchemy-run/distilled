@@ -44,6 +44,7 @@ pub fn complete_o_auth_session_binding(req: CompleteOAuthSessionBindingRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CredentialBroker.CompleteOAuthSessionBinding", method: "CredentialBroker/CompleteOAuthSessionBinding", system: "aws-api", attributes: [("url.template", .Str("/CompleteOAuthSessionBinding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_o_auth_session_binding_match(f) }, { res, mode => distilled.json_body<CompleteOAuthSessionBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> GetApiKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CredentialBroker.GetApiKey", method: "CredentialBroker/GetApiKey", system: "aws-api", attributes: [("url.template", .Str("/GetApiKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<GetApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +160,7 @@ pub fn get_o_auth_token(req: GetOAuthTokenRequest) -> GetOAuthTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CredentialBroker.GetOAuthToken", method: "CredentialBroker/GetOAuthToken", system: "aws-api", attributes: [("url.template", .Str("/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["customParameters"], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => get_o_auth_token_match(f) }, { res, mode => distilled.json_body<GetOAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +219,7 @@ pub fn start_o_auth_session(req: StartOAuthSessionRequest) -> StartOAuthSessionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CredentialBroker.StartOAuthSession", method: "CredentialBroker/StartOAuthSession", system: "aws-api", attributes: [("url.template", .Str("/StartOAuthSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["customParameters", "customState"], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => start_o_auth_session_match(f) }, { res, mode => distilled.json_body<StartOAuthSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn cancel_invoice(req: CancelInvoiceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.CancelInvoice", method: "InvoicingV2/CancelInvoice", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/cancel")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn create_invoice(req: CreateInvoiceRequest) -> Invoice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateInvoice", method: "InvoicingV2/CreateInvoice", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn create_template(req: CreateTemplateRequest) -> Template
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateTemplate", method: "InvoicingV2/CreateTemplate", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn delete_invoice(req: DeleteInvoiceRequest) -> ()
     distilled.push_label(mut target, "invoice_id", req.invoice_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteInvoice", method: "InvoicingV2/DeleteInvoice", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn delete_invoices_payment(req: DeleteInvoicesPaymentRequest) -> ()
     distilled.push_label(mut target, "transaction_id", req.transaction_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteInvoicesPayment", method: "InvoicingV2/DeleteInvoicesPayment", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/payments/{transaction_id}")), ("paypal.invoice_id", .Str(req.invoice_id.clone())), ("paypal.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("transaction_id", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invoices_payment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +216,7 @@ pub fn delete_invoices_refund(req: DeleteInvoicesRefundRequest) -> ()
     distilled.push_label(mut target, "transaction_id", req.transaction_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteInvoicesRefund", method: "InvoicingV2/DeleteInvoicesRefund", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/refunds/{transaction_id}")), ("paypal.invoice_id", .Str(req.invoice_id.clone())), ("paypal.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("transaction_id", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invoices_refund_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +243,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     distilled.push_label(mut target, "template_id", req.template_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteTemplate", method: "InvoicingV2/DeleteTemplate", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/templates/{template_id}")), ("paypal.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("template_id", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +269,7 @@ pub fn get_connection(req: GetConnectionRequest) -> Connections
     let target: str = "/v2/invoicing/accounting-sync/merchant/connections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetConnection", method: "InvoicingV2/GetConnection", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/accounting-sync/merchant/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<Connections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +297,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> Invoice
     distilled.push_label(mut target, "invoice_id", req.invoice_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetInvoice", method: "InvoicingV2/GetInvoice", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +324,7 @@ pub fn get_template(req: GetTemplateRequest) -> Template
     distilled.push_label(mut target, "template_id", req.template_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetTemplate", method: "InvoicingV2/GetTemplate", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/templates/{template_id}")), ("paypal.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("template_id", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +352,7 @@ pub fn invoice_connection_details_get(req: InvoiceConnectionDetailsGetRequest) -
     target.push("/connections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.InvoiceConnectionDetailsGet", method: "InvoicingV2/InvoiceConnectionDetailsGet", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/accounting-sync/invoices/{id}/connections")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoice_connection_details_get_match(f) }, { res, mode => distilled.json_body<InvoiceConnectionDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +396,7 @@ pub fn invoices_generate_qr_code(req: InvoicesGenerateQrCodeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.InvoicesGenerateQrCode", method: "InvoicingV2/InvoicesGenerateQrCode", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/generate-qr-code")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoices_generate_qr_code_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +438,7 @@ pub fn invoices_payments(req: InvoicesPaymentsRequest) -> PaymentReference
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.InvoicesPayments", method: "InvoicingV2/InvoicesPayments", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/payments")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoices_payments_match(f) }, { res, mode => distilled.json_body<PaymentReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +478,7 @@ pub fn invoices_refunds(req: InvoicesRefundsRequest) -> RefundReference
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.InvoicesRefunds", method: "InvoicingV2/InvoicesRefunds", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/refunds")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoices_refunds_match(f) }, { res, mode => distilled.json_body<RefundReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +522,7 @@ pub fn invoices_remind(req: InvoicesRemindRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.InvoicesRemind", method: "InvoicingV2/InvoicesRemind", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/remind")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoices_remind_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +557,7 @@ pub fn invoicing_generate_next_invoice_number(req: InvoicingGenerateNextInvoiceN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.InvoicingGenerateNextInvoiceNumber", method: "InvoicingV2/InvoicingGenerateNextInvoiceNumber", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/generate-next-invoice-number"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoicing_generate_next_invoice_number_match(f) }, { res, mode => distilled.json_body<InvoiceNumber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +595,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> Invoices
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListInvoices", method: "InvoicingV2/ListInvoices", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("total_required", distilled.told(req.total_required)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoices_match(f) }, { res, mode => distilled.json_body<Invoices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +631,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> Templates
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ListTemplates", method: "InvoicingV2/ListTemplates", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<Templates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +687,7 @@ pub fn search_invoices(req: SearchInvoicesRequest) -> Invoices
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.SearchInvoices", method: "InvoicingV2/SearchInvoices", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/search-invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("total_required", distilled.told(req.total_required))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_invoices_match(f) }, { res, mode => distilled.json_body<Invoices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +737,7 @@ pub fn send_invoice(req: SendInvoiceRequest) -> LinkDescription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.SendInvoice", method: "InvoicingV2/SendInvoice", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}/send")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_invoice_match(f) }, { res, mode => distilled.json_body<LinkDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +790,7 @@ pub fn update_invoice(req: UpdateInvoiceRequest) -> Invoice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.UpdateInvoice", method: "InvoicingV2/UpdateInvoice", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/invoices/{invoice_id}")), ("paypal.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id)), ("send_to_recipient", distilled.told(req.send_to_recipient)), ("send_to_invoicer", distilled.told(req.send_to_invoicer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_invoice_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +830,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> Template
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.UpdateTemplate", method: "InvoicingV2/UpdateTemplate", system: "paypal-api", attributes: [("url.template", .Str("/v2/invoicing/templates/{template_id}")), ("paypal.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("template_id", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<Template>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

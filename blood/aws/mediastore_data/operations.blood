@@ -24,6 +24,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> ()
     distilled.push_greedy_label(mut target, "Path", req.path)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaStoreData.DeleteObject", method: "MediaStoreData/DeleteObject", system: "aws-api", attributes: [("url.template", .Str("/{Path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn describe_object(req: DescribeObjectRequest) -> DescribeObjectResponse
     distilled.push_greedy_label(mut target, "Path", req.path)?
     let call = distilled.Call { method: http.Method.Head, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaStoreData.DescribeObject", method: "MediaStoreData/DescribeObject", system: "aws-api", attributes: [("url.template", .Str("/{Path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Path", distilled.to_value(req.path))], [], [], [("ETag", "etag"), ("Content-Type", "content-type"), ("Content-Length", "content-length"), ("Cache-Control", "cache-control"), ("Last-Modified", "last-modified")]) }
     match move distilled.execute(op, to, call, { f => describe_object_match(f) }, { res, mode => describe_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn get_object(req: GetObjectRequest, f: ([u8]) -> () fails E) -> http.Client
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "MediaStoreData.GetObject", method: "MediaStoreData/GetObject", system: "aws-api", attributes: [("url.template", .Str("/{Path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Path", distilled.to_value(req.path)), ("Range", distilled.told(req.range))], [], [], [("Cache-Control", "cache-control"), ("Content-Range", "content-range"), ("Content-Length", "content-length"), ("Content-Type", "content-type"), ("ETag", "etag"), ("Last-Modified", "last-modified")]) }
     match move distilled.download(op, to, call, { f => get_object_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn list_items(req: ListItemsRequest) -> ListItemsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaStoreData.ListItems", method: "MediaStoreData/ListItems", system: "aws-api", attributes: [("url.template", .Str("/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Path", distilled.told(req.path)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_items_match(f) }, { res, mode => distilled.json_body<ListItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn put_object(req: PutObjectRequest) -> PutObjectResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaStoreData.PutObject", method: "MediaStoreData/PutObject", system: "aws-api", attributes: [("url.template", .Str("/{Path+}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Path", distilled.to_value(req.path)), ("Content-Type", distilled.told(req.content_type)), ("Cache-Control", distilled.told(req.cache_control)), ("x-amz-storage-class", distilled.told(req.storage_class)), ("x-amz-upload-availability", distilled.told(req.upload_availability))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_object_match(f) }, { res, mode => distilled.json_body<PutObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

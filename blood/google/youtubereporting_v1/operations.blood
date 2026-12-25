@@ -40,6 +40,7 @@ pub fn create_jobs(req: CreateJobsRequest) -> Job
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Youtubereporting.CreateJobs", method: "youtubereporting/CreateJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn delete_jobs(req: DeleteJobsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Youtubereporting.DeleteJobs", method: "youtubereporting/DeleteJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/jobs/{jobId}")), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn download_media(req: DownloadMediaRequest) -> GdataMedia
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtubereporting.DownloadMedia", method: "youtubereporting/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/media/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], ["downloadExternalReadToken", "readToken"], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { res, mode => distilled.json_body<GdataMedia>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn get_jobs(req: GetJobsRequest) -> Job
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtubereporting.GetJobs", method: "youtubereporting/GetJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/jobs/{jobId}")), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +173,7 @@ pub fn get_jobs_reports(req: GetJobsReportsRequest) -> Report
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtubereporting.GetJobsReports", method: "youtubereporting/GetJobsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/jobs/{jobId}/reports/{reportId}")), ("gcp.report_id", .Str(req.report_id.clone())), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reportId", distilled.to_value(req.report_id)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jobs_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtubereporting.ListJobs", method: "youtubereporting/ListJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeSystemManaged", distilled.told(req.include_system_managed)), ("pageToken", distilled.told(req.page_token)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +277,7 @@ pub fn list_jobs_reports(req: ListJobsReportsRequest) -> ListReportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtubereporting.ListJobsReports", method: "youtubereporting/ListJobsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/jobs/{jobId}/reports")), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("createdAfter", distilled.told(req.created_after)), ("startTimeAtOrAfter", distilled.told(req.start_time_at_or_after)), ("jobId", distilled.to_value(req.job_id)), ("startTimeBefore", distilled.told(req.start_time_before)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +333,7 @@ pub fn list_report_types(req: ListReportTypesRequest) -> ListReportTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Youtubereporting.ListReportTypes", method: "youtubereporting/ListReportTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("youtubereporting")), ("url.template", .Str("v1/reportTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("onBehalfOfContentOwner", distilled.told(req.on_behalf_of_content_owner)), ("pageSize", distilled.told(req.page_size)), ("includeSystemManaged", distilled.told(req.include_system_managed)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_report_types_match(f) }, { res, mode => distilled.json_body<ListReportTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

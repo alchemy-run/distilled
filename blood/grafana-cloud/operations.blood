@@ -23,6 +23,7 @@ pub fn check_org_visibility(req: CheckOrgVisibilityRequest) -> ()
     target.push("/check-visibility")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.CheckOrgVisibility", method: "GrafanaCloud/CheckOrgVisibility", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/check-visibility")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_org_visibility_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -42,6 +43,7 @@ pub fn check_stack_readiness(req: CheckStackReadinessRequest) -> StackCheckReadi
     target.push("/readiness")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.CheckStackReadiness", method: "GrafanaCloud/CheckStackReadiness", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks/{idOrSlug}/readiness")), ("grafana_cloud.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrSlug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackCheckReadinessV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn check_stack_slug(req: CheckStackSlugRequest) -> StackCheckV1
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CheckStackSlug", method: "GrafanaCloud/CheckStackSlug", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks/checkUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackCheckV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> AuthAccessPolicy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateAccessPolicy", method: "GrafanaCloud/CreateAccessPolicy", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/accesspolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_policy_match(f) }, { res, mode => distilled.json_body<AuthAccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +164,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> FormattedApiInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateInstance", method: "GrafanaCloud/CreateInstance", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["machineLearningLogsToken"], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<FormattedApiInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn create_instance_plugin(req: CreateInstancePluginRequest) -> FormattedApiI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateInstancePlugin", method: "GrafanaCloud/CreateInstancePlugin", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/plugins")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_plugin_match(f) }, { res, mode => distilled.json_body<FormattedApiInstancePlugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +229,7 @@ pub fn create_instance_service_account(req: CreateInstanceServiceAccountRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateInstanceServiceAccount", method: "GrafanaCloud/CreateInstanceServiceAccount", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -254,6 +261,7 @@ pub fn create_instance_service_account_token(req: CreateInstanceServiceAccountTo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateInstanceServiceAccountToken", method: "GrafanaCloud/CreateInstanceServiceAccountToken", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts/{serviceAccountId}/tokens")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => create_instance_service_account_token_match(f) }, { res, mode => distilled.json_body<NewApiKeyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +298,7 @@ pub fn create_org_member(req: CreateOrgMemberRequest) -> FormattedOrgMembership
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateOrgMember", method: "GrafanaCloud/CreateOrgMember", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/members")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_member_match(f) }, { res, mode => distilled.json_body<FormattedOrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -323,6 +332,7 @@ pub fn create_stack(req: CreateStackRequest) -> StackV1
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateStack", method: "GrafanaCloud/CreateStack", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -356,6 +366,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.CreateToken", method: "GrafanaCloud/CreateToken", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +397,7 @@ pub fn delete_access_policy(req: DeleteAccessPolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteAccessPolicy", method: "GrafanaCloud/DeleteAccessPolicy", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/accesspolicies/{id}")), ("grafana_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +425,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> FormattedApiInstance
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteInstance", method: "GrafanaCloud/DeleteInstance", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], ["machineLearningLogsToken"], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { res, mode => distilled.json_body<FormattedApiInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +457,7 @@ pub fn delete_instance_plugin(req: DeleteInstancePluginRequest) -> FormattedApiI
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteInstancePlugin", method: "GrafanaCloud/DeleteInstancePlugin", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/plugins/{pluginSlugOrId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.plugin_slug_or_id", .Str(req.plugin_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("pluginSlugOrId", distilled.to_value(req.plugin_slug_or_id)), ("noRestart", distilled.told(req.no_restart))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_plugin_match(f) }, { res, mode => distilled.json_body<FormattedApiInstancePlugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +480,7 @@ pub fn delete_instance_service_account(req: DeleteInstanceServiceAccountRequest)
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteInstanceServiceAccount", method: "GrafanaCloud/DeleteInstanceServiceAccount", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts/{serviceAccountId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -485,6 +500,7 @@ pub fn delete_instance_service_account_token(req: DeleteInstanceServiceAccountTo
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteInstanceServiceAccountToken", method: "GrafanaCloud/DeleteInstanceServiceAccountToken", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts/{serviceAccountId}/tokens/{tokenId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.service_account_id", .Str(req.service_account_id.clone())), ("grafana_cloud.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("serviceAccountId", distilled.to_value(req.service_account_id)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -508,6 +524,7 @@ pub fn delete_org_member(req: DeleteOrgMemberRequest) -> ()
     distilled.push_label(mut target, "usernameOrId", req.username_or_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteOrgMember", method: "GrafanaCloud/DeleteOrgMember", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/members/{usernameOrId}")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone())), ("grafana_cloud.username_or_id", .Str(req.username_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id)), ("usernameOrId", distilled.to_value(req.username_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +544,7 @@ pub fn delete_stack(req: DeleteStackRequest) -> StackV1
     distilled.push_label(mut target, "idOrSlug", req.id_or_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteStack", method: "GrafanaCloud/DeleteStack", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks/{idOrSlug}")), ("grafana_cloud.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrSlug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -553,6 +571,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.DeleteToken", method: "GrafanaCloud/DeleteToken", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/tokens/{id}")), ("grafana_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +603,7 @@ pub fn get_access_policies_config(req: GetAccessPoliciesConfigRequest) -> Access
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetAccessPoliciesConfig", method: "GrafanaCloud/GetAccessPoliciesConfig", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/accesspolicies/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("includeOrgMetadata", distilled.told(req.include_org_metadata)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_policies_config_match(f) }, { res, mode => distilled.json_body<AccessPoliciesConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +633,7 @@ pub fn get_access_policy(req: GetAccessPolicyRequest) -> AuthAccessPolicy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetAccessPolicy", method: "GrafanaCloud/GetAccessPolicy", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/accesspolicies/{id}")), ("grafana_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_policy_match(f) }, { res, mode => distilled.json_body<AuthAccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +663,7 @@ pub fn get_closest_stack_region(req: GetClosestStackRegionRequest) -> FormattedA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetClosestStackRegion", method: "GrafanaCloud/GetClosestStackRegion", system: "grafana-cloud-api", attributes: [("url.template", .Str("/stack-regions/closest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.told(req.org_id)), ("provider", distilled.told(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_closest_stack_region_match(f) }, { res, mode => distilled.json_body<FormattedApiStackRegion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +692,7 @@ pub fn get_instance(req: GetInstanceRequest) -> FormattedApiInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetInstance", method: "GrafanaCloud/GetInstance", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("config", distilled.told(req.config))], [], ["machineLearningLogsToken"], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<FormattedApiInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +721,7 @@ pub fn get_instance_plugin(req: GetInstancePluginRequest) -> FormattedApiInstanc
     distilled.push_label(mut target, "pluginSlugOrId", req.plugin_slug_or_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetInstancePlugin", method: "GrafanaCloud/GetInstancePlugin", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/plugins/{pluginSlugOrId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.plugin_slug_or_id", .Str(req.plugin_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("pluginSlugOrId", distilled.to_value(req.plugin_slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_plugin_match(f) }, { res, mode => distilled.json_body<FormattedApiInstancePlugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +750,7 @@ pub fn get_instance_readiness(req: GetInstanceReadinessRequest) -> FormattedApiI
     target.push("/readiness")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetInstanceReadiness", method: "GrafanaCloud/GetInstanceReadiness", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/readiness")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_readiness_match(f) }, { res, mode => distilled.json_body<FormattedApiInstanceReadiness>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +773,7 @@ pub fn get_instance_service_account(req: GetInstanceServiceAccountRequest) -> Se
     distilled.push_label(mut target, "serviceAccountId", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetInstanceServiceAccount", method: "GrafanaCloud/GetInstanceServiceAccount", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts/{serviceAccountId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountProfileDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -768,6 +794,7 @@ pub fn get_org(req: GetOrgRequest) -> FormattedApiOrgPublic
     distilled.push_label(mut target, "slugOrId", req.slug_or_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetOrg", method: "GrafanaCloud/GetOrg", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_match(f) }, { res, mode => distilled.json_body<FormattedApiOrgPublic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +827,7 @@ pub fn get_org_billed_usage(req: GetOrgBilledUsageRequest) -> GetOrgBilledUsageR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetOrgBilledUsage", method: "GrafanaCloud/GetOrgBilledUsage", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{orgSlugOrId}/billed-usage")), ("grafana_cloud.org_slug_or_id", .Str(req.org_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgSlugOrId", distilled.to_value(req.org_slug_or_id)), ("month", distilled.to_value(req.month)), ("year", distilled.to_value(req.year)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_billed_usage_match(f) }, { res, mode => distilled.json_body<GetOrgBilledUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +856,7 @@ pub fn get_org_billed_usage_history(req: GetOrgBilledUsageHistoryRequest) -> Org
     target.push("/billed-usage-history")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetOrgBilledUsageHistory", method: "GrafanaCloud/GetOrgBilledUsageHistory", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{orgSlugOrId}/billed-usage-history")), ("grafana_cloud.org_slug_or_id", .Str(req.org_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgSlugOrId", distilled.to_value(req.org_slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_billed_usage_history_match(f) }, { res, mode => distilled.json_body<OrgBilledUsageHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +885,7 @@ pub fn get_org_member(req: GetOrgMemberRequest) -> FormattedOrgMembership
     distilled.push_label(mut target, "usernameOrId", req.username_or_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetOrgMember", method: "GrafanaCloud/GetOrgMember", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/members/{usernameOrId}")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone())), ("grafana_cloud.username_or_id", .Str(req.username_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id)), ("usernameOrId", distilled.to_value(req.username_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_member_match(f) }, { res, mode => distilled.json_body<FormattedOrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +914,7 @@ pub fn get_org_settings(req: GetOrgSettingsRequest) -> FormattedApiOrgSettings
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetOrgSettings", method: "GrafanaCloud/GetOrgSettings", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/settings")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_settings_match(f) }, { res, mode => distilled.json_body<FormattedApiOrgSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +944,7 @@ pub fn get_plugin(req: GetPluginRequest) -> FormattedApiPlugin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetPlugin", method: "GrafanaCloud/GetPlugin", system: "grafana-cloud-api", attributes: [("url.template", .Str("/plugins/{slug}")), ("grafana_cloud.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("version", distilled.told(req.version))], [], ["client_secret", "private_key"], []) }
     match move distilled.execute(op, to, call, { f => get_plugin_match(f) }, { res, mode => distilled.json_body<FormattedApiPlugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +963,7 @@ pub fn get_stack(req: GetStackRequest) -> StackV1
     distilled.push_label(mut target, "idOrSlug", req.id_or_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetStack", method: "GrafanaCloud/GetStack", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks/{idOrSlug}")), ("grafana_cloud.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrSlug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -946,6 +979,7 @@ pub fn get_stack_connections(req: GetStackConnectionsRequest) -> StackConnection
     target.push("/connections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetStackConnections", method: "GrafanaCloud/GetStackConnections", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks/{idOrSlug}/connections")), ("grafana_cloud.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrSlug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackConnectionsV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -972,6 +1006,7 @@ pub fn get_token(req: GetTokenRequest) -> AuthToken
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.GetToken", method: "GrafanaCloud/GetToken", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/tokens/{id}")), ("grafana_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_match(f) }, { res, mode => distilled.json_body<AuthToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1054,7 @@ pub fn list_access_policies(req: ListAccessPoliciesRequest) -> AccessPolicyListR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListAccessPolicies", method: "GrafanaCloud/ListAccessPolicies", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/accesspolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("name", distilled.told(req.name)), ("orgId", distilled.told(req.org_id)), ("pageCursor", distilled.told(req.page_cursor)), ("pageSize", distilled.told(req.page_size)), ("realmIdentifier", distilled.told(req.realm_identifier)), ("realmType", distilled.told(req.realm_type)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_policies_match(f) }, { res, mode => distilled.json_body<AccessPolicyListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1121,7 @@ pub fn list_instance_plugins(req: ListInstancePluginsRequest) -> ListInstancePlu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListInstancePlugins", method: "GrafanaCloud/ListInstancePlugins", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/plugins")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("direction", distilled.told(req.direction)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_plugins_match(f) }, { res, mode => distilled.json_body<ListInstancePluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1249,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListInstances", method: "GrafanaCloud/ListInstances", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cluster", distilled.told(req.cluster)), ("clusterIdIn", distilled.told(req.cluster_id_in)), ("cursor", distilled.told(req.cursor)), ("direction", distilled.told(req.direction)), ("hosted", distilled.told(req.hosted)), ("id", distilled.told(req.id)), ("idIn", distilled.told(req.id_in)), ("idMin", distilled.told(req.id_min)), ("includeLabels", distilled.told(req.include_labels)), ("includePromCurrentActiveSeries", distilled.told(req.include_prom_current_active_series)), ("labels", distilled.told(req.labels)), ("name", distilled.told(req.name)), ("nameIn", distilled.told(req.name_in)), ("orderBy", distilled.told(req.order_by)), ("orgId", distilled.told(req.org_id)), ("orgIdIn", distilled.told(req.org_id_in)), ("orgSlug", distilled.told(req.org_slug)), ("orgSlugIn", distilled.told(req.org_slug_in)), ("page", distilled.told(req.page)), ("pageSize", distilled.told(req.page_size)), ("plan", distilled.told(req.plan)), ("planIn", distilled.told(req.plan_in)), ("planNot", distilled.told(req.plan_not)), ("region", distilled.told(req.r#region)), ("regionIn", distilled.told(req.region_in)), ("slug", distilled.told(req.slug)), ("slugIn", distilled.told(req.slug_in)), ("status", distilled.told(req.status)), ("updatedOrCreatedAtMin", distilled.told(req.updated_or_created_at_min)), ("url", distilled.told(req.url)), ("version", distilled.told(req.version)), ("versionIn", distilled.told(req.version_in)), ("versionNot", distilled.told(req.version_not)), ("versionNotIn", distilled.told(req.version_not_in))], [], ["machineLearningLogsToken"], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1306,7 @@ pub fn list_instance_service_account_tokens(req: ListInstanceServiceAccountToken
     target.push("/tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListInstanceServiceAccountTokens", method: "GrafanaCloud/ListInstanceServiceAccountTokens", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts/{serviceAccountId}/tokens")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("serviceAccountId", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<TokenDTO>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -1293,6 +1332,7 @@ pub fn list_instance_users(req: ListInstanceUsersRequest) -> InstanceUsersRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListInstanceUsers", method: "GrafanaCloud/ListInstanceUsers", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/users")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("active", distilled.told(req.active)), ("activeSince", distilled.told(req.active_since)), ("includeInternal", distilled.told(req.include_internal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<InstanceUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -1358,6 +1398,7 @@ pub fn list_org_instances(req: ListOrgInstancesRequest) -> ListOrgInstancesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListOrgInstances", method: "GrafanaCloud/ListOrgInstances", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{orgSlug}/instances")), ("grafana_cloud.org_slug", .Str(req.org_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgSlug", distilled.to_value(req.org_slug)), ("cluster", distilled.told(req.cluster)), ("direction", distilled.told(req.direction)), ("id", distilled.told(req.id)), ("idIn", distilled.told(req.id_in)), ("name", distilled.told(req.name)), ("nameIn", distilled.told(req.name_in)), ("orderBy", distilled.told(req.order_by)), ("plan", distilled.told(req.plan)), ("planIn", distilled.told(req.plan_in)), ("planNot", distilled.told(req.plan_not)), ("slug", distilled.told(req.slug)), ("slugIn", distilled.told(req.slug_in)), ("url", distilled.told(req.url)), ("urlIn", distilled.told(req.url_in))], [], ["machineLearningLogsToken"], []) }
     match move distilled.execute(op, to, call, { f => list_org_instances_match(f) }, { res, mode => distilled.json_body<ListOrgInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1441,7 @@ pub fn list_org_members(req: ListOrgMembersRequest) -> OrgMemberListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListOrgMembers", method: "GrafanaCloud/ListOrgMembers", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/members")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id)), ("billing", distilled.told(req.billing)), ("direction", distilled.told(req.direction)), ("orderBy", distilled.told(req.order_by)), ("privacy", distilled.told(req.privacy)), ("privacyIn", distilled.told(req.privacy_in))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_org_members_match(f) }, { res, mode => distilled.json_body<OrgMemberListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1472,7 @@ pub fn list_org_stack_regions(req: ListOrgStackRegionsRequest) -> ListOrgStackRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListOrgStackRegions", method: "GrafanaCloud/ListOrgStackRegions", system: "grafana-cloud-api", attributes: [("url.template", .Str("/org-stack-regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgId", distilled.told(req.org_id)), ("regionSlugOrId", distilled.told(req.region_slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_org_stack_regions_match(f) }, { res, mode => distilled.json_body<ListOrgStackRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1529,7 @@ pub fn list_stack_regions(req: ListStackRegionsRequest) -> ListStackRegionsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListStackRegions", method: "GrafanaCloud/ListStackRegions", system: "grafana-cloud-api", attributes: [("url.template", .Str("/stack-regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("countryCode", distilled.told(req.country_code)), ("direction", distilled.told(req.direction)), ("id", distilled.told(req.id)), ("idIn", distilled.told(req.id_in)), ("labels", distilled.told(req.labels)), ("orderBy", distilled.told(req.order_by)), ("orgId", distilled.told(req.org_id)), ("provider", distilled.told(req.provider)), ("providerRegion", distilled.told(req.provider_region)), ("slug", distilled.told(req.slug)), ("slugIn", distilled.told(req.slug_in))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_regions_match(f) }, { res, mode => distilled.json_body<ListStackRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1550,7 @@ pub fn list_stacks(req: ListStacksRequest) -> PaginatedResponseStackV1
     distilled.push_query(mut target, "pageSize", "${req.page_size}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListStacks", method: "GrafanaCloud/ListStacks", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.to_value(req.page)), ("pageSize", distilled.to_value(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseStackV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -1600,6 +1645,7 @@ pub fn list_tokens(req: ListTokensRequest) -> TokenListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.ListTokens", method: "GrafanaCloud/ListTokens", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region)), ("accessPolicyId", distilled.told(req.access_policy_id)), ("accessPolicyIds", distilled.told(req.access_policy_ids)), ("accessPolicyName", distilled.told(req.access_policy_name)), ("accessPolicyRealmIdentifier", distilled.told(req.access_policy_realm_identifier)), ("accessPolicyRealmType", distilled.told(req.access_policy_realm_type)), ("accessPolicyStatus", distilled.told(req.access_policy_status)), ("expiresAfter", distilled.told(req.expires_after)), ("expiresBefore", distilled.told(req.expires_before)), ("includeExpired", distilled.told(req.include_expired)), ("name", distilled.told(req.name)), ("orgId", distilled.told(req.org_id)), ("pageCursor", distilled.told(req.page_cursor)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tokens_match(f) }, { res, mode => distilled.json_body<TokenListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1664,6 +1710,7 @@ pub fn renew_marketplace_license(req: RenewMarketplaceLicenseRequest) -> Marketp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.RenewMarketplaceLicense", method: "GrafanaCloud/RenewMarketplaceLicense", system: "grafana-cloud-api", attributes: [("url.template", .Str("/plugins-marketplace/licenses/renew"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => renew_marketplace_license_match(f) }, { res, mode => distilled.json_body<MarketplaceLicenseRenewalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1740,7 @@ pub fn search_instance_service_accounts(req: SearchInstanceServiceAccountsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GrafanaCloud.SearchInstanceServiceAccounts", method: "GrafanaCloud/SearchInstanceServiceAccounts", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/api/serviceaccounts/search")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("perpage", distilled.told(req.perpage)), ("page", distilled.told(req.page)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -1730,6 +1778,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> AuthAccessPolicy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateAccessPolicy", method: "GrafanaCloud/UpdateAccessPolicy", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/accesspolicies/{id}")), ("grafana_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_policy_match(f) }, { res, mode => distilled.json_body<AuthAccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1827,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> FormattedApiInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateInstance", method: "GrafanaCloud/UpdateInstance", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], ["machineLearningLogsToken"], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { res, mode => distilled.json_body<FormattedApiInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1863,7 @@ pub fn update_instance_plugin(req: UpdateInstancePluginRequest) -> FormattedApiI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateInstancePlugin", method: "GrafanaCloud/UpdateInstancePlugin", system: "grafana-cloud-api", attributes: [("url.template", .Str("/instances/{instanceId}/plugins/{pluginSlugOrId}")), ("grafana_cloud.instance_id", .Str(req.instance_id.clone())), ("grafana_cloud.plugin_slug_or_id", .Str(req.plugin_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("pluginSlugOrId", distilled.to_value(req.plugin_slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_plugin_match(f) }, { res, mode => distilled.json_body<FormattedApiInstancePlugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1851,6 +1902,7 @@ pub fn update_org_member(req: UpdateOrgMemberRequest) -> FormattedOrgMembership
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateOrgMember", method: "GrafanaCloud/UpdateOrgMember", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/members/{usernameOrId}")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone())), ("grafana_cloud.username_or_id", .Str(req.username_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id)), ("usernameOrId", distilled.to_value(req.username_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_member_match(f) }, { res, mode => distilled.json_body<FormattedOrgMembership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1942,7 @@ pub fn update_org_settings(req: UpdateOrgSettingsRequest) -> FormattedApiOrgSett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateOrgSettings", method: "GrafanaCloud/UpdateOrgSettings", system: "grafana-cloud-api", attributes: [("url.template", .Str("/orgs/{slugOrId}/settings")), ("grafana_cloud.slug_or_id", .Str(req.slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slugOrId", distilled.to_value(req.slug_or_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_settings_match(f) }, { res, mode => distilled.json_body<FormattedApiOrgSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1973,7 @@ pub fn update_stack(req: UpdateStackRequest) -> StackV1
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateStack", method: "GrafanaCloud/UpdateStack", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/stacks/{idOrSlug}")), ("grafana_cloud.id_or_slug", .Str(req.id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrSlug", distilled.to_value(req.id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana_cloud.api_match(f) }, { res, mode => distilled.json_body<StackV1>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana_cloud.api_error(found.id, failure)
@@ -1953,6 +2007,7 @@ pub fn update_token(req: UpdateTokenRequest) -> AuthToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GrafanaCloud.UpdateToken", method: "GrafanaCloud/UpdateToken", system: "grafana-cloud-api", attributes: [("url.template", .Str("/v1/tokens/{id}")), ("grafana_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("region", distilled.to_value(req.r#region)), ("orgId", distilled.told(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_token_match(f) }, { res, mode => distilled.json_body<AuthToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

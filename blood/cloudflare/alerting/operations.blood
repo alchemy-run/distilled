@@ -22,6 +22,7 @@ pub fn create_destination_pagerduty(req: CreateDestinationPagerdutyRequest) -> C
     target.push("/alerting/v3/destinations/pagerduty/connect")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDestinationPagerduty", method: "Alerting/CreateDestinationPagerduty", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/pagerduty/connect")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["id"], []) }
     match move distilled.execute(op, to, call, { f => create_destination_pagerduty_match(f) }, { res, mode => distilled.json_body<CreateDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn create_destination_webhook(req: CreateDestinationWebhookRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDestinationWebhook", method: "Alerting/CreateDestinationWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/webhooks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["secret", "value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_destination_webhook_match(f) }, { res, mode => distilled.json_body<CreateDestinationWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePolicy", method: "Alerting/CreatePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn create_silence(req: CreateSilenceRequest) -> DeleteDestinationPagerdutyRe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSilence", method: "Alerting/CreateSilence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/silences")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_silence_match(f) }, { res, mode => distilled.json_body<DeleteDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +162,7 @@ pub fn delete_destination_pagerduty(req: DeleteDestinationPagerdutyRequest) -> D
     target.push("/alerting/v3/destinations/pagerduty")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDestinationPagerduty", method: "Alerting/DeleteDestinationPagerduty", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/pagerduty")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_destination_pagerduty_match(f) }, { res, mode => distilled.json_body<DeleteDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +188,7 @@ pub fn delete_destination_webhook(req: DeleteDestinationWebhookRequest) -> Delet
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDestinationWebhook", method: "Alerting/DeleteDestinationWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("webhook_id", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_destination_webhook_match(f) }, { res, mode => distilled.json_body<DeleteDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +215,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> DeletePolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePolicy", method: "Alerting/DeletePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { res, mode => distilled.json_body<DeletePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +243,7 @@ pub fn delete_silence(req: DeleteSilenceRequest) -> DeleteDestinationPagerdutyRe
     distilled.push_label(mut target, "silence_id", req.silence_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSilence", method: "Alerting/DeleteSilence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/silences/{silence_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.silence_id", .Str(req.silence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("silence_id", distilled.to_value(req.silence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_silence_match(f) }, { res, mode => distilled.json_body<DeleteDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +270,7 @@ pub fn get_destination_eligible(req: GetDestinationEligibleRequest) -> Option<Ma
     target.push("/alerting/v3/destinations/eligible")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDestinationEligible", method: "Alerting/GetDestinationEligible", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/eligible")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_destination_eligible_match(f) }, { res, mode => distilled.json_body<Option<Map<str, Vec<AaaEligibility>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +290,7 @@ pub fn get_destination_pagerduty(req: GetDestinationPagerdutyRequest) -> Option<
     target.push("/alerting/v3/destinations/pagerduty")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDestinationPagerduty", method: "Alerting/GetDestinationPagerduty", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/pagerduty")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AaaPagerduty>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -304,6 +314,7 @@ pub fn get_destination_webhook(req: GetDestinationWebhookRequest) -> GetDestinat
     distilled.push_label(mut target, "webhook_id", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDestinationWebhook", method: "Alerting/GetDestinationWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("webhook_id", distilled.to_value(req.webhook_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_destination_webhook_match(f) }, { res, mode => distilled.json_body<GetDestinationWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +342,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicy", method: "Alerting/GetPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +368,7 @@ pub fn get_policy_email_details(req: GetPolicyEmailDetailsRequest) -> GetPolicyE
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicyEmailDetails", method: "Alerting/GetPolicyEmailDetails", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id)), ("email", distilled.to_value(req.email)), ("token", distilled.told_secret(true))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPolicyEmailDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -379,6 +392,7 @@ pub fn get_silence(req: GetSilenceRequest) -> GetSilenceResponse
     distilled.push_label(mut target, "silence_id", req.silence_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSilence", method: "Alerting/GetSilence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/silences/{silence_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.silence_id", .Str(req.silence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("silence_id", distilled.to_value(req.silence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_silence_match(f) }, { res, mode => distilled.json_body<GetSilenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +419,7 @@ pub fn link_destination_pagerduty(req: LinkDestinationPagerdutyRequest) -> LinkD
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.LinkDestinationPagerduty", method: "Alerting/LinkDestinationPagerduty", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/pagerduty/connect/{token_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_destination_pagerduty_match(f) }, { res, mode => distilled.json_body<LinkDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +444,7 @@ pub fn list_available_alerts(req: ListAvailableAlertsRequest) -> Option<Map<str,
     target.push("/alerting/v3/available_alerts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAvailableAlerts", method: "Alerting/ListAvailableAlerts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/available_alerts")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_alerts_match(f) }, { res, mode => distilled.json_body<Option<Map<str, Vec<AlertTypes>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +464,7 @@ pub fn list_destination_webhooks(req: ListDestinationWebhooksRequest) -> Option<
     target.push("/alerting/v3/destinations/webhooks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDestinationWebhooks", method: "Alerting/ListDestinationWebhooks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/webhooks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AaaWebhooksOutput>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -480,6 +497,7 @@ priv fn list_history_linked(req: ListHistoryRequest) -> (Option<Vec<AaaHistory>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHistory", method: "Alerting/ListHistory", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/history")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("page", distilled.told(req.page)), ("since", distilled.told(req.since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_history_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -539,6 +557,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> Option<Vec<AaaPolicies>>
     target.push("/alerting/v3/policies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPolicies", method: "Alerting/ListPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AaaPolicies>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -555,6 +574,7 @@ pub fn list_silences(req: ListSilencesRequest) -> Option<Vec<AaaSilence>>
     target.push("/alerting/v3/silences")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSilences", method: "Alerting/ListSilences", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/silences")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AaaSilence>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -583,6 +603,7 @@ pub fn test_policy(req: TestPolicyRequest) -> DeleteDestinationPagerdutyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.TestPolicy", method: "Alerting/TestPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies/{policy_id}/test")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDestinationPagerdutyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -604,6 +625,7 @@ pub fn unsubscribe_policy_email(req: UnsubscribePolicyEmailRequest) -> Unsubscri
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.UnsubscribePolicyEmail", method: "Alerting/UnsubscribePolicyEmail", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id)), ("email", distilled.to_value(req.email)), ("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UnsubscribePolicyEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -637,6 +659,7 @@ pub fn update_destination_webhook(req: UpdateDestinationWebhookRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDestinationWebhook", method: "Alerting/UpdateDestinationWebhook", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("webhook_id", distilled.to_value(req.webhook_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_destination_webhook_match(f) }, { res, mode => distilled.json_body<UpdateDestinationWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +705,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePolicy", method: "Alerting/UpdatePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policy_match(f) }, { res, mode => distilled.json_body<UpdatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +739,7 @@ pub fn update_silence(req: UpdateSilenceRequest) -> Option<Vec<AaaSilence>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSilence", method: "Alerting/UpdateSilence", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/alerting/v3/silences")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_silence_match(f) }, { res, mode => distilled.json_body<Option<Vec<AaaSilence>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

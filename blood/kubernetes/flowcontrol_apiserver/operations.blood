@@ -43,6 +43,7 @@ pub fn create_flowcontrol_apiserver_v1_flow_schema(req: CreateFlowcontrolApiserv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/CreateFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flowcontrol_apiserver_v1_flow_schema_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_flowcontrol_apiserver_v1_priority_level_configuration(req: CreateF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/CreateFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flowcontrol_apiserver_v1_priority_level_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +162,7 @@ pub fn delete_flowcontrol_apiserver_v1_collection_flow_schema(req: DeleteFlowcon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteFlowcontrolApiserverV1CollectionFlowSchema", method: "FlowcontrolApiserver/DeleteFlowcontrolApiserverV1CollectionFlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -227,6 +230,7 @@ pub fn delete_flowcontrol_apiserver_v1_collection_priority_level_configuration(r
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteFlowcontrolApiserverV1CollectionPriorityLevelConfiguration", method: "FlowcontrolApiserver/DeleteFlowcontrolApiserverV1CollectionPriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -274,6 +278,7 @@ pub fn delete_flowcontrol_apiserver_v1_flow_schema(req: DeleteFlowcontrolApiserv
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/DeleteFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flowcontrol_apiserver_v1_flow_schema_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +330,7 @@ pub fn delete_flowcontrol_apiserver_v1_priority_level_configuration(req: DeleteF
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/DeleteFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flowcontrol_apiserver_v1_priority_level_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +349,7 @@ pub fn get_flowcontrol_apiserver_api_group(req: GetFlowcontrolApiserverAPIGroupR
     let target: str = "/apis/flowcontrol.apiserver.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetFlowcontrolApiserverAPIGroup", method: "FlowcontrolApiserver/GetFlowcontrolApiserverAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -357,6 +364,7 @@ pub fn get_flowcontrol_apiserver_v1_api_resources(req: GetFlowcontrolApiserverV1
     let target: str = "/apis/flowcontrol.apiserver.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetFlowcontrolApiserverV1APIResources", method: "FlowcontrolApiserver/GetFlowcontrolApiserverV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -407,6 +415,7 @@ pub fn list_flowcontrol_apiserver_v1_flow_schema(req: ListFlowcontrolApiserverV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/ListFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchemaList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -457,6 +466,7 @@ pub fn list_flowcontrol_apiserver_v1_priority_level_configuration(req: ListFlowc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/ListFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -509,6 +519,7 @@ pub fn patch_flowcontrol_apiserver_v1_flow_schema(req: PatchFlowcontrolApiserver
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/PatchFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flowcontrol_apiserver_v1_flow_schema_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +578,7 @@ pub fn patch_flowcontrol_apiserver_v1_flow_schema_status(req: PatchFlowcontrolAp
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchFlowcontrolApiserverV1FlowSchemaStatus", method: "FlowcontrolApiserver/PatchFlowcontrolApiserverV1FlowSchemaStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flowcontrol_apiserver_v1_flow_schema_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +636,7 @@ pub fn patch_flowcontrol_apiserver_v1_priority_level_configuration(req: PatchFlo
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/PatchFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flowcontrol_apiserver_v1_priority_level_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +695,7 @@ pub fn patch_flowcontrol_apiserver_v1_priority_level_configuration_status(req: P
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchFlowcontrolApiserverV1PriorityLevelConfigurationStatus", method: "FlowcontrolApiserver/PatchFlowcontrolApiserverV1PriorityLevelConfigurationStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_flowcontrol_apiserver_v1_priority_level_configuration_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +724,7 @@ pub fn read_flowcontrol_apiserver_v1_flow_schema(req: ReadFlowcontrolApiserverV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/ReadFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_flowcontrol_apiserver_v1_flow_schema_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +752,7 @@ pub fn read_flowcontrol_apiserver_v1_flow_schema_status(req: ReadFlowcontrolApis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadFlowcontrolApiserverV1FlowSchemaStatus", method: "FlowcontrolApiserver/ReadFlowcontrolApiserverV1FlowSchemaStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_flowcontrol_apiserver_v1_flow_schema_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +779,7 @@ pub fn read_flowcontrol_apiserver_v1_priority_level_configuration(req: ReadFlowc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/ReadFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_flowcontrol_apiserver_v1_priority_level_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +807,7 @@ pub fn read_flowcontrol_apiserver_v1_priority_level_configuration_status(req: Re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadFlowcontrolApiserverV1PriorityLevelConfigurationStatus", method: "FlowcontrolApiserver/ReadFlowcontrolApiserverV1PriorityLevelConfigurationStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_flowcontrol_apiserver_v1_priority_level_configuration_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +855,7 @@ pub fn replace_flowcontrol_apiserver_v1_flow_schema(req: ReplaceFlowcontrolApise
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/ReplaceFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_flowcontrol_apiserver_v1_flow_schema_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +906,7 @@ pub fn replace_flowcontrol_apiserver_v1_flow_schema_status(req: ReplaceFlowcontr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceFlowcontrolApiserverV1FlowSchemaStatus", method: "FlowcontrolApiserver/ReplaceFlowcontrolApiserverV1FlowSchemaStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/flowschemas/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_flowcontrol_apiserver_v1_flow_schema_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1FlowSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +956,7 @@ pub fn replace_flowcontrol_apiserver_v1_priority_level_configuration(req: Replac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/ReplaceFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_flowcontrol_apiserver_v1_priority_level_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1007,7 @@ pub fn replace_flowcontrol_apiserver_v1_priority_level_configuration_status(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceFlowcontrolApiserverV1PriorityLevelConfigurationStatus", method: "FlowcontrolApiserver/ReplaceFlowcontrolApiserverV1PriorityLevelConfigurationStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/prioritylevelconfigurations/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_flowcontrol_apiserver_v1_priority_level_configuration_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiFlowcontrolV1PriorityLevelConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1065,7 @@ pub fn watch_flowcontrol_apiserver_v1_flow_schema(req: WatchFlowcontrolApiserver
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchFlowcontrolApiserverV1FlowSchema", method: "FlowcontrolApiserver/WatchFlowcontrolApiserverV1FlowSchema", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1094,6 +1117,7 @@ pub fn watch_flowcontrol_apiserver_v1_flow_schema_list(req: WatchFlowcontrolApis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchFlowcontrolApiserverV1FlowSchemaList", method: "FlowcontrolApiserver/WatchFlowcontrolApiserverV1FlowSchemaList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/watch/flowschemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1147,6 +1171,7 @@ pub fn watch_flowcontrol_apiserver_v1_priority_level_configuration(req: WatchFlo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchFlowcontrolApiserverV1PriorityLevelConfiguration", method: "FlowcontrolApiserver/WatchFlowcontrolApiserverV1PriorityLevelConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/watch/prioritylevelconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1198,6 +1223,7 @@ pub fn watch_flowcontrol_apiserver_v1_priority_level_configuration_list(req: Wat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchFlowcontrolApiserverV1PriorityLevelConfigurationList", method: "FlowcontrolApiserver/WatchFlowcontrolApiserverV1PriorityLevelConfigurationList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/flowcontrol.apiserver.k8s.io/v1/watch/prioritylevelconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

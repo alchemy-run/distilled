@@ -38,6 +38,7 @@ pub fn associate_whats_app_business_account(req: AssociateWhatsAppBusinessAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.AssociateWhatsAppBusinessAccount", method: "SocialMessaging/AssociateWhatsAppBusinessAccount", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/signup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "associateInProgressToken", "twoFactorPin"], ["associateInProgressToken"], []) }
     match move distilled.execute(op, to, call, { f => associate_whats_app_business_account_match(f) }, { res, mode => distilled.json_body<AssociateWhatsAppBusinessAccountOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_whats_app_dataset(req: CreateWhatsAppDatasetInput) -> CreateWhatsA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.CreateWhatsAppDataset", method: "SocialMessaging/CreateWhatsAppDataset", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/dataset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_whats_app_dataset_match(f) }, { res, mode => distilled.json_body<CreateWhatsAppDatasetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn create_whats_app_flow(req: CreateWhatsAppFlowInput) -> CreateWhatsAppFlow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.CreateWhatsAppFlow", method: "SocialMessaging/CreateWhatsAppFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_whats_app_flow_match(f) }, { res, mode => distilled.json_body<CreateWhatsAppFlowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn create_whats_app_message_template(req: CreateWhatsAppMessageTemplateInput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.CreateWhatsAppMessageTemplate", method: "SocialMessaging/CreateWhatsAppMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template/put"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_whats_app_message_template_match(f) }, { res, mode => distilled.json_body<CreateWhatsAppMessageTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn create_whats_app_message_template_from_library(req: CreateWhatsAppMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.CreateWhatsAppMessageTemplateFromLibrary", method: "SocialMessaging/CreateWhatsAppMessageTemplateFromLibrary", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_whats_app_message_template_from_library_match(f) }, { res, mode => distilled.json_body<CreateWhatsAppMessageTemplateFromLibraryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn create_whats_app_message_template_media(req: CreateWhatsAppMessageTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.CreateWhatsAppMessageTemplateMedia", method: "SocialMessaging/CreateWhatsAppMessageTemplateMedia", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template/media"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["sourceS3File"], [], []) }
     match move distilled.execute(op, to, call, { f => create_whats_app_message_template_media_match(f) }, { res, mode => distilled.json_body<CreateWhatsAppMessageTemplateMediaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +335,7 @@ pub fn delete_whats_app_flow(req: DeleteWhatsAppFlowInput) -> ()
     distilled.push_query(mut target, "flowId", req.flow_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.DeleteWhatsAppFlow", method: "SocialMessaging/DeleteWhatsAppFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("flowId", distilled.to_value(req.flow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_whats_app_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +380,7 @@ pub fn delete_whats_app_message_media(req: DeleteWhatsAppMessageMediaInput) -> D
     distilled.push_query(mut target, "originationPhoneNumberId", req.origination_phone_number_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.DeleteWhatsAppMessageMedia", method: "SocialMessaging/DeleteWhatsAppMessageMedia", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/media"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mediaId", distilled.to_value(req.media_id)), ("originationPhoneNumberId", distilled.to_value(req.origination_phone_number_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_whats_app_message_media_match(f) }, { res, mode => distilled.json_body<DeleteWhatsAppMessageMediaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +430,7 @@ pub fn delete_whats_app_message_template(req: DeleteWhatsAppMessageTemplateInput
     distilled.push_query(mut target, "templateName", req.template_name)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.DeleteWhatsAppMessageTemplate", method: "SocialMessaging/DeleteWhatsAppMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metaTemplateId", distilled.told(req.meta_template_id)), ("deleteAllTemplates", distilled.told(req.delete_all_languages)), ("id", distilled.to_value(req.id)), ("templateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_whats_app_message_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +476,7 @@ pub fn delete_whats_app_username(req: DeleteWhatsAppUsernameInput) -> ()
     distilled.push_query(mut target, "originationPhoneNumberId", req.origination_phone_number_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.DeleteWhatsAppUsername", method: "SocialMessaging/DeleteWhatsAppUsername", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/username"))] })
+    if distilled.Telemetry.verbose() { op.tell([("originationPhoneNumberId", distilled.to_value(req.origination_phone_number_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_whats_app_username_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +525,7 @@ pub fn deprecate_whats_app_flow(req: DeprecateWhatsAppFlowInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.DeprecateWhatsAppFlow", method: "SocialMessaging/DeprecateWhatsAppFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/deprecate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprecate_whats_app_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +566,7 @@ pub fn disassociate_whats_app_business_account(req: DisassociateWhatsAppBusiness
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.DisassociateWhatsAppBusinessAccount", method: "SocialMessaging/DisassociateWhatsAppBusinessAccount", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_whats_app_business_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +607,7 @@ pub fn get_linked_whats_app_business_account(req: GetLinkedWhatsAppBusinessAccou
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetLinkedWhatsAppBusinessAccount", method: "SocialMessaging/GetLinkedWhatsAppBusinessAccount", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_linked_whats_app_business_account_match(f) }, { res, mode => distilled.json_body<GetLinkedWhatsAppBusinessAccountOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +650,7 @@ pub fn get_linked_whats_app_business_account_phone_number(req: GetLinkedWhatsApp
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetLinkedWhatsAppBusinessAccountPhoneNumber", method: "SocialMessaging/GetLinkedWhatsAppBusinessAccountPhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/phone/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_linked_whats_app_business_account_phone_number_match(f) }, { res, mode => distilled.json_body<GetLinkedWhatsAppBusinessAccountPhoneNumberOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +692,7 @@ pub fn get_whats_app_business_public_key(req: GetWhatsAppBusinessPublicKeyInput)
     distilled.push_query(mut target, "originationPhoneNumberId", req.origination_phone_number_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetWhatsAppBusinessPublicKey", method: "SocialMessaging/GetWhatsAppBusinessPublicKey", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/business-public-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("originationPhoneNumberId", distilled.to_value(req.origination_phone_number_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_business_public_key_match(f) }, { res, mode => distilled.json_body<GetWhatsAppBusinessPublicKeyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +744,7 @@ pub fn get_whats_app_call_permission(req: GetWhatsAppCallPermissionInput) -> Get
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetWhatsAppCallPermission", method: "SocialMessaging/GetWhatsAppCallPermission", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/call/permission/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["destinationPhoneNumber", "endUserBsuid"], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_call_permission_match(f) }, { res, mode => distilled.json_body<GetWhatsAppCallPermissionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +789,7 @@ pub fn get_whats_app_flow(req: GetWhatsAppFlowInput) -> GetWhatsAppFlowOutput
     distilled.push_query(mut target, "flowId", req.flow_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetWhatsAppFlow", method: "SocialMessaging/GetWhatsAppFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("flowId", distilled.to_value(req.flow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_flow_match(f) }, { res, mode => distilled.json_body<GetWhatsAppFlowOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +837,7 @@ pub fn get_whats_app_flow_preview(req: GetWhatsAppFlowPreviewInput) -> GetWhatsA
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetWhatsAppFlowPreview", method: "SocialMessaging/GetWhatsAppFlowPreview", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("flowId", distilled.to_value(req.flow_id)), ("invalidate", distilled.told(req.invalidate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_flow_preview_match(f) }, { res, mode => distilled.json_body<GetWhatsAppFlowPreviewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +892,7 @@ pub fn get_whats_app_message_media(req: GetWhatsAppMessageMediaInput) -> GetWhat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetWhatsAppMessageMedia", method: "SocialMessaging/GetWhatsAppMessageMedia", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/media/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["destinationS3File", "destinationS3PresignedUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_message_media_match(f) }, { res, mode => distilled.json_body<GetWhatsAppMessageMediaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +944,7 @@ pub fn get_whats_app_message_template(req: GetWhatsAppMessageTemplateInput) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.GetWhatsAppMessageTemplate", method: "SocialMessaging/GetWhatsAppMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metaTemplateId", distilled.told(req.meta_template_id)), ("id", distilled.to_value(req.id)), ("templateName", distilled.told(req.template_name)), ("templateLanguageCode", distilled.told(req.template_language_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_message_template_match(f) }, { res, mode => distilled.json_body<GetWhatsAppMessageTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -970,6 +990,7 @@ pub fn list_linked_whats_app_business_accounts(req: ListLinkedWhatsAppBusinessAc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListLinkedWhatsAppBusinessAccounts", method: "SocialMessaging/ListLinkedWhatsAppBusinessAccounts", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_linked_whats_app_business_accounts_match(f) }, { res, mode => distilled.json_body<ListLinkedWhatsAppBusinessAccountsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1061,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListTagsForResource", method: "SocialMessaging/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1109,7 @@ pub fn list_whats_app_flow_assets(req: ListWhatsAppFlowAssetsInput) -> ListWhats
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListWhatsAppFlowAssets", method: "SocialMessaging/ListWhatsAppFlowAssets", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("flowId", distilled.to_value(req.flow_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_whats_app_flow_assets_match(f) }, { res, mode => distilled.json_body<ListWhatsAppFlowAssetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1193,7 @@ pub fn list_whats_app_flows(req: ListWhatsAppFlowsInput) -> ListWhatsAppFlowsOut
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListWhatsAppFlows", method: "SocialMessaging/ListWhatsAppFlows", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_whats_app_flows_match(f) }, { res, mode => distilled.json_body<ListWhatsAppFlowsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1252,6 +1276,7 @@ pub fn list_whats_app_message_templates(req: ListWhatsAppMessageTemplatesInput) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListWhatsAppMessageTemplates", method: "SocialMessaging/ListWhatsAppMessageTemplates", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_whats_app_message_templates_match(f) }, { res, mode => distilled.json_body<ListWhatsAppMessageTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1361,7 @@ pub fn list_whats_app_template_library(req: ListWhatsAppTemplateLibraryInput) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListWhatsAppTemplateLibrary", method: "SocialMessaging/ListWhatsAppTemplateLibrary", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template/library"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_whats_app_template_library_match(f) }, { res, mode => distilled.json_body<ListWhatsAppTemplateLibraryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1417,6 +1443,7 @@ pub fn list_whats_app_username_suggestions(req: ListWhatsAppUsernameSuggestionsI
     distilled.push_query(mut target, "originationPhoneNumberId", req.origination_phone_number_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.ListWhatsAppUsernameSuggestions", method: "SocialMessaging/ListWhatsAppUsernameSuggestions", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/username/suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("originationPhoneNumberId", distilled.to_value(req.origination_phone_number_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_whats_app_username_suggestions_match(f) }, { res, mode => distilled.json_body<ListWhatsAppUsernameSuggestionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1497,7 @@ pub fn post_whats_app_message_media(req: PostWhatsAppMessageMediaInput) -> PostW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.PostWhatsAppMessageMedia", method: "SocialMessaging/PostWhatsAppMessageMedia", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/media"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["sourceS3File", "sourceS3PresignedUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => post_whats_app_message_media_match(f) }, { res, mode => distilled.json_body<PostWhatsAppMessageMediaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1548,7 @@ pub fn publish_whats_app_flow(req: PublishWhatsAppFlowInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.PublishWhatsAppFlow", method: "SocialMessaging/PublishWhatsAppFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_whats_app_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1566,6 +1595,7 @@ pub fn put_whats_app_business_account_event_destinations(req: PutWhatsAppBusines
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.PutWhatsAppBusinessAccountEventDestinations", method: "SocialMessaging/PutWhatsAppBusinessAccountEventDestinations", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/eventdestinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_whats_app_business_account_event_destinations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1643,7 @@ pub fn put_whats_app_business_public_key(req: PutWhatsAppBusinessPublicKeyInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.PutWhatsAppBusinessPublicKey", method: "SocialMessaging/PutWhatsAppBusinessPublicKey", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/business-public-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_whats_app_business_public_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1667,6 +1698,7 @@ pub fn send_whats_app_call_event(req: SendWhatsAppCallEventInput) -> SendWhatsAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.SendWhatsAppCallEvent", method: "SocialMessaging/SendWhatsAppCallEvent", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/call/event"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["callEvent"], [], []) }
     match move distilled.execute(op, to, call, { f => send_whats_app_call_event_match(f) }, { res, mode => distilled.json_body<SendWhatsAppCallEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1750,7 @@ pub fn send_whats_app_conversion_event(req: SendWhatsAppConversionEventInput) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.SendWhatsAppConversionEvent", method: "SocialMessaging/SendWhatsAppConversionEvent", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/dataset/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["eventData"], [], []) }
     match move distilled.execute(op, to, call, { f => send_whats_app_conversion_event_match(f) }, { res, mode => distilled.json_body<SendWhatsAppConversionEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1771,6 +1804,7 @@ pub fn send_whats_app_message(req: SendWhatsAppMessageInput) -> SendWhatsAppMess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.SendWhatsAppMessage", method: "SocialMessaging/SendWhatsAppMessage", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["message"], [], []) }
     match move distilled.execute(op, to, call, { f => send_whats_app_message_match(f) }, { res, mode => distilled.json_body<SendWhatsAppMessageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1850,7 @@ pub fn tag_resource(req: TagResourceInput) -> TagResourceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.TagResource", method: "SocialMessaging/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/tag-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { res, mode => distilled.json_body<TagResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1892,7 @@ pub fn untag_resource(req: UntagResourceInput) -> UntagResourceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.UntagResource", method: "SocialMessaging/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/untag-resource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { res, mode => distilled.json_body<UntagResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1903,6 +1939,7 @@ pub fn update_linked_whats_app_business_account_phone_number(req: UpdateLinkedWh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.UpdateLinkedWhatsAppBusinessAccountPhoneNumber", method: "SocialMessaging/UpdateLinkedWhatsAppBusinessAccountPhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/waba/phone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_linked_whats_app_business_account_phone_number_match(f) }, { res, mode => distilled.json_body<UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1958,6 +1995,7 @@ pub fn update_whats_app_flow(req: UpdateWhatsAppFlowInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.UpdateWhatsAppFlow", method: "SocialMessaging/UpdateWhatsAppFlow", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_whats_app_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2008,6 +2046,7 @@ pub fn update_whats_app_flow_assets(req: UpdateWhatsAppFlowAssetsInput) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.UpdateWhatsAppFlowAssets", method: "SocialMessaging/UpdateWhatsAppFlowAssets", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/flow/assets/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_whats_app_flow_assets_match(f) }, { res, mode => distilled.json_body<UpdateWhatsAppFlowAssetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2062,6 +2101,7 @@ pub fn update_whats_app_message_template(req: UpdateWhatsAppMessageTemplateInput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.UpdateWhatsAppMessageTemplate", method: "SocialMessaging/UpdateWhatsAppMessageTemplate", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_whats_app_message_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2154,7 @@ pub fn update_whats_app_username(req: UpdateWhatsAppUsernameInput) -> UpdateWhat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SocialMessaging.UpdateWhatsAppUsername", method: "SocialMessaging/UpdateWhatsAppUsername", system: "aws-api", attributes: [("url.template", .Str("/v1/whatsapp/username"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["username"], [], []) }
     match move distilled.execute(op, to, call, { f => update_whats_app_username_match(f) }, { res, mode => distilled.json_body<UpdateWhatsAppUsernameOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -27,6 +27,7 @@ pub fn create_pulse_brief_config(req: CreatePulseBriefConfigRequest) -> BriefCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePulseBriefConfig", method: "Pulse/CreatePulseBriefConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/brief_configs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BriefConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_pulse_brief(req: GetPulseBriefRequest) -> ProductBrief
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPulseBrief", method: "Pulse/GetPulseBrief", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/briefs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ProductBrief>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_pulse_brief_config(req: GetPulseBriefConfigRequest) -> BriefConfig
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPulseBriefConfig", method: "Pulse/GetPulseBriefConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/brief_configs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BriefConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn list_pulse_brief_configs(req: ListPulseBriefConfigsRequest) -> PaginatedB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPulseBriefConfigs", method: "Pulse/ListPulseBriefConfigs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/brief_configs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedBriefConfigList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn list_pulse_briefs(req: ListPulseBriefsRequest) -> PaginatedProductBriefLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPulseBriefs", method: "Pulse/ListPulseBriefs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/briefs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedProductBriefListList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn pulse_brief_configs_destroy(req: PulseBriefConfigsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.PulseBriefConfigsDestroy", method: "Pulse/PulseBriefConfigsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/brief_configs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -147,6 +153,7 @@ pub fn pulse_briefs_generate_create(req: PulseBriefsGenerateCreateRequest) -> Pr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.PulseBriefsGenerateCreate", method: "Pulse/PulseBriefsGenerateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/briefs/generate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pulse_briefs_generate_create_match(f) }, { res, mode => distilled.json_body<ProductBrief>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +185,7 @@ pub fn update_pulse_brief_config(req: UpdatePulseBriefConfigRequest) -> BriefCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdatePulseBriefConfig", method: "Pulse/UpdatePulseBriefConfig", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/brief_configs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BriefConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -206,6 +214,7 @@ pub fn update_pulse_brief_configs_partial(req: UpdatePulseBriefConfigsPartialReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdatePulseBriefConfigsPartial", method: "Pulse/UpdatePulseBriefConfigsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/pulse/brief_configs/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BriefConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

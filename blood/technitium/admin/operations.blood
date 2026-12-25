@@ -24,6 +24,7 @@ pub fn create_api_token(req: CreateApiTokenRequest) -> CreateApiTokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CreateApiToken", method: "Service/CreateApiToken", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sessions/createToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CreateGroup", method: "Service/CreateGroup", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/groups/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn create_sso_user(req: CreateSsoUserRequest) -> CreateSsoUserResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CreateSsoUser", method: "Service/CreateSsoUser", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sso/users/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateSsoUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CreateUser", method: "Service/CreateUser", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/users/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["pass"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteCluster", method: "Service/DeleteCluster", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/primary/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteGroup", method: "Service/DeleteGroup", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/groups/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn delete_secondary_node(req: DeleteSecondaryNodeRequest) -> DeleteSecondary
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteSecondaryNode", method: "Service/DeleteSecondaryNode", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/primary/deleteSecondary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<DeleteSecondaryNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteSession", method: "Service/DeleteSession", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sessions/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteUser", method: "Service/DeleteUser", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/users/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -231,6 +240,7 @@ pub fn get_cluster_state(req: GetClusterStateRequest) -> GetClusterStateResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetClusterState", method: "Service/GetClusterState", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetClusterStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -255,6 +265,7 @@ pub fn get_group_details(req: GetGroupDetailsRequest) -> GetGroupDetailsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetGroupDetails", method: "Service/GetGroupDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/groups/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetGroupDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -278,6 +289,7 @@ pub fn get_permission_details(req: GetPermissionDetailsRequest) -> GetPermission
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetPermissionDetails", method: "Service/GetPermissionDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/permissions/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetPermissionDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -300,6 +312,7 @@ pub fn get_sso_config(req: GetSsoConfigRequest) -> GetSsoConfigResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetSsoConfig", method: "Service/GetSsoConfig", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sso/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ssoClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetSsoConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -324,6 +337,7 @@ pub fn get_user_details(req: GetUserDetailsRequest) -> GetUserDetailsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetUserDetails", method: "Service/GetUserDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/users/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetUserDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -352,6 +366,7 @@ pub fn initialize_and_join_cluster(req: InitializeAndJoinClusterRequest) -> Init
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.InitializeAndJoinCluster", method: "Service/InitializeAndJoinCluster", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/initJoin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["primaryNodePassword", "primaryNodeTotp"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<InitializeAndJoinClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -375,6 +390,7 @@ pub fn initialize_cluster(req: InitializeClusterRequest) -> InitializeClusterRes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.InitializeCluster", method: "Service/InitializeCluster", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/init"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<InitializeClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -400,6 +416,7 @@ pub fn join_cluster(req: JoinClusterRequest) -> JoinClusterResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.JoinCluster", method: "Service/JoinCluster", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/primary/join"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<JoinClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -423,6 +440,7 @@ pub fn leave_cluster(req: LeaveClusterRequest) -> LeaveClusterResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.LeaveCluster", method: "Service/LeaveCluster", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/secondary/leave"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<LeaveClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -445,6 +463,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListGroups", method: "Service/ListGroups", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/groups/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -467,6 +486,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListPermissions", method: "Service/ListPermissions", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/permissions/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -489,6 +509,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListSessions", method: "Service/ListSessions", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sessions/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -511,6 +532,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListUsers", method: "Service/ListUsers", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/users/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -535,6 +557,7 @@ pub fn notify(req: NotifyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.Notify", method: "Service/Notify", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/secondary/notify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -558,6 +581,7 @@ pub fn promote_to_primary(req: PromoteToPrimaryRequest) -> PromoteToPrimaryRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.PromoteToPrimary", method: "Service/PromoteToPrimary", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/secondary/promote"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<PromoteToPrimaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -580,6 +604,7 @@ pub fn remove_secondary_node(req: RemoveSecondaryNodeRequest) -> RemoveSecondary
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.RemoveSecondaryNode", method: "Service/RemoveSecondaryNode", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/primary/removeSecondary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<RemoveSecondaryNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -602,6 +627,7 @@ pub fn resync_cluster(req: ResyncClusterRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ResyncCluster", method: "Service/ResyncCluster", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/secondary/resync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -628,6 +654,7 @@ pub fn set_cluster_options(req: SetClusterOptionsRequest) -> SetClusterOptionsRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetClusterOptions", method: "Service/SetClusterOptions", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/primary/setOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetClusterOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -653,6 +680,7 @@ pub fn set_group_details(req: SetGroupDetailsRequest) -> SetGroupDetailsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetGroupDetails", method: "Service/SetGroupDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/groups/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetGroupDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -678,6 +706,7 @@ pub fn set_permission_details(req: SetPermissionDetailsRequest) -> SetPermission
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetPermissionDetails", method: "Service/SetPermissionDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/permissions/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetPermissionDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -707,6 +736,7 @@ pub fn set_sso_config(req: SetSsoConfigRequest) -> SetSsoConfigResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetSsoConfig", method: "Service/SetSsoConfig", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sso/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ssoClientSecret"], ["ssoClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetSsoConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -732,6 +762,7 @@ pub fn set_sso_user(req: SetSsoUserRequest) -> SetSsoUserResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetSsoUser", method: "Service/SetSsoUser", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/sso/users/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetSsoUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -762,6 +793,7 @@ pub fn set_user_details(req: SetUserDetailsRequest) -> SetUserDetailsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetUserDetails", method: "Service/SetUserDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/users/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["newPass"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetUserDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -785,6 +817,7 @@ pub fn update_node_ip_addresses(req: UpdateNodeIpAddressesRequest) -> UpdateNode
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdateNodeIpAddresses", method: "Service/UpdateNodeIpAddresses", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/updateIpAddress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<UpdateNodeIpAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -809,6 +842,7 @@ pub fn update_primary_node(req: UpdatePrimaryNodeRequest) -> UpdatePrimaryNodeRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdatePrimaryNode", method: "Service/UpdatePrimaryNode", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/secondary/updatePrimary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<UpdatePrimaryNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -834,6 +868,7 @@ pub fn update_secondary_node(req: UpdateSecondaryNodeRequest) -> UpdateSecondary
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdateSecondaryNode", method: "Service/UpdateSecondaryNode", system: "technitium-api", attributes: [("url.template", .Str("/api/admin/cluster/primary/updateSecondary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<UpdateSecondaryNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

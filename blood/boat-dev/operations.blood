@@ -37,6 +37,7 @@ pub fn add_credential_account(req: AddCredentialAccountRequest) -> AddCredential
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/credential-profiles/{profile}/accounts/{credential}")), ("boat_dev.profile", .Str(req.profile.clone()))]
     distilled.set_fact(mut facts, "boat_dev.credential", .Str(req.credential.to_str()))
     let op = described(distilled.Operation { name: "Boat.AddCredentialAccount", method: "Boat/AddCredentialAccount", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("credential", distilled.to_value(req.credential))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_credential_account_match(f) }, { res, mode => distilled.json_body<AddCredentialAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn add_environment_repo(req: AddEnvironmentRepoRequest) -> EnvironmentItemCh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.AddEnvironmentRepo", method: "Boat/AddEnvironmentRepo", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/repos")), ("boat_dev.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_environment_repo_match(f) }, { res, mode => distilled.json_body<EnvironmentItemChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn agent_activity(req: AgentActivityRequest) -> AgentActivityResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.AgentActivity", method: "Boat/AgentActivity", system: "boat-dev-api", attributes: [("url.template", .Str("/agents/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => agent_activity_match(f) }, { res, mode => distilled.json_body<AgentActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn antigravity_sign_in_complete(req: AntigravitySignInCompleteRequest) -> An
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.AntigravitySignInComplete", method: "Boat/AntigravitySignInComplete", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/ai-sign-in/antigravity/complete")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => antigravity_sign_in_complete_match(f) }, { res, mode => distilled.json_body<AntigravitySignInCompleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +180,7 @@ pub fn antigravity_sign_in_start(req: AntigravitySignInStartRequest) -> Antigrav
     target.push("/ai-sign-in/antigravity")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.AntigravitySignInStart", method: "Boat/AntigravitySignInStart", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/ai-sign-in/antigravity")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => antigravity_sign_in_start_match(f) }, { res, mode => distilled.json_body<AntigravitySignInStartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +207,7 @@ pub fn antigravity_sign_in_status(req: AntigravitySignInStatusRequest) -> Antigr
     target.push("/ai-sign-in/antigravity")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.AntigravitySignInStatus", method: "Boat/AntigravitySignInStatus", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/ai-sign-in/antigravity")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => antigravity_sign_in_status_match(f) }, { res, mode => distilled.json_body<AntigravitySignInStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +249,7 @@ pub fn attach_command(req: AttachCommandRequest, f: (move CommandAttachFrame) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandboxId}/commands/{processId}/stream")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "boat_dev.process_id", .Int(req.process_id))
     let op = described(distilled.Operation { name: "Boat.AttachCommand", method: "Boat/AttachCommand", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id)), ("stdoutOffset", distilled.told(req.stdout_offset)), ("stderrOffset", distilled.told(req.stderr_offset))], [], [], []) }
     match move distilled.stream<CommandAttachFrame>(op, to, call, { f => attach_command_match(f) }, .Ndjson, { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => match found.id {
@@ -284,6 +291,7 @@ pub fn browser(req: BrowserRequest) -> BrowserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.Browser", method: "Boat/Browser", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/browser")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("theme", distilled.told(req.theme))], [], [], []) }
     match move distilled.execute(op, to, call, { f => browser_match(f) }, { res, mode => distilled.json_body<BrowserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +341,7 @@ pub fn command_history(req: CommandHistoryRequest) -> CommandHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.CommandHistory", method: "Boat/CommandHistory", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/command-history")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("mode", distilled.told(req.mode)), ("q", distilled.told(req.q)), ("include", distilled.told(req.include)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("startedAfter", distilled.told(req.started_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => command_history_match(f) }, { res, mode => distilled.json_body<CommandHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +388,7 @@ pub fn command_logs(req: CommandLogsRequest) -> CommandLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.CommandLogs", method: "Boat/CommandLogs", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/command-history/{commandId}/logs")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone())), ("boat_dev.command_id", .Str(req.command_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("commandId", distilled.to_value(req.command_id)), ("stream", distilled.told(req.stream)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("encoding", distilled.told(req.encoding)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => command_logs_match(f) }, { res, mode => distilled.json_body<CommandLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +424,7 @@ pub fn compare_snapshots(req: CompareSnapshotsRequest) -> CompareSnapshotsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.CompareSnapshots", method: "Boat/CompareSnapshots", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}/compare")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id)), ("with", distilled.told(req.with))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compare_snapshots_match(f) }, { res, mode => distilled.json_body<CompareSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +477,7 @@ pub fn configure_ssh_key(req: ConfigureSshKeyRequest) -> ConfigureSshKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.ConfigureSshKey", method: "Boat/ConfigureSshKey", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/sshkey")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_ssh_key_match(f) }, { res, mode => distilled.json_body<ConfigureSshKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +508,7 @@ pub fn connect_ci_github(req: ConnectCiGithubRequest) -> ConnectCiGithubResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.ConnectCiGithub", method: "Boat/ConnectCiGithub", system: "boat-dev-api", attributes: [("url.template", .Str("/ci/connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<ConnectCiGithubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -527,6 +540,7 @@ pub fn create_credential_profile(req: CreateCredentialProfileRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateCredentialProfile", method: "Boat/CreateCredentialProfile", system: "boat-dev-api", attributes: [("url.template", .Str("/credential-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_credential_profile_match(f) }, { res, mode => distilled.json_body<CreateCredentialProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +580,7 @@ pub fn create_download_url(req: CreateDownloadUrlRequest) -> CreateDownloadUrlRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateDownloadUrl", method: "Boat/CreateDownloadUrl", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/download-url")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_download_url_match(f) }, { res, mode => distilled.json_body<CreateDownloadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +620,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> SandboxEnvironmentLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateEnvironment", method: "Boat/CreateEnvironment", system: "boat-dev-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +658,7 @@ pub fn create_folder(req: CreateFolderRequest) -> CreateFolderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateFolder", method: "Boat/CreateFolder", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/folder")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folder_match(f) }, { res, mode => distilled.json_body<CreateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +739,7 @@ pub fn create_sandbox(req: CreateSandboxRequest) -> CreateSandboxResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateSandbox", method: "Boat/CreateSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("Idempotency-Key", distilled.told(req.idempotency_key)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_match(f) }, { res, mode => distilled.json_body<CreateSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +802,7 @@ pub fn create_scoped_api_key(req: CreateScopedApiKeyRequest) -> CreateScopedApiK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateScopedApiKey", method: "Boat/CreateScopedApiKey", system: "boat-dev-api", attributes: [("url.template", .Str("/api-keys/scoped"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_scoped_api_key_match(f) }, { res, mode => distilled.json_body<CreateScopedApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +840,7 @@ pub fn create_snapshot_download_url(req: CreateSnapshotDownloadUrlRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateSnapshotDownloadUrl", method: "Boat/CreateSnapshotDownloadUrl", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}/files/download-url")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_download_url_match(f) }, { res, mode => distilled.json_body<CreateSnapshotDownloadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +870,7 @@ pub fn create_snapshot_share(req: CreateSnapshotShareRequest) -> CreateSnapshotS
     target.push("/shares")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.CreateSnapshotShare", method: "Boat/CreateSnapshotShare", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots/{name}/shares")), ("boat_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_share_match(f) }, { res, mode => distilled.json_body<CreateSnapshotShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +909,7 @@ pub fn create_upload_url(req: CreateUploadUrlRequest) -> CreateUploadUrlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateUploadUrl", method: "Boat/CreateUploadUrl", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/upload-url")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_upload_url_match(f) }, { res, mode => distilled.json_body<CreateUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +947,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CreateWebhook", method: "Boat/CreateWebhook", system: "boat-dev-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<CreateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +979,7 @@ pub fn customer_key_challenge(req: CustomerKeyChallengeRequest) -> CustomerKeyCh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.CustomerKeyChallenge", method: "Boat/CustomerKeyChallenge", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key/challenge"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => customer_key_challenge_match(f) }, { res, mode => distilled.json_body<CustomerKeyChallengeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1013,7 @@ pub fn delete_credential_account(req: DeleteCredentialAccountRequest) -> DeleteC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/credential-profiles/{profile}/accounts/{credential}/{account}")), ("boat_dev.profile", .Str(req.profile.clone())), ("boat_dev.account", .Str(req.account.clone()))]
     distilled.set_fact(mut facts, "boat_dev.credential", .Str(req.credential.to_str()))
     let op = described(distilled.Operation { name: "Boat.DeleteCredentialAccount", method: "Boat/DeleteCredentialAccount", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("credential", distilled.to_value(req.credential)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_account_match(f) }, { res, mode => distilled.json_body<DeleteCredentialAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1042,7 @@ pub fn delete_credential_profile(req: DeleteCredentialProfileRequest) -> DeleteC
     distilled.push_label(mut target, "profile", req.profile)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteCredentialProfile", method: "Boat/DeleteCredentialProfile", system: "boat-dev-api", attributes: [("url.template", .Str("/credential-profiles/{profile}")), ("boat_dev.profile", .Str(req.profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_profile_match(f) }, { res, mode => distilled.json_body<DeleteCredentialProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1072,7 @@ pub fn delete_credential_profile_custom_api(req: DeleteCredentialProfileCustomAp
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteCredentialProfileCustomApi", method: "Boat/DeleteCredentialProfileCustomApi", system: "boat-dev-api", attributes: [("url.template", .Str("/credential-profiles/{profile}/custom-apis/{name}")), ("boat_dev.profile", .Str(req.profile.clone())), ("boat_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_profile_custom_api_match(f) }, { res, mode => distilled.json_body<DeleteCredentialProfileCustomApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1104,7 @@ pub fn delete_credential_profile_key(req: DeleteCredentialProfileKeyRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/credential-profiles/{profile}/keys/{credential}")), ("boat_dev.profile", .Str(req.profile.clone()))]
     distilled.set_fact(mut facts, "boat_dev.credential", .Str(req.credential.to_str()))
     let op = described(distilled.Operation { name: "Boat.DeleteCredentialProfileKey", method: "Boat/DeleteCredentialProfileKey", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("credential", distilled.to_value(req.credential))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_profile_key_match(f) }, { res, mode => distilled.json_body<DeleteCredentialProfileKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1136,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> SandboxEnvironmentRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteEnvironment", method: "Boat/DeleteEnvironment", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}")), ("boat_dev.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1169,7 @@ pub fn delete_environment_repo(req: DeleteEnvironmentRepoRequest) -> Environment
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteEnvironmentRepo", method: "Boat/DeleteEnvironmentRepo", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/repos/{repositoryId}")), ("boat_dev.environment_id", .Str(req.environment_id.clone())), ("boat_dev.repository_id", .Str(req.repository_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("repositoryId", distilled.to_value(req.repository_id)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_repo_match(f) }, { res, mode => distilled.json_body<EnvironmentItemChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1200,7 @@ pub fn delete_environment_secret_file(req: DeleteEnvironmentSecretFileRequest) -
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteEnvironmentSecretFile", method: "Boat/DeleteEnvironmentSecretFile", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/secret-files")), ("boat_dev.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("org", distilled.told(req.org)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_secret_file_match(f) }, { res, mode => distilled.json_body<EnvironmentItemChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1200,6 +1231,7 @@ pub fn delete_environment_var(req: DeleteEnvironmentVarRequest) -> EnvironmentIt
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteEnvironmentVar", method: "Boat/DeleteEnvironmentVar", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/vars/{key}")), ("boat_dev.environment_id", .Str(req.environment_id.clone())), ("boat_dev.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("key", distilled.to_value(req.key)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_var_match(f) }, { res, mode => distilled.json_body<EnvironmentItemChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1233,6 +1265,7 @@ pub fn delete_file(req: DeleteFileRequest) -> DeleteFileResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteFile", method: "Boat/DeleteFile", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.to_value(req.path)), ("recursive", distilled.told(req.recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { res, mode => distilled.json_body<DeleteFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1298,7 @@ pub fn delete_sandbox(req: DeleteSandboxRequest) -> DeleteSandboxResponse
     headers.push(("X-Ascii-Confirm-Delete", req.x_ascii_confirm_delete.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Boat.DeleteSandbox", method: "Boat/DeleteSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Ascii-Confirm-Delete", distilled.to_value(req.x_ascii_confirm_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_match(f) }, { res, mode => distilled.json_body<DeleteSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1332,7 @@ pub fn delete_sandbox_snapshots(req: DeleteSandboxSnapshotsRequest) -> DeleteSan
     headers.push(("X-Ascii-Confirm-Delete", req.x_ascii_confirm_delete.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Boat.DeleteSandboxSnapshots", method: "Boat/DeleteSandboxSnapshots", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/snapshots")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("X-Ascii-Confirm-Delete", distilled.to_value(req.x_ascii_confirm_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_snapshots_match(f) }, { res, mode => distilled.json_body<DeleteSandboxSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1362,7 @@ pub fn delete_saved_snapshot(req: DeleteSavedSnapshotRequest) -> DeleteSavedSnap
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteSavedSnapshot", method: "Boat/DeleteSavedSnapshot", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots/{name}")), ("boat_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_saved_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteSavedSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1359,6 +1395,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> DeleteSnapshotResponse
     headers.push(("X-Ascii-Confirm-Delete", req.x_ascii_confirm_delete.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Boat.DeleteSnapshot", method: "Boat/DeleteSnapshot", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id)), ("X-Ascii-Confirm-Delete", distilled.to_value(req.x_ascii_confirm_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1384,6 +1421,7 @@ pub fn delete_telemetry(req: DeleteTelemetryRequest) -> DeleteTelemetryResponse
     let target: str = "/telemetry"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteTelemetry", method: "Boat/DeleteTelemetry", system: "boat-dev-api", attributes: [("url.template", .Str("/telemetry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_telemetry_match(f) }, { res, mode => distilled.json_body<DeleteTelemetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1408,6 +1446,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_label(mut target, "webhookId", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.DeleteWebhook", method: "Boat/DeleteWebhook", system: "boat-dev-api", attributes: [("url.template", .Str("/webhooks/{webhookId}")), ("boat_dev.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1485,7 @@ pub fn disable_customer_key(req: DisableCustomerKeyRequest) -> CustomerKeyStatus
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Boat.DisableCustomerKey", method: "Boat/DisableCustomerKey", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_customer_key_match(f) }, { res, mode => distilled.json_body<CustomerKeyStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1509,7 @@ pub fn download_sandbox_artifact(req: DownloadSandboxArtifactRequest) -> ()
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.DownloadSandboxArtifact", method: "Boat/DownloadSandboxArtifact", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/artifacts")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -1496,6 +1537,7 @@ pub fn download_snapshot_file_with_ticket(req: DownloadSnapshotFileWithTicketReq
     distilled.push_query(mut target, "ticket", req.ticket)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.DownloadSnapshotFileWithTicket", method: "Boat/DownloadSnapshotFileWithTicket", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}/files/download")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id)), ("ticket", distilled.to_value(req.ticket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_snapshot_file_with_ticket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1580,7 @@ pub fn enable_customer_key(req: EnableCustomerKeyRequest) -> EnableCustomerKeyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.EnableCustomerKey", method: "Boat/EnableCustomerKey", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => enable_customer_key_match(f) }, { res, mode => distilled.json_body<EnableCustomerKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1586,6 +1629,7 @@ pub fn events_stream(req: EventsStreamRequest, f: (move EventStreamFrame) -> () 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.EventsStream", method: "Boat/EventsStream", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/events/stream")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("cursor", distilled.told(req.cursor)), ("type", distilled.told(req.r#type)), ("conversation", distilled.told(req.conversation)), ("tools", distilled.told(req.tools)), ("promptId", distilled.told(req.prompt_id))], [], [], []) }
     match move distilled.stream<EventStreamFrame>(op, to, call, { f => events_stream_match(f) }, .Ndjson, { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1687,7 @@ pub fn execute_sandbox_command(req: ExecuteSandboxCommandRequest) -> ExecuteSand
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.ExecuteSandboxCommand", method: "Boat/ExecuteSandboxCommand", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/commands")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sandbox_command_match(f) }, { res, mode => distilled.json_body<ExecuteSandboxCommandResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1725,7 @@ pub fn execute_sandbox_command_stream(req: ExecuteSandboxCommandRequest, f: (mov
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.ExecuteSandboxCommand", method: "Boat/ExecuteSandboxCommand", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/commands")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.stream<CommandStreamFrame>(op, to, call, { f => execute_sandbox_command_match(f) }, .Ndjson, { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => match found.id {
@@ -1719,6 +1765,7 @@ pub fn find_in_files(req: FindInFilesRequest) -> FindInFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.FindInFiles", method: "Boat/FindInFiles", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/find")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.told(req.path)), ("pattern", distilled.to_value(req.pattern)), ("regex", distilled.told(req.regex))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_in_files_match(f) }, { res, mode => distilled.json_body<FindInFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1777,6 +1824,7 @@ pub fn fork_sandbox(req: ForkSandboxRequest) -> ForkSandboxResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Boat.ForkSandbox", method: "Boat/ForkSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/fork")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fork_sandbox_match(f) }, { res, mode => distilled.json_body<ForkSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1868,7 @@ pub fn get_ai_proxy(req: GetAiProxyRequest) -> GetAiProxyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.GetAiProxy", method: "Boat/GetAiProxy", system: "boat-dev-api", attributes: [("url.template", .Str("/ai-proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_proxy_match(f) }, { res, mode => distilled.json_body<GetAiProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1914,7 @@ pub fn get_ai_usage(req: GetAiUsageRequest) -> GetAiUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.GetAiUsage", method: "Boat/GetAiUsage", system: "boat-dev-api", attributes: [("url.template", .Str("/ai-usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("days", distilled.told(req.days)), ("profile", distilled.told(req.profile)), ("since", distilled.told(req.since)), ("include", distilled.told(req.include)), ("org", distilled.told(req.org)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], ["credential"], []) }
     match move distilled.execute(op, to, call, { f => get_ai_usage_match(f) }, { res, mode => distilled.json_body<GetAiUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1944,7 @@ pub fn get_api_key_usage(req: GetApiKeyUsageRequest) -> GetApiKeyUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetApiKeyUsage", method: "Boat/GetApiKeyUsage", system: "boat-dev-api", attributes: [("url.template", .Str("/api-keys/{apiKeyId}/usage")), ("boat_dev.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKeyId", distilled.to_value(req.api_key_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_usage_match(f) }, { res, mode => distilled.json_body<GetApiKeyUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1913,6 +1964,7 @@ pub fn get_caller_address(req: GetCallerAddressRequest) -> GetCallerAddressRespo
     let target: str = "/caller-address"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetCallerAddress", method: "Boat/GetCallerAddress", system: "boat-dev-api", attributes: [("url.template", .Str("/caller-address"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<GetCallerAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -1937,6 +1989,7 @@ pub fn get_ci_job(req: GetCiJobRequest) -> GetCiJobResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetCiJob", method: "Boat/GetCiJob", system: "boat-dev-api", attributes: [("url.template", .Str("/ci/jobs/{jobId}")), ("boat_dev.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ci_job_match(f) }, { res, mode => distilled.json_body<GetCiJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2015,7 @@ pub fn get_ci_job_log(req: GetCiJobLogRequest) -> GetCiJobLogResponse
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetCiJobLog", method: "Boat/GetCiJobLog", system: "boat-dev-api", attributes: [("url.template", .Str("/ci/jobs/{jobId}/logs")), ("boat_dev.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ci_job_log_match(f) }, { res, mode => distilled.json_body<GetCiJobLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2010,6 +2064,7 @@ pub fn get_ci_overview(req: GetCiOverviewRequest) -> GetCiOverviewResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetCiOverview", method: "Boat/GetCiOverview", system: "boat-dev-api", attributes: [("url.template", .Str("/ci"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account", distilled.told(req.account)), ("repo", distilled.told(req.repo)), ("sandbox", distilled.told(req.sandbox)), ("from", distilled.told(req.r#from)), ("state", distilled.told(req.state)), ("limit", distilled.told(req.limit)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ci_overview_match(f) }, { res, mode => distilled.json_body<GetCiOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2090,7 @@ pub fn get_command(req: GetCommandRequest) -> GetCommandResponse
     distilled.push_label(mut target, "commandId", req.command_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetCommand", method: "Boat/GetCommand", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/command-history/{commandId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone())), ("boat_dev.command_id", .Str(req.command_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("commandId", distilled.to_value(req.command_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_command_match(f) }, { res, mode => distilled.json_body<GetCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2134,7 @@ pub fn get_command_status(req: GetCommandStatusRequest) -> GetCommandStatusRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandboxId}/commands/{processId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "boat_dev.process_id", .Int(req.process_id))
     let op = described(distilled.Operation { name: "Boat.GetCommandStatus", method: "Boat/GetCommandStatus", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id)), ("tailBytes", distilled.told(req.tail_bytes)), ("stdoutOffset", distilled.told(req.stdout_offset)), ("stderrOffset", distilled.told(req.stderr_offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_command_status_match(f) }, { res, mode => distilled.json_body<GetCommandStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2102,6 +2159,7 @@ pub fn get_current_user(req: GetCurrentUserRequest) -> GetCurrentUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetCurrentUser", method: "Boat/GetCurrentUser", system: "boat-dev-api", attributes: [("url.template", .Str("/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<GetCurrentUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -2130,6 +2188,7 @@ pub fn get_customer_key(req: GetCustomerKeyRequest) -> CustomerKeyStatus
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.GetCustomerKey", method: "Boat/GetCustomerKey", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("for", distilled.told(req.r#for)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<CustomerKeyStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -2150,6 +2209,7 @@ pub fn get_data_retention(req: GetDataRetentionRequest) -> GetDataRetentionRespo
     let target: str = "/account/data-retention"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetDataRetention", method: "Boat/GetDataRetention", system: "boat-dev-api", attributes: [("url.template", .Str("/account/data-retention"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_retention_match(f) }, { res, mode => distilled.json_body<GetDataRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2174,6 +2234,7 @@ pub fn get_deletion_operation(req: GetDeletionOperationRequest) -> GetDeletionOp
     distilled.push_label(mut target, "operationId", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetDeletionOperation", method: "Boat/GetDeletionOperation", system: "boat-dev-api", attributes: [("url.template", .Str("/deletion-operations/{operationId}")), ("boat_dev.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deletion_operation_match(f) }, { res, mode => distilled.json_body<GetDeletionOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2215,6 +2276,7 @@ pub fn get_desktop_streaming_url(req: GetDesktopStreamingUrlRequest) -> GetDeskt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.GetDesktopStreamingUrl", method: "Boat/GetDesktopStreamingUrl", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/desktop")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("vnc", distilled.told(req.vnc)), ("theme", distilled.told(req.theme))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_desktop_streaming_url_match(f) }, { res, mode => distilled.json_body<GetDesktopStreamingUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2247,6 +2309,7 @@ pub fn get_file_info(req: GetFileInfoRequest) -> GetFileInfoResponse
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetFileInfo", method: "Boat/GetFileInfo", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/info")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_info_match(f) }, { res, mode => distilled.json_body<GetFileInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2274,6 +2337,7 @@ pub fn get_latest_sandbox_snapshot(req: GetLatestSandboxSnapshotRequest) -> GetL
     target.push("/snapshots/latest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetLatestSandboxSnapshot", method: "Boat/GetLatestSandboxSnapshot", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/snapshots/latest")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_sandbox_snapshot_match(f) }, { res, mode => distilled.json_body<GetLatestSandboxSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2314,6 +2378,7 @@ pub fn get_limits(req: GetLimitsRequest) -> GetLimitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.GetLimits", method: "Boat/GetLimits", system: "boat-dev-api", attributes: [("url.template", .Str("/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("include", distilled.told(req.include)), ("teamId", distilled.told(req.team_id)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_limits_match(f) }, { res, mode => distilled.json_body<GetLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2346,6 +2411,7 @@ pub fn get_network_policy(req: GetNetworkPolicyRequest) -> GetNetworkPolicyRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetNetworkPolicy", method: "Boat/GetNetworkPolicy", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/network")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_policy_match(f) }, { res, mode => distilled.json_body<GetNetworkPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2439,7 @@ pub fn get_prompt_run_status(req: GetPromptRunStatusRequest) -> GetPromptRunStat
     distilled.push_label(mut target, "promptId", req.prompt_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetPromptRunStatus", method: "Boat/GetPromptRunStatus", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/prompts/{promptId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone())), ("boat_dev.prompt_id", .Str(req.prompt_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("promptId", distilled.to_value(req.prompt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prompt_run_status_match(f) }, { res, mode => distilled.json_body<GetPromptRunStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2466,7 @@ pub fn get_sandbox(req: GetSandboxRequest) -> GetSandboxResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSandbox", method: "Boat/GetSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_match(f) }, { res, mode => distilled.json_body<GetSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2495,7 @@ pub fn get_sandbox_ai_usage(req: GetSandboxAiUsageRequest) -> GetSandboxAiUsageR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSandboxAiUsage", method: "Boat/GetSandboxAiUsage", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/ai-usage")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("days", distilled.told(req.days))], [], ["credential"], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_ai_usage_match(f) }, { res, mode => distilled.json_body<GetSandboxAiUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2536,7 @@ pub fn get_sandbox_usage(req: GetSandboxUsageRequest) -> GetSandboxUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSandboxUsage", method: "Boat/GetSandboxUsage", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/usage")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_usage_match(f) }, { res, mode => distilled.json_body<GetSandboxUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2494,6 +2564,7 @@ pub fn get_saved_snapshot(req: GetSavedSnapshotRequest) -> GetSavedSnapshotRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSavedSnapshot", method: "Boat/GetSavedSnapshot", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots/{name}")), ("boat_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_saved_snapshot_match(f) }, { res, mode => distilled.json_body<GetSavedSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2512,6 +2583,7 @@ pub fn get_secrets(req: GetSecretsRequest) -> GetSecretsResponse
     let target: str = "/secrets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSecrets", method: "Boat/GetSecrets", system: "boat-dev-api", attributes: [("url.template", .Str("/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<GetSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -2539,6 +2611,7 @@ pub fn get_snapshot_download(req: GetSnapshotDownloadRequest) -> GetSnapshotDown
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSnapshotDownload", method: "Boat/GetSnapshotDownload", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}/download")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_download_match(f) }, { res, mode => distilled.json_body<GetSnapshotDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2576,6 +2649,7 @@ pub fn get_snapshot_file(req: GetSnapshotFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSnapshotFile", method: "Boat/GetSnapshotFile", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}/files")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2602,6 +2676,7 @@ pub fn get_snapshot_tree(req: GetSnapshotTreeRequest) -> GetSnapshotTreeResponse
     target.push("/tree")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetSnapshotTree", method: "Boat/GetSnapshotTree", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots/{snapshotId}/tree")), ("boat_dev.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_tree_match(f) }, { res, mode => distilled.json_body<GetSnapshotTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2629,6 +2704,7 @@ pub fn get_stop(req: GetStopRequest) -> GetStopResponse
     distilled.push_label(mut target, "stopId", req.stop_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetStop", method: "Boat/GetStop", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/stops/{stopId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone())), ("boat_dev.stop_id", .Str(req.stop_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("stopId", distilled.to_value(req.stop_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stop_match(f) }, { res, mode => distilled.json_body<GetStopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2647,6 +2723,7 @@ pub fn get_telemetry(req: GetTelemetryRequest) -> GetTelemetryResponse
     let target: str = "/telemetry"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetTelemetry", method: "Boat/GetTelemetry", system: "boat-dev-api", attributes: [("url.template", .Str("/telemetry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<GetTelemetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -2667,6 +2744,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_label(mut target, "webhookId", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.GetWebhook", method: "Boat/GetWebhook", system: "boat-dev-api", attributes: [("url.template", .Str("/webhooks/{webhookId}")), ("boat_dev.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2709,6 +2787,7 @@ pub fn host_port(req: HostPortRequest2) -> HostPortResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.HostPort", method: "Boat/HostPort", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/host")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => host_port_match(f) }, { res, mode => distilled.json_body<HostPortResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2742,6 +2821,7 @@ pub fn interrupt_sandbox(req: InterruptSandboxRequest) -> InterruptSandboxRespon
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.InterruptSandbox", method: "Boat/InterruptSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/interrupt")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("conversation", distilled.told(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => interrupt_sandbox_match(f) }, { res, mode => distilled.json_body<InterruptSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2771,6 +2851,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> ListApiKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListApiKeys", method: "Boat/ListApiKeys", system: "boat-dev-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_api_keys_match(f) }, { res, mode => distilled.json_body<ListApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2803,6 +2884,7 @@ pub fn list_credential_accounts(req: ListCredentialAccountsRequest) -> ListCrede
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/credential-profiles/{profile}/accounts/{credential}")), ("boat_dev.profile", .Str(req.profile.clone()))]
     distilled.set_fact(mut facts, "boat_dev.credential", .Str(req.credential.to_str()))
     let op = described(distilled.Operation { name: "Boat.ListCredentialAccounts", method: "Boat/ListCredentialAccounts", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("credential", distilled.to_value(req.credential))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_credential_accounts_match(f) }, { res, mode => distilled.json_body<ListCredentialAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2823,6 +2905,7 @@ pub fn list_credential_profiles(req: ListCredentialProfilesRequest) -> ListCrede
     let target: str = "/credential-profiles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListCredentialProfiles", method: "Boat/ListCredentialProfiles", system: "boat-dev-api", attributes: [("url.template", .Str("/credential-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<ListCredentialProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -2843,6 +2926,7 @@ pub fn list_customer_key_rewraps(req: ListCustomerKeyRewrapsRequest) -> ListCust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListCustomerKeyRewraps", method: "Boat/ListCustomerKeyRewraps", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key/rotation/wraps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<ListCustomerKeyRewrapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -2872,6 +2956,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> SandboxEnvironmentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListEnvironments", method: "Boat/ListEnvironments", system: "boat-dev-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2900,6 +2985,7 @@ pub fn list_file_changes(req: ListFileChangesRequest) -> ListFileChangesResponse
     target.push("/files/changes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListFileChanges", method: "Boat/ListFileChanges", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/changes")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_changes_match(f) }, { res, mode => distilled.json_body<ListFileChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2931,6 +3017,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListFiles", method: "Boat/ListFiles", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/list")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_files_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2964,6 +3051,7 @@ pub fn list_hosted_ports(req: ListHostedPortsRequest) -> ListHostedPortsResponse
     target.push("/ports")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListHostedPorts", method: "Boat/ListHostedPorts", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/ports")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hosted_ports_match(f) }, { res, mode => distilled.json_body<ListHostedPortsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3073,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> ListOrganizationsRes
     let target: str = "/orgs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListOrganizations", method: "Boat/ListOrganizations", system: "boat-dev-api", attributes: [("url.template", .Str("/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -3023,6 +3112,7 @@ pub fn list_repos(req: ListReposRequest) -> ListReposResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListRepos", method: "Boat/ListRepos", system: "boat-dev-api", attributes: [("url.template", .Str("/repos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sync", distilled.told(req.sync)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("q", distilled.told(req.q)), ("selected", distilled.told(req.selected))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repos_match(f) }, { res, mode => distilled.json_body<ListReposResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3086,6 +3176,7 @@ pub fn list_sandbox_conversations(req: ListSandboxConversationsRequest) -> ListS
     target.push("/conversations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListSandboxConversations", method: "Boat/ListSandboxConversations", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/conversations")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_conversations_match(f) }, { res, mode => distilled.json_body<ListSandboxConversationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3187,6 +3278,7 @@ pub fn list_sandboxes(req: ListSandboxesRequest) -> ListSandboxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.ListSandboxes", method: "Boat/ListSandboxes", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("orderBy", distilled.told(req.order_by)), ("state", distilled.told(req.state)), ("createdById", distilled.told(req.created_by_id)), ("createdByApiKeyId", distilled.told(req.created_by_api_key_id)), ("ci", distilled.told(req.ci)), ("type", distilled.told(req.r#type)), ("environment", distilled.told(req.environment)), ("environmentId", distilled.told(req.environment_id)), ("network", distilled.told(req.network)), ("snapshots", distilled.told(req.snapshots)), ("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("namePrefix", distilled.told(req.name_prefix)), ("stoppedBefore", distilled.told(req.stopped_before)), ("dataExpired", distilled.told(req.data_expired)), ("from", distilled.told(req.r#from)), ("day", distilled.told(req.day)), ("tz", distilled.told(req.tz)), ("label", distilled.told(req.label)), ("include", distilled.told(req.include)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandboxes_match(f) }, { res, mode => distilled.json_body<ListSandboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3274,6 +3366,7 @@ pub fn list_sandbox_events(req: ListSandboxEventsRequest) -> ListSandboxEventsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.ListSandboxEvents", method: "Boat/ListSandboxEvents", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/events")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("type", distilled.told(req.r#type)), ("conversation", distilled.told(req.conversation)), ("tools", distilled.told(req.tools)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_events_match(f) }, { res, mode => distilled.json_body<ListSandboxEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3338,6 +3431,7 @@ pub fn list_sandbox_processes(req: ListSandboxProcessesRequest) -> ListSandboxPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListSandboxProcesses", method: "Boat/ListSandboxProcesses", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/processes")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("at", distilled.told(req.at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_processes_match(f) }, { res, mode => distilled.json_body<ListSandboxProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3374,6 +3468,7 @@ pub fn list_sandbox_snapshots(req: ListSandboxSnapshotsRequest) -> ListSandboxSn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListSandboxSnapshots", method: "Boat/ListSandboxSnapshots", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/snapshots")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_snapshots_match(f) }, { res, mode => distilled.json_body<ListSandboxSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3448,6 +3543,7 @@ pub fn list_saved_snapshots(req: ListSavedSnapshotsRequest) -> ListSavedSnapshot
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.ListSavedSnapshots", method: "Boat/ListSavedSnapshots", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("name", distilled.told(req.name)), ("namePrefix", distilled.told(req.name_prefix)), ("include", distilled.told(req.include)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_saved_snapshots_match(f) }, { res, mode => distilled.json_body<ListSavedSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3482,6 +3578,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListSnapshots", method: "Boat/ListSnapshots", system: "boat-dev-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snapshots_match(f) }, { res, mode => distilled.json_body<ListSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3542,6 +3639,7 @@ pub fn list_snapshot_shares(req: ListSnapshotSharesRequest) -> ListSnapshotShare
     target.push("/shares")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListSnapshotShares", method: "Boat/ListSnapshotShares", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots/{name}/shares")), ("boat_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snapshot_shares_match(f) }, { res, mode => distilled.json_body<ListSnapshotSharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3560,6 +3658,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     let target: str = "/webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ListWebhooks", method: "Boat/ListWebhooks", system: "boat-dev-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -3592,6 +3691,7 @@ pub fn metrics(req: MetricsRequest) -> MetricsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.Metrics", method: "Boat/Metrics", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/metrics")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("range", distilled.told(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => metrics_match(f) }, { res, mode => distilled.json_body<MetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3630,6 +3730,7 @@ pub fn move_file(req: MoveFileRequest) -> MoveFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.MoveFile", method: "Boat/MoveFile", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/move")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_file_match(f) }, { res, mode => distilled.json_body<MoveFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3684,6 +3785,7 @@ pub fn open_terminal(req: OpenTerminalRequest) -> OpenTerminalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.OpenTerminal", method: "Boat/OpenTerminal", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/terminal")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => open_terminal_match(f) }, { res, mode => distilled.json_body<OpenTerminalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3732,6 +3834,7 @@ pub fn prompt_sandbox(req: PromptSandboxRequest) -> PromptSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.PromptSandbox", method: "Boat/PromptSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/prompt")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => prompt_sandbox_match(f) }, { res, mode => distilled.json_body<PromptSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3763,6 +3866,7 @@ pub fn read_file_base(req: ReadFileBaseRequest) -> ReadFileBaseResponse
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ReadFileBase", method: "Boat/ReadFileBase", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/base")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_file_base_match(f) }, { res, mode => distilled.json_body<ReadFileBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3798,6 +3902,7 @@ pub fn read_sandbox_file(req: ReadSandboxFileRequest) -> ReadSandboxFileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.ReadSandboxFile", method: "Boat/ReadSandboxFile", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.to_value(req.path)), ("encoding", distilled.told(req.encoding))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_sandbox_file_match(f) }, { res, mode => distilled.json_body<ReadSandboxFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3840,6 +3945,7 @@ pub fn recover_sandbox(req: RecoverSandboxRequest) -> RecoverSandboxResponse
     target.push("/recover")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.RecoverSandbox", method: "Boat/RecoverSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/recover")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recover_sandbox_match(f) }, { res, mode => distilled.json_body<RecoverSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3882,6 +3988,7 @@ pub fn replace_in_files(req: ReplaceInFilesRequest) -> ReplaceInFilesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.ReplaceInFiles", method: "Boat/ReplaceInFiles", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/replace")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_in_files_match(f) }, { res, mode => distilled.json_body<ReplaceInFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3910,6 +4017,7 @@ pub fn repo_branches(req: RepoBranchesRequest) -> RepoBranchesResponse
     target.push("/branches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.RepoBranches", method: "Boat/RepoBranches", system: "boat-dev-api", attributes: [("url.template", .Str("/repos/{repositoryId}/branches")), ("boat_dev.repository_id", .Str(req.repository_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repositoryId", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => repo_branches_match(f) }, { res, mode => distilled.json_body<RepoBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3954,6 +4062,7 @@ pub fn resume_sandbox(req: ResumeSandboxRequest) -> ResumeSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.ResumeSandbox", method: "Boat/ResumeSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/resume")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_sandbox_match(f) }, { res, mode => distilled.json_body<ResumeSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3989,6 +4098,7 @@ pub fn revoke_api_key(req: RevokeApiKeyRequest) -> RevokeApiKeyResponse
     distilled.push_label(mut target, "apiKeyId", req.api_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.RevokeApiKey", method: "Boat/RevokeApiKey", system: "boat-dev-api", attributes: [("url.template", .Str("/api-keys/{apiKeyId}")), ("boat_dev.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKeyId", distilled.to_value(req.api_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_api_key_match(f) }, { res, mode => distilled.json_body<RevokeApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4017,6 +4127,7 @@ pub fn revoke_snapshot_share(req: RevokeSnapshotShareRequest) -> RevokeSnapshotS
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Boat.RevokeSnapshotShare", method: "Boat/RevokeSnapshotShare", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots/{name}/shares/{shareId}")), ("boat_dev.name", .Str(req.name.clone())), ("boat_dev.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_snapshot_share_match(f) }, { res, mode => distilled.json_body<RevokeSnapshotShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4044,6 +4155,7 @@ pub fn rotate_api_key(req: RotateApiKeyRequest) -> RotateApiKeyResponse
     target.push("/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.RotateApiKey", method: "Boat/RotateApiKey", system: "boat-dev-api", attributes: [("url.template", .Str("/api-keys/{apiKeyId}/rotate")), ("boat_dev.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiKeyId", distilled.to_value(req.api_key_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_api_key_match(f) }, { res, mode => distilled.json_body<RotateApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4071,6 +4183,7 @@ pub fn rotate_webhook_signing_secret(req: RotateWebhookSigningSecretRequest) -> 
     target.push("/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.RotateWebhookSigningSecret", method: "Boat/RotateWebhookSigningSecret", system: "boat-dev-api", attributes: [("url.template", .Str("/webhooks/{webhookId}/rotate")), ("boat_dev.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_webhook_signing_secret_match(f) }, { res, mode => distilled.json_body<RotateWebhookSigningSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4109,6 +4222,7 @@ pub fn sandbox_activity(req: SandboxActivityRequest) -> SandboxActivityResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.SandboxActivity", method: "Boat/SandboxActivity", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("tz", distilled.told(req.tz)), ("day", distilled.told(req.day)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sandbox_activity_match(f) }, { res, mode => distilled.json_body<SandboxActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4146,6 +4260,7 @@ pub fn sandbox_costs(req: SandboxCostsRequest) -> SandboxCostsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.SandboxCosts", method: "Boat/SandboxCosts", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/costs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("include", distilled.told(req.include)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sandbox_costs_match(f) }, { res, mode => distilled.json_body<SandboxCostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4184,6 +4299,7 @@ pub fn sandbox_periods(req: SandboxPeriodsRequest) -> SandboxPeriodsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.SandboxPeriods", method: "Boat/SandboxPeriods", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/periods")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sandbox_periods_match(f) }, { res, mode => distilled.json_body<SandboxPeriodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4223,6 +4339,7 @@ pub fn save_saved_snapshot(req: SaveSavedSnapshotRequest) -> SaveSavedSnapshotRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SaveSavedSnapshot", method: "Boat/SaveSavedSnapshot", system: "boat-dev-api", attributes: [("url.template", .Str("/saved-snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_saved_snapshot_match(f) }, { res, mode => distilled.json_body<SaveSavedSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4258,6 +4375,7 @@ pub fn search_files(req: SearchFilesRequest) -> SearchFilesResponse
     distilled.push_query(mut target, "pattern", req.pattern)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Boat.SearchFiles", method: "Boat/SearchFiles", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/search")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("path", distilled.told(req.path)), ("pattern", distilled.to_value(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_files_match(f) }, { res, mode => distilled.json_body<SearchFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4292,6 +4410,7 @@ pub fn select_repo(req: SelectRepoRequest) -> SelectRepoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SelectRepo", method: "Boat/SelectRepo", system: "boat-dev-api", attributes: [("url.template", .Str("/repos"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => select_repo_match(f) }, { res, mode => distilled.json_body<SelectRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4328,6 +4447,7 @@ pub fn set_active_organization(req: SetActiveOrganizationRequest) -> SetActiveOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetActiveOrganization", method: "Boat/SetActiveOrganization", system: "boat-dev-api", attributes: [("url.template", .Str("/orgs/active"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_active_organization_match(f) }, { res, mode => distilled.json_body<SetActiveOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4369,6 +4489,7 @@ pub fn set_ci_public_repos(req: SetCiPublicReposRequest) -> SetCiPublicReposResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetCiPublicRepos", method: "Boat/SetCiPublicRepos", system: "boat-dev-api", attributes: [("url.template", .Str("/ci/public"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ci_public_repos_match(f) }, { res, mode => distilled.json_body<SetCiPublicReposResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4406,6 +4527,7 @@ pub fn set_credential_profile_custom_api(req: SetCredentialProfileCustomApiReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetCredentialProfileCustomApi", method: "Boat/SetCredentialProfileCustomApi", system: "boat-dev-api", attributes: [("url.template", .Str("/credential-profiles/{profile}/custom-apis/{name}")), ("boat_dev.profile", .Str(req.profile.clone())), ("boat_dev.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_credential_profile_custom_api_match(f) }, { res, mode => distilled.json_body<SetCredentialProfileCustomApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4446,6 +4568,7 @@ pub fn set_credential_profile_key(req: SetCredentialProfileKeyRequest) -> SetCre
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/credential-profiles/{profile}/keys/{credential}")), ("boat_dev.profile", .Str(req.profile.clone()))]
     distilled.set_fact(mut facts, "boat_dev.credential", .Str(req.credential.to_str()))
     let op = described(distilled.Operation { name: "Boat.SetCredentialProfileKey", method: "Boat/SetCredentialProfileKey", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("credential", distilled.to_value(req.credential))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_credential_profile_key_match(f) }, { res, mode => distilled.json_body<SetCredentialProfileKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4485,6 +4608,7 @@ pub fn set_environment_secret_file(req: SetEnvironmentSecretFileRequest) -> Envi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetEnvironmentSecretFile", method: "Boat/SetEnvironmentSecretFile", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/secret-files")), ("boat_dev.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_environment_secret_file_match(f) }, { res, mode => distilled.json_body<EnvironmentItemChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4524,6 +4648,7 @@ pub fn set_environment_var(req: SetEnvironmentVarRequest) -> EnvironmentItemChan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetEnvironmentVar", method: "Boat/SetEnvironmentVar", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/vars/{key}")), ("boat_dev.environment_id", .Str(req.environment_id.clone())), ("boat_dev.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("key", distilled.to_value(req.key)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_environment_var_match(f) }, { res, mode => distilled.json_body<EnvironmentItemChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4561,6 +4686,7 @@ pub fn set_file_permissions(req: SetFilePermissionsRequest) -> SetFilePermission
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetFilePermissions", method: "Boat/SetFilePermissions", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files/permissions")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_file_permissions_match(f) }, { res, mode => distilled.json_body<SetFilePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4612,6 +4738,7 @@ pub fn set_network_policy(req: SetNetworkPolicyRequest) -> SetNetworkPolicyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetNetworkPolicy", method: "Boat/SetNetworkPolicy", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/network")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_network_policy_match(f) }, { res, mode => distilled.json_body<SetNetworkPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4650,6 +4777,7 @@ pub fn set_sandbox_ai_access(req: SetSandboxAiAccessRequest) -> SetSandboxAiAcce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetSandboxAiAccess", method: "Boat/SetSandboxAiAccess", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/ai-access")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_sandbox_ai_access_match(f) }, { res, mode => distilled.json_body<SetSandboxAiAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4685,6 +4813,7 @@ pub fn set_telemetry(req: SetTelemetryRequest) -> SetTelemetryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SetTelemetry", method: "Boat/SetTelemetry", system: "boat-dev-api", attributes: [("url.template", .Str("/telemetry"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_telemetry_match(f) }, { res, mode => distilled.json_body<SetTelemetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4723,6 +4852,7 @@ pub fn share_sandbox(req: ShareSandboxRequest) -> ShareSandboxResponse
     target.push("/share")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.ShareSandbox", method: "Boat/ShareSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/share")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => share_sandbox_match(f) }, { res, mode => distilled.json_body<ShareSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4758,6 +4888,7 @@ pub fn spend(req: SpendRequest) -> SpendResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.Spend", method: "Boat/Spend", system: "boat-dev-api", attributes: [("url.template", .Str("/spend"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => spend_match(f) }, { res, mode => distilled.json_body<SpendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4794,6 +4925,7 @@ pub fn start_customer_key_rotation(req: StartCustomerKeyRotationRequest) -> Cust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.StartCustomerKeyRotation", method: "Boat/StartCustomerKeyRotation", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key/rotation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => start_customer_key_rotation_match(f) }, { res, mode => distilled.json_body<CustomerKeyStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4843,6 +4975,7 @@ pub fn steer_sandbox(req: SteerSandboxRequest) -> SteerSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.SteerSandbox", method: "Boat/SteerSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/steer")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("conversation", distilled.told(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => steer_sandbox_match(f) }, { res, mode => distilled.json_body<SteerSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4878,6 +5011,7 @@ pub fn stop_command(req: StopCommandRequest) -> StopCommandResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandboxId}/commands/{processId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "boat_dev.process_id", .Int(req.process_id))
     let op = described(distilled.Operation { name: "Boat.StopCommand", method: "Boat/StopCommand", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("processId", distilled.to_value(req.process_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_command_match(f) }, { res, mode => distilled.json_body<StopCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4933,6 +5067,7 @@ pub fn stop_sandbox(req: StopSandboxRequest) -> StopSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.StopSandbox", method: "Boat/StopSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/stop")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_sandbox_match(f) }, { res, mode => distilled.json_body<StopSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4965,6 +5100,7 @@ pub fn store_customer_key_rewraps(req: StoreCustomerKeyRewrapsRequest) -> StoreC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.StoreCustomerKeyRewraps", method: "Boat/StoreCustomerKeyRewraps", system: "boat-dev-api", attributes: [("url.template", .Str("/account/key/rotation/wraps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => store_customer_key_rewraps_match(f) }, { res, mode => distilled.json_body<StoreCustomerKeyRewrapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5000,6 +5136,7 @@ pub fn switch_credential_account(req: SwitchCredentialAccountRequest) -> SwitchC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/credential-profiles/{profile}/accounts/{credential}/{account}/active")), ("boat_dev.profile", .Str(req.profile.clone())), ("boat_dev.account", .Str(req.account.clone()))]
     distilled.set_fact(mut facts, "boat_dev.credential", .Str(req.credential.to_str()))
     let op = described(distilled.Operation { name: "Boat.SwitchCredentialAccount", method: "Boat/SwitchCredentialAccount", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile)), ("credential", distilled.to_value(req.credential)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => switch_credential_account_match(f) }, { res, mode => distilled.json_body<SwitchCredentialAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5038,6 +5175,7 @@ pub fn unhost_port(req: UnhostPortRequest) -> UnhostPortResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandboxId}/ports/{port}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "boat_dev.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Boat.UnhostPort", method: "Boat/UnhostPort", system: "boat-dev-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unhost_port_match(f) }, { res, mode => distilled.json_body<UnhostPortResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5072,6 +5210,7 @@ pub fn unshare_sandbox(req: UnshareSandboxRequest) -> UnshareSandboxResponse
     target.push("/unshare")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Boat.UnshareSandbox", method: "Boat/UnshareSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/unshare")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_sandbox_match(f) }, { res, mode => distilled.json_body<UnshareSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5117,6 +5256,7 @@ pub fn update_ai_proxy(req: UpdateAiProxyRequest) -> UpdateAiProxyResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateAiProxy", method: "Boat/UpdateAiProxy", system: "boat-dev-api", attributes: [("url.template", .Str("/ai-proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.told(req.org)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_proxy_match(f) }, { res, mode => distilled.json_body<UpdateAiProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5155,6 +5295,7 @@ pub fn update_credential_profile(req: UpdateCredentialProfileRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateCredentialProfile", method: "Boat/UpdateCredentialProfile", system: "boat-dev-api", attributes: [("url.template", .Str("/credential-profiles/{profile}")), ("boat_dev.profile", .Str(req.profile.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("profile", distilled.to_value(req.profile))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_credential_profile_match(f) }, { res, mode => distilled.json_body<UpdateCredentialProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5194,6 +5335,7 @@ pub fn update_data_retention(req: UpdateDataRetentionRequest) -> UpdateDataReten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateDataRetention", method: "Boat/UpdateDataRetention", system: "boat-dev-api", attributes: [("url.template", .Str("/account/data-retention"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_retention_match(f) }, { res, mode => distilled.json_body<UpdateDataRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5252,6 +5394,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> SandboxEnvironmentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateEnvironment", method: "Boat/UpdateEnvironment", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}")), ("boat_dev.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("org", distilled.told(req.org)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<SandboxEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5293,6 +5436,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> UpdateOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateOrganization", method: "Boat/UpdateOrganization", system: "boat-dev-api", attributes: [("url.template", .Str("/orgs/{org}")), ("boat_dev.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5329,6 +5473,7 @@ pub fn update_sandbox(req: UpdateSandboxRequest) -> UpdateSandboxResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateSandbox", method: "Boat/UpdateSandbox", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sandbox_match(f) }, { res, mode => distilled.json_body<UpdateSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5355,6 +5500,7 @@ pub fn update_secrets(req: UpdateSecretsRequest) -> UpdateSecretsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateSecrets", method: "Boat/UpdateSecrets", system: "boat-dev-api", attributes: [("url.template", .Str("/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => boat_dev.api_match(f) }, { res, mode => distilled.json_body<UpdateSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail boat_dev.api_error(found.id, failure)
@@ -5386,6 +5532,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpdateWebhook", method: "Boat/UpdateWebhook", system: "boat-dev-api", attributes: [("url.template", .Str("/webhooks/{webhookId}")), ("boat_dev.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookId", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5424,6 +5571,7 @@ pub fn upgrade_environment(req: UpgradeEnvironmentRequest) -> UpgradeSandboxEnvi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Boat.UpgradeEnvironment", method: "Boat/UpgradeEnvironment", system: "boat-dev-api", attributes: [("url.template", .Str("/environments/{environmentId}/upgrade")), ("boat_dev.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("org", distilled.told(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_environment_match(f) }, { res, mode => distilled.json_body<UpgradeSandboxEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5468,6 +5616,7 @@ pub fn usage_by_label(req: UsageByLabelRequest) -> UsageByLabelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Boat.UsageByLabel", method: "Boat/UsageByLabel", system: "boat-dev-api", attributes: [("url.template", .Str("/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupBy", distilled.to_value(req.group_by)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("org", distilled.told(req.org)), ("X-Boat-Org", distilled.told(req.x_boat_org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => usage_by_label_match(f) }, { res, mode => distilled.json_body<UsageByLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5508,6 +5657,7 @@ pub fn write_sandbox_file(req: WriteSandboxFileRequest) -> WriteSandboxFileRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Boat.WriteSandboxFile", method: "Boat/WriteSandboxFile", system: "boat-dev-api", attributes: [("url.template", .Str("/sandboxes/{sandboxId}/files")), ("boat_dev.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandboxId", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_sandbox_file_match(f) }, { res, mode => distilled.json_body<WriteSandboxFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

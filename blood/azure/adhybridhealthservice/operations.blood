@@ -45,6 +45,7 @@ pub fn add_adds_service(req: AddAddsServiceRequest) -> ServiceProperties
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddAddsService", method: "Adhybridhealthservice/AddAddsService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +95,7 @@ pub fn add_adds_services_service_member(req: AddAddsServicesServiceMemberRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddAddsServicesServiceMember", method: "Adhybridhealthservice/AddAddsServicesServiceMember", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/servicemembers")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +121,7 @@ pub fn add_adds_services_user_preference(req: AddAddsServicesUserPreferenceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddAddsServicesUserPreference", method: "Adhybridhealthservice/AddAddsServicesUserPreference", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/features/{featureName}/userpreference")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -134,6 +137,7 @@ pub fn add_configuration(req: AddConfigurationRequest) -> Tenant
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddConfiguration", method: "Adhybridhealthservice/AddConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/configuration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -178,6 +182,7 @@ pub fn add_service(req: AddServiceRequest) -> ServiceProperties
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddService", method: "Adhybridhealthservice/AddService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn add_service_alert_feedback(req: AddServiceAlertFeedbackRequest) -> AlertF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddServiceAlertFeedback", method: "Adhybridhealthservice/AddServiceAlertFeedback", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/feedbacktype/alerts/feedback")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertFeedback>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -256,6 +262,7 @@ pub fn add_service_member(req: AddServiceMemberRequest) -> ServiceMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.AddServiceMember", method: "Adhybridhealthservice/AddServiceMember", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -276,6 +283,7 @@ pub fn delete_adds_service(req: DeleteAddsServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.DeleteAddsService", method: "Adhybridhealthservice/DeleteAddsService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("confirm", distilled.told(req.confirm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -298,6 +306,7 @@ pub fn delete_adds_service_member(req: DeleteAddsServiceMemberRequest) -> ()
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.DeleteAddsServiceMember", method: "Adhybridhealthservice/DeleteAddsServiceMember", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/servicemembers/{serviceMemberId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("confirm", distilled.told(req.confirm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -317,6 +326,7 @@ pub fn delete_adds_services_user_preference(req: DeleteAddsServicesUserPreferenc
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.DeleteAddsServicesUserPreference", method: "Adhybridhealthservice/DeleteAddsServicesUserPreference", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/features/{featureName}/userpreference")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -336,6 +346,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.DeleteService", method: "Adhybridhealthservice/DeleteService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("confirm", distilled.told(req.confirm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -357,6 +368,7 @@ pub fn delete_service_member(req: DeleteServiceMemberRequest) -> ()
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.DeleteServiceMember", method: "Adhybridhealthservice/DeleteServiceMember", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("confirm", distilled.told(req.confirm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -376,6 +388,7 @@ pub fn delete_service_member_data(req: DeleteServiceMemberDataRequest) -> ()
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.DeleteServiceMemberData", method: "Adhybridhealthservice/DeleteServiceMemberData", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/data")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -393,6 +406,7 @@ pub fn get_adds_service(req: GetAddsServiceRequest) -> ServiceProperties
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsService", method: "Adhybridhealthservice/GetAddsService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +425,7 @@ pub fn get_adds_service_forest_summary(req: GetAddsServiceForestSummaryRequest) 
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServiceForestSummary", method: "Adhybridhealthservice/GetAddsServiceForestSummary", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/forestsummary")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ForestSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -430,6 +445,7 @@ pub fn get_adds_service_member(req: GetAddsServiceMemberRequest) -> ServiceMembe
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServiceMember", method: "Adhybridhealthservice/GetAddsServiceMember", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/servicemembers/{serviceMemberId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -448,6 +464,7 @@ pub fn get_adds_service_metric_metadata(req: GetAddsServiceMetricMetadataRequest
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServiceMetricMetadata", method: "Adhybridhealthservice/GetAddsServiceMetricMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/metricmetadata/{metricName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -477,6 +494,7 @@ pub fn get_adds_service_metric_metadata_for_group(req: GetAddsServiceMetricMetad
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServiceMetricMetadataForGroup", method: "Adhybridhealthservice/GetAddsServiceMetricMetadataForGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/metricmetadata/{metricName}/groups/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("groupKey", distilled.told(req.group_key)), ("fromDate", distilled.told(req.from_date)), ("toDate", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricSets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -506,6 +524,7 @@ pub fn get_adds_service_metrics(req: GetAddsServiceMetricsRequest) -> MetricSets
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServiceMetrics", method: "Adhybridhealthservice/GetAddsServiceMetrics", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/metrics/{metricName}/groups/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("groupKey", distilled.told(req.group_key)), ("fromDate", distilled.told(req.from_date)), ("toDate", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricSets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -524,6 +543,7 @@ pub fn get_adds_services_replication_status(req: GetAddsServicesReplicationStatu
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServicesReplicationStatus", method: "Adhybridhealthservice/GetAddsServicesReplicationStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/replicationstatus")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReplicationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -543,6 +563,7 @@ pub fn get_adds_services_user_preference(req: GetAddsServicesUserPreferenceReque
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetAddsServicesUserPreference", method: "Adhybridhealthservice/GetAddsServicesUserPreference", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/features/{featureName}/userpreference")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserPreference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -558,6 +579,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> Tenant
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetConfiguration", method: "Adhybridhealthservice/GetConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/configuration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -573,6 +595,7 @@ pub fn get_report_dev_ops(req: GetReportDevOpsRequest) -> ResultShape
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetReportDevOps", method: "Adhybridhealthservice/GetReportDevOps", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/reports/DevOps/IsDevOps")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResultShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -590,6 +613,7 @@ pub fn get_service(req: GetServiceRequest) -> ServiceProperties
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetService", method: "Adhybridhealthservice/GetService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -608,6 +632,7 @@ pub fn get_service_feature_availibility(req: GetServiceFeatureAvailibilityReques
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceFeatureAvailibility", method: "Adhybridhealthservice/GetServiceFeatureAvailibility", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/checkServiceFeatureAvailibility/{featureName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResultShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -627,6 +652,7 @@ pub fn get_service_member(req: GetServiceMemberRequest) -> ServiceMember
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMember", method: "Adhybridhealthservice/GetServiceMember", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +673,7 @@ pub fn get_service_member_connector_metadata(req: GetServiceMemberConnectorMetad
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMemberConnectorMetadata", method: "Adhybridhealthservice/GetServiceMemberConnectorMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/metrics/{metricName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone())), ("azure.metric_name", .Str(req.metric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("metricName", distilled.to_value(req.metric_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectorMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -678,6 +705,7 @@ pub fn get_service_member_metrics(req: GetServiceMemberMetricsRequest) -> Metric
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMemberMetrics", method: "Adhybridhealthservice/GetServiceMemberMetrics", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/metrics/{metricName}/groups/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("groupKey", distilled.told(req.group_key)), ("fromDate", distilled.told(req.from_date)), ("toDate", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricSets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -697,6 +725,7 @@ pub fn get_service_member_service_configuration(req: GetServiceMemberServiceConf
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMemberServiceConfiguration", method: "Adhybridhealthservice/GetServiceMemberServiceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/serviceconfiguration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -715,6 +744,7 @@ pub fn get_service_metric_metadata(req: GetServiceMetricMetadataRequest) -> Metr
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMetricMetadata", method: "Adhybridhealthservice/GetServiceMetricMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/metricmetadata/{metricName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -744,6 +774,7 @@ pub fn get_service_metric_metadata_for_group(req: GetServiceMetricMetadataForGro
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMetricMetadataForGroup", method: "Adhybridhealthservice/GetServiceMetricMetadataForGroup", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/metricmetadata/{metricName}/groups/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("groupKey", distilled.told(req.group_key)), ("fromDate", distilled.told(req.from_date)), ("toDate", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricSets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -773,6 +804,7 @@ pub fn get_service_metrics(req: GetServiceMetricsRequest) -> MetricSets
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceMetrics", method: "Adhybridhealthservice/GetServiceMetrics", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/metrics/{metricName}/groups/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("groupKey", distilled.told(req.group_key)), ("fromDate", distilled.told(req.from_date)), ("toDate", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricSets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -791,6 +823,7 @@ pub fn get_service_tenant_whitelisting(req: GetServiceTenantWhitelistingRequest)
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.GetServiceTenantWhitelisting", method: "Adhybridhealthservice/GetServiceTenantWhitelisting", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/TenantWhitelisting/{featureName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.feature_name", .Str(req.feature_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResultShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -822,6 +855,7 @@ pub fn list_ad_domain_service_members(req: ListAdDomainServiceMembersRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAdDomainServiceMembers", method: "Adhybridhealthservice/ListAdDomainServiceMembers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/addomainservicemembers")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("isGroupbySite", distilled.to_value(req.is_groupby_site)), ("query", distilled.told(req.query)), ("nextPartitionKey", distilled.to_value(req.next_partition_key)), ("nextRowKey", distilled.to_value(req.next_row_key)), ("takeCount", distilled.told(req.take_count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddsServiceMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -879,6 +913,7 @@ pub fn list_adds_service_member_credentials(req: ListAddsServiceMemberCredential
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceMemberCredentials", method: "Adhybridhealthservice/ListAddsServiceMemberCredentials", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/servicemembers/{serviceMemberId}/credentials")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CredentialsShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -901,6 +936,7 @@ pub fn list_adds_service_members(req: ListAddsServiceMembersRequest) -> AddsServ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceMembers", method: "Adhybridhealthservice/ListAddsServiceMembers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/addsservicemembers")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddsServiceMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -959,6 +995,7 @@ pub fn list_adds_service_metric_metadata(req: ListAddsServiceMetricMetadataReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceMetricMetadata", method: "Adhybridhealthservice/ListAddsServiceMetricMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/metricmetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("perfCounter", distilled.told(req.perf_counter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricMetadataList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1015,6 +1052,7 @@ pub fn list_adds_service_metrics_average(req: ListAddsServiceMetricsAverageReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceMetricsAverage", method: "Adhybridhealthservice/ListAddsServiceMetricsAverage", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/metrics/{metricName}/groups/{groupName}/average")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1071,6 +1109,7 @@ pub fn list_adds_service_metrics_sum(req: ListAddsServiceMetricsSumRequest) -> M
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceMetricsSum", method: "Adhybridhealthservice/ListAddsServiceMetricsSum", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/metrics/{metricName}/groups/{groupName}/sum")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1134,6 +1173,7 @@ pub fn list_adds_service_premium_services(req: ListAddsServicePremiumServicesReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServicePremiumServices", method: "Adhybridhealthservice/ListAddsServicePremiumServices", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/premiumCheck")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("serviceType", distilled.told(req.service_type)), ("skipCount", distilled.told(req.skip_count)), ("takeCount", distilled.told(req.take_count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Services>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1192,6 +1232,7 @@ pub fn list_adds_service_replication_details(req: ListAddsServiceReplicationDeta
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceReplicationDetails", method: "Adhybridhealthservice/ListAddsServiceReplicationDetails", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/replicationdetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("withDetails", distilled.told(req.with_details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReplicationDetailsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1220,6 +1261,7 @@ pub fn list_adds_service_replication_summary(req: ListAddsServiceReplicationSumm
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceReplicationSummary", method: "Adhybridhealthservice/ListAddsServiceReplicationSummary", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/replicationsummary")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("isGroupbySite", distilled.to_value(req.is_groupby_site)), ("query", distilled.to_value(req.query)), ("nextPartitionKey", distilled.to_value(req.next_partition_key)), ("nextRowKey", distilled.to_value(req.next_row_key)), ("takeCount", distilled.told(req.take_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReplicationSummaryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1249,6 +1291,7 @@ pub fn list_adds_services(req: ListAddsServicesRequest) -> Services
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServices", method: "Adhybridhealthservice/ListAddsServices", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("serviceType", distilled.told(req.service_type)), ("skipCount", distilled.told(req.skip_count)), ("takeCount", distilled.told(req.take_count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Services>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1316,6 +1359,7 @@ pub fn list_adds_service_server_alerts(req: ListAddsServiceServerAlertsRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServiceServerAlerts", method: "Adhybridhealthservice/ListAddsServiceServerAlerts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/servicemembers/{serviceMemberId}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("$$filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Alerts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1378,6 +1422,7 @@ pub fn list_adds_services_service_members(req: ListAddsServicesServiceMembersReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAddsServicesServiceMembers", method: "Adhybridhealthservice/ListAddsServicesServiceMembers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/servicemembers")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("dimensionType", distilled.told(req.dimension_type)), ("dimensionSignature", distilled.told(req.dimension_signature)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1442,6 +1487,7 @@ pub fn list_alert_adds_alerts(req: ListAlertAddsAlertsRequest) -> Alerts
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListAlertAddsAlerts", method: "Adhybridhealthservice/ListAlertAddsAlerts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Alerts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1497,6 +1543,7 @@ pub fn list_configuration_adds_configurations(req: ListConfigurationAddsConfigur
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListConfigurationAddsConfigurations", method: "Adhybridhealthservice/ListConfigurationAddsConfigurations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/configuration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("grouping", distilled.told(req.grouping)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1550,6 +1597,7 @@ pub fn list_dimension_adds_dimensions(req: ListDimensionAddsDimensionsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListDimensionAddsDimensions", method: "Adhybridhealthservice/ListDimensionAddsDimensions", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}/dimensions/{dimension}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.dimension", .Str(req.dimension.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dimension", distilled.to_value(req.dimension)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Dimensions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1605,6 +1653,7 @@ pub fn list_ip_address_aggregates_by_service(req: ListIPAddressAggregatesByServi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListIPAddressAggregatesByService", method: "Adhybridhealthservice/ListIPAddressAggregatesByService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/ipAddressAggregates")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("skiptoken", distilled.told(req.skiptoken)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IPAddressAggregates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1656,6 +1705,7 @@ pub fn list_ip_address_aggregate_settings(req: ListIPAddressAggregateSettingsReq
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListIPAddressAggregateSettings", method: "Adhybridhealthservice/ListIPAddressAggregateSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/ipAddressAggregateSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IPAddressAggregateSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1672,6 +1722,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListOperations", method: "Adhybridhealthservice/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1725,6 +1776,7 @@ pub fn list_service_alert_feedback(req: ListServiceAlertFeedbackRequest) -> Aler
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceAlertFeedback", method: "Adhybridhealthservice/ListServiceAlertFeedback", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/feedbacktype/alerts/{shortName}/alertfeedback")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.short_name", .Str(req.short_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shortName", distilled.to_value(req.short_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertFeedbacks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1755,6 +1807,7 @@ pub fn list_service_alerts(req: ListServiceAlertsRequest) -> Alerts
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceAlerts", method: "Adhybridhealthservice/ListServiceAlerts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Alerts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1821,6 +1874,7 @@ pub fn list_service_member_alerts(req: ListServiceMemberAlertsRequest) -> Alerts
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMemberAlerts", method: "Adhybridhealthservice/ListServiceMemberAlerts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("$$filter", distilled.told(req.filter)), ("state", distilled.told(req.state)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Alerts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1874,6 +1928,7 @@ pub fn list_service_member_connectors(req: ListServiceMemberConnectorsRequest) -
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMemberConnectors", method: "Adhybridhealthservice/ListServiceMemberConnectors", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/service/{serviceName}/servicemembers/{serviceMemberId}/connectors")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Connectors>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1897,6 +1952,7 @@ pub fn list_service_member_credentials(req: ListServiceMemberCredentialsRequest)
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMemberCredentials", method: "Adhybridhealthservice/ListServiceMemberCredentials", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/credentials")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CredentialsShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1917,6 +1973,7 @@ pub fn list_service_member_data_freshness(req: ListServiceMemberDataFreshnessReq
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMemberDataFreshness", method: "Adhybridhealthservice/ListServiceMemberDataFreshness", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/datafreshness")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataFreshnessDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1936,6 +1993,7 @@ pub fn list_service_member_global_configuration(req: ListServiceMemberGlobalConf
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMemberGlobalConfiguration", method: "Adhybridhealthservice/ListServiceMemberGlobalConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/globalconfiguration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GlobalConfigurations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1964,6 +2022,7 @@ pub fn list_service_members(req: ListServiceMembersRequest) -> ServiceMembers
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMembers", method: "Adhybridhealthservice/ListServiceMembers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("dimensionType", distilled.told(req.dimension_type)), ("dimensionSignature", distilled.told(req.dimension_signature)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceMembers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2022,6 +2081,7 @@ pub fn list_service_metric_metadata(req: ListServiceMetricMetadataRequest) -> Me
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMetricMetadata", method: "Adhybridhealthservice/ListServiceMetricMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/metricmetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("$$filter", distilled.told(req.filter)), ("perfCounter", distilled.told(req.perf_counter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetricMetadataList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2078,6 +2138,7 @@ pub fn list_service_metrics_average(req: ListServiceMetricsAverageRequest) -> Me
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMetricsAverage", method: "Adhybridhealthservice/ListServiceMetricsAverage", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/metrics/{metricName}/groups/{groupName}/average")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2134,6 +2195,7 @@ pub fn list_service_metrics_sum(req: ListServiceMetricsSumRequest) -> Metrics
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMetricsSum", method: "Adhybridhealthservice/ListServiceMetricsSum", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/metrics/{metricName}/groups/{groupName}/sum")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.metric_name", .Str(req.metric_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricName", distilled.to_value(req.metric_name)), ("groupName", distilled.to_value(req.group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2185,6 +2247,7 @@ pub fn list_service_monitoring_configurations(req: ListServiceMonitoringConfigur
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceMonitoringConfigurations", method: "Adhybridhealthservice/ListServiceMonitoringConfigurations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/monitoringconfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Items>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2214,6 +2277,7 @@ pub fn list_service_premium(req: ListServicePremiumRequest) -> Services
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServicePremium", method: "Adhybridhealthservice/ListServicePremium", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/premiumCheck")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("serviceType", distilled.told(req.service_type)), ("skipCount", distilled.told(req.skip_count)), ("takeCount", distilled.told(req.take_count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Services>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2277,6 +2341,7 @@ pub fn list_services(req: ListServicesRequest) -> Services
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServices", method: "Adhybridhealthservice/ListServices", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("serviceType", distilled.told(req.service_type)), ("skipCount", distilled.told(req.skip_count)), ("takeCount", distilled.told(req.take_count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Services>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2331,6 +2396,7 @@ pub fn list_service_user_bad_password_report(req: ListServiceUserBadPasswordRepo
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ListServiceUserBadPasswordReport", method: "Adhybridhealthservice/ListServiceUserBadPasswordReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/reports/badpassword/details/user")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dataSource", distilled.told(req.data_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ErrorReportUsersEntries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2351,6 +2417,7 @@ pub fn service_members_list_export_status(req: ServiceMembersListExportStatusReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ServiceMembersListExportStatus", method: "Adhybridhealthservice/ServiceMembersListExportStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/servicemembers/{serviceMemberId}/exportstatus")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone())), ("azure.service_member_id", .Str(req.service_member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("serviceMemberId", distilled.to_value(req.service_member_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExportStatuses>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2402,6 +2469,7 @@ pub fn services_list_all_risky_ip_download_report(req: ServicesListAllRiskyIpDow
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ServicesListAllRiskyIpDownloadReport", method: "Adhybridhealthservice/ServicesListAllRiskyIpDownloadReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/reports/riskyIp/blobUris")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RiskyIPBlobUris>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2419,6 +2487,7 @@ pub fn services_list_current_risky_ip_download_report(req: ServicesListCurrentRi
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ServicesListCurrentRiskyIpDownloadReport", method: "Adhybridhealthservice/ServicesListCurrentRiskyIpDownloadReport", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/reports/riskyIp/generateBlobUri")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RiskyIPBlobUris>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2436,6 +2505,7 @@ pub fn services_list_export_errors(req: ServicesListExportErrorsRequest) -> Erro
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ServicesListExportErrors", method: "Adhybridhealthservice/ServicesListExportErrors", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/exporterrors/counts")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ErrorCounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2454,6 +2524,7 @@ pub fn services_list_export_errors_v2(req: ServicesListExportErrorsV2Request) ->
     distilled.push_query(mut target, "api-version", "2014-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ServicesListExportErrorsV2", method: "Adhybridhealthservice/ServicesListExportErrorsV2", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/exporterrors/listV2")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("errorBucket", distilled.to_value(req.error_bucket))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MergedExportErrors>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2472,6 +2543,7 @@ pub fn services_list_export_status(req: ServicesListExportStatusRequest) -> Expo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2014-01-01")? }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.ServicesListExportStatus", method: "Adhybridhealthservice/ServicesListExportStatus", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/exportstatus")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExportStatuses>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2550,6 +2622,7 @@ pub fn update_adds_service(req: UpdateAddsServiceRequest) -> ServiceProperties
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.UpdateAddsService", method: "Adhybridhealthservice/UpdateAddsService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/addsservices/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2591,6 +2664,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> Tenant
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.UpdateConfiguration", method: "Adhybridhealthservice/UpdateConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/configuration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Tenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2619,6 +2693,7 @@ pub fn update_ip_address_aggregate_settings(req: UpdateIPAddressAggregateSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.UpdateIPAddressAggregateSettings", method: "Adhybridhealthservice/UpdateIPAddressAggregateSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/ipAddressAggregateSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IPAddressAggregateSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2663,6 +2738,7 @@ pub fn update_service(req: UpdateServiceRequest) -> ServiceProperties
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.UpdateService", method: "Adhybridhealthservice/UpdateService", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2687,6 +2763,7 @@ pub fn update_service_monitoring_configuration(req: UpdateServiceMonitoringConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adhybridhealthservice.UpdateServiceMonitoringConfiguration", method: "Adhybridhealthservice/UpdateServiceMonitoringConfiguration", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ADHybridHealthService/services/{serviceName}/monitoringconfiguration")), ("azure.resource_provider.namespace", .Str("Microsoft.ADHybridHealthService")), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

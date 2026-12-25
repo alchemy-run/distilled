@@ -28,6 +28,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> AccessToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateAccessToken", method: "Limrun/CreateAccessToken", system: "limrun-api", attributes: [("url.template", .Str("/v1/access_tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_access_token_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn create_android_instance(req: CreateAndroidInstanceRequest) -> AndroidInst
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateAndroidInstance", method: "Limrun/CreateAndroidInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/android_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("wait", distilled.told(req.wait)), ("reuseIfExists", distilled.told(req.reuse_if_exists))], [], ["signedStreamUrl", "streamToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<AndroidInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn create_gradle_instance(req: CreateGradleInstanceRequest) -> GradleInstanc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateGradleInstance", method: "Limrun/CreateGradleInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/gradle_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("wait", distilled.told(req.wait)), ("reuseIfExists", distilled.told(req.reuse_if_exists))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<GradleInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn create_ios_instance(req: CreateIosInstanceRequest) -> IOSInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateIosInstance", method: "Limrun/CreateIosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/ios_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("wait", distilled.told(req.wait)), ("reuseIfExists", distilled.told(req.reuse_if_exists))], ["encryptionKey"], ["downloadUrl", "signedStreamUrl", "streamToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<IOSInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn create_macos_instance(req: CreateMacosInstanceRequest) -> MacOSInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateMacosInstance", method: "Limrun/CreateMacosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/macos_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("wait", distilled.told(req.wait)), ("reuseIfExists", distilled.told(req.reuse_if_exists))], [], ["streamToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<MacOSInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn create_secret(req: CreateSecretRequest) -> Secret
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateSecret", method: "Limrun/CreateSecret", system: "limrun-api", attributes: [("url.template", .Str("/v1/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_secret_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +201,7 @@ pub fn create_secret_access_token(req: CreateSecretAccessTokenRequest) -> Secret
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateSecretAccessToken", method: "Limrun/CreateSecretAccessToken", system: "limrun-api", attributes: [("url.template", .Str("/v1/secrets/access_tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_secret_access_token_match(f) }, { res, mode => distilled.json_body<SecretAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +239,7 @@ pub fn create_tunnel(req: CreateTunnelRequest) -> CreatedTunnel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateTunnel", method: "Limrun/CreateTunnel", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/tunnels")), ("limrun.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_tunnel_match(f) }, { res, mode => distilled.json_body<CreatedTunnel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +271,7 @@ pub fn create_xcode_instance(req: CreateXcodeInstanceRequest) -> XcodeInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateXcodeInstance", method: "Limrun/CreateXcodeInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("wait", distilled.told(req.wait)), ("reuseIfExists", distilled.told(req.reuse_if_exists))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<XcodeInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -282,6 +291,7 @@ pub fn delete_android_instance(req: DeleteAndroidInstanceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteAndroidInstance", method: "Limrun/DeleteAndroidInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/android_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_android_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +309,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     distilled.push_label(mut target, "assetId", req.asset_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteAsset", method: "Limrun/DeleteAsset", system: "limrun-api", attributes: [("url.template", .Str("/v1/assets/{assetId}")), ("limrun.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -318,6 +329,7 @@ pub fn delete_gradle_instance(req: DeleteGradleInstanceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteGradleInstance", method: "Limrun/DeleteGradleInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/gradle_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gradle_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +358,7 @@ pub fn delete_gradle_snapshot(req: DeleteGradleSnapshotRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteGradleSnapshot", method: "Limrun/DeleteGradleSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/gradle_snapshots/{key}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gradle_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +384,7 @@ pub fn delete_ios_instance(req: DeleteIosInstanceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteIosInstance", method: "Limrun/DeleteIosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/ios_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ios_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +412,7 @@ pub fn delete_ios_snapshot(req: DeleteIosSnapshotRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteIosSnapshot", method: "Limrun/DeleteIosSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/ios_snapshots/{key}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ios_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +438,7 @@ pub fn delete_macos_instance(req: DeleteMacosInstanceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteMacosInstance", method: "Limrun/DeleteMacosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/macos_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_macos_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +465,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> ()
     distilled.push_label(mut target, "secretId", req.secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteSecret", method: "Limrun/DeleteSecret", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/secrets/{secretId}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +493,7 @@ pub fn delete_tunnel(req: DeleteTunnelRequest) -> ()
     distilled.push_label(mut target, "tunnelId", req.tunnel_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteTunnel", method: "Limrun/DeleteTunnel", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/tunnels/{tunnelId}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("tunnelId", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tunnel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +517,7 @@ pub fn delete_xcode_instance(req: DeleteXcodeInstanceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteXcodeInstance", method: "Limrun/DeleteXcodeInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_xcode_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +545,7 @@ pub fn delete_xcode_snapshot(req: DeleteXcodeSnapshotRequest) -> ()
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteXcodeSnapshot", method: "Limrun/DeleteXcodeSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/xcode_snapshots/{key}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_xcode_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +589,7 @@ pub fn get_analytics(req: GetAnalyticsRequest) -> AnalyticsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetAnalytics", method: "Limrun/GetAnalytics", system: "limrun-api", attributes: [("url.template", .Str("/v1/analytics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("startedAt", distilled.told(req.started_at)), ("stoppedAt", distilled.told(req.stopped_at)), ("region", distilled.told(req.r#region)), ("bucket", distilled.told(req.bucket)), ("timezone", distilled.told(req.timezone)), ("labels", distilled.told(req.labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<AnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -596,6 +617,7 @@ pub fn get_android_instance(req: GetAndroidInstanceRequest) -> GetAndroidInstanc
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetAndroidInstance", method: "Limrun/GetAndroidInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/android_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["signedStreamUrl", "streamToken", "token"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_android_instance_match(f) }, { res, mode => get_android_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +642,7 @@ pub fn get_asset(req: GetAssetRequest) -> Asset
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetAsset", method: "Limrun/GetAsset", system: "limrun-api", attributes: [("url.template", .Str("/v1/assets/{assetId}")), ("limrun.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("includeDownloadUrl", distilled.told(req.include_download_url)), ("includeUploadUrl", distilled.told(req.include_upload_url))], [], ["signedDownloadUrl", "signedIconUrl", "signedUploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Asset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -635,6 +658,7 @@ pub fn get_asset_upload_urls(req: GetAssetUploadUrlsRequest) -> AssetUploadUrls
     target.push("/upload_urls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetAssetUploadUrls", method: "Limrun/GetAssetUploadUrls", system: "limrun-api", attributes: [("url.template", .Str("/v1/assets/{assetId}/upload_urls")), ("limrun.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id))], [], ["signedIconUploadUrl", "signedUploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<AssetUploadUrls>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -662,6 +686,7 @@ pub fn get_gradle_instance(req: GetGradleInstanceRequest) -> GetGradleInstanceRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetGradleInstance", method: "Limrun/GetGradleInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/gradle_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_gradle_instance_match(f) }, { res, mode => get_gradle_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +715,7 @@ pub fn get_gradle_snapshot(req: GetGradleSnapshotRequest) -> GradleSnapshot
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetGradleSnapshot", method: "Limrun/GetGradleSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/gradle_snapshots/{key}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gradle_snapshot_match(f) }, { res, mode => distilled.json_body<GradleSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +755,7 @@ pub fn get_instance_analytics(req: GetInstanceAnalyticsRequest) -> AnalyticsInst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetInstanceAnalytics", method: "Limrun/GetInstanceAnalytics", system: "limrun-api", attributes: [("url.template", .Str("/v1/analytics/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("startedAt", distilled.told(req.started_at)), ("stoppedAt", distilled.told(req.stopped_at)), ("region", distilled.told(req.r#region)), ("timezone", distilled.told(req.timezone)), ("labels", distilled.told(req.labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<AnalyticsInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -756,6 +783,7 @@ pub fn get_ios_instance(req: GetIosInstanceRequest) -> GetIosInstanceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetIosInstance", method: "Limrun/GetIosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/ios_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["downloadUrl", "signedStreamUrl", "streamToken", "token"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_ios_instance_match(f) }, { res, mode => get_ios_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +811,7 @@ pub fn get_ios_snapshot(req: GetIosSnapshotRequest) -> BackendIOSSnapshot
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetIosSnapshot", method: "Limrun/GetIosSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/ios_snapshots/{key}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ios_snapshot_match(f) }, { res, mode => distilled.json_body<BackendIOSSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +844,7 @@ pub fn get_macos_instance(req: GetMacosInstanceRequest) -> GetMacosInstanceRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetMacosInstance", method: "Limrun/GetMacosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/macos_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["streamToken", "token"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_macos_instance_match(f) }, { res, mode => get_macos_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +872,7 @@ pub fn get_secret(req: GetSecretRequest) -> Secret
     distilled.push_label(mut target, "secretId", req.secret_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetSecret", method: "Limrun/GetSecret", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/secrets/{secretId}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_secret_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +904,7 @@ pub fn get_xcode_instance(req: GetXcodeInstanceRequest) -> GetXcodeInstanceRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetXcodeInstance", method: "Limrun/GetXcodeInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_xcode_instance_match(f) }, { res, mode => get_xcode_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +928,7 @@ pub fn get_xcode_instance_cache(req: GetXcodeInstanceCacheRequest) -> XcodeInsta
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Limrun.GetXcodeInstanceCache", method: "Limrun/GetXcodeInstanceCache", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}/cache")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Accept", distilled.told(req.accept))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<XcodeInstanceCache>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -919,6 +952,7 @@ pub fn get_xcode_snapshot(req: GetXcodeSnapshotRequest) -> BackendXcodeSnapshot
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetXcodeSnapshot", method: "Limrun/GetXcodeSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/xcode_snapshots/{key}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_xcode_snapshot_match(f) }, { res, mode => distilled.json_body<BackendXcodeSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +994,7 @@ pub fn list_android_instances(req: ListAndroidInstancesRequest) -> Vec<AndroidIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListAndroidInstances", method: "Limrun/ListAndroidInstances", system: "limrun-api", attributes: [("url.template", .Str("/v1/android_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("state", distilled.told(req.state)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("startingAfter", distilled.told(req.starting_after)), ("endingBefore", distilled.told(req.ending_before))], [], ["signedStreamUrl", "streamToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_android_instances_match(f) }, { res, mode => distilled.json_body<Vec<AndroidInstance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1050,7 @@ pub fn list_android_instance_session_artifacts(req: ListAndroidInstanceSessionAr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListAndroidInstanceSessionArtifacts", method: "Limrun/ListAndroidInstanceSessionArtifacts", system: "limrun-api", attributes: [("url.template", .Str("/v1/android_instances/{id}/session_artifacts")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("kind", distilled.told(req.kind))], [], ["downloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Vec<SessionArtifact>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1049,6 +1085,7 @@ pub fn list_assets(req: ListAssetsRequest) -> Vec<Asset>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListAssets", method: "Limrun/ListAssets", system: "limrun-api", attributes: [("url.template", .Str("/v1/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nameFilter", distilled.told(req.name_filter)), ("namePrefixFilter", distilled.told(req.name_prefix_filter)), ("includeAppStore", distilled.told(req.include_app_store)), ("includeDownloadUrl", distilled.told(req.include_download_url)), ("includeUploadUrl", distilled.told(req.include_upload_url)), ("kindFilter", distilled.told(req.kind_filter)), ("limit", distilled.told(req.limit))], [], ["signedDownloadUrl", "signedIconUrl", "signedUploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Vec<Asset>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1064,6 +1101,7 @@ pub fn list_gradle_instance_build_logs(req: ListGradleInstanceBuildLogsRequest) 
     target.push("/build_logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListGradleInstanceBuildLogs", method: "Limrun/ListGradleInstanceBuildLogs", system: "limrun-api", attributes: [("url.template", .Str("/v1/gradle_instances/{id}/build_logs")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Vec<GradleBuildLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1097,6 +1135,7 @@ pub fn list_gradle_instances(req: ListGradleInstancesRequest) -> Vec<GradleInsta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListGradleInstances", method: "Limrun/ListGradleInstances", system: "limrun-api", attributes: [("url.template", .Str("/v1/gradle_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("startingAfter", distilled.told(req.starting_after)), ("endingBefore", distilled.told(req.ending_before))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_gradle_instances_match(f) }, { res, mode => distilled.json_body<Vec<GradleInstance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1165,6 +1204,7 @@ pub fn list_gradle_snapshots(req: ListGradleSnapshotsRequest) -> GradleSnapshotL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListGradleSnapshots", method: "Limrun/ListGradleSnapshots", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/gradle_snapshots")), ("limrun.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("prefix", distilled.told(req.prefix)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gradle_snapshots_match(f) }, { res, mode => distilled.json_body<GradleSnapshotList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1279,7 @@ pub fn list_ios_instances(req: ListIosInstancesRequest) -> Vec<IOSInstance>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListIosInstances", method: "Limrun/ListIosInstances", system: "limrun-api", attributes: [("url.template", .Str("/v1/ios_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("state", distilled.told(req.state)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("startingAfter", distilled.told(req.starting_after)), ("endingBefore", distilled.told(req.ending_before))], [], ["downloadUrl", "signedStreamUrl", "streamToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_ios_instances_match(f) }, { res, mode => distilled.json_body<Vec<IOSInstance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1335,7 @@ pub fn list_ios_instance_session_artifacts(req: ListIosInstanceSessionArtifactsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListIosInstanceSessionArtifacts", method: "Limrun/ListIosInstanceSessionArtifacts", system: "limrun-api", attributes: [("url.template", .Str("/v1/ios_instances/{id}/session_artifacts")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("kind", distilled.told(req.kind))], [], ["downloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Vec<SessionArtifact>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1325,6 +1367,7 @@ pub fn list_ios_snapshots(req: ListIosSnapshotsRequest) -> BackendIOSSnapshotLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListIosSnapshots", method: "Limrun/ListIosSnapshots", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/ios_snapshots")), ("limrun.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("prefix", distilled.told(req.prefix)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ios_snapshots_match(f) }, { res, mode => distilled.json_body<BackendIOSSnapshotList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1397,6 +1440,7 @@ pub fn list_macos_instances(req: ListMacosInstancesRequest) -> Vec<MacOSInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListMacosInstances", method: "Limrun/ListMacosInstances", system: "limrun-api", attributes: [("url.template", .Str("/v1/macos_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("startingAfter", distilled.told(req.starting_after)), ("endingBefore", distilled.told(req.ending_before))], [], ["streamToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_macos_instances_match(f) }, { res, mode => distilled.json_body<Vec<MacOSInstance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1508,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> SecretList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListSecrets", method: "Limrun/ListSecrets", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/secrets")), ("limrun.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("nameFilter", distilled.told(req.name_filter)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_secrets_match(f) }, { res, mode => distilled.json_body<SecretList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1488,6 +1533,7 @@ pub fn list_tunnels(req: ListTunnelsRequest) -> TunnelList
     target.push("/tunnels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListTunnels", method: "Limrun/ListTunnels", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/tunnels")), ("limrun.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tunnels_match(f) }, { res, mode => distilled.json_body<TunnelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1552,7 @@ pub fn list_xcode_instance_bazel_build_logs(req: ListXcodeInstanceBazelBuildLogs
     target.push("/bazel_build_logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListXcodeInstanceBazelBuildLogs", method: "Limrun/ListXcodeInstanceBazelBuildLogs", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}/bazel_build_logs")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Vec<BazelBuildLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1521,6 +1568,7 @@ pub fn list_xcode_instance_build_logs(req: ListXcodeInstanceBuildLogsRequest) ->
     target.push("/build_logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListXcodeInstanceBuildLogs", method: "Limrun/ListXcodeInstanceBuildLogs", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}/build_logs")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<Vec<XcodeBuildLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1554,6 +1602,7 @@ pub fn list_xcode_instances(req: ListXcodeInstancesRequest) -> Vec<XcodeInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListXcodeInstances", method: "Limrun/ListXcodeInstances", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("state", distilled.told(req.state)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("startingAfter", distilled.told(req.starting_after)), ("endingBefore", distilled.told(req.ending_before))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_xcode_instances_match(f) }, { res, mode => distilled.json_body<Vec<XcodeInstance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1622,6 +1671,7 @@ pub fn list_xcode_snapshots(req: ListXcodeSnapshotsRequest) -> BackendXcodeSnaps
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListXcodeSnapshots", method: "Limrun/ListXcodeSnapshots", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/xcode_snapshots")), ("limrun.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("prefix", distilled.told(req.prefix)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_xcode_snapshots_match(f) }, { res, mode => distilled.json_body<BackendXcodeSnapshotList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1738,7 @@ pub fn put_asset(req: PutAssetRequest) -> AssetPutResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.PutAsset", method: "Limrun/PutAsset", system: "limrun-api", attributes: [("url.template", .Str("/v1/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["signedDownloadUrl", "signedUploadUrl"], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<AssetPutResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1709,6 +1760,7 @@ pub fn put_xcode_instance_cache(req: PutXcodeInstanceCacheRequest) -> XcodeInsta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.PutXcodeInstanceCache", method: "Limrun/PutXcodeInstanceCache", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}/cache")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { res, mode => distilled.json_body<XcodeInstanceCache>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1729,6 +1781,7 @@ pub fn revoke_access_token(req: RevokeAccessTokenRequest) -> SuccessResponse
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.RevokeAccessToken", method: "Limrun/RevokeAccessToken", system: "limrun-api", attributes: [("url.template", .Str("/v1/access_tokens/{tokenId}")), ("limrun.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_access_token_match(f) }, { res, mode => distilled.json_body<SuccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1817,7 @@ pub fn rotate_tunnel_token(req: RotateTunnelTokenRequest) -> TunnelToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.RotateTunnelToken", method: "Limrun/RotateTunnelToken", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/tunnels/{tunnelId}/token")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("tunnelId", distilled.to_value(req.tunnel_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => rotate_tunnel_token_match(f) }, { res, mode => distilled.json_body<TunnelToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1800,6 +1854,7 @@ pub fn update_android_instance(req: UpdateAndroidInstanceRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateAndroidInstance", method: "Limrun/UpdateAndroidInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/android_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_android_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1887,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateAsset", method: "Limrun/UpdateAsset", system: "limrun-api", attributes: [("url.template", .Str("/v1/assets/{assetId}")), ("limrun.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => limrun.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail limrun.api_error(found.id, failure)
@@ -1863,6 +1919,7 @@ pub fn update_gradle_instance(req: UpdateGradleInstanceRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateGradleInstance", method: "Limrun/UpdateGradleInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/gradle_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gradle_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1900,6 +1957,7 @@ pub fn update_ios_instance(req: UpdateIosInstanceRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateIosInstance", method: "Limrun/UpdateIosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/ios_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ios_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1995,7 @@ pub fn update_macos_instance(req: UpdateMacosInstanceRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateMacosInstance", method: "Limrun/UpdateMacosInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/macos_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_macos_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1970,6 +2029,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> Secret
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateSecret", method: "Limrun/UpdateSecret", system: "limrun-api", attributes: [("url.template", .Str("/v1/secrets/{secretId}")), ("limrun.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_secret_match(f) }, { res, mode => distilled.json_body<Secret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2064,7 @@ pub fn update_tunnel(req: UpdateTunnelRequest) -> Tunnel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateTunnel", method: "Limrun/UpdateTunnel", system: "limrun-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/tunnels/{tunnelId}")), ("limrun.organization_id", .Str(req.organization_id.clone())), ("limrun.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("tunnelId", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tunnel_match(f) }, { res, mode => distilled.json_body<Tunnel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2040,6 +2101,7 @@ pub fn update_xcode_instance(req: UpdateXcodeInstanceRequest) -> ()
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.UpdateXcodeInstance", method: "Limrun/UpdateXcodeInstance", system: "limrun-api", attributes: [("url.template", .Str("/v1/xcode_instances/{id}")), ("limrun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_xcode_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

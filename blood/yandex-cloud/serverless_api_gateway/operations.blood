@@ -24,6 +24,7 @@ pub fn add_domain(req: AddDomainRequest) -> AddDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddDomain", method: "ApiGatewayService/AddDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}:addDomain")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_api_gateway(req: CreateApiGatewayRequest) -> CreateApiGatewayRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateApiGateway", method: "ApiGatewayService/CreateApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_api_gateway(req: DeleteApiGatewayRequest) -> DeleteApiGatewayRespo
     distilled.push_label(mut target, "apiGatewayId", req.api_gateway_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteApiGateway", method: "ApiGatewayService/DeleteApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn get_api_gateway(req: GetApiGatewayRequest) -> GetApiGatewayResponse
     distilled.push_label(mut target, "apiGatewayId", req.api_gateway_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetApiGateway", method: "ApiGatewayService/GetApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn get_openapi_spec(req: GetOpenapiSpecRequest) -> GetOpenapiSpecResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetOpenapiSpec", method: "ApiGatewayService/GetOpenapiSpec", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}:spec")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetOpenapiSpecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -126,6 +131,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "ApiGatewayService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn list_api_gateway(req: ListApiGatewayRequest) -> ListApiGatewayResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListApiGateway", method: "ApiGatewayService/ListApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "ApiGatewayService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}/operations")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -301,6 +309,7 @@ pub fn remove_domain(req: RemoveDomainRequest) -> RemoveDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveDomain", method: "ApiGatewayService/RemoveDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}:removeDomain")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -317,6 +326,7 @@ pub fn resume_api_gateway(req: ResumeApiGatewayRequest) -> ResumeApiGatewayRespo
     target.push(":resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResumeApiGateway", method: "ApiGatewayService/ResumeApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}:resume")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResumeApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -339,6 +349,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "ApiGatewayService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -355,6 +366,7 @@ pub fn stop_api_gateway(req: StopApiGatewayRequest) -> StopApiGatewayResponse
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopApiGateway", method: "ApiGatewayService/StopApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}:stop")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -377,6 +389,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "ApiGatewayService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -407,6 +420,7 @@ pub fn update_api_gateway(req: UpdateApiGatewayRequest) -> UpdateApiGatewayRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateApiGateway", method: "ApiGatewayService/UpdateApiGateway", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apigateways/v1/apigateways/{apiGatewayId}")), ("yandex_cloud.api_gateway_id", .Str(req.api_gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("apiGatewayId", distilled.to_value(req.api_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateApiGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -36,6 +36,7 @@ pub fn get_artifact_usage(req: GetArtifactUsageRequest) -> GetArtifactUsageRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetArtifactUsage", method: "UsageService/GetArtifactUsage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.UsageService/GetArtifactUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_artifact_usage_match(f) }, { res, mode => distilled.json_body<GetArtifactUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn get_concurrency(req: GetConcurrencyRequest) -> GetConcurrencyResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetConcurrency", method: "UsageService/GetConcurrency", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.UsageService/GetConcurrency"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_concurrency_match(f) }, { res, mode => distilled.json_body<GetConcurrencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetUsage", method: "UsageService/GetUsage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.UsageService/GetUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_match(f) }, { res, mode => distilled.json_body<GetUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn get_usage_time_series(req: GetUsageTimeSeriesRequest) -> GetUsageTimeSeri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetUsageTimeSeries", method: "UsageService/GetUsageTimeSeries", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.UsageService/GetUsageTimeSeries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_time_series_match(f) }, { res, mode => distilled.json_body<GetUsageTimeSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +210,7 @@ pub fn get_volume_usage(req: GetVolumeUsageRequest) -> GetVolumeUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetVolumeUsage", method: "UsageService/GetVolumeUsage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.UsageService/GetVolumeUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_usage_match(f) }, { res, mode => distilled.json_body<GetVolumeUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

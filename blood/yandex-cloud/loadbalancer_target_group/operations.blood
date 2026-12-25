@@ -23,6 +23,7 @@ pub fn add_targets(req: AddTargetsRequest) -> AddTargetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddTargets", method: "TargetGroupService/AddTargets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups/{targetGroupId}:addTargets")), ("yandex_cloud.target_group_id", .Str(req.target_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupId", distilled.to_value(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn create_target_group(req: CreateTargetGroupRequest) -> CreateTargetGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateTargetGroup", method: "TargetGroupService/CreateTargetGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn delete_target_group(req: DeleteTargetGroupRequest) -> DeleteTargetGroupRe
     distilled.push_label(mut target, "targetGroupId", req.target_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteTargetGroup", method: "TargetGroupService/DeleteTargetGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups/{targetGroupId}")), ("yandex_cloud.target_group_id", .Str(req.target_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupId", distilled.to_value(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn get_target_group(req: GetTargetGroupRequest) -> GetTargetGroupResponse
     distilled.push_label(mut target, "targetGroupId", req.target_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetTargetGroup", method: "TargetGroupService/GetTargetGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups/{targetGroupId}")), ("yandex_cloud.target_group_id", .Str(req.target_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupId", distilled.to_value(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -100,6 +104,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "TargetGroupService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups/{targetGroupId}/operations")), ("yandex_cloud.target_group_id", .Str(req.target_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupId", distilled.to_value(req.target_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn list_target_groups(req: ListTargetGroupsRequest) -> ListTargetGroupsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListTargetGroups", method: "TargetGroupService/ListTargetGroups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListTargetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -216,6 +222,7 @@ pub fn remove_targets(req: RemoveTargetsRequest) -> RemoveTargetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveTargets", method: "TargetGroupService/RemoveTargets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups/{targetGroupId}:removeTargets")), ("yandex_cloud.target_group_id", .Str(req.target_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupId", distilled.to_value(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -241,6 +248,7 @@ pub fn update_target_group(req: UpdateTargetGroupRequest) -> UpdateTargetGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateTargetGroup", method: "TargetGroupService/UpdateTargetGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/load-balancer/v1/targetGroups/{targetGroupId}")), ("yandex_cloud.target_group_id", .Str(req.target_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetGroupId", distilled.to_value(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateTargetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

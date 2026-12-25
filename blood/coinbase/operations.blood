@@ -19,6 +19,7 @@ pub fn add_end_user_evm_account(req: AddEndUserEvmAccountRequest) -> AddEndUserE
     target.push("/evm")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinbase.AddEndUserEvmAccount", method: "Cdp/AddEndUserEvmAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/{userId}/evm")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<AddEndUserEvmAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn add_end_user_evm_smart_account(req: AddEndUserEvmSmartAccountRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.AddEndUserEvmSmartAccount", method: "Cdp/AddEndUserEvmSmartAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/{userId}/evm-smart-account")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<AddEndUserEvmSmartAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn add_end_user_solana_account(req: AddEndUserSolanaAccountRequest) -> AddEn
     target.push("/solana")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinbase.AddEndUserSolanaAccount", method: "Cdp/AddEndUserSolanaAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/{userId}/solana")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<AddEndUserSolanaAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn adjust_borrow_position_with_end_user_account(req: AdjustBorrowPositionWit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.AdjustBorrowPositionWithEndUserAccount", method: "Cdp/AdjustBorrowPositionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions/adjust")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn authorize_coinbase_payment_session(req: AuthorizeCoinbasePaymentSessionRe
     headers.push(("cb-authz-id", req.cb_authz_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinbase.AuthorizeCoinbasePaymentSession", method: "Cdp/AuthorizeCoinbasePaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations/coinbase")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("Authorization", distilled.told_secret(true)), ("cb-authz-id", distilled.to_value(req.cb_authz_id))], ["Authorization"], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -182,6 +187,7 @@ pub fn authorize_mandate_payment_session(req: AuthorizeMandatePaymentSessionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.AuthorizeMandatePaymentSession", method: "Cdp/AuthorizeMandatePaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations/mandate")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -215,6 +221,7 @@ pub fn authorize_wallet_payment_session(req: AuthorizeWalletPaymentSessionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.AuthorizeWalletPaymentSession", method: "Cdp/AuthorizeWalletPaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations/wallet")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -240,6 +247,7 @@ pub fn authorize_x402_payment_session(req: AuthorizeX402PaymentSessionRequest) -
     target.push("/authorizations/x402")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinbase.AuthorizeX402PaymentSession", method: "Cdp/AuthorizeX402PaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations/x402")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -266,6 +274,7 @@ pub fn cancel_payment_session(req: CancelPaymentSessionRequest) -> PaymentSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CancelPaymentSession", method: "Cdp/CancelPaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/cancel")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<PaymentSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -296,6 +305,7 @@ pub fn capture_payment_session(req: CapturePaymentSessionRequest) -> Capture
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CapturePaymentSession", method: "Cdp/CapturePaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/captures")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Capture>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -336,6 +346,7 @@ pub fn close_borrow_position_with_end_user_account(req: CloseBorrowPositionWithE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CloseBorrowPositionWithEndUserAccount", method: "Cdp/CloseBorrowPositionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions/close")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -379,6 +390,7 @@ pub fn create_borrow_position_with_end_user_account(req: CreateBorrowPositionWit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateBorrowPositionWithEndUserAccount", method: "Cdp/CreateBorrowPositionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -416,6 +428,7 @@ pub fn create_delegation_for_end_user_account(req: CreateDelegationForEndUserAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateDelegationForEndUserAccount", method: "Cdp/CreateDelegationForEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/address/{address}/delegation")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<CreateDelegationForEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -446,6 +459,7 @@ pub fn create_disbursement(req: CreateDisbursementRequest) -> Disbursement
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateDisbursement", method: "Cdp/CreateDisbursement", system: "coinbase-api", attributes: [("url.template", .Str("/v2/disbursements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Disbursement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -473,6 +487,7 @@ pub fn create_end_user(req: CreateEndUserRequest) -> EndUser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateEndUser", method: "Cdp/CreateEndUser", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EndUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -494,6 +509,7 @@ pub fn create_evm_account(req: CreateEvmAccountRequest) -> EvmAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateEvmAccount", method: "Cdp/CreateEvmAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -521,6 +537,7 @@ pub fn create_evm_eip7702_delegation(req: CreateEvmEip7702DelegationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateEvmEip7702Delegation", method: "Cdp/CreateEvmEip7702Delegation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/eip7702/delegation")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<CreateEvmEip7702DelegationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -554,6 +571,7 @@ pub fn create_evm_eip7702_delegation_with_end_user_account(req: CreateEvmEip7702
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateEvmEip7702DelegationWithEndUserAccount", method: "Cdp/CreateEvmEip7702DelegationWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/eip7702/delegation")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<CreateEvmEip7702DelegationWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -575,6 +593,7 @@ pub fn create_evm_smart_account(req: CreateEvmSmartAccountRequest) -> EvmSmartAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateEvmSmartAccount", method: "Cdp/CreateEvmSmartAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmSmartAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -604,6 +623,7 @@ pub fn create_foundation_account(req: CreateFoundationAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateFoundationAccount", method: "Cdp/CreateFoundationAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -627,6 +647,7 @@ pub fn create_onramp_ios_attestation_challenge(req: CreateOnrampIosAttestationCh
     let target: str = "/v2/onramp/mobile/attestation/challenges"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinbase.CreateOnrampIosAttestationChallenge", method: "Cdp/CreateOnrampIosAttestationChallenge", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/mobile/attestation/challenges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<IosAttestationChallenge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -665,6 +686,7 @@ pub fn create_onramp_mobile_challenge(req: CreateOnrampMobileChallengeRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateOnrampMobileChallenge", method: "Cdp/CreateOnrampMobileChallenge", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/mobile/sessions/challenges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<OnrampMobileChallenge>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -693,6 +715,7 @@ pub fn create_onramp_mobile_session(req: CreateOnrampMobileSessionRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateOnrampMobileSession", method: "Cdp/CreateOnrampMobileSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/mobile/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<CreateOnrampMobileSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -745,6 +768,7 @@ pub fn create_onramp_order(req: CreateOnrampOrderRequest) -> CreateOnrampOrderRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateOnrampOrder", method: "Cdp/CreateOnrampOrder", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<CreateOnrampOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -791,6 +815,7 @@ pub fn create_onramp_session(req: CreateOnrampSessionRequest) -> CreateOnrampSes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateOnrampSession", method: "Cdp/CreateOnrampSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<CreateOnrampSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -826,6 +851,7 @@ pub fn create_payment_session(req: CreatePaymentSessionRequest) -> PaymentSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreatePaymentSession", method: "Cdp/CreatePaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<PaymentSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -851,6 +877,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> Policy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreatePolicy", method: "Cdp/CreatePolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -872,6 +899,7 @@ pub fn create_solana_account(req: CreateSolanaAccountRequest) -> SolanaAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateSolanaAccount", method: "Cdp/CreateSolanaAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SolanaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -903,6 +931,7 @@ pub fn create_spend_permission(req: CreateSpendPermissionRequest) -> EvmUserOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateSpendPermission", method: "Cdp/CreateSpendPermission", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/spend-permissions")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -938,6 +967,7 @@ pub fn create_webhook_subscription(req: CreateWebhookSubscriptionRequest) -> Web
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.CreateWebhookSubscription", method: "Cdp/CreateWebhookSubscription", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<WebhookSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -957,6 +987,7 @@ pub fn delete_account_policy(req: DeleteAccountPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Coinbase.DeleteAccountPolicy", method: "Cdp/DeleteAccountPolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts/{accountId}/policy")), ("coinbase.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -976,6 +1007,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Coinbase.DeletePolicy", method: "Cdp/DeletePolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies/{policyId}")), ("coinbase.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -994,6 +1026,7 @@ pub fn delete_webhook_subscription(req: DeleteWebhookSubscriptionRequest) -> ()
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Coinbase.DeleteWebhookSubscription", method: "Cdp/DeleteWebhookSubscription", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}")), ("coinbase.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1031,6 +1064,7 @@ pub fn deposit_to_vault_with_end_user_account(req: DepositToVaultWithEndUserAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.DepositToVaultWithEndUserAccount", method: "Cdp/DepositToVaultWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/deposit")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EoaVaultDepositResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1071,6 +1105,7 @@ pub fn deposit_to_vault_with_end_user_evm_smart_account(req: DepositToVaultWithE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.DepositToVaultWithEndUserEvmSmartAccount", method: "Cdp/DepositToVaultWithEndUserEvmSmartAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/deposit")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SmartAccountVaultDepositResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1094,6 +1129,7 @@ pub fn export_evm_account(req: ExportEvmAccountRequest) -> ExportEvmAccountRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ExportEvmAccount", method: "Cdp/ExportEvmAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/export")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], ["exportEncryptionKey"], ["encryptedPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ExportEvmAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1116,6 +1152,7 @@ pub fn export_evm_account_by_name(req: ExportEvmAccountByNameRequest) -> ExportE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ExportEvmAccountByName", method: "Cdp/ExportEvmAccountByName", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/export/by-name/{name}")), ("coinbase.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], ["exportEncryptionKey"], ["encryptedPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ExportEvmAccountByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1139,6 +1176,7 @@ pub fn export_solana_account(req: ExportSolanaAccountRequest) -> ExportSolanaAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ExportSolanaAccount", method: "Cdp/ExportSolanaAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/{address}/export")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], ["exportEncryptionKey"], ["encryptedPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ExportSolanaAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1161,6 +1199,7 @@ pub fn export_solana_account_by_name(req: ExportSolanaAccountByNameRequest) -> E
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ExportSolanaAccountByName", method: "Cdp/ExportSolanaAccountByName", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/export/by-name/{name}")), ("coinbase.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], ["exportEncryptionKey"], ["encryptedPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ExportSolanaAccountByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1178,6 +1217,7 @@ pub fn get_account_policy(req: GetAccountPolicyRequest) -> AppliedAccountPolicy
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetAccountPolicy", method: "Cdp/GetAccountPolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts/{accountId}/policy")), ("coinbase.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<AppliedAccountPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1195,6 +1235,7 @@ pub fn get_balance_by_asset(req: GetBalanceByAssetRequest) -> Balance
     distilled.push_label(mut target, "asset", req.asset)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetBalanceByAsset", method: "Cdp/GetBalanceByAsset", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts/{accountId}/balances/{asset}")), ("coinbase.account_id", .Str(req.account_id.clone())), ("coinbase.asset", .Str(req.asset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("asset", distilled.to_value(req.asset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Balance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1216,6 +1257,7 @@ pub fn get_delegation_for_end_user(req: GetDelegationForEndUserRequest) -> GetDe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetDelegationForEndUser", method: "Cdp/GetDelegationForEndUser", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/delegation")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<GetDelegationForEndUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1240,6 +1282,7 @@ pub fn get_delegation_for_end_user_account(req: GetDelegationForEndUserAccountRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetDelegationForEndUserAccount", method: "Cdp/GetDelegationForEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/address/{address}/delegation")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<GetDelegationForEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1256,6 +1299,7 @@ pub fn get_disbursement(req: GetDisbursementRequest) -> Disbursement
     distilled.push_label(mut target, "disbursementId", req.disbursement_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetDisbursement", method: "Cdp/GetDisbursement", system: "coinbase-api", attributes: [("url.template", .Str("/v2/disbursements/{disbursementId}")), ("coinbase.disbursement_id", .Str(req.disbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("disbursementId", distilled.to_value(req.disbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Disbursement>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1272,6 +1316,7 @@ pub fn get_end_user(req: GetEndUserRequest) -> EndUser
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEndUser", method: "Cdp/GetEndUser", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/{userId}")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EndUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1287,6 +1332,7 @@ pub fn get_evm_account(req: GetEvmAccountRequest) -> EvmAccount
     distilled.push_label(mut target, "address", req.address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEvmAccount", method: "Cdp/GetEvmAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1302,6 +1348,7 @@ pub fn get_evm_account_by_name(req: GetEvmAccountByNameRequest) -> EvmAccount
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEvmAccountByName", method: "Cdp/GetEvmAccountByName", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/by-name/{name}")), ("coinbase.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1324,6 +1371,7 @@ pub fn get_evm_borrow_product(req: GetEvmBorrowProductRequest) -> BorrowProduct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEvmBorrowProduct", method: "Cdp/GetEvmBorrowProduct", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/evm/borrow-products/{borrowProductId}")), ("coinbase.borrow_product_id", .Str(req.borrow_product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("borrowProductId", distilled.to_value(req.borrow_product_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<BorrowProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1341,6 +1389,7 @@ pub fn get_evm_eip7702_delegation_operation(req: GetEvmEip7702DelegationOperatio
     distilled.push_label(mut target, "delegationOperationId", req.delegation_operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEvmEip7702DelegationOperation", method: "Cdp/GetEvmEip7702DelegationOperation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/eip7702/delegation-operations/{delegationOperationId}")), ("coinbase.delegation_operation_id", .Str(req.delegation_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delegationOperationId", distilled.to_value(req.delegation_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmEip7702DelegationOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1356,6 +1405,7 @@ pub fn get_evm_smart_account(req: GetEvmSmartAccountRequest) -> EvmSmartAccount
     distilled.push_label(mut target, "address", req.address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEvmSmartAccount", method: "Cdp/GetEvmSmartAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmSmartAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1371,6 +1421,7 @@ pub fn get_evm_smart_account_by_name(req: GetEvmSmartAccountByNameRequest) -> Ev
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetEvmSmartAccountByName", method: "Cdp/GetEvmSmartAccountByName", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/by-name/{name}")), ("coinbase.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmSmartAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1386,6 +1437,7 @@ pub fn get_foundation_account_by_id(req: GetFoundationAccountByIdRequest) -> Acc
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetFoundationAccountById", method: "Cdp/GetFoundationAccountById", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts/{accountId}")), ("coinbase.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1401,6 +1453,7 @@ pub fn get_onramp_order(req: GetOnrampOrderRequest) -> GetOnrampOrderResponse
     distilled.push_label(mut target, "orderId", req.order_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetOnrampOrder", method: "Cdp/GetOnrampOrder", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/orders/{orderId}")), ("coinbase.order_id", .Str(req.order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orderId", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<GetOnrampOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1426,6 +1479,7 @@ pub fn get_onramp_user_limits(req: GetOnrampUserLimitsRequest) -> GetOnrampUserL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.GetOnrampUserLimits", method: "Cdp/GetOnrampUserLimits", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<GetOnrampUserLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1443,6 +1497,7 @@ pub fn get_payment_session(req: GetPaymentSessionRequest) -> PaymentSession
     distilled.push_label(mut target, "paymentSessionId", req.payment_session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetPaymentSession", method: "Cdp/GetPaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<PaymentSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1461,6 +1516,7 @@ pub fn get_payment_session_authorization(req: GetPaymentSessionAuthorizationRequ
     distilled.push_label(mut target, "authorizationId", req.authorization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetPaymentSessionAuthorization", method: "Cdp/GetPaymentSessionAuthorization", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations/{authorizationId}")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone())), ("coinbase.authorization_id", .Str(req.authorization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("authorizationId", distilled.to_value(req.authorization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Authorization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1480,6 +1536,7 @@ pub fn get_payment_session_capture(req: GetPaymentSessionCaptureRequest) -> Capt
     distilled.push_label(mut target, "captureId", req.capture_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetPaymentSessionCapture", method: "Cdp/GetPaymentSessionCapture", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/captures/{captureId}")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone())), ("coinbase.capture_id", .Str(req.capture_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("captureId", distilled.to_value(req.capture_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Capture>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1499,6 +1556,7 @@ pub fn get_payment_session_refund(req: GetPaymentSessionRefundRequest) -> Refund
     distilled.push_label(mut target, "refundId", req.refund_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetPaymentSessionRefund", method: "Cdp/GetPaymentSessionRefund", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/refunds/{refundId}")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone())), ("coinbase.refund_id", .Str(req.refund_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("refundId", distilled.to_value(req.refund_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1518,6 +1576,7 @@ pub fn get_payment_session_void(req: GetPaymentSessionVoidRequest) -> Void
     distilled.push_label(mut target, "voidId", req.void_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetPaymentSessionVoid", method: "Cdp/GetPaymentSessionVoid", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/voids/{voidId}")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone())), ("coinbase.void_id", .Str(req.void_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("voidId", distilled.to_value(req.void_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Void>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1536,6 +1595,7 @@ pub fn get_policy_by_id(req: GetPolicyByIdRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetPolicyById", method: "Cdp/GetPolicyById", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies/{policyId}")), ("coinbase.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1551,6 +1611,7 @@ pub fn get_solana_account(req: GetSolanaAccountRequest) -> SolanaAccount
     distilled.push_label(mut target, "address", req.address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetSolanaAccount", method: "Cdp/GetSolanaAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/{address}")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SolanaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1566,6 +1627,7 @@ pub fn get_solana_account_by_name(req: GetSolanaAccountByNameRequest) -> SolanaA
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetSolanaAccountByName", method: "Cdp/GetSolanaAccountByName", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/by-name/{name}")), ("coinbase.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SolanaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1586,6 +1648,7 @@ pub fn get_sql_grammar(req: GetSQLGrammarRequest) -> str
     let target: str = "/v2/data/query/grammar"
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Coinbase.GetSQLGrammar", method: "Cdp/GetSQLGrammar", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/query/grammar"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1607,6 +1670,7 @@ pub fn get_sql_schema(req: GetSQLSchemaRequest) -> OnchainDataSchemaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetSQLSchema", method: "Cdp/GetSQLSchema", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/query/schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.told(req.database)), ("table", distilled.told(req.table))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<OnchainDataSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1624,6 +1688,7 @@ pub fn get_user_operation(req: GetUserOperationRequest) -> EvmUserOperation
     distilled.push_label(mut target, "userOpHash", req.user_op_hash)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetUserOperation", method: "Cdp/GetUserOperation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/user-operations/{userOpHash}")), ("coinbase.address", .Str(req.address.clone())), ("coinbase.user_op_hash", .Str(req.user_op_hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("userOpHash", distilled.to_value(req.user_op_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1647,6 +1712,7 @@ pub fn get_user_operation_with_end_user_account(req: GetUserOperationWithEndUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetUserOperationWithEndUserAccount", method: "Cdp/GetUserOperationWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/user-operations/{userOpHash}")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone())), ("coinbase.user_op_hash", .Str(req.user_op_hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("userOpHash", distilled.to_value(req.user_op_hash)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1685,6 +1751,7 @@ pub fn get_wallet_authorization_options(req: GetWalletAuthorizationOptionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetWalletAuthorizationOptions", method: "Cdp/GetWalletAuthorizationOptions", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations/wallet/options")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("addresses", distilled.to_value(req.addresses)), ("network", distilled.told(req.network)), ("asset", distilled.told(req.asset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<WalletAuthorizationOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1703,6 +1770,7 @@ pub fn get_webhook_subscription(req: GetWebhookSubscriptionRequest) -> WebhookSu
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetWebhookSubscription", method: "Cdp/GetWebhookSubscription", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}")), ("coinbase.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<WebhookSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1721,6 +1789,7 @@ pub fn get_webhook_subscription_delivery(req: GetWebhookSubscriptionDeliveryRequ
     distilled.push_label(mut target, "deliveryId", req.delivery_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetWebhookSubscriptionDelivery", method: "Cdp/GetWebhookSubscriptionDelivery", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries/{deliveryId}")), ("coinbase.subscription_id", .Str(req.subscription_id.clone())), ("coinbase.delivery_id", .Str(req.delivery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("deliveryId", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<WebhookDeliveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1740,6 +1809,7 @@ pub fn get_webhook_subscription_match(req: GetWebhookSubscriptionMatchRequest) -
     distilled.push_label(mut target, "matchId", req.match_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.GetWebhookSubscriptionMatch", method: "Cdp/GetWebhookSubscriptionMatch", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}/matches/{matchId}")), ("coinbase.subscription_id", .Str(req.subscription_id.clone())), ("coinbase.match_id", .Str(req.match_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("matchId", distilled.to_value(req.match_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<WebhookMatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1769,6 +1839,7 @@ pub fn import_end_user(req: ImportEndUserRequest) -> EndUser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ImportEndUser", method: "Cdp/ImportEndUser", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["encryptedPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EndUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1793,6 +1864,7 @@ pub fn import_evm_account(req: ImportEvmAccountRequest) -> EvmAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ImportEvmAccount", method: "Cdp/ImportEvmAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["encryptedPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1816,6 +1888,7 @@ pub fn import_solana_account(req: ImportSolanaAccountRequest) -> SolanaAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ImportSolanaAccount", method: "Cdp/ImportSolanaAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["encryptedPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SolanaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1841,6 +1914,7 @@ pub fn initiate_onramp_verification(req: InitiateOnrampVerificationRequest) -> O
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.InitiateOnrampVerification", method: "Cdp/InitiateOnrampVerification", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/verifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<OnrampVerificationInitiation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1864,6 +1938,7 @@ pub fn list_balances(req: ListBalancesRequest) -> ListBalancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListBalances", method: "Cdp/ListBalances", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts/{accountId}/balances")), ("coinbase.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1896,6 +1971,7 @@ pub fn list_borrow_positions_with_end_user_account(req: ListBorrowPositionsWithE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListBorrowPositionsWithEndUserAccount", method: "Cdp/ListBorrowPositionsWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListBorrowPositionsWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1927,6 +2003,7 @@ pub fn list_data_token_balances(req: ListDataTokenBalancesRequest) -> ListDataTo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/data/evm/token-balances/{network}/{address}")), ("coinbase.address", .Str(req.address.clone()))]
     distilled.set_fact(mut facts, "coinbase.network", .Str(req.network.to_str()))
     let op = described(distilled.Operation { name: "Coinbase.ListDataTokenBalances", method: "Cdp/ListDataTokenBalances", system: "coinbase-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("network", distilled.to_value(req.network)), ("address", distilled.to_value(req.address)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListDataTokenBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1957,6 +2034,7 @@ pub fn list_disbursements(req: ListDisbursementsRequest) -> ListDisbursementsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListDisbursements", method: "Cdp/ListDisbursements", system: "coinbase-api", attributes: [("url.template", .Str("/v2/disbursements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("status", distilled.told(req.status)), ("sourceAccountId", distilled.told(req.source_account_id)), ("externalReferenceId", distilled.told(req.external_reference_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListDisbursementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -1983,6 +2061,7 @@ pub fn list_end_users(req: ListEndUsersRequest) -> ListEndUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListEndUsers", method: "Cdp/ListEndUsers", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListEndUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2004,6 +2083,7 @@ pub fn list_evm_accounts(req: ListEvmAccountsRequest) -> ListEvmAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListEvmAccounts", method: "Cdp/ListEvmAccounts", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListEvmAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2038,6 +2118,7 @@ pub fn list_evm_borrow_products(req: ListEvmBorrowProductsRequest) -> ListEvmBor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListEvmBorrowProducts", method: "Cdp/ListEvmBorrowProducts", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/evm/borrow-products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectID", distilled.told(req.project_id)), ("network", distilled.told(req.network)), ("protocol", distilled.told(req.protocol)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListEvmBorrowProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2059,6 +2140,7 @@ pub fn list_evm_smart_accounts(req: ListEvmSmartAccountsRequest) -> ListEvmSmart
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListEvmSmartAccounts", method: "Cdp/ListEvmSmartAccounts", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListEvmSmartAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2090,6 +2172,7 @@ pub fn list_evm_token_balances(req: ListEvmTokenBalancesRequest) -> ListEvmToken
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/evm/token-balances/{network}/{address}")), ("coinbase.address", .Str(req.address.clone()))]
     distilled.set_fact(mut facts, "coinbase.network", .Str(req.network.to_str()))
     let op = described(distilled.Operation { name: "Coinbase.ListEvmTokenBalances", method: "Cdp/ListEvmTokenBalances", system: "coinbase-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("network", distilled.to_value(req.network)), ("address", distilled.to_value(req.address)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListEvmTokenBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2121,6 +2204,7 @@ pub fn list_foundation_accounts(req: ListFoundationAccountsRequest) -> ListFound
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListFoundationAccounts", method: "Cdp/ListFoundationAccounts", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("owner", distilled.told(req.owner)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListFoundationAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2162,6 +2246,7 @@ pub fn list_lend_positions_with_end_user_account(req: ListLendPositionsWithEndUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListLendPositionsWithEndUserAccount", method: "Cdp/ListLendPositionsWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/positions")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("vaultIds", distilled.told(req.vault_ids)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListLendPositionsWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2186,6 +2271,7 @@ pub fn list_payment_session_authorizations(req: ListPaymentSessionAuthorizations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListPaymentSessionAuthorizations", method: "Cdp/ListPaymentSessionAuthorizations", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/authorizations")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListPaymentSessionAuthorizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2210,6 +2296,7 @@ pub fn list_payment_session_captures(req: ListPaymentSessionCapturesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListPaymentSessionCaptures", method: "Cdp/ListPaymentSessionCaptures", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/captures")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListPaymentSessionCapturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2234,6 +2321,7 @@ pub fn list_payment_session_refunds(req: ListPaymentSessionRefundsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListPaymentSessionRefunds", method: "Cdp/ListPaymentSessionRefunds", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/refunds")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListPaymentSessionRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2255,6 +2343,7 @@ pub fn list_payment_sessions(req: ListPaymentSessionsRequest) -> ListPaymentSess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListPaymentSessions", method: "Cdp/ListPaymentSessions", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListPaymentSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2279,6 +2368,7 @@ pub fn list_payment_session_voids(req: ListPaymentSessionVoidsRequest) -> ListPa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListPaymentSessionVoids", method: "Cdp/ListPaymentSessionVoids", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/voids")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListPaymentSessionVoidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2307,6 +2397,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListPolicies", method: "Cdp/ListPolicies", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupType", distilled.told(req.group_type)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2329,6 +2420,7 @@ pub fn list_solana_accounts(req: ListSolanaAccountsRequest) -> ListSolanaAccount
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListSolanaAccounts", method: "Cdp/ListSolanaAccounts", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListSolanaAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2358,6 +2450,7 @@ pub fn list_solana_token_balances(req: ListSolanaTokenBalancesRequest) -> ListSo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/solana/token-balances/{network}/{address}")), ("coinbase.address", .Str(req.address.clone()))]
     distilled.set_fact(mut facts, "coinbase.network", .Str(req.network.to_str()))
     let op = described(distilled.Operation { name: "Coinbase.ListSolanaTokenBalances", method: "Cdp/ListSolanaTokenBalances", system: "coinbase-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("network", distilled.to_value(req.network)), ("address", distilled.to_value(req.address)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListSolanaTokenBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2380,6 +2473,7 @@ pub fn list_spend_permissions(req: ListSpendPermissionsRequest) -> ListSpendPerm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListSpendPermissions", method: "Cdp/ListSpendPermissions", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/spend-permissions/list")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListSpendPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2400,6 +2494,7 @@ pub fn list_tokens_for_account(req: ListTokensForAccountRequest) -> AccountToken
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v2/data/evm/token-ownership/{network}/{address}")), ("coinbase.address", .Str(req.address.clone()))]
     distilled.set_fact(mut facts, "coinbase.network", .Str(req.network.to_str()))
     let op = described(distilled.Operation { name: "Coinbase.ListTokensForAccount", method: "Cdp/ListTokensForAccount", system: "coinbase-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("network", distilled.to_value(req.network)), ("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<AccountTokenAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2428,6 +2523,7 @@ pub fn list_webhook_subscription_deliveries(req: ListWebhookSubscriptionDeliveri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListWebhookSubscriptionDeliveries", method: "Cdp/ListWebhookSubscriptionDeliveries", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries")), ("coinbase.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("matchId", distilled.told(req.match_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListWebhookSubscriptionDeliveriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2476,6 +2572,7 @@ pub fn list_webhook_subscription_matches(req: ListWebhookSubscriptionMatchesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListWebhookSubscriptionMatches", method: "Cdp/ListWebhookSubscriptionMatches", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}/matches")), ("coinbase.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("eventId", distilled.told(req.event_id)), ("minCreatedAt", distilled.told(req.min_created_at)), ("maxCreatedAt", distilled.told(req.max_created_at)), ("eventTypes", distilled.told(req.event_types)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListWebhookSubscriptionMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2500,6 +2597,7 @@ pub fn list_webhook_subscriptions(req: ListWebhookSubscriptionsRequest) -> ListW
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.ListWebhookSubscriptions", method: "Cdp/ListWebhookSubscriptions", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<ListWebhookSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2538,6 +2636,7 @@ pub fn lookup_end_user(req: LookupEndUserRequest) -> LookupEndUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinbase.LookupEndUser", method: "Cdp/LookupEndUser", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.told(req.email)), ("oauthProvider", distilled.told(req.oauth_provider)), ("oauthSubject", distilled.told(req.oauth_subject)), ("phoneNumber", distilled.told(req.phone_number)), ("siweAddress", distilled.told(req.siwe_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<LookupEndUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2566,6 +2665,7 @@ pub fn pause_policy(req: PausePolicyRequest) -> Policy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.PausePolicy", method: "Cdp/PausePolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies/{policyId}/pause")), ("coinbase.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2592,6 +2692,7 @@ pub fn prepare_and_send_user_operation(req: PrepareAndSendUserOperationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.PrepareAndSendUserOperation", method: "Cdp/PrepareAndSendUserOperation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/user-operations/prepare-and-send")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2618,6 +2719,7 @@ pub fn prepare_user_operation(req: PrepareUserOperationRequest) -> EvmUserOperat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.PrepareUserOperation", method: "Cdp/PrepareUserOperation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/user-operations")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2649,6 +2751,7 @@ pub fn refund_payment_session(req: RefundPaymentSessionRequest) -> Refund
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RefundPaymentSession", method: "Cdp/RefundPaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/refunds")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2685,6 +2788,7 @@ pub fn register_onramp_ios_attestation(req: RegisterOnrampIosAttestationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RegisterOnrampIosAttestation", method: "Cdp/RegisterOnrampIosAttestation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/mobile/attestation/registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<IosAttestationRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2712,6 +2816,7 @@ pub fn request_evm_faucet(req: RequestEvmFaucetRequest) -> RequestEvmFaucetRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RequestEvmFaucet", method: "Cdp/RequestEvmFaucet", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/faucet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<RequestEvmFaucetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2745,6 +2850,7 @@ pub fn request_limits_upgrade(req: RequestLimitsUpgradeRequest) -> OnrampLimitUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RequestLimitsUpgrade", method: "Cdp/RequestLimitsUpgrade", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/limits/upgrade"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<OnrampLimitUpgradeEmbeddedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2770,6 +2876,7 @@ pub fn request_solana_faucet(req: RequestSolanaFaucetRequest) -> RequestSolanaFa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RequestSolanaFaucet", method: "Cdp/RequestSolanaFaucet", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/faucet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<RequestSolanaFaucetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2790,6 +2897,7 @@ pub fn resume_policy(req: ResumePolicyRequest) -> Policy
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinbase.ResumePolicy", method: "Cdp/ResumePolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies/{policyId}/resume")), ("coinbase.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2816,6 +2924,7 @@ pub fn revoke_delegation_for_end_user(req: RevokeDelegationForEndUserRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RevokeDelegationForEndUser", method: "Cdp/RevokeDelegationForEndUser", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/delegation/revoke")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2847,6 +2956,7 @@ pub fn revoke_delegation_for_end_user_account(req: RevokeDelegationForEndUserAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RevokeDelegationForEndUserAccount", method: "Cdp/RevokeDelegationForEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/address/{address}/delegation/revoke")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2871,6 +2981,7 @@ pub fn revoke_spend_permission(req: RevokeSpendPermissionRequest) -> EvmUserOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RevokeSpendPermission", method: "Cdp/RevokeSpendPermission", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/spend-permissions/revoke")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2908,6 +3019,7 @@ pub fn run_sql_query(req: RunSQLQueryRequest) -> OnchainDataResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.RunSQLQuery", method: "Cdp/RunSQLQuery", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/query/run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<OnchainDataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2945,6 +3057,7 @@ pub fn send_evm_asset_with_end_user_account(req: SendEvmAssetWithEndUserAccountR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendEvmAssetWithEndUserAccount", method: "Cdp/SendEvmAssetWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/send/{asset}")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone())), ("coinbase.asset", .Str(req.asset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("asset", distilled.to_value(req.asset)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SendEvmAssetWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -2988,6 +3101,7 @@ pub fn send_evm_transaction(req: SendEvmTransactionRequest) -> SendEvmTransactio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendEvmTransaction", method: "Cdp/SendEvmTransaction", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/send/transaction")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SendEvmTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3036,6 +3150,7 @@ pub fn send_evm_transaction_with_end_user_account(req: SendEvmTransactionWithEnd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendEvmTransactionWithEndUserAccount", method: "Cdp/SendEvmTransactionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/send/transaction")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SendEvmTransactionWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3074,6 +3189,7 @@ pub fn send_solana_asset_with_end_user_account(req: SendSolanaAssetWithEndUserAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendSolanaAssetWithEndUserAccount", method: "Cdp/SendSolanaAssetWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/solana/{address}/send/{asset}")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone())), ("coinbase.asset", .Str(req.asset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("asset", distilled.to_value(req.asset)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SendSolanaAssetWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3109,6 +3225,7 @@ pub fn send_solana_transaction(req: SendSolanaTransactionRequest) -> SendSolanaT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendSolanaTransaction", method: "Cdp/SendSolanaTransaction", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/send/transaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SendSolanaTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3151,6 +3268,7 @@ pub fn send_solana_transaction_with_end_user_account(req: SendSolanaTransactionW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendSolanaTransactionWithEndUserAccount", method: "Cdp/SendSolanaTransactionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/solana/send/transaction")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SendSolanaTransactionWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3180,6 +3298,7 @@ pub fn send_user_operation(req: SendUserOperationRequest) -> EvmUserOperation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendUserOperation", method: "Cdp/SendUserOperation", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}/user-operations/{userOpHash}/send")), ("coinbase.address", .Str(req.address.clone())), ("coinbase.user_op_hash", .Str(req.user_op_hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("userOpHash", distilled.to_value(req.user_op_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3214,6 +3333,7 @@ pub fn send_user_operation_with_end_user_account(req: SendUserOperationWithEndUs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SendUserOperationWithEndUserAccount", method: "Cdp/SendUserOperationWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/send")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmUserOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3236,6 +3356,7 @@ pub fn sign_evm_hash(req: SignEvmHashRequest) -> SignEvmHashResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmHash", method: "Cdp/SignEvmHash", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/sign")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmHashResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3260,6 +3381,7 @@ pub fn sign_evm_message(req: SignEvmMessageRequest) -> SignEvmMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmMessage", method: "Cdp/SignEvmMessage", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/sign/message")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3290,6 +3412,7 @@ pub fn sign_evm_message_with_end_user_account(req: SignEvmMessageWithEndUserAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmMessageWithEndUserAccount", method: "Cdp/SignEvmMessageWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/sign/message")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmMessageWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3318,6 +3441,7 @@ pub fn sign_evm_transaction(req: SignEvmTransactionRequest) -> SignEvmTransactio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmTransaction", method: "Cdp/SignEvmTransaction", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/sign/transaction")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3351,6 +3475,7 @@ pub fn sign_evm_transaction_with_end_user_account(req: SignEvmTransactionWithEnd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmTransactionWithEndUserAccount", method: "Cdp/SignEvmTransactionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/sign/transaction")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmTransactionWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3377,6 +3502,7 @@ pub fn sign_evm_typed_data(req: SignEvmTypedDataRequest) -> SignEvmTypedDataResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmTypedData", method: "Cdp/SignEvmTypedData", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}/sign/typed-data")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmTypedDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3406,6 +3532,7 @@ pub fn sign_evm_typed_data_with_end_user_account(req: SignEvmTypedDataWithEndUse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignEvmTypedDataWithEndUserAccount", method: "Cdp/SignEvmTypedDataWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/sign/typed-data")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignEvmTypedDataWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3431,6 +3558,7 @@ pub fn sign_solana_message(req: SignSolanaMessageRequest) -> SignSolanaMessageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignSolanaMessage", method: "Cdp/SignSolanaMessage", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/{address}/sign/message")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignSolanaMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3460,6 +3588,7 @@ pub fn sign_solana_message_with_end_user_account(req: SignSolanaMessageWithEndUs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignSolanaMessageWithEndUserAccount", method: "Cdp/SignSolanaMessageWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/solana/sign/message")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignSolanaMessageWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3490,6 +3619,7 @@ pub fn sign_solana_transaction(req: SignSolanaTransactionRequest) -> SignSolanaT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignSolanaTransaction", method: "Cdp/SignSolanaTransaction", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/{address}/sign/transaction")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignSolanaTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3525,6 +3655,7 @@ pub fn sign_solana_transaction_with_end_user_account(req: SignSolanaTransactionW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignSolanaTransactionWithEndUserAccount", method: "Cdp/SignSolanaTransactionWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/solana/sign/transaction")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignSolanaTransactionWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3560,6 +3691,7 @@ pub fn sign_solana_x402_payment_with_end_user_account(req: SignSolanaX402Payment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SignSolanaX402PaymentWithEndUserAccount", method: "Cdp/SignSolanaX402PaymentWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/solana/sign/x402-payment")), ("coinbase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SignSolanaX402PaymentWithEndUserAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3590,6 +3722,7 @@ pub fn simulate_policies(req: SimulatePoliciesRequest2) -> PolicySimulationResul
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SimulatePolicies", method: "Cdp/SimulatePolicies", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/simulate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<PolicySimulationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3617,6 +3750,7 @@ pub fn submit_onramp_verification(req: SubmitOnrampVerificationRequest) -> Onram
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.SubmitOnrampVerification", method: "Cdp/SubmitOnrampVerification", system: "coinbase-api", attributes: [("url.template", .Str("/v2/onramp/verifications/{verificationId}/submit")), ("coinbase.verification_id", .Str(req.verification_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("verificationId", distilled.to_value(req.verification_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<OnrampVerificationConfirmation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3642,6 +3776,7 @@ pub fn update_account_policy(req: UpdateAccountPolicyRequest) -> AccountPolicy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.UpdateAccountPolicy", method: "Cdp/UpdateAccountPolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/accounts/{accountId}/policy")), ("coinbase.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<AccountPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3665,6 +3800,7 @@ pub fn update_evm_account(req: UpdateEvmAccountRequest) -> EvmAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.UpdateEvmAccount", method: "Cdp/UpdateEvmAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/accounts/{address}")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3687,6 +3823,7 @@ pub fn update_evm_smart_account(req: UpdateEvmSmartAccountRequest) -> EvmSmartAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.UpdateEvmSmartAccount", method: "Cdp/UpdateEvmSmartAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/evm/smart-accounts/{address}")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EvmSmartAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3713,6 +3850,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> Policy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.UpdatePolicy", method: "Cdp/UpdatePolicy", system: "coinbase-api", attributes: [("url.template", .Str("/v2/policy-engine/policies/{policyId}")), ("coinbase.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id)), ("groupType", distilled.told(req.group_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3736,6 +3874,7 @@ pub fn update_solana_account(req: UpdateSolanaAccountRequest) -> SolanaAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.UpdateSolanaAccount", method: "Cdp/UpdateSolanaAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/solana/accounts/{address}")), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SolanaAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3766,6 +3905,7 @@ pub fn update_webhook_subscription(req: UpdateWebhookSubscriptionRequest) -> Web
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.UpdateWebhookSubscription", method: "Cdp/UpdateWebhookSubscription", system: "coinbase-api", attributes: [("url.template", .Str("/v2/data/webhooks/subscriptions/{subscriptionId}")), ("coinbase.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<WebhookSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3788,6 +3928,7 @@ pub fn validate_end_user_access_token(req: ValidateEndUserAccessTokenRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.ValidateEndUserAccessToken", method: "Cdp/ValidateEndUserAccessToken", system: "coinbase-api", attributes: [("url.template", .Str("/v2/end-users/auth/validate-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EndUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3816,6 +3957,7 @@ pub fn void_payment_session(req: VoidPaymentSessionRequest) -> Void
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.VoidPaymentSession", method: "Cdp/VoidPaymentSession", system: "coinbase-api", attributes: [("url.template", .Str("/v2/payment-sessions/{paymentSessionId}/voids")), ("coinbase.payment_session_id", .Str(req.payment_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentSessionId", distilled.to_value(req.payment_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<Void>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3856,6 +3998,7 @@ pub fn withdraw_from_vault_with_end_user_account(req: WithdrawFromVaultWithEndUs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.WithdrawFromVaultWithEndUserAccount", method: "Cdp/WithdrawFromVaultWithEndUserAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/withdraw")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<EoaVaultWithdrawResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)
@@ -3901,6 +4044,7 @@ pub fn withdraw_from_vault_with_end_user_evm_smart_account(req: WithdrawFromVaul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinbase.WithdrawFromVaultWithEndUserEvmSmartAccount", method: "Cdp/WithdrawFromVaultWithEndUserEvmSmartAccount", system: "coinbase-api", attributes: [("url.template", .Str("/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/lend/withdraw")), ("coinbase.user_id", .Str(req.user_id.clone())), ("coinbase.address", .Str(req.address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("address", distilled.to_value(req.address)), ("projectID", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinbase.api_match(f) }, { res, mode => distilled.json_body<SmartAccountVaultWithdrawResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinbase.api_error(found.id, failure)

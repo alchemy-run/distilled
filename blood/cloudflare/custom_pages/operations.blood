@@ -25,6 +25,7 @@ pub fn create_asset_for_account(req: CreateAssetForAccountRequest) -> CreateAsse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAssetForAccount", method: "CustomPages/CreateAssetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages/assets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAssetForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_asset_for_zone(req: CreateAssetForZoneRequest) -> CreateAssetForZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAssetForZone", method: "CustomPages/CreateAssetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages/assets")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAssetForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn create_preview_token_for_account(req: CreatePreviewTokenForAccountRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePreviewTokenForAccount", method: "CustomPages/CreatePreviewTokenForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages/preview_tokens")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePreviewTokenForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn create_preview_token_for_zone(req: CreatePreviewTokenForZoneRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePreviewTokenForZone", method: "CustomPages/CreatePreviewTokenForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages/preview_tokens")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePreviewTokenForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn delete_asset_for_account(req: DeleteAssetForAccountRequest) -> ()
     distilled.push_label(mut target, "asset_name", req.asset_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAssetForAccount", method: "CustomPages/DeleteAssetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages/assets/{asset_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("asset_name", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn delete_asset_for_zone(req: DeleteAssetForZoneRequest) -> ()
     distilled.push_label(mut target, "asset_name", req.asset_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAssetForZone", method: "CustomPages/DeleteAssetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages/assets/{asset_name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("asset_name", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -150,6 +156,7 @@ pub fn get_asset_for_account(req: GetAssetForAccountRequest) -> GetAssetForAccou
     distilled.push_label(mut target, "asset_name", req.asset_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAssetForAccount", method: "CustomPages/GetAssetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages/assets/{asset_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("asset_name", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAssetForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn get_asset_for_zone(req: GetAssetForZoneRequest) -> GetAssetForZoneRespons
     distilled.push_label(mut target, "asset_name", req.asset_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAssetForZone", method: "CustomPages/GetAssetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages/assets/{asset_name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("asset_name", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAssetForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -186,6 +194,7 @@ pub fn get_custom_page_for_account(req: GetCustomPageForAccountRequest) -> GetCu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/custom_pages/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.identifier", .Str(req.identifier.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomPageForAccount", method: "CustomPages/GetCustomPageForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomPageForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -205,6 +214,7 @@ pub fn get_custom_page_for_zone(req: GetCustomPageForZoneRequest) -> GetCustomPa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/custom_pages/{identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.identifier", .Str(req.identifier.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomPageForZone", method: "CustomPages/GetCustomPageForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomPageForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -231,6 +241,7 @@ priv fn list_assets_for_account_linked(req: ListAssetsForAccountRequest) -> (Opt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAssetsForAccount", method: "CustomPages/ListAssetsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages/assets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_assets_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -298,6 +309,7 @@ priv fn list_assets_for_zone_linked(req: ListAssetsForZoneRequest) -> (Option<Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAssetsForZone", method: "CustomPages/ListAssetsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages/assets")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_assets_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -355,6 +367,7 @@ pub fn list_custom_pages_for_account(req: ListCustomPagesForAccountRequest) -> O
     target.push("/custom_pages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomPagesForAccount", method: "CustomPages/ListCustomPagesForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetCustomPageForZoneResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -371,6 +384,7 @@ pub fn list_custom_pages_for_zone(req: ListCustomPagesForZoneRequest) -> Option<
     target.push("/custom_pages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomPagesForZone", method: "CustomPages/ListCustomPagesForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetCustomPageForZoneResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -395,6 +409,7 @@ pub fn update_asset_for_account(req: UpdateAssetForAccountRequest) -> UpdateAsse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAssetForAccount", method: "CustomPages/UpdateAssetForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_pages/assets/{asset_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("asset_name", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateAssetForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -419,6 +434,7 @@ pub fn update_asset_for_zone(req: UpdateAssetForZoneRequest) -> UpdateAssetForZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAssetForZone", method: "CustomPages/UpdateAssetForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_pages/assets/{asset_name}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.asset_name", .Str(req.asset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("asset_name", distilled.to_value(req.asset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateAssetForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -445,6 +461,7 @@ pub fn update_custom_page_for_account(req: UpdateCustomPageForAccountRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/custom_pages/{identifier}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.identifier", .Str(req.identifier.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomPageForAccount", method: "CustomPages/UpdateCustomPageForAccount", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomPageForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -471,6 +488,7 @@ pub fn update_custom_page_for_zone(req: UpdateCustomPageForZoneRequest) -> Updat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{zone_id}/custom_pages/{identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.identifier", .Str(req.identifier.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCustomPageForZone", method: "CustomPages/UpdateCustomPageForZone", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomPageForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

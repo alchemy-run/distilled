@@ -35,6 +35,7 @@ pub fn close_tunnel(req: CloseTunnelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.CloseTunnel", method: "IoTSecureTunneling/CloseTunnel", system: "aws-api", attributes: [("url.template", .Str("/tunnels/{tunnelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_tunnel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn describe_tunnel(req: DescribeTunnelRequest) -> DescribeTunnelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.DescribeTunnel", method: "IoTSecureTunneling/DescribeTunnel", system: "aws-api", attributes: [("url.template", .Str("/tunnels/{tunnelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tunnel_match(f) }, { res, mode => distilled.json_body<DescribeTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.ListTagsForResource", method: "IoTSecureTunneling/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn list_tunnels(req: ListTunnelsRequest) -> ListTunnelsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.ListTunnels", method: "IoTSecureTunneling/ListTunnels", system: "aws-api", attributes: [("url.template", .Str("/tunnels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTunnelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -182,6 +186,7 @@ pub fn open_tunnel(req: OpenTunnelRequest) -> OpenTunnelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.OpenTunnel", method: "IoTSecureTunneling/OpenTunnel", system: "aws-api", attributes: [("url.template", .Str("/tunnels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["destinationAccessToken", "sourceAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => open_tunnel_match(f) }, { res, mode => distilled.json_body<OpenTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn rotate_tunnel_access_token(req: RotateTunnelAccessTokenRequest) -> Rotate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.RotateTunnelAccessToken", method: "IoTSecureTunneling/RotateTunnelAccessToken", system: "aws-api", attributes: [("url.template", .Str("/tunnel/{tunnelId}/rotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["destinationAccessToken", "sourceAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => rotate_tunnel_access_token_match(f) }, { res, mode => distilled.json_body<RotateTunnelAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +260,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.TagResource", method: "IoTSecureTunneling/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +293,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSecureTunneling.UntagResource", method: "IoTSecureTunneling/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

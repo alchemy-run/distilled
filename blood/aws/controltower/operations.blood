@@ -42,6 +42,7 @@ pub fn create_landing_zone(req: CreateLandingZoneInput) -> CreateLandingZoneOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.CreateLandingZone", method: "ControlTower/CreateLandingZone", system: "aws-api", attributes: [("url.template", .Str("/create-landingzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_landing_zone_match(f) }, { res, mode => distilled.json_body<CreateLandingZoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn delete_landing_zone(req: DeleteLandingZoneInput) -> DeleteLandingZoneOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.DeleteLandingZone", method: "ControlTower/DeleteLandingZone", system: "aws-api", attributes: [("url.template", .Str("/delete-landingzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_landing_zone_match(f) }, { res, mode => distilled.json_body<DeleteLandingZoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn disable_baseline(req: DisableBaselineInput) -> DisableBaselineOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.DisableBaseline", method: "ControlTower/DisableBaseline", system: "aws-api", attributes: [("url.template", .Str("/disable-baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_baseline_match(f) }, { res, mode => distilled.json_body<DisableBaselineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +203,7 @@ pub fn disable_control(req: DisableControlInput) -> DisableControlOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.DisableControl", method: "ControlTower/DisableControl", system: "aws-api", attributes: [("url.template", .Str("/disable-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_control_match(f) }, { res, mode => distilled.json_body<DisableControlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +261,7 @@ pub fn enable_baseline(req: EnableBaselineInput) -> EnableBaselineOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.EnableBaseline", method: "ControlTower/EnableBaseline", system: "aws-api", attributes: [("url.template", .Str("/enable-baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_baseline_match(f) }, { res, mode => distilled.json_body<EnableBaselineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +319,7 @@ pub fn enable_control(req: EnableControlInput) -> EnableControlOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.EnableControl", method: "ControlTower/EnableControl", system: "aws-api", attributes: [("url.template", .Str("/enable-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_control_match(f) }, { res, mode => distilled.json_body<EnableControlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +368,7 @@ pub fn get_baseline(req: GetBaselineInput) -> GetBaselineOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetBaseline", method: "ControlTower/GetBaseline", system: "aws-api", attributes: [("url.template", .Str("/get-baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_baseline_match(f) }, { res, mode => distilled.json_body<GetBaselineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +418,7 @@ pub fn get_baseline_operation(req: GetBaselineOperationInput) -> GetBaselineOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetBaselineOperation", method: "ControlTower/GetBaselineOperation", system: "aws-api", attributes: [("url.template", .Str("/get-baseline-operation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_baseline_operation_match(f) }, { res, mode => distilled.json_body<GetBaselineOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +466,7 @@ pub fn get_control_operation(req: GetControlOperationInput) -> GetControlOperati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetControlOperation", method: "ControlTower/GetControlOperation", system: "aws-api", attributes: [("url.template", .Str("/get-control-operation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_control_operation_match(f) }, { res, mode => distilled.json_body<GetControlOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +511,7 @@ pub fn get_enabled_baseline(req: GetEnabledBaselineInput) -> GetEnabledBaselineO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetEnabledBaseline", method: "ControlTower/GetEnabledBaseline", system: "aws-api", attributes: [("url.template", .Str("/get-enabled-baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enabled_baseline_match(f) }, { res, mode => distilled.json_body<GetEnabledBaselineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +557,7 @@ pub fn get_enabled_control(req: GetEnabledControlInput) -> GetEnabledControlOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetEnabledControl", method: "ControlTower/GetEnabledControl", system: "aws-api", attributes: [("url.template", .Str("/get-enabled-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enabled_control_match(f) }, { res, mode => distilled.json_body<GetEnabledControlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +601,7 @@ pub fn get_landing_zone(req: GetLandingZoneInput) -> GetLandingZoneOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetLandingZone", method: "ControlTower/GetLandingZone", system: "aws-api", attributes: [("url.template", .Str("/get-landingzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_landing_zone_match(f) }, { res, mode => distilled.json_body<GetLandingZoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +647,7 @@ pub fn get_landing_zone_operation(req: GetLandingZoneOperationInput) -> GetLandi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.GetLandingZoneOperation", method: "ControlTower/GetLandingZoneOperation", system: "aws-api", attributes: [("url.template", .Str("/get-landingzone-operation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_landing_zone_operation_match(f) }, { res, mode => distilled.json_body<GetLandingZoneOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +693,7 @@ pub fn list_baselines(req: ListBaselinesInput) -> ListBaselinesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListBaselines", method: "ControlTower/ListBaselines", system: "aws-api", attributes: [("url.template", .Str("/list-baselines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_baselines_match(f) }, { res, mode => distilled.json_body<ListBaselinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +772,7 @@ pub fn list_control_operations(req: ListControlOperationsInput) -> ListControlOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListControlOperations", method: "ControlTower/ListControlOperations", system: "aws-api", attributes: [("url.template", .Str("/list-control-operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_control_operations_match(f) }, { res, mode => distilled.json_body<ListControlOperationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +854,7 @@ pub fn list_enabled_baselines(req: ListEnabledBaselinesInput) -> ListEnabledBase
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListEnabledBaselines", method: "ControlTower/ListEnabledBaselines", system: "aws-api", attributes: [("url.template", .Str("/list-enabled-baselines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enabled_baselines_match(f) }, { res, mode => distilled.json_body<ListEnabledBaselinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +938,7 @@ pub fn list_enabled_controls(req: ListEnabledControlsInput) -> ListEnabledContro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListEnabledControls", method: "ControlTower/ListEnabledControls", system: "aws-api", attributes: [("url.template", .Str("/list-enabled-controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enabled_controls_match(f) }, { res, mode => distilled.json_body<ListEnabledControlsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1017,7 @@ pub fn list_landing_zone_operations(req: ListLandingZoneOperationsInput) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListLandingZoneOperations", method: "ControlTower/ListLandingZoneOperations", system: "aws-api", attributes: [("url.template", .Str("/list-landingzone-operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_landing_zone_operations_match(f) }, { res, mode => distilled.json_body<ListLandingZoneOperationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1096,7 @@ pub fn list_landing_zones(req: ListLandingZonesInput) -> ListLandingZonesOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListLandingZones", method: "ControlTower/ListLandingZones", system: "aws-api", attributes: [("url.template", .Str("/list-landingzones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_landing_zones_match(f) }, { res, mode => distilled.json_body<ListLandingZonesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1148,6 +1167,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ListTagsForResource", method: "ControlTower/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1198,6 +1218,7 @@ pub fn reset_enabled_baseline(req: ResetEnabledBaselineInput) -> ResetEnabledBas
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ResetEnabledBaseline", method: "ControlTower/ResetEnabledBaseline", system: "aws-api", attributes: [("url.template", .Str("/reset-enabled-baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_enabled_baseline_match(f) }, { res, mode => distilled.json_body<ResetEnabledBaselineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1268,7 @@ pub fn reset_enabled_control(req: ResetEnabledControlInput) -> ResetEnabledContr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ResetEnabledControl", method: "ControlTower/ResetEnabledControl", system: "aws-api", attributes: [("url.template", .Str("/reset-enabled-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_enabled_control_match(f) }, { res, mode => distilled.json_body<ResetEnabledControlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1320,7 @@ pub fn reset_landing_zone(req: ResetLandingZoneInput) -> ResetLandingZoneOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.ResetLandingZone", method: "ControlTower/ResetLandingZone", system: "aws-api", attributes: [("url.template", .Str("/reset-landingzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_landing_zone_match(f) }, { res, mode => distilled.json_body<ResetLandingZoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1365,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.TagResource", method: "ControlTower/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1402,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.UntagResource", method: "ControlTower/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1454,7 @@ pub fn update_enabled_baseline(req: UpdateEnabledBaselineInput) -> UpdateEnabled
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.UpdateEnabledBaseline", method: "ControlTower/UpdateEnabledBaseline", system: "aws-api", attributes: [("url.template", .Str("/update-enabled-baseline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_enabled_baseline_match(f) }, { res, mode => distilled.json_body<UpdateEnabledBaselineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1516,7 @@ pub fn update_enabled_control(req: UpdateEnabledControlInput) -> UpdateEnabledCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.UpdateEnabledControl", method: "ControlTower/UpdateEnabledControl", system: "aws-api", attributes: [("url.template", .Str("/update-enabled-control"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_enabled_control_match(f) }, { res, mode => distilled.json_body<UpdateEnabledControlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1569,7 @@ pub fn update_landing_zone(req: UpdateLandingZoneInput) -> UpdateLandingZoneOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ControlTower.UpdateLandingZone", method: "ControlTower/UpdateLandingZone", system: "aws-api", attributes: [("url.template", .Str("/update-landingzone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_landing_zone_match(f) }, { res, mode => distilled.json_body<UpdateLandingZoneOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn create_capability(req: CreateCapabilityRequest) -> CreateCapabilityRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.CreateCapability", method: "b2bi/CreateCapability", system: "aws-api", attributes: [("url.template", .Str("/capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capability_match(f) }, { res, mode => distilled.json_body<CreateCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn create_partnership(req: CreatePartnershipRequest) -> CreatePartnershipRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.CreatePartnership", method: "b2bi/CreatePartnership", system: "aws-api", attributes: [("url.template", .Str("/partnerships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["email", "phone"], ["email", "phone"], []) }
     match move distilled.execute(op, to, call, { f => create_partnership_match(f) }, { res, mode => distilled.json_body<CreatePartnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +150,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.CreateProfile", method: "b2bi/CreateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["email", "phone"], ["email", "phone"], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn create_starter_mapping_template(req: CreateStarterMappingTemplateRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.CreateStarterMappingTemplate", method: "b2bi/CreateStarterMappingTemplate", system: "aws-api", attributes: [("url.template", .Str("/createmappingstarttemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_starter_mapping_template_match(f) }, { res, mode => distilled.json_body<CreateStarterMappingTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +270,7 @@ pub fn create_transformer(req: CreateTransformerRequest) -> CreateTransformerRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.CreateTransformer", method: "b2bi/CreateTransformer", system: "aws-api", attributes: [("url.template", .Str("/transformers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_transformer_match(f) }, { res, mode => distilled.json_body<CreateTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +314,7 @@ pub fn delete_capability(req: DeleteCapabilityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.DeleteCapability", method: "b2bi/DeleteCapability", system: "aws-api", attributes: [("url.template", .Str("/capabilities/{capabilityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_capability_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn delete_partnership(req: DeletePartnershipRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.DeletePartnership", method: "b2bi/DeletePartnership", system: "aws-api", attributes: [("url.template", .Str("/partnerships/{partnershipId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_partnership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -393,6 +400,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.DeleteProfile", method: "b2bi/DeleteProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +444,7 @@ pub fn delete_transformer(req: DeleteTransformerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.DeleteTransformer", method: "b2bi/DeleteTransformer", system: "aws-api", attributes: [("url.template", .Str("/transformers/{transformerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_transformer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +496,7 @@ pub fn generate_mapping(req: GenerateMappingRequest) -> GenerateMappingResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.GenerateMapping", method: "b2bi/GenerateMapping", system: "aws-api", attributes: [("url.template", .Str("/generate-mapping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_mapping_match(f) }, { res, mode => distilled.json_body<GenerateMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +536,7 @@ pub fn get_capability(req: GetCapabilityRequest) -> GetCapabilityResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.GetCapability", method: "b2bi/GetCapability", system: "aws-api", attributes: [("url.template", .Str("/capabilities/{capabilityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capability_match(f) }, { res, mode => distilled.json_body<GetCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +578,7 @@ pub fn get_partnership(req: GetPartnershipRequest) -> GetPartnershipResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.GetPartnership", method: "b2bi/GetPartnership", system: "aws-api", attributes: [("url.template", .Str("/partnerships/{partnershipId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email", "phone"], []) }
     match move distilled.execute(op, to, call, { f => get_partnership_match(f) }, { res, mode => distilled.json_body<GetPartnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +619,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.GetProfile", method: "b2bi/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email", "phone"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -649,6 +662,7 @@ pub fn get_transformer(req: GetTransformerRequest) -> GetTransformerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.GetTransformer", method: "b2bi/GetTransformer", system: "aws-api", attributes: [("url.template", .Str("/transformers/{transformerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transformer_match(f) }, { res, mode => distilled.json_body<GetTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +707,7 @@ pub fn get_transformer_job(req: GetTransformerJobRequest) -> GetTransformerJobRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.GetTransformerJob", method: "b2bi/GetTransformerJob", system: "aws-api", attributes: [("url.template", .Str("/transformer-jobs/{transformerJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transformer_job_match(f) }, { res, mode => distilled.json_body<GetTransformerJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +749,7 @@ pub fn list_capabilities(req: ListCapabilitiesRequest) -> ListCapabilitiesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.ListCapabilities", method: "b2bi/ListCapabilities", system: "aws-api", attributes: [("url.template", .Str("/capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capabilities_match(f) }, { res, mode => distilled.json_body<ListCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +826,7 @@ pub fn list_partnerships(req: ListPartnershipsRequest) -> ListPartnershipsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.ListPartnerships", method: "b2bi/ListPartnerships", system: "aws-api", attributes: [("url.template", .Str("/partnerships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partnerships_match(f) }, { res, mode => distilled.json_body<ListPartnershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +902,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.ListProfiles", method: "b2bi/ListProfiles", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +974,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.ListTagsForResource", method: "b2bi/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1014,7 @@ pub fn list_transformers(req: ListTransformersRequest) -> ListTransformersRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.ListTransformers", method: "b2bi/ListTransformers", system: "aws-api", attributes: [("url.template", .Str("/transformers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transformers_match(f) }, { res, mode => distilled.json_body<ListTransformersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1100,7 @@ pub fn start_transformer_job(req: StartTransformerJobRequest) -> StartTransforme
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.StartTransformerJob", method: "b2bi/StartTransformerJob", system: "aws-api", attributes: [("url.template", .Str("/transformer-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_transformer_job_match(f) }, { res, mode => distilled.json_body<StartTransformerJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1143,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.TagResource", method: "b2bi/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1185,7 @@ pub fn test_conversion(req: TestConversionRequest) -> TestConversionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.TestConversion", method: "b2bi/TestConversion", system: "aws-api", attributes: [("url.template", .Str("/testconversion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_conversion_match(f) }, { res, mode => distilled.json_body<TestConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1229,7 @@ pub fn test_mapping(req: TestMappingRequest) -> TestMappingResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.TestMapping", method: "b2bi/TestMapping", system: "aws-api", attributes: [("url.template", .Str("/testmapping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_mapping_match(f) }, { res, mode => distilled.json_body<TestMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1273,7 @@ pub fn test_parsing(req: TestParsingRequest) -> TestParsingResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.TestParsing", method: "b2bi/TestParsing", system: "aws-api", attributes: [("url.template", .Str("/testparsing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_parsing_match(f) }, { res, mode => distilled.json_body<TestParsingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1313,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.UntagResource", method: "b2bi/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1332,6 +1358,7 @@ pub fn update_capability(req: UpdateCapabilityRequest) -> UpdateCapabilityRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.UpdateCapability", method: "b2bi/UpdateCapability", system: "aws-api", attributes: [("url.template", .Str("/capabilities/{capabilityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_capability_match(f) }, { res, mode => distilled.json_body<UpdateCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1407,7 @@ pub fn update_partnership(req: UpdatePartnershipRequest) -> UpdatePartnershipRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.UpdatePartnership", method: "b2bi/UpdatePartnership", system: "aws-api", attributes: [("url.template", .Str("/partnerships/{partnershipId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["email", "phone"], []) }
     match move distilled.execute(op, to, call, { f => update_partnership_match(f) }, { res, mode => distilled.json_body<UpdatePartnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1456,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.UpdateProfile", method: "b2bi/UpdateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["email", "phone"], ["email", "phone"], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<UpdateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1512,7 @@ pub fn update_transformer(req: UpdateTransformerRequest) -> UpdateTransformerRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "b2bi.UpdateTransformer", method: "b2bi/UpdateTransformer", system: "aws-api", attributes: [("url.template", .Str("/transformers/{transformerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_transformer_match(f) }, { res, mode => distilled.json_body<UpdateTransformerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

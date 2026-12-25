@@ -54,6 +54,7 @@ priv fn list_audit_logs_linked(req: ListAuditLogsRequest) -> (Option<AuditLogsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAuditLogs", method: "AuditLogs/ListAuditLogs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/audit_logs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("export", distilled.told(req.export)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("hide_user_logs", distilled.told(req.hide_user_logs)), ("action", distilled.told(req.action)), ("actor", distilled.told(req.actor)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_audit_logs_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
